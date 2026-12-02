@@ -937,45 +937,37 @@ app.get('/article/:id', requireAuth, async (req, res) => {
   // prepare flags for current user
   const isLiked = userId && one.likes && one.likes.some(id => String(id) === String(userId))
   const isFavorited = userId && one.favorites && one.favorites.some(id => String(id) === String(userId))
-  // fetch comments (if question sort by likes desc, else by newest)
-  let comments = await Comment.find({ articleId: aid }).lean()
+  const answers = one.type === 'question' ? await Answer.find({ articleId: aid }).lean() : []
+  const commentParent = answers.length ? { $in: [aid, ...answers.map(answer => answer._id)] } : aid
+  const commentRows = await Comment.find({ articleId: commentParent }).lean()
+  const commentsByParent = new Map()
+  for (const comment of commentRows) {
+    comment.likesCount = (comment.likes || []).length
+    comment.isLiked = userId && (comment.likes || []).some(id => String(id) === userId)
+    const parent = String(comment.articleId)
+    if (!commentsByParent.has(parent)) commentsByParent.set(parent, [])
+    commentsByParent.get(parent).push(comment)
+  }
+  const comments = commentsByParent.get(String(one._id)) || []
   if (one.type === 'question') {
-    comments.sort((a,b) => (b.likes || []).length - (a.likes || []).length)
+    comments.sort((a,b) => b.likesCount - a.likesCount)
   } else {
     comments.sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt))
   }
-  comments.forEach(c => {
-    c.likesCount = (c.likes || []).length
-    c.isLiked = userId && (c.likes || []).some(id => String(id) === String(userId))
-  })
   const articleObj = (one && one.toObject) ? one.toObject() : one
   articleObj.likesCount = (one.likes || []).length
   articleObj.favoritesCount = (one.favorites || []).length
   articleObj.isLiked = !!isLiked
   articleObj.isFavorited = !!isFavorited
-  // if question type, load answers and their comments
-  let answers = []
-  if (one.type === 'question') {
-    const rawAnswers = await Answer.find({ articleId: aid }).lean()
-    // enrich answers
-    for (let a of rawAnswers) {
-      a.likesCount = (a.likes || []).length
-      a.favoritesCount = (a.favorites || []).length
-      a.views = a.views || 0
-      a.isLiked = userId && (a.likes || []).some(id => String(id) === String(userId))
-      a.isFavorited = userId && (a.favorites || []).some(id => String(id) === String(userId))
-      // load comments for this answer
-      const aComments = await Comment.find({ articleId: a._id }).lean()
-      aComments.forEach(c => {
-        c.likesCount = (c.likes || []).length
-        c.isLiked = userId && (c.likes || []).some(id => String(id) === String(userId))
-      })
-      a.comments = aComments
-      answers.push(a)
-    }
-    // sort answers by likes desc
-    answers.sort((x,y) => (y.likesCount||0) - (x.likesCount||0))
+  for (const answer of answers) {
+    answer.likesCount = (answer.likes || []).length
+    answer.favoritesCount = (answer.favorites || []).length
+    answer.views = answer.views || 0
+    answer.isLiked = userId && (answer.likes || []).some(id => String(id) === userId)
+    answer.isFavorited = userId && (answer.favorites || []).some(id => String(id) === userId)
+    answer.comments = commentsByParent.get(String(answer._id)) || []
   }
+  answers.sort((a,b) => b.likesCount - a.likesCount)
   res.render('display', { article: articleObj, renderedMarkdown: rendered, comments, answers })
 })
 

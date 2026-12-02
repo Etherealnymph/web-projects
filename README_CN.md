@@ -26,6 +26,7 @@
 | --- | --- |
 | 项目总入口 | [index.html#projects](https://etherealnymph.github.io/web-projects/index.html#projects) |
 | 本地 | `python -m http.server 8123`，打开 `http://127.0.0.1:8123/` |
+| 课程中心与 PPT 管理 | `python courses/serve.py`，打开 `http://127.0.0.1:8123/courses/`。详见 [课程资料目录](courses/README.md)。 |
 | English | [README_EN.md](README_EN.md) |
 
 ## 项目

@@ -540,3 +540,9 @@ input[type='checkbox'] {
     padding: 10px;
   }
 }
+#baseline-status {
+  color: var(--muted);
+  font-size: .85rem;
+  margin: .45rem 0;
+}
+#baseline-status:empty { display: none; }

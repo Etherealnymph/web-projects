@@ -1,0 +1,42 @@
+.course-dialog {
+  box-sizing: border-box;
+  width: min(42rem, calc(100vw - 2rem));
+  max-height: 85dvh;
+  padding: 0;
+  color: #1a2637;
+  background: #fdfcf9;
+  border: 1px solid #cfd8df;
+  border-radius: 14px;
+  font: 15px/1.55 system-ui, sans-serif;
+}
+.course-dialog::backdrop { background: #0d1a2caa; }
+.course-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0;
+  padding: .8rem 1.1rem;
+  border-bottom: 1px solid #dbe2e7;
+}
+.course-dialog h2 { margin: 0; font: 600 1.1rem/1.4 system-ui, sans-serif; }
+.course-dialog-body { padding: .7rem 1.1rem 1rem; }
+.course-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; }
+.course-dialog :is(button, select) {
+  max-width: 100%;
+  border: 1px solid #c3d0da;
+  border-radius: 7px;
+  background: #fff;
+  color: #243b53;
+  padding: .35rem .65rem;
+  font: inherit;
+}
+.course-dialog :is(button, select):focus-visible { outline: 2px solid #196480; outline-offset: 2px; }
+.course-dialog button { cursor: pointer; }
+.course-dialog button[aria-pressed="true"] { background: #d0efeb; border-color: #35776f; }
+.course-review-list { list-style: none; padding: 0; }
+.course-review-list li { padding: .55rem 0; border-bottom: 1px solid #dbe2e7; }
+.course-review-list li small { margin-left: .65rem; }
+body.course-answer-hidden #stage .slide :is(.ans, .solh, .sol, .cmt, .ansv) { visibility: hidden; }
+body.course-answer-hidden #stage .slide :is(.ans, .solh, .sol, .cmt, .ansv) * { visibility: hidden; }
+@media print { .course-dialog, #course-review, #course-answer { display: none !important; } }

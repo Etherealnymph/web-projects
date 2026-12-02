@@ -28,10 +28,13 @@ pause
 exit /b 1
 
 :sync
-echo [2/6] Synchronizing the redesigned homepage...
-if exist "index\index.html" copy /Y "index\index.html" "index.html" >nul
-if exist "index\*.html" copy /Y "index\*.html" "." >nul
-if exist "index\*.jpg" copy /Y "index\*.jpg" "." >nul
+echo [2/6] Updating the course and PPT catalog...
+python courses\serve.py --build-catalog
+if errorlevel 1 (
+  echo ERROR: Could not generate the course catalog. Check Python and courses\materials.
+  pause
+  exit /b 1
+)
 
 echo [3/6] Saving local changes...
 git add -A

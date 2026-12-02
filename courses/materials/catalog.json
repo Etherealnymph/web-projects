@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "courses": [
+    {
+      "id": "circuits",
+      "title": "电路与 EDA",
+      "description": "从原理图和网表出发，完成分析、测量和实验复跑。",
+      "terms": [],
+      "files": []
+    },
+    {
+      "id": "computing",
+      "title": "数字逻辑与嵌入式",
+      "description": "从逻辑门到时序电路，用开发板面板理解硬件接口。",
+      "terms": [],
+      "files": []
+    },
+    {
+      "id": "english",
+      "title": "技术英语与双语词汇",
+      "description": "结合专业上下文查词、理解缩写并练习回忆。",
+      "terms": [],
+      "files": []
+    },
+    {
+      "id": "math",
+      "title": "数学与数感",
+      "description": "从数感训练到竞赛题，练习估算、推导和证明。",
+      "terms": [],
+      "files": []
+    },
+    {
+      "id": "physics",
+      "title": "物理与自然科学",
+      "description": "通过模型观察电磁场、光、天体演化和生态系统。",
+      "terms": [],
+      "files": []
+    },
+    {
+      "id": "semiconductor",
+      "title": "半导体与模拟集成电路",
+      "description": "把器件物理、模型和模拟电路的设计指标联系起来。",
+      "terms": [],
+      "files": []
+    },
+    {
+      "id": "signals",
+      "title": "信号、测量与控制",
+      "description": "在时域和频域读波形，用实验观察反馈系统。",
+      "terms": [],
+      "files": []
+    }
+  ]
+}

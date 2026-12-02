@@ -39,6 +39,11 @@ function text(value, max, label, optional = false) {
   if (typeof value !== 'string' || value.length > max) fail(`${label}需为不超过 ${max} 字符的文本`);
   return value;
 }
+function experimentReference(value) {
+  if (value == null || value === '') return {};
+  if (typeof value !== 'string' || !/^[a-z0-9-]{1,80}$/i.test(value)) fail('实验快照编号无效');
+  return { experimentId: value };
+}
 function array(value, max, label) {
   if (!Array.isArray(value) || value.length > max) fail(`${label}数量超出限制`);
   return value;
@@ -140,6 +145,7 @@ export function normalizeNote(input) {
     sources,
     observations,
     attachments,
+    ...experimentReference(note.experimentId),
     recall: {
       question: text(note.recall?.question, 1500, '复习问题', true),
       answer: text(note.recall?.answer, 4000, '复习答案', true),
@@ -555,6 +561,7 @@ export function validateHandoff(raw) {
     title: text(input.title, 160, '转交标题'),
     body: text(input.body, LIMITS.body, '转交正文'),
     netlist: text(input.netlist, 50000, '网表', true),
+    ...experimentReference(input.experimentId),
     source: text(input.source, 240, '来源工具'),
     createdAt: timestamp(input.createdAt, '转交'),
   };

@@ -11,7 +11,8 @@ const parts = {
   '/*@STYLES*/': read('styles.css'),
   '/*@CORE*/': read('core.js'),
   '/*@UI*/': read('ui.js'),
-  '/*@MINI*/': read('minigames.js')
+  '/*@MINI*/': read('minigames.js'),
+  '/*@GLOSSARY*/': read('../courses/glossary.js')
 };
 
 let out = shell;
@@ -19,11 +20,11 @@ for (const key of Object.keys(parts)) {
   if (out.indexOf(key) < 0) throw new Error('模板里找不到占位符 ' + key);
   out = out.replace(key, () => parts[key]);
 }
-if (/\/\*@(STYLES|CORE|UI|MINI)\*\//.test(out)) throw new Error('还有占位符没被替换');
+if (/\/\*@(STYLES|CORE|UI|MINI|GLOSSARY)\*\//.test(out)) throw new Error('还有占位符没被替换');
 
 // 粗查：内联后的脚本不能出现 </script>，否则 HTML 会被提前截断
-['core.js', 'ui.js', 'minigames.js'].forEach((f) => {
-  if (read(f).indexOf('</script') >= 0) throw new Error(f + ' 里含有 </script>，无法内联');
+['core.js', 'ui.js', 'minigames.js', '../courses/glossary.js'].forEach((f) => {
+  if (read(f).toLowerCase().includes('</script')) throw new Error(f + ' 里含有 </script>，无法内联');
 });
 
 const target = path.join(dir, '..', 'number-sense-trainer.html');

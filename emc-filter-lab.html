@@ -556,6 +556,7 @@ section[id] { scroll-margin-top: 80px; }
 }
 
 </style>
+<script defer src="courses/glossary.js" data-course="circuits"></script>
 </head>
 <body>
 
@@ -1389,19 +1390,87 @@ function setupCanvas(canvas) {
     canvas.width = Math.max(1, rect.width * dpr);
     canvas.height = Math.max(1, rect.height * dpr);
     const ctx = canvas.getContext('2d');
-    ctx.scale(dpr, dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     return { ctx, w: rect.width, h: rect.height };
 }
+
+const diagrams = new Map();
+const visibleDiagrams = new Set();
+let renderRequest;
+let metricsDirty = false;
+
+const diagramVisibility = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+    for (const entry of entries) {
+        const diagram = diagrams.get(entry.target);
+        if (entry.isIntersecting) visibleDiagrams.add(diagram);
+        else visibleDiagrams.delete(diagram);
+    }
+    scheduleRender();
+}) : null;
+
+const diagramSize = 'ResizeObserver' in window ? new ResizeObserver(entries => {
+    for (const entry of entries) diagrams.get(entry.target).size = null;
+    scheduleRender();
+}) : null;
+
+function observeDiagram(canvas, draw, animated = false) {
+    const diagram = { canvas, draw, animated, dirty: true, size: null };
+    diagrams.set(canvas, diagram);
+    diagramSize?.observe(canvas);
+    if (diagramVisibility) diagramVisibility.observe(canvas);
+    else visibleDiagrams.add(diagram);
+}
+
+function scheduleRender() {
+    if (renderRequest === undefined && !document.hidden && (visibleDiagrams.size || metricsDirty)) {
+        renderRequest = requestAnimationFrame(renderDiagrams);
+    }
+}
+
+function renderDiagrams(now) {
+    renderRequest = undefined;
+    if (document.hidden) return;
+    if (metricsDirty) {
+        metricsDirty = false;
+        updateMetrics();
+    }
+    let animating = false;
+    for (const diagram of visibleDiagrams) {
+        if (!diagram.size) {
+            diagram.size = setupCanvas(diagram.canvas);
+            diagram.dirty = true;
+        }
+        if (diagram.animated || diagram.dirty) {
+            diagram.dirty = false;
+            diagram.draw(diagram.size, now);
+        }
+        animating ||= diagram.animated;
+    }
+    if (animating) scheduleRender();
+}
+
+function invalidateDiagramSizes() {
+    for (const diagram of diagrams.values()) diagram.size = null;
+    scheduleRender();
+}
+
+window.addEventListener('resize', invalidateDiagramSizes);
+document.addEventListener('visibilitychange', () => {
+    if (document.hidden && renderRequest !== undefined) {
+        cancelAnimationFrame(renderRequest);
+        renderRequest = undefined;
+    }
+    scheduleRender();
+});
 
 // ============================================================
 // Hero Canvas - 电路示意动画
 // ============================================================
 function drawHero() {
     const canvas = $('heroCanvas');
-    const { ctx, w, h } = setupCanvas(canvas);
     let t = 0;
     
-    function frame() {
+    function frame({ ctx, w, h }) {
         ctx.clearRect(0, 0, w, h);
         
         // 背景网格
@@ -1494,9 +1563,8 @@ function drawHero() {
         ctx.fillText('PE', w - 25, h - 15);
         
         t += 0.05;
-        requestAnimationFrame(frame);
     }
-    frame();
+    observeDiagram(canvas, frame, true);
 }
 
 // ============================================================
@@ -1504,10 +1572,9 @@ function drawHero() {
 // ============================================================
 function drawDMSignal() {
     const canvas = $('dmSignalCanvas');
-    const { ctx, w, h } = setupCanvas(canvas);
     let t = 0;
     
-    function frame() {
+    function frame({ ctx, w, h }) {
         ctx.clearRect(0, 0, w, h);
         
         // 两根导线
@@ -1573,9 +1640,8 @@ function drawDMSignal() {
         ctx.fillText('← I', w - 30, yN + 15);
         
         t += 1.5;
-        requestAnimationFrame(frame);
     }
-    frame();
+    observeDiagram(canvas, frame, true);
 }
 
 // ============================================================
@@ -1583,10 +1649,9 @@ function drawDMSignal() {
 // ============================================================
 function drawCMSignal() {
     const canvas = $('cmSignalCanvas');
-    const { ctx, w, h } = setupCanvas(canvas);
     let t = 0;
     
-    function frame() {
+    function frame({ ctx, w, h }) {
         ctx.clearRect(0, 0, w, h);
         
         const yL = h * 0.3;
@@ -1667,9 +1732,8 @@ function drawCMSignal() {
         ctx.fillText('PE', 5, yPE - 5);
         
         t += 1.5;
-        requestAnimationFrame(frame);
     }
-    frame();
+    observeDiagram(canvas, frame, true);
 }
 
 // ============================================================
@@ -1679,10 +1743,9 @@ let decompMode = 'pureDm';
 
 function drawDecomp() {
     const canvas = $('decompCanvas');
-    const { ctx, w, h } = setupCanvas(canvas);
     let t = 0;
     
-    function frame() {
+    function frame({ ctx, w, h }) {
         ctx.clearRect(0, 0, w, h);
         
         const padding = 30;
@@ -1785,9 +1848,8 @@ function drawDecomp() {
         });
         
         t += 1.2;
-        requestAnimationFrame(frame);
     }
-    frame();
+    observeDiagram(canvas, frame, true);
 }
 
  $('decompPreset1').onclick = () => {
@@ -1811,7 +1873,6 @@ function drawDecomp() {
 // ============================================================
 function drawDMNoise() {
     const canvas = $('dmNoiseCanvas');
-    const { ctx, w, h } = setupCanvas(canvas);
     let t = 0;
     const particles = [];
     
@@ -1819,7 +1880,7 @@ function drawDMNoise() {
         particles.push({ progress: i / 8 });
     }
     
-    function frame() {
+    function frame({ ctx, w, h }) {
         ctx.clearRect(0, 0, w, h);
         
         const yL = h * 0.3;
@@ -1906,21 +1967,19 @@ function drawDMNoise() {
         ctx.setLineDash([]);
         
         t += 0.05;
-        requestAnimationFrame(frame);
     }
-    frame();
+    observeDiagram(canvas, frame, true);
 }
 
 function drawCMNoise() {
     const canvas = $('cmNoiseCanvas');
-    const { ctx, w, h } = setupCanvas(canvas);
     const particles = [];
     
     for (let i = 0; i < 10; i++) {
         particles.push({ progress: i / 10, line: i % 2 === 0 ? 'L' : 'N' });
     }
     
-    function frame() {
+    function frame({ ctx, w, h }) {
         ctx.clearRect(0, 0, w, h);
         
         const yL = h * 0.25;
@@ -2018,9 +2077,8 @@ function drawCMNoise() {
         ctx.fillStyle = 'rgba(245, 240, 232, 0.5)';
         ctx.fillText('PE / GND', xLoad - 20, yPE + 15);
         
-        requestAnimationFrame(frame);
     }
-    frame();
+    observeDiagram(canvas, frame, true);
 }
 
 // ============================================================
@@ -2028,9 +2086,8 @@ function drawCMNoise() {
 // ============================================================
 function drawSpectrum() {
     const canvas = $('spectrumCanvas');
-    const { ctx, w, h } = setupCanvas(canvas);
     
-    function frame() {
+    function frame({ ctx, w, h }) {
         ctx.clearRect(0, 0, w, h);
         
         const padding = 40;
@@ -2141,11 +2198,7 @@ function drawSpectrum() {
         ctx.fillText('CM', padding + plotW - 30, padding + 15);
     }
     
-    frame();
-    window.addEventListener('resize', () => {
-        setupCanvas(canvas);
-        frame();
-    });
+    observeDiagram(canvas, frame);
 }
 
 // ============================================================
@@ -2153,9 +2206,8 @@ function drawSpectrum() {
 // ============================================================
 function drawXCapVisual() {
     const canvas = $('xCapVisual');
-    const { ctx, w, h } = setupCanvas(canvas);
     
-    function frame() {
+    function frame({ ctx, w, h }) {
         ctx.clearRect(0, 0, w, h);
         
         const cx = w / 2;
@@ -2222,16 +2274,14 @@ function drawXCapVisual() {
             ctx.fill();
         }
         
-        requestAnimationFrame(frame);
     }
-    frame();
+    observeDiagram(canvas, frame, true);
 }
 
 function drawYCapVisual() {
     const canvas = $('yCapVisual');
-    const { ctx, w, h } = setupCanvas(canvas);
     
-    function frame() {
+    function frame({ ctx, w, h }) {
         ctx.clearRect(0, 0, w, h);
         
         const cx = w / 2;
@@ -2339,16 +2389,14 @@ function drawYCapVisual() {
             ctx.fill();
         }
         
-        requestAnimationFrame(frame);
     }
-    frame();
+    observeDiagram(canvas, frame, true);
 }
 
 function drawCMChokeVisual() {
     const canvas = $('cmChokeVisual');
-    const { ctx, w, h } = setupCanvas(canvas);
     
-    function frame() {
+    function frame({ ctx, w, h }) {
         ctx.clearRect(0, 0, w, h);
         
         const cx = w / 2;
@@ -2446,16 +2494,14 @@ function drawCMChokeVisual() {
         ctx.fillText('L', 5, cy - 22);
         ctx.fillText('N', 5, cy + 32);
         
-        requestAnimationFrame(frame);
     }
-    frame();
+    observeDiagram(canvas, frame, true);
 }
 
 function drawDMChokeVisual() {
     const canvas = $('dmChokeVisual');
-    const { ctx, w, h } = setupCanvas(canvas);
     
-    function frame() {
+    function frame({ ctx, w, h }) {
         ctx.clearRect(0, 0, w, h);
         
         const cx = w / 2;
@@ -2515,9 +2561,8 @@ function drawDMChokeVisual() {
         ctx.font = '9px JetBrains Mono';
         ctx.fillText('L', 5, cy + 3);
         
-        requestAnimationFrame(frame);
     }
-    frame();
+    observeDiagram(canvas, frame, true);
 }
 
 // ============================================================
@@ -2535,10 +2580,11 @@ const sim = {
     cmInd: 10.0, // mH
     dmInd: 100, // μH
     load: 50, // Ω
-    // 时间
-    t: 0,
     particles: []
 };
+const simClock = $('simTimer');
+const simStart = performance.now();
+const simulationTime = now => (now - simStart) * 0.06;
 
 // 初始化电路图粒子
 for (let i = 0; i < 30; i++) {
@@ -2580,9 +2626,8 @@ function cutoffFreq(L, C) {
 // 绘制电路图
 function drawCircuit() {
     const canvas = $('circuitCanvas');
-    const { ctx, w, h } = setupCanvas(canvas);
     
-    function frame() {
+    function frame({ ctx, w, h }, now) {
         ctx.clearRect(0, 0, w, h);
         
         // 背景网格
@@ -2651,7 +2696,7 @@ function drawCircuit() {
         ctx.lineWidth = 1.5;
         ctx.beginPath();
         for (let i = -12; i <= 12; i++) {
-            const y = yL + 60 + Math.sin(i * 0.6 + sim.t * 0.1) * 6;
+            const y = yL + 60 + Math.sin(i * 0.6 + simulationTime(now) * 0.1) * 6;
             if (i === -12) ctx.moveTo(xSrc - 15 + i, y);
             else ctx.lineTo(xSrc - 15 + i, y);
         }
@@ -2971,10 +3016,8 @@ function drawCircuit() {
             ctx.shadowBlur = 0;
         });
         
-        sim.t += 1;
-        requestAnimationFrame(frame);
     }
-    frame();
+    observeDiagram(canvas, frame, true);
 }
 
 // ============================================================
@@ -2984,8 +3027,7 @@ function drawWaves() {
     const inputCanvas = $('inputWaveCanvas');
     const outputCanvas = $('outputWaveCanvas');
     
-    function drawWave(canvas, isOutput) {
-        const { ctx, w, h } = setupCanvas(canvas);
+    function drawWave({ ctx, w, h }, isOutput) {
         ctx.clearRect(0, 0, w, h);
         
         // 中线
@@ -3079,16 +3121,14 @@ function drawWaves() {
         }
     }
     
-    drawWave(inputCanvas, false);
-    drawWave(outputCanvas, true);
+    observeDiagram(inputCanvas, size => drawWave(size, false));
+    observeDiagram(outputCanvas, size => drawWave(size, true));
 }
 
 // ============================================================
 // Bode图
 // ============================================================
-function drawBode() {
-    const canvas = $('bodeCanvas');
-    const { ctx, w, h } = setupCanvas(canvas);
+function drawBode({ ctx, w, h }) {
     ctx.clearRect(0, 0, w, h);
     
     const padding = 40;
@@ -3244,20 +3284,19 @@ function updateMetrics() {
     $('checkAtt').textContent = minAtt >= 40 ? 'PASS' : 'FAIL';
     $('checkAtt').className = 'font-mono ' + (minAtt >= 40 ? 'text-cm' : 'text-noise');
     
-    // 计时器
-    $('simTimer').textContent = `T = ${(sim.t * 0.01).toFixed(2)} ms`;
 }
 
-// ============================================================
-// 仿真主循环
-// ============================================================
-function simulationLoop() {
-    updateMetrics();
-    drawWaves();
-    drawBode();
+function simulationChanged() {
+    metricsDirty = true;
+    for (const diagram of diagrams.values()) {
+        if (!diagram.animated) diagram.dirty = true;
+    }
+    scheduleRender();
 }
 
-setInterval(simulationLoop, 100);
+setInterval(() => {
+    if (!document.hidden) simClock.textContent = `T = ${(simulationTime(performance.now()) * 0.01).toFixed(2)} ms`;
+}, 100);
 
 // ============================================================
 // 参数绑定
@@ -3268,6 +3307,7 @@ function bindSlider(id, prop, formatter, scale = 1) {
     el.addEventListener('input', () => {
         sim[prop] = parseFloat(el.value) * scale;
         if (valEl) valEl.textContent = formatter(parseFloat(el.value));
+        simulationChanged();
     });
 }
 
@@ -3311,6 +3351,7 @@ function applyPreset(name) {
             valEl.textContent = formatters[k](p[k]);
         }
     });
+    simulationChanged();
     showToast(`已加载预设: ${name === 'light' ? '轻载' : name === 'standard' ? '标准' : '恶劣环境'}`);
 }
 
@@ -3334,6 +3375,7 @@ function applyPreset(name) {
     sim.powerAmp = 220;
     $('powerAmp').value = 220;
     $('powerAmpVal').textContent = '220 V';
+    simulationChanged();
     showToast('参数已重置');
 };
 
@@ -3353,27 +3395,10 @@ window.addEventListener('load', () => {
     drawCMChokeVisual();
     drawDMChokeVisual();
     drawCircuit();
-    simulationLoop();
-});
-
-window.addEventListener('resize', () => {
-    // 重新初始化所有canvas
-    setTimeout(() => {
-        drawHero();
-        drawDMSignal();
-        drawCMSignal();
-        drawDecomp();
-        drawDMNoise();
-        drawCMNoise();
-        drawSpectrum();
-        drawXCapVisual();
-        drawYCapVisual();
-        drawCMChokeVisual();
-        drawDMChokeVisual();
-        drawCircuit();
-        drawBode();
-        drawWaves();
-    }, 100);
+    drawWaves();
+    observeDiagram($('bodeCanvas'), drawBode);
+    simulationChanged();
+    document.fonts?.ready.then(invalidateDiagramSizes);
 });
 
 </script>

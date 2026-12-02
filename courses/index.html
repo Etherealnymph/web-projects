@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>课程中心 · 观澜</title>
+  <link rel="stylesheet" href="courses.css">
+  <script defer src="glossary.js"></script>
+  <script defer src="progress.js"></script>
+  <script defer src="workspace.js"></script>
+  <script defer src="hub.js"></script>
+</head>
+<body>
+  <header class="course-header"><nav class="course-shell"><a href="../index.html">观澜首页</a><a href="index.html" aria-current="page">课程中心</a><a href="#all-terms">专业词汇</a></nav></header>
+  <main class="course-shell">
+    <header class="course-hero">
+      <h1>课程中心</h1>
+      <p>按学科进入实验、题库与训练。课件、专业词汇和最近的学习进度集中在这里。</p>
+    </header>
+    <section class="course-block">
+      <h2>课程分区</h2>
+      <ul class="course-cards" id="course-sections">
+        <li><a href="math/index.html">数学与数感</a></li>
+        <li><a href="circuits/index.html">电路与 EDA</a></li>
+        <li><a href="semiconductor/index.html">半导体与模拟集成电路</a></li>
+        <li><a href="signals/index.html">信号、测量与控制</a></li>
+        <li><a href="physics/index.html">物理与自然科学</a></li>
+        <li><a href="computing/index.html">数字逻辑与嵌入式</a></li>
+        <li><a href="english/index.html">技术英语与双语词汇</a></li>
+      </ul>
+      <div id="course-management" hidden>
+        <details>
+          <summary>新建课程</summary>
+          <form class="course-form" id="new-course">
+            <label>课程名称 <input name="title" required maxlength="100"></label>
+            <label>课程编号 <input name="id" required pattern="[a-z][a-z0-9\-]{0,47}" maxlength="48" placeholder="analog-design">
+              <small>用小写英文字母开头，课程编号也是本地文件夹名。</small></label>
+            <label>课程简介 <textarea name="description" maxlength="600" rows="2"></textarea></label>
+            <label>专业词汇 <textarea name="terms" rows="4" placeholder="中文术语 | 英文或缩写 | 解释"></textarea>
+              <small>每行一条，可在课程页补充。</small></label>
+            <button type="submit">创建课程与 PPT 文件夹</button>
+          </form>
+        </details>
+      </div>
+      <p id="material-status" role="status"></p>
+      <p data-local-help hidden>本机课程管理使用 <code>python courses/serve.py</code> 启动。</p>
+    </section>
+    <div class="course-block course-columns">
+      <section data-course-workspace aria-label="学习进度和备份"></section>
+      <section><h2>今天该复习</h2><p id="today-count"></p><ul class="course-links" id="today-review"></ul></section>
+    </div>
+    <section class="course-block" id="all-terms"><h2>专业词汇查询表</h2><div id="glossary"></div></section>
+  </main>
+</body>
+</html>

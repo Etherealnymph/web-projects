@@ -1,0 +1,2456 @@
+window.PORTAL_DATA = [
+  {
+    "id": "workbench",
+    "title": "芯片工作台",
+    "subtitle": "从设计到验证",
+    "desc": "交互式工作台：电路仿真、模拟拓扑、札记、逻辑门与微型世界。",
+    "accent": "#6366f1",
+    "icon": "∿",
+    "total": 4,
+    "sub_categories": [
+      {
+        "tag": "交互工作台",
+        "count": 4,
+        "preview": [
+          {
+            "title": "硅间札记",
+            "icon": "笺"
+          },
+          {
+            "title": "硅海图谱",
+            "icon": "⌬"
+          },
+          {
+            "title": "观澜电路",
+            "icon": "∿"
+          },
+          {
+            "title": "逻辑织机",
+            "icon": "⊞"
+          }
+        ]
+      }
+    ],
+    "cards": [
+      {
+        "title": "硅间札记",
+        "icon": "笺",
+        "tag": "交互工作台",
+        "desc": "把实验结果、设计失误与论文想法串联起来，用双链、对照和回忆卡积累可复用经验。",
+        "entries": [
+          {
+            "href": "silicon-notes/",
+            "target": "",
+            "rel": "",
+            "span": "silicon-notes/",
+            "label": "进入 →"
+          }
+        ],
+        "search": "硅间札记 笔记 知识 图谱 论文 Markdown 回顾",
+        "section": "workbench",
+        "sectionTitle": "芯片工作台"
+      },
+      {
+        "title": "硅海图谱",
+        "icon": "⌬",
+        "tag": "交互工作台",
+        "desc": "浏览 OSC、基准源与 PLL 拓扑，比较设计计算，导出网表并接入自己的工艺配置。",
+        "entries": [
+          {
+            "href": "analog-atlas/",
+            "target": "",
+            "rel": "",
+            "span": "analog-atlas/",
+            "label": "进入 →"
+          }
+        ],
+        "search": "硅海图谱 TSMC 180 nm RF PLL oscillator bandgap 拓扑",
+        "section": "workbench",
+        "sectionTitle": "芯片工作台"
+      },
+      {
+        "title": "观澜电路",
+        "icon": "∿",
+        "tag": "交互工作台",
+        "desc": "用真实 ngspice 运行 30 个案例，导入网表、模型和符号，观察波形与参数变化。",
+        "entries": [
+          {
+            "href": "circuit-lab/",
+            "target": "",
+            "rel": "",
+            "span": "circuit-lab/",
+            "label": "进入 →"
+          }
+        ],
+        "search": "观澜电路 SPICE 仿真 电路 symbol asy netlist ngspice",
+        "section": "workbench",
+        "sectionTitle": "芯片工作台"
+      },
+      {
+        "title": "逻辑织机",
+        "icon": "⊞",
+        "tag": "交互工作台",
+        "desc": "从基本门一路搭到 CPU，让自己接出的电路执行程序，把验证过的模块保存复用。",
+        "entries": [
+          {
+            "href": "logic-loom/",
+            "target": "",
+            "rel": "",
+            "span": "logic-loom/",
+            "label": "进入 →"
+          }
+        ],
+        "search": "逻辑织机 数字 芯片 游戏 CPU ALU gates Turing",
+        "section": "workbench",
+        "sectionTitle": "芯片工作台"
+      }
+    ]
+  },
+  {
+    "id": "personal-projects",
+    "title": "个人项目",
+    "subtitle": "私人空间",
+    "desc": "个人站点、札记与私人空间，记录与沉淀。",
+    "accent": "#ec4899",
+    "icon": "体",
+    "total": 2,
+    "sub_categories": [
+      {
+        "tag": "私人站点",
+        "count": 1,
+        "preview": [
+          {
+            "title": "体悟集 · 私人空间",
+            "icon": "体"
+          }
+        ]
+      },
+      {
+        "tag": "交互工作台",
+        "count": 1,
+        "preview": [
+          {
+            "title": "硅间札记",
+            "icon": "笺"
+          }
+        ]
+      }
+    ],
+    "cards": [
+      {
+        "title": "体悟集 · 私人空间",
+        "icon": "体",
+        "tag": "私人站点",
+        "desc": "推荐 / 日记 / 诗歌 / 文案 / 评论，邀请码注册、超管后台、图文音视频与 Markdown 书写。",
+        "entries": [
+          {
+            "href": "insight-space/index.html",
+            "target": "",
+            "rel": "",
+            "span": "insight-space/",
+            "label": "进入体悟集 →"
+          }
+        ],
+        "search": "体悟集 insight 私人 日记 诗歌 文案 评论 邀请码 超管 后台 Markdown",
+        "section": "personal-projects",
+        "sectionTitle": "个人项目"
+      },
+      {
+        "title": "硅间札记",
+        "icon": "笺",
+        "tag": "交互工作台",
+        "desc": "把实验结果、设计失误与论文想法串联起来，用双链、对照和回忆卡积累可复用经验。",
+        "entries": [
+          {
+            "href": "silicon-notes/",
+            "target": "",
+            "rel": "",
+            "span": "silicon-notes/",
+            "label": "进入 →"
+          }
+        ],
+        "search": "硅间札记 笔记 知识 图谱 论文 Markdown 回顾",
+        "section": "personal-projects",
+        "sectionTitle": "个人项目"
+      }
+    ]
+  },
+  {
+    "id": "learning-quiz",
+    "title": "学习题库",
+    "subtitle": "竞赛与复习",
+    "desc": "大学生数学竞赛、半导体物理与器件等学习题库。",
+    "accent": "#f97316",
+    "icon": "∑",
+    "total": 2,
+    "sub_categories": [
+      {
+        "tag": "竞赛复习",
+        "count": 1,
+        "preview": [
+          {
+            "title": "大学生数学竞赛",
+            "icon": "∑"
+          }
+        ]
+      },
+      {
+        "tag": "课程复习",
+        "count": 1,
+        "preview": [
+          {
+            "title": "半导体物理与器件",
+            "icon": "μ"
+          }
+        ]
+      }
+    ],
+    "cards": [
+      {
+        "title": "课程中心",
+        "icon": "课",
+        "tag": "课程复习",
+        "desc": "按学科查找专业词汇、课程课件、实验和题库。从上次进度继续学习。",
+        "entries": [{ "href": "courses/index.html", "span": "课程中心" }],
+        "search": "课程中心 分区 题库 错题 PPT 课件 术语 词汇 学习进度",
+        "section": "learning-quiz"
+      },
+      {
+        "title": "大学生数学竞赛",
+        "icon": "∑",
+        "tag": "竞赛复习",
+        "desc": "按专题浏览 208 道竞赛题，支持公式渲染、完整解答、评注和一题一屏放映。",
+        "entries": [
+          {
+            "href": "math-competition/web/",
+            "target": "",
+            "rel": "",
+            "span": "math-competition/web/",
+            "label": "开始复习 →"
+          }
+        ],
+        "search": "大学生数学竞赛 数学 竞赛 题目 解答 复习",
+        "section": "learning-quiz",
+        "sectionTitle": "学习题库"
+      },
+      {
+        "title": "半导体物理与器件",
+        "icon": "μ",
+        "tag": "课程复习",
+        "desc": "汇总半导体物理、PN 结、MOSFET 与器件分析题，提供公式渲染、完整解答和知识点复习。",
+        "entries": [
+          {
+            "href": "semiconductor-devices/",
+            "target": "",
+            "rel": "",
+            "span": "semiconductor-devices/",
+            "label": "开始复习 →"
+          }
+        ],
+        "search": "半导体物理 器件 期末复习 PN 结 MOSFET 晶体管 题目 解答",
+        "section": "learning-quiz",
+        "sectionTitle": "学习题库"
+      }
+    ]
+  },
+  {
+    "id": "checkin",
+    "title": "每日签到",
+    "subtitle": "额度与积分",
+    "desc": "API 中转站与社区的每日签到入口。",
+    "accent": "#10b981",
+    "icon": "✓",
+    "total": 5,
+    "sub_categories": [
+      {
+        "tag": "签到",
+        "count": 5,
+        "preview": [
+          {
+            "title": "99code 签到",
+            "icon": "✓"
+          },
+          {
+            "title": "帮帮程序员签到",
+            "icon": "帮"
+          },
+          {
+            "title": "Agent Router 签到",
+            "icon": "⇄"
+          },
+          {
+            "title": "NewAPI 签到",
+            "icon": "🔗"
+          }
+        ]
+      }
+    ],
+    "cards": [
+      {
+        "title": "99code 签到",
+        "icon": "✓",
+        "tag": "签到",
+        "desc": "API 中转站控制台，登录后进入仪表盘完成每日签到。",
+        "entries": [
+          {
+            "href": "https://gpt.api456.me/dashboarda/",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "span": "gpt.api456.me/dashboarda",
+            "label": "去签到 →"
+          }
+        ],
+        "search": "99code 签到 API 中转 控制台 gpt.api456.me",
+        "section": "checkin",
+        "sectionTitle": "每日签到"
+      },
+      {
+        "title": "帮帮程序员签到",
+        "icon": "帮",
+        "tag": "签到",
+        "desc": "进入控制台个人中心，完成每日签到领取额度。",
+        "entries": [
+          {
+            "href": "https://helpcoder.cc/console/personal",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "span": "helpcoder.cc/console/personal",
+            "label": "去签到 →"
+          }
+        ],
+        "search": "帮帮程序员 helpcoder 签到 控制台 个人中心",
+        "section": "checkin",
+        "sectionTitle": "每日签到"
+      },
+      {
+        "title": "Agent Router 签到",
+        "icon": "⇄",
+        "tag": "签到",
+        "desc": "Agent Router 控制台入口，登录后完成每日签到。",
+        "entries": [
+          {
+            "href": "https://ps.air-outer.com/",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "span": "ps.air-outer.com",
+            "label": "去签到 →"
+          }
+        ],
+        "search": "Agent Router agentrouter 签到 控制台 ps.air-outer.com",
+        "section": "checkin",
+        "sectionTitle": "每日签到"
+      },
+      {
+        "title": "NewAPI 签到",
+        "icon": "🔗",
+        "tag": "签到",
+        "desc": "NewAPI 控制台个人资料页，登录后完成每日签到领取额度。",
+        "entries": [
+          {
+            "href": "https://sunapi.5201201314.top/profile",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "span": "sunapi.5201201314.top/profile",
+            "label": "去签到 →"
+          }
+        ],
+        "search": "NewAPI sunapi 5201201314 签到 profile 额度",
+        "section": "checkin",
+        "sectionTitle": "每日签到"
+      },
+      {
+        "title": "蓝色大肥鱼 · 作品页",
+        "icon": "鱼",
+        "tag": "签到",
+        "desc": "「蓝色大肥鱼」AI 娘二创开放档案（非官方同人整理），收录大量 Q 版 AI 娘同人图与表情包。",
+        "entries": [
+          {
+            "href": "https://xn--pssy23gqgbz2d718b.com/works/deepseek202610220002.html",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "span": "蓝色大肥鱼.com/works",
+            "label": "去看作品 →"
+          }
+        ],
+        "search": "蓝色大肥鱼 大肥鱼 AI娘 AI 二创 表情包 同人 作品 签到",
+        "section": "checkin",
+        "sectionTitle": "每日签到"
+      }
+    ]
+  },
+  {
+    "id": "forum",
+    "title": "论坛社区",
+    "subtitle": "交流与笔记",
+    "desc": "电子工程论坛、模拟 IC 留言板与课程笔记知识库。",
+    "accent": "#f59e0b",
+    "icon": "▣",
+    "total": 6,
+    "sub_categories": [
+      {
+        "tag": "论坛",
+        "count": 2,
+        "preview": [
+          {
+            "title": "EETOP 论坛",
+            "icon": "💬"
+          },
+          {
+            "title": "21ic 论坛",
+            "icon": "💬"
+          }
+        ]
+      },
+      {
+        "tag": "留言板",
+        "count": 1,
+        "preview": [
+          {
+            "title": "Analog-Life 留言板",
+            "icon": "A"
+          }
+        ]
+      },
+      {
+        "tag": "课程笔记",
+        "count": 1,
+        "preview": [
+          {
+            "title": "LOSS 学研札记",
+            "icon": "笔"
+          }
+        ]
+      },
+      {
+        "tag": "站点",
+        "count": 1,
+        "preview": [
+          {
+            "title": "rt2innocence",
+            "icon": "R"
+          }
+        ]
+      },
+      {
+        "tag": "外部资源",
+        "count": 1,
+        "preview": [
+          {
+            "title": "icdesign1.com",
+            "icon": "IC"
+          }
+        ]
+      }
+    ],
+    "cards": [
+      {
+        "title": "EETOP 论坛",
+        "icon": "💬",
+        "tag": "论坛",
+        "desc": "电子工程师技术交流论坛，含半导体、模拟电路、IC 设计等版块，可每日签到领积分。",
+        "entries": [
+          {
+            "href": "https://bbs.eetop.cn/",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "span": "bbs.eetop.cn",
+            "label": "进入论坛 →"
+          }
+        ],
+        "search": "EEWorld eetop 论坛 电子工程 入口 bbs.eetop.cn",
+        "section": "forum",
+        "sectionTitle": "论坛社区"
+      },
+      {
+        "title": "21ic 论坛",
+        "icon": "💬",
+        "tag": "论坛",
+        "desc": "21ic 中国电子网论坛，技术交流、资料分享与每日签到社区。",
+        "entries": [
+          {
+            "href": "https://bbs.21ic.com/",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "span": "bbs.21ic.com",
+            "label": "进入论坛 →"
+          }
+        ],
+        "search": "21ic 论坛 电子工程 入口 bbs.21ic.com",
+        "section": "forum",
+        "sectionTitle": "论坛社区"
+      },
+      {
+        "title": "Analog-Life 留言板",
+        "icon": "A",
+        "tag": "留言板",
+        "desc": "模拟 IC 设计博客 Analog-Life 的留言板，可向博主提问交流（Cadence/EDA、射频 IC、运放 等教程）。",
+        "entries": [
+          {
+            "href": "https://www.analog-life.com/message/",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "span": "analog-life.com/message",
+            "label": "去留言 →"
+          }
+        ],
+        "search": "Analog-Life 模拟 IC 设计 博客 留言板 提问 交流 EDA Cadence 射频 运放 analog-life.com",
+        "section": "forum",
+        "sectionTitle": "论坛社区"
+      },
+      {
+        "title": "LOSS 学研札记",
+        "icon": "笔",
+        "tag": "课程笔记",
+        "desc": "模电（OTA/运放/噪声/CMRR）、微电子器件物理、电路分析、量子力学 的课程笔记知识库。",
+        "entries": [
+          {
+            "href": "https://lossnotes.cc/CourseNotes/",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "span": "lossnotes.cc/CourseNotes",
+            "label": "去看笔记 →"
+          }
+        ],
+        "search": "LOSS Notebook 学研札记 课程笔记 模电 微电子器件 电路分析 量子力学 MkDocs lossnotes",
+        "section": "forum",
+        "sectionTitle": "论坛社区"
+      },
+      {
+        "title": "rt2innocence",
+        "icon": "R",
+        "tag": "站点",
+        "desc": "个人站点入口，收录在论坛社区分区便于随时访问。",
+        "entries": [
+          {
+            "href": "https://rt2innocence.net/",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "span": "rt2innocence.net",
+            "label": "访问 →"
+          }
+        ],
+        "search": "rt2innocence innocence 个人站点 博客 社区 入口",
+        "section": "forum",
+        "sectionTitle": "论坛社区"
+      },
+      {
+        "title": "icdesign1.com",
+        "icon": "IC",
+        "tag": "外部资源",
+        "desc": "集成电路设计相关网站入口，收录在电子设计项目中便于快速访问。",
+        "entries": [
+          {
+            "href": "https://icdesign1.com/",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "span": "icdesign1.com",
+            "label": "访问网站 →"
+          }
+        ],
+        "search": "icdesign1.com IC 设计 模拟集成电路 电子设计 外部资源",
+        "section": "forum",
+        "sectionTitle": "论坛社区"
+      }
+    ]
+  },
+  {
+    "id": "projects",
+    "title": "本地项目",
+    "subtitle": "实验与工具",
+    "desc": "本地部署的实验工具、游戏、训练场与外部资源。",
+    "accent": "#ec4899",
+    "icon": "◈",
+    "total": 29,
+    "sub_categories": [
+      {
+        "tag": "芯片设计",
+        "count": 1,
+        "preview": [
+          {
+            "title": "GM/ID Studio",
+            "icon": "gm"
+          }
+        ]
+      },
+      {
+        "tag": "3D 游戏",
+        "count": 1,
+        "preview": [
+          {
+            "title": "霓虹疾驰 · NEON RUSH",
+            "icon": "◇"
+          }
+        ]
+      },
+      {
+        "tag": "3D 沙盒",
+        "count": 1,
+        "preview": [
+          {
+            "title": "迷你世界 · 像素宇宙",
+            "icon": "▦"
+          }
+        ]
+      },
+      {
+        "tag": "应用工具",
+        "count": 4,
+        "preview": [
+          {
+            "title": "股市训练场",
+            "icon": "↗"
+          },
+          {
+            "title": "双语专业词典",
+            "icon": "字"
+          },
+          {
+            "title": "AI 工具大全",
+            "icon": "AI"
+          },
+          {
+            "title": "作业页面集合",
+            "icon": "⌘"
+          }
+        ]
+      },
+      {
+        "tag": "实验工具",
+        "count": 10,
+        "preview": [
+          {
+            "title": "傅里叶轮廓实验室",
+            "icon": "∿"
+          },
+          {
+            "title": "控制算法可视化实验室",
+            "icon": "⌁"
+          },
+          {
+            "title": "半导体器件虚拟实验室",
+            "icon": "◈"
+          },
+          {
+            "title": "光的散射实验室",
+            "icon": "☼"
+          }
+        ]
+      },
+      {
+        "tag": "学习训练",
+        "count": 4,
+        "preview": [
+          {
+            "title": "词汇选择题刷题",
+            "icon": "Aa"
+          },
+          {
+            "title": "数感训练场",
+            "icon": "#"
+          },
+          {
+            "title": "宇宙历史",
+            "icon": "✦"
+          },
+          {
+            "title": "生态系统模拟器",
+            "icon": "♧"
+          }
+        ]
+      },
+      {
+        "tag": "声音工作台",
+        "count": 1,
+        "preview": [
+          {
+            "title": "潮汐声景",
+            "icon": "≋"
+          }
+        ]
+      },
+      {
+        "tag": "生活指南",
+        "count": 1,
+        "preview": [
+          {
+            "title": "高性价比人生指南",
+            "icon": "✓"
+          }
+        ]
+      },
+      {
+        "tag": "游戏娱乐",
+        "count": 5,
+        "preview": [
+          {
+            "title": "场海 · Field Drift",
+            "icon": "⚡"
+          },
+          {
+            "title": "怒海争锋",
+            "icon": "⚓"
+          },
+          {
+            "title": "铁血战线",
+            "icon": "⚔"
+          },
+          {
+            "title": "幸运老虎机",
+            "icon": "7"
+          }
+        ]
+      },
+      {
+        "tag": "私人站点",
+        "count": 1,
+        "preview": [
+          {
+            "title": "体悟集 · 私人空间",
+            "icon": "体"
+          }
+        ]
+      }
+    ],
+    "cards": [
+      {
+        "title": "数字滤波实验室",
+        "icon": "∿",
+        "tag": "实验工具",
+        "desc": "使用模拟信号或麦克风，实时对比 IIR、FIR 滤波前后的波形、频谱和幅频响应。",
+        "entries": [
+          {
+            "href": "digital-filter-lab/",
+            "target": "",
+            "rel": "",
+            "span": "digital-filter-lab/",
+            "label": "打开实验室 →"
+          }
+        ],
+        "search": "数字滤波 DSP IIR FIR FFT 白噪声 粉红噪声 1/f 麦克风 音频",
+        "section": "projects",
+        "sectionTitle": "本地项目"
+      },
+      {
+        "title": "GM/ID Studio",
+        "icon": "gm",
+        "tag": "芯片设计",
+        "desc": "基于 TSMC 0.18 µm RF 模型的交互式 gm/Id 设计工作台，探索晶体管工作点与本征增益。",
+        "entries": [
+          {
+            "href": "gm-id-studio/dist/GM-ID-Studio.html",
+            "target": "",
+            "rel": "",
+            "span": "gm-id-studio/dist/GM-ID-Studio.html",
+            "label": "打开工作台 →"
+          }
+        ],
+        "search": "GM ID Studio gm/Id 模拟集成电路 晶体管 设计工作台 TSMC RF",
+        "section": "projects",
+        "sectionTitle": "本地项目"
+      },
+      {
+        "title": "霓虹疾驰 · NEON RUSH",
+        "icon": "◇",
+        "tag": "3D 游戏",
+        "desc": "霓虹风格 3D 跑酷游戏，支持键盘操作和本地 Three.js 资源。",
+        "entries": [
+          {
+            "href": "neon-rush-3d.html",
+            "target": "",
+            "rel": "",
+            "span": "neon-rush-3d.html",
+            "label": "开始游戏 →"
+          }
+        ],
+        "search": "霓虹疾驰 neon rush 3D 跑酷 游戏",
+        "section": "projects",
+        "sectionTitle": "本地项目"
+      },
+      {
+        "title": "迷你世界 · 像素宇宙",
+        "icon": "▦",
+        "tag": "3D 沙盒",
+        "desc": "可探索、建造和战斗的浏览器 3D 方块世界，支持多个示例场景与载具。",
+        "entries": [
+          {
+            "href": "mini-world/index.html",
+            "target": "",
+            "rel": "",
+            "span": "mini-world/index.html",
+            "label": "进入世界 →"
+          }
+        ],
+        "search": "迷你世界 MiniWorld 像素宇宙 3D 沙盒 建造 战斗",
+        "section": "projects",
+        "sectionTitle": "本地项目"
+      },
+      {
+        "title": "股市训练场",
+        "icon": "↗",
+        "tag": "应用工具",
+        "desc": "模拟股票投资终端，包含行情、自选股、模拟下单、持仓、交易记录和日常支出管理。",
+        "entries": [
+          {
+            "href": "stock-trading-simulator/stock-trading-simulator.html",
+            "target": "",
+            "rel": "",
+            "span": "stock-trading-simulator/stock-trading-simulator.html",
+            "label": "进入 →"
+          }
+        ],
+        "search": "股票训练场 模拟投资 股票 行情 交易 财务",
+        "section": "projects",
+        "sectionTitle": "本地项目"
+      },
+      {
+        "title": "双语专业词典",
+        "icon": "字",
+        "tag": "应用工具",
+        "desc": "面向电子、电气和计算机相关词汇的双语查询工具，适合学习和查阅专业术语。",
+        "entries": [
+          {
+            "href": "bilingual-dictionary/index.html",
+            "target": "",
+            "rel": "",
+            "span": "bilingual-dictionary/index.html",
+            "label": "打开 →"
+          }
+        ],
+        "search": "双语词典 英语 专业词汇 查询",
+        "section": "projects",
+        "sectionTitle": "本地项目"
+      },
+      {
+        "title": "傅里叶轮廓实验室",
+        "icon": "∿",
+        "tag": "实验工具",
+        "desc": "将图形轮廓分解为傅里叶旋转分量，支持示例图形、参数调整和动画演示。",
+        "entries": [
+          {
+            "href": "fourier-contour/index.html",
+            "target": "",
+            "rel": "",
+            "span": "fourier-contour/index.html",
+            "label": "打开 →"
+          }
+        ],
+        "search": "傅里叶 Fourier 轮廓 动画 SVG",
+        "section": "projects",
+        "sectionTitle": "本地项目"
+      },
+      {
+        "title": "词汇选择题刷题",
+        "icon": "Aa",
+        "tag": "学习训练",
+        "desc": "180 题英语词汇选择题练习，适合快速刷题、检查词义和巩固记忆。",
+        "entries": [
+          {
+            "href": "vocabulary-quiz-180.html",
+            "target": "",
+            "rel": "",
+            "span": "vocabulary-quiz-180.html",
+            "label": "开始练习 →"
+          }
+        ],
+        "search": "词汇 英语 选择题 180 题库",
+        "section": "projects",
+        "sectionTitle": "本地项目"
+      },
+      {
+        "title": "数感训练场",
+        "icon": "#",
+        "tag": "学习训练",
+        "desc": "数字直觉和心算小游戏集合，提供多种互动训练模式。",
+        "entries": [
+          {
+            "href": "number-sense-trainer.html",
+            "target": "",
+            "rel": "",
+            "span": "number-sense-trainer.html",
+            "label": "开始训练 →"
+          }
+        ],
+        "search": "数感 数学 训练 数字",
+        "section": "projects",
+        "sectionTitle": "本地项目"
+      },
+      {
+        "title": "潮汐声景",
+        "icon": "≋",
+        "tag": "声音工作台",
+        "desc": "实时合成 18 种自然、空间、音乐与噪声，混合出你的专注、睡眠和放松背景。",
+        "entries": [
+          {
+            "href": "soundscape/",
+            "target": "",
+            "rel": "",
+            "span": "soundscape/",
+            "label": "开始混音 →"
+          }
+        ],
+        "search": "潮汐声景 声音 白噪声 雨声 专注 睡眠 放松 Web Audio",
+        "section": "projects",
+        "sectionTitle": "本地项目"
+      },
+      {
+        "title": "宇宙历史",
+        "icon": "✦",
+        "tag": "学习训练",
+        "desc": "以互动内容介绍太阳系的起源与演化，适合浏览和科普学习。",
+        "entries": [
+          {
+            "href": "cosmic-history.html",
+            "target": "",
+            "rel": "",
+            "span": "cosmic-history.html",
+            "label": "开始探索 →"
+          }
+        ],
+        "search": "宇宙 历史 太阳系 教学",
+        "section": "projects",
+        "sectionTitle": "本地项目"
+      },
+      {
+        "title": "生态系统模拟器",
+        "icon": "♧",
+        "tag": "学习训练",
+        "desc": "观察生态系统中生物、资源和环境因素的动态变化。",
+        "entries": [
+          {
+            "href": "ecosystem-simulator.html",
+            "target": "",
+            "rel": "",
+            "span": "ecosystem-simulator.html",
+            "label": "打开模拟器 →"
+          }
+        ],
+        "search": "生态系统 模拟器 生物 环境",
+        "section": "projects",
+        "sectionTitle": "本地项目"
+      },
+      {
+        "title": "高性价比人生指南",
+        "icon": "✓",
+        "tag": "生活指南",
+        "desc": "按成本、收益和证据检索生活建议，覆盖健康、急救、理财、法律与人生选择。",
+        "entries": [
+          {
+            "href": "life-guide/index.html",
+            "target": "",
+            "rel": "",
+            "span": "life-guide/index.html",
+            "label": "开始检索 →"
+          }
+        ],
+        "search": "高性价比人生指南 生活指南 健康 长寿 理财 急救 自查",
+        "section": "projects",
+        "sectionTitle": "本地项目"
+      },
+      {
+        "title": "控制算法可视化实验室",
+        "icon": "⌁",
+        "tag": "实验工具",
+        "desc": "通过可视化方式观察 PID 控制参数与系统响应之间的关系。",
+        "entries": [
+          {
+            "href": "pid-control-lab.html",
+            "target": "",
+            "rel": "",
+            "span": "pid-control-lab.html",
+            "label": "打开实验室 →"
+          }
+        ],
+        "search": "PID 控制 算法 可视化 控制实验",
+        "section": "projects",
+        "sectionTitle": "本地项目"
+      },
+      {
+        "title": "半导体器件虚拟实验室",
+        "icon": "◈",
+        "tag": "实验工具",
+        "desc": "探索 PN 结器件的动力学过程、参数和特性曲线。",
+        "entries": [
+          {
+            "href": "pn-junction-lab.html",
+            "target": "",
+            "rel": "",
+            "span": "pn-junction-lab.html",
+            "label": "打开实验室 →"
+          }
+        ],
+        "search": "PN 半导体 器件 动力学 参数",
+        "section": "projects",
+        "sectionTitle": "本地项目"
+      },
+      {
+        "title": "光的散射实验室",
+        "icon": "☼",
+        "tag": "实验工具",
+        "desc": "演示瑞利散射、米氏散射与几何光学效果的可视化实验。",
+        "entries": [
+          {
+            "href": "light-scattering-lab.html",
+            "target": "",
+            "rel": "",
+            "span": "light-scattering-lab.html",
+            "label": "打开实验室 →"
+          }
+        ],
+        "search": "光 散射 瑞利 米氏 几何 光学",
+        "section": "projects",
+        "sectionTitle": "本地项目"
+      },
+      {
+        "title": "数字存储示波器",
+        "icon": "⌁",
+        "tag": "实验工具",
+        "desc": "模拟示波器操作、波形观察和 FFT 频谱分析，包含基础版和 FFT 版。",
+        "entries": [
+          {
+            "href": "ds-2000-oscilloscope.html",
+            "target": "",
+            "rel": "",
+            "span": "ds-2000-oscilloscope.html",
+            "label": "打开基础版 →"
+          },
+          {
+            "href": "ds-2000-oscilloscope-fft.html",
+            "target": "",
+            "rel": "",
+            "span": "FFT 频谱版",
+            "label": "打开 FFT 版 →"
+          }
+        ],
+        "search": "示波器 oscilloscope FFT 波形 频谱",
+        "section": "projects",
+        "sectionTitle": "本地项目"
+      },
+      {
+        "title": "WaveScope 波形观察器",
+        "icon": "≈",
+        "tag": "实验工具",
+        "desc": "另一套数字示波器交互页面，用于观察和分析模拟信号。",
+        "entries": [
+          {
+            "href": "wave-scope.html",
+            "target": "",
+            "rel": "",
+            "span": "wave-scope.html",
+            "label": "打开 →"
+          }
+        ],
+        "search": "WaveScope 示波器 波形",
+        "section": "projects",
+        "sectionTitle": "本地项目"
+      },
+      {
+        "title": "EMC 滤波器实验室",
+        "icon": "≋",
+        "tag": "实验工具",
+        "desc": "深度解析共模、差模信号和 EMC 滤波器的工作特性。",
+        "entries": [
+          {
+            "href": "emc-filter-lab.html",
+            "target": "",
+            "rel": "",
+            "span": "emc-filter-lab.html",
+            "label": "打开实验室 →"
+          }
+        ],
+        "search": "EMC 共模 差模 滤波器 信号",
+        "section": "projects",
+        "sectionTitle": "本地项目"
+      },
+      {
+        "title": "TSMC RF 器件计算器",
+        "icon": "⌬",
+        "tag": "实验工具",
+        "desc": "基于 0.18µm 工艺参数的 RF 器件和 BSIM3v3 计算工具。",
+        "entries": [
+          {
+            "href": "./spice-rf-calculator/spice-rf-calculator.html",
+            "target": "",
+            "rel": "",
+            "span": "spice-rf-calculator/spice-rf-calculator.html",
+            "label": "打开工具 →"
+          }
+        ],
+        "search": "Spice RF TSMC BSIM3 电路",
+        "section": "projects",
+        "sectionTitle": "本地项目"
+      },
+      {
+        "title": "ESP32C3 控制面板",
+        "icon": "▣",
+        "tag": "实验工具",
+        "desc": "面向 ESP32C3 的交互式控制和硬件实验页面。",
+        "entries": [
+          {
+            "href": "esp32c3-panel.html",
+            "target": "",
+            "rel": "",
+            "span": "esp32c3-panel.html",
+            "label": "打开 →"
+          }
+        ],
+        "search": "ESP32C3 控制面板 物联网",
+        "section": "projects",
+        "sectionTitle": "本地项目"
+      },
+      {
+        "title": "AI 工具大全",
+        "icon": "AI",
+        "tag": "应用工具",
+        "desc": "人工智能工具和相关资源的集合入口。",
+        "entries": [
+          {
+            "href": "ai-tools.html",
+            "target": "",
+            "rel": "",
+            "span": "ai-tools.html",
+            "label": "打开 →"
+          }
+        ],
+        "search": "AI 工具 人工智能",
+        "section": "projects",
+        "sectionTitle": "本地项目"
+      },
+      {
+        "title": "场海 · Field Drift",
+        "icon": "⚡",
+        "tag": "游戏娱乐",
+        "desc": "电磁场 3D 漂移游戏：唯一的运动方程 q(E+v×B)−kv，沿电场线冲浪、被磁场拧开霍耳角，用洛伦兹变换匹配\"无受力速度\"解锁静默门。七关覆盖电场、磁场、E×B 漂移、不变量与动生电动势；另含可编辑场实验室：放置电荷/偶极子/线面柱电流/螺线管，实时查看 φ 电势与 A 磁矢势切面。",
+        "entries": [
+          {
+            "href": "field-drift/index.html",
+            "target": "",
+            "rel": "",
+            "span": "field-drift/index.html",
+            "label": "开始漂流 →"
+          }
+        ],
+        "search": "场海 field drift 电磁场 物理 3d 洛伦兹力 相对论 电场 磁场 漂移 电荷 游戏",
+        "section": "projects",
+        "sectionTitle": "本地项目"
+      },
+      {
+        "title": "怒海争锋",
+        "icon": "⚓",
+        "tag": "游戏娱乐",
+        "desc": "海域领地战：拖拽派兵抢岛扩张，用兵力升级岛屿、建造岸防炮台，舰队炮击把敌岛打成「压制」再登陆；敌国波次突袭有倒计时预警。支持鼠标与触屏。",
+        "entries": [
+          {
+            "href": "seawar.html",
+            "target": "",
+            "rel": "",
+            "span": "seawar.html",
+            "label": "开始游戏 →"
+          }
+        ],
+        "search": "海战 sea war 战争 策略 塔防 岸防炮台 波次 突袭 舰队 kiomet yorg mk48 触屏",
+        "section": "projects",
+        "sectionTitle": "本地项目"
+      },
+      {
+        "title": "铁血战线",
+        "icon": "⚔",
+        "tag": "游戏娱乐",
+        "desc": "战争模拟和策略对抗游戏，体验部队部署与战局推进。",
+        "entries": [
+          {
+            "href": "war-simulator.html",
+            "target": "",
+            "rel": "",
+            "span": "war-simulator.html",
+            "label": "开始游戏 →"
+          }
+        ],
+        "search": "战争模拟 战争 铁血战线 策略",
+        "section": "projects",
+        "sectionTitle": "本地项目"
+      },
+      {
+        "title": "幸运老虎机",
+        "icon": "7",
+        "tag": "游戏娱乐",
+        "desc": "轻量化老虎机小游戏，适合短时间休闲娱乐。",
+        "entries": [
+          {
+            "href": "lucky-slots.html",
+            "target": "",
+            "rel": "",
+            "span": "lucky-slots.html",
+            "label": "开始游戏 →"
+          }
+        ],
+        "search": "老虎机 幸运 游戏",
+        "section": "projects",
+        "sectionTitle": "本地项目"
+      },
+      {
+        "title": "咪 · 有猫在就不一样",
+        "icon": "🐱",
+        "tag": "游戏娱乐",
+        "desc": "以猫咪为主题的互动娱乐页面。",
+        "entries": [
+          {
+            "href": "cat-playground.html",
+            "target": "",
+            "rel": "",
+            "span": "cat-playground.html",
+            "label": "打开 →"
+          }
+        ],
+        "search": "猫咪 游戏 咪",
+        "section": "projects",
+        "sectionTitle": "本地项目"
+      },
+      {
+        "title": "作业页面集合",
+        "icon": "⌘",
+        "tag": "应用工具",
+        "desc": "课程或实验作业页面入口，保留原文件名便于追踪。",
+        "entries": [
+          {
+            "href": "homework-1.html",
+            "target": "",
+            "rel": "",
+            "span": "homework-1.html",
+            "label": "打开作业 1 →"
+          },
+          {
+            "href": "homework-3.html",
+            "target": "",
+            "rel": "",
+            "span": "homework-3.html",
+            "label": "打开作业 3 →"
+          }
+        ],
+        "search": "作业 homework",
+        "section": "projects",
+        "sectionTitle": "本地项目"
+      },
+      {
+        "title": "傅里叶实验页面",
+        "icon": "ƒ",
+        "tag": "实验工具",
+        "desc": "早期傅里叶相关实验页面，适合与新版轮廓实验室对照使用。",
+        "entries": [
+          {
+            "href": "fourier-legacy.html",
+            "target": "",
+            "rel": "",
+            "span": "fourier-legacy.html",
+            "label": "打开 →"
+          }
+        ],
+        "search": "Foulier 傅里叶",
+        "section": "projects",
+        "sectionTitle": "本地项目"
+      },
+      {
+        "title": "体悟集 · 私人空间",
+        "icon": "体",
+        "tag": "私人站点",
+        "desc": "推荐 / 日记 / 诗歌 / 文案 / 评论，邀请码注册、超管后台、图文音视频与 Markdown 书写。",
+        "entries": [
+          {
+            "href": "insight-space/index.html",
+            "target": "",
+            "rel": "",
+            "span": "insight-space/",
+            "label": "进入体悟集 →"
+          }
+        ],
+        "search": "体悟集 insight 私人 日记 诗歌 文案 评论 邀请码 超管 后台 Markdown",
+        "section": "projects",
+        "sectionTitle": "本地项目"
+      }
+    ]
+  },
+  {
+    "id": "games",
+    "title": "游戏分区",
+    "subtitle": "在线对战",
+    "desc": "多人在线 IO 游戏与本地游戏集合。",
+    "accent": "#8b5cf6",
+    "icon": "◆",
+    "total": 9,
+    "sub_categories": [
+      {
+        "tag": "在线游戏",
+        "count": 4,
+        "preview": [
+          {
+            "title": "MK48.io",
+            "icon": "🚢"
+          },
+          {
+            "title": "Suroi 1v1",
+            "icon": "🎯"
+          },
+          {
+            "title": "Kiomet",
+            "icon": "🗺️"
+          },
+          {
+            "title": "Yorg.io",
+            "icon": "🛡️"
+          }
+        ]
+      },
+      {
+        "tag": "3D 沙盒",
+        "count": 1,
+        "preview": [
+          {
+            "title": "迷你世界 · 像素宇宙",
+            "icon": "▦"
+          }
+        ]
+      },
+      {
+        "tag": "3D 游戏",
+        "count": 1,
+        "preview": [
+          {
+            "title": "霓虹疾驰 · NEON RUSH",
+            "icon": "◇"
+          }
+        ]
+      },
+      {
+        "tag": "游戏娱乐",
+        "count": 3,
+        "preview": [
+          {
+            "title": "怒海争锋",
+            "icon": "⚓"
+          },
+          {
+            "title": "铁血战线",
+            "icon": "⚔"
+          },
+          {
+            "title": "幸运老虎机",
+            "icon": "7"
+          }
+        ]
+      }
+    ],
+    "cards": [
+      {
+        "title": "MK48.io",
+        "icon": "🚢",
+        "tag": "在线游戏",
+        "desc": "多人在线海战 IO 游戏，操控战舰对战、升级并争夺海域。",
+        "entries": [
+          {
+            "href": "https://mk48.io/",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "span": "mk48.io",
+            "label": "开始游戏 →"
+          }
+        ],
+        "search": "mk48 io 海战 战舰 多人 对战 在线游戏",
+        "section": "games",
+        "sectionTitle": "游戏分区"
+      },
+      {
+        "title": "Suroi 1v1",
+        "icon": "🎯",
+        "tag": "在线游戏",
+        "desc": "开源吃鸡风格射击游戏的一对一竞技模式，开局快、节奏紧凑。",
+        "entries": [
+          {
+            "href": "https://1v1.suroi.io/",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "span": "1v1.suroi.io",
+            "label": "开始游戏 →"
+          }
+        ],
+        "search": "suroi 1v1 射击 吃鸡 对战 在线游戏",
+        "section": "games",
+        "sectionTitle": "游戏分区"
+      },
+      {
+        "title": "Kiomet",
+        "icon": "🗺️",
+        "tag": "在线游戏",
+        "desc": "多人即时战略游戏，占领领土、扩张势力并吞并对手。",
+        "entries": [
+          {
+            "href": "https://kiomet.com/",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "span": "kiomet.com",
+            "label": "开始游戏 →"
+          }
+        ],
+        "search": "kiomet 即时战略 领土 扩张 在线游戏",
+        "section": "games",
+        "sectionTitle": "游戏分区"
+      },
+      {
+        "title": "Yorg.io",
+        "icon": "🛡️",
+        "tag": "在线游戏",
+        "desc": "塔防与资源管理结合的生存策略游戏，搭建防线抵御进攻。",
+        "entries": [
+          {
+            "href": "https://yorg.io/",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "span": "yorg.io",
+            "label": "开始游戏 →"
+          }
+        ],
+        "search": "yorg io 塔防 生存 策略 资源 在线游戏",
+        "section": "games",
+        "sectionTitle": "游戏分区"
+      },
+      {
+        "title": "迷你世界 · 像素宇宙",
+        "icon": "▦",
+        "tag": "3D 沙盒",
+        "desc": "可探索、建造和战斗的浏览器 3D 方块世界，支持多个示例场景与载具。",
+        "entries": [
+          {
+            "href": "mini-world/index.html",
+            "target": "",
+            "rel": "",
+            "span": "mini-world/index.html",
+            "label": "进入世界 →"
+          }
+        ],
+        "search": "迷你世界 MiniWorld 像素宇宙 3D 沙盒 建造 战斗",
+        "section": "games",
+        "sectionTitle": "游戏分区"
+      },
+      {
+        "title": "霓虹疾驰 · NEON RUSH",
+        "icon": "◇",
+        "tag": "3D 游戏",
+        "desc": "霓虹风格 3D 跑酷游戏，支持键盘操作和本地 Three.js 资源。",
+        "entries": [
+          {
+            "href": "neon-rush-3d.html",
+            "target": "",
+            "rel": "",
+            "span": "neon-rush-3d.html",
+            "label": "开始游戏 →"
+          }
+        ],
+        "search": "霓虹疾驰 neon rush 3D 跑酷 游戏",
+        "section": "games",
+        "sectionTitle": "游戏分区"
+      },
+      {
+        "title": "怒海争锋",
+        "icon": "⚓",
+        "tag": "游戏娱乐",
+        "desc": "海域领地战：拖拽派兵抢岛扩张，用兵力升级岛屿、建造岸防炮台，舰队炮击把敌岛打成「压制」再登陆；敌国波次突袭有倒计时预警。支持鼠标与触屏。",
+        "entries": [
+          {
+            "href": "seawar.html",
+            "target": "",
+            "rel": "",
+            "span": "seawar.html",
+            "label": "开始游戏 →"
+          }
+        ],
+        "search": "海战 sea war 战争 策略 塔防 岸防炮台 波次 突袭 舰队 kiomet yorg mk48 触屏",
+        "section": "games",
+        "sectionTitle": "游戏分区"
+      },
+      {
+        "title": "铁血战线",
+        "icon": "⚔",
+        "tag": "游戏娱乐",
+        "desc": "战争模拟和策略对抗游戏，体验部队部署与战局推进。",
+        "entries": [
+          {
+            "href": "war-simulator.html",
+            "target": "",
+            "rel": "",
+            "span": "war-simulator.html",
+            "label": "开始游戏 →"
+          }
+        ],
+        "search": "战争模拟 战争 铁血战线 策略",
+        "section": "games",
+        "sectionTitle": "游戏分区"
+      },
+      {
+        "title": "幸运老虎机",
+        "icon": "7",
+        "tag": "游戏娱乐",
+        "desc": "轻量化老虎机小游戏，适合短时间休闲娱乐。",
+        "entries": [
+          {
+            "href": "lucky-slots.html",
+            "target": "",
+            "rel": "",
+            "span": "lucky-slots.html",
+            "label": "开始游戏 →"
+          }
+        ],
+        "search": "老虎机 幸运 游戏",
+        "section": "games",
+        "sectionTitle": "游戏分区"
+      }
+    ]
+  },
+  {
+    "id": "books",
+    "title": "书籍分区",
+    "subtitle": "电子书库",
+    "desc": "在线阅读与下载的电子书资源。",
+    "accent": "#06b6d4",
+    "icon": "▤",
+    "total": 3,
+    "sub_categories": [
+      {
+        "tag": "电子书",
+        "count": 3,
+        "preview": [
+          {
+            "title": "速读谷",
+            "icon": "📚"
+          },
+          {
+            "title": "知轩藏书",
+            "icon": "📖"
+          },
+          {
+            "title": "中文电子书库",
+            "icon": "📕"
+          }
+        ]
+      }
+    ],
+    "cards": [
+      {
+        "title": "速读谷",
+        "icon": "📚",
+        "tag": "电子书",
+        "desc": "在线小说与电子书阅读站，可直接在网页里连续阅读全本。",
+        "entries": [
+          {
+            "href": "https://www.suduguu.com/",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "span": "suduguu.com",
+            "label": "去阅读 →"
+          }
+        ],
+        "search": "速读谷 suduguu 小说 电子书 在线阅读",
+        "section": "books",
+        "sectionTitle": "书籍分区"
+      },
+      {
+        "title": "知轩藏书",
+        "icon": "📖",
+        "tag": "电子书",
+        "desc": "知轩藏书镜像站，提供 TXT 电子书检索、排版校对与下载。",
+        "entries": [
+          {
+            "href": "https://zxcs.zip/",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "span": "zxcs.zip",
+            "label": "去下载 →"
+          }
+        ],
+        "search": "知轩藏书 zxcs txt 电子书 下载",
+        "section": "books",
+        "sectionTitle": "书籍分区"
+      },
+      {
+        "title": "中文电子书库",
+        "icon": "📕",
+        "tag": "电子书",
+        "desc": "中文电子书资源站，可在线检索书名并获取下载入口。",
+        "entries": [
+          {
+            "href": "https://zh.zchongqing.ru/",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "span": "zh.zchongqing.ru",
+            "label": "去查找 →"
+          }
+        ],
+        "search": "中文电子书库 zchongqing 电子书 检索 下载",
+        "section": "books",
+        "sectionTitle": "书籍分区"
+      }
+    ]
+  },
+  {
+    "id": "ai",
+    "title": "AI 分区",
+    "subtitle": "模型与中转",
+    "desc": "AI 对话、API 中转、AI 工具与模型管理入口。",
+    "accent": "#3b82f6",
+    "icon": "◇",
+    "total": 16,
+    "sub_categories": [
+      {
+        "tag": "AI 仪表盘",
+        "count": 1,
+        "preview": [
+          {
+            "title": "枢码 AI 模型中间站",
+            "icon": "枢"
+          }
+        ]
+      },
+      {
+        "tag": "AI 对话",
+        "count": 2,
+        "preview": [
+          {
+            "title": "Z.ai 智谱对话",
+            "icon": "Z"
+          },
+          {
+            "title": "ClawsGo 对话",
+            "icon": "爪"
+          }
+        ]
+      },
+      {
+        "tag": "API 中转",
+        "count": 9,
+        "preview": [
+          {
+            "title": "澄墨 API",
+            "icon": "澄"
+          },
+          {
+            "title": "NewAPI 控制台",
+            "icon": "N"
+          },
+          {
+            "title": "Kios API 钱包",
+            "icon": "K"
+          },
+          {
+            "title": "YJS API 密钥",
+            "icon": "钥"
+          }
+        ]
+      },
+      {
+        "tag": "签到",
+        "count": 1,
+        "preview": [
+          {
+            "title": "即梦 AI 探索",
+            "icon": "梦"
+          }
+        ]
+      },
+      {
+        "tag": "外部资源",
+        "count": 2,
+        "preview": [
+          {
+            "title": "Analog Copilot",
+            "icon": "△"
+          },
+          {
+            "title": "CircuitJS 电路仿真",
+            "icon": "∿"
+          }
+        ]
+      },
+      {
+        "tag": "AI PCB",
+        "count": 1,
+        "preview": [
+          {
+            "title": "heypcb AI PCB",
+            "icon": "⬢"
+          }
+        ]
+      }
+    ],
+    "cards": [
+      {
+        "title": "枢码 AI 模型中间站",
+        "icon": "枢",
+        "tag": "AI 仪表盘",
+        "desc": "枢码 AI 模型中间站仪表盘，登录后管理模型调用与服务配置。",
+        "entries": [
+          {
+            "href": "https://hubcodex.fun/dashboard",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "span": "hubcodex.fun/dashboard",
+            "label": "打开仪表盘 →"
+          }
+        ],
+        "search": "枢码AI hubcodex 模型 中间站 仪表盘 API",
+        "section": "ai",
+        "sectionTitle": "AI 分区"
+      },
+      {
+        "title": "Z.ai 智谱对话",
+        "icon": "Z",
+        "tag": "AI 对话",
+        "desc": "智谱 Z.ai 在线对话入口，直接使用大模型聊天、问答与推理。",
+        "entries": [
+          {
+            "href": "https://chat.z.ai/",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "span": "chat.z.ai",
+            "label": "去对话 →"
+          }
+        ],
+        "search": "z.ai 智谱 chat 对话 大模型 AI",
+        "section": "ai",
+        "sectionTitle": "AI 分区"
+      },
+      {
+        "title": "ClawsGo 对话",
+        "icon": "爪",
+        "tag": "AI 对话",
+        "desc": "ClawsGo 在线对话页面，可调用多种模型进行问答与写作。",
+        "entries": [
+          {
+            "href": "https://app.clawsgo.cn/chat",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "span": "app.clawsgo.cn/chat",
+            "label": "去对话 →"
+          }
+        ],
+        "search": "clawsgo chat 对话 AI 助手",
+        "section": "ai",
+        "sectionTitle": "AI 分区"
+      },
+      {
+        "title": "澄墨 API",
+        "icon": "澄",
+        "tag": "API 中转",
+        "desc": "API 中转服务平台，登录个人中心查看额度、用量与密钥。",
+        "entries": [
+          {
+            "href": "https://api.chengmo.cc.cd/profile",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "span": "api.chengmo.cc.cd/profile",
+            "label": "打开 →"
+          }
+        ],
+        "search": "澄墨 chengmo API 中转 个人中心 profile 额度",
+        "section": "ai",
+        "sectionTitle": "AI 分区"
+      },
+      {
+        "title": "NewAPI 控制台",
+        "icon": "N",
+        "tag": "API 中转",
+        "desc": "NewAPI 中转站个人资料页，查看额度、令牌与调用情况。",
+        "entries": [
+          {
+            "href": "https://sunapi.5201201314.top/profile",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "span": "sunapi.5201201314.top/profile",
+            "label": "打开 →"
+          }
+        ],
+        "search": "newapi sunapi 5201201314 中转 profile 令牌 额度",
+        "section": "ai",
+        "sectionTitle": "AI 分区"
+      },
+      {
+        "title": "Kios API 钱包",
+        "icon": "K",
+        "tag": "API 中转",
+        "desc": "Kios API 服务站钱包页面，查看余额、消费与充值记录。",
+        "entries": [
+          {
+            "href": "https://kiosapi.com/wallet",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "span": "kiosapi.com/wallet",
+            "label": "打开 →"
+          }
+        ],
+        "search": "kiosapi kios 钱包 wallet 余额 充值 中转",
+        "section": "ai",
+        "sectionTitle": "AI 分区"
+      },
+      {
+        "title": "YJS API 密钥",
+        "icon": "钥",
+        "tag": "API 中转",
+        "desc": "API 密钥管理页面，创建、查看和管理调用令牌。",
+        "entries": [
+          {
+            "href": "https://api.yjs.im/keys",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "span": "api.yjs.im/keys",
+            "label": "打开 →"
+          }
+        ],
+        "search": "yjs api keys 密钥 令牌 中转",
+        "section": "ai",
+        "sectionTitle": "AI 分区"
+      },
+      {
+        "title": "聚合 AI 密钥",
+        "icon": "聚",
+        "tag": "API 中转",
+        "desc": "聚合模型中转站密钥管理页，用一套密钥调用多家模型。",
+        "entries": [
+          {
+            "href": "https://api.juheai.shop/keys",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "span": "api.juheai.shop/keys",
+            "label": "打开 →"
+          }
+        ],
+        "search": "聚合 ai juheai keys 密钥 多模型 中转",
+        "section": "ai",
+        "sectionTitle": "AI 分区"
+      },
+      {
+        "title": "可可 AI 控制台",
+        "icon": "可",
+        "tag": "API 中转",
+        "desc": "可可 AI 控制台，用于管理令牌、调用额度与渠道配置。",
+        "entries": [
+          {
+            "href": "https://api.kekeai.xyz/console",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "span": "api.kekeai.xyz/console",
+            "label": "打开 →"
+          }
+        ],
+        "search": "可可 ai kekeai console 控制台 令牌 额度",
+        "section": "ai",
+        "sectionTitle": "AI 分区"
+      },
+      {
+        "title": "帮帮程序员控制台",
+        "icon": "帮",
+        "tag": "API 中转",
+        "desc": "控制台个人中心，管理密钥、额度、账单并完成每日签到。",
+        "entries": [
+          {
+            "href": "https://helpcoder.cc/console/personal",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "span": "helpcoder.cc/console/personal",
+            "label": "打开 →"
+          }
+        ],
+        "search": "帮帮程序员 helpcoder console personal 控制台 个人中心",
+        "section": "ai",
+        "sectionTitle": "AI 分区"
+      },
+      {
+        "title": "Agent Router",
+        "icon": "⇄",
+        "tag": "API 中转",
+        "desc": "Agent Router 控制台入口，管理调用额度并完成每日签到。",
+        "entries": [
+          {
+            "href": "https://ps.air-outer.com/",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "span": "ps.air-outer.com",
+            "label": "打开 →"
+          }
+        ],
+        "search": "agent router air-outer 中转 控制台 签到",
+        "section": "ai",
+        "sectionTitle": "AI 分区"
+      },
+      {
+        "title": "99code 仪表盘",
+        "icon": "99",
+        "tag": "API 中转",
+        "desc": "99code API 中转站仪表盘，查看用量、密钥与签到状态。",
+        "entries": [
+          {
+            "href": "https://gpt.api456.me/dashboarda/",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "span": "gpt.api456.me/dashboarda",
+            "label": "打开 →"
+          }
+        ],
+        "search": "99code api456 dashboarda 仪表盘 中转 签到",
+        "section": "ai",
+        "sectionTitle": "AI 分区"
+      },
+      {
+        "title": "即梦 AI 探索",
+        "icon": "梦",
+        "tag": "签到",
+        "desc": "即梦 AI 的探索页，可浏览 AI 生成的图片与视频作品，也作为每日任务入口。",
+        "entries": [
+          {
+            "href": "https://jimeng.jianying.com/ai-tool/explore",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "span": "jimeng.jianying.com/ai-tool/explore",
+            "label": "打开 →"
+          }
+        ],
+        "search": "即梦 jimeng jianying 剪映 AI 绘图 视频 生成 探索 作品 签到",
+        "section": "ai",
+        "sectionTitle": "AI 分区"
+      },
+      {
+        "title": "Analog Copilot",
+        "icon": "△",
+        "tag": "外部资源",
+        "desc": "放大器设计空间浏览器，用于探索模拟电路设计方案和参数空间。",
+        "entries": [
+          {
+            "href": "https://www.analogcopilot.com/",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "span": "analogcopilot.com",
+            "label": "访问网站 →"
+          }
+        ],
+        "search": "Analog Copilot 放大器 设计空间 浏览器 模拟电路 外部资源",
+        "section": "ai",
+        "sectionTitle": "AI 分区"
+      },
+      {
+        "title": "CircuitJS 电路仿真",
+        "icon": "∿",
+        "tag": "外部资源",
+        "desc": "在线电路仿真工具，可直接搭建电路并观察电压、电流和波形变化。",
+        "entries": [
+          {
+            "href": "https://www.eetree.cn/circuitjs/circuitjs.html",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "span": "eetree.cn/circuitjs",
+            "label": "打开仿真器 →"
+          }
+        ],
+        "search": "CircuitJS 电路仿真 电路模拟 eetree 外部资源",
+        "section": "ai",
+        "sectionTitle": "AI 分区"
+      },
+      {
+        "title": "heypcb AI PCB",
+        "icon": "⬢",
+        "tag": "AI PCB",
+        "desc": "描述要做的硬件，自动生成原理图、布局与可制造文件，并输出可编辑、可带走的 KiCad 工程。",
+        "entries": [
+          {
+            "href": "https://heypcb.ai/",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "span": "heypcb.ai",
+            "label": "去设计 →"
+          }
+        ],
+        "search": "heypcb AI PCB 电路板 原理图 布局 Gerber KiCad 硬件设计 eda",
+        "section": "ai",
+        "sectionTitle": "AI 分区"
+      }
+    ]
+  },
+  {
+    "id": "eda",
+    "title": "电子设计",
+    "subtitle": "器件与仿真",
+    "desc": "PCB 设计、器件资料、在线仿真与开发板工具。",
+    "accent": "#14b8a6",
+    "icon": "⬢",
+    "total": 11,
+    "sub_categories": [
+      {
+        "tag": "AI PCB",
+        "count": 1,
+        "preview": [
+          {
+            "title": "heypcb AI PCB",
+            "icon": "⬢"
+          }
+        ]
+      },
+      {
+        "tag": "器件资料",
+        "count": 1,
+        "preview": [
+          {
+            "title": "Datasheet4U",
+            "icon": "📄"
+          }
+        ]
+      },
+      {
+        "tag": "器件官网",
+        "count": 2,
+        "preview": [
+          {
+            "title": "德州仪器 TI",
+            "icon": "TI"
+          },
+          {
+            "title": "ADI 亚德诺",
+            "icon": "AD"
+          }
+        ]
+      },
+      {
+        "tag": "仿真模型",
+        "count": 1,
+        "preview": [
+          {
+            "title": "Diodes SPICE 模型",
+            "icon": "◉"
+          }
+        ]
+      },
+      {
+        "tag": "在线仿真",
+        "count": 3,
+        "preview": [
+          {
+            "title": "Wokwi 在线仿真",
+            "icon": "⚙"
+          },
+          {
+            "title": "DigiSim 电路实验室",
+            "icon": "◫"
+          },
+          {
+            "title": "OpenCircuits",
+            "icon": "⌗"
+          }
+        ]
+      },
+      {
+        "tag": "在线烧录",
+        "count": 1,
+        "preview": [
+          {
+            "title": "ESP 在线烧录",
+            "icon": "⚡"
+          }
+        ]
+      },
+      {
+        "tag": "在线设计",
+        "count": 1,
+        "preview": [
+          {
+            "title": "Tinkercad",
+            "icon": "✎"
+          }
+        ]
+      },
+      {
+        "tag": "在线工具",
+        "count": 1,
+        "preview": [
+          {
+            "title": "波特律动 LED 工具",
+            "icon": "💡"
+          }
+        ]
+      }
+    ],
+    "cards": [
+      {
+        "title": "heypcb AI PCB",
+        "icon": "⬢",
+        "tag": "AI PCB",
+        "desc": "描述要做的硬件，自动生成原理图、布局与可制造文件，并输出可编辑、可带走的 KiCad 工程。",
+        "entries": [
+          {
+            "href": "https://heypcb.ai/",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "span": "heypcb.ai",
+            "label": "去设计 →"
+          }
+        ],
+        "search": "heypcb AI PCB 电路板 原理图 布局 Gerber KiCad 硬件设计 eda",
+        "section": "eda",
+        "sectionTitle": "电子设计"
+      },
+      {
+        "title": "Datasheet4U",
+        "icon": "📄",
+        "tag": "器件资料",
+        "desc": "海量元器件数据手册搜索站，按型号快速找到 PDF 规格书。",
+        "entries": [
+          {
+            "href": "https://datasheet4u.com/",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "span": "datasheet4u.com",
+            "label": "去查询 →"
+          }
+        ],
+        "search": "datasheet4u 数据手册 规格书 元器件 pdf 查询",
+        "section": "eda",
+        "sectionTitle": "电子设计"
+      },
+      {
+        "title": "德州仪器 TI",
+        "icon": "TI",
+        "tag": "器件官网",
+        "desc": "TI 中文官网，芯片选型、数据手册、参考设计与在线仿真工具。",
+        "entries": [
+          {
+            "href": "https://www.ti.com.cn",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "span": "www.ti.com.cn",
+            "label": "访问 →"
+          }
+        ],
+        "search": "ti 德州仪器 选型 数据手册 参考设计",
+        "section": "eda",
+        "sectionTitle": "电子设计"
+      },
+      {
+        "title": "ADI 亚德诺",
+        "icon": "AD",
+        "tag": "器件官网",
+        "desc": "ADI 中文官网，模拟与混合信号器件选型、仿真和设计资源。",
+        "entries": [
+          {
+            "href": "https://www.analog.com/cn/index.html",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "span": "analog.com/cn",
+            "label": "访问 →"
+          }
+        ],
+        "search": "adi analog devices 亚德诺 模拟 选型 设计资源",
+        "section": "eda",
+        "sectionTitle": "电子设计"
+      },
+      {
+        "title": "Diodes SPICE 模型",
+        "icon": "◉",
+        "tag": "仿真模型",
+        "desc": "Diodes 官方 SPICE 模型下载与在线设计工具页面。",
+        "entries": [
+          {
+            "href": "https://www.diodes.com/zh/design/tools/spice-models",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "span": "diodes.com/spice-models",
+            "label": "去下载 →"
+          }
+        ],
+        "search": "diodes spice 模型 仿真 下载 设计工具",
+        "section": "eda",
+        "sectionTitle": "电子设计"
+      },
+      {
+        "title": "Wokwi 在线仿真",
+        "icon": "⚙",
+        "tag": "在线仿真",
+        "desc": "在线 Arduino / ESP32 电路与代码仿真，无需实物即可调试。",
+        "entries": [
+          {
+            "href": "https://wokwi.com/",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "span": "wokwi.com",
+            "label": "打开仿真 →"
+          }
+        ],
+        "search": "wokwi 在线 仿真 arduino esp32 电路 代码",
+        "section": "eda",
+        "sectionTitle": "电子设计"
+      },
+      {
+        "title": "ESP 在线烧录",
+        "icon": "⚡",
+        "tag": "在线烧录",
+        "desc": "在浏览器中直接为 ESP 系列芯片烧录固件，省去本地工具链。",
+        "entries": [
+          {
+            "href": "https://esp-claw.com/zh-cn/flash/",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "span": "esp-claw.com/flash",
+            "label": "去烧录 →"
+          }
+        ],
+        "search": "esp claw 在线烧录 flash 固件 浏览器",
+        "section": "eda",
+        "sectionTitle": "电子设计"
+      },
+      {
+        "title": "Tinkercad",
+        "icon": "✎",
+        "tag": "在线设计",
+        "desc": "在线三维设计与电路搭建工具，适合入门练习和教学演示。",
+        "entries": [
+          {
+            "href": "https://www.tinkercad.com/",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "span": "tinkercad.com",
+            "label": "去设计 →"
+          }
+        ],
+        "search": "tinkercad 三维 建模 电路 教学 在线设计",
+        "section": "eda",
+        "sectionTitle": "电子设计"
+      },
+      {
+        "title": "波特律动 LED 工具",
+        "icon": "💡",
+        "tag": "在线工具",
+        "desc": "波特律动在线工具页，用于 LED 灯效相关配置与调试。",
+        "entries": [
+          {
+            "href": "https://led.baud-dance.com/",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "span": "led.baud-dance.com",
+            "label": "打开 →"
+          }
+        ],
+        "search": "led baud-dance 波特律动 灯效 点灯 工具",
+        "section": "eda",
+        "sectionTitle": "电子设计"
+      },
+      {
+        "title": "DigiSim 电路实验室",
+        "icon": "◫",
+        "tag": "在线仿真",
+        "desc": "在线电路实验平台，覆盖逻辑、继电器、电学与模拟电路仿真。",
+        "entries": [
+          {
+            "href": "https://digisim.io/zh",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "span": "digisim.io/zh",
+            "label": "打开实验室 →"
+          }
+        ],
+        "search": "digisim 数字 逻辑 模拟 电路 仿真 实验室",
+        "section": "eda",
+        "sectionTitle": "电子设计"
+      },
+      {
+        "title": "OpenCircuits",
+        "icon": "⌗",
+        "tag": "在线仿真",
+        "desc": "免费开源的在线数字电路与逻辑设计器，可拖拽搭建并仿真。",
+        "entries": [
+          {
+            "href": "https://www.opencircuits.io/",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "span": "opencircuits.io",
+            "label": "去设计 →"
+          }
+        ],
+        "search": "opencircuits 数字电路 逻辑 设计器 开源 仿真",
+        "section": "eda",
+        "sectionTitle": "电子设计"
+      }
+    ]
+  },
+  {
+    "id": "modules",
+    "title": "模块资料",
+    "subtitle": "开发板文档",
+    "desc": "开发板文档与模块 SDK 资料。",
+    "accent": "#a855f7",
+    "icon": "⚙",
+    "total": 3,
+    "sub_categories": [
+      {
+        "tag": "模块文档",
+        "count": 1,
+        "preview": [
+          {
+            "title": "海凌科云语音 SDK",
+            "icon": "🎙"
+          }
+        ]
+      },
+      {
+        "tag": "开发板文档",
+        "count": 2,
+        "preview": [
+          {
+            "title": "正点原子 ESP32-S3",
+            "icon": "原"
+          },
+          {
+            "title": "野火 Zynq7020 教程",
+            "icon": "火"
+          }
+        ]
+      }
+    ],
+    "cards": [
+      {
+        "title": "海凌科云语音 SDK",
+        "icon": "🎙",
+        "tag": "模块文档",
+        "desc": "海凌科语音模块 Web SDK 参数页，用于配置在线语音识别。",
+        "entries": [
+          {
+            "href": "https://voice.hlktech.com/yunSound/sdk/toWebSdkParam?sdkId=17661",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "span": "voice.hlktech.com/sdk",
+            "label": "打开 →"
+          }
+        ],
+        "search": "海凌科 hlktech 语音模块 sdk 识别 参数",
+        "section": "modules",
+        "sectionTitle": "模块资料"
+      },
+      {
+        "title": "正点原子 ESP32-S3",
+        "icon": "原",
+        "tag": "开发板文档",
+        "desc": "ATK-DNESP32S3 开发板在线文档，含原理图、资源与例程说明。",
+        "entries": [
+          {
+            "href": "http://openedv.com/docs/boards/esp32/ATK-DNESP32S3BVXX.html",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "span": "openedv.com/ATK-DNESP32S3",
+            "label": "打开文档 →"
+          }
+        ],
+        "search": "正点原子 openedv atk-dnesp32s3 开发板 文档 例程",
+        "section": "modules",
+        "sectionTitle": "模块资料"
+      },
+      {
+        "title": "野火 Zynq7020 教程",
+        "icon": "火",
+        "tag": "开发板文档",
+        "desc": "野火 Xilinx Zynq-7000 系列 FPGA 教程文档，含开发指南。",
+        "entries": [
+          {
+            "href": "https://doc.embedfire.com/products/link/zh/latest/fpga/ebf_xilinx_zynq70xx.html",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "span": "doc.embedfire.com/zynq70xx",
+            "label": "打开文档 →"
+          }
+        ],
+        "search": "野火 embedfire zynq zynq7020 fpga 教程 文档",
+        "section": "modules",
+        "sectionTitle": "模块资料"
+      }
+    ]
+  }
+];
+window.PORTAL_SECTIONS = [
+  {
+    "id": "workbench",
+    "title": "芯片工作台",
+    "subtitle": "从设计到验证",
+    "desc": "交互式工作台：电路仿真、模拟拓扑、札记、逻辑门与微型世界。",
+    "accent": "#6366f1",
+    "icon": "∿"
+  },
+  {
+    "id": "personal-projects",
+    "title": "个人项目",
+    "subtitle": "私人空间",
+    "desc": "个人站点、札记与私人空间，记录与沉淀。",
+    "accent": "#ec4899",
+    "icon": "体"
+  },
+  {
+    "id": "learning-quiz",
+    "title": "学习题库",
+    "subtitle": "竞赛与复习",
+    "desc": "大学生数学竞赛、半导体物理与器件等学习题库。",
+    "accent": "#f97316",
+    "icon": "∑"
+  },
+  {
+    "id": "checkin",
+    "title": "每日签到",
+    "subtitle": "额度与积分",
+    "desc": "API 中转站与社区的每日签到入口。",
+    "accent": "#10b981",
+    "icon": "✓"
+  },
+  {
+    "id": "forum",
+    "title": "论坛社区",
+    "subtitle": "交流与笔记",
+    "desc": "电子工程论坛、模拟 IC 留言板与课程笔记知识库。",
+    "accent": "#f59e0b",
+    "icon": "▣"
+  },
+  {
+    "id": "projects",
+    "title": "本地项目",
+    "subtitle": "实验与工具",
+    "desc": "本地部署的实验工具、游戏、训练场与外部资源。",
+    "accent": "#ec4899",
+    "icon": "◈"
+  },
+  {
+    "id": "games",
+    "title": "游戏分区",
+    "subtitle": "在线对战",
+    "desc": "多人在线 IO 游戏与本地游戏集合。",
+    "accent": "#8b5cf6",
+    "icon": "◆"
+  },
+  {
+    "id": "books",
+    "title": "书籍分区",
+    "subtitle": "电子书库",
+    "desc": "在线阅读与下载的电子书资源。",
+    "accent": "#06b6d4",
+    "icon": "▤"
+  },
+  {
+    "id": "ai",
+    "title": "AI 分区",
+    "subtitle": "模型与中转",
+    "desc": "AI 对话、API 中转、AI 工具与模型管理入口。",
+    "accent": "#3b82f6",
+    "icon": "◇"
+  },
+  {
+    "id": "eda",
+    "title": "电子设计",
+    "subtitle": "器件与仿真",
+    "desc": "PCB 设计、器件资料、在线仿真与开发板工具。",
+    "accent": "#14b8a6",
+    "icon": "⬢"
+  },
+  {
+    "id": "modules",
+    "title": "模块资料",
+    "subtitle": "开发板文档",
+    "desc": "开发板文档与模块 SDK 资料。",
+    "accent": "#a855f7",
+    "icon": "⚙"
+  }
+];

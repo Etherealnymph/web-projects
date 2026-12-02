@@ -131,6 +131,10 @@
   .fchip.active{background:var(--accent);border-color:var(--accent);color:#fff}
   aside .index-links{overflow:auto;flex:1;min-height:0}
   aside .empty{font-size:12.5px;color:var(--muted);padding:8px}
+  .word-pager{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin:0 0 12px;color:var(--muted);font-size:12px}
+  .word-pager:empty{display:none}
+  aside .word-pager{justify-content:center;flex-shrink:0;margin:8px 0 0}
+  .word-pager button:disabled{opacity:.45;cursor:default}
 
   /* ---------- 首页 ---------- */
   .hero{padding:14px 0 6px}
@@ -261,6 +265,7 @@
     .entry{padding:20px 16px}
   }
 </style>
+<script defer src="../courses/glossary.js" data-course="english"></script>
 </head>
 <body>
 
@@ -1043,6 +1048,17 @@ const SKIP_WORDS = new Set(["more", "most", "less", "least"]);
   INDEX.sort((a, b) => a.word.localeCompare(b.word));
 })();
 
+const SEARCH_INDEX = INDEX.map(item => ({
+  item,
+  word: item.word.toLowerCase(),
+  en: item.en.toLowerCase()
+})).sort((a, b) => a.word.localeCompare(b.word));
+const SORTED_WORDS = Object.entries(WORDS).sort((a, b) => a[0].localeCompare(b[0]));
+const FEATURED_WORDS = SORTED_WORDS.filter(([, w]) => w.feat);
+const OTHER_WORDS = SORTED_WORDS.filter(([, w]) => !w.feat);
+const PAGE_SIZE = 72;
+let homePage = 0;
+
 /* ================= 工具函数 ================= */
 const $ = s => document.querySelector(s);
 
@@ -1197,16 +1213,30 @@ function renderNotFound(key) {
 }
 
 /* ================= 渲染：首页 ================= */
-function renderHome() {
-  const sorted = Object.entries(WORDS).sort((a, b) => a[0].localeCompare(b[0]));
-  const card = ([head, w]) => `
+function pageSlice(words, page) {
+  const start = page * PAGE_SIZE;
+  return words.slice(start, start + PAGE_SIZE);
+}
+
+function renderPager(scope, page, total) {
+  const pages = Math.ceil(total / PAGE_SIZE);
+  if (pages < 2) return "";
+  return `<button type="button" class="fchip" data-word-page="${scope}" data-step="-1"${page ? "" : " disabled"}>上一页</button>
+    <span aria-live="polite">${page + 1} / ${pages}</span>
+    <button type="button" class="fchip" data-word-page="${scope}" data-step="1"${page + 1 < pages ? "" : " disabled"}>下一页</button>`;
+}
+
+function wordCard([head, w]) {
+  return `
     <a class="card" href="#/${esc(head)}"${w.full ? ` title="${esc(w.full)}"` : ""}>
       <div class="cw">${w.feat ? "★ " : ""}${esc(head)}<small>${esc(w.pos.join(" · "))}</small></div>
       <div class="cd">${esc(w.senses[0].cn)}${w.dom ? `<span class="card-dom">${esc(DOM_LABEL[w.dom])}</span>` : ""}</div>
       <div class="cipa">/${w.ipa.us}/</div>
     </a>`;
-  const featured = sorted.filter(([, w]) => w.feat).map(card).join("");
-  const rest = sorted.filter(([, w]) => !w.feat).map(card).join("");
+}
+
+function renderHome() {
+  const featured = FEATURED_WORDS.map(wordCard).join("");
   const eecsCount = Object.values(WORDS).filter(w => w.dom).length;
   return `
   <div class="hero">
@@ -1223,7 +1253,8 @@ function renderHome() {
     <h2 class="home-sec"><span>精选词条</span><small>Featured · 例句为名言/电影台词并标注出处</small></h2>
     <div class="card-grid">${featured}</div>` : ""}
     <h2 class="home-sec"><span>全部词条</span><small>Common Words + 电子/IC 专业术语 · A–Z</small></h2>
-    <div class="card-grid">${rest}</div>
+    <nav class="word-pager" id="homePager" aria-label="全部词条翻页">${renderPager("home", homePage, OTHER_WORDS.length)}</nav>
+    <div class="card-grid" id="homeWords">${pageSlice(OTHER_WORDS, homePage).map(wordCard).join("")}</div>
   </div>`;
 }
 
@@ -1255,8 +1286,7 @@ function route() {
   } else {
     detail.innerHTML = renderNotFound(realKey);
   }
-  document.querySelectorAll("#index a").forEach(a =>
-    a.classList.toggle("active", (a.dataset.word || "").toLowerCase() === key));
+  selectIndexWord(key);
   detail.scrollTop = 0;
   window.scrollTo({ top: 0 });
 }
@@ -1264,6 +1294,9 @@ function route() {
 /* ================= 左侧索引 ================= */
 let posFilter = "全部";
 let domFilter = "全部";
+let indexWords = [];
+let indexPage = 0;
+let activeWord = "";
 
 function wordCat(w) {
   const p = w.pos.join(" ");
@@ -1281,47 +1314,69 @@ function renderIndex() {
   const doms = ["全部", "通用", ...Object.values(DOM_LABEL)];
   const chips = cats.map(c => `<button class="fchip${c === posFilter ? " active" : ""}" data-cat="${c}">${c}</button>`).join("");
   const dchips = doms.map(d => `<button class="fchip dchip${d === domFilter ? " active" : ""}" data-dom="${d}">${d}</button>`).join("");
-  const list = Object.entries(WORDS)
-    .sort((a, b) => a[0].localeCompare(b[0]))
-    .filter(([, w]) => (posFilter === "全部" || wordCat(w) === posFilter) &&
-                        (domFilter === "全部" || wordDom(w) === domFilter))
-    .map(([head, w]) => `
-      <a href="#/${esc(head)}" data-word="${esc(head)}"${w.full ? ` title="${esc(w.full)}"` : ""}>
-        <b>${w.feat ? "★ " : ""}${esc(head)}</b><i>${esc(w.pos[0])}</i>
-      </a>`).join("");
+  indexWords = SORTED_WORDS.filter(([, w]) =>
+    (posFilter === "全部" || wordCat(w) === posFilter) &&
+    (domFilter === "全部" || wordDom(w) === domFilter));
+  indexPage = 0;
   $("#index").innerHTML =
-    `<h3>词条列表 · A–Z<span class="cnt">${Object.keys(WORDS).length}</span></h3>` +
+    `<h3>词条列表 · A–Z<span class="cnt">${SORTED_WORDS.length}</span></h3>` +
     `<div class="filters">${chips}</div>` +
     `<div class="filters d-filters">${dchips}</div>` +
-    `<div class="index-links">${list || `<p class="empty">当前筛选下暂无词条</p>`}</div>`;
+    '<div class="index-links" id="indexLinks"></div>' +
+    '<nav class="word-pager" id="indexPager" aria-label="词条索引翻页"></nav>';
+  renderIndexPage();
+}
+
+function renderIndexPage() {
+  const list = pageSlice(indexWords, indexPage)
+    .map(([head, w]) => `
+      <a href="#/${esc(head)}" data-word="${esc(head)}"${head.toLowerCase() === activeWord ? ' class="active"' : ""}${w.full ? ` title="${esc(w.full)}"` : ""}>
+        <b>${w.feat ? "★ " : ""}${esc(head)}</b><i>${esc(w.pos[0])}</i>
+      </a>`).join("");
+  const links = $("#indexLinks");
+  links.innerHTML = list || '<p class="empty">当前筛选下暂无词条</p>';
+  links.scrollTop = 0;
+  $("#indexPager").innerHTML = renderPager("index", indexPage, indexWords.length);
+}
+
+function selectIndexWord(key) {
+  activeWord = key;
+  const position = key ? indexWords.findIndex(([head]) => head.toLowerCase() === key) : -1;
+  if (position >= 0) {
+    const page = Math.floor(position / PAGE_SIZE);
+    if (page !== indexPage) {
+      indexPage = page;
+      renderIndexPage();
+    }
+  }
+  $("#indexLinks").querySelectorAll("a").forEach(link => {
+    link.classList.toggle("active", link.dataset.word.toLowerCase() === key);
+  });
 }
 
 /* ================= 搜索 ================= */
 const searchInput = $("#search");
 const suggestBox = $("#suggest");
-let selIdx = -1, lastQuery = "";
+let selIdx = -1;
 
 function doSearch(q) {
   q = q.trim().toLowerCase();
-  if (!q) { suggestBox.style.display = "none"; return; }
+  if (!q) { suggestBox.replaceChildren(); suggestBox.style.display = "none"; return; }
   // 统一用小写比较：精确匹配(0) > 前缀(1) > 包含(2) > 中文/释义匹配(3)，次级按字母序（不区分大小写）
-  const scored = [];
-  for (const item of INDEX) {
-    const w = item.word.toLowerCase();
-    const score = w === q ? 0 : w.startsWith(q) ? 1 : w.includes(q) ? 2 :
-      (item.zh.includes(q) || item.en.toLowerCase().includes(q)) ? 3 : -1;
-    if (score >= 0) scored.push({ i: item, score });
+  const matches = [[], [], [], []];
+  for (const { item, word, en } of SEARCH_INDEX) {
+    const score = word === q ? 0 : word.startsWith(q) ? 1 : word.includes(q) ? 2 :
+      (item.zh.includes(q) || en.includes(q)) ? 3 : -1;
+    if (score >= 0 && matches[score].length < 8) matches[score].push(item);
   }
-  scored.sort((a, b) => a.score - b.score || a.i.word.toLowerCase().localeCompare(b.i.word.toLowerCase()));
-  const items = scored.slice(0, 8);
-  lastQuery = q;
+  const items = matches.flat().slice(0, 8);
   selIdx = -1;
-  if (!items.length) { suggestBox.style.display = "none"; return; }
+  if (!items.length) { suggestBox.replaceChildren(); suggestBox.style.display = "none"; return; }
   suggestBox.innerHTML = items.map((it, n) => `
-    <a href="#/${esc(it.i.word)}" data-idx="${n}">
-      <span class="sw">${esc(it.i.word)}</span>
-      <span class="sp">${esc(it.i.pos)}</span>
-      <span class="sn">${esc(it.i.zh.slice(0, 40))}</span>
+    <a href="#/${esc(it.word)}" data-idx="${n}">
+      <span class="sw">${esc(it.word)}</span>
+      <span class="sp">${esc(it.pos)}</span>
+      <span class="sn">${esc(it.zh.slice(0, 40))}</span>
     </a>`).join("");
   suggestBox.style.display = "block";
   markSel();
@@ -1354,9 +1409,24 @@ suggestBox.addEventListener("click", () => { suggestBox.style.display = "none"; 
 
 /* ================= 全局事件 ================= */
 document.addEventListener("click", e => {
-  const d = e.target.closest(".dchip");
+  const turn = e.target.closest("[data-word-page]");
+  if (turn) {
+    const step = Number(turn.dataset.step);
+    const pager = turn.parentElement;
+    if (turn.dataset.wordPage === "index") {
+      indexPage += step;
+      renderIndexPage();
+    } else {
+      homePage += step;
+      $("#homeWords").innerHTML = pageSlice(OTHER_WORDS, homePage).map(wordCard).join("");
+      pager.innerHTML = renderPager("home", homePage, OTHER_WORDS.length);
+    }
+    (pager.querySelector(`[data-step="${step}"]:enabled`) || pager.querySelector("button:enabled"))?.focus();
+    return;
+  }
+  const d = e.target.closest("[data-dom]");
   if (d) { domFilter = d.dataset.dom; renderIndex(); return; }
-  const f = e.target.closest(".fchip");
+  const f = e.target.closest("[data-cat]");
   if (f) { posFilter = f.dataset.cat; renderIndex(); return; }
   const b = e.target.closest("[data-speak]");
   if (b) speak(b.dataset.speak, b.dataset.lang);

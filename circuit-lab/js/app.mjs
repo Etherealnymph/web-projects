@@ -1,4 +1,6 @@
 import { EXAMPLES } from './examples.mjs';
+import { validateProject } from './project.mjs';
+import { cutoffAtMinus3dB, readExperiment, saveExperiment } from '../../courses/experiments.mjs';
 import { validateFiles, safePath, csv, analysisCommand, inferAnalysis } from './spice.mjs';
 import {
   parseComponents,
@@ -36,11 +38,16 @@ let result = null,
   timer = null,
   saveTimer = null;
 let activeFile = 'main.cir',
+  activeExperiment = '',
   traceNames = new Set(),
   sample = 0,
   history = [],
   future = [],
   generation = 0;
+function recordResume(experiment = '') {
+  try { window.CourseProgress?.remember('circuit', { title: state.title, experiment }); }
+  catch { /* Circuit projects are still kept in IndexedDB. */ }
+}
 const dbPromise = new Promise((resolve, reject) => {
   const request = indexedDB.open('ethereal.circuit-lab', 1);
   request.onupgradeneeded = () => request.result.createObjectStore('workspace');
@@ -70,12 +77,13 @@ function dirty() {
       const db = await dbPromise;
       await new Promise((resolve, reject) => {
         const tx = db.transaction('workspace', 'readwrite');
-        tx.objectStore('workspace').put(JSON.parse(JSON.stringify(state)), 'current');
+        tx.objectStore('workspace').put(JSON.parse(JSON.stringify({ ...state, baselineId: activeExperiment })), 'current');
         tx.oncomplete = resolve;
         tx.onerror = () => reject(tx.error);
         tx.onabort = () => reject(tx.error);
       });
       $('save-status').textContent = '已保存到本机';
+      recordResume();
     } catch (error) {
       $('save-status').textContent = '保存失败，请导出工程';
       notice('本机存储不可用，请导出工程备份', true);
@@ -131,6 +139,7 @@ function renderCases() {
   }
 }
 function loadExample(ex) {
+  activeExperiment = '';
   stop();
   Object.assign(state, {
     title: ex.title,
@@ -444,6 +453,7 @@ function renderResult() {
       box.addEventListener('change', () => {
         if (box.checked) traceNames.add(v.name);
         else traceNames.delete(v.name);
+        renderComparison();
         plot();
       });
       label.append(box, document.createTextNode(v.name + ' / ' + v.unit));
@@ -454,7 +464,25 @@ function renderResult() {
   }
   $('csv').disabled = !result;
   $('hold').disabled = !result;
+  renderComparison();
   plot();
+}
+function renderComparison() {
+  const status = $('baseline-status');
+  if (!held) {
+    status.textContent = '';
+    return;
+  }
+  if (!result || result === held) {
+    status.textContent = '已载入基准。再次运行可用虚线叠加比较。';
+    return;
+  }
+  const comparison = [...traceNames].map(name => ({
+    name, before: cutoffAtMinus3dB(held, name), after: cutoffAtMinus3dB(result, name),
+  })).find(item => item.before !== null && item.after !== null);
+  status.textContent = comparison
+    ? `${comparison.name} 相对扫频起点 −3 dB · 基准 ${comparison.before.toPrecision(5)} Hz → 本次 ${comparison.after.toPrecision(5)} Hz`
+    : '虚线为基准，实线为本次运行。选择有下降穿越的 AC 曲线可比较 −3 dB 频率。';
 }
 function plot() {
   drawPlot($('plot'), result, traceNames, $('plot-mode').value, sample, held);
@@ -532,37 +560,6 @@ async function run() {
     notice(error.message, true);
   }
 }
-function validateProject(input) {
-  if (input?.version !== 1 || !input.files || !['op', 'tran', 'ac', 'dc'].includes(input.config?.type))
-    throw Error('工程版本或分析类型不支持');
-  const files = validateFiles(input.files),
-    entry = safePath(input.entry);
-  if (!files.some((f) => f.path === entry)) throw Error('主网表文件不存在');
-  const symbols = {};
-  for (const f of files.filter((f) => /\.asy$/i.test(f.path)))
-    symbols[f.path.replace(/\.asy$/i, '').toLowerCase()] = parseSymbol(f.content, f.path);
-  const layout = {};
-  for (const [name, pos] of Object.entries(input.layout || {})) {
-    if (
-      Number.isFinite(pos.x) &&
-      Number.isFinite(pos.y) &&
-      Math.abs(pos.x) < 100000 &&
-      Math.abs(pos.y) < 100000
-    )
-      layout[name] = { x: pos.x, y: pos.y };
-  }
-  return {
-    version: 1,
-    title: String(input.title || '导入工程').slice(0, 120),
-    files,
-    entry,
-    config: input.config,
-    layout,
-    symbols,
-    theme: importTheme(JSON.stringify({ ...{ accent: '#70d7c6' }, ...input.theme })),
-    example: input.example || null,
-  };
-}
 async function importFiles(list) {
   try {
     const incoming = [];
@@ -578,6 +575,8 @@ async function importFiles(list) {
     ) {
       const next = validateProject(JSON.parse(incoming[0].content));
       pushHistory();
+      activeExperiment = '';
+      held = null;
       Object.assign(state, next);
       activeFile = state.entry;
       invalidate();
@@ -741,6 +740,8 @@ $('csv').addEventListener('click', () => {
 });
 $('hold').addEventListener('click', () => {
   held = result;
+  activeExperiment = '';
+  renderComparison();
   notice('本次结果已保留，下一次运行以虚线对照');
 });
 $('plot-mode').addEventListener('change', plot);
@@ -758,38 +759,37 @@ $('plot').addEventListener('pointermove', (event) => {
 });
 $('help').addEventListener('click', () => $('help-dialog').showModal());
 document.querySelector('.dialog-close').addEventListener('click', () => $('help-dialog').close());
-$('send-note').addEventListener('click', () => {
+$('send-note').addEventListener('click', async () => {
+  const button = $('send-note');
+  if (button.disabled) return;
+  button.disabled = true;
   try {
-    if (file().content.length > 75000) throw Error('网表太大，请导出工程后记录附件');
+    if (!result) throw Error('请先运行仿真，再保存实验基准');
+    const row = Math.min(sample, result.points - 1);
+    const readings = result.variables.filter((variable, index) => !index || traceNames.has(variable.name))
+      .slice(0, 30).map(variable =>
+        variable.name + ' = ' + variable.real[row] +
+        (result.complex ? ' + j(' + variable.imag[row] + ')' : '') + ' ' + variable.unit,
+      ).join('\n');
+    const snapshot = await saveExperiment(state, result, traceNames, $('plot-mode').value);
+    const { project, baseline } = snapshot;
     localStorage.setItem(
       'ethereal.workspace.handoff.v1',
       JSON.stringify({
         kind: 'circuit',
-        title: state.title,
-        body: `## 仿真条件\n分析 ${state.config.type.toUpperCase()}\n网表 ${state.entry}\n设置 ${JSON.stringify(state.config)}\n${result ? '已运行 ' + result.plot + '，' + result.points + ' 点' : '尚未运行'}\n\n## 当前样本读数\n${
-          result
-            ? result.variables
-                .filter((v) => traceNames.has(v.name) || v === result.variables[0])
-                .map(
-                  (v) =>
-                    v.name +
-                    ' = ' +
-                    v.real[sample] +
-                    (result.complex ? ' + j(' + v.imag[sample] + ')' : '') +
-                    ' ' +
-                    v.unit,
-                )
-                .join('\n')
-            : '待仿真'
-        }\n\n## 观察与结论\n记录模型来源、适用条件和下一步验证。`,
-        netlist: file().content,
+        title: project.title,
+        body: `## 仿真条件\n引擎 ${snapshot.engine}\n分析 ${project.config.type.toUpperCase()}\n网表 ${project.entry}\n设置 ${JSON.stringify(project.config)}\n基准 ${baseline.plot}，${baseline.points} 点\n\n## 当前样本读数\n${readings}\n\n## 观察与结论\n记录模型来源、适用条件和下一步验证。`,
+        experimentId: snapshot.id,
         source: '观澜电路',
-        createdAt: new Date().toISOString(),
+        createdAt: new Date(snapshot.at).toISOString(),
       }),
     );
+    recordResume(snapshot.id);
     location.href = '../silicon-notes/';
   } catch (error) {
-    notice('跨项目交接失败，请导出工程', true);
+    notice(error.message || '跨项目交接失败，请导出工程', true);
+  } finally {
+    button.disabled = false;
   }
 });
 window.addEventListener('resize', plot);
@@ -818,11 +818,58 @@ async function boot() {
     if (saved) {
       Object.assign(state, validateProject(saved));
       activeFile = state.entry;
+      if (saved.baselineId) {
+        try {
+          const snapshot = await readExperiment(saved.baselineId);
+          activeExperiment = snapshot.id;
+          held = snapshot.baseline;
+          traceNames = new Set(snapshot.traces);
+          $('plot-mode').value = snapshot.mode;
+        } catch { /* The saved project can still be run without its reference waveform. */ }
+      }
       renderAll();
       $('save-status').textContent = '已恢复本机工程';
+      if (!window.CourseProgress?.read().resume.circuit) recordResume();
     }
   } catch (error) {
     $('save-status').textContent = '使用临时工作区，建议导出';
+  }
+  const requested = new URLSearchParams(location.search).get('experiment');
+  if (requested) {
+    try {
+      const snapshot = await readExperiment(requested);
+      const banner = $('handoff');
+      banner.hidden = false;
+      banner.textContent = '可复现实验 · ' + snapshot.project.title + ' · ' + snapshot.engine;
+      const button = document.createElement('button');
+      button.textContent = snapshot.baseline ? '载入工程和基准' : '恢复备份工程';
+      button.addEventListener('click', () => {
+        const project = validateProject(snapshot.project);
+        pushHistory();
+        stop('已恢复实验，运行后可比较基准');
+        Object.assign(state, project);
+        activeFile = state.entry;
+        activeExperiment = snapshot.referenceId || snapshot.id;
+        selected = null;
+        wireStart = null;
+        result = snapshot.baseline;
+        held = snapshot.baseline;
+        traceNames = new Set(snapshot.traces);
+        $('plot-mode').value = snapshot.mode;
+        sample = 0;
+        $('log').textContent = '';
+        renderAll();
+        dirty();
+        banner.hidden = true;
+        const url = new URL(location.href);
+        url.searchParams.delete('experiment');
+        window.history.replaceState(null, '', url);
+      }, { once: true });
+      banner.append(button);
+    } catch (error) {
+      notice(error.message, true);
+    }
+    return;
   }
   try {
     const raw = localStorage.getItem('ethereal.workspace.handoff.v1'),
@@ -840,6 +887,8 @@ async function boot() {
         try {
           const config = inferAnalysis(handoff.netlist);
           pushHistory();
+          activeExperiment = '';
+          held = null;
           state.files = [{ path: 'imported.cir', content: handoff.netlist }];
           state.entry = 'imported.cir';
           state.config = config;

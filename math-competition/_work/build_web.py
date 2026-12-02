@@ -463,15 +463,16 @@ a{color:var(--accent2)}
 #zprev{left:0}
 #znext{right:0}
 /* 打印 */
-body.printing .slide{position:static;opacity:1;visibility:visible;display:block;
-                     page-break-after:always;padding:10mm 8mm;height:auto}
-body.printing #stage{overflow:visible}
-body.printing .slide>.content{max-height:none;overflow:visible;font-size:15px}
-body.printing .zone{display:none}
+#print-stage{display:none}
 @media print{
   #hdr,#ftr,#drawer,.overlay,.zone,#toast{display:none !important}
   body{overflow:visible}
   #app{position:static}
+  body.printing #app{display:none}
+  #print-stage{display:block}
+  #print-stage .slide{position:static;opacity:1;visibility:visible;display:block;
+    page-break-after:always;padding:10mm 8mm;height:auto}
+  #print-stage .slide>.content{max-height:none;overflow:visible;font-size:15px}
 }
 """
 
@@ -481,20 +482,24 @@ const N = DATA.length;
 const $ = s => document.querySelector(s);
 const stage = $('#stage'), drawer = $('#drawer'), dbody = $('#dbody');
 
-let cur = 0, typeset = new Set(), errs = [], slides = [], zoom = 1;
+const slides = new Map();
+const scrollPositions = new Map();
+const errs = [];
+let cur = 0, activeSlide, zoom = 1, printStage, checking = false;
+const checkedSlides = new Set();
 
 /* ---------- KaTeX ---------- */
-function renderMathIn(el){
+function renderMathIn(el, pid, errors){
   el.querySelectorAll('span.math:not([data-done])').forEach(sp=>{
     const tex = sp.textContent;
     const disp = sp.dataset.display === '1';
     try{
       katex.render(tex, sp, {displayMode:disp, throwOnError:false, strict:false,
                              trust:true, output:'html', errorColor:'#c0392b'});
-      if(sp.querySelector('.katex-error')) errs.push({pid:DATA[cur].pid, tex:tex.slice(0,80)});
+      if(sp.querySelector('.katex-error')) errors?.push({pid, tex:tex.slice(0,80)});
     }catch(e){
       sp.classList.add('math-error'); sp.textContent = tex;
-      errs.push({pid:DATA[cur].pid, tex:tex.slice(0,80), msg:e.message});
+      errors?.push({pid, tex:tex.slice(0,80), msg:e.message});
     }
     sp.dataset.done = '1';
   });
@@ -515,51 +520,75 @@ function slideEl(it){
   return s;
 }
 
-function build(){
-  DATA.forEach(it=>{ const el = slideEl(it); stage.appendChild(el); slides.push(el); });
+function prepareSlide(i){
+  const it = DATA[i];
+  const slide = slideEl(it);
+  renderMathIn(slide, it.pid, checkedSlides.has(i) ? undefined : errs);
+  checkedSlides.add(i);
+  return slide;
+}
+
+function getSlide(i){
+  const slide = slides.get(i) || prepareSlide(i);
+  slides.delete(i);
+  slides.set(i, slide);
+  if(slides.size > 5) slides.delete(slides.keys().next().value);
+  return slide;
 }
 
 /* ---------- 自适应字号 ---------- */
-function fit(i){
-  const s = slides[i]; if(!s) return;
-  const c = s.querySelector('.content');
+function fit(){
+  const s = activeSlide; if(!s) return;
+  const c = s.firstElementChild;
   const avail = (c.clientHeight || s.clientHeight);
   const hiMax = Math.min(52, Math.max(28, avail * 0.072));
   const lo = 14.5;
   c.style.fontSize = hiMax + 'px';
-  let best;
-  if(c.scrollHeight <= avail){
-    let a = lo, b = hiMax; best = lo;
-    for(let k=0;k<12;k++){ const m=(a+b)/2; c.style.fontSize=m+'px';
-      if(c.scrollHeight<=avail){best=m;a=m;} else b=m; }
-  } else {
-    let a = lo, b = hiMax; best = lo;
-    for(let k=0;k<14;k++){ const m=(a+b)/2; c.style.fontSize=m+'px';
-      if(c.scrollHeight<=avail){best=m;a=m;} else b=m; }
+  let best = hiMax;
+  if(c.scrollHeight > avail){
+    let a = lo, b = hiMax;
+    for(let k=0;k<14;k++){
+      const m = (a+b)/2;
+      c.style.fontSize = m + 'px';
+      if(c.scrollHeight <= avail) a = m;
+      else b = m;
+    }
+    best = a;
   }
   const fs = Math.min(hiMax * 1.6, Math.max(10, best * zoom));
   c.style.fontSize = fs.toFixed(2) + 'px';
   s.classList.toggle('over', c.scrollHeight > avail + 2);
   if(!s.classList.contains('over')) c.scrollTop = 0;
+  document.body.classList.toggle('hasov', s.classList.contains('over'));
 }
 
 function setZoom(z){
   zoom = Math.min(3, Math.max(0.7, z));
-  fit(cur);
-  document.body.classList.toggle('hasov', slides[cur].classList.contains('over'));
+  fit();
   toast('字号 ' + Math.round(zoom*100) + '%');
 }
 
 /* ---------- 显示 ---------- */
 function show(i, push=true){
   i = Math.max(0, Math.min(N-1, i));
-  cur = i;
   const it = DATA[i];
-  slides.forEach((s,k)=>s.classList.toggle('on', k===i));
-  const s = slides[i];
-  if(!typeset.has(i)){ renderMathIn(s); typeset.add(i); }
-  fit(i);
-  document.body.classList.toggle('hasov', s.classList.contains('over'));
+  const changed = !activeSlide || cur !== i;
+  if(changed){
+    const slide = getSlide(i);
+    if(activeSlide){
+      scrollPositions.set(cur, activeSlide.firstElementChild.scrollTop);
+      activeSlide.classList.remove('on');
+      activeSlide.replaceWith(slide);
+    } else {
+      stage.appendChild(slide);
+    }
+    activeSlide = slide;
+    activeSlide.classList.add('on');
+  }
+  cur = i;
+  review?.display(i);
+  fit();
+  if(changed) activeSlide.firstElementChild.scrollTop = scrollPositions.get(i) || 0;
   $('#secname').textContent = (it.sec? it.sec + ' · ' + it.secTitle : '');
   $('#pid').textContent = 'P' + String(it.pid).padStart(3,'0');
   $('#plabel').textContent = it.label || '';
@@ -569,8 +598,6 @@ function show(i, push=true){
   try{ localStorage.setItem('mc-pos', String(i)); }catch(e){}
   if(drawer.classList.contains('on')) fillDrawer(it);
   if($('#toc').classList.contains('on')) markToc();
-  // 预热相邻两页
-  [i+1, i-1].forEach(k=>{ const n=slides[k]; if(n && !typeset.has(k)){ renderMathIn(n); typeset.add(k);} });
 }
 
 function fillDrawer(it){
@@ -639,9 +666,10 @@ function toggle(sel, on){
   el.classList.toggle('on', v);
   if(sel==='#toc' && v) markToc();
   if(sel==='#grid' && v){
+    if(!$('#gridlist').firstElementChild) buildGrid();
+    $('#filter').value=''; filterGrid('');
     const b = $('#gridlist').children[cur];
     if(b) b.scrollIntoView({block:'center'});
-    $('#filter').value=''; filterGrid('');
     setTimeout(()=>$('#filter').focus(), 30);
   }
   if(sel==='#drawer' && v) fillDrawer(DATA[cur]);
@@ -660,7 +688,7 @@ function filterGrid(q){
 
 /* ---------- 滚动或翻页 ---------- */
 function scrollOrPage(dir){
-  const s = slides[cur], c = s && s.querySelector('.content');
+  const s = activeSlide, c = s?.firstElementChild;
   if(c && s.classList.contains('over')){
     const atEnd = c.scrollTop + c.clientHeight >= c.scrollHeight - 3;
     const atTop = c.scrollTop <= 3;
@@ -685,6 +713,7 @@ function fullscreen(){
 
 /* ---------- 事件 ---------- */
 document.addEventListener('keydown', e=>{
+  if (document.querySelector('dialog[open]')) return;
   const k = e.key;
   if(k==='Escape'){
     if($('#toc').classList.contains('on')) return toggle('#toc', false);
@@ -738,7 +767,7 @@ document.addEventListener('keydown', e=>{
 // 滚轮翻页（内容未溢出时）
 let wheelLock = false;
 stage.addEventListener('wheel', e=>{
-  const c = slides[cur]?.querySelector('.content');
+  const c = activeSlide?.firstElementChild;
   if(!c) return;
   const scrollable = c.scrollHeight > c.clientHeight + 4;
   if(scrollable) return;
@@ -777,61 +806,75 @@ window.addEventListener('hashchange', ()=>{
   if(m){ const i = DATA.findIndex(d=>d.pid===+m[1]); if(i>=0 && i!==cur) show(i, false); }
 });
 
-window.addEventListener('resize', ()=>{ fit(cur); });
+window.addEventListener('resize', fit);
 
 /* ---------- 打印 ---------- */
 function printAll(){
-  document.body.classList.add('printing');
+  if(printStage) return;
+  const pages = document.createElement('div');
+  pages.id = 'print-stage';
+  printStage = pages;
   let i = 0;
   const step = ()=>{
-    // 分批排版，避免长时间卡死
     const t0 = performance.now();
-    while(i < N && performance.now() - t0 < 120){
-      const s = slides[i];
-      if(!typeset.has(i)){ renderMathIn(s); typeset.add(i); }
-      s.querySelector('.content').style.fontSize = '15px';
-      i++;
+    while(i < N && performance.now() - t0 < 16){
+      pages.appendChild(prepareSlide(i++));
     }
-    if(i < N) requestAnimationFrame(step);
-    else { toast('已全部排版，准备打印…'); setTimeout(()=>{ window.print(); document.body.classList.remove('printing'); }, 300); }
+    if(i < N){
+      requestAnimationFrame(step);
+      return;
+    }
+    document.body.appendChild(pages);
+    toast('已全部排版，准备打印…');
+    setTimeout(()=>{
+      document.body.classList.add('printing');
+      try{
+        window.print();
+      } finally {
+        document.body.classList.remove('printing');
+        pages.remove();
+        printStage = undefined;
+      }
+    }, 300);
   };
   step();
 }
 
-/* ---------- 全文公式自检 ---------- */
+/* ---------- 公式自检 ---------- */
 function checkAll(){
-  let i = 0, bad = 0, first = '';
+  if(checking) return;
+  checking = true;
+  let i = 0, errors = 0;
   const step = ()=>{
     const t0 = performance.now();
-    while(i < N && performance.now() - t0 < 100){
-      const s = slides[i];
-      if(!typeset.has(i)){ renderMathIn(s); typeset.add(i); }
-      s.querySelectorAll('.katex-error').forEach(()=>{ bad++; });
+    while(i < N && performance.now() - t0 < 16){
+      const slide = slides.get(i) || prepareSlide(i);
+      const invalid = slide.querySelectorAll('.katex-error');
+      errors += invalid.length;
       i++;
     }
-    if(i < N) requestAnimationFrame(step);
-    else {
-      let n = 0; slides.forEach(s=>{ n += s.querySelectorAll('.katex-error').length; });
-      $('#secname').textContent = '公式自检：' + N + ' 题，未识别 ' + n + ' 处'
-        + (n ? '（见控制台 __errs / 按 ? 查看）' : ' ✓');
-      toast(n ? ('有 ' + n + ' 处公式未识别') : '全部公式渲染正常 ✓');
-      window.__errs = errs;
+    if(i < N){
+      requestAnimationFrame(step);
+      return;
     }
+    checking = false;
+    $('#secname').textContent = '公式自检：' + N + ' 题，未识别 ' + errors + ' 处'
+      + (errors ? '（见控制台 __errs / 按 ? 查看）' : ' ✓');
+    toast(errors ? ('有 ' + errors + ' 处公式未识别') : '全部公式渲染正常 ✓');
   };
   step();
 }
 
 /* ---------- 启动 ---------- */
-build();
+const review = window.CourseReview?.attach('math', DATA, show);
 buildToc();
-buildGrid();
 let start = 0;
 const m = /^#p(\d+)$/.exec(location.hash);
 if(m){ const i = DATA.findIndex(d=>d.pid===+m[1]); if(i>=0) start = i; }
 else { const v = parseInt(localStorage.getItem('mc-pos')||'-1',10); if(v>=0 && v<N) start = v; }
 const th = localStorage.getItem('mc-theme'); if(th) document.documentElement.setAttribute('data-theme', th);
 show(start, false);
-setTimeout(()=>{ fit(cur); }, 60);
+document.fonts?.ready.then(fit);
 if(/[?&]check=1/.test(location.search)) setTimeout(checkAll, 400);
 setTimeout(()=>{ if(errs.length) toast('有 ' + errs.length + ' 处公式未被 KaTeX 识别（按 ? 查看说明）'); }, 1200);
 window.__errs = errs;
@@ -844,7 +887,9 @@ HTML = """<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>大学生数学竞赛 · 题目放映（__N__ 题）</title>
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../../courses/controls.css">
 <style>__CSS__</style>
+<script defer src="../../courses/glossary.js" data-course="math"></script>
 </head>
 <body>
 <div id="app">
@@ -867,6 +912,8 @@ HTML = """<!doctype html>
     <button class="btn" data-act="grid" title="总览（O）">▦ 总览</button>
     <button class="btn" data-act="drawer" title="评注 / 板书（T）">ⓘ 附加</button>
     <button class="btn" data-act="fs" title="全屏（F）">⤢ 全屏</button>
+    <button class="btn" id="course-review">错题与复习</button>
+    <button class="btn" id="course-answer">隐藏解答</button>
     <button class="btn" data-act="theme" title="深/浅色（D）">◐</button>
     <button class="btn" data-act="help" title="快捷键（?）">?</button>
   </footer>
@@ -923,6 +970,8 @@ HTML = """<!doctype html>
 
 <script>window.__DATA__ = __PAYLOAD__;</script>
 <script src="vendor/katex/katex.min.js"></script>
+<script src="../../courses/progress.js"></script>
+<script src="../../courses/review.js"></script>
 <script>__JS__</script>
 </body>
 </html>

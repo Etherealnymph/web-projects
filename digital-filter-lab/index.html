@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111019">
+  <meta name="description" content="交互式数字滤波实验室，用模拟信号或麦克风比较 IIR、FIR 滤波前后的波形与频谱。">
+  <title>数字滤波实验室</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./lesson.css">
+  <script defer src="./dsp.js"></script>
+  <script defer src="./charts.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./lesson-data.js"></script>
+  <script defer src="./lesson.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../projects.html"><span class="brand-mark" aria-hidden="true">∿</span> 实验工具 <span class="brand-arrow" aria-hidden="true">↗</span></a>
+      <div class="segmented view-switch" role="group" aria-label="实验室视图">
+        <button type="button" id="show-lesson" aria-controls="lesson" aria-pressed="true">循序教程</button>
+        <button type="button" id="show-studio" aria-controls="studio" aria-pressed="false">自由实验</button>
+      </div>
+      <div class="status-pill" id="source-status" role="status" hidden><span></span><b>模拟信号</b><i></i><span id="sample-rate">16 kHz</span></div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title">数字滤波<span>实验室</span></h1>
+        <p id="hero-copy">从去噪问题出发，亲手推导 FIR 与 IIR，再用波形和频响检验每一步。</p>
+      </div>
+      <div id="studio-path" class="signal-path" aria-label="输入信号经过数字滤波器得到输出信号" hidden>
+        <div><span class="path-wave original" aria-hidden="true">≋</span><span>输入</span></div>
+        <span class="path-wire" aria-hidden="true"></span>
+        <div class="path-filter"><b id="path-filter">IIR</b><span>滤波器</span></div>
+        <span class="path-wire" aria-hidden="true"></span>
+        <div><span class="path-wave filtered" aria-hidden="true">∿</span><span>输出</span></div>
+      </div>
+    </section>
+
+    <section class="lesson-layout" id="lesson" aria-label="数字滤波推导教程">
+      <nav class="panel lesson-nav" aria-label="推导步骤">
+        <div class="lesson-nav-heading"><h2>推导步骤</h2><output id="lesson-progress">1 / 6</output></div>
+        <progress id="lesson-progress-bar" value="1" max="6" aria-label="教程进度"></progress>
+        <div id="lesson-steps"></div>
+      </nav>
+      <article class="panel lesson-sheet" aria-labelledby="lesson-title">
+        <h2 id="lesson-title" tabindex="-1"></h2>
+        <div class="lesson-pair">
+          <section><h3>问题</h3><p id="lesson-problem"></p></section>
+          <section><h3>解决思路</h3><p id="lesson-approach"></p></section>
+        </div>
+        <section class="lesson-block" aria-labelledby="derivation-title">
+          <h3 id="derivation-title">数学推导</h3>
+          <ol class="derivations" id="lesson-math"></ol>
+        </section>
+        <section class="lesson-block lesson-demo" aria-labelledby="demonstration-title">
+          <div class="lesson-demo-heading"><h3 id="demonstration-title">阶段效果演示</h3><span>fₛ 16 kHz</span></div>
+          <p id="lesson-task"></p>
+          <div class="lesson-controls" id="lesson-controls"></div>
+          <div class="lesson-traces" id="lesson-traces" aria-label="图例"></div>
+          <div class="lesson-plots">
+            <div>
+              <h4 id="lesson-left-title"></h4>
+              <div class="chart lesson-chart"><canvas id="lesson-left" role="img"></canvas></div>
+            </div>
+            <div>
+              <h4 id="lesson-right-title"></h4>
+              <div class="chart lesson-chart"><canvas id="lesson-right" role="img"></canvas></div>
+            </div>
+          </div>
+          <dl id="lesson-readouts" class="lesson-readouts"></dl>
+          <details id="lesson-coefficients" class="coefficient-details" hidden>
+            <summary>查看这组参数得到的系数</summary>
+            <label><span id="coefficient-description"></span><textarea id="coefficient-values" readonly rows="4" spellcheck="false"></textarea></label>
+          </details>
+        </section>
+        <div class="lesson-pair lesson-summary">
+          <section><h3>解说</h3><p id="lesson-explanation"></p></section>
+          <section><h3>不足与下一步</h3><p id="lesson-limitation"></p></section>
+        </div>
+        <div class="lesson-actions">
+          <div class="lesson-action-group">
+            <button type="button" id="previous-lesson" class="outline-button">← 上一步</button>
+            <button type="button" id="lesson-practice-fir" class="outline-button accent-button" hidden>用这组 FIR 参数做实验</button>
+            <button type="button" id="lesson-practice-iir" class="outline-button accent-button" hidden>用这组 IIR 参数做实验</button>
+          </div>
+          <button type="button" id="next-lesson" class="solid-button lesson-next">下一步 →</button>
+        </div>
+      </article>
+    </section>
+
+    <section id="studio" aria-label="自由实验" hidden>
+    <section class="preset-bar" aria-label="实验预设">
+      <span class="preset-label">实验预设</span>
+      <div class="presets">
+        <button type="button" data-preset="lowpass" aria-pressed="true"><span aria-hidden="true">↘</span> 抑制高频干扰</button>
+        <button type="button" data-preset="highpass" aria-pressed="false"><span aria-hidden="true">↗</span> 去除低频漂移</button>
+        <button type="button" data-preset="bandstop" aria-pressed="false"><span aria-hidden="true">∪</span> 消除 50 Hz 工频</button>
+        <button type="button" data-preset="bandpass" aria-pressed="false"><span aria-hidden="true">∩</span> 语音频段</button>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <aside class="controls" aria-label="实验参数">
+        <section class="panel settings" aria-labelledby="source-title">
+          <div class="settings-heading"><span class="section-icon" aria-hidden="true">∿</span><h2 id="source-title">信号源</h2></div>
+          <div class="segmented source-switch" role="group" aria-label="信号来源">
+            <button type="button" id="source-sim" aria-pressed="true">模拟信号</button>
+            <button type="button" id="source-mic" aria-pressed="false">麦克风</button>
+          </div>
+          <div id="simulation-controls">
+            <label class="field" for="wave"><span>信号波形</span>
+              <select id="wave">
+                <option value="sine">正弦波</option>
+                <option value="square">方波</option>
+                <option value="triangle">三角波</option>
+                <option value="saw">锯齿波</option>
+                <option value="dual" selected>双音叠加</option>
+              </select>
+            </label>
+            <div class="field-pair">
+              <label class="field" for="frequency"><span>主频</span><span class="number-field"><input id="frequency" type="number" min="5" max="7600" step="1" value="120"><span>Hz</span></span></label>
+              <label class="field" for="tone" id="tone-field"><span>第二频率</span><span class="number-field"><input id="tone" type="number" min="5" max="7600" step="1" value="1800"><span>Hz</span></span></label>
+            </div>
+            <label class="slider-field" for="amplitude"><span class="slider-label">信号振幅 <output id="amplitude-value" for="amplitude">80%</output></span><input id="amplitude" type="range" min="0" max="100" value="80"></label>
+            <div class="noise-heading"><h3>叠加噪声</h3><button type="button" class="text-button" id="new-noise"><span aria-hidden="true">↻</span> 换一组</button></div>
+            <label class="slider-field" for="white"><span class="slider-label">白噪声 <output id="white-value" for="white">24%</output></span><input id="white" type="range" min="0" max="100" value="24"></label>
+            <label class="slider-field" for="pink"><span class="slider-label">1/f 粉红噪声 <output id="pink-value" for="pink">6%</output></span><input id="pink" type="range" min="0" max="100" value="6"></label>
+          </div>
+          <div id="microphone-controls" hidden>
+            <p class="control-note">用电脑麦克风输入语音。采集和滤波均在浏览器内完成。</p>
+            <label class="field" for="mic-device"><span>输入设备</span>
+              <select id="mic-device">
+                <option value="auto">自动优先 USB 麦克风</option>
+                <option value="default">系统默认麦克风</option>
+              </select>
+            </label>
+            <button type="button" id="mic-toggle" class="solid-button">开启麦克风</button>
+            <p class="control-note" id="mic-message" role="status">允许浏览器访问麦克风后开始采集。</p>
+          </div>
+        </section>
+
+        <section class="panel settings" aria-labelledby="filter-title">
+          <div class="settings-heading"><span class="section-icon" aria-hidden="true">⫶</span><h2 id="filter-title">滤波器</h2></div>
+          <div class="segmented" role="group" aria-label="滤波器算法">
+            <button type="button" data-family="iir" aria-pressed="true">IIR</button>
+            <button type="button" data-family="fir" aria-pressed="false">FIR</button>
+            <button type="button" data-family="none" aria-pressed="false">直通</button>
+          </div>
+          <div id="filter-controls">
+            <label class="field" for="filter-shape"><span>滤波类型</span>
+              <select id="filter-shape">
+                <option value="lowpass">低通</option>
+                <option value="highpass">高通</option>
+                <option value="bandpass">带通</option>
+                <option value="bandstop">带阻</option>
+              </select>
+            </label>
+            <div class="field-pair">
+              <label class="field" for="cutoff"><span id="cutoff-label">截止频率</span><span class="number-field"><input id="cutoff" type="number" min="5" max="7600" step="1" value="360"><span>Hz</span></span></label>
+              <label class="field" for="cutoff-high" id="cutoff-high-field" hidden><span>上截止</span><span class="number-field"><input id="cutoff-high" type="number" min="6" max="7600" step="1" value="3000"><span>Hz</span></span></label>
+            </div>
+            <label class="field" for="order" id="order-field"><span id="order-label">阶数</span>
+              <select id="order">
+                <option value="2">2 阶</option>
+                <option value="4" selected>4 阶</option>
+                <option value="6">6 阶</option>
+                <option value="8">8 阶</option>
+              </select>
+            </label>
+            <label class="slider-field" for="taps" id="taps-field" hidden><span class="slider-label">抽头数 <output id="taps-value" for="taps">101</output></span><input id="taps" type="range" min="15" max="801" step="2" value="101"></label>
+          </div>
+          <p class="control-note filter-note" id="filter-note">巴特沃斯 · 截止处约 −3 dB</p>
+        </section>
+      </aside>
+
+      <div class="visuals">
+        <section class="panel plot-panel time-panel" aria-labelledby="waveform-title">
+          <div class="plot-header">
+            <div><h2 id="waveform-title">时域波形</h2><span class="plot-subtitle">信号幅度随时间的变化</span></div>
+            <div class="plot-actions">
+              <span class="plot-unit" id="capture-hold" hidden>暂停快照</span>
+              <label class="compact-select"><span class="sr-only">时域显示窗口</span><select id="time-span">
+                <option value="10">10 ms</option><option value="25">25 ms</option><option value="50" selected>50 ms</option><option value="100">100 ms</option><option value="250">250 ms</option>
+              </select></label>
+              <button type="button" class="outline-button" id="freeze" hidden aria-pressed="false">暂停画面</button>
+            </div>
+          </div>
+          <div class="plot-legend" role="group" aria-label="显示曲线">
+            <button type="button" data-trace="input" aria-pressed="true"><span class="swatch input-swatch"></span>滤波前</button>
+            <button type="button" data-trace="output" aria-pressed="true"><span class="swatch output-swatch"></span>滤波后</button>
+            <button type="button" data-trace="clean" aria-pressed="false"><span class="swatch clean-swatch"></span>无噪参考</button>
+          </div>
+          <div class="chart chart-time"><canvas id="waveform" role="img" aria-label="滤波前后的时域波形"></canvas></div>
+          <div class="time-footer">
+            <dl class="metrics">
+              <div><dt><span class="dot input-swatch"></span>输入 RMS</dt><dd id="input-rms">—</dd></div>
+              <div><dt><span class="dot output-swatch"></span>输出 RMS</dt><dd id="output-rms">—</dd></div>
+              <div><dt>电平变化</dt><dd id="level-delta">—</dd></div>
+            </dl>
+            <div class="listen" id="listen-controls" role="group" aria-label="试听模拟信号">
+              <button type="button" class="outline-button" id="listen-input"><span aria-hidden="true">▸</span> 听输入</button>
+              <button type="button" class="outline-button accent-button" id="listen-output"><span aria-hidden="true">▸</span> 听输出</button>
+            </div>
+          </div>
+          <p id="audio-message" class="audio-message" role="status" hidden></p>
+        </section>
+
+        <div class="small-plots">
+          <section class="panel plot-panel" aria-labelledby="spectrum-title">
+            <div class="plot-header"><div><h2 id="spectrum-title">FFT 频谱</h2><span class="plot-subtitle">滤波前后各频率的幅度</span></div><span class="plot-unit">dBFS</span></div>
+            <div class="chart chart-small"><canvas id="spectrum" role="img" aria-label="滤波前后的 FFT 幅度谱，频率为对数坐标"></canvas></div>
+          </section>
+          <section class="panel plot-panel" aria-labelledby="response-title">
+            <div class="plot-header"><div><h2 id="response-title">幅频响应</h2><span class="plot-subtitle">滤波器对不同频率的增益</span></div><span class="plot-unit">dB</span></div>
+            <div class="chart chart-small"><canvas id="response" role="img" aria-label="当前滤波器的幅频响应，频率为对数坐标"></canvas></div>
+          </section>
+        </div>
+        <p class="chart-note">频率轴采用对数刻度。虚线标出截止频率，悬停图表可读数。</p>
+      </div>
+    </div>
+    </section>
+  </main>
+</body>
+</html>

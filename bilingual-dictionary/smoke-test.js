@@ -2,7 +2,7 @@
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
-const DIR = "D:\\Code\\bilingual-dictionary";
+const DIR = __dirname;
 
 const html = fs.readFileSync(path.join(DIR, "index.html"), "utf8");
 const m = html.match(/<script>([\s\S]*?)<\/script>/);
@@ -168,7 +168,7 @@ const derived = renderDerived("lives");
 assert(derived.includes('href="#/life"') && derived.includes("复数"), "derived page links back to life");
 
 const home = renderHome();
-assert(home.includes("card-grid") && home.includes("dream") && home.includes("banana"), "home page renders cards");
+assert(home.includes("card-grid") && home.includes("dream") && home.includes("homePager"), "home renders featured cards and pagination");
 
 const notfound = renderNotFound("xyzzy");
 assert(notfound.includes("未收录"), "not-found page renders");
