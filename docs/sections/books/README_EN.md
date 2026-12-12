@@ -1,0 +1,21 @@
+# Books
+
+[简体中文](README_CN.md) · **English** · [Overview](README.md) · [All sections](../README_EN.md) · [Repository](../../../README_EN.md)
+
+Search by title or author on the destination site. For a specific edition, compare translator, publisher and publication year.
+
+[GitHub Pages](https://etherealnymph.github.io/web-projects/books.html) · [Section source](../../../books.html) · [Local page](http://127.0.0.1:8123/books.html)
+
+## Directory (3)
+
+This section lists external catalogs. Collections, available formats and access conditions depend on each site.
+
+| Project | Purpose | Files or external site |
+| --- | --- | --- |
+| Sudugu | Read Chinese fiction in the browser. | [www.suduguu.com](https://www.suduguu.com/) |
+| Zhixuan Library | Search a catalog of TXT editions. | [zxcs.zip](https://zxcs.zip/) |
+| Chinese E-book Library | Search titles and inspect available editions. | [zh.zchongqing.ru](https://zh.zchongqing.ru/) |
+
+## Related sections
+
+[Engineering Community](../forum/README_EN.md) · [Study & Competitions](../learning-quiz/README_EN.md)

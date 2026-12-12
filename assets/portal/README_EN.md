@@ -1,0 +1,46 @@
+# Maintaining the Guanlan portal
+
+[简体中文](README_CN.md) · **English** · [Overview](README.md) · [Repository](../../README_EN.md) · [Section index](../../docs/sections/README_EN.md)
+
+[Home](../../index.html), [Games](../../games.html) and [Search](../../search.html) have separate HTML entry points. When updating the shared interface, check the styles and scripts loaded by each page. The [Course Center](../../courses/index.html) sits one level deeper and uses `data-root="../"` to resolve links from the repository root.
+
+## Files
+
+| File | Purpose |
+| --- | --- |
+| [`catalog.js`](catalog.js) | Sections, cards, search terms and entry URLs |
+| [`frame.js`](frame.js) | Shared navigation, footer, dialogs, cards and deduplication by primary URL |
+| [`site.js`](site.js) | Theme, command palette, bookmarks, recent visits and feedback |
+| [`home.js`](home.js) | Homepage picks, filters and pagination |
+| [`sections.js`](sections.js) | Section and search pages, including query and tag filters |
+| [`site.css`](site.css) | Typography, colors, navigation and shared components |
+| [`home.css`](home.css) | Homepage layout and styles reused across pages |
+| [`sections.css`](sections.css) | Layouts for sections, search and the course center |
+| [`guanlan.svg`](guanlan.svg) | Portal mark |
+| [`covers/waves.md`](covers/waves.md) | Notes on the day and night wave artwork |
+
+The portal loads `catalog.js`, `frame.js` and `site.js` in order. Home then loads `home.js`. Section and search pages load `sections.js`. The current pages do not load the older `portal.mjs`, `hero.js` or `portal.css`.
+
+## Update project listings
+
+1. Find the section in `window.PORTAL_DATA`. Follow an adjacent card for its title, tag, description, search terms and `entries`. Match the page’s `data-section` attribute to the section `id`.
+2. The portal uses `entries[0].href` to merge duplicate projects and store bookmarks. Use exactly the same case, trailing slash and filename wherever a project appears. Local paths start at the repository root. Under `file://`, the portal appends `index.html` to local directory links ending with a slash.
+3. Keep `target="_blank"` and `rel="noopener noreferrer"` on external links. For homepage picks, check the `curated` list in `home.js` and any links written directly in the homepage HTML.
+4. Update the section’s `<noscript>` links and both guides in `docs/sections/<id>/`. Recount cards and unique primary URLs. The current 11 sections have 95 cards representing 83 projects.
+
+## Local checks
+
+Run these commands from the repository root. The first five check JavaScript syntax with Node.js. The final command starts the static server.
+
+```bash
+node --check assets/portal/catalog.js
+node --check assets/portal/frame.js
+node --check assets/portal/site.js
+node --check assets/portal/home.js
+node --check assets/portal/sections.js
+python -m http.server 8123 --bind 127.0.0.1
+```
+
+- Navigate from [Home](http://127.0.0.1:8123/) to [Games](http://127.0.0.1:8123/games.html). Check navigation, theme and cards at desktop and phone widths.
+- Press **Ctrl + K** or **⌘ K** and search for **逐潮**. Choose a tag and type a query on a section page. Reload to confirm that `tag` and `q` restore the filters.
+- Bookmark a project listed in several sections. Check **我的空间** on the homepage, follow the return link from [Courses](http://127.0.0.1:8123/courses/) and open the local `index.html` directly to test directory links.

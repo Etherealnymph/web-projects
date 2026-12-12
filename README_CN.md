@@ -1,38 +1,66 @@
-<div align="center">
+# 观澜 · 实验与造物
 
-[![Portal](https://img.shields.io/badge/Portal-All_Projects-6e7781?style=flat-square)](https://etherealnymph.github.io/web-projects/index.html#projects) ![Stack](https://img.shields.io/badge/Stack-HTML%20%7C%20CSS%20%7C%20JavaScript-e34c26?style=flat-square)
+**简体中文** · [English](README_EN.md) · [概览](README.md) · [GitHub Pages](https://etherealnymph.github.io/web-projects/) · [仓库](https://github.com/Etherealnymph/web-projects)
 
-# 实验与造物 · Web Projects
+在浏览器里搭建电路、比较仿真结果、复习课程或运行 3D 游戏。第一次访问时，可以从[游戏分区](docs/sections/games/README_CN.md)、[芯片工作台](docs/sections/workbench/README_CN.md)或[学习题库](docs/sections/learning-quiz/README_CN.md)开始。
 
-**Etherealnymph 的浏览器实验、学习工具与游戏集合。**
+[![新版首页](docs/guanlan-day.jpg)](https://etherealnymph.github.io/web-projects/)
 
-[![English](https://img.shields.io/badge/English-README__EN-2f6feb?style=flat-square)](README_EN.md) [![中文](https://img.shields.io/badge/%E4%B8%AD%E6%96%87-README__CN-d1492f?style=flat-square)](README_CN.md) [![README](https://img.shields.io/badge/README-index-6e7781?style=flat-square)](README.md)
+## 本地运行
 
-[English](README_EN.md) · **简体中文** · [README 索引](README.md)
+下载仓库并保留目录结构。在根目录运行以下命令，用浏览器打开 [首页](http://127.0.0.1:8123/)。
 
-<a href="docs/portal.png"><img src="docs/portal.png" alt="项目总入口" width="880"></a>
+```bash
+python -m http.server 8123 --bind 127.0.0.1
+```
 
-</div>
+- 双击 `index.html` 即可**浏览首页和分区**。《逐潮》和《群岛前线》均可离线运行，需要支持 WebGL 2 并开启硬件加速。
+- 部分实验通过 HTTP 加载 ES 模块、WebAssembly 或 JSON 数据。要**上传课件或创建课程**，先关闭占用 8123 端口的静态服务，再运行 `python courses/serve.py`。
+- 论坛、签到和在线工具链接到外站。[博客](blog-platform/README_CN.md)和[行情服务](stock-quote-api/README_CN.md)需要**单独运行后端**。
 
-## 项目简介
+## 找项目和保存进度
 
-一组自包含的浏览器项目：电路与器件实验室、学习工具、物理与数学沙盒、游戏，以及少数需要服务端的应用。绝大多数是无需构建、无需账号的静态页面；除项目明确说明的后端外，数据都留在浏览器里。
+按 **Ctrl + K** 或 **⌘ K**，输入项目名或关键词，用方向键选择并回车。分区页支持分类筛选，搜索地址可直接分享。点卡片的书签，在首页「我的空间」查看收藏与最近打开。
 
-大多数项目是纯 HTML/CSS/JavaScript，可直接打开。使用 ES Module、WebAssembly 或 JSON 数据的页面需要通过 HTTP 访问。两个项目需要服务端：**博客平台**（Node.js + MongoDB）与 **A 股行情后端**（FastAPI + AKShare）。
+主题、收藏和进度保存在当前浏览器。更换浏览器、设备或访问地址前，从 [课程中心](courses/README_CN.md) 导出进度。游戏记录和札记正文单独保存。
 
-## 快速开始
+## 主题分区
 
-| | |
-| --- | --- |
-| 项目总入口 | [index.html#projects](https://etherealnymph.github.io/web-projects/index.html#projects) |
-| 本地 | `python -m http.server 8123`，打开 `http://127.0.0.1:8123/` |
-| 课程中心与 PPT 管理 | `python courses/serve.py`，打开 `http://127.0.0.1:8123/courses/`。详见 [课程资料目录](courses/README.md)。 |
-| English | [README_EN.md](README_EN.md) |
+11 个分区合计 95 张卡片。按主链接去重后，[全站搜索](search.html) 收录 83 个项目。同一项目在不同分区共用收藏状态。
 
-## 项目
-
-| 项目 | README | 网页 | 说明 |
+| 分区说明 | 卡片数 | 内容 | 网页与源码 |
 | --- | --- | --- | --- |
+| [芯片工作台](docs/sections/workbench/README_CN.md) | 4 | 电路仿真、拓扑探索与数字逻辑 | [打开](https://etherealnymph.github.io/web-projects/workbench.html) · [`workbench.html`](workbench.html) |
+| [个人项目](docs/sections/personal-projects/README_CN.md) | 2 | 私人写作与工程札记 | [打开](https://etherealnymph.github.io/web-projects/personal-projects.html) · [`personal-projects.html`](personal-projects.html) |
+| [学习题库](docs/sections/learning-quiz/README_CN.md) | 4 | 课程、习题、竞赛命题与复习记录 | [打开](https://etherealnymph.github.io/web-projects/learning-quiz.html) · [`learning-quiz.html`](learning-quiz.html) |
+| [每日签到](docs/sections/checkin/README_CN.md) | 5 | 常用服务的签到和个人中心入口 | [打开](https://etherealnymph.github.io/web-projects/checkin.html) · [`checkin.html`](checkin.html) |
+| [论坛社区](docs/sections/forum/README_CN.md) | 6 | 电子工程论坛、留言板与课程笔记 | [打开](https://etherealnymph.github.io/web-projects/forum.html) · [`forum.html`](forum.html) |
+| [本地项目](docs/sections/projects/README_CN.md) | 30 | 交互实验、仪表、训练工具与小游戏 | [打开](https://etherealnymph.github.io/web-projects/projects.html) · [`projects.html`](projects.html) |
+| [游戏分区](docs/sections/games/README_CN.md) | 11 | 水上竞速、夺旗演习、沙盒和联机游戏 | [打开](https://etherealnymph.github.io/web-projects/games.html) · [`games.html`](games.html) |
+| [书籍分区](docs/sections/books/README_CN.md) | 3 | 中文电子书检索与阅读入口 | [打开](https://etherealnymph.github.io/web-projects/books.html) · [`books.html`](books.html) |
+| [AI 分区](docs/sections/ai/README_CN.md) | 16 | 模型对话、创作工具与服务控制台 | [打开](https://etherealnymph.github.io/web-projects/ai.html) · [`ai.html`](ai.html) |
+| [电子设计](docs/sections/eda/README_CN.md) | 11 | 数据手册、仿真模型、在线设计与开发板工具 | [打开](https://etherealnymph.github.io/web-projects/eda.html) · [`eda.html`](eda.html) |
+| [模块资料](docs/sections/modules/README_CN.md) | 3 | 语音模块 SDK、开发板文档与术语查询 | [打开](https://etherealnymph.github.io/web-projects/modules.html) · [`modules.html`](modules.html) |
+
+## 游戏和模型
+
+[![三款 3D 游戏的实机封面](docs/guanlan-games.jpg)](https://etherealnymph.github.io/web-projects/games.html)
+
+- [逐潮](tide-rush/README_CN.md) · [竞速录音](tide-rush/previews/sound.wav)
+- [群岛前线](island-command/README_CN.md) · [演习录音](island-command/previews/sound.wav)
+- [模型导入与复用](island-command/models/README_CN.md) · [145 GLB](island-command/models/manifest.json) · [ZIP](island-command/models.zip)
+
+## 项目文档
+
+「网页」列链接到 GitHub Pages。要预览尚未发布的改动，请运行本地版本。
+
+| 项目 | 文档 | 网页 | 说明 |
+| --- | --- | --- | --- |
+| **群岛前线** | [EN](island-command/README_EN.md) · [中文](island-command/README_CN.md) | [打开](https://etherealnymph.github.io/web-projects/island-command/index.html) | 三张群岛地图上的即时夺旗演习，附可复用的模型库。 |
+| **逐潮** | [EN](tide-rush/README_EN.md) · [中文](tide-rush/README_CN.md) | [打开](https://etherealnymph.github.io/web-projects/tide-rush/index.html) | 喷射艇竞速、自由航行和跳台空翻。 |
+| **第十一届集创赛** | [EN](ciciec/README_EN.md) · [中文](ciciec/README_CN.md) | [打开](https://etherealnymph.github.io/web-projects/ciciec/11ciciecindex.html) | 技术方向、赛题、选题推荐和企业资料。 |
+| **课程中心** | [EN](courses/README_EN.md) · [中文](courses/README_CN.md) | [打开](https://etherealnymph.github.io/web-projects/courses/index.html) | 按学科浏览实验、管理课件、查询术语和导出进度。 |
+| **数字滤波实验室** | [页面源码](digital-filter-lab/index.html) | [打开](https://etherealnymph.github.io/web-projects/digital-filter-lab/) | 比较数字滤波器的响应。 |
 | **硅海图谱** / Analog Atlas | [EN](analog-atlas/README_EN.md) · [中文](analog-atlas/README_CN.md) | [打开](https://etherealnymph.github.io/web-projects/analog-atlas/) | 振荡器、基准源与 PLL 的模拟设计空间浏览器。 |
 | **中英双语词典** / Bilingual Dictionary | [EN](bilingual-dictionary/README_EN.md) · [中文](bilingual-dictionary/README_CN.md) | [打开](https://etherealnymph.github.io/web-projects/bilingual-dictionary/) | 1,684 词条的电子与计算机中英词典。 |
 | **博客平台** / Blog Platform | [EN](blog-platform/README_EN.md) · [中文](blog-platform/README_CN.md) | — | Express + MongoDB 博客，邀请码注册（需服务端）。 |
@@ -58,7 +86,7 @@
 
 | 页面 | 网页 | 说明 |
 | --- | --- | --- |
-| **项目总入口** | [index.html](https://etherealnymph.github.io/web-projects/index.html) | 带搜索、筛选、收藏与学习路线的总入口。 |
+| **项目总入口** | [index.html](https://etherealnymph.github.io/web-projects/index.html) | 浏览分区、搜索项目并管理收藏。 |
 | **AI 工具大全** | [ai-tools.html](https://etherealnymph.github.io/web-projects/ai-tools.html) | AI 工具与资源集合入口。 |
 | **霓虹疾驰** | [neon-rush-3d.html](https://etherealnymph.github.io/web-projects/neon-rush-3d.html) | 霓虹风格 3D 跑酷游戏，使用本地 Three.js。 |
 | **猫咪互动页** | [cat-playground.html](https://etherealnymph.github.io/web-projects/cat-playground.html) | 以猫咪为主题的互动娱乐页面。 |
@@ -80,26 +108,8 @@
 | **作业 1** | [homework-1.html](https://etherealnymph.github.io/web-projects/homework-1.html) | 课程或实验作业页面。 |
 | **作业 3** | [homework-3.html](https://etherealnymph.github.io/web-projects/homework-3.html) | 课程或实验作业页面。 |
 
-## 目录结构
+## 维护与反馈
 
-```text
-web-projects/
-├─ index.html              # 总入口：搜索、筛选、收藏与学习路线
-├─ assets/portal/          # 总入口样式与脚本
-├─ <project>/              # 每个项目一个目录，含 README_EN / README_CN
-├─ <page>.html             # 单页实验、游戏与工具
-├─ stock-quote-api/        # FastAPI + AKShare 行情服务
-└─ docs/portal.png
-```
+参阅 [门户维护说明](assets/portal/README_CN.md) 了解项目目录、导航和卡片的关系。报告问题时请附入口路径、复现步骤、浏览器和截图。
 
-## 约定
-
-- 每个项目目录保留 `README.md`（索引）、`README_EN.md`、`README_CN.md`，必要时附 `README_ORIGINAL.md` 保存原详细说明。
-- 截图放在 `<project>/docs/`。
-- 在线地址规则：`https://etherealnymph.github.io/web-projects/<path>`。
-
-## 作者
-
-**Etherealnymph** — [2115487769@qq.com](mailto:2115487769@qq.com)
-
-更多项目：[web-projects](https://github.com/Etherealnymph/web-projects) · [项目总入口](https://etherealnymph.github.io/web-projects/index.html#projects)
+[原始说明](README_ORIGINAL.md) · [问题反馈](https://github.com/Etherealnymph/web-projects/issues) · [Etherealnymph](https://github.com/Etherealnymph) · [2115487769@qq.com](mailto:2115487769@qq.com)

@@ -1,70 +1,99 @@
-<div align="center">
+# Guanlan · Web Projects
 
-[![Portal](https://img.shields.io/badge/Portal-All_Projects-6e7781?style=flat-square)](https://etherealnymph.github.io/web-projects/index.html#projects) ![Stack](https://img.shields.io/badge/Stack-HTML%20%7C%20CSS%20%7C%20JavaScript-e34c26?style=flat-square)
+[简体中文](README_CN.md) · **English** · [Overview](README.md) · [GitHub Pages](https://etherealnymph.github.io/web-projects/) · [Repository](https://github.com/Etherealnymph/web-projects)
 
-# Web Projects
+Build circuits, compare simulation runs, review coursework and play 3D games in a browser. Start with [Games](docs/sections/games/README_EN.md), [Chip Workbench](docs/sections/workbench/README_EN.md) or [Study & Competitions](docs/sections/learning-quiz/README_EN.md).
 
-**Etherealnymph's collection of browser labs, learning tools and games.**
+[![Guanlan homepage](docs/guanlan-day.jpg)](https://etherealnymph.github.io/web-projects/)
 
-[![English](https://img.shields.io/badge/English-README__EN-2f6feb?style=flat-square)](README_EN.md) [![中文](https://img.shields.io/badge/%E4%B8%AD%E6%96%87-README__CN-d1492f?style=flat-square)](README_CN.md) [![README](https://img.shields.io/badge/README-index-6e7781?style=flat-square)](README.md)
+## Run locally
 
-**English** · [简体中文](README_CN.md) · [README index](README.md)
+Download the repository with its directory structure intact. Run the following command from the root and open the [homepage](http://127.0.0.1:8123/).
 
-<a href="docs/portal.png"><img src="docs/portal.png" alt="Project portal" width="880"></a>
+```bash
+python -m http.server 8123 --bind 127.0.0.1
+```
 
-</div>
+- Open `index.html` to **browse the portal**. Tide Rush and Island Command work offline with WebGL 2 and hardware acceleration.
+- Some labs use HTTP to load ES modules, WebAssembly or JSON. To **upload slides or create courses**, stop the static server on port 8123 and run `python courses/serve.py`.
+- Forums, check-ins and online tools link to other sites. The [blog](blog-platform/README_EN.md) and [quote service](stock-quote-api/README_EN.md) need **separate backends**.
 
-## Overview
+## Find a project and keep your progress
 
-A collection of self-contained browser projects: circuit and device labs, study tools, physics and math playgrounds, games, and a few server-backed applications. Most are static pages that need no build step and no account; data stays in the browser unless a project explicitly documents a backend.
+Press **Ctrl + K** or **⌘ K**, type a name or keyword, use the arrow keys and press Enter. Section filters and the search term are reflected in the URL. Use a card’s bookmark button, then open My Space on the homepage to see favorites and recent visits.
 
-Most projects are plain HTML/CSS/JavaScript and open directly. Pages that use ES modules, WebAssembly or JSON data must be served over HTTP. Two projects need a server: **Blog Platform** (Node.js + MongoDB) and the **Stock Quote API** (FastAPI + AKShare).
+The browser stores theme preferences, bookmarks and progress. Before changing devices, browsers or site addresses, export progress from the [Course Center](courses/README_EN.md). Game records and note text have separate storage.
 
-## Quick start
+## Sections
 
-| | |
-| --- | --- |
-| Project portal | [index.html#projects](https://etherealnymph.github.io/web-projects/index.html#projects) |
-| Local | `python -m http.server 8123`, then open `http://127.0.0.1:8123/` |
-| 简体中文 | [README_CN.md](README_CN.md) |
+The 11 sections contain 95 cards. [Site search](search.html) groups them by primary URL into 83 projects. A bookmark follows the same project across sections.
 
-## Projects
-
-| Project | README | Live page | Description |
+| Section | Cards | What you can do | Page and source |
 | --- | --- | --- | --- |
-| **Analog Atlas** / 硅海图谱 | [EN](analog-atlas/README_EN.md) · [中文](analog-atlas/README_CN.md) | [open](https://etherealnymph.github.io/web-projects/analog-atlas/) | Analog design-space explorer for oscillators, references and PLLs. |
-| **Bilingual Dictionary** / 中英双语词典 | [EN](bilingual-dictionary/README_EN.md) · [中文](bilingual-dictionary/README_CN.md) | [open](https://etherealnymph.github.io/web-projects/bilingual-dictionary/) | 1,684-entry EN⇄ZH dictionary for electronics and CS. |
+| [Chip Workbench](docs/sections/workbench/README_EN.md) | 4 | Circuit simulation, analog topologies and digital logic | [Visit](https://etherealnymph.github.io/web-projects/workbench.html) · [`workbench.html`](workbench.html) |
+| [Personal Projects](docs/sections/personal-projects/README_EN.md) | 2 | Private writing and engineering notes | [Visit](https://etherealnymph.github.io/web-projects/personal-projects.html) · [`personal-projects.html`](personal-projects.html) |
+| [Study & Competitions](docs/sections/learning-quiz/README_EN.md) | 4 | Courses, exercises, competition briefs and review history | [Visit](https://etherealnymph.github.io/web-projects/learning-quiz.html) · [`learning-quiz.html`](learning-quiz.html) |
+| [Daily Check-ins](docs/sections/checkin/README_EN.md) | 5 | Check-in pages and service dashboards | [Visit](https://etherealnymph.github.io/web-projects/checkin.html) · [`checkin.html`](checkin.html) |
+| [Engineering Community](docs/sections/forum/README_EN.md) | 6 | Electronics forums, discussion boards and course notes | [Visit](https://etherealnymph.github.io/web-projects/forum.html) · [`forum.html`](forum.html) |
+| [Local Projects](docs/sections/projects/README_EN.md) | 30 | Interactive labs, instruments, trainers and games | [Visit](https://etherealnymph.github.io/web-projects/projects.html) · [`projects.html`](projects.html) |
+| [Games](docs/sections/games/README_EN.md) | 11 | Jet-boat racing, capture the flag, sandboxes and online games | [Visit](https://etherealnymph.github.io/web-projects/games.html) · [`games.html`](games.html) |
+| [Books](docs/sections/books/README_EN.md) | 3 | Chinese book search and reading portals | [Visit](https://etherealnymph.github.io/web-projects/books.html) · [`books.html`](books.html) |
+| [AI Tools & Services](docs/sections/ai/README_EN.md) | 16 | Chat, creative tools and service dashboards | [Visit](https://etherealnymph.github.io/web-projects/ai.html) · [`ai.html`](ai.html) |
+| [Electronic Design](docs/sections/eda/README_EN.md) | 11 | Datasheets, simulation models, design and board tools | [Visit](https://etherealnymph.github.io/web-projects/eda.html) · [`eda.html`](eda.html) |
+| [Board & Module Guides](docs/sections/modules/README_EN.md) | 3 | Voice SDKs, board documentation and a technical glossary | [Visit](https://etherealnymph.github.io/web-projects/modules.html) · [`modules.html`](modules.html) |
+
+## Games and assets
+
+[![The games directory with three gameplay covers](docs/guanlan-games.jpg)](https://etherealnymph.github.io/web-projects/games.html)
+
+- [Tide Rush](tide-rush/README_EN.md) · [Race audio](tide-rush/previews/sound.wav)
+- [Island Command](island-command/README_EN.md) · [Exercise audio](island-command/previews/sound.wav)
+- [Asset import guide](island-command/models/README_EN.md) · [145 GLB](island-command/models/manifest.json) · [ZIP](island-command/models.zip)
+
+## Project guides
+
+The page column uses the repository’s GitHub Pages URLs. Run your local checkout to see edits before publication.
+
+| Project | Guides | Page | Description |
+| --- | --- | --- | --- |
+| **Island Command** | [EN](island-command/README_EN.md) · [中文](island-command/README_CN.md) | [Open](https://etherealnymph.github.io/web-projects/island-command/index.html) | A three-map capture-the-flag exercise with a reusable 3D asset library. |
+| **Tide Rush** | [EN](tide-rush/README_EN.md) · [中文](tide-rush/README_CN.md) | [Open](https://etherealnymph.github.io/web-projects/tide-rush/index.html) | Jet-boat races, solo practice and aerial rolls. |
+| **11th CICIEC** | [EN](ciciec/README_EN.md) · [中文](ciciec/README_CN.md) | [Open](https://etherealnymph.github.io/web-projects/ciciec/11ciciecindex.html) | Track directories, briefs, selection notes and sponsor profiles. |
+| **Course Center** | [EN](courses/README_EN.md) · [中文](courses/README_CN.md) | [Open](https://etherealnymph.github.io/web-projects/courses/index.html) | Browse subjects, manage slides, look up terms and export progress. |
+| **Digital Filter Lab** | [Source](digital-filter-lab/index.html) | [Open](https://etherealnymph.github.io/web-projects/digital-filter-lab/) | Compare digital filter responses. |
+| **Analog Atlas** / 硅海图谱 | [EN](analog-atlas/README_EN.md) · [中文](analog-atlas/README_CN.md) | [Open](https://etherealnymph.github.io/web-projects/analog-atlas/) | Analog design-space explorer for oscillators, references and PLLs. |
+| **Bilingual Dictionary** / 中英双语词典 | [EN](bilingual-dictionary/README_EN.md) · [中文](bilingual-dictionary/README_CN.md) | [Open](https://etherealnymph.github.io/web-projects/bilingual-dictionary/) | 1,684-entry EN⇄ZH dictionary for electronics and CS. |
 | **Blog Platform** / 博客平台 | [EN](blog-platform/README_EN.md) · [中文](blog-platform/README_CN.md) | — | Express + MongoDB blog with invite-only accounts (server-side). |
-| **Circuit Lab** / 观澜电路 | [EN](circuit-lab/README_EN.md) · [中文](circuit-lab/README_CN.md) | [open](https://etherealnymph.github.io/web-projects/circuit-lab/) | Real ngspice WebAssembly circuit simulation workbench. |
-| **Field Drift** / 场海 | [EN](field-drift/README_EN.md) · [中文](field-drift/README_CN.md) | [open](https://etherealnymph.github.io/web-projects/field-drift/) | Electromagnetic drifting game, nine physics labs and a field studio. |
-| **Fourier Contour** / 圆上之圆 | [EN](fourier-contour/README_EN.md) · [中文](fourier-contour/README_CN.md) | [open](https://etherealnymph.github.io/web-projects/fourier-contour/) | Epicycle drawing and image → Fourier parameter documents. |
-| **GM/ID Studio** / GM/ID 设计工作台 | [EN](gm-id-studio/README_EN.md) · [中文](gm-id-studio/README_CN.md) | [open](https://etherealnymph.github.io/web-projects/gm-id-studio/dist/GM-ID-Studio.html) | gm/Id transistor sizing workbench on a TSMC 0.18 µm RF model card. |
-| **Insight Space** / 体悟集 | [EN](insight-space/README_EN.md) · [中文](insight-space/README_CN.md) | [open](https://etherealnymph.github.io/web-projects/insight-space/) | Private invite-only journal with optional Supabase backend. |
-| **Life Guide** / 高性价比人生指南 | [EN](life-guide/README_EN.md) · [中文](life-guide/README_CN.md) | [open](https://etherealnymph.github.io/web-projects/life-guide/) | 767 life recommendations scored by cost, payoff and evidence. |
-| **Logic Loom** / 逻辑织机 | [EN](logic-loom/README_EN.md) · [中文](logic-loom/README_CN.md) | [open](https://etherealnymph.github.io/web-projects/logic-loom/) | Build an 8-bit CPU from NAND gates in 20 levels. |
-| **Math Competition** / 大学生数学竞赛 | [EN](math-competition/README_EN.md) · [中文](math-competition/README_CN.md) | [open](https://etherealnymph.github.io/web-projects/math-competition/web/) | 208 competition problems with full solutions and a projector. |
-| **Mini World** / 迷你世界 | [EN](mini-world/README_EN.md) · [中文](mini-world/README_CN.md) | [open](https://etherealnymph.github.io/web-projects/mini-world/) | Browser 3D voxel sandbox with ten worlds and vehicles. |
-| **Number Sense Trainer** / 数感训练场 | [EN](number-sense-trainer.src/README_EN.md) · [中文](number-sense-trainer.src/README_CN.md) | [open](https://etherealnymph.github.io/web-projects/number-sense-trainer.html) |  |
-| **OpenCircuit EDA** / 开源电路 EDA | [中文](opencircuit-eda/README.md) | [open](https://etherealnymph.github.io/web-projects/opencircuit-eda/) | Browser-based Spice-style EDA: schematic capture, netlist parsing, MNA DC/transient/AC simulation, oscilloscope, spectrum and PDK libraries. |
-| **Semiconductor Devices** / 半导体物理与器件 | [EN](semiconductor-devices/README_EN.md) · [中文](semiconductor-devices/README_CN.md) | [open](https://etherealnymph.github.io/web-projects/semiconductor-devices/) | One-page-per-question semiconductor physics final review. |
-| **Silicon Notes** / 硅间札记 | [EN](silicon-notes/README_EN.md) · [中文](silicon-notes/README_CN.md) | [open](https://etherealnymph.github.io/web-projects/silicon-notes/) | Local-first chip-design notebook with evidence tracking. |
-| **Tidal Soundscape** / 潮汐声景 | [EN](soundscape/README_EN.md) · [中文](soundscape/README_CN.md) | [open](https://etherealnymph.github.io/web-projects/soundscape/) | 18-layer real-time synthesized soundscape mixer. |
-| **SPICE RF Calculator** / TSMC RF 器件计算器 | [EN](spice-rf-calculator/README_EN.md) · [中文](spice-rf-calculator/README_CN.md) | [open](https://etherealnymph.github.io/web-projects/spice-rf-calculator/spice-rf-calculator.html) | BSIM3v3 DC / small-signal / RF device calculator. |
-| **Stock Trading Simulator** / 股市训练场 | [EN](stock-trading-simulator/README_EN.md) · [中文](stock-trading-simulator/README_CN.md) | [open](https://etherealnymph.github.io/web-projects/stock-trading-simulator/stock-trading-simulator.html) | Simulated A-share trading terminal with optional quote API. |
+| **Circuit Lab** / 观澜电路 | [EN](circuit-lab/README_EN.md) · [中文](circuit-lab/README_CN.md) | [Open](https://etherealnymph.github.io/web-projects/circuit-lab/) | Real ngspice WebAssembly circuit simulation workbench. |
+| **Field Drift** / 场海 | [EN](field-drift/README_EN.md) · [中文](field-drift/README_CN.md) | [Open](https://etherealnymph.github.io/web-projects/field-drift/) | Electromagnetic drifting game, nine physics labs and a field studio. |
+| **Fourier Contour** / 圆上之圆 | [EN](fourier-contour/README_EN.md) · [中文](fourier-contour/README_CN.md) | [Open](https://etherealnymph.github.io/web-projects/fourier-contour/) | Epicycle drawing and image → Fourier parameter documents. |
+| **GM/ID Studio** / GM/ID 设计工作台 | [EN](gm-id-studio/README_EN.md) · [中文](gm-id-studio/README_CN.md) | [Open](https://etherealnymph.github.io/web-projects/gm-id-studio/dist/GM-ID-Studio.html) | gm/Id transistor sizing workbench on a TSMC 0.18 µm RF model card. |
+| **Insight Space** / 体悟集 | [EN](insight-space/README_EN.md) · [中文](insight-space/README_CN.md) | [Open](https://etherealnymph.github.io/web-projects/insight-space/) | Private invite-only journal with optional Supabase backend. |
+| **Life Guide** / 高性价比人生指南 | [EN](life-guide/README_EN.md) · [中文](life-guide/README_CN.md) | [Open](https://etherealnymph.github.io/web-projects/life-guide/) | 767 life recommendations scored by cost, payoff and evidence. |
+| **Logic Loom** / 逻辑织机 | [EN](logic-loom/README_EN.md) · [中文](logic-loom/README_CN.md) | [Open](https://etherealnymph.github.io/web-projects/logic-loom/) | Build an 8-bit CPU from NAND gates in 20 levels. |
+| **Math Competition** / 大学生数学竞赛 | [EN](math-competition/README_EN.md) · [中文](math-competition/README_CN.md) | [Open](https://etherealnymph.github.io/web-projects/math-competition/web/) | 208 competition problems with full solutions and a projector. |
+| **Mini World** / 迷你世界 | [EN](mini-world/README_EN.md) · [中文](mini-world/README_CN.md) | [Open](https://etherealnymph.github.io/web-projects/mini-world/) | Browser 3D voxel sandbox with ten worlds and vehicles. |
+| **Number Sense Trainer** / 数感训练场 | [EN](number-sense-trainer.src/README_EN.md) · [中文](number-sense-trainer.src/README_CN.md) | [Open](https://etherealnymph.github.io/web-projects/number-sense-trainer.html) |  |
+| **OpenCircuit EDA** / 开源电路 EDA | [中文](opencircuit-eda/README.md) | [Open](https://etherealnymph.github.io/web-projects/opencircuit-eda/) | Browser-based Spice-style EDA: schematic capture, netlist parsing, MNA DC/transient/AC simulation, oscilloscope, spectrum and PDK libraries. |
+| **Semiconductor Devices** / 半导体物理与器件 | [EN](semiconductor-devices/README_EN.md) · [中文](semiconductor-devices/README_CN.md) | [Open](https://etherealnymph.github.io/web-projects/semiconductor-devices/) | One-page-per-question semiconductor physics final review. |
+| **Silicon Notes** / 硅间札记 | [EN](silicon-notes/README_EN.md) · [中文](silicon-notes/README_CN.md) | [Open](https://etherealnymph.github.io/web-projects/silicon-notes/) | Local-first chip-design notebook with evidence tracking. |
+| **Tidal Soundscape** / 潮汐声景 | [EN](soundscape/README_EN.md) · [中文](soundscape/README_CN.md) | [Open](https://etherealnymph.github.io/web-projects/soundscape/) | 18-layer real-time synthesized soundscape mixer. |
+| **SPICE RF Calculator** / TSMC RF 器件计算器 | [EN](spice-rf-calculator/README_EN.md) · [中文](spice-rf-calculator/README_CN.md) | [Open](https://etherealnymph.github.io/web-projects/spice-rf-calculator/spice-rf-calculator.html) | BSIM3v3 DC / small-signal / RF device calculator. |
+| **Stock Trading Simulator** / 股市训练场 | [EN](stock-trading-simulator/README_EN.md) · [中文](stock-trading-simulator/README_CN.md) | [Open](https://etherealnymph.github.io/web-projects/stock-trading-simulator/stock-trading-simulator.html) | Simulated A-share trading terminal with optional quote API. |
 | **Stock Quote API** / A 股行情后端 | [EN](stock-quote-api/README_EN.md) · [中文](stock-quote-api/README_CN.md) | — | FastAPI + AKShare quote service (server-side). |
 
 ## Single-page projects
 
-| Page | Live | What it is |
+| Project | Page | Description |
 | --- | --- | --- |
-| **Project Portal** | [index.html](https://etherealnymph.github.io/web-projects/index.html) | The portal with search, filters, favourites and learning paths. |
+| **Guanlan Portal** | [index.html](https://etherealnymph.github.io/web-projects/index.html) | Browse sections, search across projects and manage bookmarks. |
 | **AI Tools Directory** | [ai-tools.html](https://etherealnymph.github.io/web-projects/ai-tools.html) | A curated directory of AI tools and services. |
 | **Neon Rush 3D** | [neon-rush-3d.html](https://etherealnymph.github.io/web-projects/neon-rush-3d.html) | A neon-styled 3D endless runner built on local Three.js. |
 | **Cat Playground** | [cat-playground.html](https://etherealnymph.github.io/web-projects/cat-playground.html) | A cat-themed interactive page. |
 | **Cosmic History** | [cosmic-history.html](https://etherealnymph.github.io/web-projects/cosmic-history.html) | An interactive lesson on the origin and evolution of the solar system. |
 | **DS-2000 Oscilloscope** | [ds-2000-oscilloscope.html](https://etherealnymph.github.io/web-projects/ds-2000-oscilloscope.html) | A simulated digital storage oscilloscope. |
 | **DS-2000 Oscilloscope FFT** | [ds-2000-oscilloscope-fft.html](https://etherealnymph.github.io/web-projects/ds-2000-oscilloscope-fft.html) | The oscilloscope with FFT spectrum analysis. |
-| **WaveScope** | [wave-scope.html](https://etherealnymph.github.io/web-projects/wave-scope.html) | Another waveform viewer for analog signals. |
+| **WaveScope** | [wave-scope.html](https://etherealnymph.github.io/web-projects/wave-scope.html) | View and inspect analog waveforms. |
 | **Ecosystem Simulator** | [ecosystem-simulator.html](https://etherealnymph.github.io/web-projects/ecosystem-simulator.html) | Watch populations, resources and environment change over time. |
 | **EMC Filter Lab** | [emc-filter-lab.html](https://etherealnymph.github.io/web-projects/emc-filter-lab.html) | Common-mode / differential-mode signals and EMC filters. |
 | **ESP32C3 Panel** | [esp32c3-panel.html](https://etherealnymph.github.io/web-projects/esp32c3-panel.html) | An interactive control and hardware experiment page for ESP32C3. |
@@ -79,26 +108,8 @@ Most projects are plain HTML/CSS/JavaScript and open directly. Pages that use ES
 | **Homework 1** | [homework-1.html](https://etherealnymph.github.io/web-projects/homework-1.html) | Course / lab homework page. |
 | **Homework 3** | [homework-3.html](https://etherealnymph.github.io/web-projects/homework-3.html) | Course / lab homework page. |
 
-## Structure
+## Maintenance and feedback
 
-```text
-web-projects/
-├─ index.html              # portal: search, filters, favourites, routes
-├─ assets/portal/          # portal styles and script
-├─ <project>/              # one folder per project, each with README_EN / README_CN
-├─ <page>.html             # single-page labs, games and tools
-├─ stock-quote-api/        # FastAPI + AKShare service
-└─ docs/portal.png
-```
+The [portal guide](assets/portal/README_EN.md) explains the catalog, navigation and cards. Include the page path, steps to reproduce, browser and a screenshot when reporting a problem.
 
-## Conventions
-
-- Every project folder keeps `README.md` (landing), `README_EN.md`, `README_CN.md` and, where useful, `README_ORIGINAL.md` with the original detailed notes.
-- Screenshots live in `<project>/docs/`.
-- Live URLs follow `https://etherealnymph.github.io/web-projects/<path>`.
-
-## Author
-
-**Etherealnymph** — [2115487769@qq.com](mailto:2115487769@qq.com)
-
-More projects: [web-projects](https://github.com/Etherealnymph/web-projects) · [portal](https://etherealnymph.github.io/web-projects/index.html#projects)
+[Original notes](README_ORIGINAL.md) · [Issues](https://github.com/Etherealnymph/web-projects/issues) · [Etherealnymph](https://github.com/Etherealnymph) · [2115487769@qq.com](mailto:2115487769@qq.com)

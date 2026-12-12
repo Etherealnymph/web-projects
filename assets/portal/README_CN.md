@@ -1,0 +1,46 @@
+# 观澜门户维护说明
+
+**简体中文** · [English](README_EN.md) · [概览](README.md) · [总说明](../../README_CN.md) · [分区索引](../../docs/sections/README_CN.md)
+
+[首页](../../index.html)、[游戏分区](../../games.html)和[站内搜索](../../search.html)各有自己的 HTML 文件。要让分区同步显示界面改动，请先检查这些页面实际引用的共享文件。[课程中心](../../courses/index.html)在子目录中，通过 `data-root="../"` 解析仓库根目录下的入口。
+
+## 文件分工
+
+| 文件 | 职责 |
+| --- | --- |
+| [`catalog.js`](catalog.js) | 11 个分区、卡片、搜索词和入口地址 |
+| [`frame.js`](frame.js) | 共享导航、页脚、对话框和项目卡片，按主入口合并项目 |
+| [`site.js`](site.js) | 主题、快捷搜索、收藏、最近访问和反馈 |
+| [`home.js`](home.js) | 首页精选、分区筛选和分页 |
+| [`sections.js`](sections.js) | 分区和站内搜索页，共用关键词与标签筛选 |
+| [`site.css`](site.css) | 全站字体、配色、导航和组件 |
+| [`home.css`](home.css) | 首页布局和各页复用的样式 |
+| [`sections.css`](sections.css) | 分区、搜索和课程中心的页面布局 |
+| [`guanlan.svg`](guanlan.svg) | 观澜图标 |
+| [`covers/waves.md`](covers/waves.md) | 首页昼夜海浪图的制作记录 |
+
+页面先加载 `catalog.js`、`frame.js` 和 `site.js`。首页再加载 `home.js`，分区和搜索页再加载 `sections.js`。当前入口没有引用旧的 `portal.mjs`、`hero.js` 或 `portal.css`。
+
+## 增删项目
+
+1. 在 `window.PORTAL_DATA` 中找到目标分区，参照同类卡片填写标题、标签、描述、搜索词和 `entries`。分区页的 `data-section` 对应分区的 `id`。
+2. `entries[0].href` 用于全站去重和收藏。一个项目在多个分区出现时，主路径的大小写、末尾斜杠和文件名应完全一致。站内地址相对仓库根目录。通过 `file://` 访问时，以斜杠结尾的本地路径会自动补上 `index.html`。
+3. 外部链接沿用 `target="_blank"` 和 `rel="noopener noreferrer"`。需要更改首页精选时，检查 `home.js` 的 `curated` 和首页直接写入的链接。
+4. 更新对应 HTML 的 `<noscript>` 链接及 `docs/sections/<id>/` 的中英文说明。按实际卡片和主地址重新计数。目前 11 个分区合计 95 张卡片，去重后有 83 个项目。
+
+## 本地检查
+
+在仓库根目录运行以下命令。前五行使用 Node.js 检查语法，最后一行启动静态服务。
+
+```bash
+node --check assets/portal/catalog.js
+node --check assets/portal/frame.js
+node --check assets/portal/site.js
+node --check assets/portal/home.js
+node --check assets/portal/sections.js
+python -m http.server 8123 --bind 127.0.0.1
+```
+
+- 从[本地首页](http://127.0.0.1:8123/)进入[游戏分区](http://127.0.0.1:8123/games.html)，检查桌面与手机宽度下的导航、主题和项目卡片。
+- 按 **Ctrl + K** 或 **⌘ K** 搜索「逐潮」。在分区选择标签并输入关键词，刷新页面确认 `tag` 和 `q` 可恢复筛选条件。
+- 收藏一个跨分区项目，回到首页查看「我的空间」。检查[课程中心](http://127.0.0.1:8123/courses/)的返回链接，再直接打开本地 `index.html` 测试目录跳转。

@@ -1,0 +1,36 @@
+# Games
+
+[简体中文](README_CN.md) · **English** · [Overview](README.md) · [All sections](../README_EN.md) · [Repository](../../../README_EN.md)
+
+Practice jumps in Tide Rush’s free ride, or place formations before starting the clock in Island Command. For a shorter session, try the Neon Rush runner.
+
+[GitHub Pages](https://etherealnymph.github.io/web-projects/games.html) · [Section source](../../../games.html) · [Local page](http://127.0.0.1:8123/games.html)
+
+[![游戏分区 · Games](../../guanlan-games.jpg)](https://etherealnymph.github.io/web-projects/games.html)
+
+## Directory (11)
+
+Tide Rush and Island Command run offline with their folders intact. A click or key press enables sound. Settings provide separate levels for music, cues, ambience and movement. Online games require a connection.
+
+| Project | Purpose | Files or external site |
+| --- | --- | --- |
+| MK48.io | Online multiplayer naval game. | [mk48.io](https://mk48.io/) |
+| Suroi 1v1 | Short head-to-head matches. | [1v1.suroi.io](https://1v1.suroi.io/) |
+| Kiomet | Multiplayer territory strategy. | [kiomet.com](https://kiomet.com/) |
+| Yorg.io | Resource management and base defense. | [yorg.io](https://yorg.io/) |
+| Mini World | Explore a voxel sandbox. | [Source](../../../mini-world/index.html) · [Guide](../../../mini-world/README_EN.md) |
+| Island Command | Deploy 36 types of units and facilities across three capture-the-flag maps. | [Source](../../../island-command/index.html) · [Guide](../../../island-command/README_EN.md) |
+| Tide Rush | Race five computer opponents or practice jumps in free ride. | [Source](../../../tide-rush/index.html) · [Guide](../../../tide-rush/README_EN.md) |
+| Neon Rush | Dodge obstacles and collect cores in a 3D runner. | [Source](../../../neon-rush-3d.html) |
+| Sea War | Real-time territory play with optional multiplayer. | [Source](../../../seawar.html) · [Guide (中文)](../../../seawar-README.md) |
+| War Simulator | A browser strategy simulation. | [Source](../../../war-simulator.html) |
+| Lucky Slots | A lightweight reel game. | [Source](../../../lucky-slots.html) |
+
+## Gameplay audio and models
+
+- [Island Command recording](../../../island-command/previews/sound.wav) · [Asset guide](../../../island-command/models/README_EN.md) · [GLB ZIP](../../../island-command/models.zip)
+- [Tide Rush recording](../../../tide-rush/previews/sound.wav) · [Race screenshot](../../../tide-rush/previews/race.jpg)
+
+## Related sections
+
+[Local Projects](../projects/README_EN.md) · [Personal Projects](../personal-projects/README_EN.md)

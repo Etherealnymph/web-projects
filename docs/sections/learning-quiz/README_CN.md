@@ -1,0 +1,26 @@
+# 学习题库
+
+**简体中文** · [English](README_EN.md) · [概览](README.md) · [分区索引](../README_CN.md) · [总说明](../../../README_CN.md)
+
+备赛时从集创赛目录选择技术方向，再看企业命题和选题建议。复习数学或器件课时，先在题库记录答题结果，再到课程中心看当天要复习的题。
+
+[GitHub Pages](https://etherealnymph.github.io/web-projects/learning-quiz.html) · [分区源码](../../../learning-quiz.html) · [本地打开](http://127.0.0.1:8123/learning-quiz.html)
+
+## 项目清单 (4)
+
+集创赛入口文件是 `ciciec/11ciciecindex.html`。课程中心的进度导出可以备份收藏和错题记录。
+
+| 项目 | 用途 | 仓库文件 |
+| --- | --- | --- |
+| 课程中心 | 按学科查找专业词汇、课程课件、实验和题库。从上次进度继续学习。 | [源码](../../../courses/index.html) · [说明](../../../courses/README_CN.md) |
+| 第十一届集创赛赛题目录 | 按 14 个技术方向浏览集创赛赛题，查看选题推荐、企业资料和本科题目合集。 | [源码](../../../ciciec/11ciciecindex.html) · [说明](../../../ciciec/README_CN.md) |
+| 大学生数学竞赛 | 按专题浏览 208 道竞赛题，支持公式渲染、完整解答、评注和一题一屏放映。 | [源码](../../../math-competition/web/index.html) · [说明](../../../math-competition/README_CN.md) |
+| 半导体物理与器件 | 汇总半导体物理、PN 结、MOSFET 与器件分析题，提供公式渲染、完整解答和知识点复习。 | [源码](../../../semiconductor-devices/index.html) · [说明](../../../semiconductor-devices/README_CN.md) |
+
+## 备赛与课件
+
+[集创赛选题建议](../../../ciciec/11ciciecrecommend.md) · [课程与 PPT 管理](../../../courses/README_CN.md)
+
+## 相关分区
+
+[芯片工作台](../workbench/README_CN.md) · [本地项目](../projects/README_CN.md) · [论坛社区](../forum/README_CN.md)

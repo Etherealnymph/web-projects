@@ -1,0 +1,36 @@
+# 游戏分区
+
+**简体中文** · [English](README_EN.md) · [概览](README.md) · [分区索引](../README_CN.md) · [总说明](../../../README_CN.md)
+
+先在「逐潮」的自由航行模式练习跳台，或打开「群岛前线」，部署编队后开始计分。想快速玩一局跑酷，可以选择「霓虹疾驰」。
+
+[GitHub Pages](https://etherealnymph.github.io/web-projects/games.html) · [分区源码](../../../games.html) · [本地打开](http://127.0.0.1:8123/games.html)
+
+[![游戏分区 · Games](../../guanlan-games.jpg)](https://etherealnymph.github.io/web-projects/games.html)
+
+## 项目清单 (11)
+
+《逐潮》和《群岛前线》都能从完整目录离线启动。点击或按键后启用声音，可在设置里分别调整配乐、事件音效、环境和移动声。联机站点需联网。
+
+| 项目 | 用途 | 资料或外站 |
+| --- | --- | --- |
+| MK48.io | 多人在线海战 IO 游戏，操控战舰对战、升级并争夺海域。 | [mk48.io](https://mk48.io/) |
+| Suroi 1v1 | 开源吃鸡风格射击游戏的一对一竞技模式，开局快、节奏紧凑。 | [1v1.suroi.io](https://1v1.suroi.io/) |
+| Kiomet | 多人即时战略游戏，占领领土、扩张势力并吞并对手。 | [kiomet.com](https://kiomet.com/) |
+| Yorg.io | 塔防与资源管理结合的生存策略游戏，搭建防线抵御进攻。 | [yorg.io](https://yorg.io/) |
+| 迷你世界 · 像素宇宙 | 可探索、建造和战斗的浏览器 3D 方块世界，支持多个示例场景与载具。 | [源码](../../../mini-world/index.html) · [说明](../../../mini-world/README_CN.md) |
+| 群岛前线 · ISLAND COMMAND | 指挥陆海空、士兵和无人编队，在三张地图上争夺据点。可部署 36 种编队与设施。 | [源码](../../../island-command/index.html) · [说明](../../../island-command/README_CN.md) |
+| 逐潮 · TIDE RUSH | 与五名电脑选手竞速，或在自由航行模式练习跳台空翻。 | [源码](../../../tide-rush/index.html) · [说明](../../../tide-rush/README_CN.md) |
+| 霓虹疾驰 · NEON RUSH | 在霓虹赛道躲避障碍、收集能量核心。 | [源码](../../../neon-rush-3d.html) |
+| 怒海争锋 | 即时海域策略游戏，支持鼠标与触屏操作。 | [源码](../../../seawar.html) · [说明](../../../seawar-README.md) |
+| 铁血战线 | 战争模拟和策略对抗游戏，体验部队部署与战局推进。 | [源码](../../../war-simulator.html) |
+| 幸运老虎机 | 轻量化老虎机小游戏，适合短时间休闲娱乐。 | [源码](../../../lucky-slots.html) |
+
+## 实机录音与模型
+
+- [群岛前线录音](../../../island-command/previews/sound.wav) · [模型导入说明](../../../island-command/models/README_CN.md) · [GLB ZIP](../../../island-command/models.zip)
+- [逐潮录音](../../../tide-rush/previews/sound.wav) · [竞速截图](../../../tide-rush/previews/race.jpg)
+
+## 相关分区
+
+[本地项目](../projects/README_CN.md) · [个人项目](../personal-projects/README_CN.md)
