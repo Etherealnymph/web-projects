@@ -2,17 +2,30 @@
 
 [![Live Demo](https://img.shields.io/badge/Live_Demo-Open-2f6feb?style=flat-square)](https://etherealnymph.github.io/web-projects/mini-world/) [![Portal](https://img.shields.io/badge/Portal-All_Projects-6e7781?style=flat-square)](https://etherealnymph.github.io/web-projects/index.html#projects) ![Stack](https://img.shields.io/badge/Stack-Three.js%20%7C%20WebGL-000000?style=flat-square)
 
-# Mini World
+# Mini World · Windward Isles
 
-**A browser voxel sandbox: explore ten worlds, build at 25 cm precision, fight, drive and fly.**
+**Fly a seaplane through 49 rings across three island courses, then explore and build in ten sandboxes.**
 
 [![English](https://img.shields.io/badge/English-README__EN-2f6feb?style=flat-square)](README_EN.md) [![中文](https://img.shields.io/badge/%E4%B8%AD%E6%96%87-README__CN-d1492f?style=flat-square)](README_CN.md) [![README](https://img.shields.io/badge/README-index-6e7781?style=flat-square)](README.md)
 
 **English** · [简体中文](README_CN.md) · [README index](README.md) · [All projects](../README.md)
 
-<a href="docs/screenshot.png"><img src="docs/screenshot.png" alt="Mini World screenshot" width="880"></a>
+<a href="docs/windward.jpg"><img src="docs/windward.jpg" alt="Mini World screenshot" width="880"></a>
 
 </div>
+
+## Getting started
+
+Open [index.html](index.html) or run `python serve.py` in this directory and visit [localhost](http://127.0.0.1:8123/). Use HTTP for sample imports and online features.
+
+- **Flight** — Choose a course, then use A/D to turn, W/S to climb or dive, Space to boost and Shift to brake. R returns to a checkpoint with a three-second penalty. Esc pauses the run. Touch controls are available. Fly through ring centres for combos or find eight sights in free flight.
+- **Sandboxes** — Choose 沙盒世界 on the main menu to continue, import or start a world. Press P for destinations. Walk into shops to earn journal rewards.
+- **Settings** — High quality enables supersampling and soft sandbox shadows. Auto adjusts detail and resolution. The five audio sliders control master level, effects, ambience, adaptive music and engine sound.
+- **Campus** — Press P on either school map and choose the first teaching building destination. Walk through the automatic doors. The lift is on the left and the stairs are on the right. Press E by the lectern for a quiz. Each classroom awards 15 coins on the first correct answer. Previously exported maps keep their original layout.
+- **Workshop** — Press O to rotate the models. Press V on foot to see the equipped backpack and armor in third person.
+- [Models](docs/expedition-models.jpg) · [Entrance](docs/campus-hall.jpg) · [Classroom](docs/classroom.jpg) · [Stairs](docs/stairs.jpg) · [Lift](docs/lift.jpg)
+- **Scope** — The ten new sandboxes contain 159,597 placed props in total, including repeated models. Small decorations are visual. Intact terrain and structures use smooth meshes over an editable grid. Editing can expose the grid. See [data credits](DATA_SOURCES.md).
+- Run `node --test tests/*.test.cjs` for the regression suite.
 
 ## Overview
 
@@ -49,7 +62,7 @@ mini-world/
 ├─ vendor/three.min.js
 ├─ serve.py                   # tiny local server
 ├─ DATA_SOURCES.md
-└─ docs/screenshot.png
+└─ docs/windward.jpg
 ```
 
 Original detailed notes (Chinese): [README_ORIGINAL.md](README_ORIGINAL.md).

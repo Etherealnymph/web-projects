@@ -50,7 +50,14 @@
     }
 
     buildModel() {
-      const spec = Object.assign({}, MW.CHARACTERS.player, this.game.customPlayerSkin || {});
+      if(this.avatar){
+        this.game.scene.remove(this.avatar.group);
+        MW.Models.disposeOwned?.(this.avatar.group);
+      }
+      this.wornPack=this.backpackLevel;
+      this.wornArmor=this.armor>0;
+      const spec = Object.assign({}, MW.CHARACTERS.player, this.game.customPlayerSkin || {},
+        {packLevel:this.wornPack,armored:this.wornArmor});
       this.avatar = MW.Models.character(spec);
       this.avatar.group.visible = false;
       this.game.scene.add(this.avatar.group);
@@ -66,6 +73,7 @@
 
     refreshViewmodel() {
       if (this.viewGroup) {
+        MW.Models.disposeOwned?.(this.viewGroup);
         this.vmHolder.remove(this.viewGroup);
         this.viewGroup = null;
       }
@@ -303,6 +311,7 @@
       }
       const def = this.weaponDef;
       const inVehicle = !!this.game.inVehicle;
+      if(this.thirdPerson&&!inVehicle&&(this.wornPack!==this.backpackLevel||this.wornArmor!==(this.armor>0)))this.buildModel();
       this.avatar.group.visible = this.thirdPerson && !inVehicle;
       this.vmHolder.visible = !this.thirdPerson && !inVehicle && !this.scoped && this.game.mode === 'combat';
 
@@ -364,19 +373,22 @@
         this.vel.y = Math.max(this.vel.y - 9 * dt, -2.4);
         if (keys.space) this.vel.y = 3.6;
       } else {
-        this.vel.y -= 22 * dt;
+        // Earth gravity in metres per second squared, with the same ledge clearance.
+        this.vel.y -= 9.81 * dt;
         if (keys.space && this.onGround) {
-          this.vel.y = 8.2;
+          this.vel.y = 5.45;
           this.onGround = false;
           MW.SFX.footstep();
         }
       }
       if (this.inWater && keys.space) this.vel.y = 4.8;
 
+      const descent=-this.vel.y;
       this.moveWithCollision(dt);
+      if (descent>4.8 && this.onGround) MW.SFX.footstep(sprint,Math.min(2,descent/5));
       if (Math.abs(this.vel.x) + Math.abs(this.vel.z) > 1.8 && this.onGround) {
         this.bob += dt * (sprint ? 13 : 9);
-        if (this.bob > Math.PI) { this.bob -= Math.PI; MW.SFX.footstep(); }
+        if (this.bob > Math.PI) { this.bob -= Math.PI; MW.SFX.footstep(sprint); }
       }
 
       this.pos.x = MW.clamp(this.pos.x, -this.game.travelBounds, this.game.travelBounds);
@@ -404,6 +416,11 @@
         const next = this.pos[axis] + this.vel[axis] * dt;
         const clear = rise => !solid(axis === 'x' ? next : this.pos.x, this.pos.y + rise, axis === 'z' ? next : this.pos.z);
         if (clear(0)) { this.pos[axis] = next; return; }
+        // Walking follows risers. Furniture requires a deliberate jump.
+        if(w.district?.contact(axis==='x'?next:this.pos.x,this.pos.y,
+            axis==='z'?next:this.pos.z,r,h)){
+          this.vel[axis]=0;return;
+        }
         const fineRises = w.fine?.stepHeightsAt(axis === 'x' ? next : this.pos.x,
           axis === 'z' ? next : this.pos.z, this.pos.y, stepH, r) || [];
         const rises = [...new Set([.21, .41, .61, .81, stepH, ...fineRises])].sort((a, b) => a - b);
@@ -412,7 +429,7 @@
         }
         this.vel[axis] = 0;
       };
-      const wasGrounded = this.onGround;
+      const wasGrounded = this.onGround, startY=this.pos.y;
       moveAxis('x'); moveAxis('z');
       const oldY = this.pos.y, ny = oldY + this.vel.y * dt;
       if (solid(this.pos.x, ny, this.pos.z)) {
@@ -439,6 +456,9 @@
           this.pos.y = support + .004; this.vel.y = 0; this.onGround = true;
         }
       }
+      const delta=this.pos.y-startY;
+      this.stepOffset=wasGrounded && this.onGround && Math.abs(delta)<.46
+        ? MW.clamp(((this.stepOffset||0)-delta)*Math.exp(-dt*16),-.26,.26) : 0;
       if (this.inWater) this.onGround = false;
       const fy = w.terrain ? w.terrainGroundAt(this.pos.x,this.pos.z) : w.fallbackY;
       if (this.pos.y < fy) {
@@ -453,6 +473,7 @@
       const speed = Math.hypot(this.vel.x, this.vel.z);
       this.stepPhase += dt * (2 + speed * 1.7);
       const amp = MW.clamp(speed / 6, 0, 1) * 0.6;
+      this.avatar.pose?.(this.stepPhase,amp,this.pitch);
       this.avatar.legL.rotation.x = Math.sin(this.stepPhase) * amp;
       this.avatar.legR.rotation.x = -Math.sin(this.stepPhase) * amp;
       this.avatar.armL.rotation.x = -Math.sin(this.stepPhase) * amp * 0.7;

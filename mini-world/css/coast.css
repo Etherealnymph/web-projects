@@ -1,0 +1,179 @@
+/* Windward Isles */
+:root { --sun:#ffcc47; --air:rgba(4,30,55,.56); --ice:#dcf6ff; }
+#start-screen,#flight {
+  position:absolute; inset:0; z-index:100; overflow:hidden; color:#fff;
+  --mx:clamp(24px,5.2vw,125px); --my:clamp(18px,5vh,64px);
+}
+
+/* Keep the moving scene on a single compositing surface behind the HUD. */
+#hud *, #flight .air-panel { backdrop-filter: none; -webkit-backdrop-filter: none; }
+
+#hud.cinematic > * { visibility:hidden; }
+#hud.cinematic::after {
+  content:"点击或按任意键跳过"; position:absolute; right:4%; bottom:6%; padding:8px 16px;
+  background:#061a3299; border-radius:40px; font-size:13px; color:white;
+}
+body:has(#hud.cinematic) #toast-container { visibility:hidden; }
+#start-screen {
+  background:linear-gradient(0deg,rgba(0,19,45,.62),transparent 24%,transparent 80%,rgba(0,34,73,.25)),
+    linear-gradient(90deg,rgba(0,30,69,.59),rgba(0,32,71,.25) 34%,transparent 58%),
+    #075297 url('../assets/windward.png') center center / cover no-repeat;
+}
+.coast-head,.coast-nav,.coast-foot,.mw-brand,.route-picker,.route-picker div,.takeoff-actions,.sandbox-actions,#fly-top {
+  display:flex; align-items:center;
+}
+.coast-head,.coast-foot { position:absolute; left:var(--mx); right:var(--mx); }
+.coast-head { top:var(--my); justify-content:space-between; }
+.mw-brand { font-size:clamp(19px,1.6vw,29px); letter-spacing:.08em; line-height:1; font-weight:900; gap:.48em; }
+.mw-brand svg { width:2.24em; }
+.mw-brand small { display:block; font:bold .39em/1 Arial,sans-serif; letter-spacing:.27em; margin-top:.62em; }
+.coast-nav { gap:12px; }
+.ci,#fly-pause svg { height:1.38em; width:1.38em; fill:none; stroke:currentColor; stroke-width:1.85; stroke-linecap:round; stroke-linejoin:round; }
+.circle,.aero-btn,.coast-foot button,#fly-touch button {
+  display:inline-flex; align-items:center; justify-content:center; font-weight:700; padding:0;
+  border:1px solid #ffffff65; background:rgba(8,42,74,.35); backdrop-filter:blur(10px);
+  transition:transform .18s,background-color .18s,color .18s;
+}
+.circle { width:44px;height:44px;border-radius:50%;font-size:15px; }
+.circle:hover,.aero-btn:hover { transform:translateY(-2px);background-color:#356995; }
+.circle:active,.aero-btn:active { transform:scale(.95); }
+.coast-main {
+  position:absolute; top:49.5%; transform:translateY(-50%); left:calc(var(--mx) + 1.2vw);
+  font-size:clamp(64px,min(7.65vw,13.8vh),178px);
+}
+.sky-caption {
+  display:flex;align-items:center;gap:1em;font:italic 800 13px/1.3 Arial,sans-serif;
+  letter-spacing:.29em;color:var(--sun);
+}
+.coast-main .sky-caption { font-size:max(.145em,12px);margin:0 0 1.06em .58em; }
+.sky-caption i { width:.42em;height:1em;background:var(--sun);box-shadow:.67em 0 #ffcd47ad,1.34em 0 #ffcd475c;transform:skew(-25deg);margin-right:1.14em; }
+.coast-main h1 {
+  margin:0; font:bold 1em/1.1 "Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;
+  transform:skew(-11deg) rotate(-3deg);letter-spacing:-.02em;-webkit-text-stroke:.026em;
+  filter:drop-shadow(.035em .06em 0 #06346266); white-space:nowrap;
+}
+.brush { display:block; width:4.02em; margin:.04em 0 0 -.19em; transform:rotate(-2deg); }
+.route-picker { gap:.16em;margin-top:.27em; }
+.route-picker div { gap:1em;font-size:max(.145em,14px);text-shadow:0 1px 4px #173855; }
+.route-picker b { font-size:1.32em;letter-spacing:.05em;line-height:1.12;border-left:1px solid #ffffff80;padding-left:.76em; }
+#route-no { color:var(--ice);letter-spacing:.08em; }
+#route-level { color:#bfffea;border:1px solid #9affdf80;border-radius:5px;background:#01786e66;font-size:.8em;padding:.18em .55em; }
+#route-level[data-level="1"] { color:#ffe4a4; border-color:#ffc44488; background:#ac680066; }
+#route-level[data-level="2"] { color:#ffcdcd; border-color:#ff979788; background:#ba416066; }
+.route-picker .circle { font-size:12px;width:2.5em;height:2.5em;background:#0a3e6944;border-color:#cbe6ff75; }
+.route-picker .circle:hover { background:#ffffff50; }
+.takeoff-actions { gap:.15em;margin:.36em 0 0 -.05em; }
+.aero-btn {
+  border-radius:14px; font-size:clamp(16px,1.4vw,28px); gap:.65em; letter-spacing:.08em;
+  min-width:9em; height:3.16em; background:rgba(7,39,76,.44);
+  box-shadow:0 8px 22px rgba(0,27,69,.2);
+}
+.aero-btn svg { width:1.17em; height:1.17em; }
+.aero-btn.launch { background:linear-gradient(115deg,#ffdb57,#ffba2e);border-color:#ffdb66;color:#132d42;min-width:10.4em; }
+.aero-btn.launch:hover { background:#ffe17b;box-shadow:0 6px 22px #ffb82055; }
+.coast-foot { bottom:var(--my);gap:clamp(22px,3vw,64px); }
+.coast-foot button {
+  background:none;backdrop-filter:none;border:none;font-size:clamp(14px,1.14vw,22px);letter-spacing:.04em;
+  gap:.73em; text-shadow:0 1px 6px #082343; padding:.5em 0;
+}
+.coast-foot em { font:bold .72em Arial; background:var(--sun); color:#132d42; border-radius:4px; padding:.12em .39em;text-shadow:none; }
+.coast-foot button:hover { color:var(--sun);transform:translateY(-2px); }
+.sandbox-actions { flex-wrap:wrap;gap:10px;padding:14px 24px; }
+#menu-status { color:#b9d6e5;margin-left:auto;font-size:12px; }
+#panel-worlds .world-grid { grid-template-columns:repeat(auto-fit,minmax(245px,1fr)); padding:0 24px 24px;overflow-y:auto; }
+.world-grid .world-card { min-height:154px; background-repeat:no-repeat; }
+@media(min-width:1160px) {
+  #panel-worlds .wide { width:min(95vw,1320px); max-width:95vw; }
+  #panel-worlds .world-grid { grid-template-columns:repeat(5,minmax(0,1fr)); }
+  #panel-worlds .world-card { min-height:clamp(182px,25vh,245px); padding:14px 11px; }
+  #panel-worlds .world-card h4 { font-size:clamp(16px,1.35vw,20px); margin-top:clamp(42px,9vh,91px); }
+  #panel-worlds .wc-tag { padding:3px 5px; }
+  #panel-worlds .wc-go { font-size:0; }
+}
+@media(max-width:360px){
+  #panel-worlds .world-grid { grid-template-columns:1fr; padding:0 12px 12px; }
+}
+.logbook { overflow-y:auto; padding:12px 26px 26px;line-height:1.9;color:#bad1e0; font-size:14px; }
+.logbook p { margin:10px 0; }
+.logbook strong { color:var(--sun); }
+.logbook b { color:#fff; }
+.logbook section { padding:12px 0; border-bottom:1px solid #ffffff24; display:flex;justify-content:space-between;gap:12px; }
+#flight { touch-action:none;z-index:15; text-shadow:0 1px 5px #032843a6; }
+#fly-top { position:absolute;top:3.5%; left:3%;right:3%;justify-content:space-between; }
+.air-panel { border:1px solid #ffffff47;background:var(--air);border-radius:19px;backdrop-filter:blur(14px); }
+.fly-mission,.fly-telemetry { min-width:185px; padding:14px 19px; }
+.fly-mission small { display:block;letter-spacing:.08em;font-weight:bold;margin-bottom:.4em;color:var(--sun); }
+.fly-mission strong { font-size:18px; }
+.fly-mission div,.fly-telemetry div { background:#07203d7a;height:5px;margin-top:10px;border-radius:5px; }
+.fly-mission i,.fly-telemetry i { display:block;background:var(--sun);height:100%;border-radius:5px; }
+.fly-telemetry { position:absolute;bottom:5%;left:3%; }
+.fly-telemetry span { font-size:13px;color:#cbebff; }
+.fly-telemetry b { font:bold italic 26px Arial;color:#fff; }
+.fly-telemetry span+span { margin-left:14px; }
+.fly-telemetry span+span b { font-size:19px; }
+.fly-telemetry i { background:#72ffe3; }
+#fly-time { position:absolute;left:50%;transform:translateX(-50%);font:bold italic clamp(26px,3.2vw,46px) Arial; font-variant-numeric:tabular-nums; }
+#fly-map { position:absolute;right:3%;bottom:5%;width:clamp(126px,11vw,190px); border-radius:50%;border:2px solid #fffa; }
+#fly-keys,#fly-tip { position:absolute; left:50%; transform:translateX(-50%);padding:.7em 1.3em;white-space:nowrap; }
+#fly-keys {bottom:5%;background:var(--air);border-radius:22px;font-size:clamp(11px,1vw,16px); }
+#fly-tip { font-size:clamp(14px,1.5vw,28px);font-weight:bold;top:12%;letter-spacing:.07em; text-shadow:0 2px 8px #043260; }
+#fly-mark {position:absolute;text-align:center;transform:translate(-50%,-50%); white-space:nowrap;pointer-events:none; }
+#fly-mark div { font-size:20px;color:var(--sun); }
+#fly-mark b { display:block;padding:5px 10px; border-radius:12px;font-size:12px; background:#092f55ab; }
+#fly-dialog {position:absolute;inset:0;display:grid;place-items:center;background:#04172c80;backdrop-filter:blur(6px); }
+.fly-sheet { width:min(400px,93vw);max-height:94vh;overflow:auto; padding:32px;text-align:center;background:#09243ce8; }
+.fly-sheet .sky-caption { justify-content:center; }
+.fly-sheet h2 { font-size:34px;margin:12px 0; }
+.fly-sheet p { margin:12px 0 20px;white-space:pre-line;line-height:1.8;color:#d5eaff; }
+.fly-sheet button { display:flex;width:100%;font-size:16px;margin:10px 0; }
+#fly-touch { display:none; }
+@media (max-aspect-ratio: 3/2) {
+  #start-screen { background-position:65% center; }
+  .coast-main { font-size:7.9vw; }
+}
+@media (max-aspect-ratio: 1/1) {
+  #start-screen {
+    background:linear-gradient(180deg,#061d3d33,transparent 38%,#033a70 65%,#021e42),
+      #054a8c url('../assets/windward.png') 78% 0 / auto 64% no-repeat;
+  }
+  .coast-main { top:50%;transform:translateX(-50%);left:50%;font-size:min(15vw,8.5vh); }
+  .coast-main .sky-caption { font-size:10px; }
+  .coast-main h1 { text-align:center; }
+  .brush { margin:auto; }
+  .route-picker { margin-top:2.5vh;justify-content:center;gap:14px; }
+  .takeoff-actions { gap:12px;margin:3vh 0 0; }
+  .aero-btn { font-size:min(4.3vw,2vh);border-radius:12px; }
+  .coast-foot { justify-content:space-between;bottom:3vh;gap:5px; }
+  .coast-foot button { font-size:12px;gap:.48em; }
+  .coast-nav { gap:7px; }
+  .circle { width:36px;height:36px;font-size:13px; }
+}
+@media (pointer:coarse),(max-width:900px) {
+  #fly-tip { top:13%; }
+  #fly-keys {display:none}
+  #fly-touch {display:block}
+  #fly-stick,#fly-boost,#fly-brake {position:absolute;bottom:6%;touch-action:none;border-radius:50%;border:1px solid #fffc;background:#15324c61}
+  #fly-stick {left:6%;width:108px;height:108px;display:grid;place-items:center;}
+  #fly-stick i {width:44px;height:44px;border-radius:50%;background:#ffffffa6}
+  #fly-boost {right:6%; width:76px;height:76px;color:#ffda61}
+  #fly-brake {right:calc(6% + 86px);width:58px;height:58px}
+  #fly-map {width:86px;bottom:calc(7% + 86px)}
+  .fly-telemetry {bottom:calc(7% + 116px);transform-origin:left bottom;transform:scale(.72)}
+  .fly-mission {min-width:0;padding:10px 13px;}
+  .fly-mission small {font-size:11px}
+  .fly-mission strong {font-size:13px}
+}
+@media (max-height:520px) and (orientation:landscape) {
+  .coast-main {font-size:11vh}
+  .takeoff-actions {margin-top:4vh}
+  .aero-btn {font-size:13px}
+  .coast-nav .circle {width:32px;height:32px;font-size:12px}
+  .coast-foot {bottom:2vh}
+  .coast-foot button {font-size:12px}
+  .mw-brand {font-size:15px}
+  .fly-sheet {padding:12px 20px}
+  .fly-sheet h2 {font-size:22px}
+  .fly-sheet p {margin:5px 0;font-size:12px}
+  .fly-sheet button {height:2.25em;font-size:14px}
+  #fly-tip {top:15%}
+}

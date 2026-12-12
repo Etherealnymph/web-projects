@@ -12,6 +12,7 @@
       this.noiseBuffer = null;
       this.lastFoot = 0;
       this.volumes = { master: 0.65, effects: 0.8, ambience: 0.35, engine: 0.45 };
+      this.musicVolume = .23;
       this.voices = new Set();
       this.maxVoices = 40;
       this.listener = { x: 0, y: 0, z: 0, yaw: 0 };
@@ -53,6 +54,7 @@
 
     configure(settings) {
       this.enabled = settings.audio !== false;
+      if (Number.isFinite(settings.musicVolume)) this.musicVolume=MW.clamp(settings.musicVolume,0,1);
       for (const key of Object.keys(this.volumes)) {
         const value = settings[key + 'Volume'];
         if (Number.isFinite(value)) this.volumes[key] = MW.clamp(value, 0, 1);
@@ -100,28 +102,46 @@
 
     update(game) {
       if (!this.ctx || !this.loops) return;
-      const active = this.enabled && game.state === 'playing' && !game.panelOpen && !game.paused && !game.intro && !document.hidden;
+      const flying=game.state==='flight';
+      const audible=this.enabled && !document.hidden && (flying ? !game.airRace.paused :
+        game.state==='playing' && !game.panelOpen && !game.paused && !game.intro);
+      if(!audible){this.stopLoops();return;}
+      if(MW.Soundscape && this.ctx.createPeriodicWave) {
+        this.scene ||= new MW.Soundscape(this);
+        this.scene.update(game);
+      }
+      if (flying) {
+        const {sim} = game.airRace;
+        const t = this.ctx.currentTime, ratio = sim.speed / 54, loops = this.loops;
+        loops.filter.frequency.setTargetAtTime(380+1100*ratio,t,.25);
+        loops.gain.gain.setTargetAtTime(this.volumes.ambience*(.03+.12*ratio),t,.12);
+        loops.engine.frequency.setTargetAtTime(42+78*ratio,t,.1);
+        loops.engineFilter.frequency.setTargetAtTime(180+ratio*340,t,.15);
+        loops.engineGain.gain.setTargetAtTime(this.volumes.engine*.135,t,.2);
+        return;
+      }
       const t = this.ctx.currentTime, loops = this.loops;
       if (game.player) {
         Object.assign(this.listener, game.player.pos, { yaw: game.player.yaw });
-        this.surface = game.player.inWater ? 'water' : game.world?.mapSampleAt?.(game.player.pos.x, game.player.pos.z)?.surface || 'ground';
+        if(!this.scene)this.surface = game.player.inWater ? 'water' : game.world?.mapSampleAt?.(game.player.pos.x, game.player.pos.z)?.surface || 'ground';
       }
       const wet = game.weather === 'rain' || game.weather === 'storm';
       const sea = game.player?.inWater;
       loops.filter.frequency.setTargetAtTime(sea ? 320 : wet ? 2600 : 550, t, 0.3);
-      loops.gain.gain.setTargetAtTime(active ? this.volumes.ambience * (wet ? 0.11 : sea ? 0.09 : 0.025) : 0, t, 0.15);
+      loops.gain.gain.setTargetAtTime(this.volumes.ambience * (wet ? 0.11 : sea ? 0.09 : 0.025) * (this.scene?.indoor ? .24 : 1), t, 0.15);
       const v = game.inVehicle;
       const ratio = v ? Math.min(1.6, Math.abs(v.currentSpeed || 0) / Math.max(1, v.speed || 20)) : 0;
       const freq = v?.type === 'jet' ? 100 + ratio * 210 : v?.type === 'drone' ? 115 + ratio * 100 : 35 + ratio * 85;
       loops.engine.frequency.setTargetAtTime(freq, t, 0.1);
       loops.engineFilter.frequency.setTargetAtTime(250 + ratio * 600, t, 0.2);
-      loops.engineGain.gain.setTargetAtTime(active && v ? this.volumes.engine * (0.06 + ratio * 0.11) : 0, t, 0.1);
+      loops.engineGain.gain.setTargetAtTime(v ? this.volumes.engine * (0.06 + ratio * 0.11) : 0, t, 0.1);
     }
 
     suspend() { if (this.ctx?.state === 'running') this.ctx.suspend().catch(() => {}); }
 
     stopLoops() {
       if (!this.ctx || !this.loops) return;
+      this.scene?.stop();
       this.loops.gain.gain.setTargetAtTime(0, this.ctx.currentTime, 0.04);
       this.loops.engineGain.gain.setTargetAtTime(0, this.ctx.currentTime, 0.04);
     }
@@ -149,11 +169,11 @@
       src.stop(t + dur + 0.02);
     }
 
-    tone(freq, dur, type, gain, slideTo, pan) {
+    tone(freq, dur, type, gain, slideTo, pan, delay=0) {
       if (!this.ok || this.voices.size >= this.maxVoices) return;
       const o = this.ctx.createOscillator();
       const g = this.ctx.createGain();
-      const t = this.ctx.currentTime;
+      const t = this.ctx.currentTime+delay;
       o.type = type || 'sine';
       o.frequency.setValueAtTime(freq, t);
       if (slideTo) o.frequency.exponentialRampToValueAtTime(Math.max(20, slideTo), t + dur);
@@ -234,14 +254,30 @@
     build() { this.tone(300, 0.12, 'triangle', 0.08, 600); }
     splash() { this.noise(0.25, 'highpass', 900, 0.2); }
     uiHover() { this.tone(720, 0.025, 'sine', 0.03); }
-    footstep() {
+    chime(event,combo=0) {
+      const notes=event==='finish'?[587,740,880,1175,1480]:event==='sight'?[440,659,880,988]:
+        event==='perfect'?[587,880,1175]:[440,659];
+      const raise=event==='perfect'?Math.pow(2,([0,2,4,7,9,12][MW.clamp(combo-1,0,5)])/12):1;
+      notes.forEach((freq,i)=>this.tone(freq*raise,.55,'sine',.115,null,i%2 ? .3:-.3,i*.074));
+      this.noise(.31,'bandpass',1570,.13,.36);
+    }
+    footstep(sprint=false,weight=1) {
       if (!this.ok) return;
       const now = performance.now();
-      if (now - this.lastFoot < 260) return;
-      this.lastFoot = now;
-      const water = this.surface === 'water';
-      this.noise(water ? 0.13 : 0.055, 'lowpass', water ? 1900 : 650 + Math.random() * 300, water ? 0.07 : 0.055);
-      if (!water) this.tone(65 + Math.random() * 20, 0.045, 'sine', 0.035, 38);
+      if (now-this.lastFoot < (sprint?185:235) && weight<=1) return;
+      this.lastFoot=now;
+      const pan=(this.stepSide=-(this.stepSide||1))*.14, scale=(.88+Math.random()*.24)*weight*(sprint?1.28:1);
+      const hz=.93+Math.random()*.14;
+      const material=this.surface;
+      if(material==='water'){
+        this.noise(.28,'bandpass',1350*hz,.19*scale,pan);
+        this.tone(210*hz,.11,'sine',.044*scale,460,pan,.04);
+      }else{
+        const soft=material==='grass'||material==='sand',wood=material==='wood';
+        this.noise(soft ? .15:.065,'lowpass',hz*(soft?2900:wood?1190:1950),.135*scale,pan);
+        this.tone(hz*(wood?175:soft?88:114),wood ? .16:.093,'sine',scale*(soft ? .037:.068),wood?92:43,pan);
+        if(!soft)this.tone((wood?390:730)*hz,.058,'triangle',.022*scale,null,-pan,.034);
+      }
     }
     toggle(on) {
       this.enabled = on;

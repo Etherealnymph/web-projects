@@ -21,6 +21,11 @@
     m.position.set(x || 0, y || 0, z || 0); parent.add(m); return m;
   }
   function box(p, sx, sy, sz, c, x, y, z, glow) {
+    if(window.MW.Sculpt && Math.min(sx,sy,sz)>.14){
+      const g=window.MW.Sculpt.rounded(sx,sy,sz,Math.min(.122,Math.min(sx,sy,sz)*.24),1);
+      g.userData.mwOwned=true;
+      return mesh(p,g,c,x,y,z,glow);
+    }
     const m = mesh(p, boxGeometry, c, x, y, z, glow); m.scale.set(sx, sy, sz); return m;
   }
   function cyl(p, r, length, c, x, y, z, axis) {
@@ -83,6 +88,8 @@
     return r;
   }
   M.vehicle = function (type) {
+    const sculpted=window.MW.Transport?.build(type);
+    if(sculpted)return sculpted;
     if (!['car', 'tank', 'apc', 'jet', 'boat', 'warship', 'drone', 'train', 'carrier', 'mech', 'aa'].includes(type)) return legacy(type);
     const body = new T.Group(), turret = new T.Group(), wheels = [], rotors = [], legs = [];
     let barrel = null, dish = null, exhaust = null;
@@ -232,14 +239,15 @@
     batch(body);
     const group = new T.LOD(); group.addLevel(body, 0);
     const far = new T.Group();
-    box(far, ...dimensions, color, 0, dimensions[1] / 2, 0);
+    if(window.MW.Transport)far.add(window.MW.Transport.distant(type,dimensions,color));
+    else box(far, ...dimensions, color, 0, dimensions[1] / 2, 0);
     group.addLevel(far, type === 'carrier' ? 850 : type === 'warship' ? 420 : 180);
     return { group, body, turret, wheels, barrel, rotors, legs, radar: dish, exhaust, type };
   };
   M.animateVehicle = function (model, dt, speed, time) {
     if (model.radar) model.radar.rotation.y += dt * 1.1;
     if (model.exhaust) { model.exhaust.visible = speed > 6; model.exhaust.scale.setScalar(0.55 + Math.min(1.5, speed / 24)); }
-    if (model.type !== 'drone') for (const w of model.wheels || []) w.rotation.x -= speed * dt * 2.5;
+    if (model.type !== 'drone') for (const w of model.wheels || []) w.rotation.x -= speed * dt / (w.userData.radius||.4);
     for (let i=0;i<(model.legs || []).length;i++) model.legs[i].rotation.x = Math.sin(time*6 + i*Math.PI)*Math.min(0.45, speed*0.1);
   };
   M.missile = function () {

@@ -41,12 +41,18 @@
     const g = new THREE.Group();
     for (const p of parts || []) {
       if (p.shape === 'cyl') {
-        const geo = new THREE.CylinderGeometry(p.r || 0.05, p.r || 0.05, p.h || 0.3, 8);
+        const geo = new THREE.CylinderGeometry(p.r || 0.05, p.r || 0.05, p.h || 0.3, 24);
+        geo.userData.mwOwned = true;
         const mesh = new THREE.Mesh(geo, p.glow ? glowMat(p.c) : mat(p.c));
         if (p.axis === 'z') mesh.rotation.x = Math.PI / 2;
         if (p.axis === 'x') mesh.rotation.z = Math.PI / 2;
         mesh.position.set(p.p[0], p.p[1], p.p[2]);
         g.add(mesh);
+      } else if(MW.Sculpt && p.s?.every(n=>Number.isFinite(n)&&n>.0001)) {
+        const geo=MW.Sculpt.rounded(...p.s,Math.min(...p.s)*.21,2);
+        geo.userData.mwOwned=true;
+        const mesh=new THREE.Mesh(geo,p.glow?glowMat(p.c):mat(p.c));
+        mesh.position.fromArray(p.p);g.add(mesh);
       } else {
         addBox(g, p.s[0], p.s[1], p.s[2], p.c, p.p[0], p.p[1], p.p[2], p.glow);
       }

@@ -41,6 +41,8 @@
         [maxX, topY, maxZ],
         [minX, topY, maxZ],
       ];
+      if(bounds.tilt)for(const v of vertices)v[1]+=(v[0]-(minX+maxX)/2)*bounds.tilt;
+      if (bounds.slope) for(const v of vertices) v[1]+=(v[2]-(minZ+maxZ)/2)*bounds.slope;
       color.setHex(bounds.c);
       const faces = [
         [0, 4, 5, 1],
@@ -79,8 +81,8 @@
     )
       return [];
     const boxes = [],
-      stone = 0xbec5bd,
-      rail = 0x405965,
+      stone = 0xd6cec0,
+      rail = 0x254958,
       light = 0x90ded2;
     const add = (x, y, z, w, h, d, c, solid = true) =>
       boxes.push(box(spec.x + x, spec.y + y, spec.z + z, w, h, d, c, solid));
@@ -88,7 +90,16 @@
     // All full-floor bridges are at the near end; half-landings at the far end.
     for (let f = 0; f <= spec.levels; f++) {
       const y = f * 4;
-      add(1.45, y - 0.18, -1, 8.3, 0.18, 2, stone);
+      if (!spec.inside) add(1.45, y - 0.18, -1, 8.3, 0.18, 2, stone);
+      else {
+        add(2.8,y-.012,-1,5.6,.021,2,0x9aadae);
+        add(2.8,y+.016,-.22,5.6,.006,.065,0xeec785,false);
+        if (f) {
+          for (const x of [.04,5.8]) add(x,y,3,.12,1.22,6,rail);
+          add(2.88,y,5.98,5.84,1.22,.1,rail);
+        }
+        if (f===spec.levels) add(1.46,y,.02,2.92,1.22,.12,rail);
+      }
       add(f === 0 ? 1.45 : 3, y + 0.95, -1.95, f === 0 ? 2.7 : 5.6, 0.08, 0.08, rail);
       add(5.68, y, -1, 0.08, 1.05, 2, rail);
       for (const x of [0.15, 2.85, 5.65]) add(x, y, -1.93, 0.08, 1.05, 0.08, rail);
@@ -104,8 +115,17 @@
           [3.08, yb, 3.8 - i * 0.4],
           [5.52, yb, 3.8 - i * 0.4],
         ]) {
-          add(x, yy + 0.96, zz, 0.07, 0.07, 0.41, rail);
-          if (i % 3 === 0) add(x, yy, zz, 0.07, 1, 0.07, rail);
+          if (i === 0) {
+            const up=x<2.8;
+            for(const dh of [-.17,.48,1.12]){
+              add(x,y+(up?1.1:3.1)+dh,2,.094,dh<0?.22:.075,4,dh>1?0xbb7846:rail,false);
+              boxes[boxes.length-1].slope=up?.5:-.5;
+            }
+          }
+          if (i%2===0||i===9) add(x,yy,zz,.065,1.17,.065,rail);
+          const guard=box(spec.x+x,spec.y+yy-.16,spec.z+zz,.08,1.33,.4,rail);
+          guard.invisible=true;
+          boxes.push(guard);
         }
         add(1.3, ya + 0.003, i * 0.4 + 0.035, 2.2, 0.014, 0.045, light, false);
         add(4.3, yb + 0.003, 3.965 - i * 0.4, 2.2, 0.014, 0.045, light, false);
@@ -115,10 +135,25 @@
       add(0.08, y + 2, 5, 0.08, 1.05, 2, rail);
       add(5.52, y + 2, 5, 0.08, 1.05, 2, rail);
     }
+    if(spec.inside) return boxes;
     // Five shallow approach steps connect ground to the first floor deck.
     for (let i = 0; i < 5; i++) add(4.3, -1 + i * 0.2, -4.7 + i * 0.4, 2.4, 0.2, 0.4, stone);
     add(4.3, -0.18, -2.7, 2.4, 0.18, 1.4, stone);
     return boxes;
+  }
+  function entranceBoxes(spec){
+    if(![spec.x,spec.y,spec.z].every(Number.isFinite))return [];
+    const out=[], x=spec.x+.5,z=spec.z+1,y=spec.y;
+    for(let i=0;i<5;i++){
+      const rise=1-.2*i, center=z+.225+.45*i;
+      out.push(box(x,y,center,5.6,rise,.45,0xbbc6c3));
+      out.push(box(x,y+rise,center+.16,5.5,.009,.046,0xe8c581,false));
+    }
+    for(const side of [-1,1]){
+      out.push(box(x+side*2.91,y,z+1.125,.21,1.37,2.25,0x375260));
+      out.push(box(x+side*2.91,y+1.37,z+1.125,.23,.055,2.25,0xdfb574,false));
+    }
+    return out;
   }
   class PrecisionArchitecture {
     constructor(world, specs) {
@@ -127,13 +162,15 @@
       this.cells = new Map();
       this.disposed = false;
       let remainingBoxBudget = 32768;
-      for (const spec of (Array.isArray(specs) ? specs : []).slice(0, 64)) {
-        const boxes = stairBoxes(spec);
+      const doors = world.meta?.doors;
+      const entries = Array.isArray(doors) ? doors.filter(s=>s?.modern&&!s.interior).slice(0,64) : [];
+      for (const spec of [...entries,...(Array.isArray(specs) ? specs : []).slice(0, 64)]) {
+        const boxes = spec?.modern ? entranceBoxes(spec) : stairBoxes(spec);
         if (!boxes.length) continue;
         if (boxes.length > remainingBoxBudget) break;
         remainingBoxBudget -= boxes.length;
-        const mesh = merged(boxes, { x: spec.x, y: spec.y, z: spec.z });
-        mesh.name = 'switchback-stairs';
+        const mesh = merged(boxes.filter(b=>!b.invisible), { x: spec.x, y: spec.y, z: spec.z });
+        mesh.name = spec.modern ? 'entrance' : 'switchback-stairs';
         world.group.add(mesh);
         this.meshes.push(mesh);
         for (const b of boxes)
@@ -205,6 +242,8 @@
       this.pending = null;
       this.elapsed = 0;
       this.speed = 4;
+      this.indoor=spec.version===3;
+      this.transfer=null;
       this.pos = new THREE.Vector3(spec.x, this.baseY, spec.z);
       this.mesh = new THREE.Group();
       this.mesh.name = 'panoramic-lift';
@@ -224,9 +263,24 @@
             ),
           );
       for (let f = 0; f < this.floors; f++) {
-        shaft.push(box(spec.x, this.baseY + f * 4 + 2.8, spec.z + 1.85, 3.8, 0.16, 0.18, 0x548a91));
+        const y=this.floorY(f),z=spec.z+1.9;
+        shaft.push(box(spec.x,y+2.59,z,3.88,.4,.26,0x284452),
+          box(spec.x,y+2.67,z+.139,1.14,.22,.04,0x102631),
+          box(spec.x,y,z-.07,3.78,.025,.35,0xd5a85b));
+        for(const side of [-1,1]){
+          const x=spec.x+side*1.712;
+          shaft.push(box(x,y,z,.43,2.62,.23,0x335765),
+            box(x-side*.14,y+.14,z+.13,.036,2.31,.04,0xefbe72));
+          for(let j=0;j<2;j++){
+            const arrow=box(spec.x+side*.347+(j?1:-1)*.057,y+2.771,z+.168,.154,.032,.018,0x96f7ce);
+            arrow.tilt=(j?1:-1)*side*.72;
+            shaft.push(arrow);
+          }
+        }
         shaft.push(
-          box(spec.x + 2.08, this.baseY + f * 4 + 0.9, spec.z + 2.15, 0.22, 0.5, 0.18, 0xf0c377),
+          box(spec.x+1.78,y+.94,z+.14,.196,.47,.04,0x132f39),
+          box(spec.x+1.78,y+1.22,z+.17,.093,.093,.035,0xffdc87),
+          box(spec.x+1.78,y+1.046,z+.17,.093,.093,.035,0xb7ecd8),
         );
       }
       this.shaft = merged(shaft, { x: spec.x, y: this.baseY, z: spec.z });
@@ -243,11 +297,16 @@
       this.glazing.material.opacity = 0.2;
       this.glazing.material.depthWrite = false;
       this.mesh.add(this.glazing);
-      this.gates = new THREE.InstancedMesh(
-        new THREE.BoxGeometry(3.6, 0.9, 0.09),
-        new THREE.MeshLambertMaterial({ color: 0x759ba2 }),
-        this.floors,
-      );
+      const leaf=merged([
+        box(0,0,0,1.51,2.61,.085,0x839da7),
+        box(0,.132,.044,1.42,2.33,.015,0x9ab3b6),
+        box(0,.964,.056,1.42,.066,.016,0xd9ac66),
+        box(0,1.283,.055,.09,.462,.014,0x31505a)
+      ]);
+      this.gates = new THREE.InstancedMesh(leaf.geometry,leaf.material,this.floors*2);
+      this.gates.frustumCulled=false;
+      this.gates.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+      this.gateMatrix=new THREE.Matrix4();
       this.gates.position.set(spec.x, this.baseY, spec.z);
       this.mesh.add(this.gates);
       const cabin = [
@@ -258,10 +317,27 @@
         box(1.68, 0.03, 0, 0.1, 0.7, 3.3, 0x5b8c9a),
         box(0, 2.59, 0, 2.8, 0.05, 0.3, 0xf3e6bc),
       ];
+      cabin.push(box(0,.003,0,3.33,.017,3.33,0xb3babb),
+        box(0,.023,0,3.03,.009,3.03,0x516d78),
+        box(0,1.04,-1.509,3.1,.063,.065,0xffc575));
+      for(const side of [-1,1]){
+        cabin.push(box(side*1.511,1.04,0,.066,.065,3.1,0xffc575),
+          box(side*1.61,0,0,.08,2.7,3.32,0x3b636f),
+          box(side*1.26,2.56,0,.121,.079,2.92,0xffecbe),
+          box(side*1.58,.06,1.49,.154,2.59,.093,0x305361));
+        for(let j=-2;j<=2;j++)cabin.push(box(side*1.562,.27,j*.585,.037,2.18,.56,0x78939b));
+      }
+      cabin.push(box(0,0,-1.624,3.23,2.71,.081,0x527380),
+        box(0,1.29,-1.562,1.72,.94,.044,0xd9b77e),
+        box(0,1.325,-1.532,1.65,.87,.034,0x244253));
+      for(let k=-5;k<=5;k++){
+        const h=.24+.19*Math.sin(k*1.56)+.15;
+        cabin.push(box(k*.14,1.411,-1.506,.129,h,.022,k%2===0?0x6aa7a6:0x538385));
+      }
       this.cabin = merged(cabin);
       this.mesh.add(this.cabin);
-      this.leftDoor = merged([box(0, 0, 0, 1.65, 2.65, 0.1, 0x9abfc5)]);
-      this.rightDoor = merged([box(0, 0, 0, 1.65, 2.65, 0.1, 0x9abfc5)]);
+      this.leftDoor = merged([box(0,0,0,1.52,2.59,.072,0x9abfc5),box(0,1,-.04,1.52,.056,.022,0xf5cb82)]);
+      this.rightDoor = merged([box(0,0,0,1.52,2.59,.072,0x9abfc5),box(0,1,-.04,1.52,.056,.022,0xf5cb82)]);
       this.mesh.add(this.leftDoor, this.rightDoor);
       this.syncMeshes();
     }
@@ -269,7 +345,7 @@
       return this.baseY + f * 4;
     }
     floorLabel(f) {
-      return this.spec.version === 2 && f === this.floors - 1 ? '屋顶观景台' : f + 1 + 'F';
+      return (this.spec.version === 2||this.spec.rooftop) && f === this.floors - 1 ? '屋顶观景台' : f + 1 + 'F';
     }
     validFloor(f) {
       return Number.isInteger(f) && f >= 0 && f < this.floors;
@@ -285,13 +361,18 @@
       if (!player) return -1;
       const f = Math.round((player.pos.y - this.baseY) / 4);
       if (!this.validFloor(f) || Math.abs(player.pos.y - this.floorY(f)) > 1.2) return -1;
+      if(this.indoor){
+        const dx=Math.abs(player.pos.x-this.spec.x),dz=player.pos.z-this.spec.z;
+        if(dx>1.28 || dz>4.74 || dz< -1.41 || (dz<1.7 && (this.floor!==f||this.state!=='open')))return -1;
+        return f;
+      }
       const q = this.landing(f);
       return Math.hypot(player.pos.x - q.x, player.pos.z - q.z) < 3.8 ? f : -1;
     }
     interaction(player) {
       if (this.disposed) return null;
       if (player?.elevatorRide === this)
-        return { distance: 0, floor: this.floor, label: '电梯 · 选择楼层 / 安全离开' };
+        return { distance: 0, floor: this.floor, label: this.moving ? (this.transfer ? (this.transfer.exit?'正在出梯':'正在进梯') : '电梯 · '+this.floorLabel(this.floor)+' → '+this.floorLabel(this.targetFloor)) : '电梯 · 选择楼层 / 安全离开' };
       const f = this.floorNear(player);
       return f < 0
         ? null
@@ -307,19 +388,23 @@
     syncMeshes() {
       const { x, y, z } = this.pos;
       this.cabin.position.set(x, y, z);
-      this.leftDoor.position.set(x - 0.83 - this.doorAnim * 1.6, y, z + 1.7);
-      this.rightDoor.position.set(x + 0.83 + this.doorAnim * 1.6, y, z + 1.7);
-      const m = new THREE.Matrix4();
-      for (let f = 0; f < this.floors; f++) {
-        const open = f === this.floor && this.state === 'open';
-        m.makeScale(1, open ? 0.001 : 1, 1);
-        m.setPosition(0, f * 4 + 0.8, 1.8);
-        this.gates.setMatrixAt(f, m);
+      const gap=this.doorAnim*1.39,scale=1-gap/1.51;
+      this.leftDoor.position.set(x-.755-gap/2,y,z+1.641);
+      this.rightDoor.position.set(x+.755+gap/2,y,z+1.641);
+      this.leftDoor.scale.x=this.rightDoor.scale.x=scale;
+      if(this.lastGap===gap&&this.lastFloor===this.floor)return;
+      this.lastGap=gap;this.lastFloor=this.floor;
+      const m=this.gateMatrix;
+      for(let f=0;f<this.floors;f++)for(let j=0;j<2;j++){
+        const opening=f===this.floor?gap:0;
+        m.makeScale(1-opening/1.51,1,1);
+        m.setPosition((j===0?-1:1)*(.755+opening/2),f*4,1.813);
+        this.gates.setMatrixAt(f*2+j,m);
       }
       this.gates.instanceMatrix.needsUpdate = true;
     }
     start(f) {
-      if (!this.validFloor(f) || this.disposed || this.state !== 'open') return false;
+      if (!this.validFloor(f) || this.disposed || this.moving || this.state !== 'open') return false;
       if (f === this.floor) return true;
       this.targetFloor = f;
       this.fromY = this.pos.y;
@@ -340,7 +425,7 @@
         !this.validFloor(f) ||
         this.disposed ||
         !player ||
-        this.game.inVehicle ||
+        this.game.inVehicle || this.transfer ||
         (player.elevatorRide && player.elevatorRide !== this)
       )
         return false;
@@ -362,13 +447,57 @@
       this.passenger = player;
       player.elevatorRide = this;
       player.vel.set(0, 0, 0);
+      if(this.indoor){
+        const end=this.pos.clone();end.z+=.25;
+        if(!this.pathClear(player,end)){this.release(player);return false;}
+        this.beginTransfer(player,end,false,f);
+        return true;
+      }
       player.pos.copy(this.pos);
       player.pos.z += 0.25;
       return this.start(f);
     }
+    pathClear(player,end){
+      const steps=Math.ceil(player.pos.distanceTo(end)/.14);
+      const p=player.pos.clone();
+      for(let i=1;i<=steps;i++){
+        p.lerpVectors(player.pos,end,i/steps);
+        if(this.game.world.collidesBox(p.x,p.y+.026,p.z,player.radius,player.height)||
+          this.game.doors?.some(d=>d.blocksAt(p.x,p.y+.026,p.z,player.radius,player.height)))return false;
+      }
+      return true;
+    }
+    beginTransfer(player,end,exit,f){
+      const yaw=player.yaw||0;
+      this.transfer={start:player.pos.clone(),end,exit,f,elapsed:0,yaw,
+        turn:Math.atan2(Math.sin(Math.PI-yaw),Math.cos(Math.PI-yaw)),
+        duration:Math.max(.3,player.pos.distanceTo(end)/4.7)};
+      this.moving=true;this.targetFloor=f;
+    }
+    advanceTransfer(dt){
+      const p=this.passenger,t=this.transfer;
+      if(!p||p.elevatorRide!==this){this.transfer=null;this.moving=false;return;}
+      const u=Math.min(1,(t.elapsed+=dt)/t.duration),k=u*u*(3-2*u);
+      p.pos.lerpVectors(t.start,t.end,k);
+      if(!t.exit)p.yaw=t.yaw+t.turn*k;
+      p.vel.set(0,0,0);
+      if(u<1)return;
+      this.moving=false;this.transfer=null;
+      if(t.exit)this.release(p);
+      else this.start(t.f);
+    }
     exit() {
       const player = this.passenger;
       if (!player || player.elevatorRide !== this || this.state !== 'open') return false;
+      if(this.indoor){
+        const q=this.landing(this.floor),end=new THREE.Vector3(q.x,q.y+.025,q.z);
+        if(this.pathClear(player,end)){
+          this.beginTransfer(player,end,true,this.floor);
+          return true;
+        }
+        this.game.ui?.toast('出口被挡住，请选择其他楼层。','info');
+        return false;
+      }
       for (const dz of [0, 0.8, 1.5]) {
         const q = this.landing(this.floor);
         q.z += dz;
@@ -390,6 +519,12 @@
     }
     update(dt) {
       if (this.disposed || !Number.isFinite(dt) || dt < 0) return;
+      const viewer=this.game.player?.pos;
+      if(this.indoor&&viewer)this.mesh.visible=Math.abs(viewer.x-this.spec.x)<68&&Math.abs(viewer.z-this.spec.z)<68;
+      if(this.transfer){this.advanceTransfer(dt);return;}
+      if(this.state==='open')return;
+      if(this.pending && (this.game.inVehicle || this.pending.player.elevatorRide ||
+        this.floorNear(this.pending.player)!==this.pending.origin))this.pending=null;
       const player = this.passenger;
       if (player && player.elevatorRide !== this) this.passenger = null;
       this.elapsed += dt;
@@ -414,6 +549,10 @@
           this.doorOpen = true;
           this.moving = false;
           this.elapsed = 0;
+          if(this.passenger||this.pending){
+            MW.SFX?.tone?.(660,.32,'sine',.069);
+            MW.SFX?.tone?.(988,.43,'sine',.073,null,0,.135);
+          }
           if (this.passenger) this.exit();
           if (this.pending) {
             const request = this.pending;
@@ -423,7 +562,7 @@
           }
         }
       }
-      if (this.passenger?.elevatorRide === this) {
+      if (!this.transfer && this.passenger?.elevatorRide === this) {
         this.passenger.pos.copy(this.pos);
         this.passenger.pos.z += 0.25;
         this.passenger.vel.set(0, 0, 0);
@@ -469,6 +608,13 @@
       ])
         if (overlap(b, x, y, z, r, h)) return true;
       const f = Math.round((y - this.baseY) / 4);
+      if(this.indoor && this.validFloor(f)){
+        const gap=f===this.floor?this.doorAnim*1.39:0;
+        const dx=Math.abs(x-this.spec.x),dz=z-this.spec.z;
+        if(dx+r>gap && dz+r>1.59 && dz-r<2.035 && dx-r<1.95 && y+h>this.floorY(f) && y<this.floorY(f)+2.8)return true;
+        if(dx-r<1.76 && Math.abs(dz)-r<1.76 && y<this.pos.y+2.84 && y+h>this.pos.y+2.59)return true;
+        return false;
+      }
       if (this.validFloor(f) && !(f === this.floor && this.state === 'open'))
         return overlap(
           box(this.spec.x, this.floorY(f), this.spec.z + 1.8, 3.7, 2.8, 0.14, 0),
@@ -483,6 +629,7 @@
     release(player) {
       if (this.pending?.player === player) this.pending = null;
       if (this.passenger === player) {
+        if(this.transfer){this.transfer=null;this.moving=false;}
         this.passenger = null;
         if (player.elevatorRide === this) player.elevatorRide = null;
       }
@@ -507,6 +654,8 @@
       }
       this.passenger = null;
       this.pending = null;
+      this.transfer=null;
+      this.gates.dispose?.();
       for (const m of [
         this.shaft,
         this.glazing,

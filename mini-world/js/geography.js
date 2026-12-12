@@ -1,5 +1,5 @@
-/* Geographic profiles. One city unit is one metre; city scenery and elevation
- * are procedural. The Earth profile uses a flat equirectangular projection,
+/* Geographic profiles. City units are metres. Streamed cities mix measured
+ * elevation with playable, procedural districts. See DATA_SOURCES.md. The Earth profile uses a flat equirectangular projection,
  * not a surveyed globe. Land outlines: Natural Earth ne_110m_land, public domain.
  * Source: https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_land.geojson
  * License: https://www.naturalearthdata.com/about/terms-of-use/
@@ -204,12 +204,40 @@
     earth: { lat: 0, lon: 0 }
   };
 
+  const elevationCache = new Map();
+
+  function measuredSurface(id) {
+    if (elevationCache.has(id)) return elevationCache.get(id);
+    if (!MW.elevation || !Object.hasOwn(MW.elevation,id)) return null;
+    const raw=atob(MW.elevation[id]), samples=new Int16Array(257*257);
+    const heights=new Float32Array(samples.length);
+    for(let i=0;i<samples.length;i++) samples[i]=raw.charCodeAt(2*i) | (raw.charCodeAt(2*i+1)<<8);
+    // Suppress isolated spikes around bridges and coastlines before interpolation.
+    const window9=new Int16Array(9);
+    for(let j=0;j<257;j++) for(let i=0;i<257;i++) {
+      const k=j*257+i;
+      let n=0;
+      for(let z=j-1;z<=j+1;z++)for(let x=i-1;x<=i+1;x++)
+        window9[n++]=samples[clamp(z,0,256)*257+clamp(x,0,256)];
+      window9.sort();
+      heights[k]=clamp(samples[k],window9[4]-12,window9[4]+12);
+    }
+    const surface=(x,z)=>{
+      const u=clamp(x/128+128,0,256),v=clamp(z/128+128,0,256);
+      const i=Math.min(255,Math.floor(u)), j=Math.min(255,Math.floor(v)), k=j*257+i;
+      return MW.lerp(MW.lerp(heights[k],heights[k+1],u-i),MW.lerp(heights[k+257],heights[k+258],u-i),v-j);
+    };
+    elevationCache.set(id,surface);
+    return surface;
+  }
+
   function makeSampler(meta) {
     const cfg = meta.terrain || {};
     const kind = cfg.profile || meta.id || 'beijing';
     const noise = MW.makeNoise2D((meta.seed || 58127) ^ 0x4137);
     const base = cfg.baseHeight == null ? 3 : cfg.baseHeight;
     const city = kind !== 'earth';
+    const relief = city && cfg.elevation === 'mapzen-128' ? measuredSurface(kind) : null;
     return function sample(x, z) {
       if (!city) {
         const ll = toLatLon(x, z);
@@ -236,12 +264,15 @@
       const broad = MW.fbm(noise, x / 1900 + 18, z / 1900 - 7, 4);
       const rise = smooth(480, 4000, r);
       let height = base + rise * (5 + broad * 64 + Math.max(0, broad - 0.54) * 95);
+      const measured = relief ? relief(x,z) : null;
+      if (relief) height=MW.lerp(base,Math.max(1,measured),smooth(480,2100,r));
       let color = MW.mixColor(0x7b9d66, 0x537b53, broad);
       let waterDistance = Infinity;
       if (kind === 'tokyo') {
         // A connected, smooth bay beyond the playable city district.
         const coast = 900 + Math.sin(z / 1600) * 180 + Math.sin(z / 530) * 38;
         waterDistance = coast - x;
+        if (relief) waterDistance=MW.lerp(waterDistance,Math.max(-100,Math.min(180,measured*24)),smooth(1800,3000,r));
       } else if (kind === 'washington') {
         // A broad, curved river southwest of the National Mall district.
         waterDistance = Math.abs(x + 980 + Math.sin(z / 900) * 210 + z * 0.23) - 170;
@@ -250,6 +281,8 @@
         waterDistance = Math.min(Math.abs(x - 2900 - Math.sin(z / 1100) * 150) - 55,
           Math.hypot((x - 2050) * 0.8, (z + 1200) * 1.3) - 310);
       }
+      if (relief && kind==='washington' && r>3000 && measured<4)
+        waterDistance=Math.min(waterDistance,measured*42+180*(1-smooth(3000,4000,r)));
       if (waterDistance < 150) {
         const shore = smooth(-65, 140, waterDistance);
         height = -12 + shore * (height + 12);
@@ -259,14 +292,18 @@
       const gridX = Math.abs(((x + 96) % 192 + 192) % 192 - 96);
       const gridZ = Math.abs(((z + 96) % 192 + 192) % 192 - 96);
       let roadDistance = Math.min(mainRoad, r < 2400 ? Math.min(gridX, gridZ) : Infinity);
-      if (kind === 'beijing') roadDistance = Math.min(roadDistance, Math.abs(r - 1100), Math.abs(r - 2700));
+      if (kind === 'beijing') {
+        const ring=Math.pow(Math.abs(x)**6+Math.abs(z*1.09)**6,1/6);
+        roadDistance=Math.min(roadDistance,Math.abs(ring-1100),Math.abs(ring-2700));
+      }
+      if (kind === 'washington' && r < 2400)
+        roadDistance=Math.min(roadDistance,Math.abs(x*.45-z+220)*.91,Math.abs(x*.45+z+220)*.91);
       const width = mainRoad < 15 ? 12 : 5.5;
       const roadMix = 1 - smooth(width, width + 6, roadDistance);
       // City arteries become low causeways over the waterways.
-      height = height * (1 - roadMix) + base * roadMix;
+      const grade = relief ? MW.lerp(base,Math.max(base,measured),smooth(480,2100,r)) : base;
+      height = height * (1 - roadMix) + grade * roadMix;
       color = MW.mixColor(color, 0x53616b, roadMix);
-      if (roadDistance < 0.8 && (Math.floor((Math.abs(x) + Math.abs(z)) / 9) % 2 === 0))
-        color = 0xc5c6aa;
       const park = r < 185 && Math.abs(x) > 18 && Math.abs(z) > 18;
       if (park) color = MW.mixColor(color, 0x83a46c, 0.55);
       return { height, color, road: roadMix > 0.7, water: height < 0.25 };
@@ -277,19 +314,19 @@
     {
       id: 'beijing', name: '北京 · 中轴新境', en: 'BEIJING / OPEN REGION', icon: '🏙️',
       tags: ['连续地形', '城市', '32 km'], difficulty: '探索',
-      desc: '以米为单位的 32.768 km 城市区域：中轴广场、宫阙、现代街区与环路，向郊野公路持续探索。地标与高程为程序化演绎。',
+      desc: '以米为单位的 32.768 km 城市区域：中轴广场、宫阙、现代街区与环路，向郊野公路持续探索。外围山地参考公开高程数据。',
       grad: ['#111c28', '#365c63', '#d6ad77'], accent: '#e8c17b', sky: 'dusk', season: 'autumn', weather: 'clear', seed: 202611041,
       objective: '探索中轴广场、商务街区与铁路站台', features: ['中轴地标', '环城道路', '连续地形', '流式加载'], vehicles: ['car', 'tank', 'drone', 'jet']
     },
     {
-      id: 'washington', name: 'Washington · 首都公园', en: 'WASHINGTON / RIVER REGION', icon: '🏛️',
+      id: 'washington', name: '华盛顿 · 首都公园', en: 'WASHINGTON / RIVER REGION', icon: '🏛️',
       tags: ['河流', '城市', '32 km'], difficulty: '探索',
       desc: '沿绿色轴线看纪念碑与穹顶建筑，穿过河岸公路探索远郊。32.768 km 米制区域，地标是可游玩的风格化设计。',
       grad: ['#142832', '#446e72', '#d7d5b4'], accent: '#b3ddca', sky: 'day', season: 'summer', weather: 'clear', seed: 202611042,
       objective: '探索纪念碑、穹顶大厅与河岸站台', features: ['穹顶大厅', '河岸公路', '连续地形', '流式加载'], vehicles: ['car', 'apc', 'jet']
     },
     {
-      id: 'tokyo', name: 'Tokyo · 湾岸未来', en: 'TOKYO / BAY REGION', icon: '🗼',
+      id: 'tokyo', name: '东京 · 湾岸未来', en: 'TOKYO / BAY REGION', icon: '🗼',
       tags: ['海湾', '城市', '32 km'], difficulty: '探索',
       desc: '高塔、霓虹街区、铁路与连续海岸。驾驶或飞往东京湾风格港区，探索 32.768 km 的程序化城市区域。',
       grad: ['#151d36', '#425d89', '#db8f9b'], accent: '#8de3e4', sky: 'dawn', season: 'spring', weather: 'clear', seed: 202611043,
@@ -312,13 +349,13 @@
       travelBoundsZ: earth ? Math.PI * R / 2 - 100 : 16384,
       fallbackY: -128, waterLevel: 0.25, minY: -128, maxY: earth ? 2048 : 192,
       drawDistance: 1850,
-      geography: { origin: origins[def.id], projection: earth ? 'equirectangular' : 'local-equirectangular', units: 'metres', proceduralElevation: true },
-      terrain: { profile: def.id, baseHeight: 3, chunkSize: 256, radius: 6, nearRadius: 2, budget: 2, cacheLimit: 169 }
+      geography: { origin: origins[def.id], projection: earth ? 'equirectangular' : 'local-equirectangular', units: 'metres', proceduralElevation: earth || !MW.elevation?.[def.id] },
+      terrain: { profile: def.id, elevation: MW.elevation?.[def.id] ? 'mapzen-128' : 'procedural', baseHeight: 3, chunkSize: 256, radius: 6, nearRadius: 2, budget: 2, cacheLimit: 169 }
     });
   }
   for (const def of definitions) if (!MW.WORLDS.some(w => w.id === def.id)) MW.WORLDS.push(def);
   MW.Geography = {
-    radius: R, origins, land, makeSampler, toWorld, toLatLon, landDistance,
+    radius: R, origins, land, measuredSurface, makeSampler, toWorld, toLatLon, landDistance,
     destinations() {
       return [
         ['beijing', '亚洲 · 北京附近', 39.9042, 116.4074],

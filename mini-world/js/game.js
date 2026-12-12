@@ -21,7 +21,7 @@
   const LOAD_QUOTES = [
     '“先搭一座桥，再考虑要不要过河。”',
     '“世界不是被发现的，是被一块一块放上去的。”',
-    '“在像素里，黄昏可以永远不结束。”',
+    '“日落时分，去找一处能看见海的屋顶。”',
     '“所有伟大的城市，都从一块石头开始。”',
     '“别忘了在离开的地方留一张便签。”'
   ];
@@ -95,6 +95,7 @@
       this.initScene();
       this.ui = new MW.UI(this);
       this.ui.init();
+      this.airRace = new MW.AirRace(this);
       MW.SFX.configure(this.settings);
       this.bindEvents();
       this.loadSkillFile();
@@ -120,23 +121,31 @@
         this.ui && this.ui.showFatal && this.ui.showFatal();
         throw e;
       }
-      this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
       this.renderer.setSize(window.innerWidth, window.innerHeight);
       this.renderer.outputEncoding = THREE.sRGBEncoding;
       this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
       this.renderer.toneMappingExposure = 1.06;
       this.renderer.setClearColor(0x0a0f16, 1);
+      this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      this.renderer.shadowMap.autoUpdate = false;
       this.applyGraphics();
     }
 
     applyGraphics() {
       const caps = { low: 1, balanced: 1.35, high: 2, auto: 1.5 };
       this.pixelCap = caps[this.settings.graphics] || 1.5;
-      this.pixelRatio = Math.min(window.devicePixelRatio || 1, this.pixelCap);
+      this.pixelRatio = Math.min(Math.max(this.settings.graphics === 'high' ? 1.5 : 1, window.devicePixelRatio || 1), this.pixelCap);
+      this.airRace?.soundIcon();
       this.renderer.setPixelRatio(this.pixelRatio);
       this.qualityTimer = 0;
+      this.slowGPU = this.settings.graphics==='low';
+      this.fpsCount = this.fpsT = 0;
       document.body.classList.toggle('reduce-motion', !!this.settings.reducedMotion);
       this.world?.setQuality(this.settings.graphics);
+      this.renderer.shadowMap.enabled = this.state !== 'flight' && ['high','auto'].includes(this.settings.graphics);
+      if(!this.renderer.shadowMap.enabled && this.sun) this.sun.target.position.set(0,0,0);
+      this.shadowKey = '';
     }
 
     groundAt(x, z) {
@@ -150,11 +159,18 @@
       if (this.inVehicle) { this.inVehicle.exit(); if (this.inVehicle) return; }
       for (const lift of this.elevators || []) lift.release(this.player);
       this.player.pos.set(x, this.groundAt(x,z) + 0.08, z);
+      if ((destination.market||destination.building) && Number.isFinite(destination.yaw)) {
+        this.player.yaw=destination.yaw; this.player.pitch=-.08;
+      }
       this.player.vel.set(0,0,0); this.player.spawnProtect = 6;
       this.camera.position.copy(this.player.eyePos);
       this.world.prepareAt(x,z);
       this.closeAllPanels(); this.saveLater();
-      this.ui.toast(`已抵达 ${destination.name || '目的地'}`, 'good');
+      if(destination.building){
+        this.ui.toast('靠近自动门进入 · 左侧电梯，右侧楼梯 · 走到讲台按 E 参与问答','good');
+        return;
+      }
+      this.ui.toast(destination.market ? '已抵达 '+destination.name+' · 走进店内可打卡' : `已抵达 ${destination.name || '目的地'}`, 'good');
     }
 
     initScene() {
@@ -167,6 +183,8 @@
       this.scene.fog = this.fog;
 
       this.skyUniforms = {
+        air: { value: MW.Air?.skyNoise() || null }, seconds: { value: 0 },
+        cloudPower: { value: 1 },
         topColor: { value: new THREE.Color(0x2f6fa8) },
         bottomColor: { value: new THREE.Color(0xbfe0ef) },
         horizonColor: { value: new THREE.Color(0xdff0f6) },
@@ -189,6 +207,8 @@
             gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
           }`,
         fragmentShader: `
+          ${MW.Air?.clouds || ''}
+          uniform float cloudPower;
           uniform vec3 topColor;
           uniform vec3 bottomColor;
           uniform vec3 horizonColor;
@@ -199,13 +219,15 @@
           void main() {
             vec3 dir = normalize(vWorld);
             float h = clamp(dir.y * 0.5 + 0.5, 0.0, 1.0);
-            vec3 upper = mix(bottomColor, topColor, smoothstep(0.5, 1.0, h));
+            vec3 upper = mix(bottomColor, topColor, smoothstep(0.49, 0.8, h));
             vec3 col = mix(horizonColor, upper, smoothstep(0.0, 0.62, h));
             float sd = max(dot(dir, normalize(sunDir)), 0.0);
             float disc = pow(sd, 340.0);
             float glow = pow(sd, 9.0) * 0.28;
             col += sunColor * (disc * 1.5 + glow) * sunPower;
             gl_FragColor = vec4(col, 1.0);
+            #include <encodings_fragment>
+            ${MW.Air ? 'gl_FragColor.rgb=clouds(dir,gl_FragColor.rgb,cloudPower);' : ''}
           }`
       });
       this.sky = new THREE.Mesh(skyGeo, skyMat);
@@ -231,7 +253,7 @@
       }
       sGeo.setAttribute('position', new THREE.BufferAttribute(sPos, 3));
       this.stars = new THREE.Points(sGeo, new THREE.PointsMaterial({
-        color: 0xdcecff, size: 2.4, sizeAttenuation: true, transparent: true, opacity: 0, depthWrite: false
+        map: MW.getRadialTexture(), color: 0xdcecff, size: 2.4, sizeAttenuation: true, transparent: true, opacity: 0, depthWrite: false
       }));
       this.stars.frustumCulled = false;
       this.stars.onBeforeRender = (_renderer, _scene, camera) => {
@@ -262,7 +284,13 @@
       this.hemi = new THREE.HemisphereLight(0xcfe6f5, 0x4a4a3a, 0.8);
       this.scene.add(this.hemi);
       this.sun = new THREE.DirectionalLight(0xfff0c8, 1.0);
-      this.scene.add(this.sun);
+      this.sun.castShadow = true;
+      this.sun.shadow.mapSize.set(1536,1536);
+      Object.assign(this.sun.shadow.camera,{left:-119,right:119,bottom:-119,top:119,near:.5,far:660});
+      this.sun.shadow.camera.updateProjectionMatrix();
+      this.sun.shadow.bias = -.00016;
+      this.sun.shadow.normalBias = .11;
+      this.scene.add(this.sun,this.sun.target);
       this.fillLight = new THREE.DirectionalLight(0x88aaff, 0.18);
       this.fillLight.position.set(-60, 40, 60);
       this.scene.add(this.fillLight);
@@ -289,7 +317,7 @@
       }
       geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
       this.weatherMat = new THREE.PointsMaterial({
-        color: 0xbcd9ef, size: 0.09, transparent: true, opacity: 0.6,
+        map: MW.getRadialTexture(), color: 0xbcd9ef, size: 0.09, transparent: true, opacity: 0.6,
         depthWrite: false, sizeAttenuation: true
       });
       this.weatherPoints = new THREE.Points(geo, this.weatherMat);
@@ -300,6 +328,7 @@
     }
 
     loadSkillFile() {
+      if (location.protocol === 'file:') return;
       fetch('skills/world-build.md')
         .then(r => r.ok ? r.text() : null)
         .then(t => { if (t) this.skillPrompt = t; })
@@ -314,43 +343,61 @@
       requestAnimationFrame(this._frame);
       const raw = this.clock.getDelta();
       if (document.hidden || this.contextLost) return;
-      const dt = Math.min(raw, 0.05);
-      if (this.state === 'playing') {
-        this.update(dt);
-      } else {
-        this.updateMenuCamera(dt);
-      }
-      this.renderer.render(this.scene, this.camera);
+      // Never render the obscured world during loading, menus or a flight pause.
+      if (this.state === 'flight') {
+        if (this.airRace.paused) return;
+        this.airRace.update(raw);
+      } else if (this.state === 'playing') {
+        this.update(Math.min(raw, 0.05));
+        this.updateSunShadow();
+        this.renderer.render(this.scene, this.camera);
+      } else return;
       MW.SFX.update(this);
-      this.fpsSmooth = MW.lerp(this.fpsSmooth, 1 / Math.max(raw, 0.0001), 0.05);
+      this.fpsCount++;
       this.fpsT += raw;
       if (this.fpsT > 0.6) {
-        this.fpsT = 0;
+        this.fpsSmooth = this.fpsCount / this.fpsT;
+        this.fpsCount = this.fpsT = 0;
         const info = this.renderer.info.render;
         const chunks = this.world?.terrain?.chunks?.size;
-        const details = this.settings.performanceHUD ? ` · ${info.calls} calls · ${Math.round(info.triangles / 1000)}k △${chunks == null ? '' : ' · ' + chunks + ' chunks'}` : '';
+        const details = this.settings.performanceHUD ? ` · ${info.calls} calls · ${Math.round(info.triangles / 1000)}k △${chunks == null ? '' :  ' · ' + chunks + ' chunks'}${this.world?.district?' · '+this.world.district.visible+'/'+this.world.district.count+' 件':''}` : '';
         this.ui.setFps(Math.round(this.fpsSmooth), details);
       }
-      this.qualityTimer += dt;
-      if (this.settings.graphics === 'auto' && this.state === 'playing' && !this.panelOpen && this.qualityTimer > 4) {
+      this.qualityTimer += Math.min(raw,.25);
+      if (this.settings.graphics === 'auto' && !this.panelOpen && this.qualityTimer > 2.5) {
         this.qualityTimer = 0;
-        const next = MW.clamp(this.pixelRatio + (this.fpsSmooth < 38 ? -0.12 : this.fpsSmooth > 58 ? 0.06 : 0), 0.7, Math.min(this.pixelCap, window.devicePixelRatio || 1));
+        const slow = this.fpsSmooth < 28 || (this.slowGPU && this.fpsSmooth < 50);
+        if (slow !== this.slowGPU) {
+          this.slowGPU = slow;
+          this.world?.setQuality(slow ? 'low' : 'auto');
+          if(slow)this.sun.target.position.set(0,0,0);
+          this.renderer.shadowMap.enabled = !slow && this.state !== 'flight';
+          this.shadowKey = '';
+        }
+        const next = MW.clamp(this.pixelRatio + (this.fpsSmooth < 38 ? -0.12 : this.fpsSmooth > 58 ? 0.06 : 0), 1, Math.min(this.pixelCap, Math.max(1, window.devicePixelRatio || 1)));
         if (Math.abs(next-this.pixelRatio) > 0.01) { this.pixelRatio=next; this.renderer.setPixelRatio(next); }
       }
     }
 
-    updateMenuCamera(dt) {
-      if (!this.menuCamT) this.menuCamT = 0;
-      this.menuCamT += dt;
-      this.camera.position.set(Math.sin(this.menuCamT * 0.05) * 8, 6, 16);
-      this.camera.lookAt(0, 0, 0);
+
+    updateSunShadow() {
+      if (!this.renderer.shadowMap.enabled) return;
+      const p=this.camera.position, x=Math.round(p.x/52)*52, z=Math.round(p.z/52)*52;
+      const y=Math.round(this.player.pos.y/64)*64;
+      const key=[x,y,z,this.skyPreset,this.world.revision,this.world.dirty.size].join('/');
+      this.sun.target.position.set(x,y,z);
+      this.sun.position.copy(this.sunDirection).multiplyScalar(360).add(this.sun.target.position);
+      if (key !== this.shadowKey) {
+        this.renderer.shadowMap.needsUpdate=true;
+        this.shadowKey=key;
+      }
     }
 
     update(dt) {
       this.time += dt;
       const paused = !!this.panelOpen || this.paused;
       this.updateEnvironment(dt);
-      this.world.update(dt, this.camera.position);
+      this.world.update(dt, this.camera.position, this.camera);
       this.combat.update(dt);
       this.architect.update(dt);
 
@@ -426,7 +473,7 @@
       let bottom = new THREE.Color(p.bottom);
       let horizon = new THREE.Color(p.horizon);
       let sun = new THREE.Color(p.sun);
-      let density = 0.0028;
+      let density = this.world?.meta.terrain ? .00166 : .0034;
       let sunI = p.sunI;
       let hemiI = p.hemiI;
       let ambient = 0.14;
@@ -498,6 +545,10 @@
       this.envCurrent.bottom.lerp(this.envTarget.bottom, k);
       this.envCurrent.horizon.lerp(this.envTarget.horizon, k);
       this.envCurrent.sun.lerp(this.envTarget.sun, k);
+      this.skyUniforms.seconds.value = this.time;
+      this.stars.visible=this.stars.material.opacity>.015;
+      this.skyUniforms.cloudPower.value = this.skyPreset === 'night' ? .09 : this.skyPreset === 'day' ? .85 : .37;
+      this.stars.visible = this.envTarget.star > .05;
       this.skyUniforms.topColor.value.copy(this.envCurrent.top);
       this.skyUniforms.bottomColor.value.copy(this.envCurrent.bottom);
       this.skyUniforms.horizonColor.value.copy(this.envCurrent.horizon);
@@ -509,7 +560,9 @@
       this.sun.intensity = MW.lerp(this.sun.intensity, this.envTarget.sunI, k);
       this.hemi.intensity = MW.lerp(this.hemi.intensity, this.envTarget.hemiI, k);
       this.ambient.intensity = MW.lerp(this.ambient.intensity, this.envTarget.ambient, k);
-      this.hemi.color.lerp(this.envTarget.top, k);
+      this.hemi.color.lerp(this.envTarget.horizon, k);
+      this.sun.intensity = this.envTarget.sunI * 1.55;
+      this.ambient.intensity = this.envTarget.ambient + (this.skyPreset === 'night' ? .22 : .11);
       this.hemi.groundColor.setHex(0x3a3a2e);
       this.stars.material.opacity = MW.lerp(this.stars.material.opacity, this.envTarget.star, k);
       this.sky.position.copy(this.camera.position);
@@ -610,8 +663,12 @@
       const prev = w.recordEdits;
       w.recordEdits = false;
       let changed = 0;
+      for (const s of w.details || []) if (s?.[0] === 'tree') {
+        s[6] = def.leaf[Math.abs(Math.floor(s[1]+s[3])) % def.leaf.length];
+        w.detailsDirty = true;
+      }
       for (const b of w.blocks.values()) {
-        if (b.t !== MW.BLOCK_TYPES.LEAF) continue;
+        if (b.t !== MW.BLOCK_TYPES.LEAF || w.details?.[b.detail-1]) continue;
         const base = def.leaf[(b.x + b.y + b.z + 300) % def.leaf.length];
         const c = MW.shade(base, (((b.x * 7 + b.y * 3 + b.z * 5) % 9) - 4) * 0.012);
         if (c !== b.c) {
@@ -654,7 +711,7 @@
         return;
       }
       this.scene.add(this.world.group);
-      this.world.setQuality(this.settings.graphics);
+      this.applyGraphics();
       this.bounds = (this.world.meta.bounds || 72) - 4;
       this.travelBounds = this.world.meta.travelBounds || Math.max(600, (this.world.meta.bounds || 72) * 5);
       this.travelBoundsZ = this.world.meta.travelBoundsZ || this.travelBounds;
@@ -663,14 +720,14 @@
 
       const total = Math.max(1, this.world.dirty.size);
       let done = 0;
-      this.ui.setLoading(12, `正在堆叠 ${this.world.blockCount.toLocaleString()} 个方块……`);
+      this.ui.setLoading(12, `正在布置 ${(this.world.district?.count || this.world.blockCount).toLocaleString()} 件场景物件……`);
       await this.nextFrame();
       let guard = 0;
       while (this.world.dirty.size && guard++ < 3000) {
         const n = this.world.rebuildDirty(9);
         done += n;
         const pct = 12 + Math.min(76, (done / total) * 76);
-        this.ui.setLoading(pct, `正在堆叠 ${this.world.blockCount.toLocaleString()} 个方块……`);
+        this.ui.setLoading(pct, `正在布置 ${(this.world.district?.count || this.world.blockCount).toLocaleString()} 件场景物件……`);
         await this.nextFrame();
       }
       this.ui.setLoading(92, '正在唤醒这片世界……');
@@ -691,7 +748,7 @@
       this.applyDebugSpawn();
       this.player.refreshViewmodel();
       this.ui.updateAll();
-      this.ui.toast(`进入 ${def.name} · 按 E 交互，B 呼出 AI 建筑师`, 'good');
+      this.ui.toast(`进入 ${def.name} · P 打开地图，去集市和店铺打卡`, 'good');
       this.saveLater();
       this.ui.setAPIStatus(!!this.settings.apiKey);
     }
@@ -821,7 +878,9 @@
       this.inVehicle = null;
       this.interactTarget = null;
       if (this.player) {
+        MW.Models.disposeOwned?.(this.player.avatar.group);
         this.scene.remove(this.player.avatar.group);
+        MW.Models.disposeOwned?.(this.player.vmHolder);
         this.camera.remove(this.player.vmHolder);
         this.player = null;
       }
@@ -835,7 +894,7 @@
         this.scene.remove(z.ring);
       }
       for (const n of this.notes) this.scene.remove(n.mesh);
-      for (const d of this.doors) this.scene.remove(d.mesh);
+      for (const d of this.doors) { this.scene.remove(d.mesh); MW.Models.disposeOwned(d.mesh); }
       for (const c of this.cannons) this.scene.remove(c.model);
       for (const e of this.elevators) e.dispose();
       this.activeElevator = null;
@@ -1282,7 +1341,7 @@
         bounds = { x, y, z, w: Math.max(...cells.map(c => c.x + c.w)) - x,
           h: Math.max(...cells.map(c => c.y + c.h)) - y, d: Math.max(...cells.map(c => c.z + c.d)) - z };
       }
-      this.highlight.visible = !(this.buildAction === 'destroy' && (hit.terrain || hit.precision));
+      this.highlight.visible = !(this.buildAction === 'destroy' && (hit.terrain || hit.precision || hit.fixture));
       this.highlightFill.visible = this.highlight.visible;
       this.highlight.position.set(bounds.x + bounds.w / 2, bounds.y + bounds.h / 2, bounds.z + bounds.d / 2);
       this.highlight.scale.set(bounds.w, bounds.h, bounds.d);
@@ -1308,6 +1367,19 @@
           for (let z = Math.floor(cell.z + epsilon); z <= Math.floor(cell.z + cell.d - epsilon); z++)
             if (this.world.isSolid(x, y, z)) return false;
       const x = cell.x + cell.w / 2, z = cell.z + cell.d / 2, radius = Math.max(cell.w, cell.d) / 2 - epsilon;
+      for(const lift of this.elevators||[]){
+        if(MW.FineBuildTools.overlaps(cell,{x:lift.spec.x-2,y:lift.baseY-.18,z:lift.spec.z-2,
+          w:4,h:lift.floors*4,d:5.8}))return false;
+      }
+      for(const s of this.world.meta?.stairways||[]){
+        if(s?.inside && MW.FineBuildTools.overlaps(cell,{x:s.x-1.9,y:s.y,z:s.z-2,
+          w:7.9,h:s.levels*4+2.5,d:8}))return false;
+      }
+      for(const d of this.doors||[]){
+        if(d.spec.modern && MW.FineBuildTools.overlaps(cell,{x:d.pos.x-d.w/2,y:d.pos.y,z:d.pos.z-.48,
+          w:d.w,h:d.h,d:1}))return false;
+      }
+      if (this.world.district?.contact(x, cell.y + epsilon, z, radius, cell.h - epsilon * 2)) return false;
       if (this.world.precision?.collidesBox(x, cell.y + epsilon, z, radius, cell.h - epsilon * 2)) return false;
       if (this.world.terrain?.collidesBox(x, cell.y + epsilon, z, radius, cell.h - epsilon * 2, true)) return false;
       if (this.collidesDoor?.(x, cell.y + epsilon, z, radius, cell.h - epsilon * 2)) return false;
@@ -1343,6 +1415,10 @@
             MW.SFX.build(); this.saveLater(); this.ui.updateBrush();
           }
         } catch (error) { this.ui.toast(error.message, 'info'); }
+        return;
+      }
+      if (hit.fixture) {
+        this.ui.toast('固定陈设保留，可在周围建造', 'info');
         return;
       }
       if (hit.terrain || hit.precision) {
@@ -1441,7 +1517,9 @@
 
     updateLabels() {
       if (!this.player) return;
-      if (this.intro) {
+      const p=this.player.pos;
+      if (this.intro||this.world?.meta.interiors?.some?.(r=>Array.isArray(r) && Math.abs(p.x-r[1])<r[4]/2 &&
+          Math.abs(p.z-r[3])<r[5]/2 && p.y>=r[2]-.2 && p.y<r[2]+r[6]*4-.4)) {
         for (const l of this.labels) l.visible = false;
         return;
       }
@@ -1487,7 +1565,8 @@
         this.interactTarget = null;
         this.ui.setInteract(null);
         return;
-      }      if (this.inVehicle) {
+      }
+      if (this.inVehicle) {
         const vt = this.inVehicle;
         const label = vt.type === 'drone' ? '降落并离开无人机' : vt.type === 'jet' ? '离开战斗机' : `离开 ${vt.name}`;
         this.interactTarget = { type: 'exitVehicle', label };
@@ -1514,6 +1593,7 @@
         if (d < 3.0 && d < bd) { bd = d; best = { type: 'note', note: n.note, label: '阅读便签' }; }
       }
       for (const door of this.doors) {
+        if(door.spec.modern) continue;
         const d = door.pos.distanceTo(this.player.pos);
         if (d < 3.4 && (!best || d < bd)) {
           bd = d;
@@ -1532,6 +1612,15 @@
         if (interaction && (!best || interaction.distance < bd)) {
           bd = interaction.distance;
           best = { type: 'elevator', elevator: lift, label: interaction.label };
+        }
+      }
+      const p=this.player.pos;
+      for(const room of this.world?.district?.classrooms || []){
+        if(Math.abs(room.y-p.y)>1.25)continue;
+        const distance=Math.hypot(room.x-p.x,room.z-p.z);
+        if(distance<2.25 && distance<bd){
+          bd=distance;
+          best={type:'lesson',room,label:room.code+' 教室 · 参加课堂问答'};
         }
       }
       this.interactTarget = best;
@@ -1556,6 +1645,8 @@
         this.saveLater();
       } else if (t.type === 'cannon') {
         t.cannon.fire();
+      } else if(t.type==='lesson'){
+        this.openLesson(t.room);
       } else if (t.type === 'elevator') {
         this.openElevator(t.elevator);
       }
@@ -1670,15 +1761,24 @@
       const p = this.player;
       const end = p.eyePos.clone();
       const start = new THREE.Vector3(p.pos.x, p.pos.y + 34, p.pos.z + 48);
-      const lookStart = new THREE.Vector3(0, 10, 0);
+      const lookStart = new THREE.Vector3(p.pos.x, 10, p.pos.z-75);
+      const id = this.world.meta.id;
+      if (id==='tokyo') { start.set(-123,174,305); lookStart.set(78,139,-56); }
+      if (id==='washington') { start.set(-268,89,41); lookStart.set(-43,62,-33); }
+      if (id==='beijing') { start.set(-45,43,116); lookStart.set(0,10,15); }
+      if (id==='earth') lookStart.y=p.pos.y+4;
+      this.player.vmHolder.visible=false;
+      this.intro=null;
       const fwd = new THREE.Vector3(-Math.sin(p.yaw), 0, -Math.cos(p.yaw));
       const lookEnd = end.clone().addScaledVector(fwd, 14);
-      this.intro = { t: 0, dur: 5.4, start, end, lookStart, lookEnd };
+      lookEnd.y += 14*Math.tan(p.pitch);
+      this.camera.near=.85;
+      this.intro = { t: 0, dur: 3.8, start, end, lookStart, lookEnd };
       this.camera.position.copy(start);
       this.camera.lookAt(lookStart);
       this.camera.fov = 58;
       this.camera.updateProjectionMatrix();
-      this.ui.toast('俯瞰镜头 · 点击画面或按任意键跳过', 'info');
+      if (this.settings.reducedMotion) { this.finishIntro(); return; }
       if (this.ui.setIntro) this.ui.setIntro(true);
     }
 
@@ -1690,6 +1790,7 @@
       const pos = i.start.clone().lerp(i.end, ease);
       pos.y += Math.sin(ease * Math.PI) * 5;
       this.camera.position.copy(pos);
+      this.camera.near=MW.lerp(.85,.12,ease);
       const look = i.lookStart.clone().lerp(i.lookEnd, ease);
       this.camera.lookAt(look);
       this.camera.fov = MW.lerp(58, 72, ease);
@@ -1700,6 +1801,7 @@
     finishIntro() {
       if (!this.intro) return;
       this.intro = null;
+      this.camera.near=.12;
       this.camera.fov = 72;
       this.camera.updateProjectionMatrix();
       if (this.ui.setIntro) this.ui.setIntro(false);
@@ -1745,7 +1847,7 @@
         this.ui.setScope(false);
         this.ui.setCrosshair('combat');
         this.ui.setThirdView(true);
-      } else if (p.thirdPerson) {
+      } else if (p.thirdPerson && !p.elevatorRide) {
         const eye = p.eyePos;
         const fwd = p.forward;
         const flat = new THREE.Vector3(-Math.sin(p.yaw), 0, -Math.cos(p.yaw));
@@ -1754,14 +1856,22 @@
         const dist = dir.length();
         dir.normalize();
         const hit = this.world.raycast(eye, dir, dist);
-        if (hit) desired.copy(eye).addScaledVector(dir, Math.max(0.8, hit.dist - 0.3));
-        this.camera.position.lerp(desired, Math.min(1, dt * 9));
+        let limit=hit?Math.max(.12,hit.dist-.26):dist;
+        for(let t=.18;t<limit;t+=.14){
+          if(this.collidesDoor(eye.x+t*dir.x,eye.y+t*dir.y-.1,eye.z+t*dir.z,.1,.2)){
+            limit=Math.max(.12,t-.19);break;
+          }
+        }
+        desired.copy(eye).addScaledVector(dir,limit);
+        if(limit<dist)this.camera.position.copy(desired);
+        else this.camera.position.lerp(desired,Math.min(1,dt*9));
+        p.avatar.group.visible=limit>.68;
         const look = eye.clone().addScaledVector(fwd, 4);
         this.camera.lookAt(look);
         this.ui.setThirdView(true);
       } else {
         this.camera.position.copy(p.eyePos);
-        this.camera.position.y += Math.sin(p.bob * 2) * 0.014;
+        this.camera.position.y += (p.stepOffset||0) + Math.sin(p.bob * 2) * 0.014;
         const roll = this.aiming ? 0 : Math.sin(p.bob) * 0.004;
         this.camera.rotation.set(p.pitch, p.yaw, roll);
         this.ui.setThirdView(false);
@@ -1780,7 +1890,7 @@
       this.ui.setScope(p.scoped && !p.thirdPerson && !this.inVehicle);
       this.ui.setCrosshair(this.mode, !!p.scoped);
       this.ui.setAim(this.aiming);
-      this.ui.setThirdView(p.thirdPerson || !!this.inVehicle);
+      this.ui.setThirdView((p.thirdPerson && !p.elevatorRide) || !!this.inVehicle);
 
       // 水下色调
       const wl = this.world && this.world.meta.waterLevel;
@@ -2049,7 +2159,7 @@
        面板 / 菜单
        ======================================================= */
     openPanel(name) {
-      if (this.state !== 'playing' && name !== 'settings' && name !== 'help') return;
+      if (this.state !== 'playing' && !['settings','help','guide','worlds'].includes(name)) return;
       this.ui.openPanel(name);
       this.panelOpen = name;
       this.firing = false;
@@ -2058,10 +2168,46 @@
       if (name === 'inventory') this.ui.renderInventory();
       if (name === 'squad') this.ui.renderSquadPanel();
       if (name === 'notes') { this.ui.renderNotes(); this.ui.renderMessages(); }
-      if (name === 'workshop') this.ui.refreshWorkshop();
       if (name === 'settings') this.ui.fillSettings();
       if (name === 'operations') this.advanced?.render();
       if (name === 'pause') this.paused = true;
+    }
+
+    openLesson(room){
+      this.openPanel('lesson');
+      const ui=this.ui, options=ui.$('lesson-options'),status=ui.$('lesson-status');
+      const key='class_'+this.world.meta.id+'_'+room.index;
+      const a=3+room.index%8,b=4+Math.floor(room.index/2)%6;
+      const questions=[
+        ['绕着太阳运动的地球，完成一次公转大约需要多久？',['一天','一年','一月'],1],
+        ['直角三角形的两个锐角相加等于多少度？',['90°','120°','180°'],0],
+        ['下列哪颗行星离太阳最近？',['地球','火星','水星'],2],
+        ['一个直角三角形的两条直角边长分别为 '+a+' 和 '+b+'，面积是多少？',[a*b/2,a*b,a+b+4.3],0],
+        ['月亮看起来很亮，主要是因为它反射了什么光？',['星光','太阳光','灯光'],1],
+        ['从一楼到第 '+(a+1)+' 楼，每层高 4 米，需要上升多少米？',[4*(a+1),4*(a-1),4*a],2]
+      ];
+      const [question,answers,correct]=questions[room.index%questions.length];
+      ui.$('lesson-title').textContent=room.code+' 教室 · 随堂挑战';
+      ui.$('lesson-question').textContent=question;
+      const done=MW.store.get(key,false);
+      status.textContent=done?'已完成本教室挑战，欢迎复习。':'在这间教室首次答对可获得 15 金币。';
+      options.replaceChildren();
+      answers.forEach((answer,i)=>{
+        const button=document.createElement('button');
+        button.textContent=answer;
+        button.onclick=()=>{
+          if(i!==correct){
+            status.textContent='再想一想，试试其他选项。';
+            button.disabled=true;MW.SFX.deny();return;
+          }
+          for(const el of options.children)el.disabled=true;
+          if(!done){MW.store.set(key,true);this.addCoins(15);this.saveLater();}
+          this.closeAllPanels();
+          this.ui.toast(done?'回答正确！':'回答正确！获得 15 金币','good');
+          MW.SFX.chime?.('discovery');
+        };
+        options.appendChild(button);
+      });
     }
 
     openElevator(elevator) {
@@ -2080,7 +2226,7 @@
         return;
       }
       this.closeAllPanels();
-      this.ui.toast(e.pending ? '已呼叫轿厢，请在此等候。到达后自动前往所选楼层。' : '已选择楼层 · 观景电梯出发', 'info');
+      this.ui.toast(e.pending ? '已呼叫轿厢，请在此等候。到达后自动前往所选楼层。' : '已选择楼层 · 请留在轿厢内', 'info');
       MW.SFX.click();
     }
 
@@ -2103,9 +2249,11 @@
       this.ui.closeAll();
       this.panelOpen = null;
       this.paused = false;
+      this.finishIntro();
       this.disposeWorld();
       this.currentWorldDef = null;
       this.state = 'menu';
+      MW.SFX.stopLoops();
       this.ui.hideHud();
       this.ui.updateVehicleHUD(null);
       this.ui.hideVictory();
@@ -2198,7 +2346,12 @@
       }
       if (Array.isArray(sp.position) && sp.position.length===3 && sp.position.every(Number.isFinite)) {
         const [x,y,z]=sp.position;
-        if (Math.abs(x)<=this.travelBounds && Math.abs(z)<=(this.travelBoundsZ || this.travelBounds) && y>(this.world.fallbackY ?? -100)-16 && y<20000 && !this.world.collidesBox(x,y,z,p.radius,p.height)) {
+        const shaft=this.elevators.find(l=>l.indoor && Math.abs(l.spec.x-x)<2 && Math.abs(l.spec.z-z)<2 &&
+          y>=l.baseY-.1 && y<l.floorY(l.floors-1)+3);
+        if(shaft){
+          const q=shaft.landing(MW.clamp(Math.round((y-shaft.baseY)/4),0,shaft.floors-1));
+          if(!this.world.collidesBox(q.x,q.y+.025,q.z,p.radius,p.height))p.pos.set(q.x,q.y+.025,q.z);
+        }else if (Math.abs(x)<=this.travelBounds && Math.abs(z)<=(this.travelBoundsZ || this.travelBounds) && y>(this.world.fallbackY ?? -100)-16 && y<20000 && !this.world.collidesBox(x,y,z,p.radius,p.height) && !this.collidesDoor(x,y,z,p.radius,p.height)) {
           p.pos.set(x,Math.max(y,this.world.terrain ? this.world.terrainGroundAt(x,z) : this.world.fallbackY),z);
           if(Number.isFinite(sp.yaw)) p.yaw=sp.yaw;
         }
@@ -2223,9 +2376,7 @@
           const d = this.doors.find(dd => dd.id === ds.id);
           if (d) {
             d.open = !!ds.open;
-            const rot = d.open ? -Math.PI * 0.52 : 0;
-            d.leftHinge.rotation.y = rot;
-            d.rightHinge.rotation.y = -rot;
+            d.snap();
             if (d.spec.gateId) {
               const br = this.bridges.find(b => b.spec.id === d.spec.gateId);
               if (br) br.setOpen(d.open);
@@ -2290,7 +2441,7 @@
     }
 
     async loadSampleWorld() {
-      this.ui.showLoading('示例 · 像素小岛');
+      this.ui.showLoading('示例 · 海上小岛');
       this.ui.setLoading(8, '正在读取世界文件……');
       try {
         const res = await fetch('worlds/sample-island.miniworld.json');
@@ -2345,7 +2496,7 @@
       this.ui.setLoading(35, `正在堆叠 ${data.blocks.length.toLocaleString()} 个方块……`);
       await this.nextFrame();
       this.world.loadSerialized(data);
-      this.world.setQuality(this.settings.graphics);
+      this.applyGraphics();
       this.worldNotes = Array.isArray(data.notes) ? data.notes : [];
       this.world.meta.spawn = meta.spawn;
       if (!meta.spawn || meta.spawn[1] == null) {
@@ -2389,7 +2540,7 @@
       this.settings.graphics = g('set-graphics').value;
       this.settings.reducedMotion = g('set-motion').checked;
       this.settings.performanceHUD = g('set-performance').checked;
-      for (const key of ['master','effects','ambience','engine']) this.settings[key+'Volume']=Number(g('set-volume-'+key).value)/100;
+      for (const key of ['master','effects','ambience','engine','music']) this.settings[key+'Volume']=Number(g('set-volume-'+key).value)/100;
       MW.store.set('settings', this.settings);
       MW.SFX.configure(this.settings);
       this.applyGraphics();
@@ -2593,12 +2744,10 @@
       this.customPlayerSkin = spec;
       MW.store.set('playerSkin', spec);
       if (this.player) {
-        this.scene.remove(this.player.avatar.group);
-        const oldVm = this.player.vmHolder;
-        const parent = oldVm ? oldVm.parent : this.camera;
-        this.player.avatar = MW.Models.character(Object.assign({}, MW.CHARACTERS.player, spec));
-        this.player.avatar.group.visible = this.player.thirdPerson;
-        this.scene.add(this.player.avatar.group);
+        this.player.buildModel();
+        this.player.avatar.group.position.copy(this.player.pos);
+        this.player.avatar.group.rotation.y=this.player.yaw;
+        this.player.avatar.group.visible=this.player.thirdPerson&&!this.inVehicle;
       }
       this.ui.toast('人物皮肤已应用', 'good');
     }
@@ -2656,6 +2805,7 @@
       console.error('启动失败', e);
       const el = document.getElementById('menu-status');
       if (el) { el.textContent = '启动失败：' + e.message; el.style.color = '#ff6b5a'; }
+      document.getElementById('panel-worlds')?.classList.remove('hidden');
       const host = document.getElementById('world-grid');
       if (host) {
         const notice = document.createElement('section'); notice.className='graphics-notice'; notice.setAttribute('role','alert');

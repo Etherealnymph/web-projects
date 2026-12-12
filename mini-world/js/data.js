@@ -295,6 +295,7 @@ MW.DEFAULT_SETTINGS = {
   effectsVolume: 0.8,
   ambienceVolume: 0.35,
   engineVolume: 0.45,
+  musicVolume: 0.23,
   reducedMotion: false,
   performanceHUD: true
 };

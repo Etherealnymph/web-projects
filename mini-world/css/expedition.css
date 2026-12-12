@@ -1,10 +1,6 @@
 /* Expedition additions retain the existing amber / midnight visual identity. */
 :root { --exp-cyan: #7fd8d0; }
 button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--exp-cyan); outline-offset: 4px; }
-#scanlines { opacity: .14; pointer-events: none; }
-.hero h2 { letter-spacing: -.055em; line-height: 1.2; }
-.hero-desc { line-height: 1.95; }
-.hero-note { line-height: 1.9; max-width: 39em; }
 .world-card[data-world="beijing"], .world-card[data-world="washington"], .world-card[data-world="tokyo"], .world-card[data-world="earth"] { border-color: rgba(127,216,208,.3); }
 .world-card { transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
 .world-card:hover { box-shadow: 0 12px 36px rgba(0,0,0,.25); }
@@ -27,9 +23,28 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .atlas-destinations { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 12px 20px; border-bottom: 1px solid rgba(150,181,190,.13); }
 .atlas-destinations .btn { padding: 7px 12px; font-size: 12px; }
 .atlas-destinations small { color: #93b3bd; font-size: 11px; }
-#world-map-canvas { touch-action: none; }
+#panel-map .map-card { width:min(1120px,94vw);max-width:none;display:grid;grid-template-columns:236px 1fr;grid-template-rows:auto minmax(0,1fr) auto; }
+#panel-map .modal-head { grid-column:1/-1; }
+#panel-map .map-stage { display:grid;place-items:center;padding:10px;min-width:0;min-height:0; }
+#world-map-canvas { width:min(64vh,60vw);height:auto;max-width:100%;touch-action:none; }
+#panel-map .atlas-destinations { grid-row:2/4;overflow-y:auto;min-height:0;align-content:start;padding:12px;gap:6px;border-right:1px solid var(--line); }
+#panel-map .atlas-destinations .btn { width:100%;white-space:normal;text-align:left;line-height:1.55; }
+#panel-map .atlas-destinations small { order:-1;line-height:1.7;margin:6px; }
+#panel-map .map-foot { padding:3px 20px 12px;font-size:12px; }
+#panel-map .map-legend { bottom:13px;right:18px; }
+#panel-map .map-stage:has(.global-map) { width:100%; }
+#world-map-canvas.global-map { width:min(89vh,62vw); }
+#panel-map .map-card { height:min(88vh,850px); }
+@media(max-width:800px),(max-height:560px){
+  #panel-map .map-card { display:flex;overflow-y:auto;height:auto; }
+  #panel-map .atlas-destinations { flex:none;max-height:21vh; }
+  #panel-map .atlas-destinations .btn { width:auto; }
+  #panel-map .map-stage { flex:none; }
+  #world-map-canvas { width:min(42vh,82vw); }
+  #world-map-canvas.global-map { width:min(62vh,84vw); }
+}
 .map-foot { flex-wrap: wrap; gap: 8px; }
-.fps { max-width: calc(100vw - 24px); font-size: 10px; background: rgba(5,15,24,.65); padding: 5px 9px; border-radius: 5px; color: #aed0d6; pointer-events: none; }
+.fps { bottom: 40px; max-width: calc(100vw - 24px); font-size: 10px; background: rgba(5,15,24,.65); padding: 5px 9px; border-radius: 5px; color: #aed0d6; pointer-events: none; }
 .reduce-motion *, .reduce-motion *::before, .reduce-motion *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
-@media (prefers-reduced-motion: reduce) { .menu-glow,.menu-blocks,.menu-grid { animation: none !important; } }
+
 @media (max-width: 680px) { .operations-grid { grid-template-columns: 1fr; } .operations-body { padding: 16px; } .operations-grid section { padding: 16px; } .volume-field { grid-template-columns: 70px 1fr 40px; } .atlas-destinations { padding: 10px; } }

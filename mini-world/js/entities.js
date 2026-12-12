@@ -131,10 +131,11 @@
       this.model.group.position.copy(this.pos);
       this.model.group.rotation.y = this.yaw;
       const amp = 0.7;
+      this.model.pose?.(this.phase,amp);
       this.model.legL.rotation.x = Math.sin(this.phase) * amp;
       this.model.legR.rotation.x = -Math.sin(this.phase) * amp;
-      this.model.armL.rotation.x = -1.15 + Math.sin(this.phase + 1) * 0.2;
-      this.model.armR.rotation.x = -1.15 - Math.sin(this.phase + 1) * 0.2;
+      this.model.armL.rotation.x = 1.15 + Math.sin(this.phase + 1) * 0.2;
+      this.model.armR.rotation.x = 1.15 - Math.sin(this.phase + 1) * 0.2;
       this.model.head.rotation.z = Math.sin(this.phase * 0.5) * 0.12;
 
       // 血条（受伤或距离较近时显示，避免夜行尸在暗处完全不可见）
@@ -288,6 +289,7 @@
       this.model.group.position.copy(this.pos);
       this.model.group.rotation.y = this.yaw;
       const amp = moveTarget ? 0.65 : 0.05;
+      this.model.pose?.(this.phase,amp);
       this.model.legL.rotation.x = Math.sin(this.phase) * amp;
       this.model.legR.rotation.x = -Math.sin(this.phase) * amp;
       this.model.armL.rotation.x = best ? -1.35 : -0.15;
@@ -1315,104 +1317,129 @@
      可开关的门
      ========================================================= */
   class Door {
-    constructor(game, spec) {
-      this.game = game;
-      this.spec = spec;
-      this.w = Math.max(2, spec.w || 2);
-      this.h = Math.max(2, spec.h || 3);
-      this.axis = spec.axis === 'x' ? 'x' : 'z';
-      this.pos = this.axis === 'x'
-        ? new THREE.Vector3(spec.x + 0.5, spec.y + 1, spec.z)
-        : new THREE.Vector3(spec.x, spec.y + 1, spec.z + 0.5);
-      this.open = false;
-      this.anim = 0;
-      const color = spec.color || 0x6b4a2c;
-      const g = new THREE.Group();
-      const frameMat = MW.Models.mat(MW.shade(color, -0.35));
-      const panelMat = MW.Models.mat(color);
-      const half = this.w / 2;
-      // 门框
-      for (const sx of [-half, half]) {
-        const frame = new THREE.Mesh(MW.BOX_GEO, frameMat);
-        frame.scale.set(0.16, this.h + 0.2, 0.26);
-        frame.position.set(sx, this.h / 2, 0);
-        g.add(frame);
+    constructor(game,spec){
+      this.game=game;
+      this.spec=spec;
+      this.axis=spec.axis==='x'?'x':'z';
+      this.w=Math.max(2,spec.w||2);
+      this.h=Math.max(2,spec.h||3);
+      const offset=spec.interior?0:.5;
+      this.pos=new THREE.Vector3(spec.x+offset,spec.y+1,spec.z+offset);
+      this.mesh=new THREE.Group();
+      this.mesh.position.copy(this.pos);
+      if(this.axis==='x')this.mesh.rotation.y=Math.PI/2;
+      this.open=false;
+      this.anim=0;
+      this.hold=0;
+      const {box,merged}=MW.Circulation;
+      const add=(parent,parts)=>{
+        const m=merged(parts);
+        m.geometry.userData.mwOwned=m.material.userData.mwOwned=true;
+        parent.add(m);
+      };
+      const half=this.w/2,H=this.h,metal=0x254553,brass=0xe7b569;
+      const frame=spec.modern?metal:0x572f23;
+      const trim=[box(0,H-.16,0,this.w+.14,.16,.26,frame)];
+      for(const side of [-1,1]){
+        trim.push(box(side*half,0,0,.15,H,.25,frame));
+        trim.push(box(side*half,0,0,.19,.29,.3,brass));
       }
-      const lintel = new THREE.Mesh(MW.BOX_GEO, frameMat);
-      lintel.scale.set(this.w + 0.3, 0.18, 0.26);
-      lintel.position.set(0, this.h, 0);
-      g.add(lintel);
-      // 双开木门板：左右两扇分别向两侧打开
-      const leafW = (this.w - 0.16) / 2;
-      this.leftHinge = new THREE.Group();
-      this.leftHinge.position.set(-half + 0.08, 0, 0);
-      this.rightHinge = new THREE.Group();
-      this.rightHinge.position.set(half - 0.08, 0, 0);
-      for (const side of [-1, 1]) {
-        const hinge = side < 0 ? this.leftHinge : this.rightHinge;
-        const panel = new THREE.Mesh(MW.BOX_GEO, panelMat);
-        panel.scale.set(leafW - 0.04, this.h - 0.1, 0.12);
-        panel.position.set(side * (leafW / 2), (this.h - 0.1) / 2, 0);
-        hinge.add(panel);
-        const win = new THREE.Mesh(MW.BOX_GEO, MW.Models.glowMat(0x8fd8ff, 0.7));
-        win.scale.set(leafW * 0.48, 0.32, 0.03);
-        win.position.set(side * (leafW / 2), this.h * 0.7, -0.08);
-        hinge.add(win);
-        const handle = new THREE.Mesh(MW.BOX_GEO, MW.Models.glowMat(0xffd27a));
-        handle.scale.set(0.07, 0.07, 0.08);
-        handle.position.set(side * (leafW - 0.25), this.h * 0.48, -0.1);
-        hinge.add(handle);
-        g.add(hinge);
+      if(spec.modern){
+        trim.push(box(0,H-.124,.145,this.w-.22,.047,.018,0x9fe6d1));
+        if(!spec.interior){
+          trim.push(box(0,H+.11,1.49,this.w+1.6,.25,2.04,metal),
+            box(0,H+.185,2.52,this.w+1.6,.05,.028,brass),
+            box(0,H+.092,1.69,this.w-.3,.019,.12,0xfef2bd));
+          for(const s of [-1,1])
+            trim.push(box(s*2.585,0,.54,.21,H+.15,.22,metal),box(s*2.585,.32,.665,.055,H-.61,.032,brass));
+        }
       }
-      const trim = new THREE.Mesh(MW.BOX_GEO, MW.Models.mat(MW.shade(color, -0.22)));
-      trim.scale.set(this.w - 0.2, 0.07, 0.15);
-      trim.position.set(0, this.h * 0.34, 0);
-      g.add(trim);
-      if (this.axis === 'x') {
-        g.position.set(spec.x + 0.5, spec.y + 1, spec.z);
-        g.rotation.y = Math.PI / 2;
-      } else {
-        g.position.set(spec.x, spec.y + 1, spec.z + 0.5);
-      }
-      this.mesh = g;
-      game.scene.add(g);
-      this.phase = Math.random() * 3;
+      add(this.mesh,trim);
+      this.leaf=half-.075;
+      this.hinges=[-1,1].map(side=>{
+        const hinge=new THREE.Group(),L=this.leaf,X=-side*L/2,h=H-.17;
+        const parts=[];
+        if(spec.modern){
+          const pane=new THREE.Mesh(MW.BOX_GEO,new THREE.MeshPhongMaterial({
+            color:0x91d6e0,transparent:true,opacity:.33,depthWrite:false,shininess:95
+          }));
+          pane.material.userData.mwOwned=true;
+          pane.position.set(X,h/2,0);pane.scale.set(L-.07,h-.09,.046);
+          hinge.add(pane);
+          for(const x of [X-side*(L/2-.033),X+side*(L/2-.033)])
+            parts.push(box(x,0,0,.066,h,.106,metal));
+          for(const y of [0,h-.104,1.03])parts.push(box(X,y,0,L,.104,.095,y===1.03?0x238987:metal));
+          parts.push(box(X,1.17,0,L,.025,.062,0xffeecc));
+          for(const z of [-.075,.075])parts.push(box(-side*(L-.127),.85,z,.034,.52,.033,brass));
+        }else{
+          const paint=spec.color||0x89452c;
+          parts.push(box(X,.02,0,L-.015,h-.02,.128,paint));
+          for(const z of [-.084,.084]){
+            for(const y of [.2,h*.38,h-.25])parts.push(box(X,y,z,L-.055,.12,.074,frame));
+            for(const x of [X+L*.33,X-L*.33])for(const y of [.23,h*.38+.03,h-.22])
+              parts.push(box(x,y,z*1.52,.065,.065,.052,brass));
+            parts.push(box(-side*(L-.22),h*.47,z*1.48,.11,.32,.088,brass));
+          }
+        }
+        add(hinge,parts);
+        this.mesh.add(hinge);
+        return hinge;
+      });
+      [this.leftHinge,this.rightHinge]=this.hinges;
+      this.snap();
+      game.scene.add(this.mesh);
     }
-
-    get id() { return `${this.axis}:${this.spec.x},${this.spec.y},${this.spec.z}`; }
-
-    update(dt) {
-      const target = this.open ? -Math.PI * 0.52 : 0;
-      this.leftHinge.rotation.y = MW.lerp(this.leftHinge.rotation.y, target, Math.min(1, dt * 9));
-      this.rightHinge.rotation.y = MW.lerp(this.rightHinge.rotation.y, -target, Math.min(1, dt * 9));
+    get id(){return this.axis+':'+this.spec.x+','+this.spec.y+','+this.spec.z;}
+    snap(value=this.open?1:0){
+      this.anim=value;
+      const t=value*value*(3-2*value);
+      this.hinges.forEach((hinge,i)=>{
+        const s=i===0?-1:1;
+        hinge.position.x=s*this.leaf*(this.spec.modern?1+t:1);
+        hinge.rotation.y=this.spec.modern?0:s*t*Math.PI*.5;
+      });
     }
-
-    toggle() {
-      this.open = !this.open;
-      MW.SFX.click();
-      if (this.spec.gateId && this.game.bridges) {
-        const br = this.game.bridges.find(b => b.spec.id === this.spec.gateId);
-        if (br) br.setOpen(this.open);
+    update(dt){
+      const player=this.game.player,p=player?.pos;
+      if(p && this.spec.interior){
+        this.mesh.visible=Math.abs(p.y-this.pos.y)<6.4&&Math.abs(p.x-this.pos.x)<54&&Math.abs(p.z-this.pos.z)<54;
       }
-      this.game.ui.toast(this.open ? `已打开：${this.spec.name || '门'}` : `已关闭：${this.spec.name || '门'}`, 'info');
-    }
-
-    containsPlayer(p) {
-      return this.blocksAt(p.pos.x, p.pos.y, p.pos.z, p.radius, p.height);
-    }
-
-    blocksAt(x, y, z, r, h) {
-      if (this.open || Math.abs(this.leftHinge.rotation.y) > 0.55) return false;
-      const half = this.w / 2 + 0.05;
-      if (this.axis === 'x') {
-        if (x + r < this.spec.x + 0.18 || x - r > this.spec.x + 0.82) return false;
-        if (z + r < this.spec.z - half || z - r > this.spec.z + half) return false;
-      } else {
-        if (x + r < this.spec.x - half || x - r > this.spec.x + half) return false;
-        if (z + r < this.spec.z + 0.18 || z - r > this.spec.z + 0.82) return false;
+      if(this.spec.modern){
+        if(p && Math.abs(p.y-this.pos.y)<1.6 && Math.abs(p.x-this.pos.x)<this.w/2+.48 &&
+          Math.abs(p.z-this.pos.z)<2.35)this.hold=1.1;
+        else this.hold=Math.max(0,this.hold-dt);
+        this.open=this.hold>0;
       }
-      if (y + h <= this.spec.y + 1 || y >= this.spec.y + 1 + this.h) return false;
-      return true;
+      const target=+this.open;
+      if(this.anim===target)return;
+      const old=this.anim;
+      this.snap(old+Math.sign(target-old)*Math.min(Math.abs(target-old),dt*(this.spec.modern?2.45:1.72)));
+      if(p&&this.containsPlayer(player)){
+        this.snap(old);
+        if(!this.open)this.open=true;
+      }
+    }
+    toggle(){
+      this.open=!this.open;
+      if(this.spec.modern)this.hold=this.open?2:0;
+      MW.SFX?.click();
+      if(this.spec.gateId)this.game.bridges?.find(b=>b.spec.id===this.spec.gateId)?.setOpen(this.open);
+      this.game.ui?.toast((this.open?'已打开 ':'已关闭 ')+(this.spec.name||'门'),'info');
+    }
+    containsPlayer(p){return this.blocksAt(p.pos.x,p.pos.y,p.pos.z,p.radius,p.height);}
+    blocksAt(x,y,z,r,h){
+      if(y+h<=this.pos.y||y>=this.pos.y+this.h)return false;
+      const u=this.axis==='x'?this.pos.z-z:x-this.pos.x;
+      const v=this.axis==='x'?x-this.pos.x:z-this.pos.z;
+      if(Math.abs(u)>this.w+r||Math.abs(v)>this.leaf+.2+r)return false;
+      if(Math.abs(v)<.136+r && (Math.abs(Math.abs(u)-this.w*.5)<.08+r ||
+          Math.abs(u)<this.w*.5+r&&y+h>this.pos.y+this.h-.16))return true;
+      for(let i=0;i<2;i++){
+        const hinge=this.hinges[i],a=hinge.rotation.y,c=Math.cos(a),s=Math.sin(a),du=u-hinge.position.x;
+        const localX=du*c-v*s+(i===0?-1:1)*this.leaf/2;
+        if(Math.abs(localX)<this.leaf/2+r && Math.abs(du*s+v*c)<.077+r)return true;
+      }
+      return false;
     }
   }
 

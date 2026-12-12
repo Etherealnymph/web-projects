@@ -333,6 +333,7 @@
           continue;
         this.visited.add(place.id);
         player.coins += 15;
+        if(place.market) MW.SFX?.chime?.('sight');
         g.ui.toast('发现 ' + place.name + ' · 探索奖励 +15', 'good');
         g.saveLater();
         g.ui.renderDestinations();

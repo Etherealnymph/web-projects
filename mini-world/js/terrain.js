@@ -207,7 +207,7 @@
         const i = (z + 1) * stride + x + 1, s = samples[i];
         // Keep the continuous base just below editable paving at the same
         // elevation, preventing coplanar roads/squares from flickering.
-        positions.push(x * step, s.height - 0.035, z * step);
+        positions.push(x * step, s.height - 0.105, z * step);
         const dx = (samples[i + 1].height - samples[i - 1].height) / (2 * step);
         const dz = (samples[i + stride].height - samples[i - stride].height) / (2 * step);
         const inv = 1 / Math.hypot(dx, 1, dz);
@@ -244,11 +244,12 @@
       geometry.setIndex(indices);
       geometry.computeBoundingSphere();
       const mesh = new THREE.Mesh(geometry, this.material);
+      mesh.receiveShadow = true;
       mesh.position.set(x0, 0, z0);
       mesh.matrixAutoUpdate = false;
       mesh.updateMatrix();
       this.group.add(mesh);
-      const scenery = segments === 32 ? this._scenery(cx, cz) : null;
+      const scenery = segments >= 16 ? this._scenery(cx, cz, segments===32) : null;
       if (scenery) this.group.add(scenery);
       const triangleCount = indices.length / 3 + (scenery ? scenery.geometry.attributes.position.count / 3 : 0);
       this.chunks.set(k, { mesh, scenery, segments, triangleCount });
@@ -256,7 +257,7 @@
       this.stats.triangles += triangleCount;
     }
 
-    _scenery(cx, cz) {
+    _scenery(cx, cz, close) {
       const x0 = cx * this.size, z0 = cz * this.size, positions = [], colors = [];
       const color = new THREE.Color();
       const triangle = (a, b, c, hex) => {
@@ -275,9 +276,10 @@
         for (let lz = Math.floor(z0 / 96); lz <= Math.floor((z0 + this.size) / 96); lz++) {
           const lot = this._lot(lx, lz);
           if (!lot || lot.x < x0 || lot.x >= x0 + this.size || lot.z < z0 || lot.z >= z0 + this.size) continue;
-          for (const p of lot.props || []) box(p.x,p.y,p.z,p.w,p.h,p.d,p.color);
+          if (close) for (const p of lot.props || []) box(p.x,p.y,p.z,p.w,p.h,p.d,p.color);
           box(lot.x, lot.y - 1.5, lot.z, lot.w, lot.h + 1.5, lot.d, lot.color);
           box(lot.x, lot.y + lot.h, lot.z, lot.w + 0.7, 0.5, lot.d + 0.7, 0x6c7e84);
+          if (!close) continue;
           for (let y = lot.y + 3; y < lot.y + lot.h - 1; y += 4) {
             box(lot.x, y, lot.z, lot.w + 0.12, 1.8, lot.d + 0.12, 0x638999);
             for (let x = lot.x - lot.w / 2 + 4; x < lot.x + lot.w / 2; x += 5) {
@@ -288,7 +290,7 @@
         }
       }
       const rand = MW.rng(Math.imul(cx, 49157) ^ Math.imul(cz, 98317) ^ this.world.meta.seed);
-      for (let i = 0; i < 22; i++) {
+      for (let i = 0; close && i < 22; i++) {
         const x = x0 + rand() * this.size, z = z0 + rand() * this.size;
         if (Math.hypot(x, z) < 460 || this.structureAt(x, z)) continue;
         if ((this.world.meta.expeditions || []).some(site => Math.hypot(x-site.x,z-site.z)<125)) continue;

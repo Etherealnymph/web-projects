@@ -7,81 +7,9 @@
   const TYPE_SOLID = 0, TYPE_GLOW = 1, TYPE_DECO = 2, TYPE_WATER = 3, TYPE_LEAF = 4, TYPE_GLASS = 5;
   MW.BLOCK_TYPES = { SOLID: TYPE_SOLID, GLOW: TYPE_GLOW, DECO: TYPE_DECO, WATER: TYPE_WATER, LEAF: TYPE_LEAF, GLASS: TYPE_GLASS };
 
-  function makeChamferBox(bevel) {
-    const b = bevel == null ? 0.06 : bevel;
-    const h = 0.5, i = h - b;
-    const pos = [], nor = [], uvs = [];
-    const uvFor = (v, n) => {
-      const ax = Math.abs(n[0]), ay = Math.abs(n[1]), az = Math.abs(n[2]);
-      if (ay >= ax && ay >= az) return [v[0] + 0.5, v[2] + 0.5];
-      if (ax >= az) return [v[2] + 0.5, v[1] + 0.5];
-      return [v[0] + 0.5, v[1] + 0.5];
-    };
-    const tri = (a, c, d, n) => {
-      const e1 = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
-      const e2 = [d[0] - a[0], d[1] - a[1], d[2] - a[2]];
-      const cr = [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]];
-      if (cr[0] * n[0] + cr[1] * n[1] + cr[2] * n[2] < 0) { const tmp = c; c = d; d = tmp; }
-      for (const v of [a, c, d]) {
-        pos.push(v[0], v[1], v[2]);
-        nor.push(n[0], n[1], n[2]);
-        const uv = uvFor(v, n);
-        uvs.push(uv[0], uv[1]);
-      }
-    };
-    const quad = (a, c, d, e, n) => { tri(a, c, d, n); tri(a, d, e, n); };
-    // 顶/底保持完整平面，避免俯视大地时出现格栅
-    quad([-h, h, -h], [-h, h, h], [h, h, h], [h, h, -h], [0, 1, 0]);
-    quad([-h, -h, -h], [h, -h, -h], [h, -h, h], [-h, -h, h], [0, -1, 0]);
-    // 四个侧面在竖直棱处内收，形成柔和的竖向倒角
-    quad([h, -h, -i], [h, h, -i], [h, h, i], [h, -h, i], [1, 0, 0]);
-    quad([-h, -h, -i], [-h, -h, i], [-h, h, i], [-h, h, -i], [-1, 0, 0]);
-    quad([-i, -h, h], [i, -h, h], [i, h, h], [-i, h, h], [0, 0, 1]);
-    quad([-i, -h, -h], [-i, h, -h], [i, h, -h], [i, -h, -h], [0, 0, -1]);
-    // 四条竖棱倒角
-    for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
-      const n = [sx * 0.707, 0, sz * 0.707];
-      const a = [sx * h, -h, sz * i], bb = [sx * h, h, sz * i];
-      const c = [sx * i, h, sz * h], d = [sx * i, -h, sz * h];
-      quad(a, bb, c, d, n);
-    }
-    const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-    g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
-    g.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
-    return g;
-  }
-
-  function makePixelTexture() {
-    const c = document.createElement('canvas');
-    c.width = c.height = 64;
-    const ctx = c.getContext('2d');
-    const img = ctx.createImageData(64, 64);
-    for (let y = 0; y < 64; y++) {
-      for (let x = 0; x < 64; x++) {
-        // Fine grain without a dark grid: neighbouring surfaces read as one
-        // material instead of disconnected quarter-metre squares.
-        const noise = 0.975 + ((x * 17 + y * 29 + x * y * 3) % 19) / 760;
-        const v = Math.max(0, Math.min(255, (noise * 255) | 0));
-        const i = (y * 64 + x) * 4;
-        img.data[i] = v;
-        img.data[i + 1] = v;
-        img.data[i + 2] = v;
-        img.data[i + 3] = 255;
-      }
-    }
-    ctx.putImageData(img, 0, 0);
-    const tex = new THREE.CanvasTexture(c);
-    tex.magFilter = THREE.LinearFilter;
-    tex.minFilter = THREE.LinearMipmapLinearFilter;
-    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-    tex.encoding = THREE.sRGBEncoding;
-    return tex;
-  }
-
   const SHARED = {
     box: new THREE.BoxGeometry(1, 1, 1),
-    matSolid: new THREE.MeshLambertMaterial({ color: 0xffffff, map: makePixelTexture(), vertexColors: true }),
+    matSolid: new THREE.MeshLambertMaterial({ color: 0xffffff, vertexColors: true }),
     matGlow: new THREE.MeshBasicMaterial({ color: 0xffffff, vertexColors: true }),
     matGlass: new THREE.MeshPhongMaterial({
       color: 0xffffff, vertexColors: true, transparent: true, opacity: 0.26, shininess: 95,
@@ -89,7 +17,7 @@
     }),
     matWater: new THREE.MeshPhongMaterial({
       color: 0xffffff, vertexColors: true, transparent: true, opacity: 0.7, shininess: 45,
-      specular: 0x3f6f86, depthWrite: false, flatShading: true, side: THREE.DoubleSide
+      specular: 0x3f6f86, depthWrite: false, side: THREE.DoubleSide
     })
   };
   MW.BOX_GEO = SHARED.box;
@@ -98,6 +26,9 @@
     constructor(meta) {
       this.meta = meta || {};
       this.blocks = new Map();
+      this.details = [];
+      this.detailId = 0;
+      this.detailsDirty = false;
       this.chunkBlocks = new Map();
       this.chunks = new Map();
       this.group = new THREE.Group();
@@ -106,7 +37,7 @@
       this.editLog = new Map();
       this.revision = 0;
       this.recordEdits = false;
-      this.chunkSize = 16;
+      this.chunkSize = this.meta.terrain ? 48 : this.meta.id ? 32 : 16;
       this.minY = this.meta.minY == null ? -6 : this.meta.minY;
       this.maxY = this.meta.maxY == null ? 96 : this.meta.maxY;
       this.bounds = this.meta.bounds || 96;
@@ -157,7 +88,7 @@
       const t = this.topMap.get(Math.floor(x) + ',' + Math.floor(z));
       const ground = this.terrain ? this.terrain.surfaceAt(x, z) : this.fallbackY;
       const coarse = t ? (this.terrain ? Math.max(t.y + 1, ground) : t.y + 1) : ground;
-      return Math.max(coarse, this.fine?.topAt(x, z) ?? -Infinity);
+      return Math.max(coarse, this.fine?.topAt(x, z) ?? -Infinity, this.district?.support(x,z) ?? -Infinity);
     }
 
     topBlock(x, z) {
@@ -178,7 +109,23 @@
 
     prepareAt(x, z) { if (this.terrain) this.terrain.prepareAt(x, z); }
 
-    setQuality(quality) { if (this.terrain) this.terrain.setQuality(quality); }
+    setQuality(quality) { this.low = quality === "low"; if (this.terrain) this.terrain.setQuality(quality); }
+
+    beginDetail(...spec) {
+      if (MW.Landmarks?.valid(spec) && this.details.length < 512)
+        this.detailId = this.details.push(spec);
+    }
+    endDetail() { this.detailId = 0; }
+
+    openDetail(block) {
+      if (!this.details[block?.detail - 1]) return;
+      this.details[block.detail-1] = null;
+      this.detailsDirty = true;
+      for (const b of this.blocks.values()) {
+        if (b.detail !== block.detail) continue;
+        this._markDirty(b.x, b.z);
+      }
+    }
 
     set(x, y, z, color, type, record) {
       x = Math.round(x); y = Math.round(y); z = Math.round(z);
@@ -187,7 +134,10 @@
       const k = this.key(x, y, z);
       const prev = this.blocks.get(k);
       if (prev && prev.c === color && prev.t === type) return false;
-      this.blocks.set(k, { x, y, z, c: color, t: type });
+      if (this.recordEdits && prev?.detail) this.openDetail(prev);
+      const block = {x, y, z, c: color, t: type};
+      if (this.detailId) block.detail = this.detailId;
+      this.blocks.set(k, block);
       this.revision++;
       this._addToChunk(x, y, z, k);
       if (type === TYPE_WATER && prev && prev.t !== TYPE_WATER) this._untrackTop(x, y, z);
@@ -202,6 +152,7 @@
       const k = this.key(x, y, z);
       const prev = this.blocks.get(k);
       if (!prev) return false;
+      if (this.recordEdits && prev.detail) this.openDetail(prev);
       this.blocks.delete(k);
       this.revision++;
       this._removeFromChunk(x, z, k);
@@ -277,7 +228,7 @@
       const quantize = c => (((c >> 19) & 31) << 19) | (((c >> 11) & 31) << 11) | (((c >> 3) & 31) << 3);
       for (const k of set) {
         const b = this.blocks.get(k);
-        if (!b) continue;
+        if (!b || this.details[b.detail - 1]) continue;
         const kind = b.t === TYPE_GLOW ? 'glow' : b.t === TYPE_GLASS ? 'glass' : b.t === TYPE_WATER ? 'water' : 'solid';
         for (let dir = 0; dir < 6; dir++) {
           const n = normals[dir];
@@ -307,7 +258,7 @@
       };
       for (const face of planes.values()) {
         const { dir, plane, kind, cells } = face;
-        const bucket = buckets[kind] || (buckets[kind] = { position: [], normal: [], uv: [], color: [], indices: [] });
+        const bucket = buckets[kind] || (buckets[kind] = { position: [], normal: [], color: [], indices: [] });
         const coordinates = Array.from(cells.values()).sort((a, b) => a.v - b.v || a.u - b.u);
         const same = (u, v, color) => { const c = cells.get(u + ',' + v); return !!c && c.color === color; };
         for (const cell of coordinates) {
@@ -326,8 +277,6 @@
             const p = dir < 2 ? [plane, v, u] : dir < 4 ? [u, plane, v] : [u, v, plane];
             bucket.position.push(p[0] - x0, p[1], p[2] - z0);
             bucket.normal.push(...normals[dir]);
-            const offsetU = dir < 2 ? z0 : x0, offsetV = dir < 2 || dir >= 4 ? 0 : z0;
-            bucket.uv.push((u - offsetU) / 8, (v - offsetV) / 8);
             col.setHex(dir === 2 && kind === 'solid' ? topColor(p[0], p[1], p[2], cell.color) : cell.color);
             bucket.color.push(col.r, col.g, col.b);
           }
@@ -344,11 +293,11 @@
         const geo = new THREE.BufferGeometry();
         geo.setAttribute('position', new THREE.Float32BufferAttribute(data.position, 3));
         geo.setAttribute('normal', new THREE.Float32BufferAttribute(data.normal, 3));
-        geo.setAttribute('uv', new THREE.Float32BufferAttribute(data.uv, 2));
         geo.setAttribute('color', new THREE.Float32BufferAttribute(data.color, 3));
         geo.setIndex(data.indices);
         geo.computeBoundingSphere();
         const mesh = new THREE.Mesh(geo, materials[kind]);
+        mesh.castShadow = mesh.receiveShadow = kind === 'solid';
         mesh.position.set(x0, 0, z0);
         mesh.matrixAutoUpdate = false;
         mesh.updateMatrix();
@@ -370,6 +319,7 @@
     }
 
     rebuildDirty(limit) {
+      if (this.detailsDirty) { MW.Landmarks.rebuild(this); this.detailsDirty = false; }
       if (!this.dirty.size) return 0;
       limit = limit == null ? this.rebuildBudget : limit;
       let n = 0;
@@ -392,6 +342,8 @@
     /* ---------- 生成期 ---------- */
     beginGeneration() { this.recordEdits = false; }
     endGeneration() {
+      MW.Landmarks?.rebuild(this);
+      if (MW.District && this.meta.districtVersion===1) this.district=new MW.District(this);
       this.recordEdits = true;
       this.rebuildPrecision();
       this.markAllDirty();
@@ -447,32 +399,6 @@
     }
 
     /* ---------- 无限地面 ---------- */
-    groundTexture(color) {
-      const key = color >>> 0;
-      if (!this._groundTexCache) this._groundTexCache = new Map();
-      if (this._groundTexCache.has(key)) return this._groundTexCache.get(key);
-      const c = document.createElement('canvas');
-      c.width = c.height = 128;
-      const ctx = c.getContext('2d');
-      ctx.fillStyle = MW.hexToCss(color);
-      ctx.fillRect(0, 0, 128, 128);
-      const dark = MW.hexToCss(MW.shade(color, -0.08));
-      const light = MW.hexToCss(MW.shade(color, 0.06));
-      for (let i = 0; i < 500; i++) {
-        ctx.globalAlpha = 0.12 + Math.random() * 0.2;
-        ctx.fillStyle = Math.random() < 0.5 ? dark : light;
-        const s = 1 + Math.floor(Math.random() * 3);
-        ctx.fillRect(Math.random() * 128, Math.random() * 128, s, s);
-      }
-      const tex = new THREE.CanvasTexture(c);
-      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-      tex.repeat.set(120, 120);
-      tex.encoding = THREE.sRGBEncoding;
-      tex.anisotropy = 4;
-      this._groundTexCache.set(key, tex);
-      return tex;
-    }
-
     createEndlessGround() {
       if (this.meta.waterLevel != null || this.endlessPlane || this.terrain) return;
       const color = this.meta.fallbackColor != null ? this.meta.fallbackColor : 0x77a83e;
@@ -493,14 +419,9 @@
       shape.holes.push(inner);
       const geo = new THREE.ShapeGeometry(shape, 1);
       geo.rotateX(-Math.PI / 2);
-      // 重映射 UV，避免 ShapeGeometry 的世界坐标 UV 让纹理过密
-      const uv = geo.attributes.uv;
-      const pos = geo.attributes.position;
-      for (let i = 0; i < uv.count; i++) {
-        uv.setXY(i, (pos.getX(i) + outer) / (outer * 2), (pos.getZ(i) + outer) / (outer * 2));
-      }
-      const mat = new THREE.MeshLambertMaterial({ map: this.groundTexture(color) });
+      const mat = new THREE.MeshLambertMaterial({ color });
       const mesh = new THREE.Mesh(geo, mat);
+      mesh.receiveShadow = true;
       mesh.position.y = this.fallbackY - 0.04;
       mesh.renderOrder = -2;
       mesh.frustumCulled = false;
@@ -508,7 +429,8 @@
       this.group.add(mesh);
     }
 
-    update(dt, cameraPos) {
+    update(dt, cameraPos, view) {
+      if(cameraPos)this.district?.update(cameraPos,this.low,view);
       this.rebuildDirty();
       this.fine?.rebuildDirty(2);
       if (this.terrain) this.terrain.update(dt, cameraPos);
@@ -529,6 +451,7 @@
 
     /* ---------- 碰撞 ---------- */
     collidesBox(x, y, z, radius, height, ignoreTerrainFloor) {
+      if (this.district?.contact(x,y,z,radius,height)) return true;
       if (this.fine?.collidesBox(x, y, z, radius, height)) return true;
       if (this.precision?.collidesBox(x, y, z, radius, height)) return true;
       if (this.terrain && this.terrain.collidesBox(x, y, z, radius, height, ignoreTerrainFloor)) return true;
@@ -568,6 +491,7 @@
         }
       }
       accept(this.fine?.raycast(origin, dir, nearest ? nearest.dist : maxDist));
+      accept(this.district?.raycast(origin, dir, nearest ? nearest.dist : maxDist));
       if (nearest && !nearest.point) nearest.point = {
         x: origin.x + dir.x * nearest.dist,
         y: origin.y + dir.y * nearest.dist,
@@ -626,6 +550,7 @@
         const [x, y, z, c, t] = e;
         if (![x, y, z, c].every(Number.isFinite)) continue;
         if (y < this.minY || y > this.maxY || Math.abs(x) > this.bounds + 40 || Math.abs(z) > this.bounds + 40) continue;
+        if (this.details.length) this.openDetail(this.getBlock(x,y,z));
         if (c === -1) this.remove(x, y, z, false);
         else this.set(x, y, z, c, t || 0, false);
         // Restored edits must survive the next autosave as well.
@@ -639,13 +564,18 @@
     /* ---------- 序列化 ---------- */
     serialize() {
       const out = [];
-      for (const b of this.blocks.values()) out.push([b.x, b.y, b.z, b.c, b.t]);
+      for (const b of this.blocks.values()) {
+        const row = [b.x,b.y,b.z,b.c,b.t];
+        if (this.details[b.detail-1]) row.push(b.detail);
+        out.push(row);
+      }
       return {
         format: 'miniworld-voxel',
         version: 1,
         name: this.meta.name || '未命名世界',
         meta: this.meta,
         blocks: out,
+        ...(this.details.length ? {details:this.details} : {}),
         ...(this.fine ? { fine: this.fine.serialize() } : {})
       };
     }
@@ -668,14 +598,19 @@
       this.chunks.clear();
       this.renderStats.triangles = 0;
       this.renderStats.chunks = 0;
+      this.details = MW.Landmarks && Array.isArray(data.details)
+        ? data.details.slice(0,512).map(s=>MW.Landmarks.valid(s)?s:null) : [];
       for (const b of data.blocks || []) {
         if (b.length < 4) continue;
         const k = this.key(b[0], b[1], b[2]);
-        this.blocks.set(k, { x: b[0], y: b[1], z: b[2], c: b[3], t: b[4] || 0 });
+        this.blocks.set(k, { x: b[0], y: b[1], z: b[2], c: b[3], t: b[4] || 0, detail: Number.isInteger(b[5]) ? b[5] : 0 });
         this._addToChunk(b[0], b[1], b[2], k);
         this._trackTop(b[0], b[1], b[2], b[3], b[4] || 0);
       }
+      MW.Landmarks?.rebuild(this);
       if (this.fine) this.fine.loadSnapshot(data.fine || { version: 1, cells: [], edits: [] });
+      this.district?.dispose();
+      this.district=MW.District && this.meta.districtVersion===1 ? new MW.District(this) : null;
       this.recordEdits = true;
       this.markAllDirty();
       this.rebuildAllSync(400);
@@ -691,6 +626,10 @@
     get blockCount() { return this.blocks.size; }
 
     dispose() {
+      this.district?.dispose();
+      this.district=null;
+      this.details = [];
+      MW.Landmarks?.rebuild(this);
       this.fine?.dispose();
       this.precision?.dispose();
       for (const ch of this.chunks.values()) {
@@ -713,7 +652,6 @@
         this.endlessPlane.geometry.dispose();
         this.endlessPlane.material.dispose();
       }
-      if (this._groundTexCache) { for (const texture of this._groundTexCache.values()) texture.dispose(); this._groundTexCache.clear(); }
       if (this.group.parent) this.group.parent.remove(this.group);
     }
   }

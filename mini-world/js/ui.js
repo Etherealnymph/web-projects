@@ -8,7 +8,7 @@
   const LOAD_QUOTES = [
     '“先搭一座桥，再考虑要不要过河。”',
     '“世界不是被发现的，是被一块一块放上去的。”',
-    '“在像素里，黄昏可以永远不结束。”',
+    '“日落时分，去找一处能看见海的屋顶。”',
     '“所有伟大的城市，都从一块石头开始。”',
     '“别忘了在离开的地方留一张便签。”'
   ];
@@ -27,8 +27,6 @@
       this.selectedCharacter = { name: '旅行者', spec: Object.assign({}, MW.CHARACTERS.player) };
       this.characterSkins = MW.store.get('customCharacters', []);
       if (!Array.isArray(this.characterSkins)) this.characterSkins = [];
-      this.menuDots = [];
-      this.menuCubes = [];
       this.workshop = null;
       this.lastCrosshair = '';
     }
@@ -37,7 +35,6 @@
 
     init() {
       this.buildWorldCards();
-      this.initMenuCanvas();
       this.bindMenu();
       this.bindHud();
       this.bindPanels();
@@ -50,11 +47,9 @@
       this.renderMessages();
       this.renderNotes();
       this.initWorkshop();
-      this.menuLoop();
       this.aiLog('system', '你好，我是世界建筑师。告诉我你想建什么——比如「建一座大雁塔」「盖一栋玻璃幕墙图书馆」。建筑会出现在你前方 20 格。');
 
       document.addEventListener('pointerdown', () => MW.SFX.init(), { once: true });
-      window.addEventListener('resize', () => this.resizeMenuCanvas());
     }
 
     /* =======================================================
@@ -68,7 +63,8 @@
         const el = document.createElement('button');
         el.className = 'world-card';
         el.dataset.world = w.id;
-        el.dataset.icon = w.icon;
+        const preview=w.id==='earth'?'blue-marble-2048.png':'scene-'+w.id+'.jpg';
+        el.style.backgroundImage='url("assets/'+preview+'")';
         el.style.setProperty('--g1', w.grad[0]);
         el.style.setProperty('--g2', w.grad[1]);
         el.style.setProperty('--g3', w.grad[2]);
@@ -97,7 +93,7 @@
       const cont = this.$('btn-continue');
       if (cont) cont.disabled = !last;
       const status = this.$('menu-status');
-      if (status) status.textContent = last ? `上次存档：${this.worldName(last)}` : '系统就绪 · 选择一张世界卡片';
+      if (status) status.textContent = last ? `上次存档：${this.worldName(last)}` : '进度自动保存到本机';
     }
 
     worldName(id) {
@@ -108,19 +104,6 @@
     }
 
     bindMenu() {
-      const play = this.$('btn-play');
-      if (play) play.addEventListener('click', () => {
-        MW.SFX.init(); MW.SFX.click();
-        const grid = document.querySelector('.worlds');
-        if (grid) {
-          grid.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          document.querySelectorAll('.world-card').forEach(c => {
-            c.style.transition = 'box-shadow .3s';
-            c.style.boxShadow = '0 0 0 1px var(--orange), 0 0 34px rgba(255,157,60,.25)';
-            setTimeout(() => { c.style.boxShadow = ''; }, 900);
-          });
-        }
-      });
       const cont = this.$('btn-continue');
       if (cont) cont.addEventListener('click', () => {
         MW.SFX.init(); MW.SFX.click();
@@ -135,100 +118,17 @@
       if (set) set.addEventListener('click', () => { MW.SFX.init(); this.g.openPanel('settings'); });
       const help = this.$('btn-help-menu');
       if (help) help.addEventListener('click', () => { MW.SFX.init(); this.g.openPanel('help'); });
-      const help2 = this.$('btn-help-menu2');
-      if (help2) help2.addEventListener('click', () => this.g.openPanel('help'));
-    }
-
-    initMenuCanvas() {
-      this.menuCanvas = this.$('menu-canvas');
-      if (!this.menuCanvas) return;
-      this.menuCtx = this.menuCanvas.getContext('2d');
-      this.resizeMenuCanvas();
-      this.menuDots = [];
-      for (let i = 0; i < 70; i++) {
-        this.menuDots.push({
-          x: Math.random(), y: Math.random(),
-          s: Math.random() * 2 + 0.5,
-          sp: Math.random() * 0.00012 + 0.00003,
-          a: Math.random() * 0.5 + 0.1,
-          c: Math.random() < 0.65 ? '255,180,110' : '94,234,212'
-        });
-      }
-      this.menuCubes = [
-        { x: 0.09, y: 0.68, s: 26, sp: 0.00018, ph: 0, c: '255,170,90' },
-        { x: 0.2, y: 0.8, s: 14, sp: 0.00025, ph: 2, c: '255,200,130' },
-        { x: 0.86, y: 0.7, s: 38, sp: 0.00013, ph: 4, c: '94,234,212' },
-        { x: 0.74, y: 0.86, s: 18, sp: 0.00021, ph: 1, c: '94,234,212' },
-        { x: 0.5, y: 0.9, s: 22, sp: 0.00016, ph: 3, c: '255,170,90' }
-      ];
-    }
-
-    resizeMenuCanvas() {
-      if (!this.menuCanvas) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const w = this.menuCanvas.clientWidth || window.innerWidth;
-      const h = this.menuCanvas.clientHeight || window.innerHeight;
-      this.menuCanvas.width = Math.floor(w * dpr);
-      this.menuCanvas.height = Math.floor(h * dpr);
-      this.menuCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      this.menuW = w; this.menuH = h;
-    }
-
-    drawIsoCube(ctx, x, y, s, color, alpha) {
-      const h = s * 0.55;
-      ctx.save();
-      ctx.globalAlpha = alpha;
-      ctx.strokeStyle = `rgba(${color},${alpha})`;
-      ctx.lineWidth = 1;
-      // 顶面
-      ctx.beginPath();
-      ctx.moveTo(x, y - h); ctx.lineTo(x + s, y); ctx.lineTo(x, y + h); ctx.lineTo(x - s, y); ctx.closePath();
-      ctx.fillStyle = `rgba(${color},0.05)`;
-      ctx.fill(); ctx.stroke();
-      // 左右侧面
-      ctx.beginPath();
-      ctx.moveTo(x - s, y); ctx.lineTo(x, y + h); ctx.lineTo(x, y + h + s * 0.9); ctx.lineTo(x - s, y + s * 0.9); ctx.closePath();
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(x + s, y); ctx.lineTo(x, y + h); ctx.lineTo(x, y + h + s * 0.9); ctx.lineTo(x + s, y + s * 0.9); ctx.closePath();
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    menuLoop() {
-      const tick = () => {
-        requestAnimationFrame(tick);
-        const screen = this.$('start-screen');
-        if (!screen || screen.classList.contains('hidden')) return;
-        const now = performance.now();
-        const ctx = this.menuCtx;
-        if (!ctx || !this.menuW) return;
-        ctx.clearRect(0, 0, this.menuW, this.menuH);
-        for (const d of this.menuDots) {
-          d.y -= d.sp * 16;
-          if (d.y < -0.05) { d.y = 1.05; d.x = Math.random(); }
-          const alpha = d.a * (0.6 + 0.4 * Math.sin(now * 0.001 + d.x * 10));
-          ctx.fillStyle = `rgba(${d.c},${alpha})`;
-          ctx.fillRect(d.x * this.menuW, d.y * this.menuH, d.s, d.s);
-        }
-        for (const c of this.menuCubes) {
-          const bob = Math.sin(now * 0.0004 + c.ph) * 10;
-          this.drawIsoCube(ctx, c.x * this.menuW, c.y * this.menuH + bob, c.s, c.c, 0.5);
-        }
-      };
-      requestAnimationFrame(tick);
     }
 
     showMenu() {
       this.$('start-screen').classList.remove('hidden');
       this.buildWorldCards();
-      this.resizeMenuCanvas();
       this.setSaveInfo('存档会自动保存到本机浏览器。');
     }
 
     hideMenu() { this.$('start-screen').classList.add('hidden'); }
     showHud() { this.$('hud').classList.remove('hidden'); }
-    hideHud() { this.$('hud').classList.add('hidden'); }
+    hideHud() { this.mapTile=null; this.mapRaster=null; this.$('hud').classList.add('hidden'); }
 
     /* =======================================================
        加载
@@ -239,7 +139,8 @@
       this.$('load-title').textContent = title ? `正在生成「${title}」` : '正在生成世界';
       this.$('load-sub').textContent = '搬运方块中……';
       this.$('load-quote').textContent = MW.pick(LOAD_QUOTES || ['“世界始于第一块石头。”']);
-      this.setLoading(0, '0 方块');
+      this.$('load-count').textContent='';
+      this.setLoading(0, '正在生成地形……');
     }
 
     setLoading(pct, label) {
@@ -247,7 +148,10 @@
       this.$('load-progress').style.width = p.toFixed(1) + '%';
       this.$('load-percent').textContent = Math.round(p) + '%';
       if (label) this.$('load-sub').textContent = label;
-      if (typeof label === 'string' && /方块/.test(label)) this.$('load-count').textContent = label;
+      if (typeof label==='string') {
+        const count=label.match(/[\d,]+\s*(?:件|个方块)/);
+        if(count)this.$('load-count').textContent=count[0];
+      }
     }
 
     hideLoading() { this.$('loading').classList.add('hidden'); }
@@ -319,15 +223,17 @@
     renderElevator(elevator) {
       if (!elevator) return;
       this.$('elevator-title').textContent = elevator.spec.name || '电梯';
-      this.$('elevator-info').textContent = `${elevator.floors} 个停靠层 · 选择目的地；轿厢不在本层时先呼叫 · 出口受阻时可换层`;
+
       const box = this.$('elevator-floors');
       box.innerHTML = '';
       const p = this.g.player;
-      const cur = elevator.floorNear(p);
+      const cur = elevator.floorNear(p), riding=p.elevatorRide===elevator;
+      this.$('elevator-info').textContent='你在 '+elevator.floorLabel(cur)+' · 轿厢在 '+elevator.floorLabel(elevator.floor)+
+        (riding?' · 选择本层离开，或改去其他楼层':cur===elevator.floor?' · 选层后自动进梯':' · 选层后请在门前等候，离开会取消乘梯');
       for (let i = 0; i < elevator.floors; i++) {
         const b = document.createElement('button');
         b.textContent = elevator.floorLabel(i);
-        b.disabled = elevator.moving;
+        b.disabled = elevator.moving || (i===cur && !riding && cur===elevator.floor);
         if (i === cur) b.classList.add('current');
         b.addEventListener('click', () => this.g.rideElevator(i));
         box.appendChild(b);
@@ -513,8 +419,8 @@
         const btn = e.target.closest('button[data-tab]');
         if (!btn) return;
         wsTabs.querySelectorAll('button').forEach(b => b.classList.toggle('active', b === btn));
-        this.$('workshop-weapons').classList.toggle('hidden', btn.dataset.tab !== 'weapons');
-        this.$('workshop-characters').classList.toggle('hidden', btn.dataset.tab !== 'characters');
+        this.workshopTab=btn.dataset.tab;
+        this.refreshWorkshop();
       });
       this.bindMapEvents();
     }
@@ -883,6 +789,7 @@
 
     setIntro(on) {
       this.introActive = !!on;
+      this.$('hud').classList.toggle('cinematic', !!on);
       const ch = this.$('crosshair');
       if (ch) ch.classList.toggle('hidden', !!on);
       if (on) {
@@ -940,7 +847,7 @@
       document.body.classList.toggle('underwater', !!on);
     }
 
-    setFps(n, details) { const el = this.$('fps'); if (el) el.textContent = n + ' FPS' + (details || ''); }
+    setFps(n, details) { const el = this.$('fps'); if (el) { el.hidden = !details; el.textContent = n + ' FPS' + (details || ''); } }
 
     setSaveInfo(text) { const el = this.$('save-info'); if (el) el.textContent = text; }
 
@@ -1249,7 +1156,7 @@
       this.$('set-graphics').value = s.graphics || 'auto';
       this.$('set-motion').checked = !!s.reducedMotion;
       this.$('set-performance').checked = s.performanceHUD !== false;
-      for (const key of ['master','effects','ambience','engine']) {
+      for (const key of ['master','effects','ambience','engine','music']) {
         const input=this.$('set-volume-'+key), output=this.$('volume-value-'+key);
         input.value=Math.round((s[key+'Volume'] ?? MW.DEFAULT_SETTINGS[key+'Volume'])*100);
         output.textContent=input.value+'%';
@@ -1276,7 +1183,7 @@
         const camera = new THREE.PerspectiveCamera(38, 520 / 260, 0.05, 20);
         camera.position.set(0, 0.28, 1.85);
         camera.lookAt(0, 0, -0.1);
-        scene.add(new THREE.HemisphereLight(0xdff4ff, 0x30343a, 0.75));
+        scene.add(new THREE.HemisphereLight(0xe7f4ff, 0xaaa39a, 1.02));
         const d1 = new THREE.DirectionalLight(0xffe6c0, 0.85);
         d1.position.set(2, 3, 3);
         scene.add(d1);
@@ -1284,7 +1191,18 @@
         d2.position.set(-3, 1, -2);
         scene.add(d2);
         this.workshop = { renderer, scene, camera, object: null, spin: 0 };
-        this.renderWeaponPreview('pistol');
+        this.workshopTab='characters';
+        const ws=this.workshop;
+        canvas.addEventListener('pointerdown',e=>{
+          canvas.setPointerCapture(e.pointerId);ws.drag=[e.clientX,e.clientY];
+        });
+        canvas.addEventListener('pointermove',e=>{
+          if(!ws.drag||!ws.object)return;
+          ws.angle+=(e.clientX-ws.drag[0])*.012;
+          ws.object.rotation.x=MW.clamp(ws.object.rotation.x+(e.clientY-ws.drag[1])*.01,-1.32,1.32);
+          ws.drag=[e.clientX,e.clientY];ws.spin=0;
+        });
+        canvas.addEventListener('lostpointercapture',()=>{ws.drag=null;});
       } catch (e) {
         console.warn('工坊预览初始化失败', e);
       }
@@ -1302,9 +1220,56 @@
     }
 
     refreshWorkshop() {
-      this.renderWeaponList();
-      this.renderCharacterList();
-      this.selectWeapon(this.selectedWeapon || 'pistol', false);
+      const tab=this.workshopTab||'characters';
+      for(const name of ['characters','collection','weapons']){
+        this.$('workshop-'+name).classList.toggle('hidden',tab!==name);
+      }
+      const stage=this.$('workshop-'+tab).querySelector('.model-stage');
+      stage.prepend(this.$('workshop-canvas'));
+      this.resizeWorkshop();
+      if(tab==='characters')this.renderCharacterList();
+      else if(tab==='collection')this.renderCollection();
+      else{
+        this.renderWeaponList();
+        this.selectWeapon(this.selectedWeapon || 'pistol', false);
+      }
+    }
+
+    renderCollection(){
+      const list=this.$('collection-list');
+      const items=[
+        ['car','山野越野车'],['train','城际列车'],['boat','近海游艇'],['drone','四旋翼无人机'],
+        ['jet','高速飞机'],['apc','重型越野车'],['mech','机甲'],
+        ['backpack2','旅行背包',1],['backpack3','露营背包',1],['medkit','急救箱',1],['armor','防护服',1]
+      ];
+      list.replaceChildren();
+      items.forEach(([id,name,gear],i)=>{
+        const button=document.createElement('button');
+        button.className='model-item';
+        button.innerHTML='<span class="mi-type">'+(gear?'装备':'载具')+'</span><span class="mi-name">'+name+'</span>';
+        button.onclick=()=>{
+          this.collectionIndex=i;
+          for(const b of list.children)b.classList.toggle('active',button===b);
+          this.$('collection-name').textContent=name;
+          this.showSculpture(gear?MW.Models.pickup(id):MW.Models.vehicle(id).group,gear?-.42:Math.PI+.79,.24);
+        };
+        list.appendChild(button);
+      });
+      list.children[this.collectionIndex||0].click();
+    }
+
+    showSculpture(model,angle,pitch){
+      const ws=this.workshop;
+      if(!ws)return;
+      if(ws.object){MW.Models.disposeOwned(ws.object);ws.scene.remove(ws.object);}
+      const bounds=new THREE.Box3().setFromObject(model),size=bounds.getSize(new THREE.Vector3());
+      const pivot=new THREE.Group();
+      model.position.sub(bounds.getCenter(new THREE.Vector3()));
+      pivot.add(model);
+      const length=Math.max(size.x,size.z);
+      pivot.scale.setScalar(1.08/Math.max(size.y+.22*length,length*.79,length/ws.camera.aspect));
+      pivot.rotation.order='XYZ';pivot.rotation.x=pitch;pivot.rotation.y=angle;
+      ws.scene.add(pivot);ws.object=pivot;ws.angle=angle;ws.spin=0;
     }
 
     renderWeaponList() {
@@ -1345,21 +1310,21 @@
     renderWeaponPreview(id) {
       if (!this.workshop) return;
       const ws = this.workshop;
-      if (ws.object) { ws.scene.remove(ws.object); ws.object = null; }
+      if (ws.object) { MW.Models.disposeOwned?.(ws.object); ws.scene.remove(ws.object); ws.object = null; }
       const group = MW.Models.weaponView(id);
       group.traverse(o => { o.frustumCulled = false; });
       group.position.set(0, 0.02, 0);
       group.rotation.set(0.1, Math.PI * 0.78, 0.02);
       group.scale.setScalar(1.4);
       ws.scene.add(group);
-      ws.object = group;
+      ws.object = group;ws.angle=group.rotation.y;ws.spin=0;
     }
 
     updateWorkshop(dt) {
       if (!this.workshop || this.panel !== 'workshop') return;
       const ws = this.workshop;
-      ws.spin += dt * 0.4;
-      if (ws.object) ws.object.rotation.y = Math.PI * 0.78 + Math.sin(ws.spin) * 0.18;
+      if(!ws.drag)ws.spin+=dt*.63;
+      if(ws.object)ws.object.rotation.y=ws.angle+Math.sin(ws.spin)*.23;
       ws.renderer.render(ws.scene, ws.camera);
     }
 
@@ -1404,12 +1369,7 @@
 
     renderCharacterPreview(spec) {
       spec = Object.assign({}, MW.CHARACTERS.player, spec || {});
-      const head = document.querySelector('.cp-head');
-      const body = document.querySelector('.cp-body');
-      const legs = document.querySelector('.cp-legs');
-      if (head) head.style.background = MW.hexToCss(spec.skin);
-      if (body) body.style.background = MW.hexToCss(spec.shirt);
-      if (legs) { legs.style.borderLeftColor = MW.hexToCss(spec.pants); legs.style.borderRightColor = MW.hexToCss(spec.pants); }
+      this.showSculpture(MW.Models.character(spec).group,Math.PI+.34,0);
       const desc = this.$('character-desc');
       if (desc) desc.textContent = `${this.selectedCharacter.name} · 皮肤会应用到第三人称模型，并保存在本机。`;
     }
@@ -1552,30 +1512,35 @@
       const radius = g.world.meta.terrain ? 112 : 34;
       const sampleStep = g.world.meta.terrain ? 4 : 1;
       const scale = w / (radius * 2);
-      const wl = g.world.meta.waterLevel;
-      for (let dx = -radius; dx < radius; dx += sampleStep) {
-        for (let dz = -radius; dz < radius; dz += sampleStep) {
-          const bx = Math.floor(px + dx), bz = Math.floor(pz + dz);
-          const top = g.world.mapSampleAt ? g.world.mapSampleAt(bx,bz) : g.world.topBlock(bx, bz);
-          let color = '#141c24';
-          if (top) {
-            if (wl != null && top.y <= wl) color = '#1d4b66';
-            else color = MW.hexToCss(top.c);
-          } else if (wl != null) {
-            color = '#12364c';
-          } else {
-            color = MW.hexToCss((g.world.meta && g.world.meta.fallbackColor) || 0x6f8f4a);
-          }
-          ctx.fillStyle = color;
-          ctx.globalAlpha = 0.9;
-          const sx = (bx - px + radius) * scale;
-          const sz = (bz - pz + radius) * scale;
-          ctx.fillRect(sx, sz, scale * sampleStep + 0.4, scale * sampleStep + 0.4);
+      const tileX = Math.floor(px/sampleStep), tileZ = Math.floor(pz/sampleStep);
+      const cache = this.mapTile;
+      const dim = radius * 2 / sampleStep + 2;
+      if (!cache || cache.world !== g.world || cache.revision !== g.world.revision || cache.tileX !== tileX || cache.tileZ !== tileZ) {
+        const tile = cache?.tile || document.createElement('canvas');
+        tile.width=tile.height=dim;
+        const tc=tile.getContext('2d'), img=tc.createImageData(dim,dim), pixels=img.data;
+        for (let iz=0;iz<dim;iz++) for (let ix=0;ix<dim;ix++) {
+          const x=(tileX+ix-1)*sampleStep-radius, z=(tileZ+iz-1)*sampleStep-radius;
+          const top=g.world.mapSampleAt(x,z);
+          const color=top.t===MW.BLOCK_TYPES.WATER ? 0x1d4b66 : top.c;
+          const i=(iz*dim+ix)*4;
+          pixels[i]=color>>16; pixels[i+1]=(color>>8)&255; pixels[i+2]=color&255; pixels[i+3]=255;
         }
+        tc.putImageData(img,0,0);
+        this.mapTile={world:g.world,revision:g.world.revision,tileX,tileZ,tile};
       }
-      ctx.globalAlpha = 1;
+      ctx.imageSmoothingEnabled=true;
+      ctx.drawImage(this.mapTile.tile,((tileX-1)*sampleStep-px)*scale,((tileZ-1)*sampleStep-pz)*scale,
+        dim*sampleStep*scale,dim*sampleStep*scale);
 
       const toMap = (x, z) => [ (x - px + radius) * scale, (z - pz + radius) * scale ];
+      for(const s of g.world.district?.markets.values()||[]){
+        const [sx,sz]=toMap(s.x,s.z+(s.yaw?6:-6));
+        if(Math.abs(sx-w/2)>w*.6||Math.abs(sz-h/2)>h*.6)continue;
+        ctx.fillStyle='#695340';ctx.fillRect(sx-6*scale,sz-3.5*scale,12*scale,7*scale);
+        ctx.fillStyle='#fff4ce';ctx.font='bold 11px sans-serif';
+        ctx.fillText(s.name,sx-21,sz-5*scale);
+      }
       // 据点
       for (const zo of g.zones) {
         const [sx, sz] = toMap(zo.def.x, zo.def.z);

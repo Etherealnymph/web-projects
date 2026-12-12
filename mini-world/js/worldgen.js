@@ -7,6 +7,7 @@
   class Builder {
     constructor(world, seed) {
       this.w = world;
+      this.interiors = [];
       this.seed = seed;
       this.rand = MW.rng(seed);
       this.noise = MW.makeNoise2D(seed ^ 0x9e3779b9);
@@ -24,7 +25,8 @@
 
     set(x, y, z, c, t, jitter) {
       x = Math.round(x); y = Math.round(y); z = Math.round(z);
-      if (jitter) c = MW.shade(c, (this.rand() - 0.5) * jitter);
+      // Keep the old deterministic random stream for placement, but merge continuous materials.
+      if (jitter) this.rand();
       this.w.set(x, y, z, c, t || 0, false);
     }
 
@@ -103,13 +105,27 @@
         }
     }
 
+    nearBuilding(x,z,r=3){
+      return this.interiors.some(([type,cx,,cz,w,d])=>
+        Math.abs(x+.5-cx)<w/2+r+1 && Math.abs(z+.5-cz)<d/2+r+1);
+    }
+
+    campusClear(x,z) {
+      return this.surface(x,z)===1 && Math.hypot((x+38)/24,(z-34)/16)>1 &&
+        Math.hypot(x-34,z-26)>17 && (Math.abs(x)>17 || z<54);
+    }
+
     tree(x, z, h, leaf, opt) {
       opt = opt || {};
       const base = opt.y != null ? opt.y : this.surface(x, z);
       h = h || this.randInt(4, 7);
       leaf = leaf || 0x4f9a3a;
-      for (let i = 0; i < h; i++) this.set(x, base + i, z, 0x6b4a2c, 0, 0.1);
       const r = opt.r || (h >= 6 ? 2 : 1);
+      if (opt.y == null && ['uestc','zh1z','forbidden','changan'].includes(this.w.meta.id) && base !== 1) return;
+      if (this.w.meta.id==='uestc' && !this.campusClear(x,z)) return;
+      if (['uestc','zh1z'].includes(this.w.meta.id)&&this.nearBuilding(x,z,5))return;
+      this.w.beginDetail('tree',x+.5,base,z+.5,h,r+.32,leaf);
+      for (let i = 0; i < h; i++) this.set(x, base + i, z, 0x6b4a2c, 0, 0.1);
       for (let dx = -r; dx <= r; dx++)
         for (let dz = -r; dz <= r; dz++)
           for (let dy = 0; dy <= r + 1; dy++) {
@@ -127,11 +143,13 @@
                 this.set(x + dx, base + h - 1 + i, z + dz, leaf, MW.BLOCK_TYPES.LEAF, 0.12);
         }
       }
+      this.w.endDetail();
     }
 
     palm(x, z, y) {
       const base = y != null ? y : this.surface(x, z);
       const h = this.randInt(6, 9);
+      this.w.beginDetail('palm',x+.5,base,z+.5,h);
       for (let i = 0; i < h; i++) this.set(x, base + i, z, 0x8a6b45, 0, 0.08);
       for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]]) {
         this.set(x + dx * 2, base + h, z + dz * 2, 0x4f8f3a, MW.BLOCK_TYPES.LEAF, 0.15);
@@ -139,11 +157,13 @@
         if (dx && dz) this.set(x + dx, base + h - 1, z + dz, 0x4f8f3a, MW.BLOCK_TYPES.LEAF, 0.15);
       }
       this.set(x, base + h, z, 0x6fb54c, MW.BLOCK_TYPES.LEAF, 0.1);
+      this.w.endDetail();
     }
 
     sakura(x, z, h, y) {
       const base = y != null ? y : this.surface(x, z);
       h = h || this.randInt(4, 6);
+      this.w.beginDetail('tree',x+.5,base,z+.5,h,2.65,0xffb7cb);
       for (let i = 0; i < h; i++) this.set(x, base + i, z, 0x5a3a2c, 0, 0.08);
       const pinks = [0xffb7c5, 0xf7a8bb, 0xffc9d4, 0xefa0b4];
       for (let dx = -3; dx <= 3; dx++) {
@@ -155,6 +175,7 @@
           }
         }
       }
+      this.w.endDetail();
     }
 
     fineProp(name, x, y, z, color, options = {}) {
@@ -240,6 +261,7 @@
       let a1 = Math.min(x1, x2) | 0, a2 = Math.max(x1, x2) | 0;
       let b1 = Math.min(z1, z2) | 0, b2 = Math.max(z1, z2) | 0;
       const layers = opt.layers || 4;
+      this.w.beginDetail('roof',(a1+a2+1)/2,y,(b1+b2+1)/2,a2-a1+1,b2-b1+1,layers+.8,color);
       const shrinkX = Math.max(1, Math.round((a2 - a1 - 4) / (layers * 2)));
       const shrinkZ = Math.max(1, Math.round((b2 - b1 - 4) / (layers * 2)));
       for (let i = 0; i < layers; i++) {
@@ -275,6 +297,7 @@
           this.set(xc, cy + 2, b2, ridgeColor, 0, 0.02);
         }
       }
+      this.w.endDetail();
     }
 
     stairs(x1, z1, x2, y, steps, color, dirZ) {
@@ -308,6 +331,7 @@
           this.set(cx + sx, by, z2 + tw, marble, 0, 0.02);
         }
       }
+      this.interiors.push(['tea',cx+.5,by+1,cz+.5,w,d,1]);
       // 地板
       this.fill(x1, by, z1, x2, by, z2, opt.floor || 0x8f8774, { jitter: 0.05 });
       // 墙
@@ -337,7 +361,7 @@
       }
       const roofY = by + wallH + 1;
       this.roof(x1 - 2, z1 - 2, x2 + 2, z2 + 2, roofY, roofC, ridgeC, { layers: opt.layers || 5 });
-      if (opt.tv !== false && w > 26) {
+      if (!MW.Landmarks && opt.tv !== false && w > 26) {
         // 屋脊兽
         this.set(cx, roofY + 6, z1 - 2, 0xd9a531, 0, 0.02);
       }
@@ -352,6 +376,12 @@
       this.fill(x1, y, z1, x2, y + h, z2, opt.wall || 0x9d2f26, { jitter: 0.05 });
       // 门洞
       this.clear(cx - 3, y, z1 - 1, cx + 3, y + 6, z2 + 1);
+      if(MW.Landmarks){
+        const width=x2-x1+1;
+        if(width>30)for(const offset of [-10,10])
+          this.clear(cx+offset-2,y,z1,cx+offset+2,y+5,z2);
+        this.w.details.push(['gateTrim',cx+.5,y,cz+.5,width,z2-z1+1,h]);
+      }
       this.roof(x1 - 3, z1 - 3, x2 + 3, z2 + 3, y + h + 1, opt.roof || 0xd8a531, opt.ridge || 0x8a5a12, { layers: 4 });
       if (opt.towers !== false) {
         for (const sx of [x1, x2]) {
@@ -402,8 +432,16 @@
       const z1 = Math.floor(cz - d / 2), z2 = Math.floor(cz + d / 2);
       const wallC = opt.wall || 0xcfc9bd;
       const glassC = opt.glass || 0x5fa7c4;
-      const floorC = opt.floor || 0x8f8b82;
+      const floorC = opt.floor || 0xb1aca1;
       const floors = Math.max(1, Math.floor(h / 4));
+      const school = ['uestc','zh1z'].includes(this.w.meta.id);
+      const stairs = floors>1 && opt.stairs!==false && w>=14 && d>=12;
+      const lift = floors>1 && w>=10 && d>=8;
+      const rooftop = stairs && ['beijing','washington','tokyo'].includes(this.w.meta.id);
+      const stops = floors+Number(rooftop);
+      const sx = x2-6, sz = z1+4;
+      const lecture = school && !opt.name && w>=22 && opt.rooms!==false;
+      this.interiors.push([lecture?'lecture':'suite',cx+.5,y+1,cz+.5,w,d,floors]);
       for (let f = 0; f < floors; f++) {
         const fy = y + f * 4;
         this.fill(x1, fy, z1, x2, fy, z2, floorC, { jitter: 0.04 });
@@ -421,75 +459,33 @@
           this.set(x2, fy + 1, z, glassC, MW.BLOCK_TYPES.GLASS, 0.06);
           this.set(x2, fy + 2, z, glassC, MW.BLOCK_TYPES.GLASS, 0.06);
         }
-        // 内部教室/房间隔墙
-        if (opt.rooms !== false && w >= 14) {
-          for (let px = x1 + 7; px <= x2 - 7; px += 7) {
-            for (let z = z1 + 1; z <= z2 - 1; z++) {
-              if (Math.abs(z - cz) <= 1) continue;
-              this.fill(px, fy + 1, z, px, fy + 3, z, MW.shade(wallC, -0.06), { jitter: 0.03 });
-            }
-            // 门洞 / 黑板 / 课桌
-            for (let z = z1 + 2; z <= z2 - 2; z += 5) {
-              this.set(px + 1, fy + 1, z, 0x6b4a2c, 0, 0.03);
-              this.set(px + 1, fy + 2, z, 0x6b4a2c, 0, 0.03);
-            }
-            const bx = Math.min(x2 - 2, px + 4);
-            this.fill(bx, fy + 2, z1 + 1, bx + 2, fy + 3, z1 + 1, 0x244a3f, { jitter: 0.02 });
-          }
-        }
-        // 天花板灯与内部地板纹理
-        for (let x = x1 + 3; x <= x2 - 3; x += 8) {
-          this.set(x, fy + 3, cz, 0xffd9a0, MW.BLOCK_TYPES.GLOW, 0.02);
-        }
-        // 教室课桌
-        if (opt.desk !== false) {
-          for (let x = x1 + 3; x <= x2 - 4; x += 5) {
-            if (Math.abs(x - cx) < 3) continue;
-            for (let z = z1 + 3; z <= z2 - 3; z += 4) {
-              this.set(x, fy + 1, z, 0x8a6b45, 0, 0.03);
-              this.set(x + 1, fy + 1, z, 0x7d5f3c, 0, 0.03);
-              this.set(x, fy + 1, z + 1, 0x4a3326, 0, 0.03);
-            }
-          }
+        // Each void follows the tread / cabin footprint. Keep the landing slab intact.
+        if (f > 0) {
+          if (stairs) this.clear(sx,fy,sz,x2-1,fy,sz+5);
+          if (lift) this.clear(x1+1,fy,z1+1,x1+4,fy,z1+4);
         }
         // 房间内随机物资
         if (this.rand() < 0.58) {
           const loot = ['medkit', 'armor', 'ammo_light', 'ammo_heavy', 'smg', 'rifle', 'shotgun', 'sniper'];
-          this.loot.push({ item: loot[this.randInt(0, loot.length - 1)], x: cx, y: fy + 1, z: cz });
+          this.loot.push({ item: loot[this.randInt(0, loot.length - 1)], x: cx+.5, y: fy+1.35, z: z2-1.55 });
         }
       }
-      // 中央入口
-      this.clear(cx - 2, y + 1, z2, cx + 2, y + 3, z2);
-      this.clear(cx - 2, y, z2 - 1, cx + 2, y + 3, z2);
-      this.fill(cx - 3, y + 4, z2 + 1, cx + 3, y + 4, z2 + 2, 0x3e3f43, { jitter: 0.03 });
-      this.set(cx, y + 4, z2 + 1, 0x8fd8ff, MW.BLOCK_TYPES.GLOW, 0.02);
-      // A new open switchback stair: precision treads live outside voxel floors.
-      // Level zero and every upper landing connect directly through the east wall.
-      if (opt.stairs !== false && d >= 6) {
-        const sx = x2 + 3, sz = z1 + 4;
-        this.stairways.push({ x: sx, y: y + 1, z: sz, levels: floors, name: (opt.name || '大楼') + '观景楼梯' });
-        for (let f = 0; f < floors; f++) {
-          const fy = y + f * 4;
-          this.clear(x2 - 2, fy + 1, sz - 2, x2, fy + 3, sz - 1);
-          this.fill(x2 - 2, fy, sz - 2, x2, fy, sz - 1, floorC, { jitter: 0 });
-        }
-        if (floors >= 2) {
-          // Panoramic lift on the north facade. No shaft consumes a classroom.
-          const ex = x1 + 4, ez = z1 - 4;
-          for (let f = 0; f <= floors; f++) {
-            const fy = y + f * 4;
-            this.fill(ex - 2, fy, ez + 2, ex + 2, fy, z1 + 2, floorC, { jitter: 0 });
-            this.clear(ex - 1, fy + 1, z1, ex + 1, fy + 3, z1 + 2);
-          }
-          this.elevators.push({ version: 2, x: ex, z: ez, y, floors: floors + 1,
-            name: (opt.name || '大楼') + '观景电梯', spawnX: ex, spawnZ: ez + 3.3 });
-          this.labels.push({ text: '观景电梯 · 全楼层', x: ex, y: y + 5, z: ez + 3, color: 0x9ee7d8, width: 6 });
-        }
-      }
-      this.doors.push({ x: cx, z: z2, y: y, w: 4.8, h: 3, name: (opt.name || '大楼') + '入口' });
+      // Leave the threshold and lobby floor in place.
+      this.clear(cx-2,y+1,z2,cx+2,y+3,z2);
+      const name = opt.name || (school && !cx ? '主教学楼' : '大楼');
+      if (stairs) this.stairways.push({inside:true,x:sx,y:y+1,z:sz,levels:stops-1,name:name+'楼梯'});
+      if (lift) this.elevators.push({version:3,x:x1+3,z:z1+3,y,floors:stops,rooftop,
+        name:name+'电梯',spawnX:x1+3,spawnZ:z1+6.25});
+      this.doors.push({x:cx,z:z2,y,w:4.94,h:2.98,modern:true,name:name+'入口'});
       const topY = y + floors * 4;
       const roofC = opt.roof || 0x9a958c;
       this.fill(x1, topY, z1, x2, topY, z2, roofC, { jitter: 0.04 });
+      if(rooftop){
+        this.clear(sx,topY,sz,x2-1,topY,sz+5);
+        this.clear(x1+1,topY,z1+1,x1+4,topY,z1+4);
+        this.fillRing(x1,topY+1,z1,x2,topY+1,z2,0x556d7a,{jitter:0});
+        return topY;
+      }
       // 顶部逐层收分，形成更流线型的建筑轮廓
       const crown = Math.min(3, Math.max(1, Math.floor(Math.min(w, d) / 8)));
       for (let i = 1; i <= crown; i++) {
@@ -506,6 +502,7 @@
     gableHouse(cx, cz, w, d, y, h, wallC, roofC) {
       const x1 = Math.floor(cx - w / 2), x2 = Math.floor(cx + w / 2);
       const z1 = Math.floor(cz - d / 2), z2 = Math.floor(cz + d / 2);
+      this.interiors.push(['tea',cx+.5,y+1,cz+.5,w,d,1]);
       this.fill(x1, y, z1, x2, y, z2, 0x8f8574, { jitter: 0.04 });
       this.fillRing(x1, y + 1, z1, x2, y + h, z2, wallC, { jitter: 0.06 });
       this.clear(cx - 1, y + 1, z2, cx + 1, y + 3, z2);
@@ -519,6 +516,7 @@
           this.set(x, y + 3, z2, 0x6fa6bd, MW.BLOCK_TYPES.GLASS, 0.02);
         }
       }
+      this.w.beginDetail('roof',cx+.5,y+h,cz+.5,x2-x1+3,z2-z1+3,3,roofC);
       for (let i = 0; i < 3; i++) {
         const zz1 = z1 - 1 + i, zz2 = z2 + 1 - i;
         this.fill(x1 - 1, y + h + i, zz1, x2 + 1, y + h + i, zz1, roofC, { jitter: 0.06 });
@@ -527,6 +525,7 @@
       }
       this.fill(x1 - 1, y + h + 3, cz, x2 + 1, y + h + 3, cz, MW.shade(roofC, -0.2), { jitter: 0.02 });
       this.set(cx, y + h + 4, cz, 0x7a2a22, 0, 0.02);
+      this.w.endDetail();
       this.doors.push({ x: cx, z: z2, y: y, w: 2.8, h: 3, name: '木屋入口', color: 0x6b4a2c });
       if (this.rand() < 0.5) this.loot.push({ item: 'medkit', x: cx, y: y + 1, z: cz });
       if (this.rand() < 0.5) this.lamp(cx + x2 - x1 + 1, cz, y, 0xffa24a, 3);
@@ -535,13 +534,14 @@
 
     track(cx, cz, rx, rz, y) {
       y = y == null ? this.surface(cx, cz) - 1 : y;
+      if (MW.Landmarks) this.w.details.push(['field',cx+.5,y+1,cz+.5,rx,rz]);
       const red = 0xa8422f, line = 0xe7e2d6, green = 0x4f8f3e;
       for (let x = cx - rx; x <= cx + rx; x++) {
         for (let z = cz - rz; z <= cz + rz; z++) {
           const nx = (x - cx) / rx, nz = (z - cz) / rz;
-          const d = Math.max(Math.abs(nx), Math.abs(nz));
+          const d = Math.hypot(nx,nz);
           if (d > 0.98) continue;
-          if (d > 0.6) {
+          if (d > 0.6 && !MW.Landmarks) {
             this.set(x, y, z, red, 0, 0.05);
             if (Math.abs(d - 0.6) < 0.012 || Math.abs(d - 0.72) < 0.012 || Math.abs(d - 0.84) < 0.012 || Math.abs(d - 0.95) < 0.012) {
               this.set(x, y, z, line, 0, 0.01);
@@ -574,8 +574,8 @@
     b.fill(-36, -1, 37, 36, -1, 41, 0x3f5d68, { jitter: 0.04 });
     b.fill(-36, 0, 37, 36, 0, 37, 0xbcb4a3, { jitter: 0.03 });
     b.fill(-36, 0, 41, 36, 0, 41, 0xbcb4a3, { jitter: 0.03 });
-    b.fill(-36, 0, 37, 36, 0, 41, 0x32789a, MW.BLOCK_TYPES.WATER, 0.02);
-    for (const bx of [-24, 0, 24]) {
+    b.fill(-36, 0, 38, 36, 0, 40, 0x32789a, {type:MW.BLOCK_TYPES.WATER});
+    for (const bx of [-24, -12, 0, 12, 24]) {
       b.fill(bx - 3, 1, 36, bx + 3, 1, 42, 0xc6bda9, { jitter: 0.03 });
       b.fill(bx - 3, 0, 36, bx - 3, 0, 42, 0xb1a692, { jitter: 0.03 });
       b.fill(bx + 3, 0, 36, bx + 3, 0, 42, 0xb1a692, { jitter: 0.03 });
@@ -867,7 +867,9 @@
     b.fill(-5, 35, -27, 5, 35, -13, 0x9aa6ad, { jitter: 0.03 });
     // 图书馆
     b.modern(-36, 16, 26, 18, 1, 18, { wall: 0xb8c3c4, glass: 0x6fc3d8 });
+    b.w.beginDetail('skylight',-35.5,20,16.5);
     b.fill(-36, 20, 7, -36, 23, 25, 0x76b8cc, { jitter: 0.03 });
+    b.w.endDetail();
     // 清水河湖
     const lakeX = 34, lakeZ = 26, lakeR = 16;
     for (let x = lakeX - lakeR; x <= lakeX + lakeR; x++) {
@@ -910,7 +912,7 @@
     // 长椅、路灯
     for (let i = 0; i < 10; i++) {
       const x = b.randInt(-58, 58), z = b.randInt(-40, 58);
-      if (Math.abs(x) < 8 && Math.abs(z) < 40) continue;
+      if (!b.campusClear(x,z) || (Math.abs(x) < 8 && Math.abs(z) < 40)) continue;
       b.lamp(x, z, 1, 0xcfd8dc, 4);
     }
     // 校门
@@ -962,20 +964,23 @@
     b.fill(-7, 0, -60, 7, 0, 60, 0x9a958a, { jitter: 0.04 });
     b.fill(-60, 0, 10, 60, 0, 18, 0x9a958a, { jitter: 0.04 });
     // U 型教学楼
-    b.modern(0, -26, 46, 12, 1, 16, { wall: 0xe0d6c4, glass: 0x6fa6bd });
-    b.modern(-24, -8, 12, 26, 1, 16, { wall: 0xe0d6c4, glass: 0x6fa6bd });
-    b.modern(24, -8, 12, 26, 1, 16, { wall: 0xe0d6c4, glass: 0x6fa6bd });
+    b.modern(0, -26, 46, 12, 1, 16, { wall: 0xf2e4ce, glass: 0x5794b3, roof: 0xb3442b });
+    b.modern(-24, -7, 12, 24, 1, 16, { wall: 0xf2e4ce, glass: 0x5794b3, roof: 0xb3442b });
+    b.modern(24, -7, 12, 24, 1, 16, { wall: 0xf2e4ce, glass: 0x5794b3, roof: 0xb3442b });
     b.fill(-8, 1, -8, 8, 1, 2, 0x9a9284, { jitter: 0.04 });
+    for (const [x1,z1,x2,z2] of [[-24,-33,24,-19],[-31,-21,-17,5],[17,-21,31,5]]) {
+      b.roof(x1,z1,x2,z2,19,0xb94c35,0x903e22,{layers:2});
+    }
     // 操场
     b.track(-34, 38, 24, 15, 0);
     // 体育馆
     b.modern(38, 32, 24, 18, 1, 13, { wall: 0xc9d2d6, glass: 0x7fb7c9, roof: 0x7d8b93 });
     b.roof(24, 21, 52, 43, 15, 0x8a98a0, 0x5d686e, { layers: 2 });
     // 宿舍
-    b.modern(34, -26, 18, 14, 1, 20, { wall: 0xd7b48c, glass: 0x6c9cae, roof: 0x8a7b68 });
-    b.modern(34, -48, 18, 12, 1, 20, { wall: 0xd7b48c, glass: 0x6c9cae, roof: 0x8a7b68 });
+    b.modern(42, -26, 18, 14, 1, 20, { wall: 0xd7b48c, glass: 0x6c9cae, roof: 0x8a7b68 });
+    b.modern(42, -48, 18, 12, 1, 20, { wall: 0xd7b48c, glass: 0x6c9cae, roof: 0x8a7b68 });
     // 食堂
-    b.modern(-38, 0, 20, 16, 1, 10, { wall: 0xe3cba7, glass: 0x76a8b6 });
+    b.modern(-42, 0, 20, 16, 1, 10, { wall: 0xe3cba7, glass: 0x76a8b6 });
     // 校门
     b.fill(-15, 1, 56, -10, 9, 56, 0xcfc6b2, { jitter: 0.04 });
     b.fill(10, 1, 56, 15, 9, 56, 0xcfc6b2, { jitter: 0.04 });
@@ -993,6 +998,7 @@
       b.tree(x, z, b.randInt(4, 7), 0x4f9a3a);
     }
     for (let z = -56; z <= 52; z += 12) {
+      if(b.nearBuilding(9,z,2)||b.nearBuilding(-9,z,2))continue;
       b.lamp(-9, z, 1, 0xdfe8ee, 4);
       b.lamp(9, z, 1, 0xdfe8ee, 4);
     }
@@ -1004,8 +1010,8 @@
         { text: '教学楼', x: 0, y: 22, z: -26, color: 0x7fd8ff, width: 8 },
         { text: '体育馆', x: 38, y: 20, z: 32, color: 0x7fd8ff, width: 8 },
         { text: '操场', x: -34, y: 8, z: 38, color: 0x9fe6a8, width: 6 },
-        { text: '学生宿舍', x: 34, y: 27, z: -26, color: 0xffc46b, width: 8 },
-        { text: '食堂', x: -38, y: 13, z: 0, color: 0xffc46b, width: 6 },
+        { text: '学生宿舍', x: 42, y: 27, z: -26, color: 0xffc46b, width: 8 },
+        { text: '食堂', x: -42, y: 13, z: 0, color: 0xffc46b, width: 6 },
         { text: '珠海市第一中学', x: 0, y: 14, z: 57, color: 0xe8edf2, width: 10 },
         { text: '校门', x: 0, y: 13, z: 56, color: 0xe8edf2, width: 6 }
       ],
@@ -1045,15 +1051,19 @@
     }
 
     // 岛屿轮廓与地形
+    b.w.beginDetail('shore');
     for (let x = -size; x <= size; x++) {
       for (let z = -size; z <= size; z++) {
         const dx = x - cx, dz = z - cz;
         const ang = Math.atan2(dz, dx);
         const coast = 44 + (b.noise(Math.cos(ang) * 2 + 30, Math.sin(ang) * 2 + 30) - 0.5) * 12;
-        const d = Math.sqrt(dx * dx + dz * dz);
-        if (d > coast) continue;
+        // Long north-east axis, with a wider coastal plain on the western side.
+        const cross = dx+.32*dz;
+        const d = Math.hypot(cross*1.27,dz*.705);
+        if (d > coast && !inRect(x,z,townRect) && Math.hypot(x-30,z+24)>13) continue;
         const edge = (coast - d) / coast;
-        let h = 5 + Math.floor(edge * 2);
+        const spine = Math.exp(-((cross-9)**2)/92);
+        let h = 5 + Math.floor(Math.max(edge,0)*2 + spine*Math.max(0,edge)*19*(.65+b.noise(dx*.15,dz*.08)));
         if (inRect(x, z, townRect)) h = 6;
         if (inRect(x, z, fortRect)) h = 7;
         const md = Math.sqrt((x - radar.x) ** 2 + (z - radar.z) ** 2);
@@ -1074,6 +1084,7 @@
       }
     }
 
+    b.w.endDetail();
     // 港镇道路（铺在 6 层台地表面）
     b.fill(-40, 6, 8, -30, 6, 35, 0x8b8577, { jitter: 0.04 });
     b.fill(-40, 6, 18, -8, 6, 24, 0x8b8577, { jitter: 0.04 });
@@ -1167,6 +1178,7 @@
     }
 
     // 陆地、海岸、富士山
+    b.w.beginDetail('shore');
     for (let x = -size; x <= size; x++) {
       for (let z = -size; z <= size; z++) {
         const shore = 50 + (b.noise(x * 0.05 + 20, z * 0.03 + 20) - 0.5) * 18;
@@ -1175,11 +1187,16 @@
         if (!land) continue;
         let h = 2;
         const fd = Math.hypot(x - fuji.x, z - fuji.z);
-        if (fd < fuji.r) h = Math.max(h, Math.floor(2 + Math.pow(1 - fd / fuji.r, 1.55) * fuji.h));
+        const azimuth = Math.atan2(z-fuji.z,x-fuji.x);
+        const flute = Math.sin(azimuth*18)+.5*Math.sin(azimuth*31);
+        if (fd < fuji.r) {
+          const cone = Math.pow(1 - Math.max(3,fd) / fuji.r, 1.32) * fuji.h;
+          h = Math.max(2,Math.floor(2+cone+flute*Math.min(fd*.29,1.4)-Math.max(0,3-fd)*1.8));
+        }
         if (h > 4) {
           for (let yy = 2; yy <= h - 2; yy++) b.set(x, yy, z, yy > h - 8 ? 0x7d756a : 0x6b6358, 0, 0.05);
         }
-        const snow = h > 30;
+        const snow = h > 32+flute*6;
         const beach = !snow && z > shore - 8;
         const top = snow ? 0xeef3f7 : (beach ? 0xd9c78e : 0x6fa84a);
         b.set(x, h, z, top, 0, 0.06);
@@ -1187,6 +1204,7 @@
       }
     }
 
+    b.w.endDetail();
     // 城市道路
     b.fill(-8, 2, -35, 8, 2, 46, 0x4a4e55, { jitter: 0.03 });
     b.fill(-52, 2, 20, 52, 2, 27, 0x4a4e55, { jitter: 0.03 });
@@ -1207,10 +1225,11 @@
     b.modern(22, -2, 16, 12, 3, 30, { wall: 0x4a4f58, glass: 0x5aa8c4, roof: 0x2f343a, name: '东城大厦' });
     b.modern(-16, 34, 14, 12, 3, 20, { wall: 0x6b5a4b, glass: 0x6fa6bd, roof: 0x4a3e34, name: '西城公寓' });
     b.modern(22, 34, 16, 12, 3, 18, { wall: 0x594e46, glass: 0x6fa6bd, roof: 0x3a312a, name: '东城公寓' });
-    b.modern(-16, 12, 10, 8, 3, 12, { wall: 0x7d6a55, glass: 0x7fb7c9, roof: 0x4a3a2a, name: '街区商场' });
+    b.modern(-16, 13, 10, 8, 3, 12, { wall: 0x7d6a55, glass: 0x7fb7c9, roof: 0x4a3a2a, name: '街区商场' });
 
     // 东京塔
     const tw = { x: 22, z: -22 };
+    b.w.beginDetail('miniature',22.5,3,-21.5);
     for (let lvl = 0; lvl <= 34; lvl++) {
       const half = Math.max(1, 4 - Math.floor(lvl / 9));
       const c = lvl % 6 < 3 ? 0xd84b3e : 0xe8e6df;
@@ -1222,6 +1241,8 @@
     b.fill(tw.x - 5, 37, tw.z - 5, tw.x + 5, 37, tw.z + 5, 0x8d9296, { jitter: 0.02 });
     b.set(tw.x, 42, tw.z, 0xff5a4a, MW.BLOCK_TYPES.GLOW, 0.02);
     b.set(tw.x, 43, tw.z, 0xffd27a, MW.BLOCK_TYPES.GLOW, 0.02);
+
+    b.w.endDetail();
 
     // 涩谷霓虹
     for (const [x, z] of [[-12, 22], [12, 22], [-12, 27], [12, 27]]) {
@@ -1235,8 +1256,10 @@
     // 樱花
     for (let z = -28; z <= 42; z += 9) {
       if (z > 15 && z < 31) continue;
-      b.sakura(-12, z, b.randInt(4, 6), 3);
-      b.sakura(12, z, b.randInt(4, 6), 3);
+      for(const x of [-12,12]){
+        const px=b.nearBuilding(x,z,3)?Math.sign(x)*35:x;
+        if(!b.nearBuilding(px,z,3))b.sakura(px,z,b.randInt(4,6),3);
+      }
     }
 
     // 跑道
@@ -1470,11 +1493,16 @@
 
   function genWashington(b, meta) {
     const result = cityInfrastructure(b, meta);
-    // A tapered stone obelisk and civic buildings around a walkable mall.
-    for (let y = 3; y < 57; y++) {
-      const r = y < 48 ? 3 : Math.max(0, Math.floor((57 - y) / 3));
-      b.fill(-43 - r, y, -33 - r, -43 + r, y, -33 + r, 0xd6d8ca, { jitter: 0.01 });
+    // Preserve contact cells inside the taper. The displayed shaft uses measured dimensions.
+    b.w.beginDetail('monument',-43,3,-33);
+    for (let y=0;y<169;y++) {
+      const r=Math.max(0,Math.floor(y<153?8.38-y*.0126:6.45*(169-y)/16));
+      b.fill(-43-r,3+y,-33-r,-43+r,3+y,-33+r,0xe3d8bf,{jitter:0});
     }
+    b.w.endDetail();
+    b.fill(-206,2,-48,-69,2,-18,0xddd7c2,{jitter:0});
+    b.fill(-204,2,-42,-71,2,-24,0x4693ae,{type:MW.BLOCK_TYPES.WATER,jitter:0});
+    for (let x=-198;x<-72;x+=12) for (const z of [-51,-15]) b.tree(x,z,7,0x628447,{y:3});
     b.modern(70, -70, 50, 34, 3, 16, { wall: 0xd0d5cd, glass: 0x9eb5bf, roof: 0xb4c1bd, name: '穹顶大厅', rooms: false, desk: false });
     for (let y = 20; y <= 35; y++) {
       const radius = Math.sqrt(Math.max(0, 15 * 15 - (y - 20) * (y - 20)));
@@ -1487,7 +1515,7 @@
     for (let x = -122; x <= -88; x += 6) b.fill(x, 4, -96, x, 12, -96, 0xe4e7de, { jitter: 0 });
     b.modern(98, 92, 36, 30, 3, 20, { wall: 0xbfc4bc, name: '博物馆', rooms: false, desk: false });
     b.modern(-102, 38, 32, 28, 3, 16, { wall: 0xbdc3bc, name: '艺术中心', rooms: false, desk: false });
-    result.labels.push({ text: '纪念碑 · 风格化地标', x: -43, y: 64, z: -33, color: 0xf1e5bf, width: 16 });
+    result.labels.push({ text: '华盛顿纪念碑', x: -43, y: 178, z: -33, color: 0xf1e5bf, width: 16 });
     result.labels.push({ text: '穹顶大厅', x: 70, y: 43, z: -70, color: 0xd5eee6, width: 13 });
     result.destinations.push({ name: '纪念碑草坪', x: -43, z: -10 }, { name: '西南河岸', x: -730, z: 500 });
     return MW.WorldPlaces.city(b, meta, result);
@@ -1495,18 +1523,21 @@
 
   function genTokyo(b, meta) {
     const result = cityInfrastructure(b, meta);
-    // Open lattice tower: a recognisable silhouette with walkable space below.
-    for (let y = 3; y < 84; y++) {
-      const r = Math.max(1, Math.round(12 * (1 - (y - 3) / 85)));
-      const color = Math.floor(y / 9) % 2 ? 0xe4e5d8 : 0xd97a60;
-      for (const sx of [-1, 1]) for (const sz of [-1, 1]) b.set(78 + sx * r, y, -56 + sz * r, color, 0);
-      if (y % 8 === 0) b.fillRing(78 - r, y, -56 - r, 78 + r, y, -56 + r, color, { jitter: 0 });
+    // Deck elevations and overall height are in metres above the tower plaza.
+    b.w.beginDetail('tower',78,3,-56);
+    const levels=MW.towerLevels || [[0,39],[150,8],[250,3.5],[293,1]];
+    for(let j=1;j<levels.length;j++){
+      const [y0,r0]=levels[j-1], [y1,r1]=levels[j];
+      for(let y=y0;y<y1;y++){
+        const r=Math.round(MW.lerp(r0,r1,(y-y0)/(y1-y0)));
+        for(const u of [-1,1])for(const v of [-1,1]) b.set(78+u*r,y+3,-56+v*r,0xdb532a,0);
+      }
     }
-    b.fill(68, 43, -66, 88, 44, -46, 0xddddd0, { jitter: 0 });
-    b.fillRing(68, 45, -66, 88, 47, -46, 0x91bdc5, { type: MW.BLOCK_TYPES.GLASS, jitter: 0 });
-    b.fill(68, 48, -66, 88, 48, -46, 0xd87b65, { jitter: 0 });
-    b.fill(78, 84, -56, 78, 94, -56, 0xe1e4d5, { jitter: 0 });
-    b.set(78, 95, -56, 0xffa98a, MW.BLOCK_TYPES.GLOW);
+    for(const [y,r] of [[150,17],[250,8]]){
+      b.fill(78-r,y-2,-56-r,78+r,y+6,-56+r,0x9fc1cd,{jitter:0});
+    }
+    b.fill(78,296,-56,78,335,-56,0xefefe7,{jitter:0});
+    b.w.endDetail();
     for (const [x, z, h] of [[-102, -110, 52], [-56, -105, 32], [127, -125, 60], [-100, 62, 40], [104, 97, 32]]) {
       b.modern(x, z, 28, 28, 3, h, { wall: 0x788c9a, glass: 0x7da8c2, roof: 0x647d8a, name: '湾岸街区', rooms: false, desk: false });
       b.fill(x - 8, 8, z + 15, x + 8, 10, z + 15, z < 0 ? 0xa4d9e4 : 0xe6a1a8, { type: MW.BLOCK_TYPES.GLOW, jitter: 0 });
@@ -1518,7 +1549,7 @@
     // Pier joins the eastern arterial; berth is over the continuous bay.
     b.fill(914, 2, -5, 1032, 2, 5, 0xb3b2a0, { jitter: 0.01 });
     for (let x = 920; x <= 1030; x += 22) b.fill(x, -12, -4, x + 1, 1, -3, 0x6e7470, { jitter: 0 });
-    result.labels.push({ text: '湾岸高塔 · 风格化地标', x: 78, y: 104, z: -56, color: 0xf8c0a6, width: 19 });
+    result.labels.push({ text: '东京塔 · 333 m', x: 78, y: 342, z: -56, color: 0xf8c0a6, width: 19 });
     result.destinations.push({ name: '高塔广场', x: 52, z: -36 }, { name: '海湾码头', x: 1018, z: 0 });
     result.vehicles.push({ type: 'boat', x: 1048, z: 48, name: '海湾巡逻艇' });
     result.advanced.carrier = [1470, 330];
@@ -1578,6 +1609,7 @@
       if (!def.terrain && def.id !== 'taiwan' && def.id !== 'japan') meta.groundSize = def.id === 'zh1z' ? 68 : 70;
       if (def.id === 'taiwan') meta.waterLevel = 4;
       if (def.id === 'japan') meta.waterLevel = 1;
+      if (def.id === 'tokyo') meta.maxY = 384;
       const world = new MW.VoxelWorld(meta);
       world.beginGeneration();
       const b = new Builder(world, def.seed || 1234);
@@ -1585,6 +1617,8 @@
       const result = gen(b, meta) || {};
       makerGarden(b, meta, result);
       Object.assign(meta, result);
+      meta.interiors = b.interiors;
+      meta.districtVersion = 1;
       meta.doors = b.doors;
       meta.elevators = b.elevators;
       meta.stairways = b.stairways;

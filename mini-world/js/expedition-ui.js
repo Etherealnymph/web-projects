@@ -12,11 +12,16 @@
   UI.renderDestinations=function () {
     this.mapPan={x:0,y:0}; this.mapZoom=1; this.mapRaster=null;
     const host=this.$('atlas-destinations'); if(!host)return; host.replaceChildren();
+    const map=this.$('world-map-canvas'), earth=this.g.world?.meta.id==='earth';
+    if(map){
+      map.classList.toggle('global-map',earth);
+      map.width=earth?1080:900; map.height=earth?720:900;
+    }
     for(const destination of this.g.world?.meta.destinations || []) {
       const b=document.createElement('button'); b.className='btn ghost'; b.textContent=(this.g.journal?.visited.has(this.g.world.meta.discoveries?.find(p=>p.name===destination.name)?.id)?'✓ ':'')+destination.name; b.title=destination.description||'前往此地区';
       b.addEventListener('click',()=>this.g.travelTo(destination)); host.appendChild(b);
     }
-    const note=document.createElement('small'); note.textContent=this.g.world?.meta.terrain ? `探索手册 ${this.g.journal?.visited.size||0}/${this.g.world.meta.discoveries?.length||0} · 步行到访地点可获得探索奖励 · 点击地点快速旅行` : '点击“定位我”查看周边'; host.appendChild(note);
+    const note=document.createElement('small'); note.textContent=this.g.world?.meta.discoveries?.length ? `探索手册 ${this.g.journal?.visited.size||0}/${this.g.world.meta.discoveries?.length||0} · 步行到访或走进店内获得奖励 · 点击地点快速旅行` : '点击“定位我”查看周边'; host.appendChild(note);
   };
   UI.requestMapDraw=function () {
     if(this.mapFrame)return;
@@ -66,7 +71,7 @@
       const g=this.g;if(!g.world||!g.player)return;
       const bounds=g.world.meta.mapBounds||g.world.meta.travelBounds||g.world.meta.bounds||74;
       this.mapZoom=MW.clamp(bounds/(g.world.meta.terrain?600:90),1,maxZoom());
-      const scale=(Math.min(canvas.width,canvas.height)-42)/(2*bounds+2)*this.mapZoom;
+      const scale=(canvas.width-42)/(2*bounds+2)*this.mapZoom;
       this.mapPan={x:-g.player.pos.x*scale,y:-g.player.pos.z*scale};this.requestMapDraw();
     });
   };
@@ -75,7 +80,7 @@
     const ctx=canvas.getContext('2d'),W=canvas.width,H=canvas.height,w=g.world;
     const bounds=w.meta.mapBounds||w.meta.travelBounds||w.meta.bounds||74;
     this.mapZoom=this.mapZoom||1;this.mapPan=this.mapPan||{x:0,y:0};
-    const scale=(Math.min(W,H)-42)/(2*bounds+2)*this.mapZoom,cx=W/2+this.mapPan.x,cy=H/2+this.mapPan.y;
+    const scale=(W-42)/(2*bounds+2)*this.mapZoom,cx=W/2+this.mapPan.x,cy=H/2+this.mapPan.y;
     const key=[w.meta.id,w.blockCount,w.revision||0,scale,cx,cy].join(':');
     if(!this.mapRaster||this.mapRaster.world!==w||this.mapRaster.key!==key) {
       const raster=document.createElement('canvas');raster.width=raster.height=192;
@@ -90,15 +95,45 @@
       rc.putImageData(img,0,0);this.mapRaster={world:w,key,canvas:raster};
     }
     ctx.clearRect(0,0,W,H);ctx.imageSmoothingEnabled=true;ctx.drawImage(this.mapRaster.canvas,0,0,W,H);
+    // Blue Marble is a global equirectangular mosaic. Switch to local cartography
+    // before the satellite imagery would be enlarged beyond its native scale.
+    const satellite = w.meta.id==='earth' && this.mapZoom<3;
+    if(satellite && !this.blueMarble) {
+      this.blueMarble=new Image();
+      this.blueMarble.onload=()=>{ if (this.g.panelOpen==='map') this.requestMapDraw(); };
+      this.blueMarble.src='assets/blue-marble-2048.png';
+    }
+    if(satellite && this.blueMarble.naturalWidth) {
+      const r=Math.PI*MW.Geography.radius*scale;
+      ctx.drawImage(this.blueMarble,cx-r,cy-r/2,2*r,r);
+      ctx.fillStyle='#091f34';ctx.fillRect(14,H-46,335,31);
+      ctx.fillStyle='#b7d5e7';ctx.font='13px sans-serif';
+      ctx.fillText('Blue Marble  ·  Reto Stöckli / NASA GSFC',25,H-26);
+    }
+    if(w.meta.terrain?.elevation==='mapzen-128'){
+      ctx.fillStyle='#091f34';ctx.fillRect(14,H-46,354,31);
+      ctx.fillStyle='#b7d5e7';ctx.font='13px sans-serif';
+      ctx.fillText('区域高程  ·  Mapzen / USGS / NOAA    128 m 采样',25,H-26);
+    }
     const point=(x,z)=>[cx+x*scale,cy+z*scale];
     const dot=(x,z,color,r)=>{const [sx,sy]=point(x,z);ctx.fillStyle=color;ctx.beginPath();ctx.arc(sx,sy,r,0,Math.PI*2);ctx.fill();};
     for(const zone of g.zones){const [x,z]=point(zone.def.x,zone.def.z),r=Math.max(5,zone.def.r*scale);ctx.strokeStyle=zone.captured?'#67d391':'#ffd193';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(x,z,r,0,Math.PI*2);ctx.stroke();}
     for(const v of g.vehicles)if(!v.dead)dot(v.pos.x,v.pos.z,'#ffe2a1',3);
     for(const s of g.ships)if(!s.dead)dot(s.pos.x,s.pos.z,'#ff695d',4);
     for(const u of g.advanced?.units||[])if(!u.dead)dot(u.pos.x,u.pos.z,u.team==='enemy'?'#ff695d':'#67e1da',3);
+    const labels=[];
     for(const destination of w.meta.destinations||[]) {
       const [x,y]=point(destination.x,destination.z);if(x<10||x>W-10||y<15||y>H-10)continue;
-      dot(destination.x,destination.z,'#f3e6bf',3);ctx.font='13px sans-serif';ctx.lineWidth=3;ctx.strokeStyle='#10242e';ctx.strokeText(destination.name,x+7,y-6);ctx.fillStyle='#fff4da';ctx.fillText(destination.name,x+7,y-6);
+      if(satellite&&!destination.id)continue;
+      const label=satellite?String(destination.name).replace('附近',''):destination.name;
+      dot(destination.x,destination.z,destination.market?'#ffe069':'#f3e6bf',4);
+      ctx.font='bold 16px sans-serif';
+      const width=ctx.measureText(label).width;
+      const left=x+width+12>W?x-width-7:x+7;
+      const top=[y-9,y+22,y-31].find(t=>t>17&&t<H-6&&!labels.some(l=>Math.abs(l.top-t)<21&&l.left<left+width+4&&l.right>left-4));
+      if(top==null)continue;
+      labels.push({left,top,right:left+width});
+      ctx.lineWidth=4;ctx.strokeStyle='#10242e';ctx.strokeText(label,left,top);ctx.fillStyle='#fff4da';ctx.fillText(label,left,top);
     }
     const [px,pz]=point(g.player.pos.x,g.player.pos.z);
     ctx.save();ctx.translate(px,pz);ctx.rotate(-g.player.yaw);ctx.beginPath();ctx.moveTo(0,-9);ctx.lineTo(6,7);ctx.lineTo(0,4);ctx.lineTo(-6,7);ctx.closePath();ctx.fillStyle='#fff';ctx.fill();ctx.strokeStyle='#103344';ctx.lineWidth=2;ctx.stroke();ctx.restore();
