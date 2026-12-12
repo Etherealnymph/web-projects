@@ -1,0 +1,277 @@
+// Shared navigation, dialogs and cards. No network requests, also works on file://.
+(() => {
+  "use strict";
+  const page = document.body.dataset.portal;
+  const prefix = document.body.dataset.root || "";
+  const home = page === "home";
+  const $ = id => document.getElementById(id);
+  function entryURL(entry) {
+    const key = entry.href;
+    if (/^(?:[a-z]+:|\/)/i.test(key)) return key;
+    const file = location.protocol === "file:" && key.endsWith("/");
+    return prefix + key + (file ? "index.html" : "");
+  }
+  function element(tag, cls, label) {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (label) node.textContent = label;
+    return node;
+  }
+  function icon(id) {
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns,"svg");
+    svg.setAttribute("class", "ico " + id);
+    svg.setAttribute("aria-hidden","true");
+    const use = document.createElementNS(ns,"use");
+    use.setAttribute("href", "#i-" + id);
+    svg.append(use);
+    return svg;
+  }
+  function linkFor(entry, label, cls) {
+    const a = element("a", cls, label);
+    a.href = entryURL(entry);
+    if (entry.target === "_blank") {
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.append(icon("open"));
+    }
+    return a;
+  }
+  function buildCard({card, section, key}) {
+    const node = element("article", "card");
+    node.dataset.key = key;
+    node.dataset.tag = card.tag;
+    node.dataset.section = section.id;
+    const meta = element("div", "tile-meta", card.tag);
+    meta.prepend(icon(section.id));
+    const pin = element("button", "pin-btn");
+    pin.type = "button";
+    pin.setAttribute("aria-label", "收藏" + card.title);
+    pin.title = "收藏或取消收藏";
+    pin.append(icon("save"));
+    const title = element("h3");
+    title.append(linkFor(card.entries[0], card.title, "entry"));
+    node.append(meta, title, element("p", "", card.desc), pin);
+    for (const more of card.entries.slice(1)) node.append(linkFor(more, more.label, "alt-entry"));
+    return node;
+  }
+
+  const header = `<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.8 14A9.2 9.2 0 0 1 10 3.2 9.1 9.1 0 1 0 20.8 14Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5m0-15.6-1.5 1.5M5.7 18.3l-1.5 1.5"/></symbol>
+  <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-13 8l-5 1 1.2-5A9 9 0 1 1 21 12Z"/><path d="M8 12h.1m3.9 0h.1m3.9 0h.1" stroke-width="2.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-open" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4-7 4Z"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6m3-3v6l4 2"/></symbol>
+  <symbol id="i-all" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="i-featured" viewBox="0 0 24 24"><path d="m12 2 3.1 6.4 7 .9-5.1 5 1.3 7-6.3-3.4-6.3 3.4 1.3-7-5.1-5 7-.9Z"/></symbol>
+  <symbol id="i-workbench" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></symbol>
+  <symbol id="i-personal-projects" viewBox="0 0 24 24"><path d="M4 4h9M4 9h5m-5 5h3m-3 6h15m1-16-2-2-8 9-1 4 4-1 8-9Z"/></symbol>
+  <symbol id="i-learning-quiz" viewBox="0 0 24 24"><path d="m1 9 11-6 11 6-11 6ZM5 12v5q7 6 14 0v-5m3-2v7"/></symbol>
+  <symbol id="i-checkin" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M9 15l2 2 4-4"/></symbol>
+  <symbol id="i-forum" viewBox="0 0 24 24"><path d="M3 3h14v12H8l-5 4ZM17 9h4v13l-5-4h-5M7 7h6m-6 4h3"/></symbol>
+  <symbol id="i-projects" viewBox="0 0 24 24"><path d="M9 3h6m-5 0v7L3.8 19A1.3 1.3 0 0 0 5 21h14q2 0 1-2l-6-9V3m-7 12h10"/></symbol>
+  <symbol id="i-games" viewBox="0 0 24 24"><path d="M8 5h8q4 0 5 6l1 6q0 4-4 1l-3-3H9l-3 3q-4 3-4-1l1-6q1-6 5-6Z"/><path d="M6 10.5h4M8 8.5v4m7-1h.1M18 9h.1" stroke-width="2"/></symbol>
+  <symbol id="i-books" viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 2 4v15q6 0 10 2 4-2 10-2V4q-6 0-10 2Zm0 0v15"/></symbol>
+  <symbol id="i-ai" viewBox="0 0 24 24"><path d="M10 4q0 9 9 9-9 0-9 9 0-9-9-9 9 0 9-9Zm9-2v6m-3-3h6"/></symbol>
+  <symbol id="i-eda" viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></symbol>
+  <symbol id="i-modules" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 20V12m9-5-9 5-9-5m4.5-2.5 9 5"/></symbol>
+  <symbol id="i-waves" viewBox="0 0 36 20"><path d="M1 7Q6 2 12 7t11 0T35 7M1 14q5-5 11 0t11 0t12 0" stroke-width="2.4"/></symbol>
+</svg>
+<a class="skip" href="#projects">跳到项目目录</a>
+<header class="mast">
+  <div class="wrap mast-inner">
+    <a class="identity" href="#top" aria-label="观澜首页"><img src="assets/portal/guanlan.svg" width="39" height="39" alt="">观澜</a>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <a href="#top">首页</a>
+      <details class="directory-menu">
+        <summary>主题分区 <svg class="ico chevron" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+        <div class="directory-links">
+          <a class="whole" href="#projects"><svg class="ico all" aria-hidden="true"><use href="#i-all"/></svg> 全部项目 <svg class="ico arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </details>
+      <a href="games.html">游戏分区</a>
+      <a href="courses/index.html">课程中心</a>
+      <a href="#desk">我的空间</a>
+    </nav>
+    <div class="utilities">
+      <button type="button" id="paletteButton" aria-label="搜索全部项目" aria-haspopup="dialog"><svg class="ico search" aria-hidden="true"><use href="#i-search"/></svg> <span>搜索项目、课程、工具</span><kbd>Ctrl K</kbd></button>
+      <button type="button" class="round" id="themeToggle" aria-label="切换明暗主题" title="切换明暗主题"><svg class="ico moon" aria-hidden="true"><use href="#i-moon"/></svg> <svg class="ico sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
+      <button type="button" class="round" id="messageFab" aria-label="给我留言" title="给我留言"><svg class="ico message" aria-hidden="true"><use href="#i-message"/></svg></button>
+      <button type="button" class="round" id="openNav" aria-controls="mainNav" aria-expanded="false" aria-label="展开导航"><svg class="ico menu" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>`;
+  const footer = `<footer>
+  <div class="wrap bottom">
+    <a class="identity" href="#top"><img src="assets/portal/guanlan.svg" width="32" height="32" alt="">观澜</a>
+    <span>实验与造物</span>
+    <a href="search.html">全站搜索</a>
+    <button type="button" id="footerMessage">留言反馈</button>
+    <a href="#top">回到顶部 <svg class="ico arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="messageModal" role="dialog" aria-modal="true" aria-labelledby="msgTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <h2 id="msgTitle">留言</h2>
+        <div class="sub">写下你的想法、问题或合作意向，提交后将自动推送至我的邮箱。</div>
+      </div>
+      <button class="modal-close" id="messageClose" aria-label="关闭">×</button>
+    </div>
+    <div class="modal-body">
+      <form id="messageForm" novalidate>
+        <div class="form-row">
+          <div class="form-field">
+            <label>称呼<span class="req">*</span></label>
+            <input type="text" name="name" required maxlength="40" placeholder="如何称呼你">
+          </div>
+          <div class="form-field">
+            <label>邮箱</label>
+            <input type="email" name="email" maxlength="80" placeholder="可选，方便回复你">
+          </div>
+        </div>
+        <div class="form-field">
+          <label>留言内容<span class="req">*</span></label>
+          <textarea name="message" required minlength="5" maxlength="2000" placeholder="写下你想说的…"></textarea>
+        </div>
+        <p class="form-meta">提交即同意将你的称呼、邮箱与留言内容通过 Formsubmit.co 加密发送至站点所有者邮箱。我们不会存储或公开你的信息。</p>
+        <button type="submit" class="btn-submit" id="messageSubmit"><span class="btn-label">发送留言</span></button>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal-overlay modal-palette-wrap" id="paletteModal" aria-label="快速搜索" role="dialog" aria-modal="true">
+  <div class="modal modal-palette">
+    <div class="palette-input-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="text" id="paletteSearch" class="palette-input" aria-label="搜索项目" placeholder="搜索项目、课程、工具…" autocomplete="off">
+    </div>
+    <div class="palette-list" id="paletteList"></div>
+    <div class="palette-foot">
+      <span><kbd>↑</kbd> <kbd>↓</kbd> 选择 · <kbd>↵</kbd> 打开</span>
+      <a href="search.html">全站搜索 →</a><button id="exitSearch" type="button">关闭 <kbd>Esc</kbd></button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><span class="toast-dot"></span><span class="toast-text"></span></div>`;
+
+  const before = document.createElement("template");
+  before.innerHTML = header;
+  const after = document.createElement("template");
+  after.innerHTML = footer;
+  const links = before.content.querySelector(".directory-links");
+  for (const group of window.PORTAL_DATA || []) {
+    const link = element("a", "", group.title);
+    link.href = group.id + ".html";
+    link.prepend(icon(group.id));
+    if (page === group.id) link.setAttribute("aria-current","page");
+    links.insertBefore(link,links.lastElementChild);
+  }
+  for (const part of [before.content, after.content]) {
+    for (const image of part.querySelectorAll("img")) image.src = prefix + image.getAttribute("src");
+    for (const link of part.querySelectorAll("a[href]")) {
+      const href = link.getAttribute("href");
+      if (!home && link.classList.contains("skip")) {
+        link.href = "#content";
+        link.textContent = "跳到正文";
+      } else if (href === "#top") {
+        if (!home && link.closest(".mast, .identity")) link.href = prefix + "index.html";
+      } else if (href.startsWith("#")) {
+        if (!home) link.href = prefix + "index.html" + href;
+      } else {
+        link.href = prefix + href;
+      }
+    }
+  }
+  document.getElementById("portalStart").replaceWith(before.content);
+  document.getElementById("portalEnd").replaceWith(after.content);
+  const primary = $("mainNav").querySelectorAll(":scope > a");
+  if (home) primary[0].setAttribute("aria-current","page");
+  else if (page === "games") primary[1].setAttribute("aria-current","page");
+  else if (page === "courses") primary[2].setAttribute("aria-current","page");
+  else if (page !== "search") $("mainNav").querySelector("summary").classList.add("current");
+
+  const source = window.PORTAL_DATA || [];
+  const norm = value => value.normalize("NFKC").toLowerCase().trim();
+  const all = new Map();
+  const groups = new Map();
+  for (const section of source) {
+    const items = [];
+    for (const card of section.cards) {
+      const key = card.entries[0].href;
+      const terms = norm([section.title, card.title, card.search, card.desc, card.tag, key].join(" "));
+      const item = {key, card, section, terms};
+      items.push(item);
+      const existing = all.get(key);
+      if (existing) existing.terms += " " + terms;
+      else all.set(key, {...item});
+    }
+    groups.set(section.id, {title:section.title, items});
+  }
+  window.PortalUI = {element, icon, buildCard, entryURL, norm, groups, all};
+  const nav = $("mainNav");
+  const menu = nav.querySelector("details");
+  const toggle = $("openNav");
+  const mobile = matchMedia("(max-width:860px)");
+  const closeNav = () => {
+    nav.classList.remove("is-open");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "展开导航");
+    menu.open = false;
+  };
+  toggle.addEventListener("click", () => {
+    if (nav.classList.contains("is-open")) return closeNav();
+    nav.classList.add("is-open");
+    toggle.setAttribute("aria-expanded", "true");
+    toggle.setAttribute("aria-label", "收起导航");
+  });
+  mobile.addEventListener("change", closeNav);
+  document.addEventListener("click", event => {
+    if (toggle.contains(event.target)) return;
+    if (!nav.contains(event.target) || event.target.closest("a")) closeNav();
+  });
+  document.addEventListener("focusin", event => {
+    if (!nav.contains(event.target) && event.target !== toggle) closeNav();
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key !== "Escape") return;
+    if (menu.open) {
+      menu.open = false;
+      menu.querySelector("summary").focus();
+    } else if (nav.classList.contains("is-open")) {
+      closeNav();
+      toggle.focus();
+    }
+  });
+  $("footerMessage").addEventListener("click", () => $("messageFab").click());
+  if (/Mac|iPhone|iPad/.test(navigator.platform)) $("paletteButton").querySelector("kbd").textContent = "⌘ K";
+
+  // Keep focus inside an open dialog, including when opened from Ctrl + K.
+  let previous;
+  const overlays = document.querySelectorAll(".modal-overlay");
+  const dialogObserver = new MutationObserver(() => {
+    const dialog = document.querySelector(".modal-overlay.open");
+    if (dialog && !previous) {
+      previous = document.activeElement;
+      closeNav();
+    }
+    for (const el of document.querySelectorAll(".mast, main, footer")) el.inert = Boolean(dialog);
+    if (!dialog && previous) {
+      previous.focus({preventScroll:true});
+      previous = null;
+    }
+  });
+  for (const el of overlays) dialogObserver.observe(el, {attributes:true, attributeFilter:["class"]});
+
+})();

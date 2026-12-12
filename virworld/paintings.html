@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#182d28">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./paintings.css">
+<title>画卷之门 · Virworld</title>
+</head>
+<body>
+<main id="viewport" aria-label="三维画卷场景" tabindex="0"></main>
+<div id="frame">
+  <header class="top">
+    <div class="brand"><span class="mark" aria-hidden="true">≋</span><span>VIRWORLD <small>画卷之门</small></span></div>
+    <nav aria-label="画境操作">
+      <a class="portal-link" href="./">返回澜港</a>
+      <button id="original" class="portal-link" title="逐段查看原卷 (O)">原卷</button><button id="time" title="切换光照 (T)">◐ <span>日光</span></button>
+      <button id="photo" title="保存画境明信片 (P)">▣ <span>明信片</span></button>
+      <button id="sound" type="button" aria-pressed="false" aria-label="开启环境声"><span class="audio-icon" aria-hidden="true">♩</span><span class="audio-label">声音</span></button>
+      <button id="help" title="操作说明 (?)">? <span>操作</span></button>
+    </nav>
+  </header>
+  <section class="place" id="intro">
+    <div class="eyebrow" id="medium"></div>
+    <h1 id="scrollTitle"></h1>
+    <p id="scrollText"></p>
+    <button id="start">入卷漫游 <kbd>Enter</kbd></button>
+    <button id="panorama" hidden>纵览全城</button>
+  </section>
+  <aside class="atlas" aria-label="画境地图">
+    <div class="atlas-head"><span id="mapTitle">画境地图</span><button id="mapToggle" aria-expanded="true" aria-controls="mapBody" aria-label="折叠或展开地图">−</button></div>
+    <div id="mapBody">
+      <canvas id="map" width="500" height="320" aria-label="画境地图"></canvas>
+      <div class="map-foot"><span id="district"></span><span id="alt"></span></div>
+      <button id="atlasOpen">查找地标 <kbd>F</kbd></button>
+      <div id="mapScale" hidden></div>
+      <a id="census" hidden target="_blank" rel="noopener noreferrer" title="查看故宫出版社统计口径"></a>
+    </div>
+  </aside>
+  <section class="journey" aria-label="画卷旅簿">
+    <div class="journey-label"><span>画卷旅簿</span><span id="stamps"></span></div>
+    <strong id="journalTitle"></strong>
+    <p id="journalText"></p>
+    <button class="quiet" id="nextSpot">标记下一处</button>
+  </section>
+  <div id="target" hidden></div>
+  <button id="action" hidden></button>
+  <div id="toast" role="status" hidden></div>
+  <footer class="bottom scroll-bottom">
+    <div class="modes" aria-label="漫游模式">
+      <button data-mode="orbit" aria-pressed="true">俯瞰</button>
+      <button data-mode="walk" aria-pressed="false">步行</button>
+      <button data-mode="fly" aria-pressed="false">飞行</button>
+      <button data-mode="boat" aria-pressed="false">泛舟</button>
+    </div>
+    <nav id="scrolls" class="scrolls" aria-label="选择画卷"></nav>
+    <div id="hint">拖动旋转 · 滚轮缩放</div>
+  </footer>
+  <div class="touch" id="touch" hidden>
+    <div class="dpad"><button data-key="KeyW" aria-label="前进">↑</button><button data-key="KeyA" aria-label="左移">←</button><button data-key="KeyS" aria-label="后退">↓</button><button data-key="KeyD" aria-label="右移">→</button></div>
+    <div class="elevation"><button data-key="Space" aria-label="上升">＋</button><button data-key="KeyQ" aria-label="下降">−</button></div>
+  </div>
+</div>
+<dialog id="landmarkDialog">
+  <div class="dialog-head"><h2>查找画境地标</h2><button data-close aria-label="关闭">×</button></div>
+  <section id="densityPanel" hidden>
+    <div><strong id="population"></strong><div id="districtHelp"></div></div>
+    <button id="densityToggle"></button>
+  </section>
+  <input id="search" type="search" placeholder="输入地标名称" aria-label="搜索地标">
+  <div id="landmarkList"></div>
+</dialog>
+<dialog id="helpDialog">
+  <div class="dialog-head"><h2>入卷操作</h2><button data-close aria-label="关闭">×</button></div>
+  <dl>
+    <dt>俯瞰</dt><dd>拖动旋转。滚轮或双指缩放。</dd>
+    <dt>步行与飞行</dt><dd>WASD 移动，拖动转向。V 起飞或落地；飞行时 Space 上升，Q 下降。</dd>
+    <dt>泛舟</dt><dd>抵达码头按 E 登船。W / S 控制前进或倒退，回到码头按 E 上岸。</dd>
+    <dt>收录印记</dt><dd>靠近地标按 E。F 查找与标记地标，T 切换光照，P 保存明信片，O 查看原卷，M 开关环境声。</dd>
+  </dl>
+</dialog>
+<dialog id="noteDialog" class="note-dialog" aria-labelledby="noteTitle">
+  <div class="dialog-head"><h2 id="noteTitle"></h2><button data-close aria-label="关闭题跋">×</button></div>
+  <div id="noteAuthor"></div>
+  <figure id="noteArt" hidden><img id="noteImage" alt=""><figcaption><a id="noteImageSource" target="_blank" rel="noopener noreferrer">手书图版来源</a></figcaption></figure>
+  <blockquote id="noteQuote"></blockquote>
+  <p id="noteContext"></p>
+  <footer><a id="noteSource" target="_blank" rel="noopener noreferrer">文献出处</a><button id="noteOriginal" hidden>查看题跋原迹</button></footer>
+</dialog>
+<dialog id="originalDialog" class="original-dialog" aria-labelledby="originalTitle">
+  <header class="original-header">
+    <div><div id="originalCredit"></div><h2 id="originalTitle"></h2></div>
+    <div class="original-tools">
+      <button id="artWhole" title="浏览完整画卷">全卷</button><button id="artFit" title="适合窗口高度">适合高度</button>
+      <button id="artMinus" aria-label="缩小">−</button><button id="artPlus" aria-label="放大">＋</button>
+      <button id="artClose" aria-label="关闭原卷">×</button>
+    </div>
+  </header>
+  <div id="artViewport" tabindex="0" aria-label="手卷，左右键平移，加减键缩放">
+    <div id="artStage"><div id="artSheet"></div></div>
+    <p id="artError" role="alert" hidden>图像未能载入，请确认项目的 art 目录完整。</p>
+  </div>
+  <footer class="original-footer">
+    <div id="artEditions" aria-label="选择卷段"></div>
+    <nav id="artSections" aria-label="跳转画面细节"></nav>
+    <label class="art-position">卷轴位置 <input id="artPosition" type="range" min="0" max="1000" value="0"></label>
+    <a id="artSource" target="_blank" rel="noopener noreferrer">图像来源</a>
+  </footer>
+</dialog>
+<div id="fatal" role="alert" hidden>画境无法启动。请通过本地启动器打开，并确认浏览器已启用 WebGL 2。</div>
+<script type="module">
+  import('./paintings.js').catch(error => { console.error(error); document.querySelector('#fatal').hidden=false; });
+</script>
+</body>
+</html>

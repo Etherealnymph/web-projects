@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#142221">
+<meta name="description" content="从海湾街区出发，越过澄江，在云台俯瞰原创虚拟城市澜港。">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+<title>澜港 · Virworld</title>
+</head>
+<body>
+<main id="viewport" aria-label="澜港三维场景" tabindex="0"></main>
+<div id="frame">
+<header class="top">
+  <div class="brand"><span class="mark" aria-hidden="true">≋</span><span>VIRWORLD <small>澜港漫游</small></span></div>
+  <nav aria-label="场景操作">
+    <a class="portal-link" href="./paintings.html">画卷之门</a><button id="time" title="切换时段 (T)">◐ <span>黄昏</span></button>
+    <button id="photo" title="保存当前画面 (P)">▣ <span>明信片</span></button>
+    <button id="help" title="操作说明 (?)">? <span>操作</span></button>
+  </nav>
+</header>
+<div class="place" id="intro">
+  <div class="eyebrow"><i></i> 澜港 / LANGANG</div>
+  <h1>沿江而行<span>。</span></h1>
+  <p>从海湾的街巷，穿过澄江，到云台看灯亮起。</p>
+  <button id="start">进入街区 <kbd>Enter</kbd></button>
+</div>
+<aside class="atlas" aria-label="城市地图">
+  <div class="atlas-head"><span>澜港地图</span><button id="mapToggle" aria-expanded="true" aria-controls="mapBody" aria-label="折叠或展开地图">−</button></div>
+  <div id="mapBody">
+    <canvas id="map" width="540" height="410" aria-label="澜港地图"></canvas>
+    <div class="map-foot"><span id="district">全城俯瞰</span><span id="alt">海拔 —</span></div>
+    <button id="atlasOpen">查找地标 <kbd>F</kbd></button>
+  </div>
+</aside>
+<section class="journey" aria-label="探索旅簿">
+  <div class="journey-label"><span>澜港旅簿</span><span id="stamps">0 / 4</span></div>
+  <strong id="questTitle">潮汐邮差</strong><p id="questText">前往海湾驿站领取潮汐观测记录。</p>
+  <button id="quest" class="quiet">标记驿站</button>
+</section>
+<div id="target" hidden></div>
+<div id="reticle" hidden></div>
+<button id="action" hidden></button>
+<div id="toast" role="status" hidden></div>
+<footer class="bottom">
+  <div class="modes" aria-label="漫游模式">
+    <button data-mode="orbit" class="active" aria-pressed="true">俯瞰</button>
+    <button data-mode="walk" aria-pressed="false">步行</button>
+    <button data-mode="fly" aria-pressed="false">飞行</button>
+    <button data-mode="drive" aria-pressed="false" title="靠近载具后上车 (E)">驾驶</button>
+  </div>
+  <div id="hint">拖动旋转 <b>·</b> 滚轮缩放</div>
+</footer>
+<div class="touch" id="touch" hidden>
+  <div class="dpad"><button data-key="KeyW" aria-label="前进">↑</button><button data-key="KeyA" aria-label="左移">←</button><button data-key="KeyS" aria-label="后退">↓</button><button data-key="KeyD" aria-label="右移">→</button></div>
+  <div class="elevation"><button data-key="Space" aria-label="上升或制动">＋</button><button data-key="KeyQ" aria-label="下降">−</button></div>
+</div>
+</div>
+<dialog id="landmarkDialog">
+  <div class="dialog-head"><h2>查找地标</h2><button data-close aria-label="关闭">×</button></div>
+  <input id="search" type="search" placeholder="输入地标或街区" aria-label="搜索地标">
+  <div id="landmarkList"></div>
+</dialog>
+<dialog id="helpDialog">
+  <div class="dialog-head"><h2>漫游操作</h2><button data-close aria-label="关闭">×</button></div>
+  <dl>
+    <dt>俯瞰</dt><dd>拖动旋转，滚轮或双指缩放。地图地标可标记、俯瞰。</dd>
+    <dt>步行</dt><dd>WASD 移动，拖动转向。Shift 奔跑，Space 跳跃，C 切换第一人称。</dd>
+    <dt>驾驶</dt><dd>靠近载具按 E 上车。W / S 加速与倒车，A / D 转向，Space 制动。停稳后按 E 下车。</dd>
+    <dt>飞行</dt><dd>V 起飞或切换到步行，WASD 移动，Space 上升，Q 下降，Shift 加速。</dd>
+    <dt>探索</dt><dd>F 查找地标，E 互动，T 切换时段，L 开关江岸灯光秀，P 保存明信片，H 隐藏界面。</dd>
+  </dl>
+</dialog>
+<div id="fatal" role="alert" hidden>场景无法启动。请通过本地启动器打开，并确认浏览器已启用 WebGL 2。</div>
+<script type="module">
+  import('./main.js').catch(error => { console.error(error); document.querySelector('#fatal').hidden = false; });
+</script>
+</body>
+</html>
+

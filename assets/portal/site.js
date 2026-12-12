@@ -1,45 +1,15 @@
 /* ============ Shared portal behavior: nav, theme, palette, message, search ============ */
 (function(){
-  const catalogUrl = new URL("catalog.js", document.currentScript.src).href;
   const RECIPIENT_EMAIL = "2115487769@qq.com";
-  let allCards;
-  let catalogRequest;
-
-  function loadCatalog() {
-    if (!catalogRequest) {
-      catalogRequest = new Promise((resolve, reject) => {
-        const script = document.createElement("script");
-        script.src = catalogUrl;
-        const fail = () => {
-          script.remove();
-          reject(new Error("Could not load portal catalog"));
-        };
-        script.onload = () => {
-          if (Array.isArray(window.PORTAL_DATA)) resolve(window.PORTAL_DATA);
-          else fail();
-        };
-        script.onerror = fail;
-        document.head.appendChild(script);
-      }).then(sections => {
-        allCards = sections.flatMap(section => (section.cards || []).map(card => ({
-          ...card,
-          section: section.id,
-          sectionTitle: section.title,
-          paletteText: (card.search + " " + card.title).toLowerCase(),
-          searchText: (card.search + " " + card.title + " " + card.desc + " " + card.tag).toLowerCase(),
-        })));
-        return allCards;
-      }).catch(error => {
-        catalogRequest = undefined;
-        throw error;
-      });
-    }
-    return catalogRequest;
-  }
+  const {all, entryURL, norm} = window.PortalUI;
+  const allCards = Array.from(all.values(), ({card, section, terms}) => ({
+    ...card, section:section.id, sectionTitle:section.title, paletteText:terms
+  }));
 
   /* ============ THEME ============ */
   (function(){
-    const saved = localStorage.getItem("portal:theme");
+    let saved;
+    try { saved = localStorage.getItem("portal:theme"); } catch {}
     const sysDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
     const theme = saved || (sysDark ? "dark" : "light");
     document.documentElement.setAttribute("data-theme", theme);
@@ -50,33 +20,7 @@
       const cur = document.documentElement.getAttribute("data-theme");
       const next = cur === "dark" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", next);
-      localStorage.setItem("portal:theme", next);
-    });
-  }
-
-  /* ============ MOBILE DRAWER ============ */
-  const navToggle = document.getElementById("navToggle");
-  const mobileDrawer = document.getElementById("mobileDrawer");
-  const mobileOverlay = document.getElementById("mobileOverlay");
-  function openDrawer() {
-    mobileDrawer && mobileDrawer.classList.add("open");
-    mobileOverlay && mobileOverlay.classList.add("open");
-  }
-  function closeDrawer() {
-    mobileDrawer && mobileDrawer.classList.remove("open");
-    mobileOverlay && mobileOverlay.classList.remove("open");
-  }
-  if (navToggle) navToggle.addEventListener("click", openDrawer);
-  if (mobileOverlay) mobileOverlay.addEventListener("click", closeDrawer);
-
-  /* ============ NAV SEARCH → search.html ============ */
-  const navSearch = document.getElementById("navSearch");
-  if (navSearch) {
-    navSearch.addEventListener("keydown", e => {
-      if (e.key === "Enter") {
-        const q = navSearch.value.trim();
-        if (q) location.href = "search.html?q=" + encodeURIComponent(q);
-      }
+      try { localStorage.setItem("portal:theme", next); } catch {}
     });
   }
 
@@ -94,18 +38,12 @@
   let favorites = readEntryList(FAV_KEY);
   let recents = readEntryList(RECENT_KEY);
 
-  function cardKey(card) {
-    const e = card.entries && card.entries[0];
-    return e ? e.href : card.title;
-  }
-  function findCardByKey(key) {
-    return allCards.find(c => cardKey(c) === key);
-  }
   function syncPinState() {
     document.querySelectorAll(".card").forEach(el => {
       const key = el.dataset.key;
       if (!key) return;
       el.dataset.pinned = favorites.includes(key) ? "true" : "false";
+      el.querySelector(".pin-btn")?.setAttribute("aria-pressed", el.dataset.pinned);
     });
   }
   function escapeHtml(s) {
@@ -126,25 +64,26 @@
         favorites.unshift(key);
         showToast("已加入收藏", "success");
       }
-      localStorage.setItem(FAV_KEY, JSON.stringify(favorites));
+      try { localStorage.setItem(FAV_KEY, JSON.stringify(favorites)); }
+      catch { showToast("浏览器禁止存储，收藏仅在当前页面有效", "error"); }
       syncPinState();
       renderShelves();
     }
   });
 
-  // Track entry clicks for "recent" - delegated
-  document.addEventListener("click", e => {
-    const entry = e.target.closest(".entry");
-    if (!entry) return;
-    const card = entry.closest(".card");
-    if (!card) return;
-    const key = card.dataset.key;
+  function rememberEntry(key) {
     if (!key) return;
     recents = [key, ...recents.filter(x => x !== key)].slice(0, 8);
-    localStorage.setItem(RECENT_KEY, JSON.stringify(recents));
+    try { localStorage.setItem(RECENT_KEY, JSON.stringify(recents)); } catch {}
+    renderShelves();
+  }
+  document.addEventListener("click", e => {
+    const entry = e.target.closest(".entry");
+    if (entry) rememberEntry(entry.closest(".card")?.dataset.key);
   });
 
   syncPinState();
+  document.addEventListener("portal:cards-rendered", syncPinState);
 
   /* ============ ⌘K COMMAND PALETTE ============ */
   const paletteModal = document.getElementById("paletteModal");
@@ -157,26 +96,15 @@
     if (!paletteModal) return;
     paletteModal.classList.add("open");
     paletteSearch.value = "";
-    if (allCards) {
-      renderPalette("");
-    } else {
-      paletteList.textContent = "正在加载项目目录…";
-      loadCatalog().then(() => {
-        if (paletteModal.classList.contains("open")) renderPalette(paletteSearch.value);
-      }).catch(() => {
-        paletteList.textContent = "项目目录加载失败，请重新打开搜索。";
-      });
-    }
+    renderPalette("");
     setTimeout(() => paletteSearch && paletteSearch.focus(), 30);
   }
   function closePalette() {
     paletteModal && paletteModal.classList.remove("open");
   }
   function renderPalette(query) {
-    if (!allCards) return;
-    const q = query.trim().toLowerCase();
-    const list = q ? allCards.filter(c => c.paletteText.includes(q)) : allCards;
-    paletteItems = list.slice(0, 30);
+    const terms = norm(query).split(/\s+/).filter(Boolean);
+    paletteItems = allCards.filter(c => terms.every(s => c.paletteText.includes(s))).slice(0,30);
     paletteActiveIdx = 0;
     if (paletteItems.length === 0) {
       paletteList.innerHTML = '<div class="palette-empty">没有匹配的入口</div>';
@@ -212,12 +140,14 @@
     // Navigate. If external, open in new tab. Else if local, navigate within site.
     const e = c.entries && c.entries[0];
     if (!e) return;
+    rememberEntry(e.href);
     if (e.target === "_blank") window.open(e.href, "_blank", "noopener,noreferrer");
-    else location.href = e.href;
+    else location.href = entryURL(e);
   }
   if (paletteSearch) {
     paletteSearch.addEventListener("input", () => renderPalette(paletteSearch.value));
     paletteSearch.addEventListener("keydown", e => {
+      if (e.isComposing) return;
       if (e.key === "ArrowDown") { e.preventDefault(); setPaletteActive(Math.min(paletteActiveIdx + 1, paletteItems.length - 1)); }
       else if (e.key === "ArrowUp") { e.preventDefault(); setPaletteActive(Math.max(paletteActiveIdx - 1, 0)); }
       else if (e.key === "Enter") { e.preventDefault(); activatePaletteItem(paletteActiveIdx); }
@@ -226,10 +156,13 @@
   }
   const paletteBtn = document.getElementById("paletteButton");
   if (paletteBtn) paletteBtn.addEventListener("click", openPalette);
+  document.getElementById("exitSearch")?.addEventListener("click", closePalette);
+  paletteModal?.addEventListener("click", e => { if (e.target === paletteModal) closePalette(); });
 
   document.addEventListener("keydown", e => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
       e.preventDefault();
+      if (msgModal?.classList.contains("open")) return;
       if (paletteModal && paletteModal.classList.contains("open")) closePalette();
       else openPalette();
     }
@@ -326,29 +259,19 @@
   function renderShelf(el, keys, emptyMessage) {
     if (!el) return;
     const links = keys.map(key => {
-      const card = findCardByKey(key);
+      const card = all.get(key)?.card;
       const entry = card?.entries?.[0];
       if (!entry) return "";
       const target = entry.target === "_blank" ? ' target="_blank" rel="noopener noreferrer"' : "";
-      return `<a class="chip" href="${escapeHtml(entry.href)}"${target}><span class="chip-icon">${escapeHtml(card.icon || "•")}</span>${escapeHtml(card.title)}</a>`;
+      return `<a class="chip" href="${escapeHtml(entryURL(entry))}"${target}><span class="chip-icon">${escapeHtml(card.icon || "•")}</span>${escapeHtml(card.title)}</a>`;
     }).join("");
     el.innerHTML = links || `<span class="shelf-empty">${emptyMessage}</span>`;
   }
 
-  async function renderShelves() {
+  function renderShelves() {
     if (!favoriteShelf && !recentShelf) return;
-    if (!allCards && (favorites.length || recents.length)) {
-      try {
-        await loadCatalog();
-      } catch {
-        const loadError = "项目目录加载失败，请刷新页面。";
-        if (favorites.length) renderShelf(favoriteShelf, [], loadError);
-        if (recents.length) renderShelf(recentShelf, [], loadError);
-        return;
-      }
-    }
-    renderShelf(favoriteShelf, favorites, "悬停卡片点 ★ 收藏");
-    renderShelf(recentShelf, recents, "点开任意入口后将出现在这里");
+    renderShelf(favoriteShelf, favorites, favoriteShelf?.dataset.empty || "悬停卡片点 ★ 收藏");
+    renderShelf(recentShelf, recents, recentShelf?.dataset.empty || "点开任意入口后将出现在这里");
   }
 
   renderShelves();
@@ -359,69 +282,8 @@
     renderShelves();
   }
   window.addEventListener("course-progress", restoreShelves);
+  window.addEventListener("pageshow", event => { if (event.persisted) restoreShelves(); });
   window.addEventListener("storage", event => {
     if (event.key === FAV_KEY || event.key === RECENT_KEY || event.key === null) restoreShelves();
-  });
-
-  const input = document.getElementById("searchInput");
-  if (!input) return;
-  const params = new URLSearchParams(location.search);
-  const results = document.getElementById("searchResults");
-  const meta = document.getElementById("searchMeta");
-  
-  async function renderSearch(query) {
-    const q = query.trim().toLowerCase();
-    if (!q){
-      results.innerHTML = '<div class="search-empty">输入关键词开始搜索</div>';
-      meta.textContent = "";
-      return;
-    }
-    if (!allCards) {
-      results.innerHTML = '<div class="search-empty">正在加载项目目录…</div>';
-      meta.textContent = "";
-      try {
-        await loadCatalog();
-      } catch {
-        if (input.value.trim().toLowerCase() === q) {
-          results.innerHTML = '<div class="search-empty">项目目录加载失败，请重新输入关键词。</div>';
-        }
-        return;
-      }
-      if (input.value.trim().toLowerCase() !== q) return;
-    }
-    const cards = allCards.filter(c => c.searchText.includes(q));
-    meta.textContent = `找到 ${cards.length} 个匹配的入口`;
-    if (cards.length === 0){
-      results.innerHTML = '<div class="search-empty">没有找到匹配的入口，换个关键词试试。</div>';
-      return;
-    }
-    results.innerHTML = cards.map(c => {
-      const e = c.entries && c.entries[0];
-      if (!e) return "";
-      const extAttrs = e.target === "_blank" ? ' target="_blank" rel="noopener noreferrer"' : '';
-      return `<a class="feat-card" href="${escapeHtml(e.href)}"${extAttrs} style="text-decoration:none">
-        <div class="fc-top"><div class="fc-icon">${escapeHtml(c.icon || "•")}</div><span class="fc-tag">${escapeHtml(c.sectionTitle)}</span></div>
-        <div class="fc-title">${escapeHtml(c.title)}</div>
-        <div class="fc-desc">${escapeHtml(c.desc)}</div>
-        <div class="fc-link">${escapeHtml(e.span || e.href)} →</div>
-      </a>`;
-    }).join("");
-  }
-  
-  const initial = params.get("q") || "";
-  input.value = initial;
-  renderSearch(initial);
-  
-  let timer;
-  input.addEventListener("input", () => {
-    clearTimeout(timer);
-    timer = setTimeout(() => {
-      const v = input.value;
-      const url = new URL(location);
-      if (v) url.searchParams.set("q", v);
-      else url.searchParams.delete("q");
-      history.replaceState(null, "", url);
-      renderSearch(v);
-    }, 120);
   });
 })();

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0d2131">
+  <title>逐潮 · TIDE RUSH | 3D 喷射艇竞速</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Cpath fill='%23ff5322' d='M3 58 63 8 45 38 77 29 38 72 46 50Z'/%3E%3C/svg%3E">
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="wave" viewBox="0 0 54 36"><path fill="currentColor" stroke="none" d="M0 27Q10 26 15 19Q24 5 31 4L49 1Q36 11 33 19Q41 17 54 6Q46 27 33 27L18 28L29 14Q21 16 15 26L11 27ZM1 33L4 30Q19 31 35 29L47 25L40 32L30 34Z"/></symbol>
+  <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9zM16 9q3 3 0 6m3-9q6 6 0 12"/></symbol>
+  <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9zM16 10l5 5m0-5-5 5"/></symbol>
+  <symbol id="gear" viewBox="0 0 24 24"><path d="m9.4 4 .6-2h4l.6 2 2.8 1.7 2.2-.4 2 3.5-1.4 1.6v3.2l1.4 1.6-2 3.5-2.2-.4-2.8 1.7-.6 2h-4l-.6-2-2.8-1.7-2.2.4-2-3.5 1.4-1.6v-3.2L2.4 8.8l2-3.5 2.2.4z"/><circle cx="12" cy="12" r="3.6"/></symbol>
+  <symbol id="full" viewBox="0 0 24 24"><path d="M3 9V4h6m6 0h6v5m0 6v5h-6m-6 0H3v-5"/></symbol>
+  <symbol id="exitfull" viewBox="0 0 24 24"><path d="M9 3v6H3m18 0h-6V3m0 18v-6h6M3 15h6v6"/></symbol>
+  <symbol id="flag" viewBox="0 0 24 24"><path d="M4 22 8 3" stroke-width="2.2"/><path fill="currentColor" stroke="none" d="m7 3 15 1-2.3 11L5 14zm.1 4-.8 3.5 3.7.3.8-3.5 3.7.2-.8 3.6-3.7-.3-.7 3.5 3.6.3.8-3.5 3.6.3.8-3.6-3.6-.3.8-3.8-3.7-.2-.8 3.8zm11 .8 3.5.3-.7 3.6-3.6-.3z" fill-rule="evenodd"/></symbol>
+  <symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.1"/><path d="m16.4 7.6-2.8 6-6 2.8 2.8-6Z"/><path d="m11 11 2 2"/></symbol>
+  <symbol id="go" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M1 4h5l6.6 8L6 20H1l6.6-8zm9 0h5l6.6 8-6.6 8h-5l6.6-8z"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" stroke-width="2.6"/></symbol>
+  <symbol id="left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7" stroke-width="2.6"/></symbol>
+  <symbol id="keyboard" viewBox="0 0 24 24"><rect x="1" y="5" width="22" height="14" rx="2"/><path d="M5 9h.2m3.1 0h.2m3.4 0h.2m3.4 0h.2m3.1 0h.2M5 12h.2m3.1 0h.2m3.4 0h.2m3.4 0h.2m3.1 0h.2M8 15.5h8"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="energy" viewBox="0 0 24 24"><path d="m14 1-11 13h8L9 23l12-14h-9z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="timer" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M9 2h6m-3 0v4m6 2 2-2m-8 8 3-4"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0z"/><circle cx="12" cy="10" r="2.2"/></symbol>
+</svg>
+<canvas id="lake" aria-label="实时三维峡湾竞速场景"></canvas>
+<div id="filter"></div>
+<main id="menu">
+  <header><svg><use href="#wave"/></svg><strong>TIDE<span>RUSH</span></strong></header>
+  <section class="launch">
+    <h1><img src="title.svg" alt="逐潮"></h1>
+    <div class="choices">
+      <button class="wide orange" id="play"><span><svg><use href="#flag"/></svg>开始竞速<svg class="tail"><use href="#go"/></svg></span></button>
+      <button class="wide" id="free"><span><svg><use href="#compass"/></svg>自由航行<svg class="tail"><use href="#right"/></svg></span></button>
+    </div>
+  </section>
+  <footer>
+    <div class="guides">
+      <button class="flat" id="guide"><svg><use href="#keyboard"/></svg>操作指南</button>
+      <div class="best"><svg><use href="#timer"/></svg>最佳成绩 <b id="best">--:--.---</b></div>
+    </div>
+    <div class="selector">
+      <button class="round" id="prev" aria-label="上一条赛道"><svg><use href="#left"/></svg></button>
+      <div class="track" aria-live="polite">
+        <div class="track-meta"><i id="index">01</i><span></span><em id="length">3.2 KM</em><b id="level">入门</b></div>
+        <div id="name">落日峡湾</div>
+        <div class="steps"><i class="on"></i><i></i><i></i></div>
+      </div>
+      <button class="round" id="next" aria-label="下一条赛道"><svg><use href="#right"/></svg></button>
+    </div>
+  </footer>
+</main>
+<nav id="options">
+  <button class="round" id="audio" aria-label="关闭声音" title="声音"><svg><use href="#sound"/></svg></button>
+  <button class="round" id="config" aria-label="游戏设置" title="设置"><svg><use href="#gear"/></svg></button>
+  <button class="round" id="fullscreen" aria-label="进入全屏" title="全屏"><svg><use href="#full"/></svg></button>
+</nav>
+<section id="hud" hidden>
+  <div class="status">
+    <div id="position"><span>排名</span><strong id="rank">6</strong><i>/ 6</i></div>
+    <div id="clock"><span id="mode">竞速</span><b id="time">00:00.000</b><small id="split"></small></div>
+  </div>
+  <div class="journey"><div><b id="done">0%</b><span id="rest"></span></div><div class="line"><i id="progress"></i></div></div>
+  <button id="pauseGame" class="round" aria-label="暂停游戏"><svg><use href="#pause"/></svg></button>
+  <div id="target"><b id="distance"></b><small></small></div>
+  <div class="splash" id="hint"></div>
+  <div id="draft" hidden>尾流蓄能</div>
+  <div id="gates"><svg><use href="#compass"/></svg><span id="gateCount"></span><b id="combo"></b></div>
+  <div class="meter">
+    <div class="speed"><strong id="speed">0</strong><b>KM/H</b></div>
+    <div class="fuel"><svg><use href="#energy"/></svg><div class="tank"><i id="charge"></i></div><b id="power">54</b></div>
+  </div>
+  <div id="count"></div>
+  <div id="tips"><kbd>A</kbd><kbd>D</kbd> 转向　<kbd>W</kbd> 加速　<kbd>S</kbd> 刹车　<kbd>空格</kbd> 冲刺</div>
+  <div id="touch">
+    <div><button data-key="ArrowLeft" aria-label="左转"><svg><use href="#left"/></svg></button><button data-key="ArrowRight" aria-label="右转"><svg><use href="#right"/></svg></button></div>
+    <div><button data-key="ArrowDown">刹车</button><button data-key="Space" aria-label="冲刺"><svg><use href="#energy"/></svg></button></div>
+  </div>
+</section>
+<div id="fps" hidden></div>
+<dialog id="panel">
+  <button class="round" id="back" aria-label="关闭面板"><svg><use href="#close"/></svg></button>
+  <section id="settings" hidden>
+    <h2>游戏设置</h2>
+    <div class="row"><span>画面质量</span>
+      <div id="quality"><button data-mode="eco">流畅</button><button data-mode="auto">自动</button><button data-mode="high">精细</button></div>
+    </div>
+    <label class="row">显示帧率<input id="showFps" type="checkbox"></label>
+    <label class="row">游戏声音<input id="soundOn" type="checkbox"></label>
+    <label class="row">背景音乐<input id="music" type="checkbox"></label>
+    <div id="mix" aria-label="音量调节"></div>
+    <p id="qualityInfo"></p>
+  </section>
+  <section id="help" hidden>
+    <h2>操作指南</h2>
+    <div class="row">左右转向<span><kbd>A</kbd><kbd>D</kbd> 或 <kbd>←</kbd><kbd>→</kbd></span></div>
+    <div class="row">油门 / 刹车<span><kbd>W</kbd><kbd>S</kbd> 或 <kbd>↑</kbd><kbd>↓</kbd></span></div>
+    <div class="row">能量冲刺<span>按住 <kbd>空格</kbd></span></div>
+    <div class="row">暂停 / 继续<span><kbd>Esc</kbd></span></div>
+    <p>喷射艇会沿河道自动前进。穿过青色拱门补充能量，越靠近门心，奖励越高。紧跟对手，借助尾流蓄能，找准时机冲刺超车。</p>
+    <p>冲上箭头跳台能越过礁石。起跳时按住冲刺，完成空翻，落水后多获得 14 点能量。</p>
+    <p>竞速模式下超越五名对手，率先冲过方格旗。自由航行没有对手，按住刹车可停船。触屏设备自动加油，使用屏幕两侧按钮驾驶。</p>
+  </section>
+  <section id="paused" hidden>
+    <h2>航行暂停</h2>
+    <div class="stack">
+      <button class="wide orange" id="resume"><span>继续航行</span></button>
+      <button class="wide" id="restart"><span>重新开始</span></button>
+      <button class="wide" id="pauseSettings"><span>游戏设置</span></button>
+      <button class="flat" id="exit">返回主菜单</button>
+    </div>
+  </section>
+  <section id="result" hidden>
+    <div id="resultTrack"></div><h2 id="resultTitle"></h2>
+    <div class="finalTime" id="finalTime"></div>
+    <div id="record"></div>
+    <div id="stats"></div>
+    <div class="stack">
+      <button class="wide orange" id="again"><span>再来一局</span></button>
+      <button class="wide" id="nextRace"><span>下一条赛道</span></button>
+      <button class="flat" id="home">返回主菜单</button>
+    </div>
+  </section>
+</dialog>
+<div id="loading"><svg><use href="#wave"/></svg><b>正在载入峡湾</b><i></i></div>
+<noscript>请启用 JavaScript 以运行游戏。</noscript>
+<script src="vendor/three.min.js"></script>
+<script src="race.js"></script>
+<script src="shaders.js"></script>
+<script src="fjords.js"></script>
+<script src="boats.js"></script>
+<script src="effects.js"></script>
+<script src="view.js"></script>
+<script src="mix.js"></script>
+<script src="audio.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

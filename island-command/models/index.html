@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>群岛前线 · 3D 模型库</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden;color-scheme:dark}body{font:14px Arial,"Microsoft YaHei UI",sans-serif;color:#e7f0f4;background:#101e29;display:grid;grid-template-columns:clamp(275px,25vw,395px) 1fr;--gold:#ffcf72}
+aside{display:flex;flex-direction:column;min-height:0;background:#0d1924;box-shadow:8px 0 30px #08121f44;z-index:1;border-right:1px solid #ffffff1a}
+header{padding:26px 20px 19px;border-bottom:1px solid #ffffff16}
+small{font:bold 11px Arial;letter-spacing:.19em;color:var(--gold)}h1{font-size:22px;margin:10px 0 20px;letter-spacing:.075em}h1 b{font-size:14px;color:#9dadba;float:right}
+a{color:var(--gold);text-decoration:none}
+input,select,button{font:inherit;color:inherit;background:#182936;border:1px solid #b9d1df33;border-radius:5px;padding:10px 12px;min-width:0}
+select,button{cursor:pointer}input{width:100%}header div{display:grid;grid-template-columns:1.2fr 1fr;gap:9px;margin-top:10px}
+#items{overflow-y:auto;flex:1;scrollbar-width:thin;scrollbar-color:#54778a transparent;padding:8px 10px 30px}
+#items button{display:flex;text-align:left;gap:12px;align-items:center;width:100%;background:none;border-color:transparent;min-height:57px}
+#items button:hover,button:hover{background:#233b49}#items button.on{background:#1c3444;border-color:#8ec5dc5c}
+#items i{font:12px monospace;color:#7f98aa}
+#items span{flex:1}#items em{display:block;font:11px monospace;margin-top:4px;color:#8ea8bc;overflow-wrap:anywhere}
+#items b{font-size:11px;font-weight:500;white-space:nowrap;color:#53c4ff}#items b.red{color:#ff8e81}
+footer{border-top:1px solid #b9d1df33;padding:16px 24px;display:flex;justify-content:space-between;gap:10px}footer a{font-size:12px}
+main{position:relative;min-width:0;min-height:0;background:radial-gradient(ellipse at 46% 45%,#395669,#1b3242 55%,#101e2c)}
+canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+article{position:absolute;top:5%;left:5%;right:4%;pointer-events:none}h2{font-size:clamp(23px,2.6vw,46px);margin:6px 0}
+p{margin:5px 0;line-height:1.7;color:#bdd3df}code{color:#91b8cc;font-size:12px}
+#download{position:absolute;right:5%;top:6%;padding:13px 21px;background:var(--gold);color:#061827;font-weight:bold;border-radius:5px}
+nav{position:absolute;bottom:5%;left:50%;transform:translateX(-50%);display:flex;gap:7px;white-space:nowrap}
+nav button{background:#0b1a26c9}nav .on{color:var(--gold);border-color:#ffcf72aa}aside p{padding:16px}
+@media(max-width:790px){body{grid-template-columns:100%;grid-template-rows:60% 40%}main{grid-row:1}aside{grid-row:2}header{padding:9px 14px}header small,header h1,footer{display:none}header div{margin:0}header{display:grid;grid-template-columns:1fr 1.4fr;gap:7px}input,select,button{padding:7px 9px;font-size:12px}#download{padding:9px 13px;font-size:12px}h2{font-size:21px}p,code{font-size:11px}article{top:3%}nav{bottom:2%}#items button{min-height:43px}#items{padding:3px 4px}#items span{display:flex;align-items:center;gap:10px}}
+</style>
+</head>
+<body>
+<aside><header><small>ISLAND COMMAND</small><h1>3D 模型库 <b id="total"></b></h1>
+<input type="search" placeholder="查找模型名或文件名" id="search" aria-label="搜索模型">
+<div><select id="filter" aria-label="分类"><option value="">所有分类</option></select>
+<select id="side" aria-label="阵营"><option value="">所有阵营</option><option value="1">蓝方</option><option value="-1">红方</option><option value="0">通用</option></select></div>
+</header><div id="items"></div>
+<footer><a href="manifest.json">模型索引 JSON ↗</a><a href="README.md">复用说明 ↗</a></footer>
+</aside>
+<main><canvas></canvas>
+<article><small id="group"></small><h2 id="name"></h2><code id="path"></code><p id="info"></p></article>
+<a id="download" download>下载 GLB ↓</a>
+<nav><button id="turn" class="on">自动旋转</button><button id="play">播放动作</button><button id="wire">线框</button><button id="reset">复位</button></nav></main>
+<script src="vendor/three.min.js"></script><script src="src/catalog.js"></script><script src="src/units.js"></script>
+<script src="src/soldiers.js"></script><script src="src/terrain.js"></script><script src="src/bases.js"></script>
+<script src="src/library.js"></script><script src="viewer.js"></script>
+</body></html>

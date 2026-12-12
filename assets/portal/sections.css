@@ -1,0 +1,148 @@
+/* Compact version of the homepage print, with the original aspect ratio. */
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+main{flex:1;min-width:0}
+.sub-hero{
+  position:relative;isolation:isolate;overflow:hidden;
+  background:var(--paper);border-bottom:1px solid var(--border);
+}
+.sub-hero::after{
+  content:"";position:absolute;z-index:-1;inset:0;
+  background:var(--print) right bottom / auto 100% no-repeat;
+  mask-image:linear-gradient(to right,transparent 36%,black 58%);
+}
+.sub-hero .wrap{min-height:clamp(232px,18.6vw,332px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding-block:35px 39px}
+.crumb,.terms-link{display:flex;align-items:center;gap:12px;color:var(--accent-text);font-size:14px}
+.crumb::before{content:"";width:23px;height:2px;background:var(--red)}
+.crumb span{opacity:.48}
+.crumb a:hover,.terms-link:hover{text-decoration:underline;text-underline-offset:4px}
+.sub-hero h1{margin:17px 0 12px;font:700 clamp(44px,3.9vw,68px)/1.2 var(--serif);letter-spacing:.045em}
+.sub-hero p{max-width:min(51vw,680px);font-size:clamp(14px,1.13vw,18px);letter-spacing:.02em;text-wrap:pretty;color:color-mix(in srgb,var(--text) 83%,transparent)}
+.terms-link{margin-top:13px;font-weight:600}
+.collection{padding-block:36px 66px}
+.collection-head,.collection-head h2{display:flex;align-items:center;gap:13px}
+.collection-head{justify-content:space-between}
+.collection-head h2,.course-hub h2{font:700 27px/1.3 var(--serif);letter-spacing:.05em}
+#searchMeta{font:400 13px/1.2 "Segoe UI","Microsoft Yahei",sans-serif;letter-spacing:.01em;margin-left:3px;color:var(--text-muted)}
+.collection .find{height:44px}
+.filter-bar{gap:9px;padding:21px 0 26px}
+.chip-filter{padding:7px 14px;border-radius:9px;font-size:14px;letter-spacing:0;background:var(--bg-panel)}
+.chip-filter .count{display:inline-block;margin-left:7px;font-family:inherit;font-size:12px}
+.chip-filter:disabled{opacity:.5;cursor:default}
+.chip-filter:hover:not(:disabled,.active){border-color:var(--accent-text);color:var(--accent-text)}
+.collection .project-grid{gap:19px}
+.collection .project-grid .card{padding:23px 23px 24px;min-height:162px}
+.collection .project-grid h3{font-size:18px;margin-bottom:1px;line-height:1.42}
+.collection .project-grid p{display:block;overflow:visible;font-size:14px;line-height:1.72}
+.collection .project-grid .pin-btn{right:16px;top:18px}
+.collection .tile-meta{font-size:13px}
+.collection .project-grid .card:has(.game-shot){overflow:hidden;box-shadow:0 5px 16px #132e4b09}
+.game-shot{
+  overflow:hidden;aspect-ratio:2.88;background:#102d47;
+  margin:-23px -23px 6px;pointer-events:none;
+}
+.game-shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 54%;transition:scale .4s ease}
+.game-shot img[src*="island-command"]{object-position:50% 36%;transform:scale(1.1)}
+.game-shot img[src*="tide-rush"]{object-position:50% 55%;transform:scale(1.05)}
+.card:hover .game-shot img{scale:1.035}
+.collection .project-grid .game-shot~.pin-btn{
+  color:white;background:#0211289c;border:1px solid #ffffff80;backdrop-filter:blur(6px);top:14px;right:14px;
+}
+.collection .project-grid [data-pinned=true] .game-shot~.pin-btn,
+.collection .project-grid .game-shot~.pin-btn:hover{background:white;color:#164583}
+.collection .project-grid .card:focus-within{outline:2px solid var(--border-focus);outline-offset:2px}
+.collection .project-grid .entry:focus-visible::after{outline:0}
+.collection .alt-entry{margin-top:auto}
+.directory-links [aria-current]{background:var(--accent-soft);font-weight:600}
+.collection-head .course-glossary-launch{
+  position:static;z-index:auto;flex:none;border:1px solid var(--border-strong);border-radius:9px;
+  font:600 14px/1.5 "Segoe UI","Microsoft Yahei",sans-serif;padding:9px 14px;box-shadow:none;background:var(--accent-soft);color:var(--accent-text);
+}
+.collection-head .course-glossary-launch:hover{border-color:var(--accent-text)}
+.collection-head .find{margin-left:auto}
+[data-portal=modules] .course-glossary-dialog{background:var(--bg-panel);color:var(--text);border-color:var(--border-strong)}
+[data-portal=modules] .course-glossary-dialog :is(button,input){color:var(--text);background:var(--bg-input);border-color:var(--border-strong)}
+[data-portal=modules] .course-glossary-dialog :is(th,td){border-color:var(--border-strong)}
+:root[data-theme=dark] .collection .chip-filter.active{background:#2060ab}
+
+/* Course center retains its management, backup, review and glossary controls. */
+.course-hub{padding:4px 0 48px}
+.course-block{padding:34px 0}
+.course-block+.course-block{border-top:1px solid var(--border)}
+.course-hub h2{margin-bottom:21px}
+.course-hub h2::before{content:"";display:inline-block;width:22px;height:3px;vertical-align:middle;margin-right:13px;background:var(--red)}
+.course-hub ul{margin:0;padding:0;list-style:none}
+.course-hub p,.course-hub li{color:var(--text-muted);font-size:14px;overflow-wrap:anywhere}
+.course-hub p{margin:6px 0 0}
+.course-hub a{font-weight:600;color:var(--accent-text)}
+.course-hub a:hover{text-decoration:underline}
+.course-hub .course-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:20px;counter-reset:course}
+.course-cards li,.course-columns>section{position:relative;border:1px solid var(--border);background:var(--bg-panel);border-radius:13px;padding:22px}
+.course-cards li{counter-increment:course;transition:border-color .16s,box-shadow .16s}
+.course-cards li:hover{border-color:var(--border-strong);box-shadow:var(--shadow-md)}
+.course-cards li::before{content:counter(course,decimal-leading-zero);color:var(--accent-text);display:block;margin-bottom:15px;font:600 13px/1.2 ui-monospace,monospace;letter-spacing:.08em}
+.course-cards li::after{content:"↗";position:absolute;top:13px;right:19px;font-size:19px;color:var(--accent-text);pointer-events:none}
+.course-hub .course-cards a{color:var(--text);font-size:18px}
+.course-cards a::after{content:"";position:absolute;inset:0}
+.course-columns{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.course-columns h2{font-size:22px}
+.course-actions{display:flex;flex-wrap:wrap;gap:10px;margin:15px 0}
+.course-hub :is(input:not([type=file]),textarea,button){font:inherit;border:1px solid var(--border-strong);color:var(--text);background:var(--bg-panel);border-radius:8px;padding:9px 13px;max-width:100%}
+.course-hub :is(input:not([type=file]),textarea){display:block;width:100%;margin-top:7px}
+.course-hub button:hover{background:var(--accent-soft);color:var(--accent-text)}
+.course-hub summary{font-weight:600;color:var(--accent-text);margin-bottom:12px}
+.course-form{display:grid;gap:15px;max-width:680px}
+.course-hub small{display:block;margin-top:4px;color:var(--text-muted)}
+.course-hub code{overflow-wrap:anywhere}
+.course-hub .course-glossary label{display:block;max-width:560px}
+.course-glossary-scroll{overflow:auto}
+.course-hub table{width:100%;min-width:570px;border-collapse:collapse;background:var(--bg-panel);margin-top:15px}
+.course-hub :is(th,td){border-bottom:1px solid var(--border);padding:12px 16px;text-align:left;vertical-align:top}
+.course-hub th{background:var(--accent-soft)}
+.course-hub td:nth-child(1){min-width:8em;font-weight:600}
+.course-hub td:nth-child(2){min-width:10em}
+@media(max-width:1040px){
+  .sub-hero::after{background-size:auto 100%;background-position:calc(100% + 24px) bottom;mask-image:linear-gradient(to right,transparent 35%,black 62%)}
+  .sub-hero p{max-width:48vw}
+  .course-hub .course-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .collection .project-grid{gap:14px}
+}
+@media(min-width:861px) and (max-width:1040px){
+  [data-portal=games] .collection .project-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:860px){
+  .sub-hero .wrap{padding-block:30px;min-height:209px}
+  .sub-hero h1{font-size:39px}
+  .collection{padding-block:28px 42px}
+  .collection-head h2,.course-hub h2{font-size:24px}
+  .collection-head .find{width:42%}
+  .filter-bar{padding:18px 0;gap:8px}
+  .chip-filter{padding:7px 11px;font-size:13px}
+  .course-columns{grid-template-columns:1fr}
+}
+@media(max-width:680px){
+  .sub-hero::after{background-size:auto 84%;background-position:calc(100% + 48px) bottom;mask-image:linear-gradient(to right,transparent 44%,black 69%)}
+  .sub-hero h1{font-size:34px;letter-spacing:.02em;margin-block:13px 9px}
+  .sub-hero p{font-size:13px;max-width:52%;line-height:1.7}
+  .crumb{font-size:12px;gap:9px}
+  .collection-head{flex-wrap:wrap;gap:16px}
+  .collection-head .find{width:100%}
+  .collection-head .course-glossary-launch{order:-1;margin-left:auto;padding:7px 11px}
+  .collection-head h2{order:-2}
+  .filter-bar{padding-top:14px;gap:7px}
+  .course-hub .course-cards{grid-template-columns:1fr;gap:13px}
+  .course-block{padding-block:25px}
+  .course-hub h2,.collection-head h2{font-size:22px}
+  .collection .project-grid .card{min-height:0}
+  .collection .project-grid p{font-size:13px}
+}
+@media(max-width:520px){
+  .sub-hero .wrap{min-height:188px;padding-block:24px}
+  .sub-hero::after{background-size:auto 66%;background-position:calc(100% + 30px) bottom;mask-image:linear-gradient(to right,transparent 47%,black 70%),linear-gradient(transparent 33%,black 46%);mask-composite:intersect}
+  .sub-hero h1{font-size:32px}
+  .sub-hero p{max-width:56%;text-wrap:pretty}
+}
+@media(max-width:365px){
+  .sub-hero::after{background-size:auto 56%;background-position:calc(100% + 35px) bottom}
+  .sub-hero h1{font-size:28px}
+  .sub-hero p{max-width:59%}
+}

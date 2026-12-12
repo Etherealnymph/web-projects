@@ -1,0 +1,3354 @@
+{
+  "version": 1,
+  "format": "glTF 2.0 binary",
+  "up": "+Y",
+  "forward": "-Z",
+  "units": "game units",
+  "categories": {
+    "soldiers": "单兵",
+    "units": "载具与编队",
+    "formations": "联合编组",
+    "facilities": "设施",
+    "props": "物件",
+    "environment": "环境",
+    "maps": "场景"
+  },
+  "count": 145,
+  "items": [
+    {
+      "category": "soldiers",
+      "key": "person_squad",
+      "id": "person_squad_blue",
+      "name": "步兵",
+      "file": "soldiers/person_squad_blue.glb",
+      "side": 1,
+      "notes": "独立头部、躯干、双肩、髋和膝节点，含行进动画",
+      "nodes": 9,
+      "animated": true,
+      "bytes": 158052,
+      "sha256": "50685f7a153d9912ce57a6611de5e4ad69185b4d97b70b2964bbee2c759136b4",
+      "min": [
+        -0.5708409210443497,
+        -0.018040911402442794,
+        -0.4124999940395355
+      ],
+      "max": [
+        0.5708409210443497,
+        2.5380000071525575,
+        0.5189999938011169
+      ]
+    },
+    {
+      "category": "soldiers",
+      "key": "person_alpine",
+      "id": "person_alpine_blue",
+      "name": "山地步兵",
+      "file": "soldiers/person_alpine_blue.glb",
+      "side": 1,
+      "notes": "独立头部、躯干、双肩、髋和膝节点，含行进动画",
+      "nodes": 9,
+      "animated": true,
+      "bytes": 165316,
+      "sha256": "ff801ee48c6ae1a90ec7f858136ef9308e3b9c8974ee7cebb16b0491e41943a7",
+      "min": [
+        -0.5708409210443497,
+        -0.018040911402442794,
+        -0.4124999940395355
+      ],
+      "max": [
+        0.5708409210443497,
+        2.5380000071525575,
+        0.5429999828338623
+      ]
+    },
+    {
+      "category": "soldiers",
+      "key": "person_para",
+      "id": "person_para_blue",
+      "name": "空降兵",
+      "file": "soldiers/person_para_blue.glb",
+      "side": 1,
+      "notes": "独立头部、躯干、双肩、髋和膝节点，含行进动画",
+      "nodes": 9,
+      "animated": true,
+      "bytes": 165308,
+      "sha256": "90f07001c4e1bbd42c2115de1e6455a28d43e27254905e58961c2c385588c5d7",
+      "min": [
+        -0.5708409210443497,
+        -0.018040911402442794,
+        -0.4124999940395355
+      ],
+      "max": [
+        0.5708409210443497,
+        2.5380000071525575,
+        0.5429999828338623
+      ]
+    },
+    {
+      "category": "soldiers",
+      "key": "person_corpsman",
+      "id": "person_corpsman_blue",
+      "name": "野战军医",
+      "file": "soldiers/person_corpsman_blue.glb",
+      "side": 1,
+      "notes": "独立头部、躯干、双肩、髋和膝节点，含行进动画",
+      "nodes": 9,
+      "animated": true,
+      "bytes": 161788,
+      "sha256": "75c57b31dff23fa300f5af8f1a2e7dd900ac252ee9dd17bf181143159f4f5807",
+      "min": [
+        -0.5708409210443497,
+        -0.018040911402442794,
+        -0.4124999940395355
+      ],
+      "max": [
+        0.5708409210443497,
+        2.5380000071525575,
+        0.593500018119812
+      ]
+    },
+    {
+      "category": "soldiers",
+      "key": "person_sapper",
+      "id": "person_sapper_blue",
+      "name": "工程兵",
+      "file": "soldiers/person_sapper_blue.glb",
+      "side": 1,
+      "notes": "独立头部、躯干、双肩、髋和膝节点，含行进动画",
+      "nodes": 9,
+      "animated": true,
+      "bytes": 160296,
+      "sha256": "4f1efec71c11aa5d21214f19af70354ad8c2ec614f0a9fe3ba2b95bb64c02699",
+      "min": [
+        -0.5708409210443497,
+        -0.018040911402442794,
+        -0.4124999940395355
+      ],
+      "max": [
+        0.5708409210443497,
+        2.5380000071525575,
+        0.6104999780654907
+      ]
+    },
+    {
+      "category": "soldiers",
+      "key": "person_guard",
+      "id": "person_guard_blue",
+      "name": "旗手",
+      "file": "soldiers/person_guard_blue.glb",
+      "side": 1,
+      "notes": "独立头部、躯干、双肩、髋和膝节点，含行进动画",
+      "nodes": 10,
+      "animated": true,
+      "bytes": 161880,
+      "sha256": "baf38ed36376504f738392f2dedc438517347181cff9bf19d1f37328dfee4457",
+      "min": [
+        -0.5708409210443497,
+        -0.018040911402442794,
+        -0.4124999940395355
+      ],
+      "max": [
+        0.7224999666213989,
+        3.9100000858306885,
+        0.5189999938011169
+      ]
+    },
+    {
+      "category": "soldiers",
+      "key": "person_signals",
+      "id": "person_signals_blue",
+      "name": "通信兵",
+      "file": "soldiers/person_signals_blue.glb",
+      "side": 1,
+      "notes": "独立头部、躯干、双肩、髋和膝节点，含行进动画",
+      "nodes": 9,
+      "animated": true,
+      "bytes": 161720,
+      "sha256": "13959e50eca89ea0ab221cbe16a1fdd903bbd6a74a23cfd1600e5127c6e90e54",
+      "min": [
+        -0.5708409210443497,
+        -0.018040911402442794,
+        -0.4124999940395355
+      ],
+      "max": [
+        0.5708409210443497,
+        2.9372856616973877,
+        0.5634999871253967
+      ]
+    },
+    {
+      "category": "units",
+      "key": "squad",
+      "id": "squad_blue",
+      "name": "步兵班",
+      "file": "units/squad_blue.glb",
+      "side": 1,
+      "notes": "陆军 · 游戏内完整单位",
+      "nodes": 37,
+      "animated": true,
+      "bytes": 630228,
+      "sha256": "e65ad38616ec8bbcd5efd0e74c10afee60c0d2b42e21a59d8ebccfeba071c954",
+      "min": [
+        -1.4533409210443495,
+        -0.018040911402442794,
+        -1.4334999940395354
+      ],
+      "max": [
+        1.4533409210443495,
+        2.5380000071525575,
+        1.5399999938011169
+      ]
+    },
+    {
+      "category": "units",
+      "key": "jeep",
+      "id": "jeep_blue",
+      "name": "机动巡逻车",
+      "file": "units/jeep_blue.glb",
+      "side": 1,
+      "notes": "陆军 · 游戏内完整单位",
+      "nodes": 2,
+      "animated": false,
+      "bytes": 63556,
+      "sha256": "7b1167bc940d643809a3a3294a5d280278d3da31ebdfb305ed3e2ef3c2d4d8d1",
+      "min": [
+        -2.0580999851226807,
+        -0.024999985471367836,
+        -3.1803998947143555
+      ],
+      "max": [
+        2.0580999851226807,
+        3.229249954223633,
+        2.9000000953674316
+      ]
+    },
+    {
+      "category": "units",
+      "key": "carrier",
+      "id": "carrier_blue",
+      "name": "装甲运兵车",
+      "file": "units/carrier_blue.glb",
+      "side": 1,
+      "notes": "陆军 · 游戏内完整单位",
+      "nodes": 2,
+      "animated": false,
+      "bytes": 102332,
+      "sha256": "f16412a08360ee5a83e7eccd7905a2c202f87c7a9f4b1e274fe3d4b9101e653f",
+      "min": [
+        -2.4228999614715576,
+        -0.024999985471367836,
+        -4.0019001960754395
+      ],
+      "max": [
+        2.4228999614715576,
+        2.88700008392334,
+        3.674999952316284
+      ]
+    },
+    {
+      "category": "units",
+      "key": "crawler",
+      "id": "crawler_blue",
+      "name": "重型履带车",
+      "file": "units/crawler_blue.glb",
+      "side": 1,
+      "notes": "陆军 · 游戏内完整单位",
+      "nodes": 2,
+      "animated": false,
+      "bytes": 175920,
+      "sha256": "86566b652c4a1ad31b3d065316279b6e14c0e9cc5ff429b25a873f6e22afe8e3",
+      "min": [
+        -2.5578999519348145,
+        -0.024999985471367836,
+        -4.0019001960754395
+      ],
+      "max": [
+        2.5578999519348145,
+        2.9704999923706055,
+        3.674999952316284
+      ]
+    },
+    {
+      "category": "units",
+      "key": "walker",
+      "id": "walker_blue",
+      "name": "山地机甲",
+      "file": "units/walker_blue.glb",
+      "side": 1,
+      "notes": "陆军 · 游戏内完整单位",
+      "nodes": 2,
+      "animated": false,
+      "bytes": 23800,
+      "sha256": "898001fc2dbcd0049f89ab2dbc3775d342ab4290be6bb95def16bfa926c68374",
+      "min": [
+        -1.524999976158142,
+        0.0070000034756958485,
+        -1.6365000009536743
+      ],
+      "max": [
+        1.524999976158142,
+        3.994999885559082,
+        1.3849999904632568
+      ]
+    },
+    {
+      "category": "units",
+      "key": "command",
+      "id": "command_blue",
+      "name": "战地指挥车",
+      "file": "units/command_blue.glb",
+      "side": 1,
+      "notes": "陆军 · 游戏内完整单位",
+      "nodes": 2,
+      "animated": false,
+      "bytes": 91092,
+      "sha256": "d4049e1224abb1c89e05aad0a556713f98a5d901e70446b97126b1f14757a5a3",
+      "min": [
+        -2.0580999851226807,
+        -0.024999985471367836,
+        -3.6308999061584473
+      ],
+      "max": [
+        2.0580999851226807,
+        5.294290542602539,
+        3.325000047683716
+      ]
+    },
+    {
+      "category": "units",
+      "key": "heli",
+      "id": "heli_blue",
+      "name": "轻型直升机",
+      "file": "units/heli_blue.glb",
+      "side": 1,
+      "notes": "空军 · 游戏内完整单位",
+      "nodes": 3,
+      "animated": true,
+      "bytes": 69292,
+      "sha256": "0fc870b299bc8644083f2722f92ce4bcb3d5f4504ccda75aa3528b0bced5fe73",
+      "min": [
+        -5.5893378257751465,
+        -1.712999939918518,
+        -5.708337825775146
+      ],
+      "max": [
+        5.5893378257751465,
+        2.9802494049072266,
+        7.775492191314697
+      ]
+    },
+    {
+      "category": "units",
+      "key": "chinook",
+      "id": "chinook_blue",
+      "name": "重型运输机",
+      "file": "units/chinook_blue.glb",
+      "side": 1,
+      "notes": "空军 · 游戏内完整单位",
+      "nodes": 4,
+      "animated": true,
+      "bytes": 74672,
+      "sha256": "5d366cc16b22073a0b0f7bbf3965c4fb68de952d1fb4eacc6a19dda1da2e17e0",
+      "min": [
+        -3.1750900745391846,
+        -1.712999939918518,
+        -6.440090074539185
+      ],
+      "max": [
+        3.1750900745391846,
+        2.6130000023841857,
+        6.440090074539185
+      ]
+    },
+    {
+      "category": "units",
+      "key": "tilt",
+      "id": "tilt_blue",
+      "name": "倾转旋翼机",
+      "file": "units/tilt_blue.glb",
+      "side": 1,
+      "notes": "空军 · 游戏内完整单位",
+      "nodes": 4,
+      "animated": true,
+      "bytes": 82292,
+      "sha256": "f19b4487b1d3c8bd04d5626a37b7a3c15b1885aa795ddd20c31d45e1238124ae",
+      "min": [
+        -7.8513760662078855,
+        -1.712999939918518,
+        -3.749000072479248
+      ],
+      "max": [
+        7.8513760662078855,
+        2.9802494049072266,
+        7.665674686431885
+      ]
+    },
+    {
+      "category": "units",
+      "key": "wing",
+      "id": "wing_blue",
+      "name": "空中指挥机",
+      "file": "units/wing_blue.glb",
+      "side": 1,
+      "notes": "空军 · 游戏内完整单位",
+      "nodes": 2,
+      "animated": false,
+      "bytes": 31796,
+      "sha256": "11f2165688b9e13eab6b35a698a7d2b2a4ca798ff3dfc83b4b3a5724974956e3",
+      "min": [
+        -7.4827985763549805,
+        -1.0600000619888306,
+        -4.642999649047852
+      ],
+      "max": [
+        7.4827985763549805,
+        2.4571034908294678,
+        4.532289505004883
+      ]
+    },
+    {
+      "category": "units",
+      "key": "medheli",
+      "id": "medheli_blue",
+      "name": "医疗直升机",
+      "file": "units/medheli_blue.glb",
+      "side": 1,
+      "notes": "空军 · 游戏内完整单位",
+      "nodes": 3,
+      "animated": true,
+      "bytes": 74124,
+      "sha256": "d598d7fed2e1273a27638a9d475ecc1aaeada2890bf16add542c6c8c55397e35",
+      "min": [
+        -5.5893378257751465,
+        -1.712999939918518,
+        -5.708337825775146
+      ],
+      "max": [
+        5.5893378257751465,
+        2.9802494049072266,
+        7.775492191314697
+      ]
+    },
+    {
+      "category": "units",
+      "key": "blimp",
+      "id": "blimp_blue",
+      "name": "后勤飞艇",
+      "file": "units/blimp_blue.glb",
+      "side": 1,
+      "notes": "空军 · 游戏内完整单位",
+      "nodes": 2,
+      "animated": false,
+      "bytes": 34396,
+      "sha256": "705a28494101b08485597a8b0c2ea20e327403679574f7fb7246e63092e629ba",
+      "min": [
+        -2.551500082015991,
+        -1.8704999685287476,
+        -5.440000057220459
+      ],
+      "max": [
+        2.551500082015991,
+        3.7850000858306885,
+        5.440000057220459
+      ]
+    },
+    {
+      "category": "units",
+      "key": "boat",
+      "id": "boat_blue",
+      "name": "突击快艇",
+      "file": "units/boat_blue.glb",
+      "side": 1,
+      "notes": "海军 · 游戏内完整单位",
+      "nodes": 2,
+      "animated": false,
+      "bytes": 44604,
+      "sha256": "d52e004619075be6ff1d514f46a45560b8e047e41c3b29e3bdfbe9de68b06a63",
+      "min": [
+        -1.8814200162887573,
+        -0.9640000462532043,
+        -4.90118932723999
+      ],
+      "max": [
+        1.8814200162887573,
+        3.062000036239624,
+        4.110135555267334
+      ]
+    },
+    {
+      "category": "units",
+      "key": "hover",
+      "id": "hover_blue",
+      "name": "登陆气垫艇",
+      "file": "units/hover_blue.glb",
+      "side": 1,
+      "notes": "海军 · 游戏内完整单位",
+      "nodes": 2,
+      "animated": false,
+      "bytes": 81548,
+      "sha256": "3484945a6ab65bffb7d498f08b8e4b2b58e234c28fcf0a75985350f81d480e3e",
+      "min": [
+        -2.373152256011963,
+        -0.9640000462532043,
+        -4.90118932723999
+      ],
+      "max": [
+        2.373152256011963,
+        3.4159998893737793,
+        4.477952003479004
+      ]
+    },
+    {
+      "category": "units",
+      "key": "cat",
+      "id": "cat_blue",
+      "name": "双体巡逻舰",
+      "file": "units/cat_blue.glb",
+      "side": 1,
+      "notes": "海军 · 游戏内完整单位",
+      "nodes": 2,
+      "animated": false,
+      "bytes": 94784,
+      "sha256": "4540851c585041a7c6c73813de36ff58c164b0e0c403a5ad5b407ccb56a59d21",
+      "min": [
+        -2.9114489555358887,
+        -0.9640000462532043,
+        -7.318286895751953
+      ],
+      "max": [
+        2.9114489555358887,
+        5.739999771118164,
+        6.536287307739258
+      ]
+    },
+    {
+      "category": "units",
+      "key": "ship",
+      "id": "ship_blue",
+      "name": "海上指挥舰",
+      "file": "units/ship_blue.glb",
+      "side": 1,
+      "notes": "海军 · 游戏内完整单位",
+      "nodes": 2,
+      "animated": false,
+      "bytes": 69820,
+      "sha256": "129168e1c81b2a4eee8c0e2e3e7fbe6c53f8468a8447babea589279b5b26f9cf",
+      "min": [
+        -2.6153669357299805,
+        -0.9640000462532043,
+        -7.318286895751953
+      ],
+      "max": [
+        2.6153669357299805,
+        5.739999771118164,
+        6.536287307739258
+      ]
+    },
+    {
+      "category": "units",
+      "key": "cargo",
+      "id": "cargo_blue",
+      "name": "舰队补给船",
+      "file": "units/cargo_blue.glb",
+      "side": 1,
+      "notes": "海军 · 游戏内完整单位",
+      "nodes": 2,
+      "animated": false,
+      "bytes": 63188,
+      "sha256": "bc4d06bbe53d732c5898d7ec5ba0763b869eb1e5c18d9ca320ff7635ba8e1407",
+      "min": [
+        -2.6153669357299805,
+        -0.9640000462532043,
+        -7.318286895751953
+      ],
+      "max": [
+        2.6153669357299805,
+        3.062000036239624,
+        6.536287307739258
+      ]
+    },
+    {
+      "category": "units",
+      "key": "hospital",
+      "id": "hospital_blue",
+      "name": "海上医院船",
+      "file": "units/hospital_blue.glb",
+      "side": 1,
+      "notes": "海军 · 游戏内完整单位",
+      "nodes": 2,
+      "animated": false,
+      "bytes": 55032,
+      "sha256": "0a48e0606a6fec72228e0741dc3686a8a9095ad6e9faf163748ecfe6765cc886",
+      "min": [
+        -2.6153669357299805,
+        -0.9640000462532043,
+        -7.318286895751953
+      ],
+      "max": [
+        2.6153669357299805,
+        3.115499973297119,
+        6.536287307739258
+      ]
+    },
+    {
+      "category": "units",
+      "key": "swarm",
+      "id": "swarm_blue",
+      "name": "四旋翼蜂群",
+      "file": "units/swarm_blue.glb",
+      "side": 1,
+      "notes": "无人部队 · 游戏内完整单位",
+      "nodes": 14,
+      "animated": true,
+      "bytes": 146796,
+      "sha256": "a74e73453c39e9d68ae2345962a9995b86f48995711375745dc9cf9285d3e0d5",
+      "min": [
+        -4.539580910897698,
+        -0.4284000098705292,
+        -3.109635548091377
+      ],
+      "max": [
+        4.539580910897697,
+        0.5520000023841858,
+        2.6905030972723614
+      ]
+    },
+    {
+      "category": "units",
+      "key": "dogs",
+      "id": "dogs_blue",
+      "name": "机械犬小队",
+      "file": "units/dogs_blue.glb",
+      "side": 1,
+      "notes": "无人部队 · 游戏内完整单位",
+      "nodes": 2,
+      "animated": false,
+      "bytes": 99920,
+      "sha256": "3e3de4248abbc3148db4350b04c473b4e4a5b83dba68df2f2304e1397bd2c77e",
+      "min": [
+        -2.674999952316284,
+        0.0070000034756958485,
+        -2.4565000534057617
+      ],
+      "max": [
+        2.674999952316284,
+        1.7549999952316284,
+        1.9550000429153442
+      ]
+    },
+    {
+      "category": "units",
+      "key": "rover",
+      "id": "rover_blue",
+      "name": "无人履带车",
+      "file": "units/rover_blue.glb",
+      "side": 1,
+      "notes": "无人部队 · 游戏内完整单位",
+      "nodes": 2,
+      "animated": false,
+      "bytes": 128256,
+      "sha256": "b43e510ed409d62ae994f16a072121536aaf063cfa3823eb6c9b4c532558027d",
+      "min": [
+        -1.9674999713897705,
+        -0.024999985471367836,
+        -2.56030011177063
+      ],
+      "max": [
+        1.9674999713897705,
+        2.809999942779541,
+        2.315000057220459
+      ]
+    },
+    {
+      "category": "units",
+      "key": "foil",
+      "id": "foil_blue",
+      "name": "无人水翼艇",
+      "file": "units/foil_blue.glb",
+      "side": 1,
+      "notes": "无人部队 · 游戏内完整单位",
+      "nodes": 2,
+      "animated": false,
+      "bytes": 49808,
+      "sha256": "78236185df869f4dfa7d999e8bfcba12ac0c6161abac271e893738f982daad10",
+      "min": [
+        -1.878811001777649,
+        -0.9640000462532043,
+        -5.10423469543457
+      ],
+      "max": [
+        1.878811001777649,
+        3.3970329761505127,
+        4.110135555267334
+      ]
+    },
+    {
+      "category": "units",
+      "key": "uav",
+      "id": "uav_blue",
+      "name": "飞翼无人机",
+      "file": "units/uav_blue.glb",
+      "side": 1,
+      "notes": "无人部队 · 游戏内完整单位",
+      "nodes": 2,
+      "animated": false,
+      "bytes": 31788,
+      "sha256": "de1a615ea2fbc880788773f3c25948f4ebfb364808041c623dce27a5a7929e53",
+      "min": [
+        -7.31435489654541,
+        -0.8169999718666077,
+        -4.642999649047852
+      ],
+      "max": [
+        7.31435489654541,
+        2.4571034908294678,
+        4.532289505004883
+      ]
+    },
+    {
+      "category": "units",
+      "key": "hex",
+      "id": "hex_blue",
+      "name": "重载六旋翼",
+      "file": "units/hex_blue.glb",
+      "side": 1,
+      "notes": "无人部队 · 游戏内完整单位",
+      "nodes": 8,
+      "animated": true,
+      "bytes": 75608,
+      "sha256": "2944f11088100ced47b17797d2b5a8d07cb71df19ff3c7615c2f4cbcb73380f3",
+      "min": [
+        -3.6886563444137574,
+        -2.118685007095337,
+        -2.9269651465687687
+      ],
+      "max": [
+        3.6886563444137574,
+        0.9503999948501587,
+        3.461975067165845
+      ]
+    },
+    {
+      "category": "units",
+      "key": "medic",
+      "id": "medic_blue",
+      "name": "机动医疗车",
+      "file": "units/medic_blue.glb",
+      "side": 1,
+      "notes": "工程保障 · 游戏内完整单位",
+      "nodes": 2,
+      "animated": false,
+      "bytes": 81824,
+      "sha256": "8e2025cf5a299f5c4c53345bd6a9369d58c2af15c13c8ccdc38a133032320573",
+      "min": [
+        -2.0580999851226807,
+        -0.024999985471367836,
+        -3.6308999061584473
+      ],
+      "max": [
+        2.0580999851226807,
+        3.308500051498413,
+        3.325000047683716
+      ]
+    },
+    {
+      "category": "units",
+      "key": "crane",
+      "id": "crane_blue",
+      "name": "工程抢修车",
+      "file": "units/crane_blue.glb",
+      "side": 1,
+      "notes": "工程保障 · 游戏内完整单位",
+      "nodes": 2,
+      "animated": false,
+      "bytes": 82000,
+      "sha256": "b789a68db6f4100bd5d98151f5d5b1654a6a0f2bafca60ea118f80f030f3c9a4",
+      "min": [
+        -2.0580999851226807,
+        -0.024999985471367836,
+        -3.6308999061584473
+      ],
+      "max": [
+        2.0580999851226807,
+        4.671852111816406,
+        3.325000047683716
+      ]
+    },
+    {
+      "category": "facilities",
+      "key": "depot",
+      "id": "depot_blue",
+      "name": "野战补给站",
+      "file": "facilities/depot_blue.glb",
+      "side": 1,
+      "notes": "工程保障 · 游戏内完整单位",
+      "nodes": 2,
+      "animated": false,
+      "bytes": 30004,
+      "sha256": "5b562f3878e28d7ed8e83d8454b59d29278552c8862423b9f4b3e47f762acd68",
+      "min": [
+        -3.061500072479248,
+        -0.015000004321336746,
+        -2.875999927520752
+      ],
+      "max": [
+        3.061500072479248,
+        4.104750156402588,
+        2.875999927520752
+      ]
+    },
+    {
+      "category": "facilities",
+      "key": "tent",
+      "id": "tent_blue",
+      "name": "医疗帐篷",
+      "file": "facilities/tent_blue.glb",
+      "side": 1,
+      "notes": "工程保障 · 游戏内完整单位",
+      "nodes": 2,
+      "animated": false,
+      "bytes": 9956,
+      "sha256": "6b07a0a728997cf93ae8cadbf0fd400836bd80a5b21a6d1239b0a86d8451f5e2",
+      "min": [
+        -3.1843721866607666,
+        -0.015000004321336746,
+        -2.927000045776367
+      ],
+      "max": [
+        3.1843721866607666,
+        4.01865816116333,
+        2.927000045776367
+      ]
+    },
+    {
+      "category": "facilities",
+      "key": "tower",
+      "id": "tower_blue",
+      "name": "前线指挥塔",
+      "file": "facilities/tower_blue.glb",
+      "side": 1,
+      "notes": "工程保障 · 游戏内完整单位",
+      "nodes": 2,
+      "animated": false,
+      "bytes": 16736,
+      "sha256": "c6ecee52a017d6eb7e75a6b7d11ee7500c6782509ffeada6ddaa96a4705af020",
+      "min": [
+        -3.061500072479248,
+        -0.015000004321336746,
+        -2.875999927520752
+      ],
+      "max": [
+        3.061500072479248,
+        9.331500053405762,
+        2.875999927520752
+      ]
+    },
+    {
+      "category": "facilities",
+      "key": "camp",
+      "id": "camp_blue",
+      "name": "驻防营地",
+      "file": "facilities/camp_blue.glb",
+      "side": 1,
+      "notes": "工程保障 · 游戏内完整单位",
+      "nodes": 2,
+      "animated": false,
+      "bytes": 8464,
+      "sha256": "c80609708f9b46bc8fdd49915e8bf4d6cd14a75ad978571ccf6c50534de2515e",
+      "min": [
+        -3.1843721866607666,
+        -0.015000004321336746,
+        -2.927000045776367
+      ],
+      "max": [
+        3.1843721866607666,
+        4.01865816116333,
+        2.927000045776367
+      ]
+    },
+    {
+      "category": "units",
+      "key": "alpine",
+      "id": "alpine_blue",
+      "name": "山地步兵",
+      "file": "units/alpine_blue.glb",
+      "side": 1,
+      "notes": "士兵 · 游戏内完整单位",
+      "nodes": 28,
+      "animated": true,
+      "bytes": 494568,
+      "sha256": "8c8af82d3bb04b2c843803aaf10c0e5cdcb544d6c6a33178fe2e656eb5dcdf2a",
+      "min": [
+        -2.11384092104435,
+        -0.018040911402442794,
+        -1.2744999940395356
+      ],
+      "max": [
+        2.11384092104435,
+        2.5380000071525575,
+        1.2259999828338624
+      ]
+    },
+    {
+      "category": "units",
+      "key": "para",
+      "id": "para_blue",
+      "name": "空降兵",
+      "file": "units/para_blue.glb",
+      "side": 1,
+      "notes": "士兵 · 游戏内完整单位",
+      "nodes": 21,
+      "animated": true,
+      "bytes": 383288,
+      "sha256": "842345fda39d2578e0b12d16644a86e48970693d4d7ea771c8c506e364b1c46f",
+      "min": [
+        -5.233315877914428,
+        -0.018040911402442794,
+        -2.491328239440918
+      ],
+      "max": [
+        5.233315877914428,
+        6.429999828338623,
+        3.249315032958984
+      ]
+    },
+    {
+      "category": "units",
+      "key": "corpsman",
+      "id": "corpsman_blue",
+      "name": "野战军医",
+      "file": "units/corpsman_blue.glb",
+      "side": 1,
+      "notes": "士兵 · 游戏内完整单位",
+      "nodes": 28,
+      "animated": true,
+      "bytes": 483992,
+      "sha256": "f372116a05165935259e98db9ab286b7fa8587c54a1b8dcf571257f1e51eb66b",
+      "min": [
+        -2.11384092104435,
+        -0.018040911402442794,
+        -1.2744999940395356
+      ],
+      "max": [
+        2.11384092104435,
+        2.5380000071525575,
+        1.276500018119812
+      ]
+    },
+    {
+      "category": "units",
+      "key": "sapper",
+      "id": "sapper_blue",
+      "name": "工程兵",
+      "file": "units/sapper_blue.glb",
+      "side": 1,
+      "notes": "士兵 · 游戏内完整单位",
+      "nodes": 28,
+      "animated": true,
+      "bytes": 479516,
+      "sha256": "829016fc648551e39d036bed2f15d34b4cfa672cdf6cf329631302613f859ee0",
+      "min": [
+        -2.11384092104435,
+        -0.018040911402442794,
+        -1.2744999940395356
+      ],
+      "max": [
+        2.11384092104435,
+        2.5380000071525575,
+        1.2934999780654908
+      ]
+    },
+    {
+      "category": "units",
+      "key": "guard",
+      "id": "guard_blue",
+      "name": "旗手卫队",
+      "file": "units/guard_blue.glb",
+      "side": 1,
+      "notes": "士兵 · 游戏内完整单位",
+      "nodes": 38,
+      "animated": true,
+      "bytes": 634064,
+      "sha256": "31a4834f3de2d816f6cc1e1be5cdf1d38419f55ba15a89e0f3bf8db6c9997af4",
+      "min": [
+        -1.4533409210443495,
+        -0.018040911402442794,
+        -1.4334999940395354
+      ],
+      "max": [
+        1.4533409210443495,
+        3.9100000858306885,
+        1.5399999938011169
+      ]
+    },
+    {
+      "category": "units",
+      "key": "signals",
+      "id": "signals_blue",
+      "name": "通信兵",
+      "file": "units/signals_blue.glb",
+      "side": 1,
+      "notes": "士兵 · 游戏内完整单位",
+      "nodes": 28,
+      "animated": true,
+      "bytes": 483792,
+      "sha256": "1b96228b5f9a25f0942e9b229db472e0a17f4078b764e08eef8571b0fe1655dc",
+      "min": [
+        -2.11384092104435,
+        -0.018040911402442794,
+        -1.2744999940395356
+      ],
+      "max": [
+        2.11384092104435,
+        2.9372856616973877,
+        1.2464999871253968
+      ]
+    },
+    {
+      "category": "props",
+      "key": "single_drone",
+      "id": "single_drone_blue",
+      "name": "单架四旋翼",
+      "file": "props/single_drone_blue.glb",
+      "side": 1,
+      "notes": "",
+      "nodes": 6,
+      "animated": true,
+      "bytes": 50100,
+      "sha256": "5065830ad385a1fa095678c294532b141147f11ada4f1a96188ec519bb9bc186",
+      "min": [
+        -1.5095809108976974,
+        -0.4284000098705292,
+        -1.2496355480913772
+      ],
+      "max": [
+        1.5095809108976972,
+        0.5520000023841858,
+        1.5905030972723615
+      ]
+    },
+    {
+      "category": "props",
+      "key": "single_dog",
+      "id": "single_dog_blue",
+      "name": "单体机械犬",
+      "file": "props/single_dog_blue.glb",
+      "side": 1,
+      "notes": "",
+      "nodes": 2,
+      "animated": false,
+      "bytes": 34264,
+      "sha256": "e560ba82bd5b3ef025eb6f8f3be991e78528a2285cb6e6eb75ad36f49a315c5f",
+      "min": [
+        -0.675000011920929,
+        0.0070000034756958485,
+        -1.316499948501587
+      ],
+      "max": [
+        0.675000011920929,
+        1.7549999952316284,
+        1.065000057220459
+      ]
+    },
+    {
+      "category": "props",
+      "key": "parachute",
+      "id": "parachute_blue",
+      "name": "降落伞与吊绳",
+      "file": "props/parachute_blue.glb",
+      "side": 1,
+      "notes": "",
+      "nodes": 1,
+      "animated": false,
+      "bytes": 27156,
+      "sha256": "c8a5ba73710002cd142a3c23306a1dd7f9a413fa5bf0bf2873477191217df2b2",
+      "min": [
+        -2.4908158779144287,
+        0,
+        -2.490321636199951
+      ],
+      "max": [
+        2.4908158779144287,
+        4.571757555007935,
+        2.490321636199951
+      ]
+    },
+    {
+      "category": "formations",
+      "key": "initial",
+      "id": "initial_blue",
+      "name": "开局联合编队",
+      "file": "formations/initial_blue.glb",
+      "side": 1,
+      "notes": "步兵班、装甲运兵车、机动巡逻车、轻型直升机、四旋翼蜂群、双体巡逻舰",
+      "nodes": 61,
+      "animated": true,
+      "bytes": 1104564,
+      "sha256": "2c281acce971fc899f9389d82737539f0951d59454b321b4faaab40ca84922df",
+      "min": [
+        -24.589337825775146,
+        -0.9640000462532043,
+        -16.00190019607544
+      ],
+      "max": [
+        38.91144895553589,
+        11.980249404907227,
+        19.536287307739258
+      ]
+    },
+    {
+      "category": "formations",
+      "key": "convoy",
+      "id": "convoy_blue",
+      "name": "陆军机动纵队",
+      "file": "formations/convoy_blue.glb",
+      "side": 1,
+      "notes": "机动巡逻车、装甲运兵车、重型履带车、战地指挥车、机动医疗车",
+      "nodes": 11,
+      "animated": false,
+      "bytes": 513040,
+      "sha256": "0a4df5c255a05db42e0962d08e2aa6bc30596b0c93874f3de557eb6c9bad9010",
+      "min": [
+        -19.05809998512268,
+        -0.024999985471367836,
+        -12.50190019607544
+      ],
+      "max": [
+        19.557899951934814,
+        5.294290542602539,
+        11.825000047683716
+      ]
+    },
+    {
+      "category": "formations",
+      "key": "flight",
+      "id": "flight_blue",
+      "name": "航空编队",
+      "file": "formations/flight_blue.glb",
+      "side": 1,
+      "notes": "轻型直升机、重型运输机、倾转旋翼机、医疗直升机",
+      "nodes": 15,
+      "animated": true,
+      "bytes": 298196,
+      "sha256": "b5bae77fac527ebe87bbb12d67d1cd0b072c5fe07a886bab4692d7e22a3b7db5",
+      "min": [
+        -22.589337825775146,
+        5.287000060081482,
+        -14.940090074539185
+      ],
+      "max": [
+        24.851376066207884,
+        9.980249404907227,
+        16.275492191314697
+      ]
+    },
+    {
+      "category": "formations",
+      "key": "flotilla",
+      "id": "flotilla_blue",
+      "name": "海上编队",
+      "file": "formations/flotilla_blue.glb",
+      "side": 1,
+      "notes": "突击快艇、登陆气垫艇、双体巡逻舰、海上指挥舰、舰队补给船、海上医院船",
+      "nodes": 13,
+      "animated": false,
+      "bytes": 406860,
+      "sha256": "91ce585d7c3d7cdbff4aaca228ef43a4af4912561f1321249eacc2cb4733e4b2",
+      "min": [
+        -19.61536693572998,
+        -0.9640000462532043,
+        -15.818286895751953
+      ],
+      "max": [
+        19.91144895553589,
+        5.739999771118164,
+        15.036287307739258
+      ]
+    },
+    {
+      "category": "formations",
+      "key": "automata",
+      "id": "automata_blue",
+      "name": "无人平台编组",
+      "file": "formations/automata_blue.glb",
+      "side": 1,
+      "notes": "四旋翼蜂群、机械犬小队、无人履带车、无人水翼艇、飞翼无人机、重载六旋翼",
+      "nodes": 31,
+      "animated": true,
+      "bytes": 529872,
+      "sha256": "eff7f52f071d60872dd199f29d975ab7849b5da35009119f157a0de7de32eca2",
+      "min": [
+        -21.539580910897698,
+        -0.9640000462532043,
+        -11.609635548091378
+      ],
+      "max": [
+        20.688656344413758,
+        9.457103490829468,
+        13.032289505004883
+      ]
+    },
+    {
+      "category": "formations",
+      "key": "support",
+      "id": "support_blue",
+      "name": "工程保障编组",
+      "file": "formations/support_blue.glb",
+      "side": 1,
+      "notes": "机动医疗车、工程抢修车、野战补给站、医疗帐篷、前线指挥塔、驻防营地",
+      "nodes": 13,
+      "animated": false,
+      "bytes": 226868,
+      "sha256": "b277859f41b12607170c9e0f6f078930a40011ab8ca7ef0fbe5a076623f716d9",
+      "min": [
+        -20.184372186660767,
+        -0.024999985471367836,
+        -12.130899906158447
+      ],
+      "max": [
+        20.184372186660767,
+        9.331500053405762,
+        11.427000045776367
+      ]
+    },
+    {
+      "category": "formations",
+      "key": "infantry",
+      "id": "infantry_blue",
+      "name": "步兵混编队",
+      "file": "formations/infantry_blue.glb",
+      "side": 1,
+      "notes": "步兵班、山地步兵、野战军医、工程兵、旗手卫队、通信兵",
+      "nodes": 188,
+      "animated": true,
+      "bytes": 3204428,
+      "sha256": "af9ecf1fc7ac2b3e7e2cc3c06ef3d09166154b5615941febbe571edef89808c8",
+      "min": [
+        -8.61384092104435,
+        -0.018040911402442794,
+        -4.683499994039535
+      ],
+      "max": [
+        8.61384092104435,
+        3.9100000858306885,
+        4.789999993801117
+      ]
+    },
+    {
+      "category": "soldiers",
+      "key": "person_squad",
+      "id": "person_squad_red",
+      "name": "步兵",
+      "file": "soldiers/person_squad_red.glb",
+      "side": -1,
+      "notes": "独立头部、躯干、双肩、髋和膝节点，含行进动画",
+      "nodes": 9,
+      "animated": true,
+      "bytes": 158052,
+      "sha256": "fb2318d916c50c2f8e16437c0fad476a839cd7bb76862d1131d0e92db027bf0e",
+      "min": [
+        -0.5708409210443497,
+        -0.018040911402442794,
+        -0.4124999940395355
+      ],
+      "max": [
+        0.5708409210443497,
+        2.5380000071525575,
+        0.5189999938011169
+      ]
+    },
+    {
+      "category": "soldiers",
+      "key": "person_alpine",
+      "id": "person_alpine_red",
+      "name": "山地步兵",
+      "file": "soldiers/person_alpine_red.glb",
+      "side": -1,
+      "notes": "独立头部、躯干、双肩、髋和膝节点，含行进动画",
+      "nodes": 9,
+      "animated": true,
+      "bytes": 165316,
+      "sha256": "49f39f4a7054a1f1ff3d800b176dba0615578bf484a8651039d7074d3743ed2d",
+      "min": [
+        -0.5708409210443497,
+        -0.018040911402442794,
+        -0.4124999940395355
+      ],
+      "max": [
+        0.5708409210443497,
+        2.5380000071525575,
+        0.5429999828338623
+      ]
+    },
+    {
+      "category": "soldiers",
+      "key": "person_para",
+      "id": "person_para_red",
+      "name": "空降兵",
+      "file": "soldiers/person_para_red.glb",
+      "side": -1,
+      "notes": "独立头部、躯干、双肩、髋和膝节点，含行进动画",
+      "nodes": 9,
+      "animated": true,
+      "bytes": 165308,
+      "sha256": "bd7a0b21023ae87c1f2bbe09a73777a18bcbacfe56d84563a45476e15d46c124",
+      "min": [
+        -0.5708409210443497,
+        -0.018040911402442794,
+        -0.4124999940395355
+      ],
+      "max": [
+        0.5708409210443497,
+        2.5380000071525575,
+        0.5429999828338623
+      ]
+    },
+    {
+      "category": "soldiers",
+      "key": "person_corpsman",
+      "id": "person_corpsman_red",
+      "name": "野战军医",
+      "file": "soldiers/person_corpsman_red.glb",
+      "side": -1,
+      "notes": "独立头部、躯干、双肩、髋和膝节点，含行进动画",
+      "nodes": 9,
+      "animated": true,
+      "bytes": 161788,
+      "sha256": "8b87fa80ec36e09bd7564ba8754b85b3352bffddb246bae58ada1066f0cb74b5",
+      "min": [
+        -0.5708409210443497,
+        -0.018040911402442794,
+        -0.4124999940395355
+      ],
+      "max": [
+        0.5708409210443497,
+        2.5380000071525575,
+        0.593500018119812
+      ]
+    },
+    {
+      "category": "soldiers",
+      "key": "person_sapper",
+      "id": "person_sapper_red",
+      "name": "工程兵",
+      "file": "soldiers/person_sapper_red.glb",
+      "side": -1,
+      "notes": "独立头部、躯干、双肩、髋和膝节点，含行进动画",
+      "nodes": 9,
+      "animated": true,
+      "bytes": 160296,
+      "sha256": "b0d2098c4bd2e1ebf768bbf0adfd5d13f2043a741b8a2034fcca9a3012b23d63",
+      "min": [
+        -0.5708409210443497,
+        -0.018040911402442794,
+        -0.4124999940395355
+      ],
+      "max": [
+        0.5708409210443497,
+        2.5380000071525575,
+        0.6104999780654907
+      ]
+    },
+    {
+      "category": "soldiers",
+      "key": "person_guard",
+      "id": "person_guard_red",
+      "name": "旗手",
+      "file": "soldiers/person_guard_red.glb",
+      "side": -1,
+      "notes": "独立头部、躯干、双肩、髋和膝节点，含行进动画",
+      "nodes": 10,
+      "animated": true,
+      "bytes": 161880,
+      "sha256": "c8d36fd55ee49ff762cfcf52ba67a25b10929eea9636923a9dd25cdc6e45a28a",
+      "min": [
+        -0.5708409210443497,
+        -0.018040911402442794,
+        -0.4124999940395355
+      ],
+      "max": [
+        0.7224999666213989,
+        3.9100000858306885,
+        0.5189999938011169
+      ]
+    },
+    {
+      "category": "soldiers",
+      "key": "person_signals",
+      "id": "person_signals_red",
+      "name": "通信兵",
+      "file": "soldiers/person_signals_red.glb",
+      "side": -1,
+      "notes": "独立头部、躯干、双肩、髋和膝节点，含行进动画",
+      "nodes": 9,
+      "animated": true,
+      "bytes": 161720,
+      "sha256": "5d99d68ad6c72e78d647db0707edfff3689a309c42fea8f991aa28a5a26c7382",
+      "min": [
+        -0.5708409210443497,
+        -0.018040911402442794,
+        -0.4124999940395355
+      ],
+      "max": [
+        0.5708409210443497,
+        2.9372856616973877,
+        0.5634999871253967
+      ]
+    },
+    {
+      "category": "units",
+      "key": "squad",
+      "id": "squad_red",
+      "name": "步兵班",
+      "file": "units/squad_red.glb",
+      "side": -1,
+      "notes": "陆军 · 游戏内完整单位",
+      "nodes": 37,
+      "animated": true,
+      "bytes": 630228,
+      "sha256": "34356d69b9a25befb735d3096598a770ff5dd8a175a5b1a09ddca41fa288514f",
+      "min": [
+        -1.4533409210443495,
+        -0.018040911402442794,
+        -1.4334999940395354
+      ],
+      "max": [
+        1.4533409210443495,
+        2.5380000071525575,
+        1.5399999938011169
+      ]
+    },
+    {
+      "category": "units",
+      "key": "jeep",
+      "id": "jeep_red",
+      "name": "机动巡逻车",
+      "file": "units/jeep_red.glb",
+      "side": -1,
+      "notes": "陆军 · 游戏内完整单位",
+      "nodes": 2,
+      "animated": false,
+      "bytes": 63556,
+      "sha256": "1c53f51e7658f58a548e597ca181e6881725768ae1ae8ad1167da692f5b37705",
+      "min": [
+        -2.0580999851226807,
+        -0.024999985471367836,
+        -3.1803998947143555
+      ],
+      "max": [
+        2.0580999851226807,
+        3.229249954223633,
+        2.9000000953674316
+      ]
+    },
+    {
+      "category": "units",
+      "key": "carrier",
+      "id": "carrier_red",
+      "name": "装甲运兵车",
+      "file": "units/carrier_red.glb",
+      "side": -1,
+      "notes": "陆军 · 游戏内完整单位",
+      "nodes": 2,
+      "animated": false,
+      "bytes": 102332,
+      "sha256": "aba71c1271d3377cdc119afe55dc4ce0af8ef32e99c1bb06f3ae3aebc2800ecc",
+      "min": [
+        -2.4228999614715576,
+        -0.024999985471367836,
+        -4.0019001960754395
+      ],
+      "max": [
+        2.4228999614715576,
+        2.88700008392334,
+        3.674999952316284
+      ]
+    },
+    {
+      "category": "units",
+      "key": "crawler",
+      "id": "crawler_red",
+      "name": "重型履带车",
+      "file": "units/crawler_red.glb",
+      "side": -1,
+      "notes": "陆军 · 游戏内完整单位",
+      "nodes": 2,
+      "animated": false,
+      "bytes": 175920,
+      "sha256": "901f5ec0fe3c139397202fe7981ecfc5e71e7dbe60c7ff7e5cb1526da12ab29f",
+      "min": [
+        -2.5578999519348145,
+        -0.024999985471367836,
+        -4.0019001960754395
+      ],
+      "max": [
+        2.5578999519348145,
+        2.9704999923706055,
+        3.674999952316284
+      ]
+    },
+    {
+      "category": "units",
+      "key": "walker",
+      "id": "walker_red",
+      "name": "山地机甲",
+      "file": "units/walker_red.glb",
+      "side": -1,
+      "notes": "陆军 · 游戏内完整单位",
+      "nodes": 2,
+      "animated": false,
+      "bytes": 23796,
+      "sha256": "7f947e4f1d8a3dec4b52a343c9444b57a13738c6ba5445d38d3c94c4e9dca72c",
+      "min": [
+        -1.524999976158142,
+        0.0070000034756958485,
+        -1.6365000009536743
+      ],
+      "max": [
+        1.524999976158142,
+        3.994999885559082,
+        1.3849999904632568
+      ]
+    },
+    {
+      "category": "units",
+      "key": "command",
+      "id": "command_red",
+      "name": "战地指挥车",
+      "file": "units/command_red.glb",
+      "side": -1,
+      "notes": "陆军 · 游戏内完整单位",
+      "nodes": 2,
+      "animated": false,
+      "bytes": 91092,
+      "sha256": "9d9885219c1cbe2b7acb1c54a30fd2f4a9417dcf70dbc0709c13987b8d2fe9e6",
+      "min": [
+        -2.0580999851226807,
+        -0.024999985471367836,
+        -3.6308999061584473
+      ],
+      "max": [
+        2.0580999851226807,
+        5.294290542602539,
+        3.325000047683716
+      ]
+    },
+    {
+      "category": "units",
+      "key": "heli",
+      "id": "heli_red",
+      "name": "轻型直升机",
+      "file": "units/heli_red.glb",
+      "side": -1,
+      "notes": "空军 · 游戏内完整单位",
+      "nodes": 3,
+      "animated": true,
+      "bytes": 69292,
+      "sha256": "48eb6509ca3fe012a2ead3bb2951a1229b288e2df316373168434adf6dcd2e60",
+      "min": [
+        -5.5893378257751465,
+        -1.712999939918518,
+        -5.708337825775146
+      ],
+      "max": [
+        5.5893378257751465,
+        2.9802494049072266,
+        7.775492191314697
+      ]
+    },
+    {
+      "category": "units",
+      "key": "chinook",
+      "id": "chinook_red",
+      "name": "重型运输机",
+      "file": "units/chinook_red.glb",
+      "side": -1,
+      "notes": "空军 · 游戏内完整单位",
+      "nodes": 4,
+      "animated": true,
+      "bytes": 74668,
+      "sha256": "c852f53c09f73b705e75d1fcf6fc39920f054af2f085cda2817e34378e370763",
+      "min": [
+        -3.1750900745391846,
+        -1.712999939918518,
+        -6.440090074539185
+      ],
+      "max": [
+        3.1750900745391846,
+        2.6130000023841857,
+        6.440090074539185
+      ]
+    },
+    {
+      "category": "units",
+      "key": "tilt",
+      "id": "tilt_red",
+      "name": "倾转旋翼机",
+      "file": "units/tilt_red.glb",
+      "side": -1,
+      "notes": "空军 · 游戏内完整单位",
+      "nodes": 4,
+      "animated": true,
+      "bytes": 82292,
+      "sha256": "c0a3224e18cf68d7979ef4eff0dbcd8d821cb8c3c04dca3880f2250e58b707d2",
+      "min": [
+        -7.8513760662078855,
+        -1.712999939918518,
+        -3.749000072479248
+      ],
+      "max": [
+        7.8513760662078855,
+        2.9802494049072266,
+        7.665674686431885
+      ]
+    },
+    {
+      "category": "units",
+      "key": "wing",
+      "id": "wing_red",
+      "name": "空中指挥机",
+      "file": "units/wing_red.glb",
+      "side": -1,
+      "notes": "空军 · 游戏内完整单位",
+      "nodes": 2,
+      "animated": false,
+      "bytes": 31796,
+      "sha256": "b6098fb9c8625b9c396f5429d5f246abe74781575ec441752d8fa1262e693baf",
+      "min": [
+        -7.4827985763549805,
+        -1.0600000619888306,
+        -4.642999649047852
+      ],
+      "max": [
+        7.4827985763549805,
+        2.4571034908294678,
+        4.532289505004883
+      ]
+    },
+    {
+      "category": "units",
+      "key": "medheli",
+      "id": "medheli_red",
+      "name": "医疗直升机",
+      "file": "units/medheli_red.glb",
+      "side": -1,
+      "notes": "空军 · 游戏内完整单位",
+      "nodes": 3,
+      "animated": true,
+      "bytes": 74120,
+      "sha256": "27ffe0f28fdac0413411e167e865cce3b8312fa8a11a8bb5e2a71a2063b0b35c",
+      "min": [
+        -5.5893378257751465,
+        -1.712999939918518,
+        -5.708337825775146
+      ],
+      "max": [
+        5.5893378257751465,
+        2.9802494049072266,
+        7.775492191314697
+      ]
+    },
+    {
+      "category": "units",
+      "key": "blimp",
+      "id": "blimp_red",
+      "name": "后勤飞艇",
+      "file": "units/blimp_red.glb",
+      "side": -1,
+      "notes": "空军 · 游戏内完整单位",
+      "nodes": 2,
+      "animated": false,
+      "bytes": 34396,
+      "sha256": "122a58b806f2c860cdb8bfd60cc6e90a74aa5afbfecab8471e74938d15c38e74",
+      "min": [
+        -2.551500082015991,
+        -1.8704999685287476,
+        -5.440000057220459
+      ],
+      "max": [
+        2.551500082015991,
+        3.7850000858306885,
+        5.440000057220459
+      ]
+    },
+    {
+      "category": "units",
+      "key": "boat",
+      "id": "boat_red",
+      "name": "突击快艇",
+      "file": "units/boat_red.glb",
+      "side": -1,
+      "notes": "海军 · 游戏内完整单位",
+      "nodes": 2,
+      "animated": false,
+      "bytes": 44604,
+      "sha256": "ab1cbe24d67535736fb620d2c8133031c999882d4047cd13145ba38c70b71e6e",
+      "min": [
+        -1.8814200162887573,
+        -0.9640000462532043,
+        -4.90118932723999
+      ],
+      "max": [
+        1.8814200162887573,
+        3.062000036239624,
+        4.110135555267334
+      ]
+    },
+    {
+      "category": "units",
+      "key": "hover",
+      "id": "hover_red",
+      "name": "登陆气垫艇",
+      "file": "units/hover_red.glb",
+      "side": -1,
+      "notes": "海军 · 游戏内完整单位",
+      "nodes": 2,
+      "animated": false,
+      "bytes": 81544,
+      "sha256": "18fd8eb59145bf7c6f03a0260df05d6255a9bf988d04a11f0f23a7705fbcf9b4",
+      "min": [
+        -2.373152256011963,
+        -0.9640000462532043,
+        -4.90118932723999
+      ],
+      "max": [
+        2.373152256011963,
+        3.4159998893737793,
+        4.477952003479004
+      ]
+    },
+    {
+      "category": "units",
+      "key": "cat",
+      "id": "cat_red",
+      "name": "双体巡逻舰",
+      "file": "units/cat_red.glb",
+      "side": -1,
+      "notes": "海军 · 游戏内完整单位",
+      "nodes": 2,
+      "animated": false,
+      "bytes": 94784,
+      "sha256": "00efd895918fa8efcb53fd77f9e4f4c2af39de7fa7a44490a9479dec7f8bcaa5",
+      "min": [
+        -2.9114489555358887,
+        -0.9640000462532043,
+        -7.318286895751953
+      ],
+      "max": [
+        2.9114489555358887,
+        5.739999771118164,
+        6.536287307739258
+      ]
+    },
+    {
+      "category": "units",
+      "key": "ship",
+      "id": "ship_red",
+      "name": "海上指挥舰",
+      "file": "units/ship_red.glb",
+      "side": -1,
+      "notes": "海军 · 游戏内完整单位",
+      "nodes": 2,
+      "animated": false,
+      "bytes": 69816,
+      "sha256": "926ded04354f6a85fce758233fbeea4facfc5f77059d195f5ef5affad1f3a738",
+      "min": [
+        -2.6153669357299805,
+        -0.9640000462532043,
+        -7.318286895751953
+      ],
+      "max": [
+        2.6153669357299805,
+        5.739999771118164,
+        6.536287307739258
+      ]
+    },
+    {
+      "category": "units",
+      "key": "cargo",
+      "id": "cargo_red",
+      "name": "舰队补给船",
+      "file": "units/cargo_red.glb",
+      "side": -1,
+      "notes": "海军 · 游戏内完整单位",
+      "nodes": 2,
+      "animated": false,
+      "bytes": 63188,
+      "sha256": "62f1042dcf77d21a14cc36f3a64f23098164f685daee1c85ea76145c3d96b68b",
+      "min": [
+        -2.6153669357299805,
+        -0.9640000462532043,
+        -7.318286895751953
+      ],
+      "max": [
+        2.6153669357299805,
+        3.062000036239624,
+        6.536287307739258
+      ]
+    },
+    {
+      "category": "units",
+      "key": "hospital",
+      "id": "hospital_red",
+      "name": "海上医院船",
+      "file": "units/hospital_red.glb",
+      "side": -1,
+      "notes": "海军 · 游戏内完整单位",
+      "nodes": 2,
+      "animated": false,
+      "bytes": 55032,
+      "sha256": "64361608c40e518fd872b8115d56ecfa396ded247472c8e9cf8db28b0cb7483b",
+      "min": [
+        -2.6153669357299805,
+        -0.9640000462532043,
+        -7.318286895751953
+      ],
+      "max": [
+        2.6153669357299805,
+        3.115499973297119,
+        6.536287307739258
+      ]
+    },
+    {
+      "category": "units",
+      "key": "swarm",
+      "id": "swarm_red",
+      "name": "四旋翼蜂群",
+      "file": "units/swarm_red.glb",
+      "side": -1,
+      "notes": "无人部队 · 游戏内完整单位",
+      "nodes": 14,
+      "animated": true,
+      "bytes": 146792,
+      "sha256": "541813b48d67b3b694b820af55618c6da8095ec14801979e0f65b5cd2eda07f4",
+      "min": [
+        -4.539580910897698,
+        -0.4284000098705292,
+        -3.109635548091377
+      ],
+      "max": [
+        4.539580910897697,
+        0.5520000023841858,
+        2.6905030972723614
+      ]
+    },
+    {
+      "category": "units",
+      "key": "dogs",
+      "id": "dogs_red",
+      "name": "机械犬小队",
+      "file": "units/dogs_red.glb",
+      "side": -1,
+      "notes": "无人部队 · 游戏内完整单位",
+      "nodes": 2,
+      "animated": false,
+      "bytes": 99916,
+      "sha256": "a54065ec8ced25d81c378f6984a2ac39b682c1861ff00095207bddd1c3899f3c",
+      "min": [
+        -2.674999952316284,
+        0.0070000034756958485,
+        -2.4565000534057617
+      ],
+      "max": [
+        2.674999952316284,
+        1.7549999952316284,
+        1.9550000429153442
+      ]
+    },
+    {
+      "category": "units",
+      "key": "rover",
+      "id": "rover_red",
+      "name": "无人履带车",
+      "file": "units/rover_red.glb",
+      "side": -1,
+      "notes": "无人部队 · 游戏内完整单位",
+      "nodes": 2,
+      "animated": false,
+      "bytes": 128256,
+      "sha256": "f4b16fa0b1b3f82795a5d0e6e4ea6a57289cb19ed0846a8556d3377db8292927",
+      "min": [
+        -1.9674999713897705,
+        -0.024999985471367836,
+        -2.56030011177063
+      ],
+      "max": [
+        1.9674999713897705,
+        2.809999942779541,
+        2.315000057220459
+      ]
+    },
+    {
+      "category": "units",
+      "key": "foil",
+      "id": "foil_red",
+      "name": "无人水翼艇",
+      "file": "units/foil_red.glb",
+      "side": -1,
+      "notes": "无人部队 · 游戏内完整单位",
+      "nodes": 2,
+      "animated": false,
+      "bytes": 49808,
+      "sha256": "6ab2516ba85a9d741ba1d4992d9feb7e8ebd69c5f892e5bb903ba77ffd5cb56a",
+      "min": [
+        -1.878811001777649,
+        -0.9640000462532043,
+        -5.10423469543457
+      ],
+      "max": [
+        1.878811001777649,
+        3.3970329761505127,
+        4.110135555267334
+      ]
+    },
+    {
+      "category": "units",
+      "key": "uav",
+      "id": "uav_red",
+      "name": "飞翼无人机",
+      "file": "units/uav_red.glb",
+      "side": -1,
+      "notes": "无人部队 · 游戏内完整单位",
+      "nodes": 2,
+      "animated": false,
+      "bytes": 31788,
+      "sha256": "447dc44b3b4dbfc411dda297d548c058de6b47cdb797a1332705e90024ddcdab",
+      "min": [
+        -7.31435489654541,
+        -0.8169999718666077,
+        -4.642999649047852
+      ],
+      "max": [
+        7.31435489654541,
+        2.4571034908294678,
+        4.532289505004883
+      ]
+    },
+    {
+      "category": "units",
+      "key": "hex",
+      "id": "hex_red",
+      "name": "重载六旋翼",
+      "file": "units/hex_red.glb",
+      "side": -1,
+      "notes": "无人部队 · 游戏内完整单位",
+      "nodes": 8,
+      "animated": true,
+      "bytes": 75608,
+      "sha256": "c3cdedb6b5abed5a5164127880e50f30937a6e7bba12a93a3868208cc6989d39",
+      "min": [
+        -3.6886563444137574,
+        -2.118685007095337,
+        -2.9269651465687687
+      ],
+      "max": [
+        3.6886563444137574,
+        0.9503999948501587,
+        3.461975067165845
+      ]
+    },
+    {
+      "category": "units",
+      "key": "medic",
+      "id": "medic_red",
+      "name": "机动医疗车",
+      "file": "units/medic_red.glb",
+      "side": -1,
+      "notes": "工程保障 · 游戏内完整单位",
+      "nodes": 2,
+      "animated": false,
+      "bytes": 81824,
+      "sha256": "9d390a782bac98fb0ab09b6804c7d74af0a9c73452529fd7922e35f39a6915c6",
+      "min": [
+        -2.0580999851226807,
+        -0.024999985471367836,
+        -3.6308999061584473
+      ],
+      "max": [
+        2.0580999851226807,
+        3.308500051498413,
+        3.325000047683716
+      ]
+    },
+    {
+      "category": "units",
+      "key": "crane",
+      "id": "crane_red",
+      "name": "工程抢修车",
+      "file": "units/crane_red.glb",
+      "side": -1,
+      "notes": "工程保障 · 游戏内完整单位",
+      "nodes": 2,
+      "animated": false,
+      "bytes": 82000,
+      "sha256": "9f395f65a580d1fc1c0ce068cb3156e56f6b9e01fda32f8bfadff67bd5739639",
+      "min": [
+        -2.0580999851226807,
+        -0.024999985471367836,
+        -3.6308999061584473
+      ],
+      "max": [
+        2.0580999851226807,
+        4.671852111816406,
+        3.325000047683716
+      ]
+    },
+    {
+      "category": "facilities",
+      "key": "depot",
+      "id": "depot_red",
+      "name": "野战补给站",
+      "file": "facilities/depot_red.glb",
+      "side": -1,
+      "notes": "工程保障 · 游戏内完整单位",
+      "nodes": 2,
+      "animated": false,
+      "bytes": 30004,
+      "sha256": "3cd06b34c29f50ca1e048555ed457f9d03b4622c961c28d56f2a523c4b12ab40",
+      "min": [
+        -3.061500072479248,
+        -0.015000004321336746,
+        -2.875999927520752
+      ],
+      "max": [
+        3.061500072479248,
+        4.104750156402588,
+        2.875999927520752
+      ]
+    },
+    {
+      "category": "facilities",
+      "key": "tent",
+      "id": "tent_red",
+      "name": "医疗帐篷",
+      "file": "facilities/tent_red.glb",
+      "side": -1,
+      "notes": "工程保障 · 游戏内完整单位",
+      "nodes": 2,
+      "animated": false,
+      "bytes": 9952,
+      "sha256": "da6e7efd6003f6b9fc82039144725d59924551e0cf81d2fb9a98a5a8a66a6324",
+      "min": [
+        -3.1843721866607666,
+        -0.015000004321336746,
+        -2.927000045776367
+      ],
+      "max": [
+        3.1843721866607666,
+        4.01865816116333,
+        2.927000045776367
+      ]
+    },
+    {
+      "category": "facilities",
+      "key": "tower",
+      "id": "tower_red",
+      "name": "前线指挥塔",
+      "file": "facilities/tower_red.glb",
+      "side": -1,
+      "notes": "工程保障 · 游戏内完整单位",
+      "nodes": 2,
+      "animated": false,
+      "bytes": 16736,
+      "sha256": "87b3a9b6af16ddb4f4fb6c731fc46cf76b8f043a23b0b85f265065b102877e57",
+      "min": [
+        -3.061500072479248,
+        -0.015000004321336746,
+        -2.875999927520752
+      ],
+      "max": [
+        3.061500072479248,
+        9.331500053405762,
+        2.875999927520752
+      ]
+    },
+    {
+      "category": "facilities",
+      "key": "camp",
+      "id": "camp_red",
+      "name": "驻防营地",
+      "file": "facilities/camp_red.glb",
+      "side": -1,
+      "notes": "工程保障 · 游戏内完整单位",
+      "nodes": 2,
+      "animated": false,
+      "bytes": 8464,
+      "sha256": "3bb0bb845210ae86848c9b6b1ff64058ca808f991575e07d396b76379399b71c",
+      "min": [
+        -3.1843721866607666,
+        -0.015000004321336746,
+        -2.927000045776367
+      ],
+      "max": [
+        3.1843721866607666,
+        4.01865816116333,
+        2.927000045776367
+      ]
+    },
+    {
+      "category": "units",
+      "key": "alpine",
+      "id": "alpine_red",
+      "name": "山地步兵",
+      "file": "units/alpine_red.glb",
+      "side": -1,
+      "notes": "士兵 · 游戏内完整单位",
+      "nodes": 28,
+      "animated": true,
+      "bytes": 494568,
+      "sha256": "e8173a19ebb6b0db49403a19c43770c70f495402b815002c1896169648acf0dc",
+      "min": [
+        -2.11384092104435,
+        -0.018040911402442794,
+        -1.2744999940395356
+      ],
+      "max": [
+        2.11384092104435,
+        2.5380000071525575,
+        1.2259999828338624
+      ]
+    },
+    {
+      "category": "units",
+      "key": "para",
+      "id": "para_red",
+      "name": "空降兵",
+      "file": "units/para_red.glb",
+      "side": -1,
+      "notes": "士兵 · 游戏内完整单位",
+      "nodes": 21,
+      "animated": true,
+      "bytes": 383288,
+      "sha256": "b52ed9844bfeeceedae4ccb826fbec6926ea4dce26c0ad0c8a2cfde45922998e",
+      "min": [
+        -5.233315877914428,
+        -0.018040911402442794,
+        -2.491328239440918
+      ],
+      "max": [
+        5.233315877914428,
+        6.429999828338623,
+        3.249315032958984
+      ]
+    },
+    {
+      "category": "units",
+      "key": "corpsman",
+      "id": "corpsman_red",
+      "name": "野战军医",
+      "file": "units/corpsman_red.glb",
+      "side": -1,
+      "notes": "士兵 · 游戏内完整单位",
+      "nodes": 28,
+      "animated": true,
+      "bytes": 483992,
+      "sha256": "ccf41077417618f0e254a8fbf323b63274188cbb329008a22fb649760c2f7386",
+      "min": [
+        -2.11384092104435,
+        -0.018040911402442794,
+        -1.2744999940395356
+      ],
+      "max": [
+        2.11384092104435,
+        2.5380000071525575,
+        1.276500018119812
+      ]
+    },
+    {
+      "category": "units",
+      "key": "sapper",
+      "id": "sapper_red",
+      "name": "工程兵",
+      "file": "units/sapper_red.glb",
+      "side": -1,
+      "notes": "士兵 · 游戏内完整单位",
+      "nodes": 28,
+      "animated": true,
+      "bytes": 479516,
+      "sha256": "f6bc444e671034a6a17beef8db73e0a35c048f59582ad3bf93978c541b21cf95",
+      "min": [
+        -2.11384092104435,
+        -0.018040911402442794,
+        -1.2744999940395356
+      ],
+      "max": [
+        2.11384092104435,
+        2.5380000071525575,
+        1.2934999780654908
+      ]
+    },
+    {
+      "category": "units",
+      "key": "guard",
+      "id": "guard_red",
+      "name": "旗手卫队",
+      "file": "units/guard_red.glb",
+      "side": -1,
+      "notes": "士兵 · 游戏内完整单位",
+      "nodes": 38,
+      "animated": true,
+      "bytes": 634064,
+      "sha256": "8ae0b1926a11b4bae885a13ecdca13da420c9c97bb9e82742e5759d21861158a",
+      "min": [
+        -1.4533409210443495,
+        -0.018040911402442794,
+        -1.4334999940395354
+      ],
+      "max": [
+        1.4533409210443495,
+        3.9100000858306885,
+        1.5399999938011169
+      ]
+    },
+    {
+      "category": "units",
+      "key": "signals",
+      "id": "signals_red",
+      "name": "通信兵",
+      "file": "units/signals_red.glb",
+      "side": -1,
+      "notes": "士兵 · 游戏内完整单位",
+      "nodes": 28,
+      "animated": true,
+      "bytes": 483792,
+      "sha256": "2dfc5ec6d348c5ca40067d1b36233c35e1e443c5850d4da6e8c61596d742f3aa",
+      "min": [
+        -2.11384092104435,
+        -0.018040911402442794,
+        -1.2744999940395356
+      ],
+      "max": [
+        2.11384092104435,
+        2.9372856616973877,
+        1.2464999871253968
+      ]
+    },
+    {
+      "category": "props",
+      "key": "single_drone",
+      "id": "single_drone_red",
+      "name": "单架四旋翼",
+      "file": "props/single_drone_red.glb",
+      "side": -1,
+      "notes": "",
+      "nodes": 6,
+      "animated": true,
+      "bytes": 50100,
+      "sha256": "33b3ed6ab95d645096a6ac751604c911fcad29617c7537fe7125c7bf573e0f90",
+      "min": [
+        -1.5095809108976974,
+        -0.4284000098705292,
+        -1.2496355480913772
+      ],
+      "max": [
+        1.5095809108976972,
+        0.5520000023841858,
+        1.5905030972723615
+      ]
+    },
+    {
+      "category": "props",
+      "key": "single_dog",
+      "id": "single_dog_red",
+      "name": "单体机械犬",
+      "file": "props/single_dog_red.glb",
+      "side": -1,
+      "notes": "",
+      "nodes": 2,
+      "animated": false,
+      "bytes": 34260,
+      "sha256": "404c0766d62654fb1dc6bdc85451dd7e1b69ff7d5c7dba4641b310a7906f5310",
+      "min": [
+        -0.675000011920929,
+        0.0070000034756958485,
+        -1.316499948501587
+      ],
+      "max": [
+        0.675000011920929,
+        1.7549999952316284,
+        1.065000057220459
+      ]
+    },
+    {
+      "category": "props",
+      "key": "parachute",
+      "id": "parachute_red",
+      "name": "降落伞与吊绳",
+      "file": "props/parachute_red.glb",
+      "side": -1,
+      "notes": "",
+      "nodes": 1,
+      "animated": false,
+      "bytes": 27156,
+      "sha256": "8a5ac048895c9aa66ac53f08af35bcbaba4d67fc6a31a41d2fb1a0bd0bf8155a",
+      "min": [
+        -2.4908158779144287,
+        0,
+        -2.490321636199951
+      ],
+      "max": [
+        2.4908158779144287,
+        4.571757555007935,
+        2.490321636199951
+      ]
+    },
+    {
+      "category": "formations",
+      "key": "initial",
+      "id": "initial_red",
+      "name": "开局联合编队",
+      "file": "formations/initial_red.glb",
+      "side": -1,
+      "notes": "步兵班、装甲运兵车、机动巡逻车、轻型直升机、四旋翼蜂群、双体巡逻舰",
+      "nodes": 61,
+      "animated": true,
+      "bytes": 1104564,
+      "sha256": "25f90ce57b134f7ed45ce6d2f0b379ce720b37f31fd84f42cacb1152dcebc206",
+      "min": [
+        -24.589337825775146,
+        -0.9640000462532043,
+        -16.00190019607544
+      ],
+      "max": [
+        38.91144895553589,
+        11.980249404907227,
+        19.536287307739258
+      ]
+    },
+    {
+      "category": "formations",
+      "key": "convoy",
+      "id": "convoy_red",
+      "name": "陆军机动纵队",
+      "file": "formations/convoy_red.glb",
+      "side": -1,
+      "notes": "机动巡逻车、装甲运兵车、重型履带车、战地指挥车、机动医疗车",
+      "nodes": 11,
+      "animated": false,
+      "bytes": 513040,
+      "sha256": "8196960fb135617744929fe8456117e3ff56484fd231beaef7eeebd9ec6a371d",
+      "min": [
+        -19.05809998512268,
+        -0.024999985471367836,
+        -12.50190019607544
+      ],
+      "max": [
+        19.557899951934814,
+        5.294290542602539,
+        11.825000047683716
+      ]
+    },
+    {
+      "category": "formations",
+      "key": "flight",
+      "id": "flight_red",
+      "name": "航空编队",
+      "file": "formations/flight_red.glb",
+      "side": -1,
+      "notes": "轻型直升机、重型运输机、倾转旋翼机、医疗直升机",
+      "nodes": 15,
+      "animated": true,
+      "bytes": 298196,
+      "sha256": "354f35109cafe5df264d365a9d8a4bf36a15575f1591a9dca530da75a58d9e29",
+      "min": [
+        -22.589337825775146,
+        5.287000060081482,
+        -14.940090074539185
+      ],
+      "max": [
+        24.851376066207884,
+        9.980249404907227,
+        16.275492191314697
+      ]
+    },
+    {
+      "category": "formations",
+      "key": "flotilla",
+      "id": "flotilla_red",
+      "name": "海上编队",
+      "file": "formations/flotilla_red.glb",
+      "side": -1,
+      "notes": "突击快艇、登陆气垫艇、双体巡逻舰、海上指挥舰、舰队补给船、海上医院船",
+      "nodes": 13,
+      "animated": false,
+      "bytes": 406860,
+      "sha256": "bfa8a532d9e8216471107905f5cccec1239d5b3662e7ff6d22623d47aaba6730",
+      "min": [
+        -19.61536693572998,
+        -0.9640000462532043,
+        -15.818286895751953
+      ],
+      "max": [
+        19.91144895553589,
+        5.739999771118164,
+        15.036287307739258
+      ]
+    },
+    {
+      "category": "formations",
+      "key": "automata",
+      "id": "automata_red",
+      "name": "无人平台编组",
+      "file": "formations/automata_red.glb",
+      "side": -1,
+      "notes": "四旋翼蜂群、机械犬小队、无人履带车、无人水翼艇、飞翼无人机、重载六旋翼",
+      "nodes": 31,
+      "animated": true,
+      "bytes": 529872,
+      "sha256": "ea069d0605e5f7f332d6618caf0af9109a94ff8a0a1f702b639a2d3b2038f796",
+      "min": [
+        -21.539580910897698,
+        -0.9640000462532043,
+        -11.609635548091378
+      ],
+      "max": [
+        20.688656344413758,
+        9.457103490829468,
+        13.032289505004883
+      ]
+    },
+    {
+      "category": "formations",
+      "key": "support",
+      "id": "support_red",
+      "name": "工程保障编组",
+      "file": "formations/support_red.glb",
+      "side": -1,
+      "notes": "机动医疗车、工程抢修车、野战补给站、医疗帐篷、前线指挥塔、驻防营地",
+      "nodes": 13,
+      "animated": false,
+      "bytes": 226868,
+      "sha256": "3fc62bfd04b0d83f04679a8fc90fcb4f557173b8de790bb440f84b9b38e67cbf",
+      "min": [
+        -20.184372186660767,
+        -0.024999985471367836,
+        -12.130899906158447
+      ],
+      "max": [
+        20.184372186660767,
+        9.331500053405762,
+        11.427000045776367
+      ]
+    },
+    {
+      "category": "formations",
+      "key": "infantry",
+      "id": "infantry_red",
+      "name": "步兵混编队",
+      "file": "formations/infantry_red.glb",
+      "side": -1,
+      "notes": "步兵班、山地步兵、野战军医、工程兵、旗手卫队、通信兵",
+      "nodes": 188,
+      "animated": true,
+      "bytes": 3204428,
+      "sha256": "d8a93aef614b251abcb39e51aaff6fc6794f9cfd2d1ccb1871ef0a73f633d647",
+      "min": [
+        -8.61384092104435,
+        -0.018040911402442794,
+        -4.683499994039535
+      ],
+      "max": [
+        8.61384092104435,
+        3.9100000858306885,
+        4.789999993801117
+      ]
+    },
+    {
+      "category": "facilities",
+      "key": "island_0",
+      "id": "island_0_blue",
+      "name": "蓝方基地",
+      "file": "facilities/island_0_blue.glb",
+      "side": 1,
+      "notes": "含平台与配套设施",
+      "nodes": 3,
+      "animated": false,
+      "bytes": 227756,
+      "sha256": "8c3baf48f6bc95420934d82581fbeae7ca82fa8b9472e07b7abece176c2ea9e3",
+      "min": [
+        -17.290000915527344,
+        -0.4729999899864197,
+        -17.290000915527344
+      ],
+      "max": [
+        17.290000915527344,
+        11.61400032043457,
+        17.290000915527344
+      ]
+    },
+    {
+      "category": "facilities",
+      "key": "island_1",
+      "id": "island_1",
+      "name": "A 据点",
+      "file": "facilities/island_1.glb",
+      "side": 0,
+      "notes": "含平台与配套设施",
+      "nodes": 3,
+      "animated": false,
+      "bytes": 77776,
+      "sha256": "b0d14cab4fc66e8595a6b52ed1492521e347d192d1ac0d5cd8e7bc496d21cd42",
+      "min": [
+        -12.43575668334961,
+        -0.4729999899864197,
+        -10.329999923706055
+      ],
+      "max": [
+        10.329999923706055,
+        8.880000114440918,
+        10.329999923706055
+      ]
+    },
+    {
+      "category": "facilities",
+      "key": "island_2",
+      "id": "island_2",
+      "name": "B 据点",
+      "file": "facilities/island_2.glb",
+      "side": 0,
+      "notes": "含平台与配套设施",
+      "nodes": 3,
+      "animated": false,
+      "bytes": 85216,
+      "sha256": "d79cbb093d05880fb50e9de342ca152f78f92b4ea96ec72dae3b8634e75f6df5",
+      "min": [
+        -10.329999923706055,
+        -0.4729999899864197,
+        -10.329999923706055
+      ],
+      "max": [
+        12.085000038146973,
+        8.880000114440918,
+        10.329999923706055
+      ]
+    },
+    {
+      "category": "facilities",
+      "key": "island_3",
+      "id": "island_3",
+      "name": "C 据点",
+      "file": "facilities/island_3.glb",
+      "side": 0,
+      "notes": "含平台与配套设施",
+      "nodes": 3,
+      "animated": false,
+      "bytes": 90232,
+      "sha256": "de9d606b5b05c39b2b6074d3e30ea5ce1a87aa66f1a4ea7e6ef867f6a4262299",
+      "min": [
+        -10.329999923706055,
+        -0.4729999899864197,
+        -10.329999923706055
+      ],
+      "max": [
+        11.675999641418457,
+        8.880000114440918,
+        10.329999923706055
+      ]
+    },
+    {
+      "category": "facilities",
+      "key": "island_4",
+      "id": "island_4_red",
+      "name": "红方基地",
+      "file": "facilities/island_4_red.glb",
+      "side": -1,
+      "notes": "含平台与配套设施",
+      "nodes": 3,
+      "animated": false,
+      "bytes": 227780,
+      "sha256": "382460c6fc112f7a5b3022a8937f04f1074d25c3edac73aa440d4ebcef5ca37a",
+      "min": [
+        -17.290000915527347,
+        -0.4729999899864197,
+        -17.290000915527347
+      ],
+      "max": [
+        17.290000915527347,
+        11.61400032043457,
+        17.290000915527347
+      ]
+    },
+    {
+      "category": "facilities",
+      "key": "base_platform",
+      "id": "base_platform",
+      "name": "基地平台",
+      "file": "facilities/base_platform.glb",
+      "side": 0,
+      "notes": "",
+      "nodes": 1,
+      "animated": false,
+      "bytes": 36876,
+      "sha256": "b5c12cdf237c14cb1e5efc25caaeda8ee7cec04cf9c775d3bbdaa37a9423db89",
+      "min": [
+        -17.290000915527344,
+        0,
+        -17.290000915527344
+      ],
+      "max": [
+        17.290000915527344,
+        0.6304999887943268,
+        17.290000915527344
+      ]
+    },
+    {
+      "category": "facilities",
+      "key": "outpost_platform",
+      "id": "outpost_platform",
+      "name": "据点平台",
+      "file": "facilities/outpost_platform.glb",
+      "side": 0,
+      "notes": "",
+      "nodes": 1,
+      "animated": false,
+      "bytes": 36884,
+      "sha256": "0456db090735971d416a6aa4d36d2d5a735eb2294b98abeed7bfbaa513b04b6a",
+      "min": [
+        -10.329999923706055,
+        0,
+        -10.329999923706055
+      ],
+      "max": [
+        10.329999923706055,
+        0.6304999887943268,
+        10.329999923706055
+      ]
+    },
+    {
+      "category": "facilities",
+      "key": "hangar",
+      "id": "hangar",
+      "name": "半圆机库",
+      "file": "facilities/hangar.glb",
+      "side": 0,
+      "notes": "",
+      "nodes": 1,
+      "animated": false,
+      "bytes": 46980,
+      "sha256": "89c78b6aff2bcd2b7e8180b8a20e002a1504aa487962ea0e6f403464f24cfd53",
+      "min": [
+        -4.07800030708313,
+        0,
+        -5.164250135421753
+      ],
+      "max": [
+        4.07800030708313,
+        7.7774529457092285,
+        5.164250135421753
+      ]
+    },
+    {
+      "category": "facilities",
+      "key": "control_tower",
+      "id": "control_tower",
+      "name": "基地指挥塔",
+      "file": "facilities/control_tower.glb",
+      "side": 0,
+      "notes": "",
+      "nodes": 1,
+      "animated": false,
+      "bytes": 27480,
+      "sha256": "4c95b9a34b9001da93dd171286554a07c71ae04eb775fc0e6b47066cf12f7f51",
+      "min": [
+        -2.7229999899864197,
+        0,
+        -2.6760001182556152
+      ],
+      "max": [
+        2.7229999899864197,
+        11.608000429347157,
+        2.6760001182556152
+      ]
+    },
+    {
+      "category": "facilities",
+      "key": "apron",
+      "id": "apron",
+      "name": "停机坪引道",
+      "file": "facilities/apron.glb",
+      "side": 0,
+      "notes": "",
+      "nodes": 1,
+      "animated": false,
+      "bytes": 2100,
+      "sha256": "3c7c8eeff36a6872f64b905109ce91a9b370144b4d945ba30615e5463c964356",
+      "min": [
+        -3.955000162124634,
+        0,
+        -3.3004997968673706
+      ],
+      "max": [
+        3.955000162124634,
+        0.1809999905526638,
+        3.3004997968673706
+      ]
+    },
+    {
+      "category": "facilities",
+      "key": "fuel_depot",
+      "id": "fuel_depot",
+      "name": "燃料储罐组",
+      "file": "facilities/fuel_depot.glb",
+      "side": 0,
+      "notes": "",
+      "nodes": 1,
+      "animated": false,
+      "bytes": 30040,
+      "sha256": "2964a53cd9a0f7e81dba2a179216ce9116d6e0fff649a1b04dc6d5dfea7ae7f9",
+      "min": [
+        -5.114000201225281,
+        0,
+        -1.568000316619873
+      ],
+      "max": [
+        5.114000201225281,
+        3.7009999081492424,
+        1.568000316619873
+      ]
+    },
+    {
+      "category": "props",
+      "key": "cargo_stack",
+      "id": "cargo_stack",
+      "name": "补给箱堆",
+      "file": "props/cargo_stack.glb",
+      "side": 0,
+      "notes": "",
+      "nodes": 1,
+      "animated": false,
+      "bytes": 31140,
+      "sha256": "89a1a1a913bd4d6bbd03df95a11ce130ac6ee994674e5bb651c133ca91fc2fe8",
+      "min": [
+        -3.58594012260437,
+        0,
+        -1.188389778137207
+      ],
+      "max": [
+        3.58594012260437,
+        1.0222599655389786,
+        1.188389778137207
+      ]
+    },
+    {
+      "category": "facilities",
+      "key": "runway",
+      "id": "runway",
+      "name": "跑道",
+      "file": "facilities/runway.glb",
+      "side": 0,
+      "notes": "",
+      "nodes": 1,
+      "animated": false,
+      "bytes": 11728,
+      "sha256": "a4d9c2ae406d92dcab2b9793dbdd676183049ead1b495546f6e295bfc83bf449",
+      "min": [
+        -10,
+        0,
+        -2.9050002098083496
+      ],
+      "max": [
+        10,
+        0.1445000022649765,
+        2.9050002098083496
+      ]
+    },
+    {
+      "category": "facilities",
+      "key": "helipad",
+      "id": "helipad",
+      "name": "直升机停机坪",
+      "file": "facilities/helipad.glb",
+      "side": 0,
+      "notes": "",
+      "nodes": 1,
+      "animated": false,
+      "bytes": 18276,
+      "sha256": "f8a73b04d0d3b5c94483ac95ef190f61b56c95465b9c310c654adc72ebe7f583",
+      "min": [
+        -5.225667834281921,
+        0,
+        -5.236000061035156
+      ],
+      "max": [
+        5.225667834281921,
+        0.2510000020265579,
+        5.236000061035156
+      ]
+    },
+    {
+      "category": "facilities",
+      "key": "field_shelter",
+      "id": "field_shelter",
+      "name": "野外营房",
+      "file": "facilities/field_shelter.glb",
+      "side": 0,
+      "notes": "",
+      "nodes": 1,
+      "animated": false,
+      "bytes": 3592,
+      "sha256": "5031609edd76d527f73445d383e353b58a07c98bc0a82a28e060b1efbcdf7cb9",
+      "min": [
+        -3.4357566833496094,
+        0,
+        -3.1205000281333923
+      ],
+      "max": [
+        3.4357566833496094,
+        4.047233413904905,
+        3.1205000281333923
+      ]
+    },
+    {
+      "category": "props",
+      "key": "paired_crates",
+      "id": "paired_crates",
+      "name": "物资箱组",
+      "file": "props/paired_crates.glb",
+      "side": 0,
+      "notes": "",
+      "nodes": 1,
+      "animated": false,
+      "bytes": 7332,
+      "sha256": "437aa4d56a51cded941ab3b7567a09cbec154dc4b32d1967c03e5ddc3c0dc4eb",
+      "min": [
+        -2.170399785041809,
+        0,
+        -0.8873996734619141
+      ],
+      "max": [
+        2.170399785041809,
+        1.6116000190377235,
+        0.8873996734619141
+      ]
+    },
+    {
+      "category": "props",
+      "key": "containers",
+      "id": "containers",
+      "name": "集装箱组",
+      "file": "props/containers.glb",
+      "side": 0,
+      "notes": "",
+      "nodes": 1,
+      "animated": false,
+      "bytes": 16996,
+      "sha256": "6d8d33c7522c069054fe17ab8f91cb85b0c5bb7c88f4a931f0de08c12b77839e",
+      "min": [
+        -3.302999973297119,
+        0,
+        -2.851500153541565
+      ],
+      "max": [
+        3.302999973297119,
+        2.6819999180734158,
+        2.851500153541565
+      ]
+    },
+    {
+      "category": "facilities",
+      "key": "storage_tanks",
+      "id": "storage_tanks",
+      "name": "港区储罐",
+      "file": "facilities/storage_tanks.glb",
+      "side": 0,
+      "notes": "",
+      "nodes": 1,
+      "animated": false,
+      "bytes": 21976,
+      "sha256": "3b74fc53fc39ded0236d0641bd8e83bd2100e969bd9570fe35c38d8a188f767f",
+      "min": [
+        -2.294999837875366,
+        0,
+        -4.795000076293945
+      ],
+      "max": [
+        2.294999837875366,
+        4.411499977111816,
+        4.795000076293945
+      ]
+    },
+    {
+      "category": "props",
+      "key": "flagpole",
+      "id": "flagpole",
+      "name": "旗台及旗杆",
+      "file": "props/flagpole.glb",
+      "side": 0,
+      "notes": "",
+      "nodes": 1,
+      "animated": false,
+      "bytes": 11380,
+      "sha256": "e570bba619b3efcd87fe7b23cf0d1ac050a188b5aa370cc6f46aa5a15e3ad524",
+      "min": [
+        -4.235000133514404,
+        0,
+        -4.235000133514404
+      ],
+      "max": [
+        4.235000133514404,
+        8.823500104248524,
+        4.235000133514404
+      ]
+    },
+    {
+      "category": "props",
+      "key": "beacons",
+      "id": "beacons",
+      "name": "灯柱组",
+      "file": "props/beacons.glb",
+      "side": 0,
+      "notes": "",
+      "nodes": 1,
+      "animated": false,
+      "bytes": 21112,
+      "sha256": "f15f01e2f2fc930fe0adac73f9c3d2ffc9f8594fff17f7ffec5beef93ade0161",
+      "min": [
+        -14.040857315063477,
+        0,
+        -14.040857315063477
+      ],
+      "max": [
+        14.040857315063477,
+        3.1840000972151756,
+        14.040857315063477
+      ]
+    },
+    {
+      "category": "props",
+      "key": "pennant",
+      "id": "pennant",
+      "name": "旗面",
+      "file": "props/pennant.glb",
+      "side": 0,
+      "notes": "",
+      "nodes": 1,
+      "animated": false,
+      "bytes": 3172,
+      "sha256": "55f173aa9af25d686761ce1ed0fd4d0f49669bc577f4f1440df4a6ca40c2b5e8",
+      "min": [
+        -2.185000017285347,
+        0,
+        -0.3291945978999138
+      ],
+      "max": [
+        2.185000017285347,
+        2.7070000171661377,
+        0.3291945978999138
+      ]
+    },
+    {
+      "category": "props",
+      "key": "crate",
+      "id": "crate",
+      "name": "补给箱",
+      "file": "props/crate.glb",
+      "side": 0,
+      "notes": "",
+      "nodes": 1,
+      "animated": false,
+      "bytes": 4296,
+      "sha256": "693596ae95359b25cefc3d3bc9f0eee3dcc8f7439f68eacea9c59636b90e171b",
+      "min": [
+        -1.2204300165176392,
+        0,
+        -1.0409549474716187
+      ],
+      "max": [
+        1.2204300165176392,
+        1.8904700055718422,
+        1.0409549474716187
+      ]
+    },
+    {
+      "category": "environment",
+      "key": "boulder",
+      "id": "boulder",
+      "name": "岸礁",
+      "file": "environment/boulder.glb",
+      "side": 0,
+      "notes": "",
+      "nodes": 1,
+      "animated": false,
+      "bytes": 6836,
+      "sha256": "115dfdcaa5faca99e3e445a374fa0da04c4aa2567b81bd0b8b29c7ba25c97b9d",
+      "min": [
+        -2.988797187805176,
+        0,
+        -2.5404775142669678
+      ],
+      "max": [
+        2.988797187805176,
+        4.699686527252197,
+        2.5404775142669678
+      ]
+    },
+    {
+      "category": "environment",
+      "key": "palm_0",
+      "id": "palm_0",
+      "name": "海岛棕榈 I",
+      "file": "environment/palm_0.glb",
+      "side": 0,
+      "notes": "",
+      "nodes": 1,
+      "animated": false,
+      "bytes": 11764,
+      "sha256": "a1051847dd7b49567bf4ae067985dd77c341ae04a7a60ce614adab96b3a98de2",
+      "min": [
+        -2.3734891414642334,
+        0,
+        -2.6952245235443115
+      ],
+      "max": [
+        2.3734891414642334,
+        6.218327462673187,
+        2.6952245235443115
+      ]
+    },
+    {
+      "category": "environment",
+      "key": "palm_1",
+      "id": "palm_1",
+      "name": "海岛棕榈 II",
+      "file": "environment/palm_1.glb",
+      "side": 0,
+      "notes": "",
+      "nodes": 1,
+      "animated": false,
+      "bytes": 11760,
+      "sha256": "6ad63e9f85cb2e140c84d065980d187900f2c495436a6f5a829127ba61f1918e",
+      "min": [
+        -3.163140892982483,
+        0,
+        -2.945797920227051
+      ],
+      "max": [
+        3.163140892982483,
+        6.0423082411289215,
+        2.945797920227051
+      ]
+    },
+    {
+      "category": "environment",
+      "key": "palm_2",
+      "id": "palm_2",
+      "name": "海岛棕榈 III",
+      "file": "environment/palm_2.glb",
+      "side": 0,
+      "notes": "",
+      "nodes": 1,
+      "animated": false,
+      "bytes": 11768,
+      "sha256": "a608262670ce7d47aef79f9db402dca2f7e4cd788096a092102c2eafb16843c6",
+      "min": [
+        -2.604573607444763,
+        0,
+        -2.8835760354995728
+      ],
+      "max": [
+        2.604573607444763,
+        6.634292751550674,
+        2.8835760354995728
+      ]
+    },
+    {
+      "category": "environment",
+      "key": "pine_3",
+      "id": "pine_3",
+      "name": "常青松",
+      "file": "environment/pine_3.glb",
+      "side": 0,
+      "notes": "",
+      "nodes": 1,
+      "animated": false,
+      "bytes": 9140,
+      "sha256": "19bf3134fcc57d941fb1460226ccf431879e3490e4b5b524a3bfa67df4b1362e",
+      "min": [
+        -1.3899999856948853,
+        0,
+        -1.3899999856948853
+      ],
+      "max": [
+        1.3899999856948853,
+        6.579999923706055,
+        1.3899999856948853
+      ]
+    },
+    {
+      "category": "environment",
+      "key": "pine_0",
+      "id": "pine_0",
+      "name": "积雪松树",
+      "file": "environment/pine_0.glb",
+      "side": 0,
+      "notes": "",
+      "nodes": 1,
+      "animated": false,
+      "bytes": 15728,
+      "sha256": "e38eb07a63d0a5e9ad9f18b9a575152319cd7dc61cc1b3ba4cc6bd827280d475",
+      "min": [
+        -1.3899999856948853,
+        0,
+        -1.3899999856948853
+      ],
+      "max": [
+        1.3899999856948853,
+        6.75,
+        1.3899999856948853
+      ]
+    },
+    {
+      "category": "environment",
+      "key": "bridge_0_1",
+      "id": "bridge_0_1",
+      "name": "跨海桥 蓝方基地 — A",
+      "file": "environment/bridge_0_1.glb",
+      "side": 0,
+      "notes": "翡翠群岛桥体，长轴已转至 Z 方向",
+      "nodes": 1,
+      "animated": false,
+      "bytes": 54792,
+      "sha256": "2d5e45820c23be8ae9c498e5135f6b369221d099fccafa5da857fcd72607dc92",
+      "min": [
+        -19.211151545167098,
+        0,
+        -21.66882825863291
+      ],
+      "max": [
+        19.211151545167098,
+        6.868388056755066,
+        21.66882825863291
+      ]
+    },
+    {
+      "category": "environment",
+      "key": "bridge_0_2",
+      "id": "bridge_0_2",
+      "name": "跨海桥 蓝方基地 — B",
+      "file": "environment/bridge_0_2.glb",
+      "side": 0,
+      "notes": "翡翠群岛桥体，长轴已转至 Z 方向",
+      "nodes": 1,
+      "animated": false,
+      "bytes": 49584,
+      "sha256": "c9d918d06d36a03bba474c5162ff85b594a17b4ad929d4f58004c66b45685805",
+      "min": [
+        -18.2828025106066,
+        0,
+        -18.97040039066985
+      ],
+      "max": [
+        18.2828025106066,
+        6.673594772815704,
+        18.970400390669848
+      ]
+    },
+    {
+      "category": "environment",
+      "key": "bridge_1_2",
+      "id": "bridge_1_2",
+      "name": "跨海桥 A — B",
+      "file": "environment/bridge_1_2.glb",
+      "side": 0,
+      "notes": "翡翠群岛桥体，长轴已转至 Z 方向",
+      "nodes": 1,
+      "animated": false,
+      "bytes": 64780,
+      "sha256": "4a7d72da8337bf4e3774c08c4d39f908511ebababf08ded71fb7920b75d6be1e",
+      "min": [
+        -7.347885972733744,
+        0,
+        -23.35796696725611
+      ],
+      "max": [
+        7.347885972733744,
+        6.8746455907821655,
+        23.357966967256118
+      ]
+    },
+    {
+      "category": "environment",
+      "key": "bridge_1_4",
+      "id": "bridge_1_4",
+      "name": "跨海桥 A — 红方基地",
+      "file": "environment/bridge_1_4.glb",
+      "side": 0,
+      "notes": "翡翠群岛桥体，长轴已转至 Z 方向",
+      "nodes": 1,
+      "animated": false,
+      "bytes": 128144,
+      "sha256": "3c99733b1b367ac81c63718a19d2f4a8d86c9f736f845f2f402bd9a7639e3689",
+      "min": [
+        -35.84710676407416,
+        0,
+        -48.887407054674554
+      ],
+      "max": [
+        35.84710676407417,
+        6.875820994377136,
+        48.887407054674554
+      ]
+    },
+    {
+      "category": "environment",
+      "key": "bridge_2_3",
+      "id": "bridge_2_3",
+      "name": "跨海桥 B — C",
+      "file": "environment/bridge_2_3.glb",
+      "side": 0,
+      "notes": "翡翠群岛桥体，长轴已转至 Z 方向",
+      "nodes": 1,
+      "animated": false,
+      "bytes": 64776,
+      "sha256": "1880d6c6ac0264e6717566a49101322dce56844e08b50102df2d80b16062dcf8",
+      "min": [
+        -7.347885646576268,
+        0,
+        -23.357966934227512
+      ],
+      "max": [
+        7.347885646576268,
+        6.8746455907821655,
+        23.357966934227512
+      ]
+    },
+    {
+      "category": "environment",
+      "key": "bridge_2_4",
+      "id": "bridge_2_4",
+      "name": "跨海桥 B — 红方基地",
+      "file": "environment/bridge_2_4.glb",
+      "side": 0,
+      "notes": "翡翠群岛桥体，长轴已转至 Z 方向",
+      "nodes": 1,
+      "animated": false,
+      "bytes": 49588,
+      "sha256": "2f6d6fe29fcbbeb1945aa39cec9aa406ebbcb3e044242d0d5a19f4763831f6ca",
+      "min": [
+        -18.2828025106066,
+        0,
+        -18.970400390669848
+      ],
+      "max": [
+        18.2828025106066,
+        6.673594772815704,
+        18.97040039066985
+      ]
+    },
+    {
+      "category": "environment",
+      "key": "bridge_0_3",
+      "id": "bridge_0_3",
+      "name": "跨海桥 蓝方基地 — C",
+      "file": "environment/bridge_0_3.glb",
+      "side": 0,
+      "notes": "翡翠群岛桥体，长轴已转至 Z 方向",
+      "nodes": 1,
+      "animated": false,
+      "bytes": 128144,
+      "sha256": "35fd1c1259ea684e8028e7cf8ac2db44128df753488e1fcee059ecc16438bee4",
+      "min": [
+        -35.84710764546266,
+        0,
+        -48.887407418884685
+      ],
+      "max": [
+        35.84710764546266,
+        6.875820994377136,
+        48.887407418884685
+      ]
+    },
+    {
+      "category": "environment",
+      "key": "bridge_3_4",
+      "id": "bridge_3_4",
+      "name": "跨海桥 C — 红方基地",
+      "file": "environment/bridge_3_4.glb",
+      "side": 0,
+      "notes": "翡翠群岛桥体，长轴已转至 Z 方向",
+      "nodes": 1,
+      "animated": false,
+      "bytes": 54792,
+      "sha256": "a27b9753d0f5358b3ea54fc918d4cd6504d16e43fcfd3cb7a5b95606beee4dde",
+      "min": [
+        -19.211151545167098,
+        0,
+        -21.66882825863291
+      ],
+      "max": [
+        19.211151545167098,
+        6.868388056755066,
+        21.66882825863291
+      ]
+    },
+    {
+      "category": "maps",
+      "key": "archipelago_0",
+      "id": "archipelago_0",
+      "name": "翡翠群岛",
+      "file": "maps/archipelago_0.glb",
+      "side": 0,
+      "notes": "地形、静态海面、桥梁、植被、两座基地与三个据点，不含单位和界面",
+      "nodes": 678,
+      "animated": false,
+      "bytes": 6305444,
+      "sha256": "ced047e8e69b1f8166de2ba47a5988b2a0a7616f084e4b27240c9a9cb4df4e1c",
+      "min": [
+        -192,
+        -18,
+        -192
+      ],
+      "max": [
+        192,
+        44.2169303894043,
+        192
+      ]
+    },
+    {
+      "category": "maps",
+      "key": "archipelago_1",
+      "id": "archipelago_1",
+      "name": "赤沙港湾",
+      "file": "maps/archipelago_1.glb",
+      "side": 0,
+      "notes": "地形、静态海面、桥梁、植被、两座基地与三个据点，不含单位和界面",
+      "nodes": 210,
+      "animated": false,
+      "bytes": 8847844,
+      "sha256": "9b11eee2018a4b5f53034477839dc52a2a25ab041676343e754e20fe412e1e1a",
+      "min": [
+        -192,
+        -18,
+        -192
+      ],
+      "max": [
+        192,
+        50.905784606933594,
+        192
+      ]
+    },
+    {
+      "category": "maps",
+      "key": "archipelago_2",
+      "id": "archipelago_2",
+      "name": "霜峰列岛",
+      "file": "maps/archipelago_2.glb",
+      "side": 0,
+      "notes": "地形、静态海面、桥梁、植被、两座基地与三个据点，不含单位和界面",
+      "nodes": 650,
+      "animated": false,
+      "bytes": 6719496,
+      "sha256": "2b5e4cb27f4bd954bc10530b295fefbc9054be584341043bf013db99538abf6b",
+      "min": [
+        -192,
+        -18,
+        -192
+      ],
+      "max": [
+        192,
+        44.732418060302734,
+        192
+      ]
+    }
+  ]
+}

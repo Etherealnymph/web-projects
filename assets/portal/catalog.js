@@ -182,12 +182,16 @@ window.PORTAL_DATA = [
     "desc": "大学生数学竞赛、半导体物理与器件等学习题库。",
     "accent": "#f97316",
     "icon": "∑",
-    "total": 2,
+    "total": 3,
     "sub_categories": [
       {
         "tag": "竞赛复习",
-        "count": 1,
+        "count": 2,
         "preview": [
+          {
+            "title": "第十一届集创赛赛题目录",
+            "icon": "芯"
+          },
           {
             "title": "大学生数学竞赛",
             "icon": "∑"
@@ -214,6 +218,24 @@ window.PORTAL_DATA = [
         "entries": [{ "href": "courses/index.html", "span": "课程中心" }],
         "search": "课程中心 分区 题库 错题 PPT 课件 术语 词汇 学习进度",
         "section": "learning-quiz"
+      },
+      {
+        "title": "第十一届集创赛赛题目录",
+        "icon": "芯",
+        "tag": "竞赛复习",
+        "desc": "按 14 个技术方向浏览集创赛赛题，查看选题推荐、企业资料和本科题目合集。",
+        "entries": [
+          {
+            "href": "ciciec/11ciciecindex.html",
+            "target": "",
+            "rel": "",
+            "span": "ciciec/11ciciecindex.html",
+            "label": "浏览赛题 →"
+          }
+        ],
+        "search": "第十一届集创赛 ciciec 11ciciec 集成电路创新创业大赛 芯片 竞赛 赛题 命题 选题 企业",
+        "section": "learning-quiz",
+        "sectionTitle": "学习题库"
       },
       {
         "title": "大学生数学竞赛",
@@ -1275,7 +1297,7 @@ window.PORTAL_DATA = [
     "desc": "多人在线 IO 游戏与本地游戏集合。",
     "accent": "#8b5cf6",
     "icon": "◆",
-    "total": 9,
+    "total": 11,
     "sub_categories": [
       {
         "tag": "在线游戏",
@@ -1311,8 +1333,16 @@ window.PORTAL_DATA = [
       },
       {
         "tag": "3D 游戏",
-        "count": 1,
+        "count": 3,
         "preview": [
+          {
+            "title": "群岛前线 · ISLAND COMMAND",
+            "icon": "⚑"
+          },
+          {
+            "title": "逐潮 · TIDE RUSH",
+            "icon": "≋"
+          },
           {
             "title": "霓虹疾驰 · NEON RUSH",
             "icon": "◇"
@@ -1426,6 +1456,42 @@ window.PORTAL_DATA = [
           }
         ],
         "search": "迷你世界 MiniWorld 像素宇宙 3D 沙盒 建造 战斗",
+        "section": "games",
+        "sectionTitle": "游戏分区"
+      },
+      {
+        "title": "群岛前线 · ISLAND COMMAND",
+        "icon": "⚑",
+        "tag": "3D 游戏",
+        "desc": "指挥陆海空、士兵和无人编队，在三张地图上争夺据点。可部署 36 种编队与设施。",
+        "entries": [
+          {
+            "href": "island-command/index.html",
+            "target": "",
+            "rel": "",
+            "span": "island-command/index.html",
+            "label": "开始游戏 →"
+          }
+        ],
+        "search": "群岛前线 island command island-command 3D 即时策略 军队 士兵 无人机 编队 夺旗 游戏",
+        "section": "games",
+        "sectionTitle": "游戏分区"
+      },
+      {
+        "title": "逐潮 · TIDE RUSH",
+        "icon": "≋",
+        "tag": "3D 游戏",
+        "desc": "驾驶喷射艇挑战三条赛道，借跳台完成空翻，也可以切换到自由航行模式。",
+        "entries": [
+          {
+            "href": "tide-rush/index.html",
+            "target": "",
+            "rel": "",
+            "span": "tide-rush/index.html",
+            "label": "开始游戏 →"
+          }
+        ],
+        "search": "逐潮 tide rush tide-rush 3D 喷射艇 快艇 竞速 水上 赛道 空翻 游戏",
         "section": "games",
         "sectionTitle": "游戏分区"
       },

@@ -242,6 +242,8 @@
   window.addEventListener("storage", showReviews);
   showReviews();
   if (!isDetail || Object.hasOwn(catalog, sectionId)) display([]);
-  refreshCatalog();
+  // The offline hub already has its built-in courses and glossary. A file://
+  // document cannot fetch the optional JSON catalog in Chrome or Edge.
+  if (isDetail || location.protocol !== "file:") refreshCatalog();
   if (canTryLocal) setInterval(() => { if (!document.hidden && enabled && !busy) refreshCatalog(); }, 4000);
 })();
