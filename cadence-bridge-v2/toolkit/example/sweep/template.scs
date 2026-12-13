@@ -1,0 +1,7 @@
+simulator lang=spectre
+V1 (vin 0) vsource type=pulse val0=0 val1={{supply}} delay=5n rise=100p fall=100p width=150n period=300n
+R1 (vin out) resistor r={{R}}
+C1 (out 0) capacitor c=1p
+saveOptions options save=selected
+save vin out
+sweepTran tran stop=100n maxstep=200p

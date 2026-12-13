@@ -1,0 +1,29 @@
+{
+  "file": "step.tran",
+  "bytes": 1876498,
+  "sha256": "d514f10c6a2a7aaa6690160e0c7efe6accaa01299fec231947191f10bb624ca8",
+  "python": "3.13.11",
+  "numpy": "2.2.6",
+  "os": "Windows",
+  "rounds": 3,
+  "hot_reads_per_round": 1000,
+  "values": 65090,
+  "equal": true,
+  "reference_ms": [
+    197.3902,
+    210.648,
+    201.5919
+  ],
+  "cold_ms": [
+    61.8255,
+    64.2789,
+    70.143
+  ],
+  "hot_ms": [
+    0.2076025,
+    0.1807231,
+    0.1634029
+  ],
+  "cold_speedup": 3.136206437882416,
+  "hot_speedup": 1115.4738934867762
+}

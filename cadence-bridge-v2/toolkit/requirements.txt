@@ -1,0 +1,10 @@
+numpy>=1.26
+matplotlib>=3.8
+python-dotenv>=1.0
+pydantic>=2.0
+pyyaml>=6.0
+markdownify>=0.14
+paramiko>=3.5
+PySocks>=1.7.1
+Pillow>=10
+pywin32; sys_platform == 'win32'

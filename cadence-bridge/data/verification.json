@@ -1,0 +1,155 @@
+{
+  "date": "2026-12-13",
+  "target": "VMware IC618",
+  "guest_python": "3.6.6",
+  "transport": "OpenSSH, strict host key checking",
+  "spectre": {
+    "process": "TSMC RF018",
+    "conditions": [
+      "tt 27C 1.80V",
+      "ss 0C 1.62V"
+    ],
+    "input_archive_bytes": 15629,
+    "runs": [
+      {
+        "first": {
+          "completed": 18,
+          "failed": 0,
+          "finished": 1797126426,
+          "model_sha256": "b4092aa94e82163db65264158b9baaef3f16a7363d6f0701ebd4e674a728ded3",
+          "phase": "complete",
+          "reused": 0,
+          "spectre": "sub-version  18.1.0.077",
+          "started": 1797126418,
+          "total": 18
+        },
+        "resume": {
+          "completed": 0,
+          "failed": 0,
+          "finished": 1797126463,
+          "model_sha256": "b4092aa94e82163db65264158b9baaef3f16a7363d6f0701ebd4e674a728ded3",
+          "phase": "complete",
+          "reused": 18,
+          "spectre": "sub-version  18.1.0.077",
+          "started": 1797126463,
+          "total": 18
+        }
+      },
+      {
+        "first": {
+          "completed": 18,
+          "failed": 0,
+          "finished": 1797127173,
+          "model_sha256": "b4092aa94e82163db65264158b9baaef3f16a7363d6f0701ebd4e674a728ded3",
+          "phase": "complete",
+          "reused": 0,
+          "spectre": "sub-version  18.1.0.077",
+          "started": 1797127164,
+          "total": 18
+        },
+        "resume": {
+          "completed": 0,
+          "failed": 0,
+          "finished": 1797127185,
+          "model_sha256": "b4092aa94e82163db65264158b9baaef3f16a7363d6f0701ebd4e674a728ded3",
+          "phase": "complete",
+          "reused": 18,
+          "spectre": "sub-version  18.1.0.077",
+          "started": 1797127185,
+          "total": 18
+        }
+      }
+    ],
+    "comparison": {
+      "metrics_per_case_vs_historical": 7,
+      "all_match": true,
+      "repeat_outputs_equal_sha256": {
+        "pvt.csv": "1bb205f34bb7bb911930249ec18b799c3a385c2fd98edb3957fa04ed4af1d7a7",
+        "compliance.csv": "b3d2965b2176491917e5ad4fc605e84a8ca5c14b49028b4f4778617a24d16a8c"
+      },
+      "replay_subset_sha256": "59bbb53fe9ff6f47482a91d5ee7088c638d602be7700d692326b0a5a1c8cf18f"
+    },
+    "spec_exceptions": [
+      "ss 0C 1.62V: ICMR = 0.70 V, required > 0.80 V"
+    ]
+  },
+  "hgfs_ssh_round_trip": {
+    "bytes": 2097523,
+    "identical": true,
+    "seconds": 20.022246700000323
+  },
+  "virtuoso": {
+    "version": "6.1.8-64b",
+    "ciw_identity_verified": true,
+    "expression": "list(1+2 getVersion())",
+    "result_number": 3,
+    "execution_seconds": 0.1690625,
+    "errors": 0,
+    "warnings": 0
+  },
+  "physical": {
+    "scope": "Two transmission gates only",
+    "checks": [
+      "Virtuoso OA",
+      "strmout",
+      "Calibre DRC",
+      "Calibre LVS"
+    ],
+    "receipts_compared": 2,
+    "verified_files_per_download": 18,
+    "fetch_only_matched": true,
+    "bridge_exit_code": 2,
+    "cells": [
+      {
+        "cell": "ADC_SAMPLING_TG",
+        "gds_bytes": 16384,
+        "stream_errors": 0,
+        "stream_warnings": 1,
+        "warning_ids": [
+          "XSTRM-35"
+        ],
+        "drc_exit": 0,
+        "lvs_exit": 0,
+        "drc_count": 7,
+        "rules": {
+          "PO.R.3": 1,
+          "M1.R.1": 1,
+          "M2.R.1": 1,
+          "M3.R.1": 1,
+          "M4.R.1": 1,
+          "M5.R.1": 1,
+          "_M6T.R.1": 1
+        },
+        "lvs": "CORRECT",
+        "clean": false,
+        "gds_sha256": "4b22e49d3f63975f720db6b30f53dcc3ee3e3659514911440e4a030b3f7e233a",
+        "warning_detail": "XSTRM-35: unmapped text:drawing objects omitted"
+      },
+      {
+        "cell": "DAC_SWITCH_TG",
+        "gds_bytes": 28672,
+        "stream_errors": 0,
+        "stream_warnings": 1,
+        "warning_ids": [
+          "XSTRM-35"
+        ],
+        "drc_exit": 0,
+        "lvs_exit": 0,
+        "drc_count": 7,
+        "rules": {
+          "PO.R.3": 1,
+          "M1.R.1": 1,
+          "M2.R.1": 1,
+          "M3.R.1": 1,
+          "M4.R.1": 1,
+          "M5.R.1": 1,
+          "_M6T.R.1": 1
+        },
+        "lvs": "CORRECT",
+        "clean": false,
+        "gds_sha256": "f0fecc3d70d8325e0e776097ab3830a6beedb321bb700848657adc0f76270065",
+        "warning_detail": "XSTRM-35: unmapped text:drawing objects omitted"
+      }
+    ]
+  }
+}

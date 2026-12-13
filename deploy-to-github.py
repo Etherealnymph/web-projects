@@ -21,8 +21,42 @@ REMOTE = "github"
 BRANCH = "main"
 ROOT = Path(sys.executable if getattr(sys, "frozen", False) else __file__).resolve().parent
 PREFERENCES = Path(os.environ.get("LOCALAPPDATA", Path.home())) / "GitHubDeploy" / "preferences.json"
+THEMES = {"system": "跟随系统", "light": "浅色", "dark": "深色"}
 GIT_LOG = ContextVar("git_log", default=None)
 NETWORK_COMMANDS = {"fetch", "ls-remote", "push"}
+
+
+def load_theme():
+    try:
+        settings = json.loads(PREFERENCES.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return "system"
+    if isinstance(settings, dict):
+        mode = settings.get("theme")
+        if isinstance(mode, str) and mode in THEMES:
+            return mode
+        # Older versions stored a fixed light/dark preference.
+        if isinstance(settings.get("dark"), bool):
+            return "dark" if settings["dark"] else "light"
+    return "system"
+
+
+def save_theme(mode):
+    PREFERENCES.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=PREFERENCES.parent) as folder:
+        pending = Path(folder) / PREFERENCES.name
+        pending.write_text(json.dumps({"theme": mode}), encoding="utf-8")
+        pending.replace(PREFERENCES)
+
+
+def system_dark():
+    try:
+        import winreg
+        key_path = r"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize"
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, key_path) as key:
+            return winreg.QueryValueEx(key, "AppsUseLightTheme")[0] == 0
+    except (ImportError, OSError):
+        return False
 
 
 def redact(text):
@@ -327,7 +361,8 @@ class DeployWindow:
         self.branch = tk.StringVar(value=BRANCH)
         self.jobs = Queue()
         self.log_lines = Queue()
-        self.dark = tk.BooleanVar(value=self.load_dark_mode())
+        self.theme = tk.StringVar(value=load_theme())
+        self.dark = None
         self.busy = False
         self.preview = None
         self.reviewed_rules = None
@@ -340,6 +375,9 @@ class DeployWindow:
         window.geometry("1030x815")
         window.minsize(740, 650)
         window.protocol("WM_DELETE_WINDOW", self.close)
+        self.style = ttk.Style(window)
+        self.style.theme_use("clam")
+        self.setup_checkbutton()
         body = ttk.Frame(window, padding=16)
         body.pack(fill="both", expand=True)
         body.columnconfigure((0, 1), weight=1)
@@ -353,7 +391,12 @@ class DeployWindow:
         self.source_button.pack(side="left")
         self.folder_button = ttk.Button(source_bar, text="选择整个文件夹…", command=partial(self.choose_source, True))
         self.folder_button.pack(side="left", padx=(6, 0))
-        ttk.Checkbutton(source_bar, text="暗色模式", variable=self.dark, command=self.toggle_theme).pack(side="right", padx=(14, 0))
+        theme_bar = ttk.Frame(source_bar)
+        theme_bar.pack(side="right", padx=(14, 0))
+        ttk.Label(theme_bar, text="主题").pack(side="left", padx=(0, 6))
+        for mode, label in THEMES.items():
+            ttk.Radiobutton(theme_bar, text=label, value=mode, variable=self.theme,
+                            command=self.change_theme, style="Theme.TButton").pack(side="left")
         target_bar = ttk.Frame(body)
         target_bar.grid(row=1, columnspan=2, sticky="ew")
         ttk.Label(target_bar, text="Git 远端名或仓库地址").pack(side="left")
@@ -402,30 +445,58 @@ class DeployWindow:
         self.push_button = ttk.Button(footer, text="上传到 GitHub", command=self.upload, state="disabled")
         self.push_button.pack(side="left")
         ttk.Label(body, textvariable=self.status, wraplength=660).grid(row=9, columnspan=2, sticky="w", pady=(8, 0))
-        self.apply_theme()
+        self.watch_theme()
         self.load()
         self.highlight_changed()
         for field in (self.remote, self.branch):
             field.trace_add("write", self.target_changed)
         window.after(100, self.poll)
 
-    @staticmethod
-    def load_dark_mode():
-        try:
-            return bool(json.loads(PREFERENCES.read_text(encoding="utf-8")).get("dark"))
-        except (OSError, ValueError):
-            return False
+    def setup_checkbutton(self):
+        # Keep the native checkbutton bindings, replacing only clam's X indicator.
+        size = max(16, round(self.window.winfo_fpixels("12p")))
+        self.unchecked = tk.PhotoImage(master=self.window, width=size + 6, height=size)
+        self.checked = tk.PhotoImage(master=self.window, width=size + 6, height=size)
+        self.style.element_create("Tick.indicator", "image", self.unchecked,
+                                  ("selected", self.checked))
+        self.style.layout("TCheckbutton", [
+            ("Checkbutton.padding", {"sticky": "nswe", "children": [
+                ("Tick.indicator", {"side": "left", "sticky": ""}),
+                ("Checkbutton.focus", {"side": "left", "children": [
+                    ("Checkbutton.label", {"sticky": "nswe"}),
+                ]}),
+            ]}),
+        ])
 
-    def toggle_theme(self):
+    def draw_checkbutton(self, field, outline, accent):
+        size = self.checked.height()
+        self.unchecked.put(outline, to=(0, 0, size, size))
+        self.unchecked.put(field, to=(1, 1, size - 1, size - 1))
+        self.checked.put(accent, to=(0, 0, size, size))
+        # The short and long strokes meet near the lower left of a 16-unit grid.
+        scale = size / 16
+        for x in range(round(3 * scale), round(13 * scale)):
+            y = 10.5 * scale - abs(x + 0.5 - 6.5 * scale)
+            self.checked.put("#ffffff", to=(x, round(y - 1.5 * scale), x + 1, round(y + 1.5 * scale)))
+
+    def watch_theme(self):
+        self.apply_theme()
+        self.window.after(1500, self.watch_theme)
+
+    def change_theme(self):
         self.apply_theme()
         try:
-            PREFERENCES.parent.mkdir(parents=True, exist_ok=True)
-            PREFERENCES.write_text(json.dumps({"dark": self.dark.get()}), encoding="utf-8")
+            save_theme(self.theme.get())
         except OSError:
-            self.status.set("外观已切换，本次偏好未能保存。")
+            self.status.set("主题已切换，但无法保存。下次启动时会使用原来的主题设置。")
 
     def apply_theme(self):
-        if self.dark.get():
+        mode = self.theme.get()
+        dark = system_dark() if mode == "system" else mode == "dark"
+        if self.dark == dark:
+            return
+        self.dark = dark
+        if dark:
             surface, field, text, border, hover, selected, muted = (
                 "#1b222b", "#111820", "#ecf2f8", "#405064", "#314258", "#24578a", "#aeb9c5",
             )
@@ -434,12 +505,18 @@ class DeployWindow:
                 "#f2f5f9", "#ffffff", "#18283a", "#b6c6d8", "#dce9f6", "#2b5f96", "#53657a",
             )
         self.window.configure(background=surface)
-        style = ttk.Style(self.window)
-        style.theme_use("clam")
+        style = self.style
+        self.draw_checkbutton(field, muted, "#3279c5" if dark else selected)
         style.configure(".", background=surface, foreground=text, bordercolor=border,
                         fieldbackground=field, lightcolor=border, darkcolor=border, troughcolor=field,
                         selectbackground=selected, selectforeground="#ffffff", focuscolor=selected)
-        style.configure("TButton", padding=(8, 5))
+        style.configure("TButton", width=0, padding=5)
+        style.configure("Vertical.TScrollbar", arrowcolor=text)
+        style.configure("Theme.TButton", anchor="center", padding=(10, 5))
+        style.map("Theme.TButton", background=[("selected", selected), ("active", hover)],
+                  foreground=[("selected", "#ffffff")], focuscolor=[("selected", "#ffffff")],
+                  bordercolor=[("selected", selected)], lightcolor=[("selected", selected)],
+                  darkcolor=[("selected", selected)])
         style.configure("TEntry", padding=(5, 4), insertcolor=text)
         style.configure("Treeview", rowheight=25, background=field, foreground=text, fieldbackground=field)
         for widget_style in ("TButton", "TCheckbutton", "Treeview.Heading", "Vertical.TScrollbar"):

@@ -1,0 +1,29 @@
+{
+  "file": "adc-sine.tran",
+  "bytes": 46014638,
+  "sha256": "76f0efe3d92d76af95434e3561a23daf14c1f2579ff6e49202a92bf4d3857033",
+  "python": "3.13.11",
+  "numpy": "2.2.6",
+  "os": "Windows",
+  "rounds": 3,
+  "hot_reads_per_round": 1000,
+  "values": 1586648,
+  "equal": true,
+  "reference_ms": [
+    5029.9693,
+    4554.3758,
+    4455.2421
+  ],
+  "cold_ms": [
+    1696.6494,
+    1703.9249,
+    1669.2358
+  ],
+  "hot_ms": [
+    0.1743434,
+    0.1615205,
+    0.1823352
+  ],
+  "cold_speedup": 2.6843352551210637,
+  "hot_speedup": 26123.018135472863
+}
