@@ -101,16 +101,19 @@
           u.camp=index;
         }
       });
+      this.stationed=new Map();
       this.completed=new Set();this.cool=0;
       this.populate();
     }
     // The city simulation uses local coordinates. Crossing a tile changes the
     // active simulation, preserving the camera, speed, vehicle and world clock.
     battle(id){
-      const b=new E.Battle(id),q=E.forts[id],map=this.map;
+      const b=new E.Battle(id),q=E.strongholds[id],map=this.map;
       b.world=this;b.origin=q;
       const local=map.cityMap(q);
-      local.state=b.map.state;
+      // Keep the same state object captured by the gate collider and streamed tiles.
+      this.stationed.delete(q);
+      local.state.open.fill(false);
       const global=p=>({x:p.x+q.x,z:p.z+q.z,y:p.y+q.y});
       b.map={...local,
         ray:(a,b)=>max(abs(a.x),abs(a.z),abs(b.x),abs(b.z))<76?local.ray(a,b):map.ray(global(a),global(b)),
@@ -127,17 +130,19 @@
       this.pending=null;
     }
     cross(g){
-      if(g.room||g.p.wall||g.p.respawn||g.phase==='done')return g;
+      if(g.p.wall||g.p.respawn||g.phase==='done')return g;
       let dest;
       if(g===this){
         if(this.rest&&E.extent(this.rest,this.p)>=108)this.rest=null;
         const q=E.around(g.p.x,g.p.z).forts.find(q=>E.extent(q,g.p)<96);
         if(!q||q===this.rest||this.pending&&this.pending.origin!==q)return g;
-        dest=this.pending||this.battle(q.id);this.pending=null;
+        dest=this.pending||this.stationed.get(q)||this.battle(q.id);
+        this.stationed.delete(q);this.pending=null;
         if(this.goal!==q&&this.goal.name)dest.navigation={name:this.goal.name,x:this.goal.x-q.x,z:this.goal.z-q.z};
       }else{
         if(E.extent(g.origin,{x:g.p.x+g.origin.x,z:g.p.z+g.origin.z})<108)return g;
         if(g.phase==='active')this.pending=g;
+        else if(g.army.artillery.some(b=>b.active||b.rounds)||g.army.fleet?.engaged)this.stationed.set(g.origin,g);
         dest=this;
       }
       const a=g.origin||E.hub,b=dest.origin||E.hub;
@@ -156,7 +161,7 @@
     visit(q){
       const p=this.p;
       this.rest=null;this.room=null;
-      Object.assign(p,{wall:null,inside:false});
+      Object.assign(p,{wall:null});
       if(p.mode===10)p.mode=4;
       Object.assign(p,{x:q.x,z:q.z+(q.region?12:0),vx:0,vz:0,vy:0,yaw:0,pitch:E.isAir(p.mode)?-.25:0,respawn:0,hp:100});
       if(!this.map.clear(p.x,p.z,this.map.height(p.x,p.z),Infinity,1.2)){
@@ -176,13 +181,13 @@
       for(const q of villages)if(!this.crowds.has(q)){
         const people=[],n=q.region?10:6;
         for(let i=0;i<n;i++){
-          const lane=i%2?3.8:-3.8,span=q.region?17:10;
+          const lane=(i%2?1:-1)*(q.region?2.85+(i%4)*.54:3.8),span=q.region?17:10;
           const offsets=[[lane,-span],[lane,span],[-lane,span],[-lane,-span]];
           if(q===E.hub)offsets.splice(0,4,[-4,10],[-12,-3],[5,-3],[7,10]);
           if(q.region&&i%3===0)for(const point of offsets)point.reverse();
           const route=offsets.map(([a,b])=>({x:q.x+a,z:q.z+b}));
           const u=E.pedestrian(this.map,i,route);
-          E.follow(u,this.map,2*(span+3.8)*2*i/n,1);people.push(u);
+          E.follow(u,this.map,4*(span+abs(lane))*(i+.17)/n,1);people.push(u);
         }
         this.crowds.set(q,people);
       }
@@ -218,7 +223,7 @@
         this.outposts.set(site,group);
       }
     }
-    choose(i){this.id=i;this.city=E.cities[i];this.goal=gates[i];}
+    choose(i){this.id=i;this.city=E.campaigns[i];this.goal=gates[i]||E.strongholds[i];}
     get near(){return gates.findIndex(q=>E.distance(q,this.p)<29);}
     get base(){return bases.find(q=>E.distance(q,this.p)<32);}
     supply(){
@@ -238,7 +243,7 @@
       u.cool-=dt;let enemy=null,range=u.k===3?49:34;
       if(!friendly&&E.distance(u,this.p)>100)return;
       for(const v of friendly?this.units:[this.p,...this.units]){
-        if(!v.hp||v.inside||v.side===u.side)continue;
+        if(!v.hp||v.side===u.side)continue;
         const d=hypot(u.x-v.x,u.z-v.z,u.y-v.y);
         if(d<range&&this.map.ray(u,v)===1){range=d;enemy=v;}
       }
@@ -263,6 +268,10 @@
       u.y=this.map.height(u.x,u.z)+(u.k===3?11:1.06);
     }
     step(dt,input={}){
+      for(const g of this.stationed.values()){
+        g.army.support(g,dt);g.army.fleet?.tick(dt);
+        g.events.length=0;
+      }
       if(this.pending&&this.pending.phase==='active'){
         this.pending.events.length=0;this.pending.step(dt);
       }

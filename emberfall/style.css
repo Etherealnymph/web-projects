@@ -262,7 +262,7 @@ dialog.wide.atlas,dialog.wide.campaignMap{position:fixed;inset:0;margin:0;width:
 .warNumbers b{display:block;color:#fff;font-size:clamp(17px,1.55vw,26px)}
 #blueCount{color:#82e9ff}#redCount{color:#ff937a}
 #opStage{padding:7px 10px;border-left:3px solid var(--gold);background:#f8a33611;color:#ffce83}
-#rosterState,#seaState{font-size:13px;line-height:1.8;color:#a8dce1}
+#rosterState,#seaState,#artState{font-size:13px;line-height:1.8;color:#a8dce1}
 .commandRow select{min-width:0;flex:1}
 #panel .warOrders button,#panel .commandRow select{padding:6px 10px;min-height:37px;font-size:14px;letter-spacing:0}
 .commandRow select option{background:#17232a}

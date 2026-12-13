@@ -24,6 +24,32 @@
     });
   }
 
+  // Keep the original launch instant across refreshes, time zones and suspended tabs.
+  const uptime = document.getElementById("footerUptime");
+  if (uptime) {
+    const launched = Date.parse("2026-11-20T00:00:00+08:00");
+    const fields = uptime.querySelectorAll(".uptime-num");
+    let timer;
+    function refreshUptime() {
+      clearTimeout(timer);
+      if (document.hidden) return;
+      const now = Date.now();
+      const seconds = Math.max(0, Math.floor((now - launched) / 1000));
+      const values = [
+        Math.floor(seconds / 86400), Math.floor(seconds / 3600) % 24,
+        Math.floor(seconds / 60) % 60, seconds % 60
+      ];
+      fields.forEach((field, i) => {
+        const value = String(values[i]).padStart(i === 0 ? 1 : 2, "0");
+        if (field.textContent !== value) field.textContent = value;
+      });
+      timer = setTimeout(refreshUptime, 1000 - now % 1000);
+    }
+    refreshUptime();
+    document.addEventListener("visibilitychange", refreshUptime);
+    window.addEventListener("pageshow", refreshUptime);
+  }
+
   /* ============ PIN / FAVORITES (cross-page via localStorage) ============ */
   const FAV_KEY = "portal:favorites";
   const RECENT_KEY = "portal:recent";

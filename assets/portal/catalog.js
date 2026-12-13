@@ -6,7 +6,7 @@ window.PORTAL_DATA = [
     "desc": "交互式工作台：电路仿真、模拟拓扑、札记、逻辑门与微型世界。",
     "accent": "#6366f1",
     "icon": "∿",
-    "total": 4,
+    "total": 5,
     "sub_categories": [
       {
         "tag": "交互工作台",
@@ -27,6 +27,16 @@ window.PORTAL_DATA = [
           {
             "title": "逻辑织机",
             "icon": "⊞"
+          }
+        ]
+      },
+      {
+        "tag": "芯片设计",
+        "count": 1,
+        "preview": [
+          {
+            "title": "OpenCircuit EDA 3.0",
+            "icon": "∿"
           }
         ]
       }
@@ -101,6 +111,33 @@ window.PORTAL_DATA = [
           }
         ],
         "search": "逻辑织机 数字 芯片 游戏 CPU ALU gates Turing",
+        "section": "workbench",
+        "sectionTitle": "芯片工作台"
+      },
+      {
+        "title": "OpenCircuit EDA 3.0",
+        "icon": "∿",
+        "tag": "芯片设计",
+        "desc": "搭建分层原理图，编辑网表，用 ngspice 仿真并在仪器台测量波形。",
+        "entries": [
+          {
+            "href": "opencircuit-eda/index.html",
+            "target": "",
+            "rel": "",
+            "span": "opencircuit-eda/index.html",
+            "label": "打开工作台 →",
+            "fileHelp": "opencircuit"
+          },
+          {
+            "href": "opencircuit-eda/classic.html",
+            "target": "",
+            "rel": "",
+            "span": "opencircuit-eda/classic.html",
+            "label": "经典绘图编辑器 →",
+            "fileHelp": "classic"
+          }
+        ],
+        "search": "开源电路 EDA OpenCircuit SPICE PDK 工艺库 原理图 示波器 经典绘图编辑器",
         "section": "workbench",
         "sectionTitle": "芯片工作台"
       }
@@ -182,7 +219,7 @@ window.PORTAL_DATA = [
     "desc": "大学生数学竞赛、半导体物理与器件等学习题库。",
     "accent": "#f97316",
     "icon": "∑",
-    "total": 3,
+    "total": 6,
     "sub_categories": [
       {
         "tag": "竞赛复习",
@@ -200,11 +237,29 @@ window.PORTAL_DATA = [
       },
       {
         "tag": "课程复习",
-        "count": 1,
+        "count": 2,
         "preview": [
+          {
+            "title": "课程中心",
+            "icon": "课"
+          },
           {
             "title": "半导体物理与器件",
             "icon": "μ"
+          }
+        ]
+      },
+      {
+        "tag": "校园资料",
+        "count": 2,
+        "preview": [
+          {
+            "title": "集成电路学院师资库",
+            "icon": "师"
+          },
+          {
+            "title": "模拟 IC 大创招募",
+            "icon": "研"
           }
         ]
       }
@@ -215,7 +270,12 @@ window.PORTAL_DATA = [
         "icon": "课",
         "tag": "课程复习",
         "desc": "按学科查找专业词汇、课程课件、实验和题库。从上次进度继续学习。",
-        "entries": [{ "href": "courses/index.html", "span": "课程中心" }],
+        "entries": [
+          {
+            "href": "courses/index.html",
+            "span": "课程中心"
+          }
+        ],
         "search": "课程中心 分区 题库 错题 PPT 课件 术语 词汇 学习进度",
         "section": "learning-quiz"
       },
@@ -270,6 +330,42 @@ window.PORTAL_DATA = [
           }
         ],
         "search": "半导体物理 器件 期末复习 PN 结 MOSFET 晶体管 题目 解答",
+        "section": "learning-quiz",
+        "sectionTitle": "学习题库"
+      },
+      {
+        "title": "集成电路学院师资库",
+        "icon": "师",
+        "tag": "校园资料",
+        "desc": "按姓名、研究方向、课程和招生专业检索电子科技大学集成电路学院教师，收藏并对比导师。",
+        "entries": [
+          {
+            "href": "IC.html",
+            "target": "",
+            "rel": "",
+            "span": "IC.html",
+            "label": "进入 →"
+          }
+        ],
+        "search": "电子科技大学 UESTC IC 师资资料库查询 教授 导师 招生 集成电路科学与工程学院",
+        "section": "learning-quiz",
+        "sectionTitle": "学习题库"
+      },
+      {
+        "title": "模拟 IC 大创招募",
+        "icon": "研",
+        "tag": "校园资料",
+        "desc": "查看电子科技大学 2027 大创项目的研究方向、岗位要求和历次招募记录。",
+        "entries": [
+          {
+            "href": "recruitment.html",
+            "target": "",
+            "rel": "",
+            "span": "recruitment.html",
+            "label": "进入 →"
+          }
+        ],
+        "search": "招新 成员招募 电子科技大学 UESTC 大学生创新创业 2027 模拟芯片 仿真 版图 AI",
         "section": "learning-quiz",
         "sectionTitle": "学习题库"
       }
@@ -582,7 +678,7 @@ window.PORTAL_DATA = [
     "desc": "本地部署的实验工具、游戏、训练场与外部资源。",
     "accent": "#ec4899",
     "icon": "◈",
-    "total": 31,
+    "total": 37,
     "sub_categories": [
       {
         "tag": "芯片设计",
@@ -727,6 +823,10 @@ window.PORTAL_DATA = [
           {
             "title": "幸运老虎机",
             "icon": "7"
+          },
+          {
+            "title": "咪 · 有猫在就不一样",
+            "icon": "🐱"
           }
         ]
       },
@@ -737,6 +837,48 @@ window.PORTAL_DATA = [
           {
             "title": "体悟集 · 私人空间",
             "icon": "体"
+          }
+        ]
+      },
+      {
+        "tag": "3D 漫游",
+        "count": 2,
+        "preview": [
+          {
+            "title": "澜港 · Virworld",
+            "icon": "澜"
+          },
+          {
+            "title": "画卷之门 · Virworld",
+            "icon": "画"
+          }
+        ]
+      },
+      {
+        "tag": "创作素材",
+        "count": 1,
+        "preview": [
+          {
+            "title": "群岛前线 · 3D 模型库",
+            "icon": "形"
+          }
+        ]
+      },
+      {
+        "tag": "本地服务",
+        "count": 3,
+        "preview": [
+          {
+            "title": "知集 · 校园经验交易平台",
+            "icon": "知"
+          },
+          {
+            "title": "博客平台",
+            "icon": "博"
+          },
+          {
+            "title": "A 股行情后端",
+            "icon": "行"
           }
         ]
       }
@@ -808,9 +950,16 @@ window.PORTAL_DATA = [
             "rel": "",
             "span": "mini-world/index.html",
             "label": "进入世界 →"
+          },
+          {
+            "href": "mini-world/luoshen.html",
+            "target": "",
+            "rel": "",
+            "span": "mini-world/luoshen.html",
+            "label": "洛神世界 →"
           }
         ],
-        "search": "迷你世界 MiniWorld 像素宇宙 3D 沙盒 建造 战斗",
+        "search": "迷你世界 MiniWorld 像素宇宙 3D 沙盒 建造 战斗 洛神世界 洛神赋图",
         "section": "projects",
         "sectionTitle": "本地项目"
       },
@@ -988,9 +1137,17 @@ window.PORTAL_DATA = [
             "rel": "",
             "span": "life-guide/index.html",
             "label": "开始检索 →"
+          },
+          {
+            "href": "life-guide/selfcheck.html",
+            "target": "",
+            "rel": "",
+            "span": "life-guide/selfcheck.html",
+            "label": "生活自查 →",
+            "fileHelp": "selfcheck"
           }
         ],
-        "search": "高性价比人生指南 生活指南 健康 长寿 理财 急救 自查",
+        "search": "高性价比人生指南 生活指南 健康 长寿 理财 急救 自查 生活自查",
         "section": "projects",
         "sectionTitle": "本地项目"
       },
@@ -1313,6 +1470,116 @@ window.PORTAL_DATA = [
         "search": "体悟集 insight 私人 日记 诗歌 文案 评论 邀请码 超管 后台 Markdown",
         "section": "projects",
         "sectionTitle": "本地项目"
+      },
+      {
+        "title": "澜港 · Virworld",
+        "icon": "澜",
+        "tag": "3D 漫游",
+        "desc": "在滨水城市步行、驾驶和飞行，穿过澄江跨海桥，登上观景厅拍摄明信片。",
+        "entries": [
+          {
+            "href": "virworld/index.html",
+            "target": "",
+            "rel": "",
+            "span": "virworld/index.html",
+            "label": "进入街区 →",
+            "fileHelp": "virworld"
+          }
+        ],
+        "search": "澜港 Virworld 城市 探索 自由漫游 驾车 虚拟世界 旅簿 WebGL",
+        "section": "projects",
+        "sectionTitle": "本地项目"
+      },
+      {
+        "title": "画卷之门 · Virworld",
+        "icon": "画",
+        "tag": "3D 漫游",
+        "desc": "进入四座立体画境，沿河乘船、步行寻访地标，收集十二枚印记。",
+        "entries": [
+          {
+            "href": "virworld/paintings.html",
+            "target": "",
+            "rel": "",
+            "span": "virworld/paintings.html",
+            "label": "展开画卷 →",
+            "fileHelp": "paintings"
+          }
+        ],
+        "search": "画卷之门 古画 国画 富春江 富春山居图 洛神赋图 清明上河图 澜港 画境 漫游",
+        "section": "projects",
+        "sectionTitle": "本地项目"
+      },
+      {
+        "title": "群岛前线 · 3D 模型库",
+        "icon": "形",
+        "tag": "创作素材",
+        "desc": "预览和下载 145 个 GLB，按分类和阵营筛选单兵、无人编队、设施、桥梁与地图。",
+        "entries": [
+          {
+            "href": "island-command/models/index.html",
+            "target": "",
+            "rel": "",
+            "span": "island-command/models/index.html",
+            "label": "浏览模型 →"
+          }
+        ],
+        "search": "模型素材 glTF GLB Three.js 模型库 岛屿 单兵 士兵 无人机 编队 设施 动画 资产 Island Command",
+        "section": "projects",
+        "sectionTitle": "本地项目"
+      },
+      {
+        "title": "知集 · 校园经验交易平台",
+        "icon": "知",
+        "tag": "本地服务",
+        "desc": "浏览校园经验、比价和发布悬赏。查看 Node.js 本机演示的启动步骤。",
+        "entries": [
+          {
+            "href": "local-services.html#campus-market",
+            "target": "",
+            "rel": "",
+            "span": "local-services.html#campus-market",
+            "label": "启动说明 →"
+          }
+        ],
+        "search": "知集 校园集市 商城 信息币 经验交易 campus market Node.js",
+        "section": "projects",
+        "sectionTitle": "本地项目"
+      },
+      {
+        "title": "博客平台",
+        "icon": "博",
+        "tag": "本地服务",
+        "desc": "搭建带邀请码注册、文章管理和管理员后台的个人博客。查看 Node.js 和 MongoDB 配置。",
+        "entries": [
+          {
+            "href": "local-services.html#blog-platform",
+            "target": "",
+            "rel": "",
+            "span": "local-services.html#blog-platform",
+            "label": "启动说明 →"
+          }
+        ],
+        "search": "blog platform Express MongoDB 博客平台 服务端 自托管",
+        "section": "projects",
+        "sectionTitle": "本地项目"
+      },
+      {
+        "title": "A 股行情后端",
+        "icon": "行",
+        "tag": "本地服务",
+        "desc": "为股市训练场提供行情和股票目录。查看 Python 服务的启动步骤和健康检查。",
+        "entries": [
+          {
+            "href": "local-services.html#stock-quote-api",
+            "target": "",
+            "rel": "",
+            "span": "local-services.html#stock-quote-api",
+            "label": "启动说明 →"
+          }
+        ],
+        "search": "stock quote api 股票 行情 FastAPI AKShare 股市训练场 后端",
+        "section": "projects",
+        "sectionTitle": "本地项目"
       }
     ]
   },
@@ -1323,7 +1590,7 @@ window.PORTAL_DATA = [
     "desc": "多人在线 IO 游戏与本地游戏集合。",
     "accent": "#8b5cf6",
     "icon": "◆",
-    "total": 12,
+    "total": 14,
     "sub_categories": [
       {
         "tag": "在线游戏",
@@ -1394,6 +1661,20 @@ window.PORTAL_DATA = [
           {
             "title": "幸运老虎机",
             "icon": "7"
+          }
+        ]
+      },
+      {
+        "tag": "3D 漫游",
+        "count": 2,
+        "preview": [
+          {
+            "title": "澜港 · Virworld",
+            "icon": "澜"
+          },
+          {
+            "title": "画卷之门 · Virworld",
+            "icon": "画"
           }
         ]
       }
@@ -1483,9 +1764,16 @@ window.PORTAL_DATA = [
             "rel": "",
             "span": "mini-world/index.html",
             "label": "进入世界 →"
+          },
+          {
+            "href": "mini-world/luoshen.html",
+            "target": "",
+            "rel": "",
+            "span": "mini-world/luoshen.html",
+            "label": "洛神世界 →"
           }
         ],
-        "search": "迷你世界 MiniWorld 像素宇宙 3D 沙盒 建造 战斗",
+        "search": "迷你世界 MiniWorld 像素宇宙 3D 沙盒 建造 战斗 洛神世界 洛神赋图",
         "section": "games",
         "sectionTitle": "游戏分区"
       },
@@ -1612,6 +1900,44 @@ window.PORTAL_DATA = [
           }
         ],
         "search": "老虎机 幸运 游戏",
+        "section": "games",
+        "sectionTitle": "游戏分区"
+      },
+      {
+        "title": "澜港 · Virworld",
+        "icon": "澜",
+        "tag": "3D 漫游",
+        "desc": "在滨水城市步行、驾驶和飞行，穿过澄江跨海桥，登上观景厅拍摄明信片。",
+        "entries": [
+          {
+            "href": "virworld/index.html",
+            "target": "",
+            "rel": "",
+            "span": "virworld/index.html",
+            "label": "进入街区 →",
+            "fileHelp": "virworld"
+          }
+        ],
+        "search": "澜港 Virworld 城市 探索 自由漫游 驾车 虚拟世界 旅簿 WebGL",
+        "section": "games",
+        "sectionTitle": "游戏分区"
+      },
+      {
+        "title": "画卷之门 · Virworld",
+        "icon": "画",
+        "tag": "3D 漫游",
+        "desc": "进入四座立体画境，沿河乘船、步行寻访地标，收集十二枚印记。",
+        "entries": [
+          {
+            "href": "virworld/paintings.html",
+            "target": "",
+            "rel": "",
+            "span": "virworld/paintings.html",
+            "label": "展开画卷 →",
+            "fileHelp": "paintings"
+          }
+        ],
+        "search": "画卷之门 古画 国画 富春江 富春山居图 洛神赋图 清明上河图 澜港 画境 漫游",
         "section": "games",
         "sectionTitle": "游戏分区"
       }
@@ -2090,7 +2416,7 @@ window.PORTAL_DATA = [
     "desc": "PCB 设计、器件资料、在线仿真与开发板工具。",
     "accent": "#14b8a6",
     "icon": "⬢",
-    "total": 11,
+    "total": 12,
     "sub_categories": [
       {
         "tag": "AI PCB",
@@ -2181,6 +2507,16 @@ window.PORTAL_DATA = [
           {
             "title": "波特律动 LED 工具",
             "icon": "💡"
+          }
+        ]
+      },
+      {
+        "tag": "芯片设计",
+        "count": 1,
+        "preview": [
+          {
+            "title": "OpenCircuit EDA 3.0",
+            "icon": "∿"
           }
         ]
       }
@@ -2381,6 +2717,33 @@ window.PORTAL_DATA = [
           }
         ],
         "search": "opencircuits 数字电路 逻辑 设计器 开源 仿真",
+        "section": "eda",
+        "sectionTitle": "电子设计"
+      },
+      {
+        "title": "OpenCircuit EDA 3.0",
+        "icon": "∿",
+        "tag": "芯片设计",
+        "desc": "搭建分层原理图，编辑网表，用 ngspice 仿真并在仪器台测量波形。",
+        "entries": [
+          {
+            "href": "opencircuit-eda/index.html",
+            "target": "",
+            "rel": "",
+            "span": "opencircuit-eda/index.html",
+            "label": "打开工作台 →",
+            "fileHelp": "opencircuit"
+          },
+          {
+            "href": "opencircuit-eda/classic.html",
+            "target": "",
+            "rel": "",
+            "span": "opencircuit-eda/classic.html",
+            "label": "经典绘图编辑器 →",
+            "fileHelp": "classic"
+          }
+        ],
+        "search": "开源电路 EDA OpenCircuit SPICE PDK 工艺库 原理图 示波器 经典绘图编辑器",
         "section": "eda",
         "sectionTitle": "电子设计"
       }

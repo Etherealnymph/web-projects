@@ -32,23 +32,36 @@ The homepage and both games also open directly from their own `index.html` files
 | [课程中心 · Course Center](courses/README.md) | [中文](courses/README_CN.md) · [EN](courses/README_EN.md) | [课程目录 / Subjects](courses/index.html) |
 | [模型库 · 3D Assets](island-command/models/README.md) | [中文](island-command/models/README_CN.md) · [EN](island-command/models/README_EN.md) | [145 GLB](island-command/models/manifest.json) · [ZIP](island-command/models.zip) |
 
+## 最近收录 · Recent additions
+
+首页「项目目录」的 **最近收录** 汇集 9 个新入口。页脚从北京时间 **2026-11-20 00:00** 起按秒显示本站运行时长。
+
+The **最近收录** filter lists nine recent additions. The footer shows elapsed time since **2026-11-20 00:00 UTC+8** and updates every second.
+
+- [OpenCircuit EDA](opencircuit-eda/README.md) · [学院师资库 / Faculty](IC.html) · [大创招募 / Recruitment](recruitment.html)
+- [澜港 / Virworld](virworld/index.html) · [画卷之门 / Portal to Paintings](virworld/paintings.html) · [3D 模型库 / Model library](island-command/models/README.md)
+- [知集 / Campus Market](local-services.html#campus-market) · [博客平台 / Blog](local-services.html#blog-platform) · [A 股行情 / Stock Quote API](local-services.html#stock-quote-api)
+
+[本地启动指南 / Local setup](local-services.html) · [Git 仓库协作工具 / Git tool](deploy-to-github/README.md) · [烽火山河 / Emberfall](emberfall/README.md)
+
 ## 主题分区 · Sections
 
-11 个分区，95 张卡片，按主链接去重后共 83 个项目。
-11 sections with 95 cards and 83 distinct projects. Some projects appear in more than one section.
+11 个分区，109 张卡片，按主链接去重后共 94 个项目。
+
+11 sections with 109 cards and 94 distinct projects. Some projects appear in more than one section.
 
 | 分区 · Section | 卡片数 · Cards | 说明 · Guides | 网页与源码 · Page and source |
 | --- | --- | --- | --- |
-| [芯片工作台 · Chip Workbench](docs/sections/workbench/README.md) | 4 | [中文](docs/sections/workbench/README_CN.md) · [EN](docs/sections/workbench/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/workbench.html) · [`workbench.html`](workbench.html) |
+| [芯片工作台 · Chip Workbench](docs/sections/workbench/README.md) | 5 | [中文](docs/sections/workbench/README_CN.md) · [EN](docs/sections/workbench/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/workbench.html) · [`workbench.html`](workbench.html) |
 | [个人项目 · Personal Projects](docs/sections/personal-projects/README.md) | 2 | [中文](docs/sections/personal-projects/README_CN.md) · [EN](docs/sections/personal-projects/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/personal-projects.html) · [`personal-projects.html`](personal-projects.html) |
-| [学习题库 · Study & Competitions](docs/sections/learning-quiz/README.md) | 4 | [中文](docs/sections/learning-quiz/README_CN.md) · [EN](docs/sections/learning-quiz/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/learning-quiz.html) · [`learning-quiz.html`](learning-quiz.html) |
+| [学习题库 · Study & Competitions](docs/sections/learning-quiz/README.md) | 6 | [中文](docs/sections/learning-quiz/README_CN.md) · [EN](docs/sections/learning-quiz/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/learning-quiz.html) · [`learning-quiz.html`](learning-quiz.html) |
 | [每日签到 · Daily Check-ins](docs/sections/checkin/README.md) | 5 | [中文](docs/sections/checkin/README_CN.md) · [EN](docs/sections/checkin/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/checkin.html) · [`checkin.html`](checkin.html) |
 | [论坛社区 · Engineering Community](docs/sections/forum/README.md) | 6 | [中文](docs/sections/forum/README_CN.md) · [EN](docs/sections/forum/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/forum.html) · [`forum.html`](forum.html) |
-| [本地项目 · Local Projects](docs/sections/projects/README.md) | 30 | [中文](docs/sections/projects/README_CN.md) · [EN](docs/sections/projects/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/projects.html) · [`projects.html`](projects.html) |
-| [游戏分区 · Games](docs/sections/games/README.md) | 11 | [中文](docs/sections/games/README_CN.md) · [EN](docs/sections/games/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/games.html) · [`games.html`](games.html) |
+| [本地项目 · Local Projects](docs/sections/projects/README.md) | 37 | [中文](docs/sections/projects/README_CN.md) · [EN](docs/sections/projects/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/projects.html) · [`projects.html`](projects.html) |
+| [游戏分区 · Games](docs/sections/games/README.md) | 14 | [中文](docs/sections/games/README_CN.md) · [EN](docs/sections/games/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/games.html) · [`games.html`](games.html) |
 | [书籍分区 · Books](docs/sections/books/README.md) | 3 | [中文](docs/sections/books/README_CN.md) · [EN](docs/sections/books/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/books.html) · [`books.html`](books.html) |
 | [AI 分区 · AI Tools & Services](docs/sections/ai/README.md) | 16 | [中文](docs/sections/ai/README_CN.md) · [EN](docs/sections/ai/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/ai.html) · [`ai.html`](ai.html) |
-| [电子设计 · Electronic Design](docs/sections/eda/README.md) | 11 | [中文](docs/sections/eda/README_CN.md) · [EN](docs/sections/eda/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/eda.html) · [`eda.html`](eda.html) |
+| [电子设计 · Electronic Design](docs/sections/eda/README.md) | 12 | [中文](docs/sections/eda/README_CN.md) · [EN](docs/sections/eda/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/eda.html) · [`eda.html`](eda.html) |
 | [模块资料 · Board & Module Guides](docs/sections/modules/README.md) | 3 | [中文](docs/sections/modules/README_CN.md) · [EN](docs/sections/modules/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/modules.html) · [`modules.html`](modules.html) |
 
 ## 更多资料 · More resources

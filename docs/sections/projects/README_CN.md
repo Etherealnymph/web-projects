@@ -6,16 +6,17 @@
 
 [GitHub Pages](https://etherealnymph.github.io/web-projects/projects.html) · [分区源码](../../../projects.html) · [本地打开](http://127.0.0.1:8123/projects.html)
 
-## 项目清单 (30)
+## 项目清单 (37)
 
-这里按项目卡片计数。示波器和作业合集各有两个入口。项目文件保存在仓库，联网数据、登录等功能仍可能依赖服务。
+部分项目含多个入口，每张卡片计数一次。知集、博客和行情服务需要单独启动，详见[本地启动指南](../../../local-services.html)。
 
 | 项目 | 用途 | 仓库文件 |
 | --- | --- | --- |
 | 数字滤波实验室 | 使用模拟信号或麦克风，实时对比 IIR、FIR 滤波前后的波形、频谱和幅频响应。 | [源码](../../../digital-filter-lab/index.html) |
 | GM/ID Studio | 浏览晶体管参数曲线和工作点。 | [源码](../../../gm-id-studio/dist/GM-ID-Studio.html) · [说明](../../../gm-id-studio/README_CN.md) |
 | 霓虹疾驰 · NEON RUSH | 在霓虹赛道躲避障碍、收集能量核心。 | [源码](../../../neon-rush-3d.html) |
-| 迷你世界 · 像素宇宙 | 可探索、建造和战斗的浏览器 3D 方块世界，支持多个示例场景与载具。 | [源码](../../../mini-world/index.html) · [说明](../../../mini-world/README_CN.md) |
+| 迷你世界 · 像素宇宙 | 可探索、建造和战斗的浏览器 3D 方块世界，支持多个示例场景与载具。 | [源码](../../../mini-world/index.html) · [说明](../../../mini-world/README_CN.md) · [洛神世界](../../../mini-world/luoshen.html) |
+| Git 仓库协作与上传 | Windows 桌面工具。指定远端和分支，查看协作提交，快进拉取，或按名单上传文件。 | [下载入口](../../../index.html#git-tool) · [说明](../../../deploy-to-github/README.md) |
 | 股市训练场 | 模拟股票投资终端，包含行情、自选股、模拟下单、持仓、交易记录和日常支出管理。 | [源码](../../../stock-trading-simulator/stock-trading-simulator.html) · [说明](../../../stock-trading-simulator/README_CN.md) |
 | 双语专业词典 | 面向电子、电气和计算机相关词汇的双语查询工具，适合学习和查阅专业术语。 | [源码](../../../bilingual-dictionary/index.html) · [说明](../../../bilingual-dictionary/README_CN.md) |
 | 傅里叶轮廓实验室 | 将图形轮廓分解为傅里叶旋转分量，支持示例图形、参数调整和动画演示。 | [源码](../../../fourier-contour/index.html) · [说明](../../../fourier-contour/README_CN.md) |
@@ -24,7 +25,7 @@
 | 潮汐声景 | 实时合成 18 种自然、空间、音乐与噪声，混合出你的专注、睡眠和放松背景。 | [源码](../../../soundscape/index.html) · [说明](../../../soundscape/README_CN.md) |
 | 宇宙历史 | 沿时间轴浏览宇宙与太阳系的演化。 | [源码](../../../cosmic-history.html) |
 | 生态系统模拟器 | 观察生态系统中生物、资源和环境因素的动态变化。 | [源码](../../../ecosystem-simulator.html) |
-| 高性价比人生指南 | 按成本、收益和证据检索生活建议，覆盖健康、急救、理财、法律与人生选择。 | [源码](../../../life-guide/index.html) · [说明](../../../life-guide/README_CN.md) |
+| 高性价比人生指南 | 按成本、收益和证据检索生活建议，覆盖健康、急救、理财、法律与人生选择。 | [源码](../../../life-guide/index.html) · [说明](../../../life-guide/README_CN.md) · [生活自查](../../../life-guide/selfcheck.html) |
 | 控制算法可视化实验室 | 通过可视化方式观察 PID 控制参数与系统响应之间的关系。 | [源码](../../../pid-control-lab.html) |
 | 半导体器件虚拟实验室 | 探索 PN 结器件的动力学过程、参数和特性曲线。 | [源码](../../../pn-junction-lab.html) |
 | 光的散射实验室 | 演示瑞利散射、米氏散射与几何光学效果的可视化实验。 | [源码](../../../light-scattering-lab.html) |
@@ -42,6 +43,12 @@
 | 作业页面集合 | 课程或实验作业页面入口，保留原文件名便于追踪。 | [homework-1.html](../../../homework-1.html) · [homework-3.html](../../../homework-3.html) |
 | 傅里叶实验页面 | 早期傅里叶相关实验页面，适合与新版轮廓实验室对照使用。 | [源码](../../../fourier-legacy.html) |
 | 体悟集 · 私人空间 | 推荐 / 日记 / 诗歌 / 文案 / 评论，邀请码注册、超管后台、图文音视频与 Markdown 书写。 | [源码](../../../insight-space/index.html) · [说明](../../../insight-space/README_CN.md) |
+| 澜港 · Virworld | 在滨水城市步行、驾驶和飞行，穿过澄江跨海桥，登上观景厅拍摄明信片。 | [源码](../../../virworld/index.html) · [说明](../../../virworld/README.md) |
+| 画卷之门 · Virworld | 进入四座立体画境，沿河乘船、步行寻访地标，收集十二枚印记。 | [源码](../../../virworld/paintings.html) · [说明](../../../virworld/README.md) |
+| 群岛前线 · 3D 模型库 | 预览和下载 145 个 GLB，按分类和阵营筛选单兵、无人编队、设施、桥梁与地图。 | [源码](../../../island-command/models/index.html) · [说明](../../../island-command/models/README_CN.md) |
+| 知集 · 校园经验交易平台 | 浏览校园经验、比价和发布悬赏。查看 Node.js 本机演示的启动步骤。 | [启动说明](../../../local-services.html#campus-market) · [说明](../../../campus-market/README.md) |
+| 博客平台 | 搭建带邀请码注册、文章管理和管理员后台的个人博客。查看 Node.js 和 MongoDB 配置。 | [启动说明](../../../local-services.html#blog-platform) · [说明](../../../blog-platform/README_CN.md) |
+| A 股行情后端 | 为股市训练场提供行情和股票目录。查看 Python 服务的启动步骤和健康检查。 | [启动说明](../../../local-services.html#stock-quote-api) · [说明](../../../stock-quote-api/README_CN.md) |
 
 ## 相关分区
 

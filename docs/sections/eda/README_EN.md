@@ -6,9 +6,9 @@ Start with the part number. Check the suffix, package and pinout in the manufact
 
 [GitHub Pages](https://etherealnymph.github.io/web-projects/eda.html) · [Section source](../../../eda.html) · [Local page](http://127.0.0.1:8123/eda.html)
 
-## Directory (11)
+## Directory (12)
 
-Vendor documents and online tools open on external sites. For local experiment records, use Circuit Lab and Silicon Notes in the Chip Workbench.
+Use [local setup](../../../local-services.html) for [OpenCircuit EDA](../../../opencircuit-eda/README.md). OpenCircuits is a separate online tool for digital logic.
 
 | Project | Purpose | Files or external site |
 | --- | --- | --- |
@@ -23,6 +23,7 @@ Vendor documents and online tools open on external sites. For local experiment r
 | Baud Dance | LED effects and configuration tools. | [led.baud-dance.com](https://led.baud-dance.com/) |
 | DigiSim | Logic, relay and analog circuit labs. | [digisim.io](https://digisim.io/zh) |
 | OpenCircuits | Design and simulate digital logic. | [www.opencircuits.io](https://www.opencircuits.io/) |
+| OpenCircuit EDA 3.0 | Build hierarchical schematics, edit netlists and measure waveforms with ngspice. | [Source](../../../opencircuit-eda/index.html) · [Guide](../../../opencircuit-eda/README.md) · [Classic editor](../../../opencircuit-eda/classic.html) |
 
 ## Related sections
 

@@ -6,7 +6,7 @@
   const gates=[{x:0,z:0,name:'南门'},{x:half,z:-half,name:'东门'},
     {x:0,z:-span,name:'北门'},{x:-half,z:-half,name:'西门'}];
   const edge=(x,z)=>max(abs(x),abs(z+half))-half;
-  const coast=id=>E.cities[id].style==='coast';
+  const coast=id=>E.campaigns[id].style==='coast';
   const extent=(q,p)=>{
     const x=p.x-q.x,z=p.z-q.z;
     return coast(q.id)&&abs(x)<1180&&z>0?max(abs(x)-1080,z-850):edge(x,z);
@@ -65,11 +65,11 @@
     const y=slope(state.id,o.x,o.z);
     return clearHome(o,x,z,lo,hi,r,y,y+o.top);
   }
-  function roomAt(g){
+  function roomAt(g,margin=0){
     const p=g.p;
     if(p.mode||p.wall||p.lift>2)return null;
     const q=g.field?g.rest:null,x=p.x-(q?.x||0),z=p.z-(q?.z||0);
-    const inside=o=>abs(x-o.x)<o.w/2&&abs(z-o.z)<o.d/2;
+    const inside=o=>abs(x-o.x)<o.w/2+margin&&abs(z-o.z)<o.d/2+margin;
     let o;
     if(g.field&&!q)o=E.around(x,z).houses.find(inside);
     else{
@@ -78,7 +78,8 @@
       if(!o)o=(q?g.map.cityMap(q):g.map).houses.find(inside);
     }
     if(!o||!inside(o))return null;
-    return {house:o,label:['茶室','客栈','书屋','民居'][o.type??(abs(round(o.x+o.z))%4)]};
+    const type=o.type??(abs(round(o.x+o.z))%4);
+    return {house:o,x:o.x+(q?.x||0),z:o.z+(q?.z||0),type,label:['茶室','客栈','书屋','民居'][type]};
   }
   // Populate the blocks surrounding the camera, keeping routes in the street gaps.
   function districtLife(g,dt){

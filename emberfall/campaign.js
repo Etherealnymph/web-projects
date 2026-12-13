@@ -40,6 +40,9 @@
     c.landmark=landmarks[i];c.level=i<3?i:(i*7+1)%3;
     c.tiers=2+(i%5===2||c.style==='high'?1:0);
   });
+  // The original campaign remains a compact list in the menu. The atlas adds
+  // its regional scenarios to the same indexed rules and save format.
+  const campaigns=cities.slice();
   const weather=['晴','雨','雪','雾'];
   const classes=[
     {name:'突击兵',model:'squad',cost:30,hp:100,pace:5.5,hit:13,info:'两名步兵，快速进城'},
@@ -62,7 +65,7 @@
   ];
   const poses=[{name:'站立',eye:1.72,pace:1},{name:'蹲伏',eye:1.07,pace:.54},{name:'卧倒',eye:.49,pace:.24}];
   function terrain(id) {
-    const state=E.cityState(id),c=cities[id], blocks=[], houses=[],trees=[], trenches=[], walls=[];
+    const state=E.cityState(id),c=campaigns[id], blocks=[], houses=[],trees=[], trenches=[], walls=[];
     const road=z=>z>=0?0:c.goal*clamp((-z-6)/21,0,1);
     for(const side of [-1,1]) {
       trenches.push({x:side*18,z:23+c.gate,w:11});
@@ -78,16 +81,23 @@
       for(const t of trenches)if(abs(t.x-x)<t.w+2)
         h-=1.68*clamp((t.w+1-abs(x-t.x))*.7,0,1)*clamp((2.4-abs(z-t.z-.42*sin(x*.48)))*1.2,0,1);
       if(c.style==='water'||c.style==='coast')h-=clamp((abs(x)-22)/4,0,1)*clamp((39-abs(z+18))/5,0,1)*4.1;
+      for(const o of houses){
+        const d=max(abs(x-o.x)-o.w/2,abs(z-o.z)-o.d/2);
+        if(d<1.6){h+=(o.y-h)*clamp(1-d/1.6,0,1);break;}
+      }
       return h;
     }
     const block=(x,z,w,d,top,y=-4)=>blocks.push({x,z,w,d,y,top});
     blocks.push(...walls);
     block(0,0,11,5,23,6.4);
+    const gate={x:0,z:0,w:11,d:5,y:-4,top:6.4};
+    blocks.push(gate);
     const rng=random(c.seed);
     function house(x,z,w,d,floors,special=false) {
       const y=height(x,z);
       houses.push({x,z,w,d,floors,y,special});
-      block(x,z,w,d,y+floors*3.65+1.3);
+      E.homeParts(w,d,(a,b,width,depth,h)=>block(x+a,z+b,width,depth,y+(h||E.lintel),y-1.2));
+      block(x,z,w,d,y+floors*3.65+1.3,y+E.lintel);
     }
     for(let row=0;row<5;row++){
       const z=-10-row*12;
@@ -116,12 +126,13 @@
       trees.push({x,z,h});
       if(abs(x)<60&&abs(z)<65&&h>5)block(x,z,.45,.45,height(x,z)+h*.6);
     }
-    const clear=(x,z,low,high,r)=>!blocks.some(b=>b.top>low&&b.y<high&&abs(b.x-x)<b.w/2+r&&abs(b.z-z)<b.d/2+r);
+    const clear=(x,z,low,high,r)=>!blocks.some(b=>(b!==gate||!state.open[0])&&b.top>low&&b.y<high&&abs(b.x-x)<b.w/2+r&&abs(b.z-z)<b.d/2+r);
     // Segment vs finite boxes, including the upper storey over the open gate.
     function ray(a,b) {
       let end=1;
       const dx=b.x-a.x||1e-7,dy=b.y-a.y||1e-7,dz=b.z-a.z||1e-7;
       for(const o of blocks) {
+        if(o===gate&&state.open[0])continue;
         const x=(o.x-a.x)/dx,z=(o.z-a.z)/dz,w=abs(o.w*.5/dx),d=abs(o.d*.5/dz);
         const lo=max(x-w,z-d,0), hi=min(x+w,z+d,end);
         if(hi<=lo)continue;
@@ -174,14 +185,14 @@
   }
   function patrol(map,u) {
     const side=u.x<map.road(u.z)?-1:1;
-    const z=u.z,near=min(37,z+5+u.id%4),far=max(-39,z-5-u.id%3);
+    const z=u.z,near=min(z<0?-4:37,z+5+u.id%4),far=max(z<0?-39:4,z-5-u.id%3);
     const way=(s,v)=>({x:map.road(v)+s*(1.7+u.id%4*.48),z:v});
     u.route=[way(-side,z),way(-side,near),way(side,near),way(side,far),way(-side,far)];
     u.next=0;
   }
   class Battle {
     constructor(id,seed=0) {
-      this.id=id; this.city=cities[id]; this.rng=random(seed||this.city.seed);
+      this.id=id; this.city=campaigns[id]; this.rng=random(seed||this.city.seed);
       this.map=terrain(id);
       this.walkers=streetLife(this.map);
       this.phase='ready';this.solo=false;this.time=0;this.hour=this.city.hour;this.weather=this.city.weather;
@@ -249,6 +260,7 @@
     }
     updateHeight() {
       const p=this.p;
+      this.room=E.roomAt(this);
       if(p.wall){p.y=(p.wall.y||0)+10.3+p.eye;return;}
       if(p.mode===10){p.y=21-(this.origin?.y||0);return;}
       p.y=this.map.height(p.x,p.z)+p.lift+(E.isAir(p.mode)?0:p.mode?modes[p.mode].height:p.eye);
@@ -266,8 +278,7 @@
         return;
       }
       if(!p.hit)p.hp=min(100,p.hp+dt*5);
-      if(this.room){E.walkInside(this,dt,input);return;}
-      if(p.wall)E.walkInside(this,dt,input);
+      if(p.wall)E.walkWall(this,dt,input);
       else{
       let f=input.forward||0,r=input.right||0;
       p.sprinting=Boolean(input.run&&!input.scope&&!p.mode&&(f||r));
@@ -288,12 +299,13 @@
           if(p.pose)p.pose=0;else p.vy=p.mode===2?10:6;
         }
         p.vy-=dt*17;p.lift=max(0,p.lift+p.vy*dt);
+        if(this.room&&p.lift>E.lintel-p.eye-.04){p.lift=E.lintel-p.eye-.04;p.vy=0;}
         if(!p.lift)p.vy=0;
       }
       for(const [key,speed] of [['x','vx'],['z','vz']]){
         const old=p[key]; p[key]=old+p[speed]*dt;
         const floor=this.map.height(p.x,p.z)+p.lift;
-        if(!this.map.clear(p.x,p.z,floor-(E.isAir(p.mode)?1:0),floor+(E.isAir(p.mode)?1:m.height),p.mode?1.1:.28)){
+        if(!this.map.clear(p.x,p.z,floor-(E.isAir(p.mode)?1:0),floor+(E.isAir(p.mode)?1:m.height),p.mode?1.18:.28)){
           p[key]=old;p[speed]=0;
         }
       }
@@ -373,7 +385,7 @@
       let target=null,best=fly?42:friend?26:23;
       const all=friend?this.units:this.solo?[this.p]:[this.p,...this.units];
       for(const v of all) {
-        if(v.inside||v.side===u.side||v.hp<=0)continue;
+        if(v.side===u.side||v.hp<=0)continue;
         const d=distance(u,v);
         if(d<best&&this.map.ray(u,v)>.999){target=v;best=d;}
       }
@@ -415,7 +427,7 @@
         a.left-=dt;
         if(a.left<=0) {
           this.emit('burst',a.b);
-          for(const v of [this.p,...this.units])if(!v.inside&&v.side!==a.side&&hypot(v.x-a.b.x,v.y-a.b.y,v.z-a.b.z)<6)
+          for(const v of [this.p,...this.units])if(v.side!==a.side&&hypot(v.x-a.b.x,v.y-a.b.y,v.z-a.b.z)<6)
             this.hurt(v,a.own?125:28,a.own);
         }
       }
@@ -423,6 +435,7 @@
     }
     step(dt,input={}) {
       if(this.phase==='done')return;
+      this.army.support(this,dt);
       if(this.phase==='ready'&&this.army.fleet)this.army.fleet.tick(dt,this);
       this.move(dt,input);
       if(this.world)E.districtLife(this,dt);
@@ -483,6 +496,6 @@
       return true;
     }
   }
-  Object.assign(E,{Battle,cities,classes,modes,poses,weather,clamp,random,distance,terrain,follow,pedestrian,streetLife});
+  Object.assign(E,{Battle,cities,campaigns,classes,modes,poses,weather,clamp,random,distance,terrain,follow,pedestrian,streetLife});
 })(typeof module==='object'?module.exports:window.Ember={});
 if(typeof module==='object'){require('./district.js');require('./legion.js');}

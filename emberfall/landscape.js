@@ -98,7 +98,7 @@
     return pine.geo();
   }
   function build(scene,game,edgeColor) {
-    const {id,map}=game,{height,road}=map,rand=E.random(game.city.seed+137);
+    const {map}=game,id=game.city.template??game.id,{height,road}=map,rand=E.random(game.city.seed+137);
     const style=game.field?'forest':game.city.style;
     const snowy=style==='snow',water=style==='water'||style==='coast';
     const soil=surface(131),brick=surface(821,true);
@@ -176,21 +176,27 @@
       b.box(x,y+h,z,w*.53,.27,.34,0x886540);
       for(const s of [-1,1])b.line(x+s*w*.25,y+h,z,x+s*(w*.25+.53),y+h+.48,z,.13,0xae8149);
     }
-    function building(x,y,z,width,depth,floors,fancy=false) {
+    function building(x,y,z,width,depth,floors,fancy=false,residential=false) {
       for(let i=0;i<floors;i++){
         const w=width-i*1.2,d=depth-i*.9,wall=water&&!fancy?0xd2cfbc:0x694033;
-        b.box(x,y+1.2,z,w,3.8,d,wall);
-        b.box(x,y+.2,z,w+.75,.48,d+.75,0x594b41);
+        const entrance=residential&&i===0;
+        if(entrance)E.houseShell(b,x,y,z,w,d,wall);
+        else{
+          b.box(x,y+1.2,z,w,3.8,d,wall);
+          b.box(x,y+.2,z,w+.75,.48,d+.75,0x594b41);
+        }
         for(const s of [-1,1]){
           const n=Math.round(w/1.9);
           for(let k=0;k<=n;k++) {
             const col=x+w*(k/n-.5);
-            b.box(col,y+1.78,z+s*d/2,.19,3.35,.29,fancy?red:wood);
+            if(!entrance||Math.abs(col-x)>1.24)b.box(col,y+1.78,z+s*d/2,.19,3.35,.29,fancy?red:wood);
             if(k===n)continue;
             const cx=col+w/n*.5;
-            light.box(cx,y+1.9,z+s*(d*.5+.04),w/n*.63,1.35,.06,rand()>.32?0xffaf52:0x5d4033);
-            b.box(cx,y+1.9,z+s*(d*.5+.09),.09,1.5,.07,wood);
-            b.box(cx,y+1.8,z+s*(d*.5+.09),w/n,.11,.07,wood);
+            if(entrance&&Math.abs(cx-x)<2.1)continue;
+            const face=d*.5+(entrance?.13:0);
+            light.box(cx,y+1.9,z+s*(face+.04),w/n*.63,1.35,.06,rand()>.32?0xffaf52:0x5d4033);
+            b.box(cx,y+1.9,z+s*(face+.09),.09,1.5,.07,wood);
+            b.box(cx,y+1.8,z+s*(face+.09),w/n,.11,.07,wood);
           }
           b.box(x+s*w/2,y+1.78,z,.2,3.35,.28,red);
           if(fancy)for(const dir of [-1,1]){
@@ -379,7 +385,7 @@
       ctx.fillText(game.city.name,128,128);
     });
     mesh(new T.PlaneGeometry(4.36,3.4),new T.MeshBasicMaterial({map:plaque,transparent:true}),false).position.set(0,7.63,3.31);
-    for(const o of map.houses)building(o.x,o.y,o.z,o.w,o.d,o.floors,o.special);
+    for(const o of map.houses)building(o.x,o.y,o.z,o.w,o.d,o.floors,o.special,true);
     landmark(map.landmark);
     for(const t of map.trenches)for(let j=-t.w;j<t.w;j++){
       const x=t.x+j,z=t.z+.42*sin(x*.48);

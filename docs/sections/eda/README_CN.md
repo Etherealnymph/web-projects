@@ -6,9 +6,9 @@
 
 [GitHub Pages](https://etherealnymph.github.io/web-projects/eda.html) · [分区源码](../../../eda.html) · [本地打开](http://127.0.0.1:8123/eda.html)
 
-## 项目清单 (11)
+## 项目清单 (12)
 
-厂商资料和在线工具均在外部站点。需要本地实验记录时，可以回到芯片工作台使用观澜电路与硅间札记。
+[OpenCircuit EDA](../../../opencircuit-eda/README.md) 随仓库提供，可通过[本机服务](../../../local-services.html)使用。OpenCircuits 是独立的在线数字电路设计工具。
 
 | 项目 | 用途 | 资料或外站 |
 | --- | --- | --- |
@@ -23,6 +23,7 @@
 | 波特律动 LED 工具 | 波特律动在线工具页，用于 LED 灯效相关配置与调试。 | [led.baud-dance.com](https://led.baud-dance.com/) |
 | DigiSim 电路实验室 | 在线电路实验平台，覆盖逻辑、继电器、电学与模拟电路仿真。 | [digisim.io](https://digisim.io/zh) |
 | OpenCircuits | 免费开源的在线数字电路与逻辑设计器，可拖拽搭建并仿真。 | [www.opencircuits.io](https://www.opencircuits.io/) |
+| OpenCircuit EDA 3.0 | 搭建分层原理图，编辑网表，用 ngspice 仿真并在仪器台测量波形。 | [源码](../../../opencircuit-eda/index.html) · [说明](../../../opencircuit-eda/README.md) · [经典绘图](../../../opencircuit-eda/classic.html) |
 
 ## 相关分区
 

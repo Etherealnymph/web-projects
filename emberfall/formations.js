@@ -1,22 +1,6 @@
 (function(E,T,I){
   'use strict';
   const {abs,min,max,sin,cos,PI}=Math;
-  function marcher(side,step){
-    const b=new I.Batch(),suit=side>0?0x354e50:0x67453d,mark=side>0?0x32cefd:0xf03526;
-    b.box(0,1.19,0,.52,.69,.32,suit);
-    b.box(0,1.25,.22,.44,.51,.18,0x2b3531);
-    b.box(0,1.38,.32,.37,.086,.044,mark);
-    b.box(0,1.71,-.02,.32,.34,.31,0x3a3230);
-    b.cyl(0,1.85,0,.16,.24,.18,suit,7);
-    b.box(0,1.73,-.189,.32,.073,.05,mark);
-    for(const s of [-1,1]){
-      b.box(s*.148,.49,step*.121*s,.191,.92,.22,0x383e36,-s*step*.32);
-      b.box(s*.153,.09,-.031+step*.25*s,.2,.16,.33,0x262b2a);
-      b.box(s*.324,1.21,-.07,.148,.58,.19,suit,s*step*.2+.28);
-      b.box(s*.324,1.4,0,.17,.09,.21,mark);
-    }
-    return b.geo();
-  }
   function carrier(){
     const b=new I.Batch();
     b.box(0,2,0,32,9,131,0x506371);
@@ -39,14 +23,29 @@
     b.box(0,.6,2,.16,1.1,1.2,0x36b4e5);
     return b.geo();
   }
+  function supportPlatform(){
+    const b=new I.Batch();
+    b.box(0,.42,0,3.6,.83,3.5,0x36404c);
+    b.cyl(0,1,0,1.38,1.66,.56,0x527171,10);
+    b.cyl(0,1.38,0,1.24,1.24,.18,0x82efff,10);
+    for(const side of [-1,1]){
+      b.box(1.15*side,1.85,0,.6,1.5,1.98,0x293943);
+      b.box(1.15*side,2.38,0,.63,.18,2.02,0x87edfa);
+    }
+    b.ell(0,2.25,0,.87,.88,.87,0x49d3f2,10);
+    b.cyl(0,2.94,0,.89,.89,.2,0xc9faff,12);
+    return b.geo();
+  }
   function formations(scene){
     const root=new T.Group(),o=new T.Object3D();scene.add(root);
     function mesh(geo,n){
       const m=new T.InstancedMesh(geo,I.surface,n);
       m.count=0;m.frustumCulled=false;m.receiveShadow=true;root.add(m);return m;
     }
-    const troops=[1,-1].flatMap(s=>[-1,1].map(leg=>mesh(marcher(s,leg),2304)));
+    const troops=[240,1200,4000].map((capacity,lod)=>
+      [1,-1].map(s=>[-1,0,1].map(leg=>mesh(E.marcher(s,leg,lod),capacity))));
     const craft=mesh(plane(),200),decks=mesh(carrier(),2),escorts=[];
+    const support=mesh(supportPlatform(),4),batches=[...troops.flat(2),craft,decks,support];
     const vehicles=[];
     const put=(m,x,y,z,angle=0,scale=1)=>{
       if(m.count>=m.instanceMatrix.count)return;
@@ -56,16 +55,26 @@
     return (g,t)=>{
       root.visible=!!g.army;if(!root.visible)return;
       const army=g.army,p=g.p,navy=army.fleet;
-      for(const m of [...troops,craft,decks])m.count=0;
+      for(const m of batches)m.count=0;
+      army.artillery.forEach((a,i)=>{
+        if(!a.active)return;
+        const {x,z}=a.base;
+        if(Math.hypot(p.x-x,p.z-z)<300)put(support,x,g.map.height(x,z),z,i*PI/2);
+      });
       let vehicleCount=0;
       army.members(p,272,(c,j,x,z)=>{
         const d=(p.x-x)**2+(p.z-z)**2;
-        if(d<2||d>270**2)return;
+        if(d<.46||d>270**2||c.detached&&Math.hypot(x-c.x,z-c.z)<2.45)return;
         if(E.edge(x,z)<-16&&abs(x)<80&&abs(z)<80&&g.map.houses.some(h=>abs(x-h.x)<h.w/2&&abs(z-h.z)<h.d/2))return;
-        const dir=c.gate*PI/2+(c.side>0?0:PI),walk=g.phase==='active'&&!c.onWall;
-        const stride=walk?sin(t*8+j):sin(j),y=c.onWall?9.75:g.map.height(x,z);
-        put(troops[(c.side>0?0:2)+(stride>0?1:0)],x,y+(walk?abs(stride)*.075:0),z,dir,.91);
-        if(j===0&&!c.onWall&&vehicleCount<16&&c.kind!==0){
+        const dir=c.gate*PI/2+(c.side>0?0:PI);
+        const walk=!c.onWall&&!c.detached&&(Math.abs(c.toX-c.fromX)+Math.abs(c.toZ-c.fromZ)>.03);
+        const stride=walk?sin(t*8+j):0,y=c.onWall?9.75:g.map.height(x,z);
+        const lod=d<13*13?0:d<43*43?1:2;
+        const pose=stride<-.38?0:stride>.38?2:1;
+        const model=troops[lod][c.side>0?0:1][pose];
+        const turn=walk?0:.08*sin(t*.84+j*3.82)+.096*cos(j*2.03);
+        put(model,x,y+(walk?.016*(1-abs(stride)):0),z,dir+turn,.975+.035*sin(j));
+        if(j===0&&!c.onWall&&!c.detached&&vehicleCount<16&&c.kind!==0){
           let v=vehicles[vehicleCount];
           if(!v){v=I.model(I.units[[3,2,1,4,3,5][c.kind]],c.side);root.add(v);vehicles.push(v);}
           v.visible=true;v.position.set(x+3,y,z-4);v.rotation.y=dir;v.scale.setScalar(.8);vehicleCount++;
@@ -99,7 +108,7 @@
           v.rotation.y=s.side===1?PI:0;v.scale.setScalar(5);
         });
       }
-      for(const m of [...troops,craft,decks])m.instanceMatrix.needsUpdate=true;
+      for(const m of batches)m.instanceMatrix.needsUpdate=true;
     };
   }
   E.formations=formations;

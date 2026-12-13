@@ -240,8 +240,15 @@ summary::-webkit-details-marker{display:none}
 .portal-course-workspace .course-actions{margin:18px 0 12px}
 .portal-course-workspace button{font-size:13px}
 .bottom{gap:25px;padding-block:33px 46px;border-top:1px solid var(--border);color:var(--text-muted);font-size:13px}
+.footer-brand{display:flex;align-items:center;gap:16px}
 .bottom .identity{color:var(--text);font-size:23px}
-.bottom span{margin-right:auto}
+.footer-uptime{display:flex;align-items:center;gap:4px;margin-right:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+.footer-uptime::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--success);margin-right:4px;box-shadow:0 0 7px color-mix(in srgb,var(--success) 48%,transparent)}
+.uptime-num{font-weight:600;color:var(--text);min-width:2ch;text-align:right}
+@media(prefers-reduced-motion:no-preference){
+  .footer-uptime::before{animation:uptime-pulse 2s ease-in-out infinite}
+  @keyframes uptime-pulse{50%{opacity:.55;transform:scale(.85)}}
+}
 .bottom button{padding:0}
 .bottom .arrow{transform:rotate(-90deg);width:16px}
 .palette-foot a{color:var(--accent-text)}
@@ -275,6 +282,11 @@ summary::-webkit-details-marker{display:none}
   .card.promo{aspect-ratio:1.35}
   .cover-tag{top:12px;left:13px}
   .promo .pin-btn,.promo[data-pinned=true] .pin-btn{top:10px;right:10px}
+}
+@media(max-width:940px){
+  .bottom{flex-wrap:wrap;row-gap:16px}
+  .footer-brand{margin-right:auto}
+  .footer-uptime{order:1;flex-basis:100%}
 }
 @media(max-width:860px){
   :root,:root[data-theme]{--nav-h:64px}
@@ -343,8 +355,8 @@ summary::-webkit-details-marker{display:none}
   .find{width:100%}
   #paging{gap:6px}
   .bottom{flex-wrap:wrap;gap:16px;justify-content:space-between;padding-block:25px}
-  .bottom span{display:none}
-  .bottom .identity{width:100%}
+  .footer-brand{width:100%}
+  .footer-uptime{order:0}
   .shelves,.portal-course-workspace{padding:20px}
   .palette-foot>span{display:none}
 }

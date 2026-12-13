@@ -7,3 +7,5 @@
 This directory powers the homepage, sections, search and shared course navigation. When changing project listings, update [catalog.js](catalog.js), the relevant section guides and the fallback links in the HTML.
 
 [首页 / Home](../../index.html) · [游戏分区 / Games](../../games.html) · [站内搜索 / Search](../../search.html) · [课程中心 / Courses](../../courses/index.html)
+
+[本地启动 / Local setup](../../local-services.html) · [页脚与目录测试 / Footer and catalog tests](../../tests/portal.py)

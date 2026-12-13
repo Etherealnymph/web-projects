@@ -2,7 +2,7 @@
 (function(E){
   'use strict';
   const {sin,cos,abs,max,min,floor,round,sqrt,hypot}=Math;
-  const scale=8;
+  const scale=24;
   const project=(lon,lat)=>({x:(lon-100)*480*scale,z:(40.7-lat)*560*scale});
   const coordinates=({x,z})=>({lon:100+x/480/scale,lat:40.7-z/560/scale});
   const smooth=t=>{t=E.clamp(t,0,1);return t*t*(3-2*t);};
@@ -20,12 +20,22 @@
   const tileX=x=>floor((x+80)/160),tileZ=z=>floor(z/160);
   const bins=new Map(),key=(i,j)=>i*100000+j;
   const empty={towns:[],roads:[],rivers:[],forts:[],houses:[]};
-  const around=(x,z)=>bins.get(key(tileX(x),tileZ(z)))||empty;
+  // Store fort footprints eight tiles at a time. A visit never needs to
+  // allocate all of the individual streets, houses or troops in the country.
+  const districts=new Map();
+  function around(x,z){
+    const i=tileX(x),j=tileZ(z),local=bins.get(key(i,j));
+    if(local?.forts)return local;
+    const district=districts.get(key(floor(i/8),floor(j/8)))||empty;
+    if(!local)return district;
+    local.forts=district.forts;
+    return local;
+  }
   function index(type,item,a,b,pad){
     for(let i=tileX(min(a.x,b.x)-pad);i<=tileX(max(a.x,b.x)+pad);i++)
       for(let j=tileZ(min(a.z,b.z)-pad);j<=tileZ(max(a.z,b.z)+pad);j++){
         const k=key(i,j);
-        if(!bins.has(k))bins.set(k,{towns:[],roads:[],rivers:[],forts:[],houses:[]});
+        if(!bins.has(k))bins.set(k,{towns:[],roads:[],rivers:[],houses:[]});
         bins.get(k)[type].push(item);
       }
   }
@@ -78,35 +88,85 @@
     places.push(q);index('towns',q,q,q,150);
   }
   // Fictional city centres occupy complete terrain tiles, clear of named towns.
-  const occupied=[];
-  const forts=[[98.8,41.5],[120,30.5],[94,32],[102,31],[89,31],[101,39],[96,37],[119,44],[126,48],[114,29],
-    [116,31],[108,34],[110,30],[106,30],[101,23],[83,40],[94,29],[111,21],[118,25],[121,32]].map(([lon,lat],id)=>{
-    const h=project(lon,lat),q={id,name:E.cities[id].name};
+  // Leave the existing straight inter-town routes free of new city walls.
+  const corridors=[];
+  for(const a of places)for(const b of places){
+    if(a.id>=b.id||min(abs(a.x-b.x),abs(a.z-b.z))>40||E.distance(a,b)>13500)continue;
+    corridors.push([min(a.x,b.x),max(a.x,b.x),min(a.z,b.z),max(a.z,b.z)]);
+  }
+  const strongholds=[];
+  function buildCity(h,id){
+    const c=E.campaigns[id],coastal=E.coast(id);
+    const q={id,name:c.name,source:c.source};
     for(let n=0;;n++){
-      const d=480*sqrt(n);
+      const d=640*sqrt(n);
       q.x=160*round((h.x+d*cos(n*2.4))/160);
       q.z=80+160*floor((h.z+d*sin(n*2.4))/160);
       const cy=q.z-E.half;
-      if(max(abs(q.x),abs(cy))<3450)continue;
-      if(places.some(p=>abs(p.x-q.x)<2850&&p.z>q.z-5400&&p.z<q.z+(E.coast(id)?1100:280)))continue;
-      if(occupied.some(p=>abs(p.x-q.x)<5800&&abs(p.z-q.z)<6500))continue;
+      if(max(abs(q.x),abs(cy))<3490)continue;
+      if(places.some(p=>abs(p.x-q.x)<2860&&p.z>q.z-5440&&p.z<q.z+(coastal?1200:320)))continue;
+      if(corridors.some(([x0,x1,z0,z1])=>x0<q.x+2710&&x1>q.x-2710&&z0<q.z+(coastal?1090:170)&&z1>q.z-5290))continue;
+      if(strongholds.some(p=>abs(p.x-q.x)<5880&&abs(p.z-q.z)<6520))continue;
       break;
     }
-    occupied.push(q);
-    q.y=max(8,elevation(q.x,q.z));
-    index('forts',q,{x:q.x-E.half,z:q.z-E.span},{x:q.x+E.half,z:q.z+(E.coast(id)?850:0)},240);
+    q.y=max(14,elevation(q.x,q.z));
+    strongholds.push(q);
+    const ix=floor(tileX(q.x)/8),iz=floor(tileZ(q.z)/8);
+    for(let i=ix-3;i<=ix+3;i++)for(let j=iz-5;j<=iz+2;j++){
+      const k=key(i,j);
+      if(!districts.has(k))districts.set(k,{...empty,forts:[]});
+      districts.get(k).forts.push(q);
+    }
     return q;
-  });
+  }
+  const forts=[[98.8,41.5],[120,30.5],[94,32],[102,31],[89,31],[101,39],[96,37],[119,44],[126,48],[114,29],
+    [116,31],[108,34],[110,30],[106,30],[101,23],[83,40],[94,29],[111,21],[118,25],[121,32]].map(([lon,lat],id)=>buildCity(project(lon,lat),id));
+
+  // Each place has a second, fictional destination with its own random seed,
+  // force roster, walls and completion record. Port scenery follows the game DEM.
+  const initials='霁绮鸣星凌晓枫碧千明澄流玉宁岚落照新望长苍云暮月青锦远烟';
+  const endings='竹霞岫沙川柳霜泉光澜峦雨原岩庭台渚林松津溪影岭';
+  const names=new Set(E.cities.map(c=>c.name));
+  const shore=new Set('沧州市 滨州市 日照市 漳州市 汕头市 汕尾市 深圳市 珠海市 湛江市 阳江市 防城港市'.split(' '));
+  function port(p){
+    if(shore.has(p.name))return true;
+    if(p.lon<106)return false;
+    for(const r of [0,.17,.35])for(let i=0;i<16;i++){
+      const x=p.x+r*480*scale*cos(i*Math.PI/8),z=p.z+r*560*scale*sin(i*Math.PI/8);
+      if(elevation(x,z)<0)return true;
+    }
+    return false;
+  }
+  for(const p of places){
+    const id=E.campaigns.length,seed=Math.imul(id+415,72493)>>>0;
+    const options=port(p)?[17,18,19]:p.lat>43?[2,6,8,16]:p.y>54?[4,11,13]:
+      p.lon<105?[0,5,12,15]:p.lat<31?[1,3,9,10,14]:[0,3,7,9,12,15];
+    const template=options[seed%options.length],base=E.cities[template];
+    let name,n=(p.id*151)%(initials.length*endings.length);
+    do{
+      const start=initials[n%initials.length],end=endings[floor(n/initials.length)%endings.length];
+      name=start+end+(base.style==='coast'?'港':'城');n++;
+    }while(names.has(name)||name[0]===name[1]);
+    names.add(name);
+    E.campaigns.push({...base,name,seed,template,source:p.id,level:(id*7+1)%3,
+      goal:(id%2?1:-1)*(6+seed%11),gate:seed%10-5});
+    p.cityId=id;
+    buildCity({x:p.x,z:p.z-(E.coast(id)?1360:560)},id);
+  }
   const hub={name:'远征营地',x:0,z:0};
   // Connect every settlement and the hub, then add short alternative roads.
-  const nodes=[hub,...places,...forts],edges=new Set();
+  const nodes=[hub,...places,...strongholds],edges=new Set();
   function link(a,b){
     const id=min(a,b)*nodes.length+max(a,b);
     if(a===b||edges.has(id))return;
-    const exit=q=>forts.includes(q)?{x:q.x,z:q.z+101}:q;
+    const exit=q=>strongholds.includes(q)?{x:q.x,z:q.z+101}:q;
     edges.add(id);segment('roads',exit(nodes[a]),exit(nodes[b]));
   }
-  for(const q of forts)segment('roads',q,{x:q.x,z:q.z+101});
+  for(const q of strongholds){
+    const outside={x:q.x,z:q.z+101};
+    segment('roads',q,outside);
+    if(q.source!=null)segment('roads',places[q.source],outside);
+  }
   const used=new Set(),cost=nodes.map(()=>Infinity),prev=[];
   let cur=0;
   for(let n=0;n<nodes.length;n++){
@@ -170,11 +230,12 @@
         h=mix(h,local,smooth((120-rim)/146));
       }
       for(const q of around(x,z).forts){
+        if(abs(x-q.x)>2800||z<q.z-5360||z>q.z+1060)continue;
         const dx=x-q.x,dz=z-q.z,d=E.edge(dx,dz),near=max(abs(dx),abs(dz));
         if(d<165){
           const floor=E.districtHeight(q.id,dx,dz);
           h=mix(h,q.y+floor,smooth((165-d)/145));
-          if(near<128)h=mix(h,q.y+cityMap(q).height(E.clamp(dx,-80,80),E.clamp(dz,-80,80)),smooth((128-near)/48));
+          if(near<84)h=mix(h,q.y+cityMap(q).height(E.clamp(dx,-80,80),E.clamp(dz,-80,80)),smooth((84-near)/4));
         }
         if(E.coast(q.id)&&dz>70){
           const water=smooth((dz-70)/35)*smooth((1720-abs(dx))/580)*smooth((1050-dz)/165);
@@ -191,11 +252,13 @@
       if(abs(x)<400&&abs(z)<320)return core.clear(x,z,lo,hi,r);
       const bin=around(x,z);
       for(const q of bin.forts){
-        const m=cityMap(q),a=x-q.x,b=z-q.z;
+        const a=x-q.x,b=z-q.z;
+        if(E.edge(a,b)>max(80,r+3))continue;
+        const m=cityMap(q);
         if(!E.openGround(m.state,a,b,lo-q.y,hi-q.y,r))return false;
         if(max(abs(a),abs(b))<=80&&!m.clear(a,b,lo-q.y,hi-q.y,r))return false;
       }
-      return !bin.houses.some(o=>lo<o.top&&abs(o.x-x)<o.w/2+r&&abs(o.z-z)<o.d/2+r);
+      return bin.houses.every(o=>E.clearHome(o,x,z,lo,hi,r,o.y,o.top));
     }
     function ray(a,b){
       const n=Math.ceil(E.distance(a,b)/1.35);
@@ -205,7 +268,7 @@
       }
       return 1;
     }
-    return {...core,forts,relief,height,clear,ray,cityMap,
+    return {...core,forts:strongholds,relief,height,clear,ray,cityMap,
       path:(x,z)=>{
         for(const q of around(x,z).forts){
           const a=x-q.x,b=z-q.z;
@@ -214,5 +277,5 @@
         return abs(x)<400&&abs(z)<320?min(core.path(x,z),path(x,z)):path(x,z);
       }};
   }
-  Object.assign(E,{places,forts,hub,project,coordinates,tileX,tileZ,around,country,elevationAt:elevation});
+  Object.assign(E,{places,forts,strongholds,hub,project,coordinates,tileX,tileZ,around,country,elevationAt:elevation});
 })(typeof module==='object'?require('./campaign.js'):Ember);

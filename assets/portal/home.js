@@ -13,8 +13,11 @@
     "https://bbs.21ic.com/", "https://www.analog-life.com/message/",
     "https://lossnotes.cc/CourseNotes/", "https://rt2innocence.net/", "https://icdesign1.com/"
   ];
+  const additions = $("recentAdditions");
+  const latest = Array.from(additions.querySelectorAll("a"), link => all.get(link.getAttribute("href"))).filter(Boolean);
   const sections = new Map([
     ["all", {title:"全部项目", items:Array.from(all.values())}],
+    ["latest", {title:"最近收录", items:latest}],
     ["featured", {title:"精选入口", items:curated.map(key => all.get(key)).filter(Boolean)}],
     ...groups
   ]);
@@ -100,4 +103,5 @@
     anchor.addEventListener("click", () => { input.value = ""; choose("all"); });
   }
   render();
+  additions.hidden = true;
 })();

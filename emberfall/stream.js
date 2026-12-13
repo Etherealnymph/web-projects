@@ -22,22 +22,23 @@
     const plaster=[0xe0d5bf,0xc7bb9e,0x9e7053,0xe2dfd4],tile=[0x4a4747,0x6e392c,0x3d5152,0x46546c];
     for(const o of q.houses){
       const {y,top,w,d}=o,x=o.x-cx,z=o.z-cz,wall=plaster[Math.floor(rnd()*4)],roof=tile[q.id%4];
-      b.box(x,(top+y)/2-.32,z,w,top-y+.64,d,wall);
+      E.houseShell(b,x,y,z,w,d,wall);
+      if(top-y>3.2)b.box(x,(top+y+3)/2,z,w,top-y-3,d,wall);
       for(let h=y;h<top-.8;h+=3.1){
         b.box(x,h+2.92,z,w+.26,.2,d+.26,roof);
         for(const s of [-1,1])for(const k of [-1,0,1]){
           const face=h===y&&k===0;
-          const tint=face?0x493124:rnd()>.67?0xc49352:0x344452;
-          b.box(x+k*1.85,h+(face?1:1.56),z+s*d*.5,1.28,face?2:1.34,.12,tint);
-          b.box(x+s*w*.5,h+(face?1:1.56),z+k*1.85,.12,face?2:1.34,1.28,tint);
           if(!face){
-            b.box(x+k*1.85,h+1.56,z+s*d*.5,.07,1.37,.158,roof);
-            b.box(x+s*w*.5,h+1.56,z+k*1.85,.158,1.37,.07,roof);
-            b.box(x+k*1.85,h+.87,z+s*d*.5,1.5,.098,.34,roof);
-            b.box(x+s*w*.5,h+.87,z+k*1.85,.34,.098,1.5,roof);
+            const offset=h===y?.13:0,side=x+s*(w*.5+offset),front=z+s*(d*.5+offset);
+            const tint=rnd()>.67?0xc49352:0x344452;
+            b.box(x+k*1.85,h+1.56,front,1.28,1.34,.12,tint);
+            b.box(side,h+1.56,z+k*1.85,.12,1.34,1.28,tint);
+            b.box(x+k*1.85,h+1.56,front,.07,1.37,.158,roof);
+            b.box(side,h+1.56,z+k*1.85,.158,1.37,.07,roof);
+            b.box(x+k*1.85,h+.87,front,1.5,.098,.34,roof);
+            b.box(side,h+.87,z+k*1.85,.34,.098,1.5,roof);
           }else{
-            b.box(x,h+2.35,z+s*(d*.5+.43),2.33,.14,1.02,roof,s*.28);
-            b.box(x+s*(w*.5+.43),h+2.35,z,1.02,.14,2.33,roof,0,0,-s*.28);
+            b.box(x,h+2.76,z+s*(d*.5+.43),2.78,.14,1.02,roof,s*.18);
           }
         }
       }
@@ -106,7 +107,7 @@
       const bin=E.around(cx,cz),fort=bin.forts.find(q=>q.x===cx&&q.z===cz);
       if(fort){
         group.position.y=fort.y;
-        group.animate=E.build(group,{id:fort.id,city:E.cities[fort.id],map:map.cityMap(fort)},
+        group.animate=E.build(group,{id:fort.id,city:E.campaigns[fort.id],map:map.cityMap(fort)},
           (c,x,z,y,t)=>c.lerp(color(cx+x,cz+z,fort.y+y),t));
         cityBlocks(group,fort,cx,cz,map);
         return group;

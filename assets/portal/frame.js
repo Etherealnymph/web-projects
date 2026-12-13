@@ -8,6 +8,7 @@
   function entryURL(entry) {
     const key = entry.href;
     if (/^(?:[a-z]+:|\/)/i.test(key)) return key;
+    if (location.protocol === "file:" && entry.fileHelp) return prefix + "local-services.html#" + entry.fileHelp;
     const file = location.protocol === "file:" && key.endsWith("/");
     return prefix + key + (file ? "index.html" : "");
   }
@@ -68,6 +69,7 @@
   <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4-7 4Z"/></symbol>
   <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6m3-3v6l4 2"/></symbol>
   <symbol id="i-all" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="i-latest" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
   <symbol id="i-featured" viewBox="0 0 24 24"><path d="m12 2 3.1 6.4 7 .9-5.1 5 1.3 7-6.3-3.4-6.3 3.4 1.3-7-5.1-5 7-.9Z"/></symbol>
   <symbol id="i-workbench" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></symbol>
   <symbol id="i-personal-projects" viewBox="0 0 24 24"><path d="M4 4h9M4 9h5m-5 5h3m-3 6h15m1-16-2-2-8 9-1 4 4-1 8-9Z"/></symbol>
@@ -108,8 +110,17 @@
 </header>`;
   const footer = `<footer>
   <div class="wrap bottom">
-    <a class="identity" href="#top"><img src="assets/portal/guanlan.svg" width="32" height="32" alt="">观澜</a>
-    <span>实验与造物</span>
+    <div class="footer-brand">
+      <a class="identity" href="#top"><img src="assets/portal/guanlan.svg" width="32" height="32" alt="">观澜</a>
+      <span>实验与造物</span>
+    </div>
+    <span class="footer-uptime" id="footerUptime" role="timer" aria-live="off" title="自 2026-11-20 00:00:00（北京时间）起持续运行">
+      <span>本站已运行</span>
+      <span class="uptime-num" id="uptime-days">0</span> 天
+      <span class="uptime-num" id="uptime-hours">00</span> 时
+      <span class="uptime-num" id="uptime-mins">00</span> 分
+      <span class="uptime-num" id="uptime-secs">00</span> 秒
+    </span>
     <a href="search.html">全站搜索</a>
     <button type="button" id="footerMessage">留言反馈</button>
     <a href="#top">回到顶部 <svg class="ico arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -210,7 +221,8 @@
     const items = [];
     for (const card of section.cards) {
       const key = card.entries[0].href;
-      const terms = norm([section.title, card.title, card.search, card.desc, card.tag, key].join(" "));
+      const terms = norm([section.title, card.title, card.search, card.desc, card.tag,
+        ...card.entries.flatMap(entry => [entry.href, entry.label])].join(" "));
       const item = {key, card, section, terms};
       items.push(item);
       const existing = all.get(key);

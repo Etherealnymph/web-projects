@@ -6,9 +6,11 @@ For the chip design competition, start with a track, read the sponsor brief and 
 
 [GitHub Pages](https://etherealnymph.github.io/web-projects/learning-quiz.html) · [Section source](../../../learning-quiz.html) · [Local page](http://127.0.0.1:8123/learning-quiz.html)
 
-## Directory (4)
+## Directory (6)
 
 The competition entry file is `ciciec/11ciciecindex.html`. Export progress in the Course Center to back up bookmarks and review records.
+
+The campus resources filter includes the faculty directory and student project recruitment history.
 
 | Project | Purpose | Repository files |
 | --- | --- | --- |
@@ -16,6 +18,8 @@ The competition entry file is `ciciec/11ciciecindex.html`. Export progress in th
 | 11th CICIEC | Compare chip design briefs, selection notes and sponsor profiles. | [Source](../../../ciciec/11ciciecindex.html) · [Guide](../../../ciciec/README_EN.md) |
 | Math Competition | Practice by topic and inspect worked solutions. | [Source](../../../math-competition/web/index.html) · [Guide](../../../math-competition/README_EN.md) |
 | Semiconductor Devices | Review semiconductor physics and device problems. | [Source](../../../semiconductor-devices/index.html) · [Guide](../../../semiconductor-devices/README_EN.md) |
+| IC Faculty Directory | Search UESTC faculty by name, research interests and courses. Save and compare profiles. | [Source](../../../IC.html) |
+| Analog IC Team Recruitment | Review project roles, requirements and recruitment history for the 2027 UESTC student project. | [Source](../../../recruitment.html) |
 
 ## Competition and course materials
 

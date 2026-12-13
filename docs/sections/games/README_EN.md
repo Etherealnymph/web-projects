@@ -8,9 +8,11 @@ Practice jumps in Tide Rush’s free ride, or place formations before starting t
 
 [![游戏分区 · Games](../../guanlan-games.jpg)](https://etherealnymph.github.io/web-projects/games.html)
 
-## Directory (11)
+## Directory (14)
 
 Tide Rush and Island Command run offline with their folders intact. A click or key press enables sound. Settings provide separate levels for music, cues, ambience and movement. Online games require a connection.
+
+See [local setup](../../../local-services.html) for Virworld and its painting gallery. Mini World includes a direct link to Luoshen.
 
 | Project | Purpose | Files or external site |
 | --- | --- | --- |
@@ -18,13 +20,16 @@ Tide Rush and Island Command run offline with their folders intact. A click or k
 | Suroi 1v1 | Short head-to-head matches. | [1v1.suroi.io](https://1v1.suroi.io/) |
 | Kiomet | Multiplayer territory strategy. | [kiomet.com](https://kiomet.com/) |
 | Yorg.io | Resource management and base defense. | [yorg.io](https://yorg.io/) |
-| Mini World | Explore a voxel sandbox. | [Source](../../../mini-world/index.html) · [Guide](../../../mini-world/README_EN.md) |
+| Mini World | Explore a voxel sandbox. | [Source](../../../mini-world/index.html) · [Guide](../../../mini-world/README_EN.md) · [Luoshen world](../../../mini-world/luoshen.html) |
+| Emberfall | Explore twenty fictional cities on foot or in vehicles in this first-person 3D game. | [Source](../../../emberfall/index.html) · [Guide](../../../emberfall/README.md) |
 | Island Command | Deploy 36 types of units and facilities across three capture-the-flag maps. | [Source](../../../island-command/index.html) · [Guide](../../../island-command/README_EN.md) |
 | Tide Rush | Race five computer opponents or practice jumps in free ride. | [Source](../../../tide-rush/index.html) · [Guide](../../../tide-rush/README_EN.md) |
 | Neon Rush | Dodge obstacles and collect cores in a 3D runner. | [Source](../../../neon-rush-3d.html) |
 | Sea War | Real-time territory play with optional multiplayer. | [Source](../../../seawar.html) · [Guide (中文)](../../../seawar-README.md) |
 | War Simulator | A browser strategy simulation. | [Source](../../../war-simulator.html) |
 | Lucky Slots | A lightweight reel game. | [Source](../../../lucky-slots.html) |
+| Virworld Harbor | Explore the waterfront on foot, drive across the bridge or fly to the observation deck. | [Source](../../../virworld/index.html) · [Guide](../../../virworld/README.md) |
+| Virworld · Portal to Paintings | Travel through four landscapes inspired by Chinese scroll paintings and collect twelve stamps. | [Source](../../../virworld/paintings.html) · [Guide](../../../virworld/README.md) |
 
 ## Gameplay audio and models
 

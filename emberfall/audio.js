@@ -69,12 +69,12 @@
       const t=c.currentTime,p=g?.p,speed=p?Math.hypot(p.vx,p.vz):0;
       const adjust=(a,v)=>a.setTargetAtTime(v,t,.12);
       adjust(this.out.gain,this.muted||document.hidden?0:this.volume*(paused?.32:1));
-      adjust(this.air.gain,.09+speed*.008);adjust(this.air.filter,410+speed*25+Math.sin(t*.6)*110);
-      adjust(this.rain.gain,g?.weather===1?.075:0);
+      adjust(this.air.gain,(.09+speed*.008)*(g?.room?.26:1));adjust(this.air.filter,410+speed*25+Math.sin(t*.6)*110);
+      adjust(this.rain.gain,g?.weather===1?(g.room?.021:.075):0);
       adjust(this.motor.gain,p?.mode?.12:0);adjust(this.hum.gain,p?.mode?.065:0);
       adjust(this.motor.source.frequency,35+speed*3);adjust(this.hum.source.frequency,70+speed*4);
       if(!paused&&p&&!p.mode&&speed>1&&!p.lift&&t>this.foot){
-        this.foot=t+2.13/speed;this.note(0,g.weather===2?2200:680,.22,.31);this.note(102,49,.11,.11);
+        this.foot=t+2.13/speed;this.note(0,g.room?470:g.weather===2?2200:680,.22,.31);this.note(g.room?160:102,49,.11,.11);
       }
       if(this.muted||paused||t<this.beat)return;
       const active=g?.phase==='active',step=active?.405:.76;

@@ -62,6 +62,8 @@ test('Hiring, movement, armour, energy, gate collision and flight',()=>{
   assert.equal(g.recruit(0),true);assert.equal(g.friends,8);assert.equal(g.budget,90);
   assert.equal(g.recruit(3),true);assert.equal(g.recruit(3),false);
   const a={x:0,y:2,z:6},b={x:0,y:2,z:-6};
+  assert.ok(g.map.ray(a,b)<1);
+  g.map.state.open[0]=true;
   assert.equal(g.map.ray(a,b),1);
   assert.ok(g.map.ray({...a,x:17},{...b,x:17})<1);
   for(let i=0;i<5;i++)assert.ok(g.changeMode(i));
@@ -158,7 +160,8 @@ test('On foot across the old four edge limits, over sea and between provinces',(
   assert.ok(w.p.z<z-8);
   const from=E.places.find(q=>q.name==='徐州市'),to=E.places.find(q=>q.name==='枣庄市');
   w.visit(from);assert.notEqual(from.region,to.region);
-  for(let i=0;i<10800&&E.distance(w.p,to)>6;i++)w.step(dt,{forward:1,run:true});
+  const walkLimit=Math.ceil(E.distance(from,to)/(8*dt));
+  for(let i=0;i<walkLimit&&E.distance(w.p,to)>6;i++)w.step(dt,{forward:1,run:true});
   assert.equal(w.local,to);
   assert.ok(E.distance(w.p,to)<6);
 });

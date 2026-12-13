@@ -74,7 +74,48 @@
           this.companies.push(c);
         }
       }
+      // Four existing companies can be detached. They remain part of the roster.
+      this.artillery=this.fronts.map((f,i)=>({
+        unit:this.companies.find(c=>c.side>0&&c.gate===i&&c.offset===9),
+        active:false,rounds:0,wait:0,base:point(i,8,-43)
+      }));
       this.layout();
+    }
+    deploy(g,i,active=true){
+      const a=this.artillery[i];
+      if(!a||g.phase==='done'||g.map.state.open[i]||!a.unit.n||a.active===active)return false;
+      a.active=a.unit.detached=active;
+      a.wait=.36;
+      if(active)Object.assign(a.unit,{x:a.base.x,z:a.base.z});
+      this.layout();
+      return true;
+    }
+    pushGate(g,i,amount){
+      const f=this.fronts[i];
+      if(f.progress===100)return;
+      f.progress=min(100,f.progress+amount);
+      if(f.progress<100)return;
+      g.map.state.open[i]=true;
+      const a=this.artillery[i];
+      a.active=a.unit.detached=false;
+      g.emit('burst',{x:f.x,z:f.z,y:3});
+      g.emit('notice',{text:f.name+'已突破 · 靠近城墙按 E 攀登'});
+    }
+    support(g,dt){
+      for(let i=0;i<4;i++){
+        const a=this.artillery[i];
+        if(!a.active)continue;
+        if(!a.unit.n){a.active=a.unit.detached=false;continue;}
+        a.wait-=dt;
+        if(a.wait>0)continue;
+        a.wait+=1.2;a.rounds++;
+        const src={...a.base,y:g.map.height(a.base.x,a.base.z)+2.9};
+        const b={...point(i,[0,7,-7,2,-2][a.rounds%5],-2.8),y:4+sin(a.rounds)*2};
+        g.emit('beam',{a:src,b,side:1});
+        g.emit('spark',src);g.emit('burst',b);
+        this.pushGate(g,i,9*a.unit.n/100);
+        if(!a.active)this.layout();
+      }
     }
     strength(side){
       let n=0;for(const c of this.companies)if(c.side===side)n+=c.n;
@@ -108,7 +149,7 @@
           const spread=c.side<0?min(16,floor(dist/115)):1;
           offset=sign*80*min(spread,(n%13)+1);
         }
-        const target=point(c.gate,offset,dist);
+        const target=c.detached?this.artillery[c.gate].base:point(c.gate,offset,dist);
         if(c.x===undefined){c.x=target.x;c.z=target.z;}
         c.fromX=c.x;c.fromZ=c.z;c.toX=target.x;c.toZ=target.z;
       }
@@ -164,18 +205,13 @@
           if(c.side<0)guard+=c.n;
           else{
             const order=this.brigades[c.brigade].order;
-            attack+=c.n*(order==='突破'?1:order==='前进'?.77:0);
+            if(!c.detached)attack+=c.n*(order==='突破'?1:order==='前进'?.77:0);
           }
         }
         if(!attack)continue;
         const power=E.clamp(attack/1050,.12,1.65)*support;
         if(f.progress<100){
-          f.progress=min(100,f.progress+step*(4.1+power*5.3)/(1+guard/9500));
-          if(f.progress>=100){
-            g.map.state.open[i]=true;
-            g.emit('burst',{x:f.x,z:f.z,y:3});
-            g.emit('notice',{text:f.name+'已突破 · 靠近城墙按 E 攀登'});
-          }
+          this.pushGate(g,i,step*(4.1+power*5.3)/(1+guard/9500));
         }else{
           f.depth=min(E.half,f.depth+step*(29+power*19));
           if(f.depth>=E.half)occupied++;

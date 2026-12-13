@@ -6,9 +6,11 @@
 
 [GitHub Pages](https://etherealnymph.github.io/web-projects/workbench.html) · [分区源码](../../../workbench.html) · [本地打开](http://127.0.0.1:8123/workbench.html)
 
-## 项目清单 (4)
+## 项目清单 (5)
 
 仿真与实验交接建议通过本地 HTTP 服务使用。导出课程进度可保留电路工程，札记正文另有私有备份。
+
+[OpenCircuit EDA](../../../opencircuit-eda/README.md) 提供分层工作台和经典绘图编辑器，可参照[本地启动指南](../../../local-services.html)运行。
 
 | 项目 | 用途 | 仓库文件 |
 | --- | --- | --- |
@@ -16,6 +18,7 @@
 | 硅海图谱 | 浏览 OSC、基准源与 PLL 拓扑，比较设计计算，导出网表并接入自己的工艺配置。 | [源码](../../../analog-atlas/index.html) · [说明](../../../analog-atlas/README_CN.md) |
 | 观澜电路 | 用真实 ngspice 运行 30 个案例，导入网表、模型和符号，观察波形与参数变化。 | [源码](../../../circuit-lab/index.html) · [说明](../../../circuit-lab/README_CN.md) |
 | 逻辑织机 | 从基本门一路搭到 CPU，让自己接出的电路执行程序，把验证过的模块保存复用。 | [源码](../../../logic-loom/index.html) · [说明](../../../logic-loom/README_CN.md) |
+| OpenCircuit EDA 3.0 | 搭建分层原理图，编辑网表，用 ngspice 仿真并在仪器台测量波形。 | [源码](../../../opencircuit-eda/index.html) · [说明](../../../opencircuit-eda/README.md) · [经典绘图](../../../opencircuit-eda/classic.html) |
 
 ## 相关分区
 

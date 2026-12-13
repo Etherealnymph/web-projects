@@ -10,7 +10,7 @@
 | --- | --- |
 | [`catalog.js`](catalog.js) | Sections, cards, search terms and entry URLs |
 | [`frame.js`](frame.js) | Shared navigation, footer, dialogs, cards and deduplication by primary URL |
-| [`site.js`](site.js) | Theme, command palette, bookmarks, recent visits and feedback |
+| [`site.js`](site.js) | Uptime, theme, command palette, bookmarks, recent visits and feedback |
 | [`home.js`](home.js) | Homepage picks, filters and pagination |
 | [`sections.js`](sections.js) | Section and search pages, including query and tag filters |
 | [`site.css`](site.css) | Typography, colors, navigation and shared components |
@@ -26,7 +26,13 @@ The portal loads `catalog.js`, `frame.js` and `site.js` in order. Home then load
 1. Find the section in `window.PORTAL_DATA`. Follow an adjacent card for its title, tag, description, search terms and `entries`. Match the page’s `data-section` attribute to the section `id`.
 2. The portal uses `entries[0].href` to merge duplicate projects and store bookmarks. Use exactly the same case, trailing slash and filename wherever a project appears. Local paths start at the repository root. Under `file://`, the portal appends `index.html` to local directory links ending with a slash.
 3. Keep `target="_blank"` and `rel="noopener noreferrer"` on external links. For homepage picks, check the `curated` list in `home.js` and any links written directly in the homepage HTML.
-4. Update the section’s `<noscript>` links and both guides in `docs/sections/<id>/`. Recount cards and unique primary URLs. The current 11 sections have 95 cards representing 83 projects.
+4. Update the section’s `<noscript>` links and both guides in `docs/sections/<id>/`. Recount cards and unique primary URLs. The current 11 sections have 109 cards representing 94 projects.
+
+## Footer and recent projects
+
+Keep the shared footer timer when changing layouts. It measures elapsed calendar time from `2026-11-20T00:00:00+08:00`, independent of browser time zone or browsing history. It does not monitor service availability.
+
+The links under `#recentAdditions` in [index.html](../../index.html) also supply the recent filter. Use each card’s primary URL exactly once. For an entry that needs HTTP, `fileHelp` selects a target in the [local guide](../../local-services.html) when the portal opens via `file://`. HTTP and HTTPS links keep their original destination.
 
 ## Local checks
 
@@ -44,3 +50,5 @@ python -m http.server 8123 --bind 127.0.0.1
 - Navigate from [Home](http://127.0.0.1:8123/) to [Games](http://127.0.0.1:8123/games.html). Check navigation, theme and cards at desktop and phone widths.
 - Press **Ctrl + K** or **⌘ K** and search for **逐潮**. Choose a tag and type a query on a section page. Reload to confirm that `tag` and `q` restore the filters.
 - Bookmark a project listed in several sections. Check **我的空间** on the homepage, follow the return link from [Courses](http://127.0.0.1:8123/courses/) and open the local `index.html` directly to test directory links.
+
+Run `python tests/portal.py` with Chrome and Python Playwright installed to [verify](../../tests/portal.py) midnight rollover, reloads, local entries and mobile and desktop footers.

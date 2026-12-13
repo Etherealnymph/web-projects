@@ -6,16 +6,17 @@ Start with the digital oscilloscope to inspect a signal in time. Open its FFT ed
 
 [GitHub Pages](https://etherealnymph.github.io/web-projects/projects.html) · [Section source](../../../projects.html) · [Local page](http://127.0.0.1:8123/projects.html)
 
-## Directory (30)
+## Directory (37)
 
-Counts refer to project cards. The oscilloscope and homework collection each have two destinations. Files live in the repository, while live data and sign-in features can require a service.
+Each card counts once even if it has multiple links. See [local setup](../../../local-services.html) for Campus Market, Blog Platform and Stock Quote API.
 
 | Project | Purpose | Repository files |
 | --- | --- | --- |
 | Digital Filter Lab | Compare digital filters and inspect their responses. | [Source](../../../digital-filter-lab/index.html) |
 | GM/ID Studio | Explore transistor design curves. | [Source](../../../gm-id-studio/dist/GM-ID-Studio.html) · [Guide](../../../gm-id-studio/README_EN.md) |
 | Neon Rush | Dodge obstacles and collect cores in a 3D runner. | [Source](../../../neon-rush-3d.html) |
-| Mini World | Explore a voxel sandbox. | [Source](../../../mini-world/index.html) · [Guide](../../../mini-world/README_EN.md) |
+| Mini World | Explore a voxel sandbox. | [Source](../../../mini-world/index.html) · [Guide](../../../mini-world/README_EN.md) · [Luoshen world](../../../mini-world/luoshen.html) |
+| Git collaboration and uploads | A Windows tool for reviewing branch changes, fast-forwarding and uploading selected files. | [Download section](../../../index.html#git-tool) · [Guide](../../../deploy-to-github/README.md) |
 | Stock Trading Simulator | Practice with simulated holdings and market data. | [Source](../../../stock-trading-simulator/stock-trading-simulator.html) · [Guide](../../../stock-trading-simulator/README_EN.md) |
 | Bilingual Dictionary | Look up technical terms in Chinese and English. | [Source](../../../bilingual-dictionary/index.html) · [Guide](../../../bilingual-dictionary/README_EN.md) |
 | Fourier Contour | Reconstruct an outline with rotating circles. | [Source](../../../fourier-contour/index.html) · [Guide](../../../fourier-contour/README_EN.md) |
@@ -24,7 +25,7 @@ Counts refer to project cards. The oscilloscope and homework collection each hav
 | Tidal Soundscape | Mix layers of synthesized ambience. | [Source](../../../soundscape/index.html) · [Guide](../../../soundscape/README_EN.md) |
 | Cosmic History | Explore a timeline of the universe. | [Source](../../../cosmic-history.html) |
 | Ecosystem Simulator | Watch populations respond to changing conditions. | [Source](../../../ecosystem-simulator.html) |
-| Life Guide | Browse a collection of practical suggestions. | [Source](../../../life-guide/index.html) · [Guide](../../../life-guide/README_EN.md) |
+| Life Guide | Browse a collection of practical suggestions. | [Source](../../../life-guide/index.html) · [Guide](../../../life-guide/README_EN.md) · [Self-check](../../../life-guide/selfcheck.html) |
 | PID Control Lab | Compare system responses as you adjust controller gains. | [Source](../../../pid-control-lab.html) |
 | Semiconductor Device Lab | Explore PN junction behavior. | [Source](../../../pn-junction-lab.html) |
 | Light Scattering Lab | Compare Rayleigh and Mie scattering. | [Source](../../../light-scattering-lab.html) |
@@ -42,6 +43,12 @@ Counts refer to project cards. The oscilloscope and homework collection each hav
 | Homework Collection | Open the first or third assignment. | [homework-1.html](../../../homework-1.html) · [homework-3.html](../../../homework-3.html) |
 | Fourier Legacy Lab | Compare the earlier Fourier experiment with the contour tool. | [Source](../../../fourier-legacy.html) |
 | Insight Space | Write and organize private journal entries. | [Source](../../../insight-space/index.html) · [Guide](../../../insight-space/README_EN.md) |
+| Virworld Harbor | Explore the waterfront on foot, drive across the bridge or fly to the observation deck. | [Source](../../../virworld/index.html) · [Guide](../../../virworld/README.md) |
+| Virworld · Portal to Paintings | Travel through four landscapes inspired by Chinese scroll paintings and collect twelve stamps. | [Source](../../../virworld/paintings.html) · [Guide](../../../virworld/README.md) |
+| Island Command model library | Preview and download 145 GLBs, including animated soldiers, groups, buildings and maps. | [Source](../../../island-command/models/index.html) · [Guide](../../../island-command/models/README_EN.md) |
+| Campus Market | Run the local Node.js demo to compare listings and post requests. | [Setup](../../../local-services.html#campus-market) · [Guide](../../../campus-market/README.md) |
+| Blog Platform | Set up an invite-only blog with Express and MongoDB. | [Setup](../../../local-services.html#blog-platform) · [Guide](../../../blog-platform/README_EN.md) |
+| Stock Quote API | Run the Python service for the stock simulator and check its health endpoint. | [Setup](../../../local-services.html#stock-quote-api) · [Guide](../../../stock-quote-api/README_EN.md) |
 
 ## Related sections
 
