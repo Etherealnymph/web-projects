@@ -26,6 +26,7 @@
     for (const {card} of items) tags.set(card.tag, card.tag);
   }
   const covers = new Map([
+    ["emberfall/index.html", "emberfall-760.jpg"],
     ["island-command/index.html", "island-command-760.webp"],
     ["tide-rush/index.html", "tide-rush-760.webp"],
     ["neon-rush-3d.html", "neon-rush.jpg"]

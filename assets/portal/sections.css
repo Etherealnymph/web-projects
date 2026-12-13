@@ -41,6 +41,7 @@ main{flex:1;min-width:0}
   margin:-23px -23px 6px;pointer-events:none;
 }
 .game-shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 54%;transition:scale .4s ease}
+.game-shot img[src*="emberfall"]{object-position:50% 16%}
 .game-shot img[src*="island-command"]{object-position:50% 36%;transform:scale(1.1)}
 .game-shot img[src*="tide-rush"]{object-position:50% 55%;transform:scale(1.05)}
 .card:hover .game-shot img{scale:1.035}

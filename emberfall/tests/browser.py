@@ -1,0 +1,98 @@
+"""Run with Python Playwright and local Chrome, from any working directory."""
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+from tempfile import gettempdir
+import sys
+root = Path(__file__).resolve().parents[1]
+out = Path(sys.argv[1]) if len(sys.argv)>1 else Path(gettempdir()) / "emberfall-shots"
+out.mkdir(exist_ok=True)
+print(out,flush=True)
+with sync_playwright() as pw:
+    browser = pw.chromium.launch(channel="chrome", headless=True, args=["--enable-unsafe-swiftshader"])
+    errors=[]
+    p=browser.new_page(viewport={"width":1440,"height":850})
+    p.set_default_timeout(22000)
+    p.on("pageerror",lambda e: errors.append(str(e)))
+    p.on("console",lambda m: errors.append(m.text) if m.type=="error" else None)
+    p.on("requestfailed",lambda r: errors.append(r.url))
+    p.goto((Path(sys.argv[2]) if len(sys.argv)>2 else root/'index.html').resolve().as_uri())
+    def capture(name):
+        p.screenshot(path=str(out/(name+'.jpg')),quality=90)
+        print(name,errors,flush=True)
+    def click(q):
+        p.locator(q).click()
+    key=p.keyboard.press
+    capture("menu")
+    click('#atlas')
+    assert p.locator("#regions button").count()==34
+    p.fill('#lookup','珠海')
+    assert '广东省' in p.inner_text('#towns')
+    capture('atlas')
+    click('#close')
+    click('#deploy')
+    assert p.locator('[data-city]').count()==20
+    capture('cities')
+    click('#close')
+    click('#enter')
+    p.wait_for_selector('#play')
+    capture("city")
+    for button,pose in [('c','蹲伏'),('z','卧倒'),('z','站立'),('x','星瞳狙击')]:
+        key(button)
+        p.wait_for_function("s => document.querySelector('#"+('pulse' if button=='x' else 'ride')+"').textContent.includes(s)",arg=pose)
+    p.wait_for_timeout(250)
+    capture('scope')
+    key('x')
+    for button,mode,image in [('2','战车','car'),('6','坦克','tank'),('5','水陆艇','boat'),('3','机甲','mech')]:
+        key(button)
+        p.wait_for_function("s => document.querySelector('#ride').textContent.includes(s)",arg=mode)
+        capture(image)
+    key('1')
+    p.keyboard.down('Shift')
+    p.keyboard.down('w')
+    p.wait_for_function("document.querySelector('#ride').textContent.includes('快跑')")
+    p.keyboard.up('w')
+    p.keyboard.up('Shift')
+    key('b')
+    click('[data-hire="0"]')
+    click('#backGame')
+    key('v')
+    click('[data-ride="3"]')
+    p.wait_for_function("document.querySelector('#ride').textContent.includes('飞翼')")
+    capture('flying')
+    key('q')
+    p.wait_for_function("document.querySelector('#phase').textContent==='解放行动'")
+    capture('fight')
+    key('q')
+    p.wait_for_selector('#return')
+    assert '已解放' in p.inner_text('#heading')
+    capture('result')
+    click('#return')
+    p.wait_for_function("document.querySelector('#phase').textContent==='郊野远征'")
+    capture('field')
+    key('m')
+    capture('frontier')
+    assert p.locator('#places button').count()==23
+    p.locator('#places button').first.click()
+    key('4')
+    p.wait_for_timeout(540)
+    capture('fieldfly')
+    key('p')
+    click('#leave')
+    click('#next')
+    click('#enter')
+    p.wait_for_selector('#play')
+    capture('rain')
+    key('p')
+    click('#leave')
+    click('#next')
+    click('#enter')
+    p.wait_for_selector('#play')
+    capture('snow')
+    key('p')
+    click('#leave')
+    p.set_viewport_size({'width':390,'height':844})
+    capture('phone')
+    p.set_viewport_size({'width':844,'height':390})
+    capture('landscape')
+    browser.close()
+    assert not errors,errors

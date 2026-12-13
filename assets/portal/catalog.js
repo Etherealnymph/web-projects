@@ -1297,7 +1297,7 @@ window.PORTAL_DATA = [
     "desc": "多人在线 IO 游戏与本地游戏集合。",
     "accent": "#8b5cf6",
     "icon": "◆",
-    "total": 11,
+    "total": 12,
     "sub_categories": [
       {
         "tag": "在线游戏",
@@ -1333,8 +1333,12 @@ window.PORTAL_DATA = [
       },
       {
         "tag": "3D 游戏",
-        "count": 3,
+        "count": 4,
         "preview": [
+          {
+            "title": "烽火山河 · EMBERFALL",
+            "icon": "⛰"
+          },
           {
             "title": "群岛前线 · ISLAND COMMAND",
             "icon": "⚑"
@@ -1456,6 +1460,24 @@ window.PORTAL_DATA = [
           }
         ],
         "search": "迷你世界 MiniWorld 像素宇宙 3D 沙盒 建造 战斗",
+        "section": "games",
+        "sectionTitle": "游戏分区"
+      },
+      {
+        "title": "烽火山河 · EMBERFALL",
+        "icon": "⛰",
+        "tag": "3D 游戏",
+        "desc": "第一人称穿行山川与 20 座虚构城池，驾驶机甲、飞翼和水陆艇，招募部队并逐城下令。",
+        "entries": [
+          {
+            "href": "emberfall/index.html",
+            "target": "",
+            "rel": "",
+            "span": "emberfall/index.html",
+            "label": "开始游戏 →"
+          }
+        ],
+        "search": "烽火山河 emberfall 单兵作战模拟器 3D 第一人称 郊野 城池 载具 科幻 机甲 游戏",
         "section": "games",
         "sectionTitle": "游戏分区"
       },
