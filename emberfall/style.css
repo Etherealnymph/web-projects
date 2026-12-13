@@ -178,3 +178,25 @@ kbd{padding:1px 5px;min-width:21px;line-height:1.25;font-family:inherit;font-siz
 @media(max-width:840px){.citylist{grid-template-columns:repeat(3,1fr)}#marks{display:none}.frontier{grid-template-columns:1fr}#places{grid-template-columns:repeat(3,1fr);max-height:130px}}
 @media(max-width:500px){.citylist{grid-template-columns:repeat(2,1fr)}}
 @media(prefers-reduced-motion:reduce){#motes{display:none}}
+.geography{grid-template-columns:minmax(0,1.93fr) minmax(245px,1fr);align-items:start}
+#earth{display:block;max-height:44vh}
+.legend{font-size:12px;color:#bbe4e8;padding-top:7px}
+.legend span{color:var(--gold)}
+#regions{grid-template-columns:repeat(4,1fr);max-height:min(28vh,260px)}
+#panel #regions button{padding:4px 1px;font-size:13px;min-height:29px}
+#panel #campMap,#panel #forts{margin-top:8px;width:100%;padding:6px;color:var(--gold2)}
+#towns{color:#bcd1d9;font-size:14px;line-height:2.4;max-height:12vh}
+#panel #towns button{padding:3px 9px;font-size:14px;margin:2px;min-height:28px}
+.travelbar{display:flex;align-items:center;gap:9px;border-top:1px solid var(--border);padding-top:11px;flex-wrap:wrap}
+.travelbar strong{flex:1;color:var(--gold2);font-size:16px}
+.travelbar button{min-height:44px;padding:9px 21px}
+#panel .travelbar .primary{min-height:44px}
+#nation svg{width:20px;height:20px}
+@media(max-width:700px){
+ .geography{grid-template-columns:1fr;gap:9px}
+ #regions{grid-template-columns:repeat(5,1fr);max-height:95px}
+ #panel #regions button{font-size:12px}
+ .travelbar strong{flex:100%}
+ .travelbar button{flex:1;font-size:14px;padding:7px}
+ .legend{font-size:10px}
+}

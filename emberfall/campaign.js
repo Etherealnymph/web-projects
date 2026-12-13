@@ -133,10 +133,52 @@
     }
     return {blocks,houses,walls,trees,trenches,landmark,road,height,clear,ray};
   }
+  // Routes are closed polylines. Animation uses distance travelled, including at 4×.
+  function follow(u,map,dt,speed) {
+    let left=speed*dt;
+    for(let n=0;left>0&&n<u.route.length;n++){
+      const q=u.route[u.next],dx=q.x-u.x,dz=q.z-u.z,d=hypot(dx,dz);
+      if(d>.001){
+        const step=min(left,d);
+        u.x+=dx*step/d;u.z+=dz*step/d;
+        u.angle=Math.atan2(-dx,-dz);
+        u.stride=(u.stride||0)+step;left-=step;
+      }
+      if(d>.001&&left<=0)break;
+      u.next=(u.next+1)%u.route.length;
+    }
+    u.walk=true;u.y=map.height(u.x,u.z)+1.06;
+  }
+  function pedestrian(map,id,route){
+    const u={id,side:0,style:id%6,route,next:1,...route[0],pace:1.12+(id*7%11)*.055};
+    follow(u,map,.001,u.pace);return u;
+  }
+  function streetLife(map) {
+    const people=[];
+    for(const [i,z] of [48,42,35,51,27,11,19,-8,-19,-26,-32,-38].entries()){
+      const side=i%2?1:-1;
+      const point=(lane,z)=>({x:map.road(z)+lane,z});
+      const width=z<0?3.45:4.25;
+      const a=side*(i===0?2.6:width),b=-side*width;
+      const low=z>0?max(4,z-14):max(-39,z-9),high=z>0?min(58,z+11):min(-4,z+8);
+      const route=[point(a,z),point(b,z),point(b,i%3?low:high),point(side*width,i%3?low:high)];
+      if(i%3===1)route.reverse();
+      people.push(pedestrian(map,i,route));
+    }
+    return people;
+  }
+  function patrol(map,u) {
+    const side=u.x<map.road(u.z)?-1:1;
+    const z=u.z,near=min(37,z+5+u.id%4),far=max(-39,z-5-u.id%3);
+    const way=(s,v)=>({x:map.road(v)+s*(1.7+u.id%4*.48),z:v});
+    u.route=[way(-side,z),way(-side,near),way(side,near),way(side,far),way(-side,far)];
+    u.next=0;
+  }
   class Battle {
     constructor(id,seed=0) {
       this.id=id; this.city=cities[id]; this.rng=random(seed||this.city.seed);
       this.map=terrain(id);
+      this.walkers=streetLife(this.map);
       this.phase='ready'; this.time=0; this.hour=this.city.hour;this.weather=this.city.weather;
       this.climate=random(seed||this.city.seed+41);
       this.nextWeather=13+this.climate()*7;
@@ -160,6 +202,7 @@
       const u={id:++this.count,k,side,x,z,hp,max:hp,lane:clamp(x,-3.6,3.6),
         cool:this.rng(),angle:side===1?0:PI,walk:false,flash:0};
       u.y=this.map.height(x,z)+(k===3?13:1.06);
+      if(side<0&&!this.field)patrol(this.map,u);
       this.units.push(u);return u;
     }
     ally(k) {
@@ -234,8 +277,7 @@
         if(!p.lift)p.vy=0;
       }
       for(const [key,speed] of [['x','vx'],['z','vz']]){
-        const limit=this.map.bounds?.[key];
-        const old=p[key]; p[key]=clamp(old+p[speed]*dt,limit?-limit:-58,limit||63);
+        const old=p[key]; p[key]=old+p[speed]*dt;
         const floor=this.map.height(p.x,p.z)+p.lift;
         if(!this.map.clear(p.x,p.z,floor-(p.mode===3?1:0),floor+(p.mode===3?1:m.height),p.mode?1.1:.28)){
           p[key]=old;p[speed]=0;
@@ -306,14 +348,18 @@
         if(this.rng()<(friend?.91:.74))this.hurt(target,spec.hit*(friend?1:.88));
       }
       // Each formation travels through the open gate to this city's plaza only.
-      const tx=friend?this.map.road(u.z)+u.lane:u.x+sin(this.time+u.id)*.42;
-      const tz=friend?this.goal.z+((u.id%3)-1)*2:u.z;
-      u.walk=friend&&(!target||best>(fly?19:12))&&u.z>tz;
+      if(!friend){
+        follow(u,this.map,dt,2.55+(u.id%3)*.32);
+        if(target)u.angle=Math.atan2(u.x-target.x,u.z-target.z);
+        return;
+      }
+      const tx=this.map.road(u.z)+u.lane,tz=this.goal.z+((u.id%3)-1)*2;
+      u.walk=(!target||best>(fly?19:12))&&u.z>tz;
       if(u.walk) {
         u.z=max(tz,u.z-dt*spec.pace);
         u.x+=clamp(tx-u.x,-dt*spec.pace,dt*spec.pace);
-      }else if(!friend)u.x+=dt*(tx-u.x);
-      const look=target||{x:tx,z:friend?tz:tz+5};
+      }
+      const look=target||{x:tx,z:tz};
       u.angle=Math.atan2(u.x-look.x,u.z-look.z);
       u.y=this.map.height(u.x,u.z)+(fly?14+sin(this.time):1.06);
     }
@@ -340,7 +386,21 @@
     step(dt,input={}) {
       if(this.phase==='done')return;
       this.move(dt,input);
-      if(this.phase!=='active')return;
+      for(const u of this.walkers){
+        if(this.phase==='active'&&!u.fleeing){
+          u.fleeing=true;
+          const out=u.z>0?1:-1;
+          u.route=[];
+          for(let z=u.z;abs(z)<72;z+=out*2)u.route.push({x:this.map.road(z)+(u.id%2?4:-4),z});
+          u.route.push({x:u.route.at(-1).x,z:out*76});u.next=0;
+        }
+        follow(u,this.map,dt,u.fleeing?3.7:u.pace);
+      }
+      if(this.phase!=='active'){
+        for(const u of this.units)if(u.side<0)follow(u,this.map,dt,1.75+u.id%4*.22);
+        return;
+      }
+      this.walkers=this.walkers.filter(u=>abs(u.z)<71);
       this.elapse(dt);
       for(const u of this.units)if(u.hp>0)this.advanceUnit(u,dt);
       this.units=this.units.filter(u=>u.hp>0);
@@ -381,5 +441,5 @@
       return true;
     }
   }
-  Object.assign(E,{Battle,cities,classes,modes,poses,weather,clamp,random,distance,terrain});
+  Object.assign(E,{Battle,cities,classes,modes,poses,weather,clamp,random,distance,terrain,follow,pedestrian,streetLife});
 })(typeof module==='object'?module.exports:window.Ember={});

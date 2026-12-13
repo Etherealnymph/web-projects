@@ -26,12 +26,13 @@
       }
     });
   }
+  const round16=n=>Math.round(n/16)*16;
   function atmosphere(scene) {
     const sky=new T.HemisphereLight(0xfff3e0,0x98816d,1),sun=new T.DirectionalLight(0xffd39a,2);
     sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
     Object.assign(sun.shadow.camera,{left:-76,right:76,bottom:-76,top:76,near:1,far:300});
     sun.shadow.camera.updateProjectionMatrix();sun.shadow.bias=-.00023;sun.shadow.normalBias=.038;
-    scene.add(sky,sun);
+    scene.add(sky,sun,sun.target);
     const fog=scene.fog=new T.FogExp2(0xffdda8,.006);
     const u={sun:{value:new T.Vector3()},day:{value:1},dusk:{value:1},wet:{value:0},clock:{value:0}};
     const mat=new T.ShaderMaterial({
@@ -62,12 +63,13 @@
     });
     const dome=new T.Mesh(new T.SphereGeometry(1,32,20),mat);dome.renderOrder=-100;dome.frustumCulled=false;scene.add(dome);
     const a=new T.Color(),b=new T.Color(),c=new T.Color();
-    return (hour,wet,t)=>{
+    return (hour,wet,t,p)=>{
       const elevation=sin((hour-6)*PI/12),day=E.clamp((elevation+.18)*3.6,0,1);
       const dusk=E.clamp(1.56-abs(elevation)*2,0,1)*day;
       const dir=u.sun.value.set(-cos(hour*PI/12)*.59,abs(elevation)*.69,-.9).normalize();
       sun.position.copy(dir).multiplyScalar(145);sun.position.y=max(sun.position.y,29);
-      u.clock.value=t;u.wet.value=wet;u.day.value=day;u.dusk.value=dusk;
+      sun.target.position.set(round16(p.x),round16(p.y),round16(p.z));
+      sun.position.add(sun.target.position);u.clock.value=t;u.wet.value=wet;u.day.value=day;u.dusk.value=dusk;
       fog.color.copy(a.set(0x344968).lerp(b.set(0xc9d7e1).lerp(c.set(0xffc68c),dusk*(1-wet)),day));
       fog.density=.0062+wet*.006;
       sun.color.copy(a.set(0xa9ccff).lerp(b.set(0xfff4dd).lerp(c.set(0xffb165),dusk),day));
@@ -76,7 +78,26 @@
       sky.intensity=.59+day*.81;sun.intensity=(.35+2.03*day)*(1-wet*.73);
     };
   }
-  function build(scene,game) {
+  function pineGeometry(rand,style,id,count=98){
+    const snowy=style==='snow';
+    const pine=new I.Batch();
+    pine.cyl(0,.36,0,.015,.028,.74,0x493c30,6);
+    const needles=[],tones=[];
+    for(let i=0;i<count;i++){
+      const t=i/count,a=i*2.399,r=(1-t)*(.13+rand()*.14)+.012,y=.27+t*.72;
+      const tint=new T.Color(snowy&&i%3===1?0xe1e8ed:style==='red'?0xb44421:style==='gold'&&id?0xcc8630:0x30513c);
+      for(let j=-1;j<=1;j++){
+        const dir=a+j*.38,dx=sin(dir),dz=cos(dir),w=r*(.18+rand()*.37),h=y+rand()*.045;
+        needles.push(0,y+.115,0,r*dx+w*dz,h,r*dz-w*dx,r*dx*1.12,h-rand()*.09,r*dz*1.12);
+        for(const f of [1.55,.54,1.03])tones.push(tint.r*f,tint.g*f,tint.b*f);
+      }
+    }
+    pine.p.push(...needles);pine.c.push(...tones);
+    const start=pine.n.length/3;
+    for(let i=0;i<needles.length/3;i++){pine.n.push(0,1,0);pine.idx.push(start+i);}
+    return pine.geo();
+  }
+  function build(scene,game,edgeColor) {
     const {id,map}=game,{height,road}=map,rand=E.random(game.city.seed+137);
     const style=game.field?'forest':game.city.style;
     const snowy=style==='snow',water=style==='water'||style==='coast';
@@ -85,7 +106,7 @@
       const o=new T.Mesh(geo,material);scene.add(o);o.castShadow=shadows;o.receiveShadow=true;return o;
     }
     const field=game.field;
-    const ground=(field?new T.PlaneGeometry(800,640,400,320):new T.PlaneGeometry(168,168,256,256)).rotateX(-PI/2);
+    const ground=(field?new T.PlaneGeometry(800,640,400,320):new T.PlaneGeometry(160,160,240,240)).rotateX(-PI/2);
     const {position:p,uv}=ground.attributes,colors=[];
     const path=new T.Color(snowy?0xb4aaaa:water?0xa39d94:0xc39e78);
     const grass=new T.Color(snowy?0xe2ecf7:water?0x779469:style==='forest'?0x70894b:style==='red'?0xb2724b:0xb08c50);
@@ -100,35 +121,30 @@
       if(!field&&z<0&&d>5&&!snowy)tc.lerp(path,.69);
       if(field&&y>19)tc.lerp(new T.Color(y>64?0xe1e6e6:0x887761),min(1,(y-19)*.053));
       if(d<5&&abs(d-1.8)<.39)tc.multiplyScalar(.77);
-      tc.multiplyScalar(shade);colors.push(tc.r,tc.g,tc.b);
+      tc.multiplyScalar(shade);
+      const inset=field?min(400-abs(x),320-abs(z)):80-max(abs(x),abs(z));
+      if(inset<15)edgeColor(tc,x,z,y,(1-inset/15)**2);
+      colors.push(tc.r,tc.g,tc.b);
     }
+    // The adjoining stream grid uses four-metre edges. Match all intermediate
+    // vertices to those same straight edges to prevent daylight through cracks.
+    const nx=ground.parameters.widthSegments,nz=ground.parameters.heightSegments,stride=field?2:6;
+    function stitch(start,step,n){
+      for(let i=0;i<n;i+=stride){
+        const k=start+i*step,first=p.getY(k),last=p.getY(k+stride*step);
+        for(let j=1;j<stride;j++)p.setY(k+j*step,first+(last-first)*j/stride);
+      }
+    }
+    stitch(0,1,nx);stitch(nz*(nx+1),1,nx);stitch(0,nx+1,nz);stitch(nx,nx+1,nz);
     ground.setAttribute('color',new T.Float32BufferAttribute(colors,3));ground.computeVertexNormals();
     mesh(ground,new T.MeshStandardMaterial({vertexColors:true,map:soil,bumpMap:soil,bumpScale:.076,roughness:water?.44:.88}),false);
     let ripples;
-    if(water||field) {
-      const river=new T.PlaneGeometry(field?1960:168,field?1960:168).rotateX(-PI/2);
+    if(water) {
+      const river=new T.PlaneGeometry(160,160).rotateX(-PI/2);
       ripples=surface(392);
       ripples.repeat.set(field?285:24,field?260:16);
       const waterMat=new T.MeshPhongMaterial({color:0x46888a,specular:0xd7f8ff,shininess:27,bumpMap:ripples,bumpScale:.16});
       mesh(river,waterMat,false).position.y=field?0:-1.97;
-    }
-    // An irregular ring of ridges. Successive layers disappear into the atmospheric fog.
-    for(let layer=0;layer<2;layer++){
-      const ridge=new T.PlaneGeometry(1,1,340,30),pos=ridge.attributes.position,cs=[];
-      for(let i=0;i<pos.count;i++){
-        const a=pos.getX(i)*2*PI,t=pos.getY(i)+.5;
-        const angle=a+id*.56;
-        const h=13+pow(abs(sin(angle*6+layer)+.48*cos(angle*13+2.1*layer)),2)*(water?13:30)+abs(sin(angle*25))*12+layer*32;
-        const r=76+layer*46+50*t+28*pow(t,4)+cos(a*14)*6+rand()*3;
-        const scale=field?5.4:1;
-        pos.setXYZ(i,sin(a)*r*scale,-6+t*h*(field?2:1)+(rand()-.5)*4,cos(a)*r*scale);
-        tc.set(snowy&&t>.7?0xe1eeff:layer?0x64728a:0x495953).multiplyScalar(.65+rand()*.32+t*.25);
-        cs.push(tc.r,tc.g,tc.b);
-      }
-      ridge.setAttribute('color',new T.Float32BufferAttribute(cs,3));ridge.computeVertexNormals();
-      const coord=ridge.attributes.uv;
-      for(let i=0;i<coord.count;i++)coord.setXY(i,coord.getX(i)*32,coord.getY(i)*7);
-      mesh(ridge,new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide,map:soil}),false);
     }
     const b=new I.Batch(),stone=new I.Batch(),light=new I.Batch(),wood=0x603326;
     const red=field?0x853327:[0x922d24,0x28635f,0x385881,0x456344,0x4c345d][id%5];
@@ -391,29 +407,15 @@
     masonry.setAttribute('uv',new T.Float32BufferAttribute(uvs,2));
     mesh(masonry,new T.MeshPhongMaterial({vertexColors:true,map:brick,bumpMap:brick,bumpScale:.12,shininess:4}));
     mesh(light.geo(),new T.MeshBasicMaterial({vertexColors:true}),false);
-    const pine=new I.Batch();
-    pine.cyl(0,.36,0,.015,.028,.74,0x493c30,6);
-    const needles=[],tones=[];
-    for(let i=0;i<98;i++){
-      const t=i/98,a=i*2.399,r=(1-t)*(.13+rand()*.14)+.012,y=.27+t*.72;
-      const tint=new T.Color(snowy&&i%3===1?0xe1e8ed:style==='red'?0xb44421:style==='gold'&&id?0xcc8630:0x30513c);
-      for(let j=-1;j<=1;j++){
-        const dir=a+j*.38,dx=sin(dir),dz=cos(dir),w=r*(.18+rand()*.37),h=y+rand()*.045;
-        needles.push(0,y+.115,0,r*dx+w*dz,h,r*dz-w*dx,r*dx*1.12,h-rand()*.09,r*dz*1.12);
-        for(const f of [1.55,.54,1.03])tones.push(tint.r*f,tint.g*f,tint.b*f);
-      }
-    }
-    pine.p.push(...needles);pine.c.push(...tones);
-    const start=pine.n.length/3;
-    for(let i=0;i<needles.length/3;i++){pine.n.push(0,1,0);pine.idx.push(start+i);}
-    const trees=field?[]:map.trees;
+    const pine=pineGeometry(rand,style,id);
+    const trees=field?[]:map.trees.filter(q=>abs(q.x)<79&&abs(q.z)<79);
     if(field)for(let j=0;j<2550;j++){
       const x=rand()*777-387,z=rand()*604-302;
       if(map.path(x,z)<10||height(x,z)<1||map.gates.some(q=>Math.hypot(q.x-x,q.z-z)<25)||
         map.bases.some(q=>Math.abs(q.x-x)<50&&Math.abs(q.z-z)<19))continue;
       trees.push({x,z,h:5+rand()*9});
     }
-    const forest=new T.InstancedMesh(pine.geo(),solid,trees.length),o=new T.Object3D();
+    const forest=new T.InstancedMesh(pine,solid,trees.length),o=new T.Object3D();
     trees.forEach(({x,z,h},i)=>{
       o.position.set(x,height(x,z),z);o.scale.setScalar(h);o.rotation.y=rand()*PI;o.updateMatrix();forest.setMatrixAt(i,o.matrix);
       forest.setColorAt(i,tc.setScalar(.53+rand()*.64));
@@ -435,11 +437,11 @@
     const tufts=new T.BufferGeometry();
     tufts.setAttribute('position',new T.Float32BufferAttribute(verts,3));tufts.setAttribute('color',new T.Float32BufferAttribute(tints,3));tufts.computeVertexNormals();
     mesh(tufts,solid,false);
-    const update=atmosphere(scene);
+
     return (hour,wet,t)=>{
       if(ripples)ripples.offset.set(.018*t,.035*t);
-      update(hour,wet,t);
+
     };
   }
-  Object.assign(E,{build,texture});
+  Object.assign(E,{build,texture,pineGeometry,surfaceTexture:surface,atmosphere});
 })(Ember,THREE,Isles);

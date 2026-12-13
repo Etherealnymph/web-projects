@@ -96,12 +96,42 @@
   $('config').onclick=settings;
   function guide(){
     popup('Controls','操作指南',
-      '<p>进入城池后，按 Q 下令。队伍会自行推进、增援和占领。再次按 Q 可直接结算本城。郊野中按 M 查看地图，靠近城门或基地按 E 互动。</p>'+
+      '<p>进入城池后，按 Q 下令。队伍会自行推进、增援和占领。再次按 Q 可直接结算本城。按 M 或 N 打开全国地图，选择地名或任意位置。在远征营地按 L 看局部路网，靠近驿站或基地按 E 互动。绿色圆点是行人，红色是巡逻队。</p>'+
       [['W A S D / Shift','移动 / 快跑'],['C / Z','蹲伏 / 卧倒，再按恢复站立'],['鼠标 / 方向键','转动视角'],['右键 / X / 滚轮','按住开镜 / 切换镜头 / 调倍率'],['左键 / F','脉冲或星瞳狙击 / 星火弹'],['V / 1–6','选择载具 / 快速切换'],['空格 / C','跳跃或上升 / 飞机下降'],['B / T','招募 / 切换速度'],['Esc / P','释放鼠标或暂停']].map(([key,name])=>'<div class="row"><b>'+key+'</b>'+name+'</div>').join('')+
       '<p>点击场景锁定鼠标。触屏向外推满摇杆可快跑，拖动右侧转向。蓝色为友军，红色为对手，金色为目的地。</p>',game?pause:close);
   }
   $('guide').onclick=guide;
-  $('atlas').onclick=()=>{popup('Geography','中国地理总览','');modal.className='wide';window.openAtlas(panel);};
+  function outdoors(){
+    if(!field){
+      field=new E.Wilds();field.choose(selected);
+      field.p.yaw=Math.atan2(field.goal.x-field.p.x,field.p.z-field.goal.z);
+    }
+    return field;
+  }
+  function atlas(){
+    const pos=game&&{x:game.p.x+(game.origin?.x||0),z:game.p.z+(game.origin?.z||0)};
+    popup('Free roam','全国漫游','');modal.className='wide';
+    E.openAtlas(panel,pos,(q,visit)=>{
+      const w=outdoors();
+      if(visit&&E.forts.includes(q)){choose(q.id);load(w.battle(q.id));return;}
+      if(visit){
+        if(game&&!game.field){
+          Object.assign(w.p,game.p);w.hour=game.hour;w.weather=game.weather;
+        }
+        w.visit(q);load(w);return;
+      }
+      w.goal=q;
+      if(!game){w.p.yaw=Math.atan2(q.x-w.p.x,w.p.z-q.z);load(w);return;}
+      if(!game.field)game.navigation={name:q.name,x:q.x-game.origin.x,z:q.z-game.origin.z};
+      close();show('目的地 · '+q.name+'　跟随金色箭头');
+    },game?.phase==='active'||!!field?.pending);
+    if(game?.field&&Math.abs(game.p.x)<=400&&Math.abs(game.p.z)<=320){
+      const local=document.createElement('button');
+      local.id='campMap';local.textContent='营地路网 [L]';local.onclick=worldMap;
+      $('forts').after(local);
+    }
+  }
+  $('atlas').onclick=$('nation').onclick=atlas;
   function cityList(){
     popup('Campaigns','选择城池','<div class="options citylist">'+cities.map((c,i)=>
       '<button data-city="'+i+'" class="'+(i===selected?'active':'')+'"><small>'+pad2(i+1)+(records[i]?' 已解放':'')+'</small>'+c.name+'<em>'+c.land+' · '+weather[c.weather]+'</em></button>').join('')+'</div>');
@@ -114,23 +144,20 @@
       '<p>城外地标为'+c.landmark+'。夺取'+c.boss+'，解放'+c.name+'。'+(records[selected]?'上次用时 '+records[selected].time+' 秒。':'')+'</p>'+
       '<div class="row"><b>'+time(c.hour)+'　'+weather[c.weather]+'</b>守军 '+(9+c.level*2)+' 人 · '+(1+c.level)+' 批增援</div>'+
       '<button class="primary" id="send">下令进攻</button><button id="direct">先进入战场</button><button id="roster">查看全部 20 座城</button>',cityList);
-    $('send').onclick=()=>load(new E.Battle(selected),true);
-    $('direct').onclick=()=>load(new E.Battle(selected));
+    $('send').onclick=()=>load(outdoors().battle(selected),true);
+    $('direct').onclick=()=>load(outdoors().battle(selected));
     $('roster').onclick=cityList;
   }
   $('deploy').onclick=cityList;$('selected').onclick=deploy;
-  $('enter').onclick=()=>load(new E.Battle(selected));
+  $('enter').onclick=()=>load(outdoors().battle(selected));
   $('roam').onclick=()=>roam();
   function roam(){
-    if(!field){
-      field=new E.Wilds();field.choose(selected);
-      field.p.yaw=Math.atan2(field.goal.x-field.p.x,field.p.z-field.goal.z);
-    }
-    load(field);
+    load(outdoors());
   }
   function show(text,seconds=2.45){label('feedback',text);notice=performance.now()+seconds*1000;}
   function home(){
     release();close();cancelAnimationFrame(nextFrame);game=null;view?.clear();choose(selected);
+    if(field)field.pending=null;
     $('play').hidden=true;$('home').hidden=false;
   }
   function load(current,issued=false) {
@@ -141,6 +168,7 @@
       try{
         if(!view)view=new E.View($('scene'));
         game=current;speed=1;
+        if(!game.field){field.goal=game.origin;field.rest=null;}
         if(game.time===0){game.climate=E.random(Math.random()*4294967296);game.nextWeather=13+game.climate()*7;}
         view.quality=quality;view.resize();view.reset(game);
         $('home').hidden=true;$('play').hidden=false;
@@ -148,8 +176,8 @@
         $('orderBtn').classList.add('primary');
         if(issued)game.order();
         const touch=matchMedia('(pointer:coarse)').matches;
-        show(game.field?(touch?'点击郊野地图选择目的地':'沿路前往城门 · M 查看全图'):
-          issued?'指令已接收 · 部队出发':touch?'拖动转向 · 点击下令进攻':'Q 下令进攻 · V 选择载具',3.4);
+        show(game.field?(touch?'点击地球图标选择目的地':'M 全国漫游 · 绿色为行人 · 红色为巡逻队'):
+          issued?'指令已接收 · 部队出发':touch?'拖动转向 · 点击下令进攻':'N 全国漫游 · Q 下令进攻 · V 选择载具',3.4);
         previous=performance.now();acc=0;tick=0;loading=false;frame(previous);
       }catch(e){
         console.error(e);home();
@@ -161,21 +189,23 @@
   function pause(){
     if(!game||game.phase==='done')return;
     popup('Paused','已暂停','<button class="primary" id="resume">继续</button>'+
-      (game.field?'<button id="mapBtn">郊野地图</button>':'<button id="toField">返回郊野</button>')+
+      (game.field?'<button id="mapBtn">全国漫游</button>':'<button id="toField">返回郊野</button>')+
       '<button id="opts">游戏设置</button><button id="help">操作指南</button><button id="leave">回到主菜单</button>'+
       (game.field?'':'<p>离开将结束当前城池的战斗。已完成的战报保留在本机。</p>'));
     $('resume').onclick=close;
-    if(game.field)$('mapBtn').onclick=worldMap;else $('toField').onclick=roam;
+    if(game.field)$('mapBtn').onclick=atlas;else $('toField').onclick=roam;
     $('opts').onclick=settings;$('help').onclick=guide;$('leave').onclick=home;
   }
   $('pauseBtn').onclick=pause;
   function worldMap(){
-    if(!game.field)return;
+    if(!game.field||Math.abs(game.p.x)>400||Math.abs(game.p.z)>320){atlas();return;}
     const g=game;
-    popup('Frontier','郊野地图','<div class="frontier"><canvas id="chart" width="800" height="640"></canvas><div id="places"></div></div>'+
-      '<p>选择城池或基地设置目的地。蓝色为基地，金色为目标，红点为巡逻队，白色圆圈为当前位置。到达后按 E。</p>');
+    popup('Frontier','远征营地','<button id="toNation" class="primary">全国漫游 · 自选目的地</button><div class="frontier"><canvas id="chart" width="800" height="640"></canvas><div id="places"></div></div>'+
+      '<p>这里是远征营地的局部路网，可从任一方向离开。蓝色为基地，城池同名驿站可快速前往该城。到达后按 E。</p>');
     modal.className='wide';
     const m=$('chart').getContext('2d');
+    $('toNation').onclick=atlas;
+    view.chart??=E.chart(g.map,420);
     m.drawImage(view.chart,0,0,800,640);
     m.translate(400,320);m.font='bold 16px Microsoft YaHei';m.textAlign='center';
     const sites=[...g.map.gates,...g.map.bases];
@@ -203,8 +233,9 @@
     };
   }
   function interact(){
+    if(field.pending){field.pending.resolve();return;}
     if(game.base){game.supply();return;}
-    if(game.near<0){worldMap();return;}
+    if(game.near<0){atlas();return;}
     choose(game.near);game.choose(selected);deploy();
   }
   function order(){
@@ -214,20 +245,16 @@
     if(game.phase==='active')game.resolve();
   }
   $('orderBtn').onclick=order;
-  function report(){
-    const g=game,s=g.stats,seconds=Math.round(g.time*10)/10;
+  function report(g=game){
+    const s=g.stats,seconds=Math.round(g.time*10)/10;
     release();
     if(g.won){records[g.id]={time:seconds,...s};save();}
     popup('Mission report',g.city.name+(g.won?' · 已解放':' · 未完成'),
       '<p>本城任务已结束。部队原地待命。</p>'+
       [['作战用时',seconds+' 秒'],['击退守军',s.taken+' 人 · 个人 '+s.personal+' 人'],['招募与增援',s.hired+' / '+s.saved+' 人'],['己方损失',s.loss+' 人'],['解放进度',Object.keys(records).length+' / '+cities.length]].map(([k,v])=>'<div class="row">'+k+'<b>'+v+'</b></div>').join('')+
-      '<button id="return" class="primary">进入郊野</button><button id="pick">选择城池</button><button id="quit">回到主菜单</button>',null);
+      '<button id="return" class="primary">原地继续漫游</button><button id="pick">选择城池</button><button id="quit">回到主菜单</button>',null);
     $('return').onclick=()=>{
-      if(!field)field=new E.Wilds();
-      const q=field.map.gates[g.id];
-      Object.assign(field.p,{x:q.x,z:q.z+12,yaw:Math.atan2(-q.x,q.z),hp:100,vx:0,vz:0});
-      field.updateHeight();field.choose(g.id);
-      for(const u of field.units)if(u.side>0){u.x=q.x+Math.sin(u.id)*4;u.z=q.z+16;}
+      field.continueFrom(game);
       roam();
     };
     $('pick').onclick=()=>{home();cityList();};$('quit').onclick=home;
@@ -259,9 +286,11 @@
   function widgets(){
     const g=game,p=g.p,f=g.field,active=g.phase==='active';
     const destination=g.goal.name||g.city.name;
+    const local=g.local?.name;
+    const exploring=f&&g.goal.name&&E.distance(g.goal,p)<42;
     label('phase',f?'郊野远征':active?'解放行动':'等待指令');
-    label('location',f?destination:g.city.name+' · '+Math.floor(g.capture)+'%');
-    label('mission',f?Math.round(E.distance(g.goal,p))+' m · 击退 '+g.completed.size+'/'+g.map.camps.length:
+    label('location',f?local&&local!==destination?local+' → '+destination:destination:g.city.name+' · '+Math.floor(g.capture)+'%');
+    label('mission',field.pending?field.pending.city.name+' · 行动中 '+Math.floor(field.pending.capture)+'%':f?exploring?(g.goal.region||'已抵达')+' · N 选择下一站':Math.round(E.distance(g.goal,p))+' m · N 全国漫游':
       '占领'+g.city.boss+' · 守军 '+(g.units.length-g.friends));
     label('skyInfo',time(g.hour)+'　'+weather[g.weather]);
     label('team',g.friends+' 名友军 · '+Math.floor(g.budget)+' 补给');
@@ -276,9 +305,9 @@
     $('progress').style.width=(f?g.completed.size/g.map.camps.length*100:g.capture)+'%';
     $('life').style.width=p.hp+'%';$('energy').style.width=p.energy+'%';
     $('hurt').style.opacity=clamp(p.hit-2,0,.65);
-    const action=f?g.base?'补给':g.near>=0?'进入'+cities[g.near].name:'郊野地图':active?'直达战报':'下令进攻';
+    const action=field.pending?'直达战报':f?g.base?'补给':g.near>=0?'驿站 · '+cities[g.near].name:'全国漫游':active?'直达战报':'下令进攻';
     if($('orderBtn').dataset.action!==action){
-      $('orderBtn').innerHTML='<kbd>'+(f?g.near>=0||g.base?'E':'M':'Q')+'</kbd>'+action;
+      $('orderBtn').innerHTML='<kbd>'+(field.pending?'Q':f?g.near>=0||g.base?'E':'M':'Q')+'</kbd>'+action;
       $('orderBtn').dataset.action=action;
     }
     if(p.respawn)show('护甲重构 · '+Math.ceil(p.respawn),.25);
@@ -304,6 +333,13 @@
         if(e.type==='end')report();
       }
       game.events.length=0;
+      if(field.pending?.phase==='done')report(field.pending);
+      const current=field.pending?.phase==='done'?game:field.cross(game);
+      if(current!==game){
+        game=current;view.focus(game);tick=0;
+        if(game.field)show(field.pending?'部队继续行动 · Q 查看战报':'进入郊野 · N 全国漫游');
+        else {choose(game.id);show('进入'+game.city.name+(game.phase==='active'?' · 行动中':' · 等待你的指令'));}
+      }
       if(game.phase!=='done')view.draw(elapsed*speed,zoom?magnify:0);
       if(now>tick||!elapsed){widgets();tick=now+70;}
     }
@@ -362,7 +398,7 @@
     if(e.code==='Space'||e.code.startsWith('Arrow'))e.preventDefault();
     if(e.repeat)return;
     keys.add(e.code);
-    const fn={KeyQ:order,KeyB:squad,KeyV:vehicle,KeyT:changeSpeed,KeyP:pause,Escape:pause,KeyM:worldMap,
+    const fn={KeyQ:order,KeyB:squad,KeyV:vehicle,KeyT:changeSpeed,KeyP:pause,Escape:pause,KeyM:atlas,KeyN:atlas,KeyL:worldMap,
       KeyC:()=>game.stance(1),KeyZ:()=>game.stance(2),KeyX:()=>{zoom=!zoom;},KeyE:()=>game.field&&interact()}[e.code];
     if(fn)fn();
     if(/^Digit[1-6]$/.test(e.code))ride(Number(e.code.at(-1))-1);

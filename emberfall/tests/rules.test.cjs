@@ -9,7 +9,9 @@ test('One explicit order per city. Quick reports match the simulation, including
   assert.equal(new Set(E.cities.map(c=>c.landmark)).size,20);
   E.cities.forEach((c,i)=>{
     const a=new E.Battle(i),b=new E.Battle(i);
-    a.step(dt);assert.equal(a.time,0);
+    // Both runs start after the same amount of pre-order patrol time.
+    for(let j=0;j<30;j++){a.step(dt);b.step(dt);}
+    assert.equal(a.time,0);
     assert.equal(a.resolve(),false);
     for(const g of [a,b]){
       assert.ok(g.order());assert.equal(g.order(),false);
@@ -95,4 +97,98 @@ test('Outdoor encounters, time and weather run without starting a city mission',
     assert.ok(weather);assert.notEqual(g.hour,14.5);
     assert.equal(g.resolve(),false);assert.equal(g.phase,'roam');
   }
+});
+
+test('All regional destinations have terrain, streets, pedestrians and a clear arrival',()=>{
+  const w=new E.Wilds();
+  assert.equal(Object.keys(E.regions).length,34);
+  assert.equal(E.places.length,473);
+  for(const q of E.places){
+    w.visit(q);
+    assert.equal(w.local,q,q.name);
+    assert.ok(q.houses.length>0,q.name);
+    assert.ok(w.walkers.length>=10,q.name);
+    assert.ok(w.map.clear(w.p.x,w.p.z,w.p.y-1.72,w.p.y,1.1),q.name);
+    assert.ok(Number.isFinite(w.p.y));
+    assert.ok(E.around(q.x,q.z).roads.length>0,q.name);
+  }
+});
+
+test('On foot across the old four edge limits, over sea and between provinces',()=>{
+  const w=new E.Wilds();
+  for(const [x,z,yaw] of [[370,0,Math.PI/2],[-370,0,-Math.PI/2],[0,282,Math.PI],[0,-282,0]]){
+    w.visit({x,z});w.p.yaw=yaw;
+    for(let i=0;i<360;i++)w.step(dt,{forward:1,run:true});
+    assert.ok(E.distance(w.p,{x,z})>50);
+    assert.ok(Number.isFinite(w.p.y));
+  }
+  w.visit(E.project(130,23));
+  const z=w.p.z;
+  for(let i=0;i<120;i++)w.step(dt,{forward:1});
+  assert.ok(w.p.z<z-8);
+  const from=E.places.find(q=>q.name==='徐州市'),to=E.places.find(q=>q.name==='枣庄市');
+  w.visit(from);assert.notEqual(from.region,to.region);
+  for(let i=0;i<1900&&E.distance(w.p,to)>6;i++)w.step(dt,{forward:1,run:true});
+  assert.equal(w.local,to);
+  assert.ok(E.distance(w.p,to)<6);
+});
+
+test('City transitions keep vehicle and velocity, preserve global position and never auto-order',()=>{
+  const w=new E.Wilds();
+  for(const q of E.forts){
+    const b=w.battle(q.id);
+    assert.ok(b.changeMode(3));
+    b.p.lift=36;
+    for(let i=0;i<80;i++)b.step(dt,{forward:-1});
+    assert.ok(b.p.z>108);
+    assert.equal(w.cross(b),w);
+    assert.equal(w.p.mode,3);assert.equal(w.p.vz,b.p.vz);
+    assert.equal(w.p.z,q.z+b.p.z);assert.ok(Math.abs(w.p.y-q.y-b.p.y)<1e-6);
+    for(let i=0;i<62;i++)w.step(dt,{forward:1});
+    const back=w.cross(w);
+    assert.equal(back.id,q.id);assert.equal(back.phase,'ready');assert.equal(back.p.mode,3);
+    assert.equal(back.p.vz,w.p.vz);
+    assert.ok(Math.abs(back.p.z+q.z-w.p.z)<1e-6);
+    assert.ok(Math.abs(back.p.y+q.y-w.p.y)<1e-6);
+  }
+});
+
+test('Pedestrians and defenders walk before orders and keep to open streets',()=>{
+  for(let i=0;i<E.cities.length;i++){
+    const g=new E.Battle(i),guards=g.units.filter(u=>u.side<0);
+    const people=[...g.walkers,...guards],starts=people.map(({x,z})=>({x,z}));
+    const friendCount=g.friends;
+    assert.ok(g.walkers.length>=10);
+    for(let t=0;t<300;t++){
+      g.step(.1);
+      for(const [j,u] of people.entries()){
+        if(t===17)assert.ok(E.distance(u,starts[j])>.45,g.city.name+' '+j);
+        assert.equal(u.walk,true);
+        assert.ok(g.map.clear(u.x,u.z,u.y-1,u.y+.7,.2),g.city.name+' '+j);
+      }
+    }
+    assert.equal(g.friends,friendCount);
+    assert.equal(g.time,0);assert.equal(g.phase,'ready');assert.equal(g.events.length,0);
+    assert.ok(g.walkers.every(u=>!g.units.includes(u)&&u.side===0));
+    g.order();g.step(dt);
+    assert.ok(g.walkers.every(u=>u.fleeing));
+    assert.ok(guards.every(u=>u.walk));
+  }
+});
+
+test('Leaving after an order continues the same action. Returning from its report keeps the location',()=>{
+  const w=new E.Wilds(),b=w.battle(0);
+  b.changeMode(3);b.order();
+  for(let i=0;i<85;i++)b.step(dt,{forward:-1});
+  assert.equal(w.cross(b),w);assert.equal(w.pending,b);
+  const t=b.time;
+  for(let i=0;i<30;i++)w.step(dt);
+  assert.ok(w.pending.time>t);w.pending.resolve();
+  const old={...w.p};
+  w.continueFrom(w);assert.equal(w.pending,null);
+  assert.equal(E.distance(w.p,old),0);
+  const next=w.battle(1);next.order();next.resolve();w.continueFrom(next);
+  assert.equal(w.cross(w),w);assert.equal(w.p.x,next.p.x+next.origin.x);
+  assert.equal(w.p.z,next.p.z+next.origin.z);
+  assert.ok(w.walkers.length>0);
 });

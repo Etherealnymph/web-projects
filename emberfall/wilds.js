@@ -1,6 +1,9 @@
 // The atlas, collision surface, roads, river crossings and 3D mesh share the same world coordinates.
 (function(E){
   'use strict';
+  if(typeof module==='object'){
+    require('./regions.js');require('./elevation.js');require('./travel.js');
+  }
   const {min,max,sin,cos,abs,exp,hypot}=Math;
   const gates=[[-260,-182],[260,-182],[0,238],[-338,-246],[-142,-244],[4,-232],[144,-246],[330,-240],
     [-337,-143],[-147,-150],[23,-138],[159,-142],[-318,12],[-177,37],[48,44],[326,45],
@@ -70,7 +73,6 @@
       }
       return best;
     });
-    const bounds={x:375,z:287};
     const height=(x,z)=>{
       let h=relief(x,z);
       const port=bases[1];
@@ -83,20 +85,13 @@
       return max(-.45,h);
     };
     const clear=(x,z,lo,hi,r)=>!blocks.some(o=>lo<o.top&&abs(x-o.x)<o.w/2+r&&abs(z-o.z)<o.d/2+r);
-    function ray(a,b) {
-      const d=E.distance(a,b),n=Math.ceil(d/1.6);
-      for(let i=1;i<n;i++) {
-        const f=i/n,x=a.x+(b.x-a.x)*f,y=a.y+(b.y-a.y)*f,z=a.z+(b.z-a.z)*f;
-        if(y<height(x,z)||!clear(x,z,y,y,0))return f;
-      }
-      return 1;
-    }
-    return {gates,bases,camps,blocks,bounds,roads,crossings,river,path,height,relief,ray,clear};
+    return E.country({gates,bases,camps,blocks,roads,crossings,river,path,height,clear,relief});
   }
   class Wilds extends E.Battle {
     constructor(){
       super(0);this.field=true;this.phase='roam';this.map=wildMap();
       this.units=[];this.count=0;this.hour=14.5;
+      this.walkers=[];this.crowds=new Map();this.outposts=new Map();this.scan=0;
       Object.assign(this.p,{x:0,z:17,pitch:-.04,yaw:-.74});this.updateHeight();
       this.choose(0);
       for(const i of [0,1,2])this.ally(i);
@@ -107,6 +102,116 @@
         }
       });
       this.completed=new Set();this.cool=0;
+      this.populate();
+    }
+    // The city simulation uses local coordinates. Crossing a tile changes the
+    // active simulation, preserving the camera, speed, vehicle and world clock.
+    battle(id){
+      const b=new E.Battle(id),q=E.forts[id],map=this.map;
+      b.world=this;b.origin=q;
+      const local=map.cityMap(q);
+      b.map={...local,
+        height:(x,z)=>map.height(x+q.x,z+q.z)-q.y,
+        clear:(x,z,lo,hi,r)=>map.clear(x+q.x,z+q.z,lo+q.y,hi+q.y,r)};
+      b.updateHeight();return b;
+    }
+    continueFrom(g){
+      if(g!==this){
+        this.rest=g.origin;
+        Object.assign(this.p,g.p,{x:g.origin.x+g.p.x,z:g.origin.z+g.p.z,hp:100,respawn:0});
+        this.hour=g.hour;this.weather=g.weather;this.budget=g.budget;this.updateHeight();this.regroup();
+      }
+      this.pending=null;
+    }
+    cross(g){
+      if(g.p.respawn||g.phase==='done')return g;
+      let dest;
+      if(g===this){
+        if(this.rest&&max(abs(this.p.x-this.rest.x),abs(this.p.z-this.rest.z))>=108)this.rest=null;
+        const q=E.around(g.p.x,g.p.z).forts.find(q=>max(abs(g.p.x-q.x),abs(g.p.z-q.z))<96);
+        if(!q||q===this.rest||this.pending&&this.pending.origin!==q)return g;
+        dest=this.pending||this.battle(q.id);this.pending=null;
+        if(this.goal!==q&&this.goal.name)dest.navigation={name:this.goal.name,x:this.goal.x-q.x,z:this.goal.z-q.z};
+      }else{
+        if(max(abs(g.p.x),abs(g.p.z))<108)return g;
+        if(g.phase==='active')this.pending=g;
+        dest=this;
+      }
+      const a=g.origin||E.hub,b=dest.origin||E.hub;
+      Object.assign(dest.p,g.p,{x:g.p.x+a.x-b.x,z:g.p.z+a.z-b.z});
+      dest.weather=g.weather;dest.hour=g.hour;dest.budget=g.budget;dest.updateHeight();
+      if(dest===this)this.regroup();
+      return dest;
+    }
+    regroup(){
+      for(const u of this.units)if(u.side>0){
+        u.x=this.p.x+sin(u.id*2.4)*4;u.z=this.p.z+5;
+        u.y=this.map.height(u.x,u.z)+(u.k===3?11:1.06);
+      }
+      this.populate();
+    }
+    visit(q){
+      const p=this.p;
+      this.rest=null;
+      Object.assign(p,{x:q.x,z:q.z+(q.region?12:0),vx:0,vz:0,vy:0,yaw:0,pitch:p.mode===3?-.25:0,respawn:0,hp:100});
+      if(!this.map.clear(p.x,p.z,this.map.height(p.x,p.z),Infinity,1.2)){
+        for(let i=1;i<100;i++){
+          p.x=q.x+Math.sin(i*2.4)*i;p.z=q.z+Math.cos(i*2.4)*i;
+          if(this.map.clear(p.x,p.z,this.map.height(p.x,p.z),Infinity,1.2))break;
+        }
+      }
+      this.goal=q;this.updateHeight();this.regroup();
+    }
+    populate(){
+      const p=this.p,bin=E.around(p.x,p.z);
+      const villages=[...bin.towns,...gates,...bases,E.hub].filter(q=>E.distance(q,p)<112)
+        .sort((a,b)=>E.distance(a,p)-E.distance(b,p)).slice(0,4);
+      this.local=villages.find(q=>E.distance(q,p)<42);
+      for(const q of this.crowds.keys())if(!villages.includes(q))this.crowds.delete(q);
+      for(const q of villages)if(!this.crowds.has(q)){
+        const people=[],n=q.region?10:6;
+        for(let i=0;i<n;i++){
+          const lane=i%2?3.8:-3.8,span=q.region?17:10;
+          const offsets=[[lane,-span],[lane,span],[-lane,span],[-lane,-span]];
+          if(q===E.hub)offsets.splice(0,4,[-4,10],[-12,-3],[5,-3],[7,10]);
+          if(q.region&&i%3===0)for(const point of offsets)point.reverse();
+          const route=offsets.map(([a,b])=>({x:q.x+a,z:q.z+b}));
+          const u=E.pedestrian(this.map,i,route);
+          E.follow(u,this.map,2*(span+3.8)*2*i/n,1);people.push(u);
+        }
+        this.crowds.set(q,people);
+      }
+      this.walkers=[...this.crowds.values()].flat();
+      if(this.rest){
+        const q=this.rest;
+        if(this.returning!==q){
+          this.returning=q;
+          this.residents=E.streetLife(this.map.cityMap(q)).map(u=>E.pedestrian(this.map,u.id,
+            u.route.map(p=>({x:p.x+q.x,z:p.z+q.z}))));
+        }
+        this.walkers.push(...this.residents);
+      }
+      // Sparse mobile groups along remote roads, never stationed in named villages.
+      for(const [site,group] of this.outposts)if(E.distance(p,site)>200){
+        this.units=this.units.filter(u=>!group.includes(u));this.outposts.delete(site);
+      }
+      for(const road of bin.roads){
+        if(this.outposts.size>=2)break;
+        const {a,dx,dz}=road,len=hypot(dx,dz);
+        if(len<245)continue;
+        const t=E.clamp(((p.x-a.x)*dx+(p.z-a.z)*dz)/(len*len),0,1);
+        const step=Math.round(len*t/180);
+        if(!step||len-step*180<78)continue;
+        const x=a.x+dx*step*180/len,z=a.z+dz*step*180/len;
+        if((abs(x)<500&&abs(z)<420)||hypot(p.x-x,p.z-z)>120||this.map.relief(x,z)<1||
+          E.around(x,z).towns.some(q=>hypot(q.x-x,q.z-z)<91)||
+          [...this.outposts.keys()].some(q=>hypot(q.x-x,q.z-z)<140))continue;
+        const site={x,z},group=[];
+        for(let j=-1;j<2;j++){
+          const u=this.spawn(0,-1,x+j*3,z);u.home=site;group.push(u);
+        }
+        this.outposts.set(site,group);
+      }
     }
     choose(i){this.id=i;this.city=E.cities[i];this.goal=gates[i];}
     get near(){return gates.findIndex(q=>E.distance(q,this.p)<29);}
@@ -124,7 +229,7 @@
       return this.spawn(k,1,x,z);
     }
     engage(u,dt){
-      const friendly=u.side>0,home=friendly?this.p:camps[u.camp],spec=E.classes[u.k];
+      const friendly=u.side>0,home=friendly?this.p:u.home||camps[u.camp],spec=E.classes[u.k];
       u.cool-=dt;let enemy=null,range=u.k===3?49:34;
       if(!friendly&&E.distance(u,this.p)>100)return;
       for(const v of friendly?this.units:[this.p,...this.units]){
@@ -138,23 +243,31 @@
         if(this.rng()<.8)this.hurt(enemy,spec.hit*(friendly?1:.6));
       }
       if(u.k===2&&E.distance(u,this.p)<14&&this.p.hp)this.p.hp=min(100,this.p.hp+3*dt);
-      const turn=u.id*2.4+(friendly?0:this.time*.24),radius=friendly?5:9;
-      const goal=enemy&&range>14?enemy:{x:home.x+sin(turn)*radius,z:home.z+cos(turn)*radius};
+      const turn=u.id*2.4+(friendly?0:this.time*.235),radius=friendly?5:14;
+      const goal=enemy&&range>14?enemy:{x:home.x+sin(turn)*radius,z:home.z+cos(turn)*radius*.69};
       const d=E.distance(u,goal),face=enemy||goal;
       u.angle=Math.atan2(u.x-face.x,u.z-face.z);
-      u.walk=d>.65&&(!enemy||range>14);
+      u.walk=d>.3&&(!friendly||!enemy||range>14);
       if(u.walk) {
         const f=min(1,(friendly?max(7,hypot(this.p.vx,this.p.vz)+1):3)*dt/d);
-        u.x+=(goal.x-u.x)*f;u.z+=(goal.z-u.z)*f;
+        const x=u.x+(goal.x-u.x)*f,z=u.z+(goal.z-u.z)*f,y=this.map.height(x,z);
+        if(u.k===3||this.map.clear(x,z,y,y+1.9,.25)){
+          u.stride=(u.stride||0)+d*f;u.x=x;u.z=z;
+        }else u.walk=false;
       }
       u.y=this.map.height(u.x,u.z)+(u.k===3?11:1.06);
     }
     step(dt,input={}){
+      if(this.pending&&this.pending.phase==='active'){
+        this.pending.events.length=0;this.pending.step(dt);
+      }
       const down=this.p.respawn>0;
       if(this.p.y-this.p.lift<2&&this.p.mode!==3&&this.p.mode!==4)
         input={...input,forward:(input.forward||0)*.48,right:(input.right||0)*.48};
       this.move(dt,input);this.elapse(dt);
-      if(down&&!this.p.respawn){this.p.z=17;this.updateHeight();}
+      if(down&&!this.p.respawn){this.p.z=17;this.updateHeight();this.regroup();}
+      if((this.scan-=dt)<=0){this.scan=.38;this.populate();}
+      for(const u of this.walkers)E.follow(u,this.map,dt,u.pace);
       for(const u of this.units)if(u.hp)this.engage(u,dt);
       this.impacts(dt);this.units=this.units.filter(u=>u.hp>0);
       this.cool-=dt;
@@ -172,8 +285,8 @@
     const m=c.getContext('2d'),img=m.createImageData(c.width,c.height),a=img.data;
     const s=size/800;
     for(let j=0;j<c.height;j++)for(let i=0;i<c.width;i++){
-      const x=i/s-400,z=j/s-320,y=relief(x,z),k=4*(j*size+i);
-      const slope=relief(x-1,z-1)-y;
+      const x=i/s-400,z=j/s-320,y=map.relief(x,z),k=4*(j*size+i);
+      const slope=map.relief(x-1,z-1)-y;
       const l=E.clamp(1+slope*.18,.48,1.5)*(y>14&&y%9<1.35?.74:1);
       const rgb=y<0?[56,140,167]:y>60?[157+y*.58,154+y*.58,142+y*.58]:[54+y*1.5,85+y,67+y*.69];
       rgb.forEach((v,k2)=>a[k+k2]=v*l);a[k+3]=255;
