@@ -1,6 +1,6 @@
 # 逐潮 · TIDE RUSH
 
-**简体中文** · [English](README_EN.md) · [概览](README.md) · [游戏分区](../docs/sections/games/README_CN.md) · [GitHub Pages](https://etherealnymph.github.io/web-projects/tide-rush/)
+**简体中文** · [English](README_EN.md) · [概览](README.md) · [游戏分区](../portal/docs/sections/games/README_CN.md) · [GitHub Pages](https://etherealnymph.github.io/web-projects/tide-rush/)
 
 一款单人 3D 喷射艇竞速游戏。双击 [index.html](./index.html) 即可用支持 WebGL 2 的 Chrome 或 Edge 打开。文件引入的是项目内的脚本、矢量图和 Three.js，游玩时可断网，无须安装或启动服务器。
 

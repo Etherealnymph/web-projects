@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>本地启动指南 · 观澜</title>
+<link rel="icon" href="assets/guanlan.svg" type="image/svg+xml">
+<script>
+  try {
+    document.documentElement.dataset.theme = localStorage.getItem("portal:theme") ||
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  } catch {}
+</script>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/home.css">
+<link rel="stylesheet" href="assets/sections.css">
+<script defer src="assets/legacy.js"></script>
+<script defer src="assets/catalog.js"></script>
+<script defer src="assets/frame.js"></script>
+<script defer src="assets/site.js"></script>
+<style>
+  .guide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 48px;align-items:start;padding-block:32px 64px}
+  .guide article{scroll-margin-top:calc(var(--nav-h) + 24px);padding:24px 0;border-top:1px solid var(--border);min-width:0}
+  .guide article:target,.guide article:has(a:target){border-color:var(--red);box-shadow:0 -2px var(--red)}
+  .guide article:target h2{color:var(--accent-text)}
+  .guide h2{font:700 26px/1.35 var(--serif);margin-bottom:12px}
+  .guide p{color:var(--text-muted);font-size:15px;line-height:1.8;overflow-wrap:anywhere}
+  .guide pre{background:var(--bg-input);border-radius:9px;padding:14px 16px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+  .guide nav{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:14px}
+  .guide a{font-size:14px;color:var(--accent-text);font-weight:600}
+  .guide a:hover{text-decoration:underline;text-underline-offset:4px}
+  .guide .launch a{scroll-margin-top:calc(var(--nav-h) + 330px);border:1px solid var(--border);border-radius:8px;padding:8px 12px}
+  .guide .launch a:target{color:var(--bg);background:var(--accent-text)}
+  @media(max-width:900px){.guide{grid-template-columns:minmax(0,1fr)}.guide h2{font-size:22px}.guide .launch a{scroll-margin-top:calc(var(--nav-h) + 390px)}}
+</style>
+</head>
+<body id="top" data-root="../" data-portal="projects">
+<div id="portalStart"><noscript><a href="../index.html">返回首页</a></noscript></div>
+<main id="content">
+  <section class="sub-hero">
+    <div class="wrap">
+      <div class="crumb"><a href="../index.html">首页</a><span>/</span><a href="projects.html">本地项目</a></div>
+      <h1>本地启动指南</h1>
+      <p>先在电脑上启动对应服务，保持终端打开，再点击项目链接。按 Ctrl + C 结束服务。</p>
+    </div>
+  </section>
+  <div class="wrap guide">
+    <article id="web">
+      <h2>用浏览器打开本地项目</h2>
+      <p>部分页面需要通过 HTTP 加载模块、模型或正文。请在含首页 <code>index.html</code> 的项目根目录打开终端，运行下面的命令。若课程服务已在 8123 端口运行，可直接选择下方入口。</p>
+      <pre><code>python -m http.server 8123 --bind 127.0.0.1</code></pre>
+      <nav class="launch" aria-label="通过本机服务访问">
+        <a id="virworld" href="http://127.0.0.1:8123/virworld/index.html">澜港 ↗</a>
+        <a id="paintings" href="http://127.0.0.1:8123/virworld/paintings.html">画卷之门 ↗</a>
+        <a id="selfcheck" href="http://127.0.0.1:8123/life-guide/selfcheck.html">生活自查 ↗</a>
+        <a href="http://127.0.0.1:8123/index.html">首页 ↗</a>
+      </nav>
+    </article>
+      <article id="campus-market">
+        <h2>知集 · 校园经验交易平台</h2>
+        <p>安装 Node.js 24 后，双击 <code>campus-market/start.cmd</code> 即可打开本机演示。首次启动需要联网安装依赖。也可以在 <code>campus-market</code> 目录执行下列命令。演示账号共享数据，请使用虚构信息。</p>
+        <pre><code>npm ci --ignore-scripts
+npm start</code></pre>
+        <nav aria-label="知集"><a href="http://127.0.0.1:8317/">进入本机商城 ↗</a><a href="../campus-market/docs/desktop.png">界面预览</a><a href="../campus-market/README.md">使用说明</a></nav>
+      </article>
+      <article id="blog-platform">
+        <h2>博客平台</h2>
+        <p>准备 Node.js 24 和 MongoDB。在 <code>blog-platform</code> 中参照 <code>.env.example</code> 新建 <code>.env</code>，填写 <code>MONGODB_URI</code> 和至少 32 位的随机 <code>SESSION_SECRET</code>，本机体验请设 <code>HOST=127.0.0.1</code>。</p>
+        <pre><code>npm ci
+node --env-file=.env server.js</code></pre>
+        <nav aria-label="博客平台"><a href="http://127.0.0.1:12399/">打开本机博客 ↗</a><a href="../blog-platform/README_CN.md">配置说明</a></nav>
+      </article>
+      <article id="stock-quote-api">
+        <h2>A 股行情后端</h2>
+        <p>在 <code>stock-quote-api</code> 目录使用 Python 环境启动行情服务。点击健康检查确认服务已响应，查询行情时需要联网。</p>
+        <pre><code>python -m pip install -r requirements.txt
+python -m uvicorn main:app --host 127.0.0.1 --port 8000</code></pre>
+        <nav aria-label="行情接口"><a href="http://127.0.0.1:8000/api/health">健康检查 ↗</a><a href="../stock-quote-api/README_CN.md">接口说明</a><a href="../stock-trading-simulator/stock-trading-simulator.html">股市训练场</a></nav>
+      </article>
+  </div>
+</main>
+<div id="portalEnd"></div>
+</body>
+</html>

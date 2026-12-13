@@ -1,6 +1,6 @@
 # 逐潮 · Tide Rush
 
-[简体中文](README_CN.md) · [English](README_EN.md) · [游戏分区 / Games](../docs/sections/games/README.md) · [GitHub Pages](https://etherealnymph.github.io/web-projects/tide-rush/)
+[简体中文](README_CN.md) · [English](README_EN.md) · [游戏分区 / Games](../portal/docs/sections/games/README.md) · [GitHub Pages](https://etherealnymph.github.io/web-projects/tide-rush/)
 
 驾驶喷射艇穿过三条峡湾航线，与五名电脑选手竞速，或在自由航行中练习跳台空翻。
 

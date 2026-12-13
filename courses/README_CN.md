@@ -1,6 +1,6 @@
 # 课程中心
 
-**简体中文** · [English](README_EN.md) · [概览](README.md) · [学习题库](../docs/sections/learning-quiz/README_CN.md) · [仓库首页](../README_CN.md)
+**简体中文** · [English](README_EN.md) · [概览](README.md) · [学习题库](../portal/docs/sections/learning-quiz/README_CN.md) · [仓库首页](../README_CN.md)
 
 [课程中心](https://etherealnymph.github.io/web-projects/courses/)汇集课程、题库和实验。可从以下学科的页面源码查看各自入口。
 

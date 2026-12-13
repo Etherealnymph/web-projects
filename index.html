@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="观澜的实验与造物。探索芯片设计、互动实验、课程题库、原创 3D 游戏和学习札记。">
 <title>观澜 · 实验与造物</title>
-<link rel="icon" href="assets/portal/guanlan.svg" type="image/svg+xml">
+<link rel="icon" href="portal/assets/guanlan.svg" type="image/svg+xml">
 <script>
   // Pick the matching illustration before the first paint.
   try {
@@ -14,18 +14,19 @@
       (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
   } catch {}
 </script>
-<link rel="stylesheet" href="assets/portal/site.css">
-<link rel="stylesheet" href="assets/portal/home.css">
+<link rel="stylesheet" href="portal/assets/site.css">
+<link rel="stylesheet" href="portal/assets/home.css">
 <script defer src="courses/progress.js"></script>
 <script defer src="courses/workspace.js"></script>
-<script defer src="assets/portal/catalog.js"></script>
-<script defer src="assets/portal/frame.js"></script>
-<script defer src="assets/portal/site.js"></script>
-<script defer src="assets/portal/home.js"></script>
+<script defer src="portal/assets/legacy.js"></script>
+<script defer src="portal/assets/catalog.js"></script>
+<script defer src="portal/assets/frame.js"></script>
+<script defer src="portal/assets/site.js"></script>
+<script defer src="portal/assets/home.js"></script>
 </head>
 
 <body id="top" data-portal="home">
-<div id="portalStart"><noscript><nav class="offline-nav"><a href="index.html">观澜首页</a><a href="workbench.html">芯片工作台</a><a href="personal-projects.html">个人项目</a><a href="learning-quiz.html">学习题库</a><a href="checkin.html">每日签到</a><a href="forum.html">论坛社区</a><a href="projects.html">本地项目</a><a href="games.html">游戏分区</a><a href="books.html">书籍分区</a><a href="ai.html">AI 分区</a><a href="eda.html">电子设计</a><a href="modules.html">模块资料</a></nav></noscript></div>
+<div id="portalStart"><noscript><nav class="offline-nav"><a href="index.html">观澜首页</a><a href="portal/workbench.html">芯片工作台</a><a href="portal/personal-projects.html">个人项目</a><a href="portal/learning-quiz.html">学习题库</a><a href="portal/checkin.html">每日签到</a><a href="portal/forum.html">论坛社区</a><a href="portal/projects.html">本地项目</a><a href="portal/games.html">游戏分区</a><a href="portal/books.html">书籍分区</a><a href="portal/ai.html">AI 分区</a><a href="portal/eda.html">电子设计</a><a href="portal/modules.html">模块资料</a></nav></noscript></div>
 <main>
   <section class="ocean" aria-labelledby="headline">
     <div class="wrap">
@@ -34,7 +35,7 @@
       <p>从一条波形到一个开放世界，<wbr>探索电路、代码与游戏。</p>
       <div class="actions">
         <a class="primary" href="#projects">探索项目 <svg class="ico arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a href="workbench.html"><svg class="ico workbench" aria-hidden="true"><use href="#i-workbench"/></svg> 芯片工作台</a>
+        <a href="portal/workbench.html"><svg class="ico workbench" aria-hidden="true"><use href="#i-workbench"/></svg> 芯片工作台</a>
       </div>
     </div>
   </section>
@@ -47,8 +48,8 @@
     <div class="promos">
       <article class="card promo" data-key="island-command/index.html">
         <a class="entry" href="island-command/index.html">
-          <img src="assets/portal/covers/island-command.webp" alt="" decoding="async"
-               srcset="assets/portal/covers/island-command-760.webp 760w, assets/portal/covers/island-command.webp 1120w"
+          <img src="portal/assets/covers/island-command.webp" alt="" decoding="async"
+               srcset="portal/assets/covers/island-command-760.webp 760w, portal/assets/covers/island-command.webp 1120w"
                sizes="(max-width:680px) 143vw, (max-width:1200px) 58vw, (max-width:1799px) 580px, 720px">
           <span class="cover-tag"><svg class="ico games" aria-hidden="true"><use href="#i-games"/></svg> 3D 策略</span>
           <div><h3>群岛前线</h3><p>指挥海陆空编队，争夺岛屿据点</p></div>
@@ -58,8 +59,8 @@
       </article>
       <article class="card promo" data-key="tide-rush/index.html">
         <a class="entry" href="tide-rush/index.html">
-          <img src="assets/portal/covers/tide-rush.webp" alt="" decoding="async"
-               srcset="assets/portal/covers/tide-rush-760.webp 760w, assets/portal/covers/tide-rush.webp 1120w"
+          <img src="portal/assets/covers/tide-rush.webp" alt="" decoding="async"
+               srcset="portal/assets/covers/tide-rush-760.webp 760w, portal/assets/covers/tide-rush.webp 1120w"
                sizes="(max-width:680px) 136vw, (max-width:1200px) 56vw, (max-width:1799px) 550px, 680px">
           <span class="cover-tag"><svg class="ico games" aria-hidden="true"><use href="#i-games"/></svg> 3D 竞速</span>
           <div><h3>逐潮</h3><p>驾驶喷射艇，挑战三条水上赛道</p></div>
@@ -67,9 +68,9 @@
         </a>
         <button type="button" class="pin-btn" title="收藏或取消收藏" aria-label="收藏逐潮"><svg class="ico save" aria-hidden="true"><use href="#i-save"/></svg></button>
       </article>
-      <article class="card promo" data-key="number-sense-trainer.html">
-        <a class="entry" href="number-sense-trainer.html">
-          <img src="number-sense-trainer.src/landscape.svg" alt="" decoding="async">
+      <article class="card promo" data-key="number-sense-trainer/index.html">
+        <a class="entry" href="number-sense-trainer/index.html">
+          <img src="number-sense-trainer/landscape.svg" alt="" decoding="async">
           <span class="cover-tag"><svg class="ico learning-quiz" aria-hidden="true"><use href="#i-learning-quiz"/></svg> 数学闯关</span>
           <div><h3>数感训练场</h3><p>玩 24 点与心算冲刺，挑战 12 站山径</p></div>
           <svg class="ico open" aria-hidden="true"><use href="#i-open"/></svg>
@@ -106,7 +107,7 @@
       <div class="results">
         <div class="result-head">
           <span id="status" aria-live="polite"></span>
-          <a id="sectionLink" href="search.html">全站搜索 <svg class="ico open" aria-hidden="true"><use href="#i-open"/></svg></a>
+          <a id="sectionLink" href="portal/search.html">全站搜索 <svg class="ico open" aria-hidden="true"><use href="#i-open"/></svg></a>
         </div>
         <div id="entries" class="project-grid"></div>
         <div id="paging"></div>
@@ -116,15 +117,14 @@
           <a href="https://shanghai.kunkun1023.xyz/?utm_source=threejs.cc&amp;utm_medium=referral&amp;utm_campaign=case_directory" target="_blank" rel="noopener noreferrer">漫游计划 · 上海陆家嘴</a>
           <a href="https://modu.city/" target="_blank" rel="noopener noreferrer">魔都 City · Modu City</a>
           <a href="https://tibo.dog/" target="_blank" rel="noopener noreferrer">tibo.dog · 小狗生存战</a>
-          <a href="opencircuit-eda/index.html">OpenCircuit EDA</a>
           <a href="virworld/index.html">澜港 · Virworld</a>
           <a href="virworld/paintings.html">画卷之门</a>
-          <a href="IC.html">集成电路学院师资库</a>
-          <a href="recruitment.html">模拟 IC 大创招募</a>
+          <a href="ic-faculty/index.html">集成电路学院师资库</a>
+          <a href="recruitment/index.html">模拟 IC 大创招募</a>
           <a href="island-command/models/index.html">群岛前线 · 3D 模型库</a>
-          <a href="local-services.html#campus-market">知集 · 校园经验交易平台</a>
-          <a href="local-services.html#blog-platform">博客平台</a>
-          <a href="local-services.html#stock-quote-api">A 股行情后端</a>
+          <a href="portal/local-services.html#campus-market">知集 · 校园经验交易平台</a>
+          <a href="portal/local-services.html#blog-platform">博客平台</a>
+          <a href="portal/local-services.html#stock-quote-api">A 股行情后端</a>
         </nav>
         <noscript>其余项目请从顶部的主题分区进入。</noscript>
       </div>

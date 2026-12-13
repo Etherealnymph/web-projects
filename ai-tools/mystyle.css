@@ -1,0 +1,9 @@
+:root{--accent:#8de5cd;--muted:#acd1cd;color-scheme:dark}
+body{margin:0 auto;padding:0 18px 60px;max-width:1180px;font:16px/1.6 system-ui,sans-serif;background:#082126;color:#edf9f8}
+.ai-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(208px,1fr));gap:18px}
+.ai-grid a{padding:20px;text-align:center;border-radius:14px;background:#143f44;color:#edf9f8;text-decoration:none}
+.ai-grid a:hover,.ai-grid a:focus-visible{background:#235960}
+.ai-grid p:first-of-type{font-weight:bold;font-size:20px;color:var(--accent)}
+.ai-grid img{width:64px;height:64px;object-fit:contain;border-radius:12px}
+.hidden{display:none}
+.markdown-body{position:relative;z-index:1}

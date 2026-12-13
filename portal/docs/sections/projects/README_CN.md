@@ -1,0 +1,55 @@
+# 本地项目
+
+**简体中文** · [English](README_EN.md) · [概览](README.md) · [分区索引](../README_CN.md) · [总说明](../../../../README_CN.md)
+
+想看同一个信号的两种表示，可以先用数字存储示波器观察时域，再切到 FFT 版看频谱。继续打开数字滤波实验室，对比滤波前后的变化。
+
+[GitHub Pages](https://etherealnymph.github.io/web-projects/portal/projects.html) · [分区源码](../../../projects.html) · [本地打开](http://127.0.0.1:8123/portal/projects.html)
+
+## 项目清单 (37)
+
+部分项目含多个入口，每张卡片计数一次。知集、博客和行情服务需要单独启动，详见[本地启动指南](../../../local-services.html)。
+
+| 项目 | 用途 | 仓库文件 |
+| --- | --- | --- |
+| 数字滤波实验室 | 使用模拟信号或麦克风，实时对比 IIR、FIR 滤波前后的波形、频谱和幅频响应。 | [源码](../../../../digital-filter-lab/index.html) |
+| GM/ID Studio | 浏览晶体管参数曲线和工作点。 | [源码](../../../../gm-id-studio/dist/GM-ID-Studio.html) · [说明](../../../../gm-id-studio/README_CN.md) |
+| 霓虹疾驰 · NEON RUSH | 在霓虹赛道躲避障碍、收集能量核心。 | [源码](../../../../neon-rush-3d/index.html) |
+| 迷你世界 · 像素宇宙 | 可探索、建造和战斗的浏览器 3D 方块世界，支持多个示例场景与载具。 | [源码](../../../../mini-world/index.html) · [说明](../../../../mini-world/README_CN.md) · [洛神世界](../../../../mini-world/luoshen.html) |
+| Git 仓库协作与上传 | Windows 桌面工具。指定远端和分支，查看协作提交，快进拉取，或按名单上传文件。 | [下载入口](../../../../index.html#git-tool) · [说明](../../../../deploy-to-github/README.md) |
+| 股市训练场 | 模拟股票投资终端，包含行情、自选股、模拟下单、持仓、交易记录和日常支出管理。 | [源码](../../../../stock-trading-simulator/stock-trading-simulator.html) · [说明](../../../../stock-trading-simulator/README_CN.md) |
+| 双语专业词典 | 面向电子、电气和计算机相关词汇的双语查询工具，适合学习和查阅专业术语。 | [源码](../../../../bilingual-dictionary/index.html) · [说明](../../../../bilingual-dictionary/README_CN.md) |
+| 傅里叶轮廓实验室 | 将图形轮廓分解为傅里叶旋转分量，支持示例图形、参数调整和动画演示。 | [源码](../../../../fourier-contour/index.html) · [说明](../../../../fourier-contour/README_CN.md) |
+| 词汇选择题刷题 | 180 题英语词汇选择题练习，适合快速刷题、检查词义和巩固记忆。 | [源码](../../../../vocabulary-quiz-180/index.html) |
+| 数感训练场 | 在 7 种模式中练习原式还原、24 点和心算，挑战 12 站山径与每日任务，重练错题。 | [源码](../../../../number-sense-trainer/index.html) · [说明](../../../../number-sense-trainer/README_CN.md) |
+| 潮汐声景 | 实时合成 18 种自然、空间、音乐与噪声，混合出你的专注、睡眠和放松背景。 | [源码](../../../../soundscape/index.html) · [说明](../../../../soundscape/README_CN.md) |
+| 宇宙历史 | 沿时间轴浏览宇宙与太阳系的演化。 | [源码](../../../../cosmic-history/index.html) |
+| 生态系统模拟器 | 观察生态系统中生物、资源和环境因素的动态变化。 | [源码](../../../../ecosystem-simulator/index.html) |
+| 高性价比人生指南 | 按成本、收益和证据检索生活建议，覆盖健康、急救、理财、法律与人生选择。 | [源码](../../../../life-guide/index.html) · [说明](../../../../life-guide/README_CN.md) · [生活自查](../../../../life-guide/selfcheck.html) |
+| 控制算法可视化实验室 | 通过可视化方式观察 PID 控制参数与系统响应之间的关系。 | [源码](../../../../pid-control-lab/index.html) |
+| 半导体器件虚拟实验室 | 探索 PN 结器件的动力学过程、参数和特性曲线。 | [源码](../../../../pn-junction-lab/index.html) |
+| 光的散射实验室 | 演示瑞利散射、米氏散射与几何光学效果的可视化实验。 | [源码](../../../../light-scattering-lab/index.html) |
+| 数字存储示波器 | 调节时基、触发和量程，观察双通道信号。 | [ds-2000/index.html](../../../../ds-2000/index.html) |
+| WaveScope · 示波器 FFT 版 | 在波形视图和 FFT 频谱之间切换，对照信号的时域与频域特征。 | [源码](../../../../ds-2000/fft.html) |
+| EMC 滤波器实验室 | 深度解析共模、差模信号和 EMC 滤波器的工作特性。 | [源码](../../../../emc-filter-lab/index.html) |
+| TSMC RF 器件计算器 | 基于 0.18µm 工艺参数的 RF 器件和 BSIM3v3 计算工具。 | [源码](../../../../spice-rf-calculator/spice-rf-calculator.html) · [说明](../../../../spice-rf-calculator/README_CN.md) |
+| ESP32C3 控制面板 | 面向 ESP32C3 的交互式控制和硬件实验页面。 | [源码](../../../../esp32c3-panel/index.html) |
+| AI 工具大全 | 人工智能工具和相关资源的集合入口。 | [源码](../../../../ai-tools/index.html) |
+| 场海 · Field Drift | 在 3D 游戏、物理实验与可编辑场景中观察电磁场。 | [源码](../../../../field-drift/index.html) · [说明](../../../../field-drift/README_CN.md) |
+| 怒海争锋 | 即时海域策略游戏，支持鼠标与触屏操作。 | [源码](../../../../seawar/index.html) · [说明](../../../../seawar/README.md) |
+| 铁血战线 | 战争模拟和策略对抗游戏，体验部队部署与战局推进。 | [源码](../../../../war-simulator/index.html) |
+| 幸运老虎机 | 轻量化老虎机小游戏，适合短时间休闲娱乐。 | [源码](../../../../lucky-slots/index.html) |
+| 咪 · 有猫在就不一样 | 以猫咪为主题的互动娱乐页面。 | [源码](../../../../cat-playground/index.html) |
+| 作业页面集合 | 课程或实验作业页面入口，保留原文件名便于追踪。 | [ai-tools/homework-1.html](../../../../ai-tools/homework-1.html) · [ai-tools/homework-3.html](../../../../ai-tools/homework-3.html) |
+| 傅里叶实验页面 | 早期傅里叶相关实验页面，适合与新版轮廓实验室对照使用。 | [源码](../../../../fourier-contour/legacy.html) |
+| 体悟集 · 私人空间 | 推荐 / 日记 / 诗歌 / 文案 / 评论，邀请码注册、超管后台、图文音视频与 Markdown 书写。 | [源码](../../../../insight-space/index.html) · [说明](../../../../insight-space/README_CN.md) |
+| 澜港 · Virworld | 在滨水城市步行、驾驶和飞行，穿过澄江跨海桥，登上观景厅拍摄明信片。 | [源码](../../../../virworld/index.html) · [说明](../../../../virworld/README.md) |
+| 画卷之门 · Virworld | 进入四座立体画境，沿河乘船、步行寻访地标，收集十二枚印记。 | [源码](../../../../virworld/paintings.html) · [说明](../../../../virworld/README.md) |
+| 群岛前线 · 3D 模型库 | 预览和下载 145 个 GLB，按分类和阵营筛选单兵、无人编队、设施、桥梁与地图。 | [源码](../../../../island-command/models/index.html) · [说明](../../../../island-command/models/README_CN.md) |
+| 知集 · 校园经验交易平台 | 浏览校园经验、比价和发布悬赏。查看 Node.js 本机演示的启动步骤。 | [启动说明](../../../local-services.html#campus-market) · [说明](../../../../campus-market/README.md) |
+| 博客平台 | 搭建带邀请码注册、文章管理和管理员后台的个人博客。查看 Node.js 和 MongoDB 配置。 | [启动说明](../../../local-services.html#blog-platform) · [说明](../../../../blog-platform/README_CN.md) |
+| A 股行情后端 | 为股市训练场提供行情和股票目录。查看 Python 服务的启动步骤和健康检查。 | [启动说明](../../../local-services.html#stock-quote-api) · [说明](../../../../stock-quote-api/README_CN.md) |
+
+## 相关分区
+
+[芯片工作台](../workbench/README_CN.md) · [游戏分区](../games/README_CN.md) · [学习题库](../learning-quiz/README_CN.md)

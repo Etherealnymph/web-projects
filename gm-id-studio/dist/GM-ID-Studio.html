@@ -2866,7 +2866,7 @@ window.RF018_BYTES=831729;window.RF018_LINES=16826;
   const catalog = {
     math: section("数学与数感", "从数感训练到竞赛题，练习估算、推导和证明。", [
       ["大学生数学竞赛", "math-competition/web/index.html", "竞赛题、完整解答与错题复习"],
-      ["数感训练场", "number-sense-trainer.html", "限时心算、多种解法与自适应训练"],
+      ["数感训练场", "number-sense-trainer/index.html", "限时心算、多种解法与自适应训练"],
     ], [
       ["数感", "Number sense", "直观理解数值大小、数量关系和运算结果的能力。"],
       ["数量级", "Order of magnitude", "用 10 的幂描述量的尺度，便于估算和比较。"],
@@ -2882,9 +2882,7 @@ window.RF018_BYTES=831729;window.RF018_LINES=16826;
     ]),
     circuits: section("电路与 EDA", "从原理图和网表出发，完成分析、测量和实验复跑。", [
       ["观澜电路", "circuit-lab/index.html", "SPICE 教学实验、基准波形和实验交接"],
-      ["OpenCircuit EDA", "opencircuit-eda/index.html", "分层工程、原理图、工艺库与测量"],
-      ["OpenCircuit 经典版", "opencircuit-eda/classic.html", "交互原理图与基础电路仿真"],
-      ["EMC 滤波实验室", "emc-filter-lab.html", "对照共模、差模信号与滤波器"],
+      ["EMC 滤波实验室", "emc-filter-lab/index.html", "对照共模、差模信号与滤波器"],
     ], [
       ["网表", "Netlist", "描述器件、端口节点、参数和模型引用的电路文本。"],
       ["直流工作点", "DC operating point · OP", "在直流激励下求得的稳态节点电压和支路电流。"],
@@ -2901,12 +2899,12 @@ window.RF018_BYTES=831729;window.RF018_LINES=16826;
     ]),
     semiconductor: section("半导体与模拟集成电路", "把器件物理、模型和模拟电路的设计指标联系起来。", [
       ["半导体物理与器件", "semiconductor-devices/index.html", "期末题库、关联知识点与自测"],
-      ["PN 结实验室", "pn-junction-lab.html", "观察耗尽层、偏置和电流电压关系"],
+      ["PN 结实验室", "pn-junction-lab/index.html", "观察耗尽层、偏置和电流电压关系"],
       ["硅海图谱", "analog-atlas/index.html", "振荡器、基准源与 PLL 的设计取舍"],
       ["GM/ID 设计工作台", "gm-id-studio/dist/GM-ID-Studio.html", "MOS 器件扫参与工作点选择"],
       ["RF 器件计算器", "spice-rf-calculator/spice-rf-calculator.html", "BSIM3 直流、小信号与射频量"],
       ["硅间札记", "silicon-notes/index.html", "实验记录、证据与温故卡"],
-      ["集成电路资料", "IC.html", "芯片设计方向的参考入口"],
+      ["集成电路资料", "ic-faculty/index.html", "芯片设计方向的参考入口"],
     ], [
       ["耗尽层", "Depletion region", "PN 结附近可移动载流子浓度较低、由固定离子电荷主导的区域。"],
       ["费米能级", "Fermi level", "热平衡下表征电子占据概率的化学势。"],
@@ -2923,11 +2921,11 @@ window.RF018_BYTES=831729;window.RF018_LINES=16826;
       ["锁相环", "Phase-locked loop · PLL", "通过反馈使受控振荡器的相位与参考信号保持指定关系。"],
     ]),
     signals: section("信号、测量与控制", "在时域和频域读波形，用实验观察反馈系统。", [
-      ["示波器与 FFT", "ds-2000-oscilloscope-fft.html", "双通道波形、触发与频谱"],
-      ["数字存储示波器", "ds-2000-oscilloscope.html", "时基、触发、电压与时间测量"],
+      ["示波器与 FFT", "ds-2000/fft.html", "双通道波形、触发与频谱"],
+      ["数字存储示波器", "ds-2000/index.html", "时基、触发、电压与时间测量"],
       ["圆上之圆", "fourier-contour/index.html", "用傅里叶系数重建轮廓"],
-      ["傅里叶旧版实验", "fourier-legacy.html", "观察谐波叠加与频率成分"],
-      ["PID 控制实验室", "pid-control-lab.html", "参数调节、阶跃响应与稳定性"],
+      ["傅里叶旧版实验", "fourier-contour/legacy.html", "观察谐波叠加与频率成分"],
+      ["PID 控制实验室", "pid-control-lab/index.html", "参数调节、阶跃响应与稳定性"],
     ], [
       ["采样率", "Sampling rate", "每秒取得的离散样本数。"],
       ["混叠", "Aliasing", "采样后，不同原始频率映射为无法区分的离散频率。"],
@@ -2943,9 +2941,9 @@ window.RF018_BYTES=831729;window.RF018_LINES=16826;
     ]),
     physics: section("物理与自然科学", "通过模型观察电磁场、光、天体演化和生态系统。", [
       ["场海", "field-drift/index.html", "带电粒子、场线与电磁实验"],
-      ["光散射实验室", "light-scattering-lab.html", "瑞利、米氏与几何光学情形"],
-      ["太阳系演化", "cosmic-history.html", "太阳系形成与演化的交互时间线"],
-      ["生态系统模拟器", "ecosystem-simulator.html", "观察种群与资源的变化"],
+      ["光散射实验室", "light-scattering-lab/index.html", "瑞利、米氏与几何光学情形"],
+      ["太阳系演化", "cosmic-history/index.html", "太阳系形成与演化的交互时间线"],
+      ["生态系统模拟器", "ecosystem-simulator/index.html", "观察种群与资源的变化"],
     ], [
       ["洛伦兹力", "Lorentz force", "电荷在电场和磁场中所受的力，磁力分量与速度和磁感应强度的叉积有关。"],
       ["电势", "Electric potential", "单位正电荷在电场中的势能，以选定参考电势为基准。"],
@@ -2961,8 +2959,8 @@ window.RF018_BYTES=831729;window.RF018_LINES=16826;
     ]),
     computing: section("数字逻辑与嵌入式", "从逻辑门到时序电路，用开发板面板理解硬件接口。", [
       ["逻辑织机", "logic-loom/index.html", "搭建数字逻辑并逐关验证"],
-      ["ESP32-C3 面板", "esp32c3-panel.html", "开发板引脚与接口实验"],
-      ["模块资料", "modules.html", "开发板资料与 SDK 入口"],
+      ["ESP32-C3 面板", "esp32c3-panel/index.html", "开发板引脚与接口实验"],
+      ["模块资料", "portal/modules.html", "开发板资料与 SDK 入口"],
     ], [
       ["与非门", "NAND gate", "仅当所有输入为高电平时输出低电平。"],
       ["组合逻辑", "Combinational logic", "输出由当前输入决定的逻辑电路。"],
@@ -2978,7 +2976,7 @@ window.RF018_BYTES=831729;window.RF018_LINES=16826;
     ]),
     english: section("技术英语与双语词汇", "结合专业上下文查词、理解缩写并练习回忆。", [
       ["中英双语词典", "bilingual-dictionary/index.html", "带读音、词形与例句的电子和计算机词典"],
-      ["英语词汇 180", "vocabulary-quiz-180.html", "词汇自测与本机错题库"],
+      ["英语词汇 180", "vocabulary-quiz-180/index.html", "词汇自测与本机错题库"],
     ], [
       ["数据手册", "Datasheet", "器件厂商提供的电气指标、封装和使用条件说明。"],
       ["典型值", "Typical value · typ.", "给定条件下的代表值，通常应与保证的最大最小值分开理解。"],

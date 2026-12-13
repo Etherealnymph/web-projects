@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="查找开发板文档、模块手册与配套开发资源。">
+<title>模块资料 · 观澜</title>
+<link rel="icon" href="assets/guanlan.svg" type="image/svg+xml">
+<script>
+  // Pick the matching illustration before the first paint.
+  try {
+    document.documentElement.dataset.theme = localStorage.getItem("portal:theme") ||
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  } catch {}
+</script>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/home.css">
+<link rel="stylesheet" href="assets/sections.css">
+<script defer src="assets/legacy.js"></script>
+<script defer src="assets/catalog.js"></script>
+<script defer src="assets/frame.js"></script>
+<script defer src="assets/site.js"></script>
+<script defer src="assets/sections.js"></script>
+<script defer src="../courses/glossary.js" data-course="computing"></script>
+</head>
+
+<body id="top" data-root="../" data-portal="modules" data-section="modules">
+<div id="portalStart"><noscript><nav class="offline-nav"><a href="../index.html">观澜首页</a></nav></noscript></div>
+<main id="content">
+  <section class="sub-hero" aria-labelledby="pageTitle">
+    <div class="wrap">
+      <div class="crumb"><a href="../index.html">首页</a><span>/</span>主题分区</div>
+      <h1 id="pageTitle">模块资料</h1>
+      <p>查找开发板文档、模块手册与配套开发资源。</p>
+    </div>
+  </section>
+  <section class="wrap collection" aria-label="模块资料">
+    <div class="collection-head">
+      <h2><svg class="ico waves" aria-hidden="true"><use href="#i-waves"/></svg>分区项目<span id="searchMeta" role="status"></span></h2>
+      <label class="find"><svg class="ico search" aria-hidden="true"><use href="#i-search"/></svg>
+        <input type="search" id="sectionSearch" autocomplete="off" placeholder="在本分区搜索" aria-label="在本分区搜索">
+      </label>
+    </div>
+    <div class="filter-bar" id="tagFilters" aria-label="分类"></div>
+    <div class="project-grid" id="cardsGrid"></div>
+    <div class="no-results" id="emptyState" hidden>没有匹配的项目。<button type="button" id="resetFilter">清除筛选</button></div>
+    <noscript><div class="offline-nav"><a href="https://voice.hlktech.com/yunSound/sdk/toWebSdkParam?sdkId=17661">海凌科云语音 SDK</a>
+        <a href="http://openedv.com/docs/boards/esp32/ATK-DNESP32S3BVXX.html">正点原子 ESP32-S3</a>
+        <a href="https://doc.embedfire.com/products/link/zh/latest/fpga/ebf_xilinx_zynq70xx.html">野火 Zynq7020 教程</a></div></noscript>
+  </section>
+</main>
+<div id="portalEnd"></div>
+</body>
+</html>

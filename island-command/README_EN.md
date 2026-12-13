@@ -1,6 +1,6 @@
 # Island Command
 
-[简体中文](README_CN.md) · **English** · [Overview](README.md) · [Games](../docs/sections/games/README_EN.md) · [GitHub Pages](https://etherealnymph.github.io/web-projects/island-command/)
+[简体中文](README_CN.md) · **English** · [Overview](README.md) · [Games](../portal/docs/sections/games/README_EN.md) · [GitHub Pages](https://etherealnymph.github.io/web-projects/island-command/)
 
 Command the blue team in a fictional capture-the-flag exercise. Six categories cover land, air, sea, unmanned formations, engineering support and soldiers. Choose from **36 formations and facilities**. Each side has 30 formation slots. The map contains three scoring objectives and two protected bases.
 

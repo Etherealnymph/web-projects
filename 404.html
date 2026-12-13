@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>查找项目 · 观澜</title>
+<style>
+body{margin:0;background:#fcfbf7;color:#102845;font:17px/1.7 system-ui,sans-serif}
+main{margin:20vh auto;padding:2rem;max-width:32rem}
+h1{font-family:serif;font-size:2rem}a{color:#154990}
+</style>
+</head>
+<body>
+<main><strong>观澜 · GUANLAN LAB</strong><h1 id="message">没有找到这个页面</h1>
+<p>项目目录已经整理过，可以按名称或关键词查找项目。</p>
+<a id="back" href="./index.html#projects">返回项目目录 →</a></main>
+<script>
+  // GitHub Pages serves this page at the originally requested URL.
+  const prefix = location.pathname.startsWith("/web-projects/") ? "/web-projects/" : "/";
+  document.getElementById("back").href = prefix + "index.html#projects";
+  const name = location.pathname.slice(prefix.length);
+  if (!name.includes("/")) {
+    const routes = document.createElement("script");
+    routes.src = prefix + "portal/assets/legacy.js";
+    routes.onload = () => {
+      if (!Object.hasOwn(window.PORTAL_ROUTES, name)) return;
+      const href = prefix + window.PORTAL_ROUTES[name] + location.search + location.hash;
+      document.getElementById("message").textContent = "正在打开新地址…";
+      location.replace(href);
+    };
+    document.head.append(routes);
+  }
+</script>
+</body>
+</html>

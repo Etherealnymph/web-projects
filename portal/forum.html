@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="逛电子工程论坛，交流设计经验，查阅课程笔记。">
+<title>论坛社区 · 观澜</title>
+<link rel="icon" href="assets/guanlan.svg" type="image/svg+xml">
+<script>
+  // Pick the matching illustration before the first paint.
+  try {
+    document.documentElement.dataset.theme = localStorage.getItem("portal:theme") ||
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  } catch {}
+</script>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/home.css">
+<link rel="stylesheet" href="assets/sections.css">
+<script defer src="assets/legacy.js"></script>
+<script defer src="assets/catalog.js"></script>
+<script defer src="assets/frame.js"></script>
+<script defer src="assets/site.js"></script>
+<script defer src="assets/sections.js"></script>
+</head>
+
+<body id="top" data-root="../" data-portal="forum" data-section="forum">
+<div id="portalStart"><noscript><nav class="offline-nav"><a href="../index.html">观澜首页</a></nav></noscript></div>
+<main id="content">
+  <section class="sub-hero" aria-labelledby="pageTitle">
+    <div class="wrap">
+      <div class="crumb"><a href="../index.html">首页</a><span>/</span>主题分区</div>
+      <h1 id="pageTitle">论坛社区</h1>
+      <p>逛电子工程论坛，交流设计经验，查阅课程笔记。</p>
+    </div>
+  </section>
+  <section class="wrap collection" aria-label="论坛社区">
+    <div class="collection-head">
+      <h2><svg class="ico waves" aria-hidden="true"><use href="#i-waves"/></svg>分区项目<span id="searchMeta" role="status"></span></h2>
+      <label class="find"><svg class="ico search" aria-hidden="true"><use href="#i-search"/></svg>
+        <input type="search" id="sectionSearch" autocomplete="off" placeholder="在本分区搜索" aria-label="在本分区搜索">
+      </label>
+    </div>
+    <div class="filter-bar" id="tagFilters" aria-label="分类"></div>
+    <div class="project-grid" id="cardsGrid"></div>
+    <div class="no-results" id="emptyState" hidden>没有匹配的项目。<button type="button" id="resetFilter">清除筛选</button></div>
+    <noscript><div class="offline-nav"><a href="https://bbs.eetop.cn/">EETOP 论坛</a>
+        <a href="https://bbs.21ic.com/">21ic 论坛</a>
+        <a href="https://www.analog-life.com/message/">Analog-Life 留言板</a>
+        <a href="https://lossnotes.cc/CourseNotes/">LOSS 学研札记</a>
+        <a href="https://rt2innocence.net/">rt2innocence</a>
+        <a href="https://icdesign1.com/">icdesign1.com</a></div></noscript>
+  </section>
+</main>
+<div id="portalEnd"></div>
+</body>
+</html>

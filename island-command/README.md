@@ -1,6 +1,6 @@
 # 群岛前线 · Island Command
 
-[简体中文](README_CN.md) · [English](README_EN.md) · [游戏分区 / Games](../docs/sections/games/README.md) · [GitHub Pages](https://etherealnymph.github.io/web-projects/island-command/)
+[简体中文](README_CN.md) · [English](README_EN.md) · [游戏分区 / Games](../portal/docs/sections/games/README.md) · [GitHub Pages](https://etherealnymph.github.io/web-projects/island-command/)
 
 在三张群岛地图上指挥蓝方争夺据点，可选 36 种编队与设施。
 

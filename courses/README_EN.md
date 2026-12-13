@@ -1,6 +1,6 @@
 # Course Center
 
-[简体中文](README_CN.md) · **English** · [Overview](README.md) · [Study & Competitions](../docs/sections/learning-quiz/README_EN.md) · [Repository](../README_EN.md)
+[简体中文](README_CN.md) · **English** · [Overview](README.md) · [Study & Competitions](../portal/docs/sections/learning-quiz/README_EN.md) · [Repository](../README_EN.md)
 
 The [Course Center](https://etherealnymph.github.io/web-projects/courses/) brings together lessons, quizzes and experiments. Browse the source pages for the seven built-in subjects below.
 

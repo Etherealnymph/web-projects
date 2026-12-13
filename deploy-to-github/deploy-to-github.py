@@ -26,7 +26,7 @@ def startup_source(folder):
         return folder
     root = folder.parent
     if not (root / ".git").exists():
-        return root if (root / "assets/portal/catalog.js").is_file() else folder
+        return root if (root / "portal/assets/catalog.js").is_file() else folder
     try:
         saved = json.loads((git_dir(root) / "deploy-to-github-source.json").read_text(encoding="utf-8"))
         source = (root / saved["source"]).resolve()

@@ -1,6 +1,6 @@
 # 群岛前线 · Island Command
 
-**简体中文** · [English](README_EN.md) · [概览](README.md) · [游戏分区](../docs/sections/games/README_CN.md) · [GitHub Pages](https://etherealnymph.github.io/web-projects/island-command/)
+**简体中文** · [English](README_EN.md) · [概览](README.md) · [游戏分区](../portal/docs/sections/games/README_CN.md) · [GitHub Pages](https://etherealnymph.github.io/web-projects/island-command/)
 
 双击 [index.html](./index.html) 即可离线游玩。推荐使用支持 WebGL 2、已启用硬件加速的 Chrome 或 Edge。所有脚本、声音生成逻辑和三维建模源码都在本项目内，运行不需要服务器。
 

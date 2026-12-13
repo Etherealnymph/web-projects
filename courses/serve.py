@@ -23,6 +23,17 @@ UPLOAD_LIMIT = 100 * 1024 * 1024
 LOCK = RLock()
 
 
+def legacy_routes():
+    # The same static map is used by the GitHub Pages fallback and saved favorites.
+    source = ROOT / "portal" / "assets" / "legacy.js"
+    if not source.exists():
+        return {}
+    return json.loads(source.read_text(encoding="utf-8").split("window.PORTAL_ROUTES = ", 1)[1].strip().rstrip(";"))
+
+
+REDIRECTS = legacy_routes()
+
+
 class CourseError(ValueError):
     pass
 
@@ -198,7 +209,20 @@ class Handler(SimpleHTTPRequestHandler):
             for part in path.relative_to(ROOT).parts
         )
 
+    def redirect_legacy(self):
+        url = urlsplit(self.path)
+        target = REDIRECTS.get(unquote(url.path.removeprefix("/")))
+        if not target:
+            return False
+        self.send_response(HTTPStatus.PERMANENT_REDIRECT)
+        self.send_header("Location", "/" + target + ("?" + url.query if url.query else ""))
+        self.send_header("Content-Length", "0")
+        self.end_headers()
+        return True
+
     def do_GET(self):
+        if self.redirect_legacy():
+            return
         path = urlsplit(self.path).path
         if path == "/courses/api/catalog":
             self.send_json(catalog())
@@ -208,6 +232,8 @@ class Handler(SimpleHTTPRequestHandler):
             self.send_error(HTTPStatus.NOT_FOUND)
 
     def do_HEAD(self):
+        if self.redirect_legacy():
+            return
         if self.public_path():
             super().do_HEAD()
         else:

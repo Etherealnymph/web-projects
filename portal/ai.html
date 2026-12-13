@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="查找对话模型、开发工具与 API 服务。">
+<title>AI 分区 · 观澜</title>
+<link rel="icon" href="assets/guanlan.svg" type="image/svg+xml">
+<script>
+  // Pick the matching illustration before the first paint.
+  try {
+    document.documentElement.dataset.theme = localStorage.getItem("portal:theme") ||
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  } catch {}
+</script>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/home.css">
+<link rel="stylesheet" href="assets/sections.css">
+<script defer src="assets/legacy.js"></script>
+<script defer src="assets/catalog.js"></script>
+<script defer src="assets/frame.js"></script>
+<script defer src="assets/site.js"></script>
+<script defer src="assets/sections.js"></script>
+</head>
+
+<body id="top" data-root="../" data-portal="ai" data-section="ai">
+<div id="portalStart"><noscript><nav class="offline-nav"><a href="../index.html">观澜首页</a></nav></noscript></div>
+<main id="content">
+  <section class="sub-hero" aria-labelledby="pageTitle">
+    <div class="wrap">
+      <div class="crumb"><a href="../index.html">首页</a><span>/</span>主题分区</div>
+      <h1 id="pageTitle">AI 分区</h1>
+      <p>查找对话模型、开发工具与 API 服务。</p>
+    </div>
+  </section>
+  <section class="wrap collection" aria-label="AI 分区">
+    <div class="collection-head">
+      <h2><svg class="ico waves" aria-hidden="true"><use href="#i-waves"/></svg>分区项目<span id="searchMeta" role="status"></span></h2>
+      <label class="find"><svg class="ico search" aria-hidden="true"><use href="#i-search"/></svg>
+        <input type="search" id="sectionSearch" autocomplete="off" placeholder="在本分区搜索" aria-label="在本分区搜索">
+      </label>
+    </div>
+    <div class="filter-bar" id="tagFilters" aria-label="分类"></div>
+    <div class="project-grid" id="cardsGrid"></div>
+    <div class="no-results" id="emptyState" hidden>没有匹配的项目。<button type="button" id="resetFilter">清除筛选</button></div>
+    <noscript><div class="offline-nav"><a href="https://hubcodex.fun/dashboard">枢码 AI 模型中间站</a>
+        <a href="https://chat.z.ai/">Z.ai 智谱对话</a>
+        <a href="https://app.clawsgo.cn/chat">ClawsGo 对话</a>
+        <a href="https://api.chengmo.cc.cd/profile">澄墨 API</a>
+        <a href="https://sunapi.5201201314.top/profile">NewAPI 控制台</a>
+        <a href="https://kiosapi.com/wallet">Kios API 钱包</a>
+        <a href="https://api.yjs.im/keys">YJS API 密钥</a>
+        <a href="https://api.juheai.shop/keys">聚合 AI 密钥</a>
+        <a href="https://api.kekeai.xyz/console">可可 AI 控制台</a>
+        <a href="https://helpcoder.cc/console/personal">帮帮程序员控制台</a>
+        <a href="https://ps.air-outer.com/">Agent Router</a>
+        <a href="https://gpt.api456.me/dashboarda/">99code 仪表盘</a>
+        <a href="https://jimeng.jianying.com/ai-tool/explore">即梦 AI 探索</a>
+        <a href="https://www.analogcopilot.com/">Analog Copilot</a>
+        <a href="https://www.eetree.cn/circuitjs/circuitjs.html">CircuitJS 电路仿真</a>
+        <a href="https://heypcb.ai/">heypcb AI PCB</a></div></noscript>
+  </section>
+</main>
+<div id="portalEnd"></div>
+</body>
+</html>

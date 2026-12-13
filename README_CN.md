@@ -2,9 +2,9 @@
 
 **简体中文** · [English](README_EN.md) · [概览](README.md) · [GitHub Pages](https://etherealnymph.github.io/web-projects/) · [仓库](https://github.com/Etherealnymph/web-projects)
 
-在浏览器里搭建电路、比较仿真结果、复习课程或运行 3D 游戏。第一次访问时，可以从[游戏分区](docs/sections/games/README_CN.md)、[芯片工作台](docs/sections/workbench/README_CN.md)或[学习题库](docs/sections/learning-quiz/README_CN.md)开始。
+在浏览器里搭建电路、比较仿真结果、复习课程或运行 3D 游戏。第一次访问时，可以从[游戏分区](portal/docs/sections/games/README_CN.md)、[芯片工作台](portal/docs/sections/workbench/README_CN.md)或[学习题库](portal/docs/sections/learning-quiz/README_CN.md)开始。
 
-[![新版首页](docs/guanlan-day.jpg)](https://etherealnymph.github.io/web-projects/)
+[![新版首页](portal/docs/guanlan-day.jpg)](https://etherealnymph.github.io/web-projects/)
 
 ## 本地运行
 
@@ -18,6 +18,13 @@ python -m http.server 8123 --bind 127.0.0.1
 - 部分实验通过 HTTP 加载 ES 模块、WebAssembly 或 JSON 数据。要**上传课件或创建课程**，先关闭占用 8123 端口的静态服务，再运行 `python courses/serve.py`。
 - 论坛、签到和在线工具链接到外站。[博客](blog-platform/README_CN.md)和[行情服务](stock-quote-api/README_CN.md)需要**单独运行后端**。
 
+## 目录结构
+
+- [首页](index.html)连接 [11 个分区](portal/docs/sections/README_CN.md)。分区页面放在 `portal/`，项目清单和导航脚本放在 [portal/assets](portal/assets/README_CN.md)。
+- 每个项目的页面、资源、配置和测试放在同一目录。例如[数感训练场](number-sense-trainer/index.html)包含构建脚本，[怒海争锋](seawar/README.md)包含联机配置和测试，[DS-2000](ds-2000/index.html)包含[频谱版](ds-2000/fft.html)。
+- GitHub Pages 和 `python courses/serve.py` 共用[旧网址对照表](portal/assets/legacy.js)。直接双击文件或使用普通静态服务器时，请从首页使用新路径。站内收藏和最近访问会自动匹配新地址。
+- 发布前请查看[部署说明](docs/DEPLOY.md)。Windows 上传工具从 [deploy-to-github.bat](deploy-to-github/deploy-to-github.bat) 启动。
+
 ## 找项目和保存进度
 
 按 **Ctrl + K** 或 **⌘ K**，输入项目名或关键词，用方向键选择并回车。分区页支持分类筛选，搜索地址可直接分享。点卡片的书签，在首页「我的空间」查看收藏与最近打开。
@@ -26,9 +33,9 @@ python -m http.server 8123 --bind 127.0.0.1
 
 ## 最近收录
 
-在首页「项目目录」选择 **最近收录**，可翻页查看 14 个入口。页脚的「本站已运行」从北京时间 **2026 年 11 月 20 日零点** 起算，按当前时间显示累计天、时、分、秒。刷新或切换设备后继续使用同一起点。
+在首页「项目目录」选择 **最近收录**，可翻页查看 13 个入口。页脚的「本站已运行」从北京时间 **2026 年 11 月 20 日零点** 起算，按当前时间显示累计天、时、分、秒。刷新或切换设备后继续使用同一起点。
 
-直接双击首页时，需要 HTTP 的新增页面会先打开[本地启动指南](local-services.html)。通过静态服务访问首页即可直接进入这些页面。知集、博客平台和 A 股行情后端各有单独的服务。
+直接双击首页时，需要 HTTP 的新增页面会先打开[本地启动指南](portal/local-services.html)。通过静态服务访问首页即可直接进入这些页面。知集、博客平台和 A 股行情后端各有单独的服务。
 
 | 项目 | 用途 | 入口 |
 | --- | --- | --- |
@@ -37,37 +44,36 @@ python -m http.server 8123 --bind 127.0.0.1
 | 漫游计划 · 上海陆家嘴 | 漫游按真实比例还原的陆家嘴，登上 546 米高的上海中心观光厅。 | [shanghai.kunkun1023.xyz](https://shanghai.kunkun1023.xyz/?utm_source=threejs.cc&utm_medium=referral&utm_campaign=case_directory) |
 | 魔都 City · Modu City | 在上海开放世界里探索外滩、陆家嘴和南京路，体验城市生活。 | [modu.city](https://modu.city/) |
 | tibo.dog · 小狗生存战 | 带领小狗伙伴移动、冲刺，躲开成群的敌人，坚持 15 分钟。 | [tibo.dog](https://tibo.dog/) |
-| [OpenCircuit EDA 3.0](opencircuit-eda/index.html) | 搭建分层原理图，编辑网表，用 ngspice 仿真并在仪器台测量波形。 | [打开](https://etherealnymph.github.io/web-projects/opencircuit-eda/index.html) · [说明](opencircuit-eda/README.md) |
 | [澜港 · Virworld](virworld/index.html) | 在滨水城市步行、驾驶和飞行，穿过澄江跨海桥，登上观景厅拍摄明信片。 | [打开](https://etherealnymph.github.io/web-projects/virworld/index.html) · [说明](virworld/README.md) |
 | [画卷之门 · Virworld](virworld/paintings.html) | 进入四座立体画境，沿河乘船、步行寻访地标，收集十二枚印记。 | [打开](https://etherealnymph.github.io/web-projects/virworld/paintings.html) · [说明](virworld/README.md) |
-| [集成电路学院师资库](IC.html) | 按姓名、研究方向、课程和招生专业检索电子科技大学集成电路学院教师，收藏并对比导师。 | [打开](https://etherealnymph.github.io/web-projects/IC.html) |
-| [模拟 IC 大创招募](recruitment.html) | 查看电子科技大学 2027 大创项目的研究方向、岗位要求和历次招募记录。 | [打开](https://etherealnymph.github.io/web-projects/recruitment.html) |
+| [集成电路学院师资库](ic-faculty/index.html) | 按姓名、研究方向、课程和招生专业检索电子科技大学集成电路学院教师，收藏并对比导师。 | [打开](https://etherealnymph.github.io/web-projects/ic-faculty/index.html) |
+| [模拟 IC 大创招募](recruitment/index.html) | 查看电子科技大学 2027 大创项目的研究方向、岗位要求和历次招募记录。 | [打开](https://etherealnymph.github.io/web-projects/recruitment/index.html) |
 | [群岛前线 · 3D 模型库](island-command/models/index.html) | 预览和下载 145 个 GLB，按分类和阵营筛选单兵、无人编队、设施、桥梁与地图。 | [打开](https://etherealnymph.github.io/web-projects/island-command/models/index.html) · [说明](island-command/models/README_CN.md) |
-| [知集 · 校园经验交易平台](local-services.html#campus-market) | 浏览校园经验、比价和发布悬赏。查看 Node.js 本机演示的启动步骤。 | [启动说明](https://etherealnymph.github.io/web-projects/local-services.html#campus-market) · [说明](campus-market/README.md) |
-| [博客平台](local-services.html#blog-platform) | 搭建带邀请码注册、文章管理和管理员后台的个人博客。查看 Node.js 和 MongoDB 配置。 | [启动说明](https://etherealnymph.github.io/web-projects/local-services.html#blog-platform) · [说明](blog-platform/README_CN.md) |
-| [A 股行情后端](local-services.html#stock-quote-api) | 为股市训练场提供行情和股票目录。查看 Python 服务的启动步骤和健康检查。 | [启动说明](https://etherealnymph.github.io/web-projects/local-services.html#stock-quote-api) · [说明](stock-quote-api/README_CN.md) |
+| [知集 · 校园经验交易平台](portal/local-services.html#campus-market) | 浏览校园经验、比价和发布悬赏。查看 Node.js 本机演示的启动步骤。 | [启动说明](https://etherealnymph.github.io/web-projects/portal/local-services.html#campus-market) · [说明](campus-market/README.md) |
+| [博客平台](portal/local-services.html#blog-platform) | 搭建带邀请码注册、文章管理和管理员后台的个人博客。查看 Node.js 和 MongoDB 配置。 | [启动说明](https://etherealnymph.github.io/web-projects/portal/local-services.html#blog-platform) · [说明](blog-platform/README_CN.md) |
+| [A 股行情后端](portal/local-services.html#stock-quote-api) | 为股市训练场提供行情和股票目录。查看 Python 服务的启动步骤和健康检查。 | [启动说明](https://etherealnymph.github.io/web-projects/portal/local-services.html#stock-quote-api) · [说明](stock-quote-api/README_CN.md) |
 
 ## 主题分区
 
-11 个分区合计 113 张卡片。按主链接去重后，[全站搜索](search.html) 收录 98 个项目。同一项目在不同分区共用收藏状态。
+11 个分区合计 111 张卡片。按主链接去重后，[全站搜索](portal/search.html) 收录 97 个项目。同一项目在不同分区共用收藏状态。
 
 | 分区说明 | 卡片数 | 内容 | 网页与源码 |
 | --- | --- | --- | --- |
-| [芯片工作台](docs/sections/workbench/README_CN.md) | 6 | 电路仿真、OpenCircuit EDA、拓扑探索与数字逻辑 | [打开](https://etherealnymph.github.io/web-projects/workbench.html) · [`workbench.html`](workbench.html) |
-| [个人项目](docs/sections/personal-projects/README_CN.md) | 2 | 私人写作与工程札记 | [打开](https://etherealnymph.github.io/web-projects/personal-projects.html) · [`personal-projects.html`](personal-projects.html) |
-| [学习题库](docs/sections/learning-quiz/README_CN.md) | 5 | 课程、题库、竞赛、师资查询和大创招募 | [打开](https://etherealnymph.github.io/web-projects/learning-quiz.html) · [`learning-quiz.html`](learning-quiz.html) |
-| [每日签到](docs/sections/checkin/README_CN.md) | 5 | 常用服务的签到和个人中心入口 | [打开](https://etherealnymph.github.io/web-projects/checkin.html) · [`checkin.html`](checkin.html) |
-| [论坛社区](docs/sections/forum/README_CN.md) | 6 | 电子工程论坛、留言板与课程笔记 | [打开](https://etherealnymph.github.io/web-projects/forum.html) · [`forum.html`](forum.html) |
-| [本地项目](docs/sections/projects/README_CN.md) | 37 | 实验、工具、3D 漫游、模型库与本地服务 | [打开](https://etherealnymph.github.io/web-projects/projects.html) · [`projects.html`](projects.html) |
-| [游戏分区](docs/sections/games/README_CN.md) | 18 | 水上竞速、夺旗演习、沙盒、城市漫游与画境探索 | [打开](https://etherealnymph.github.io/web-projects/games.html) · [`games.html`](games.html) |
-| [书籍分区](docs/sections/books/README_CN.md) | 3 | 中文电子书检索与阅读入口 | [打开](https://etherealnymph.github.io/web-projects/books.html) · [`books.html`](books.html) |
-| [AI 分区](docs/sections/ai/README_CN.md) | 16 | 模型对话、创作工具与服务控制台 | [打开](https://etherealnymph.github.io/web-projects/ai.html) · [`ai.html`](ai.html) |
-| [电子设计](docs/sections/eda/README_CN.md) | 12 | OpenCircuit EDA、器件手册、仿真模型与在线工具 | [打开](https://etherealnymph.github.io/web-projects/eda.html) · [`eda.html`](eda.html) |
-| [模块资料](docs/sections/modules/README_CN.md) | 3 | 语音模块 SDK、开发板文档与术语查询 | [打开](https://etherealnymph.github.io/web-projects/modules.html) · [`modules.html`](modules.html) |
+| [芯片工作台](portal/docs/sections/workbench/README_CN.md) | 5 | 电路仿真、拓扑探索与数字逻辑 | [打开](https://etherealnymph.github.io/web-projects/portal/workbench.html) · [`portal/workbench.html`](portal/workbench.html) |
+| [个人项目](portal/docs/sections/personal-projects/README_CN.md) | 2 | 私人写作与工程札记 | [打开](https://etherealnymph.github.io/web-projects/portal/personal-projects.html) · [`portal/personal-projects.html`](portal/personal-projects.html) |
+| [学习题库](portal/docs/sections/learning-quiz/README_CN.md) | 5 | 课程、题库、竞赛、师资查询和大创招募 | [打开](https://etherealnymph.github.io/web-projects/portal/learning-quiz.html) · [`portal/learning-quiz.html`](portal/learning-quiz.html) |
+| [每日签到](portal/docs/sections/checkin/README_CN.md) | 5 | 常用服务的签到和个人中心入口 | [打开](https://etherealnymph.github.io/web-projects/portal/checkin.html) · [`portal/checkin.html`](portal/checkin.html) |
+| [论坛社区](portal/docs/sections/forum/README_CN.md) | 6 | 电子工程论坛、留言板与课程笔记 | [打开](https://etherealnymph.github.io/web-projects/portal/forum.html) · [`portal/forum.html`](portal/forum.html) |
+| [本地项目](portal/docs/sections/projects/README_CN.md) | 37 | 实验、工具、3D 漫游、模型库与本地服务 | [打开](https://etherealnymph.github.io/web-projects/portal/projects.html) · [`portal/projects.html`](portal/projects.html) |
+| [游戏分区](portal/docs/sections/games/README_CN.md) | 18 | 水上竞速、夺旗演习、沙盒、城市漫游与画境探索 | [打开](https://etherealnymph.github.io/web-projects/portal/games.html) · [`portal/games.html`](portal/games.html) |
+| [书籍分区](portal/docs/sections/books/README_CN.md) | 3 | 中文电子书检索与阅读入口 | [打开](https://etherealnymph.github.io/web-projects/portal/books.html) · [`portal/books.html`](portal/books.html) |
+| [AI 分区](portal/docs/sections/ai/README_CN.md) | 16 | 模型对话、创作工具与服务控制台 | [打开](https://etherealnymph.github.io/web-projects/portal/ai.html) · [`portal/ai.html`](portal/ai.html) |
+| [电子设计](portal/docs/sections/eda/README_CN.md) | 11 | 器件手册、仿真模型与在线工具 | [打开](https://etherealnymph.github.io/web-projects/portal/eda.html) · [`portal/eda.html`](portal/eda.html) |
+| [模块资料](portal/docs/sections/modules/README_CN.md) | 3 | 语音模块 SDK、开发板文档与术语查询 | [打开](https://etherealnymph.github.io/web-projects/portal/modules.html) · [`portal/modules.html`](portal/modules.html) |
 
 ## 游戏和模型
 
-[![游戏分区预览](docs/guanlan-games.jpg)](https://etherealnymph.github.io/web-projects/games.html)
+[![游戏分区预览](portal/docs/guanlan-games.jpg)](https://etherealnymph.github.io/web-projects/portal/games.html)
 
 - [逐潮](tide-rush/README_CN.md) · [竞速录音](tide-rush/previews/sound.wav)
 - [群岛前线](island-command/README_CN.md) · [演习录音](island-command/previews/sound.wav)
@@ -97,8 +103,7 @@ python -m http.server 8123 --bind 127.0.0.1
 | **逻辑织机** / Logic Loom | [EN](logic-loom/README_EN.md) · [中文](logic-loom/README_CN.md) | [打开](https://etherealnymph.github.io/web-projects/logic-loom/) | 20 关从 NAND 门搭出 8 位 CPU。 |
 | **大学生数学竞赛** / Math Competition | [EN](math-competition/README_EN.md) · [中文](math-competition/README_CN.md) | [打开](https://etherealnymph.github.io/web-projects/math-competition/web/) | 208 道竞赛题、完整解答与一题一屏放映。 |
 | **迷你世界** / Mini World | [EN](mini-world/README_EN.md) · [中文](mini-world/README_CN.md) | [打开](https://etherealnymph.github.io/web-projects/mini-world/) | 浏览器 3D 方块沙盒，十个世界与载具。 |
-| **数感训练场** / Number Sense Trainer | [EN](number-sense-trainer.src/README_EN.md) · [中文](number-sense-trainer.src/README_CN.md) | [打开](https://etherealnymph.github.io/web-projects/number-sense-trainer.html) | 在 7 种模式中练习原式还原、24 点和心算，挑战 12 站山径与每日任务，重练错题。 |
-| **开源电路 EDA** / OpenCircuit EDA | [中文](opencircuit-eda/README.md) | [打开](https://etherealnymph.github.io/web-projects/opencircuit-eda/) | 编辑分层原理图与网表，使用 ngspice 仿真，并可打开经典绘图编辑器。 |
+| **数感训练场** / Number Sense Trainer | [EN](number-sense-trainer/README_EN.md) · [中文](number-sense-trainer/README_CN.md) | [打开](https://etherealnymph.github.io/web-projects/number-sense-trainer/index.html) | 在 7 种模式中练习原式还原、24 点和心算，挑战 12 站山径与每日任务，重练错题。 |
 | **半导体物理与器件** / Semiconductor Devices | [EN](semiconductor-devices/README_EN.md) · [中文](semiconductor-devices/README_CN.md) | [打开](https://etherealnymph.github.io/web-projects/semiconductor-devices/) | 一页一题的半导体物理期末复习。 |
 | **硅间札记** / Silicon Notes | [EN](silicon-notes/README_EN.md) · [中文](silicon-notes/README_CN.md) | [打开](https://etherealnymph.github.io/web-projects/silicon-notes/) | 本地优先的芯片设计笔记，带证据链。 |
 | **潮汐声景** / Tidal Soundscape | [EN](soundscape/README_EN.md) · [中文](soundscape/README_CN.md) | [打开](https://etherealnymph.github.io/web-projects/soundscape/) | 18 层实时合成声景混音器。 |
@@ -106,34 +111,33 @@ python -m http.server 8123 --bind 127.0.0.1
 | **股市训练场** / Stock Trading Simulator | [EN](stock-trading-simulator/README_EN.md) · [中文](stock-trading-simulator/README_CN.md) | [打开](https://etherealnymph.github.io/web-projects/stock-trading-simulator/stock-trading-simulator.html) | A 股模拟交易终端，可选行情后端。 |
 | **A 股行情后端** / Stock Quote API | [EN](stock-quote-api/README_EN.md) · [中文](stock-quote-api/README_CN.md) | — | FastAPI + AKShare 行情服务（需服务端）。 |
 
-## 单页项目
+## 独立网页项目
 
 | 页面 | 网页 | 说明 |
 | --- | --- | --- |
 | **项目总入口** | [index.html](https://etherealnymph.github.io/web-projects/index.html) | 浏览分区、搜索项目并管理收藏。 |
-| **AI 工具大全** | [ai-tools.html](https://etherealnymph.github.io/web-projects/ai-tools.html) | AI 工具与资源集合入口。 |
-| **霓虹疾驰** | [neon-rush-3d.html](https://etherealnymph.github.io/web-projects/neon-rush-3d.html) | 霓虹风格 3D 跑酷游戏，使用本地 Three.js。 |
-| **猫咪互动页** | [cat-playground.html](https://etherealnymph.github.io/web-projects/cat-playground.html) | 以猫咪为主题的互动娱乐页面。 |
-| **宇宙历史** | [cosmic-history.html](https://etherealnymph.github.io/web-projects/cosmic-history.html) | 太阳系起源与演化的互动科普。 |
-| **数字存储示波器** | [ds-2000-oscilloscope.html](https://etherealnymph.github.io/web-projects/ds-2000-oscilloscope.html) | 模拟数字存储示波器的波形观察页。 |
-| **示波器 FFT 版** | [ds-2000-oscilloscope-fft.html](https://etherealnymph.github.io/web-projects/ds-2000-oscilloscope-fft.html) | 带 FFT 频谱分析的数字示波器。 |
-| **波形观察器** | [wave-scope.html](https://etherealnymph.github.io/web-projects/wave-scope.html) | 用于观察模拟信号的波形工具。 |
-| **生态系统模拟器** | [ecosystem-simulator.html](https://etherealnymph.github.io/web-projects/ecosystem-simulator.html) | 观察生物、资源与环境动态变化的模拟器。 |
-| **EMC 滤波器实验室** | [emc-filter-lab.html](https://etherealnymph.github.io/web-projects/emc-filter-lab.html) | 共模、差模信号与 EMC 滤波器分析。 |
-| **ESP32C3 控制面板** | [esp32c3-panel.html](https://etherealnymph.github.io/web-projects/esp32c3-panel.html) | 面向 ESP32C3 的交互控制与硬件实验页。 |
-| **早期傅里叶实验** | [fourier-legacy.html](https://etherealnymph.github.io/web-projects/fourier-legacy.html) | 早期傅里叶实验页面，可与新版对照。 |
-| **光的散射实验室** | [light-scattering-lab.html](https://etherealnymph.github.io/web-projects/light-scattering-lab.html) | 瑞利散射、米氏散射与几何光学演示。 |
-| **控制算法可视化实验室** | [pid-control-lab.html](https://etherealnymph.github.io/web-projects/pid-control-lab.html) | 可视化 PID 参数与系统响应。 |
-| **半导体器件虚拟实验室** | [pn-junction-lab.html](https://etherealnymph.github.io/web-projects/pn-junction-lab.html) | PN 结动力学、参数与特性曲线。 |
-| **词汇选择题刷题** | [vocabulary-quiz-180.html](https://etherealnymph.github.io/web-projects/vocabulary-quiz-180.html) | 180 题英语词汇选择题练习。 |
-| **怒海争锋** | [seawar.html](https://etherealnymph.github.io/web-projects/seawar.html) | Canvas 即时海域领地战，可选 Supabase 联网。 |
-| **铁血战线** | [war-simulator.html](https://etherealnymph.github.io/web-projects/war-simulator.html) | 战争模拟与策略对抗。 |
-| **幸运老虎机** | [lucky-slots.html](https://etherealnymph.github.io/web-projects/lucky-slots.html) | 轻量老虎机小游戏。 |
-| **作业 1** | [homework-1.html](https://etherealnymph.github.io/web-projects/homework-1.html) | 课程或实验作业页面。 |
-| **作业 3** | [homework-3.html](https://etherealnymph.github.io/web-projects/homework-3.html) | 课程或实验作业页面。 |
+| **AI 工具大全** | [ai-tools/index.html](https://etherealnymph.github.io/web-projects/ai-tools/index.html) | AI 工具与资源集合入口。 |
+| **霓虹疾驰** | [neon-rush-3d/index.html](https://etherealnymph.github.io/web-projects/neon-rush-3d/index.html) | 霓虹风格 3D 跑酷游戏，使用本地 Three.js。 |
+| **猫咪互动页** | [cat-playground/index.html](https://etherealnymph.github.io/web-projects/cat-playground/index.html) | 以猫咪为主题的互动娱乐页面。 |
+| **宇宙历史** | [cosmic-history/index.html](https://etherealnymph.github.io/web-projects/cosmic-history/index.html) | 太阳系起源与演化的互动科普。 |
+| **数字存储示波器** | [ds-2000/index.html](https://etherealnymph.github.io/web-projects/ds-2000/index.html) | 模拟数字存储示波器的波形观察页。 |
+| **WaveScope · 示波器 FFT 版** | [ds-2000/fft.html](https://etherealnymph.github.io/web-projects/ds-2000/fft.html) | 带 FFT 频谱分析的数字示波器。 |
+| **生态系统模拟器** | [ecosystem-simulator/index.html](https://etherealnymph.github.io/web-projects/ecosystem-simulator/index.html) | 观察生物、资源与环境动态变化的模拟器。 |
+| **EMC 滤波器实验室** | [emc-filter-lab/index.html](https://etherealnymph.github.io/web-projects/emc-filter-lab/index.html) | 共模、差模信号与 EMC 滤波器分析。 |
+| **ESP32C3 控制面板** | [esp32c3-panel/index.html](https://etherealnymph.github.io/web-projects/esp32c3-panel/index.html) | 面向 ESP32C3 的交互控制与硬件实验页。 |
+| **早期傅里叶实验** | [fourier-contour/legacy.html](https://etherealnymph.github.io/web-projects/fourier-contour/legacy.html) | 早期傅里叶实验页面，可与新版对照。 |
+| **光的散射实验室** | [light-scattering-lab/index.html](https://etherealnymph.github.io/web-projects/light-scattering-lab/index.html) | 瑞利散射、米氏散射与几何光学演示。 |
+| **控制算法可视化实验室** | [pid-control-lab/index.html](https://etherealnymph.github.io/web-projects/pid-control-lab/index.html) | 可视化 PID 参数与系统响应。 |
+| **半导体器件虚拟实验室** | [pn-junction-lab/index.html](https://etherealnymph.github.io/web-projects/pn-junction-lab/index.html) | PN 结动力学、参数与特性曲线。 |
+| **词汇选择题刷题** | [vocabulary-quiz-180/index.html](https://etherealnymph.github.io/web-projects/vocabulary-quiz-180/index.html) | 180 题英语词汇选择题练习。 |
+| **怒海争锋** | [seawar/index.html](https://etherealnymph.github.io/web-projects/seawar/index.html) | Canvas 即时海域领地战，可选 Supabase 联网。 |
+| **铁血战线** | [war-simulator/index.html](https://etherealnymph.github.io/web-projects/war-simulator/index.html) | 战争模拟与策略对抗。 |
+| **幸运老虎机** | [lucky-slots/index.html](https://etherealnymph.github.io/web-projects/lucky-slots/index.html) | 轻量老虎机小游戏。 |
+| **作业 1** | [ai-tools/homework-1.html](https://etherealnymph.github.io/web-projects/ai-tools/homework-1.html) | 课程或实验作业页面。 |
+| **作业 3** | [ai-tools/homework-3.html](https://etherealnymph.github.io/web-projects/ai-tools/homework-3.html) | 课程或实验作业页面。 |
 
 ## 维护与反馈
 
-参阅 [门户维护说明](assets/portal/README_CN.md) 了解项目目录、导航和卡片的关系。报告问题时请附入口路径、复现步骤、浏览器和截图。
+参阅 [门户维护说明](portal/assets/README_CN.md) 了解项目目录、导航和卡片的关系。报告问题时请附入口路径、复现步骤、浏览器和截图。
 
-[原始说明](README_ORIGINAL.md) · [问题反馈](https://github.com/Etherealnymph/web-projects/issues) · [Etherealnymph](https://github.com/Etherealnymph) · [2115487769@qq.com](mailto:2115487769@qq.com)
+[原始说明](docs/README_ORIGINAL.md) · [问题反馈](https://github.com/Etherealnymph/web-projects/issues) · [Etherealnymph](https://github.com/Etherealnymph) · [2115487769@qq.com](mailto:2115487769@qq.com)

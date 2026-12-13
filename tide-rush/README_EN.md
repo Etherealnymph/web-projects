@@ -1,6 +1,6 @@
 # Tide Rush
 
-[简体中文](README_CN.md) · **English** · [Overview](README.md) · [Games](../docs/sections/games/README_EN.md) · [GitHub Pages](https://etherealnymph.github.io/web-projects/tide-rush/)
+[简体中文](README_CN.md) · **English** · [Overview](README.md) · [Games](../portal/docs/sections/games/README_EN.md) · [GitHub Pages](https://etherealnymph.github.io/web-projects/tide-rush/)
 
 A single-player jet-boat racer with three courses, five computer-controlled rivals and a free-ride mode. Keep the project folder intact and open [index.html](index.html) in Chrome or Edge with WebGL 2 and hardware acceleration. All scripts, art and sound generation are local.
 

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="常用社区与服务的每日签到入口。">
+<title>每日签到 · 观澜</title>
+<link rel="icon" href="assets/guanlan.svg" type="image/svg+xml">
+<script>
+  // Pick the matching illustration before the first paint.
+  try {
+    document.documentElement.dataset.theme = localStorage.getItem("portal:theme") ||
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  } catch {}
+</script>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/home.css">
+<link rel="stylesheet" href="assets/sections.css">
+<script defer src="assets/legacy.js"></script>
+<script defer src="assets/catalog.js"></script>
+<script defer src="assets/frame.js"></script>
+<script defer src="assets/site.js"></script>
+<script defer src="assets/sections.js"></script>
+</head>
+
+<body id="top" data-root="../" data-portal="checkin" data-section="checkin">
+<div id="portalStart"><noscript><nav class="offline-nav"><a href="../index.html">观澜首页</a></nav></noscript></div>
+<main id="content">
+  <section class="sub-hero" aria-labelledby="pageTitle">
+    <div class="wrap">
+      <div class="crumb"><a href="../index.html">首页</a><span>/</span>主题分区</div>
+      <h1 id="pageTitle">每日签到</h1>
+      <p>常用社区与服务的每日签到入口。</p>
+    </div>
+  </section>
+  <section class="wrap collection" aria-label="每日签到">
+    <div class="collection-head">
+      <h2><svg class="ico waves" aria-hidden="true"><use href="#i-waves"/></svg>分区项目<span id="searchMeta" role="status"></span></h2>
+      <label class="find"><svg class="ico search" aria-hidden="true"><use href="#i-search"/></svg>
+        <input type="search" id="sectionSearch" autocomplete="off" placeholder="在本分区搜索" aria-label="在本分区搜索">
+      </label>
+    </div>
+    <div class="filter-bar" id="tagFilters" aria-label="分类"></div>
+    <div class="project-grid" id="cardsGrid"></div>
+    <div class="no-results" id="emptyState" hidden>没有匹配的项目。<button type="button" id="resetFilter">清除筛选</button></div>
+    <noscript><div class="offline-nav"><a href="https://gpt.api456.me/dashboarda/">99code 签到</a>
+        <a href="https://helpcoder.cc/console/personal">帮帮程序员签到</a>
+        <a href="https://ps.air-outer.com/">Agent Router 签到</a>
+        <a href="https://sunapi.5201201314.top/profile">NewAPI 签到</a>
+        <a href="https://xn--pssy23gqgbz2d718b.com/works/deepseek202610220002.html">蓝色大肥鱼 · 作品页</a></div></noscript>
+  </section>
+</main>
+<div id="portalEnd"></div>
+</body>
+</html>

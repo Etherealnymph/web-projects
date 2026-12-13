@@ -8,6 +8,9 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 
+# Generated debug logs
+**/debug.log
+
 # OS
 .DS_Store
 Thumbs.db
@@ -17,10 +20,9 @@ supabase/.temp/
 supabase/.branches/
 
 # Homepage redesign staging folders (only the integrated files are deployed)
-index/
-index-2.0/
+/portal/drafts/
 
-# OpenCircuit EDA local build tree (deployed copy lives in opencircuit-eda/)
+# Local dependencies and build workspaces
 opencircuit-eda-v2.1.0/
 node_modules/
 
