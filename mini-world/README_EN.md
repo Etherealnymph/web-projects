@@ -19,12 +19,13 @@
 Open [index.html](index.html) or run `python serve.py` in this directory and visit [localhost](http://127.0.0.1:8123/). Use HTTP for sample imports and online features.
 
 - **Flight** — Choose a course, then use A/D to turn, W/S to climb or dive, Space to boost and Shift to brake. R returns to a checkpoint with a three-second penalty. Esc pauses the run. Touch controls are available. Fly through ring centres for combos or find eight sights in free flight.
-- **Sandboxes** — Choose 沙盒世界 on the main menu to continue, import or start a world. Press P for destinations. Walk into shops to earn journal rewards.
+- **Sandboxes** — Choose 沙盒世界 on the main menu to continue, import or start a world. Geographic layouts are selected by default. Press P to open the map and fast travel. Select 经典沙盒 · 旧存档 for earlier saves and classic features such as shops and trains. Each layout saves separately.
+- **Maps** — The three city cores, the Forbidden City and two campuses use public street and footprint data. The islands use regional relief, Earth uses a global elevation grid and Tang Chang'an is an approximate historical reconstruction. Interiors and props are designed for play. See the [aerial views](docs/atlas.jpg) and [campus map](docs/atlas-campus.jpg).
 - **Settings** — High quality enables supersampling and soft sandbox shadows. Auto adjusts detail and resolution. The five audio sliders control master level, effects, ambience, adaptive music and engine sound.
 - **Campus** — Press P on either school map and choose the first teaching building destination. Walk through the automatic doors. The lift is on the left and the stairs are on the right. Press E by the lectern for a quiz. Each classroom awards 15 coins on the first correct answer. Previously exported maps keep their original layout.
 - **Workshop** — Press O to rotate the models. Press V on foot to see the equipped backpack and armor in third person.
 - [Models](docs/expedition-models.jpg) · [Entrance](docs/campus-hall.jpg) · [Classroom](docs/classroom.jpg) · [Stairs](docs/stairs.jpg) · [Lift](docs/lift.jpg)
-- **Scope** — The ten new sandboxes contain 159,597 placed props in total, including repeated models. Small decorations are visual. Intact terrain and structures use smooth meshes over an editable grid. Editing can expose the grid. See [data credits](DATA_SOURCES.md).
+- **Scope** — The ten geographic maps contain 110,754 placed props in total, excluding mapped building shells. The ten classic maps have 159,597 props. Counts include repeated models. Small decorations are visual. Intact terrain and structures use smooth meshes over an editable grid. Editing can expose the grid. See [data credits](DATA_SOURCES.md).
 - Run `node --test tests/*.test.cjs` for the regression suite.
 
 ## Overview

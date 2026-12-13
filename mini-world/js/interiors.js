@@ -125,8 +125,17 @@
     const a=x1+5.74,b=x2-8.17,back=z1+1.17,front=Math.min(z2-3.18,back+12);
     const meta=d.world.meta;
     const lecture=kind==='lecture'&&b-a>=7&&front-back>=6.6;
-    if(lecture&&Math.abs(cx-.5)<.01){
-      meta.destinations.unshift({name:'主教学楼 · 互动课堂',x:cx,z:z2+5.8,building:true,yaw:0});
+    const main=meta.mainBuilding;
+    if(lecture&&(main?cx===main[0]&&cz===main[1]:Math.abs(cx-.5)<.01)){
+      if(main)meta.destinations=meta.destinations.filter(site=>site.name!=='主教学楼');
+      const site={name:'主教学楼 · 互动课堂',x:cx,z:z2+5.8,building:true,yaw:0};
+      if(main){
+        site.anchor=[cx-.5,cz-.5];site.geo=true;
+        site.description='感应门内左侧候梯，右侧走楼梯。到讲台旁按 E 进入课堂。';
+        const marker=meta.discoveries?.find(q=>q.name==='主教学楼');
+        if(marker)marker.name=site.name;
+      }
+      meta.destinations.unshift(site);
     }
     if(w>=12){
       for(const side of [-1,1])d.add('planter',cx+3.73*side,y-1,z2+1.93,1.45);

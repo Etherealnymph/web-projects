@@ -21,7 +21,7 @@
       const b=document.createElement('button'); b.className='btn ghost'; b.textContent=(this.g.journal?.visited.has(this.g.world.meta.discoveries?.find(p=>p.name===destination.name)?.id)?'✓ ':'')+destination.name; b.title=destination.description||'前往此地区';
       b.addEventListener('click',()=>this.g.travelTo(destination)); host.appendChild(b);
     }
-    const note=document.createElement('small'); note.textContent=this.g.world?.meta.discoveries?.length ? `探索手册 ${this.g.journal?.visited.size||0}/${this.g.world.meta.discoveries?.length||0} · 步行到访或走进店内获得奖励 · 点击地点快速旅行` : '点击“定位我”查看周边'; host.appendChild(note);
+    const note=document.createElement('small'); note.textContent=this.g.world?.meta.discoveries?.length ? `探索手册 ${this.g.journal?.visited.size||0}/${this.g.world.meta.discoveries?.length||0} · ${this.g.world.meta.layoutId?'到访地标记录探索进度':'步行到访或走进店内获得奖励'} · 点击地点快速旅行` : '点击“定位我”查看周边'; host.appendChild(note);
   };
   UI.requestMapDraw=function () {
     if(this.mapFrame)return;
@@ -92,7 +92,16 @@
         const c=outside?0x081925:(top?.c??(w.meta.waterLevel!=null?0x214d66:w.meta.fallbackColor??0x648f62)),i=(iz*192+ix)*4;
         img.data[i]=(c>>16)&255;img.data[i+1]=(c>>8)&255;img.data[i+2]=c&255;img.data[i+3]=255;
       }
-      rc.putImageData(img,0,0);this.mapRaster={world:w,key,canvas:raster};
+      rc.putImageData(img,0,0);
+      const map=w.terrain?.map;
+      if(map){
+        const layer=document.createElement('canvas');
+        layer.width=W;layer.height=H;
+        const c=layer.getContext('2d');
+        c.drawImage(raster,0,0,W,H);
+        map.chart(c,scale,cx,cy,W,H);
+        this.mapRaster={world:w,key,canvas:layer};
+      }else this.mapRaster={world:w,key,canvas:raster};
     }
     ctx.clearRect(0,0,W,H);ctx.imageSmoothingEnabled=true;ctx.drawImage(this.mapRaster.canvas,0,0,W,H);
     // Blue Marble is a global equirectangular mosaic. Switch to local cartography
@@ -110,7 +119,14 @@
       ctx.fillStyle='#b7d5e7';ctx.font='13px sans-serif';
       ctx.fillText('Blue Marble  ·  Reto Stöckli / NASA GSFC',25,H-26);
     }
-    if(w.meta.terrain?.elevation==='mapzen-128'){
+    if(w.terrain?.map){
+      const m=w.terrain.map;
+      ctx.fillStyle='#102332';ctx.fillRect(14,H-48,Math.min(W-28,660),34);
+      ctx.fillStyle='#e3e8d2';ctx.font='14px sans-serif';
+      ctx.fillText(m.country?'Natural Earth · Mapzen 高程 · 地貌与城镇已缩尺':
+        m.id==='changan'?'唐代城市格局示意 · 1∶5 · 坊内建筑为推演':
+        '© OpenStreetMap 贡献者 · OpenFreeMap / © OpenMapTiles'+(m.city?' · Mapzen 高程':'')+' · 游戏化重建',25,H-26);
+    }else if(w.meta.terrain?.elevation==='mapzen-128'){
       ctx.fillStyle='#091f34';ctx.fillRect(14,H-46,354,31);
       ctx.fillStyle='#b7d5e7';ctx.font='13px sans-serif';
       ctx.fillText('区域高程  ·  Mapzen / USGS / NOAA    128 m 采样',25,H-26);
@@ -123,10 +139,10 @@
     for(const u of g.advanced?.units||[])if(!u.dead)dot(u.pos.x,u.pos.z,u.team==='enemy'?'#ff695d':'#67e1da',3);
     const labels=[];
     for(const destination of w.meta.destinations||[]) {
-      const [x,y]=point(destination.x,destination.z);if(x<10||x>W-10||y<15||y>H-10)continue;
+      const [x,y]=point(...(destination.anchor||[destination.x,destination.z]));if(x<10||x>W-10||y<15||y>H-10)continue;
       if(satellite&&!destination.id)continue;
       const label=satellite?String(destination.name).replace('附近',''):destination.name;
-      dot(destination.x,destination.z,destination.market?'#ffe069':'#f3e6bf',4);
+      dot(destination.anchor?.[0]??destination.x,destination.anchor?.[1]??destination.z,destination.market?'#ffe069':'#f3e6bf',4);
       ctx.font='bold 16px sans-serif';
       const width=ctx.measureText(label).width;
       const left=x+width+12>W?x-width-7:x+7;
@@ -139,6 +155,10 @@
     ctx.save();ctx.translate(px,pz);ctx.rotate(-g.player.yaw);ctx.beginPath();ctx.moveTo(0,-9);ctx.lineTo(6,7);ctx.lineTo(0,4);ctx.lineTo(-6,7);ctx.closePath();ctx.fillStyle='#fff';ctx.fill();ctx.strokeStyle='#103344';ctx.lineWidth=2;ctx.stroke();ctx.restore();
     ctx.fillStyle='rgba(8,22,31,.82)';ctx.fillRect(14,14,Math.min(450,W-28),61);ctx.fillStyle='#e6f3f2';ctx.font='bold 16px sans-serif';ctx.fillText(w.meta.name||'世界',26,38);
     ctx.font='12px monospace';ctx.fillStyle='#b6cfd0';const span=W/scale;
-    ctx.fillText(`${Math.round(g.player.pos.x)}, ${Math.round(g.player.pos.z)} m · 视野 ${span>=1000?(span/1000).toFixed(1)+' km':Math.round(span)+' m'}`,26,60);
+    const geo=w.meta.geography,ratio=geo?.scale||1;
+    const ll=geo?.origin?MW.Geography.toLatLon(g.player.pos.x*ratio,g.player.pos.z*ratio,geo.origin):null;
+    const pos=ll?ll.lat.toFixed(4)+'°, '+ll.lon.toFixed(4)+'°':Math.round(g.player.pos.x)+', '+Math.round(g.player.pos.z)+' m';
+    const dist=span*ratio;
+    ctx.fillText(pos+' · 视野 '+(dist>999?(dist/1000).toFixed(1)+' km':Math.round(dist)+' m')+' · 北 ↑',26,60);
   };
 })();

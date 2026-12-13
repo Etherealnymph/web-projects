@@ -68,6 +68,7 @@
     <div class="modal-card wide">
       <header class="modal-head"><div><span class="sky-caption">MINI WORLD</span><h2>沙盒世界</h2></div><button class="icon-btn" data-close="worlds" aria-label="关闭">✕</button></header>
       <div class="sandbox-actions">
+        <label class="layout-choice">地图布局 <select id="layout-choice"><option value="geo">地理布局与历史复原</option><option value="classic">经典沙盒 · 旧存档</option></select></label>
         <button class="btn primary" id="btn-continue">继续上次</button>
         <button class="btn ghost" id="btn-sample-world">示例世界</button>
         <button class="btn ghost" id="btn-import-menu">导入世界</button>
@@ -75,6 +76,7 @@
         <span id="menu-status"></span>
       </div>
       <div class="world-grid" id="world-grid"></div>
+      <div class="atlas-credit">城市核心区采用公开街区轮廓 · 长安为历史示意 · 岛屿地图按比例缩小 · 数据来自 <a href="https://openfreemap.org/" target="_blank" rel="noopener">OpenFreeMap</a> · <a href="https://openmaptiles.org/" target="_blank" rel="noopener">© OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap 贡献者</a> · Natural Earth · Mapzen</div>
     </div>
   </div>
 
@@ -707,6 +709,10 @@
 <script src="js/elevation.js"></script>
 <script src="js/geography.js"></script>
 <script src="js/terrain.js"></script>
+<script src="js/atlas-streets.js"></script>
+<script src="js/atlas-relief.js"></script>
+<script src="js/cartography.js"></script>
+<script src="js/layouts.js"></script>
 <script src="js/circulation.js"></script>
 <script src="js/fine-build.js"></script>
 <script src="js/landmarks.js"></script>

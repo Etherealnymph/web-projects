@@ -659,13 +659,12 @@
         if (pin) this.adjustTurretPitch(pin * 0.85 * dt);
         this.model.turret.rotation.y = 0;
         if (this.model.barrel) this.model.barrel.rotation.x = -this.turretPitch * 0.9;
+      } else if (this.type === 'artillery') {
+        this.syncDisplayPose();
       } else if (this.model.turret) {
         this.model.turret.rotation.x = 0;
         let diff = ((this.yaw - this.model.turret.rotation.y + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
         this.model.turret.rotation.y += diff * Math.min(1, dt * 7);
-      }
-      if (this.type === 'artillery' && this.model.barrel) {
-        this.model.barrel.rotation.x = -this.turretPitch * 0.9;
       }
     }
 
@@ -718,6 +717,7 @@
       this.game.inVehicle = this;
       this.fpv = false;
       this.turretPitch = 0;
+      if (this.type === 'artillery') this.syncDisplayPose();
       this.model.group.visible = true;
       const label = this.type === 'drone' ? '操控无人机' : this.type === 'jet' ? '驾驶战斗机' : this.type === 'artillery' ? '推动重炮' : `驾驶 ${this.name}`;
       const tip = this.type === 'drone'
@@ -779,9 +779,17 @@
       return target.sub(origin).normalize();
     }
 
+    syncDisplayPose() {
+      // The root already owns yaw. Applying it to the nested display mesh
+      // as well would rotate that mesh twice each time the model turns.
+      if (this.type === 'artillery' && this.model.turret) this.model.turret.rotation.set(0,0,0);
+      if (this.model.barrel) this.model.barrel.rotation.x =
+        this.type === 'artillery' ? this.turretPitch : -this.turretPitch * .9;
+    }
+
     adjustTurretPitch(delta) {
       this.turretPitch = MW.clamp(this.turretPitch + delta, -0.12, 0.9);
-      if (this.model.barrel) this.model.barrel.rotation.x = -this.turretPitch * 0.9;
+      this.syncDisplayPose();
       this.game.ui.updateVehicleHUD(this.game.inVehicle === this ? this : null);
     }
 

@@ -14,6 +14,7 @@
       this.world = world;
       this.config = world.meta.terrain;
       this.size = this.config.chunkSize || 256;
+      this.gridStep = 8;
       this.radius = clamp(this.config.radius || 6, 2, 7);
       this.nearRadius = this.config.nearRadius == null ? 2 : this.config.nearRadius;
       this.cacheLimit = Math.min(this.config.cacheLimit || 169, 225);
@@ -34,20 +35,21 @@
       this.stats = { resident: 0, pending: 0, built: 0, evicted: 0, triangles: 0 };
     }
 
-    // Collision uses the same 8 m triangle grid as the nearest terrain meshes.
+    // Collision uses the same triangle grid as the nearest terrain meshes.
     // Sampling never creates a mesh, allowing bounded atlas rendering and queries.
     _heightNode(gx, gz) {
       const k = key(gx, gz);
       if (this.heights.has(k)) return this.heights.get(k);
-      const h = this.sample(gx * 8, gz * 8).height;
+      const h = this.sample(gx * this.gridStep, gz * this.gridStep).height;
       if (this.heights.size >= 8192) this.heights.clear();
       this.heights.set(k, h);
       return h;
     }
 
     heightAt(x, z) {
-      const gx = Math.floor(x / 8), gz = Math.floor(z / 8);
-      const u = x / 8 - gx, v = z / 8 - gz;
+      const step = this.gridStep;
+      const gx = Math.floor(x / step), gz = Math.floor(z / step);
+      const u = x / step - gx, v = z / step - gz;
       const a = this._heightNode(gx, gz), b = this._heightNode(gx + 1, gz);
       const c = this._heightNode(gx, gz + 1), d = this._heightNode(gx + 1, gz + 1);
       return u + v <= 1 ? a + (b - a) * u + (c - a) * v : d + (c - d) * (1 - u) + (b - d) * (1 - v);
@@ -157,7 +159,7 @@
       const queue = [];
       for (let dx = -this.radius; dx <= this.radius; dx++) for (let dz = -this.radius; dz <= this.radius; dz++) {
         const distance = Math.max(Math.abs(dx), Math.abs(dz));
-        const segments = distance <= this.nearRadius ? 32 : distance <= 4 ? 16 : 8;
+        const segments = distance <= this.nearRadius ? (this.gridStep === 4 ? 64 : 32) : distance <= 4 ? 16 : 8;
         const k = key(cx + dx, cz + dz);
         wanted.set(k, segments);
         const current = this.chunks.get(k);
@@ -220,7 +222,7 @@
         const a = z * row + x, b = a + 1, c = a + row, d = c + 1;
         indices.push(a, c, b, b, c, d);
       }
-      // Skirts cover the small interpolation gap where 8/16/32 m LOD edges
+      // Skirts cover the small interpolation gap where different LOD edges
       // meet. Equal-resolution edges share exactly the same global samples.
       const edges = [[], [], [], []];
       for (let i = 0; i <= segments; i++) {
@@ -249,9 +251,9 @@
       mesh.matrixAutoUpdate = false;
       mesh.updateMatrix();
       this.group.add(mesh);
-      const scenery = segments >= 16 ? this._scenery(cx, cz, segments===32) : null;
+      const scenery = segments >= 16 ? this._scenery(cx, cz, segments>=32) : null;
       if (scenery) this.group.add(scenery);
-      const triangleCount = indices.length / 3 + (scenery ? scenery.geometry.attributes.position.count / 3 : 0);
+      const triangleCount = indices.length / 3 + (scenery ? (scenery.geometry.index?.count ?? scenery.geometry.attributes.position.count) / 3 : 0);
       this.chunks.set(k, { mesh, scenery, segments, triangleCount });
       this.stats.built++;
       this.stats.triangles += triangleCount;

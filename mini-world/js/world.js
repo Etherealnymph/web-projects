@@ -56,7 +56,8 @@
       this.matGlow = SHARED.matGlow;
       this.matGlass = SHARED.matGlass;
       this.matWater = SHARED.matWater;
-      this.terrain = this.meta.terrain && MW.StreamedTerrain ? new MW.StreamedTerrain(this) : null;
+      const Terrain=MW.Layouts?.has(this.meta.layoutId)&&this.meta.terrain?.chunkSize===256 ? MW.AtlasTerrain : MW.StreamedTerrain;
+      this.terrain = this.meta.terrain && Terrain ? new Terrain(this) : null;
       this.renderStats = { triangles: 0, chunks: 0 };
       this.fine = MW.FineBuild ? new MW.FineBuild(this) : null;
     }

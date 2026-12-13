@@ -5,6 +5,12 @@
   const MW=window.MW;
   const wood=0x97502e, oak=0xcd9157, iron=0x223c49, ivory=0xffedcf, sea=0x178a86;
   const models = {
+    meadow(b){
+      for(const s of [-1,0,1]){
+        b.oval(0x60864c,s*.17,.131,.039*s,.21,.146,.181,8);
+        b.oval(s===0?0xf2c451:0xffedd1,s*.151,.27,.024,.05,.054,.045,6);
+      }
+    },
     desk(b){
       b.box(oak,0,.75,0,1.68,.09,.77);
       for(const x of [-.71,.71])b.box(wood,x,.36,0,.085,.72,.6);

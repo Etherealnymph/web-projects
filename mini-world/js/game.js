@@ -159,7 +159,7 @@
       if (this.inVehicle) { this.inVehicle.exit(); if (this.inVehicle) return; }
       for (const lift of this.elevators || []) lift.release(this.player);
       this.player.pos.set(x, this.groundAt(x,z) + 0.08, z);
-      if ((destination.market||destination.building) && Number.isFinite(destination.yaw)) {
+      if ((destination.market||destination.building||destination.geo) && Number.isFinite(destination.yaw)) {
         this.player.yaw=destination.yaw; this.player.pitch=-.08;
       }
       this.player.vel.set(0,0,0); this.player.spawnProtect = 6;
@@ -684,6 +684,10 @@
     /* =======================================================
        世界生命周期
        ======================================================= */
+    slot(id=this.currentWorldDef.id) {
+      return this.world?.meta.layoutId && id!=='custom' ? 'atlas_'+id : id;
+    }
+
     async startWorld(id) {
       if (this.state === 'loading') return;
       this.state = 'loading';
@@ -701,7 +705,8 @@
       this.currentWorldDef = def;
       this.victoryShown = false;
       try {
-        this.world = MW.WorldGen.generate(def);
+        const classic=document.getElementById('layout-choice')?.value==='classic';
+        this.world = MW.WorldGen.generate(def,{classic});
       } catch (e) {
         console.error('世界生成失败', e);
         this.state = 'menu';
@@ -748,7 +753,7 @@
       this.applyDebugSpawn();
       this.player.refreshViewmodel();
       this.ui.updateAll();
-      this.ui.toast(`进入 ${def.name} · P 打开地图，去集市和店铺打卡`, 'good');
+      this.ui.toast('进入 '+def.name+' · 按 P 打开地图，选择地点快速旅行', 'good');
       this.saveLater();
       this.ui.setAPIStatus(!!this.settings.apiKey);
     }
@@ -1702,7 +1707,7 @@
 
     loadNotes() {
       if (!this.currentWorldDef) return;
-      this.worldNotes = MW.store.get('notes_' + this.currentWorldDef.id, []);
+      this.worldNotes = MW.store.get('notes_' + this.slot(), []);
       if (!Array.isArray(this.worldNotes)) this.worldNotes = [];
       for (const note of this.worldNotes) {
         try { this.notes.push(new MW.Entities.NoteMarker(this, note)); }
@@ -1712,7 +1717,7 @@
 
     saveNotes() {
       if (!this.currentWorldDef) return;
-      MW.store.set('notes_' + this.currentWorldDef.id, this.worldNotes || []);
+      MW.store.set('notes_' + this.slot(), this.worldNotes || []);
     }
 
     addMessage(channel, author, text) {
@@ -1766,6 +1771,14 @@
       if (id==='tokyo') { start.set(-123,174,305); lookStart.set(78,139,-56); }
       if (id==='washington') { start.set(-268,89,41); lookStart.set(-43,62,-33); }
       if (id==='beijing') { start.set(-45,43,116); lookStart.set(0,10,15); }
+      const anchor=this.world.meta.layoutId&&this.world.meta.destinations?.[0]?.anchor;
+      if (anchor) {
+        const [x,z]=anchor;
+        if (id==='tokyo') { start.set(x-260,238,z+347); lookStart.set(x,139,z); }
+        else if (id==='washington') { start.set(x+316,195,z+162); lookStart.set(x,64,z); }
+        else if (id==='beijing') { start.set(x+58,83,z+148); lookStart.set(x,15,z); }
+        else { start.set(x+37,p.pos.y+56,p.pos.z+64); lookStart.set(x,p.pos.y+7,z); }
+      }
       if (id==='earth') lookStart.y=p.pos.y+4;
       this.player.vmHolder.visible=false;
       this.intro=null;
@@ -2176,7 +2189,7 @@
     openLesson(room){
       this.openPanel('lesson');
       const ui=this.ui, options=ui.$('lesson-options'),status=ui.$('lesson-status');
-      const key='class_'+this.world.meta.id+'_'+room.index;
+      const key='class_'+this.slot(this.world.meta.id)+'_'+room.index;
       const a=3+room.index%8,b=4+Math.floor(room.index/2)%6;
       const questions=[
         ['绕着太阳运动的地球，完成一次公转大约需要多久？',['一天','一年','一月'],1],
@@ -2298,9 +2311,13 @@
         shipsDestroyed: this.shipsDestroyed,
         savedAt: Date.now()
       };
-      const ok = MW.store.set('save_' + this.currentWorldDef.id, data);
+      const ok = MW.store.set('save_' + this.slot(), data);
       if (ok) {
-        if (this.currentWorldDef.id !== 'custom') MW.store.set('lastWorld', this.currentWorldDef.id);
+        if (this.currentWorldDef.id !== 'custom') {
+          this.lastWorldId=this.currentWorldDef.id;
+          MW.store.set('lastWorld',this.lastWorldId);
+          MW.store.set('lastLayout',this.world.meta.layoutId?'geo':'classic');
+        }
         this.ui.setSaveInfo(`已自动保存 · ${MW.nowStamp()} · ${data.edits.length} 处整米改动 · ${data.fine?.cells.length || 0} 个精细构件`);
       } else {
         this.ui.setSaveInfo('自动保存失败：浏览器存储空间不足，请导出世界备份');
@@ -2308,7 +2325,7 @@
     }
 
     loadProgress(worldId) {
-      const save = MW.store.get('save_' + worldId, null);
+      const save = MW.store.get('save_' + this.slot(worldId), null);
       if (!save || !save.player) {
         this.ui.setSaveInfo('新世界 · 自动保存已开启');
         return;
@@ -2394,7 +2411,7 @@
     resetWorldProgress() {
       if (!this.currentWorldDef) return;
       if (!confirm('确定重置当前世界的进度？建筑改动、据点、角色进度都会清空（便签与留言保留）。')) return;
-      MW.store.remove('save_' + this.currentWorldDef.id);
+      MW.store.remove('save_' + this.slot());
       this.closeAllPanels();
       this.startWorld(this.currentWorldDef.id);
     }

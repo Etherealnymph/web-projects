@@ -440,7 +440,7 @@
       const rooftop = stairs && ['beijing','washington','tokyo'].includes(this.w.meta.id);
       const stops = floors+Number(rooftop);
       const sx = x2-6, sz = z1+4;
-      const lecture = school && !opt.name && w>=22 && opt.rooms!==false;
+      const lecture = school && (!opt.name||opt.classroom) && w>=22 && opt.rooms!==false;
       this.interiors.push([lecture?'lecture':'suite',cx+.5,y+1,cz+.5,w,d,floors]);
       for (let f = 0; f < floors; f++) {
         const fy = y + f * 4;
@@ -1610,12 +1610,13 @@
       if (def.id === 'taiwan') meta.waterLevel = 4;
       if (def.id === 'japan') meta.waterLevel = 1;
       if (def.id === 'tokyo') meta.maxY = 384;
+      const mapped=!options.classic && MW.Layouts?.prepare(meta);
       const world = new MW.VoxelWorld(meta);
       world.beginGeneration();
       const b = new Builder(world, def.seed || 1234);
-      const gen = GENERATORS[def.id] || genForbidden;
+      const gen = mapped && def.id!=='earth' ? MW.Layouts.generate : GENERATORS[def.id] || genForbidden;
       const result = gen(b, meta) || {};
-      makerGarden(b, meta, result);
+      if(!mapped)makerGarden(b,meta,result);
       Object.assign(meta, result);
       meta.interiors = b.interiors;
       meta.districtVersion = 1;

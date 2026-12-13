@@ -56,6 +56,7 @@
        菜单
        ======================================================= */
     buildWorldCards() {
+      const geo=this.$('layout-choice')?.value!=='classic';
       const grid = this.$('world-grid');
       if (!grid) return;
       grid.innerHTML = '';
@@ -63,7 +64,14 @@
         const el = document.createElement('button');
         el.className = 'world-card';
         el.dataset.world = w.id;
-        const preview=w.id==='earth'?'blue-marble-2048.png':'scene-'+w.id+'.jpg';
+        const preview=w.id==='earth'?'blue-marble-2048.png':(geo?'atlas-':'scene-')+w.id+'.jpg';
+        const tags=geo?({
+          uestc:['清水河','图书馆','校园步道'],zh1z:['校本部','田径场','校园步道'],
+          forbidden:['中轴宫殿','筒子河','公开轮廓'],changan:['唐代复原','朱雀大街','1∶5'],
+          taiwan:['台湾岛','中央山脉','1∶100'],japan:['日本列岛','富士山','1∶450'],
+          beijing:['北京中轴','街道','水系'],tokyo:['东京塔','湾岸','街道'],washington:['国家广场','河岸','街道'],
+          earth:['大陆海岸','全球高程','跨洲']
+        })[w.id]:w.tags;
         el.style.backgroundImage='url("assets/'+preview+'")';
         el.style.setProperty('--g1', w.grad[0]);
         el.style.setProperty('--g2', w.grad[1]);
@@ -76,7 +84,7 @@
           <h4>${MW.escapeHtml(w.name)}</h4>
           <span class="wc-en">${MW.escapeHtml(w.en)}</span>
           <div class="wc-bottom">
-            ${w.tags.map(t => `<span class="wc-tag">${MW.escapeHtml(t)}</span>`).join('')}
+            ${(tags||w.tags).map(t => `<span class="wc-tag">${MW.escapeHtml(t)}</span>`).join('')}
             <span class="wc-go">进入 →</span>
           </div>`;
         el.addEventListener('click', () => {
@@ -93,7 +101,7 @@
       const cont = this.$('btn-continue');
       if (cont) cont.disabled = !last;
       const status = this.$('menu-status');
-      if (status) status.textContent = last ? `上次存档：${this.worldName(last)}` : '进度自动保存到本机';
+      if (status) status.textContent = last ? `上次存档 · ${this.worldName(last)} · ${MW.store.get('lastLayout','classic')==='geo'?'地理布局':'经典沙盒'}` : '进度自动保存到本机';
     }
 
     worldName(id) {
@@ -104,10 +112,14 @@
     }
 
     bindMenu() {
+      this.$('layout-choice')?.addEventListener('change',()=>this.buildWorldCards());
       const cont = this.$('btn-continue');
       if (cont) cont.addEventListener('click', () => {
         MW.SFX.init(); MW.SFX.click();
         const id = this.g.lastWorldId || MW.WORLDS[0].id;
+        const layout=this.$('layout-choice');
+        if(layout)layout.value=MW.store.get('lastLayout','classic');
+        this.buildWorldCards();
         this.g.startWorld(id);
       });
       const imp = this.$('btn-import-menu');
@@ -1516,7 +1528,7 @@
       const cache = this.mapTile;
       const dim = radius * 2 / sampleStep + 2;
       if (!cache || cache.world !== g.world || cache.revision !== g.world.revision || cache.tileX !== tileX || cache.tileZ !== tileZ) {
-        const tile = cache?.tile || document.createElement('canvas');
+        const tile = cache?.scratch || cache?.tile || document.createElement('canvas');
         tile.width=tile.height=dim;
         const tc=tile.getContext('2d'), img=tc.createImageData(dim,dim), pixels=img.data;
         for (let iz=0;iz<dim;iz++) for (let ix=0;ix<dim;ix++) {
@@ -1527,7 +1539,16 @@
           pixels[i]=color>>16; pixels[i+1]=(color>>8)&255; pixels[i+2]=color&255; pixels[i+3]=255;
         }
         tc.putImageData(img,0,0);
-        this.mapTile={world:g.world,revision:g.world.revision,tileX,tileZ,tile};
+        const map=g.world.terrain?.map;
+        if(map){
+          const layer=cache?.scratch?cache.tile:document.createElement('canvas');
+          const k=dim*sampleStep;
+          layer.width=layer.height=k;
+          const c=layer.getContext('2d');
+          c.drawImage(tile,0,0,k,k);
+          map.chart(c,1,radius-(tileX-1)*sampleStep,radius-(tileZ-1)*sampleStep,k,k,true);
+          this.mapTile={world:g.world,revision:g.world.revision,tileX,tileZ,tile:layer,scratch:tile};
+        }else this.mapTile={world:g.world,revision:g.world.revision,tileX,tileZ,tile};
       }
       ctx.imageSmoothingEnabled=true;
       ctx.drawImage(this.mapTile.tile,((tileX-1)*sampleStep-px)*scale,((tileZ-1)*sampleStep-pz)*scale,

@@ -12,7 +12,7 @@
     cart:[2,.73,1.02],box:[.73,.52,.57]
   };
   const range={
-    desk:70,chair:55,stool:55,bookcase:54,book:24,cup:22,studyLamp:35,laptop:38,jar:40,planter:65,
+    meadow:43,desk:70,chair:55,stool:55,bookcase:54,book:24,cup:22,studyLamp:35,laptop:38,jar:40,planter:65,
     fruit:24,melon:28,box:55,lantern:94,pendant:75,bench:90,pole:180,bin:60,bicycle:74,
     canopy:272,pine:310,hedge:100,cart:127,jetty:260,walkway:260,shop:245,arcade:245,building:860
   };
@@ -217,6 +217,9 @@
         if(Math.abs(x)>21000000||Math.abs(z)>21000000||Math.abs(y)>20000||
           width>75||depth>75||levels>24||width<6||depth<6||levels<1||this.count>16000)continue;
         this.interior(room);
+      }
+      if(w.terrain?.map){
+        MW.Layouts.furnish(this);return;
       }
       if(city){
         this.street(0,3,175,old);
