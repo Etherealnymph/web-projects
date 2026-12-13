@@ -73,6 +73,9 @@ body:has(.modal-overlay.open){overflow:hidden}
 .identity img{display:block}
 .main-nav{gap:clamp(20px,2.45vw,40px);font-size:15px;font-weight:500;white-space:nowrap;height:100%}
 .main-nav>a,.main-nav summary{position:relative;height:100%;gap:6px}
+.main-nav .subsite{gap:3px;color:var(--accent-text);font-weight:600}
+.main-nav .subsite .open{width:16px;height:16px}
+.main-nav .subsite:hover{text-decoration:underline;text-underline-offset:4px}
 .main-nav a:hover,.main-nav summary:hover,.main-nav [aria-current],.main-nav summary.current,.directory-menu[open]>summary,.bottom a:hover,.bottom button:hover{color:var(--accent-text)}
 .main-nav>a[aria-current]::after,.main-nav summary.current::after{content:"";height:3px;border-radius:2px;width:24px;position:absolute;bottom:0;left:50%;transform:translateX(-50%);background:currentColor}
 .directory-menu{height:100%;position:relative}
@@ -259,21 +262,25 @@ summary::-webkit-details-marker{display:none}
   .wrap{width:min(82%,1540px)}
   .ocean{min-height:min(32vw,740px)}
 }
+@media(max-width:1280px){
+  .main-nav{gap:21px;font-size:14px}
+  .mast-inner{gap:3.5vw}
+  #paletteButton{width:234px}
+}
 @media(max-width:1200px){
   .wrap{width:92%}
-  .main-nav{gap:21px;font-size:14px}
-  .mast-inner{gap:4vw}
-  #paletteButton{width:206px}
   .browser{grid-template-columns:175px minmax(0,1fr);gap:20px}
   .promos{gap:16px}
   .promo p{font-size:13px}
   .ocean p{max-width:43vw}
 }
-@media(max-width:1040px){
+@media(max-width:1100px){
   #paletteButton{width:40px;border-radius:50%;background:none;border:none;color:var(--text);padding:0;justify-content:center;margin-right:0}
   #paletteButton:hover{background:var(--accent-soft)}
   #paletteButton .ico{width:21px;height:21px}
   #paletteButton span,#paletteButton kbd{display:none}
+}
+@media(max-width:1040px){
   .project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ocean{background-size:111% 100%;background-position:62% 50%;min-height:385px}
   .ocean .wrap{padding-block:38px 44px}

@@ -8,6 +8,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 LAUNCH = datetime.fromisoformat("2026-11-20T00:00:00+08:00")
+ANALOGIC = "https://etherealnymph.github.io/analogic/index.html"
 
 
 def check_timer(page):
@@ -39,14 +40,35 @@ def check_portal(page):
     latest = page.locator("#recentAdditions a").evaluate_all(
         "links => links.map(link => link.getAttribute('href'))")
     page.locator('#filters [data-group="latest"]').click()
-    assert page.locator("#entries .card").evaluate_all(
-        "cards => cards.map(card => card.dataset.key)") == latest
+    visible = []
+    next_page = page.locator('#paging [aria-label="下一页"]')
+    while True:
+        cards = page.locator("#entries .card")
+        visible.extend(cards.evaluate_all("cards => cards.map(card => card.dataset.key)"))
+        assert visible == latest[:len(visible)]
+        for link in cards.locator('a.entry[href^="https://"]').all():
+            assert link.get_attribute("target") == "_blank"
+            assert {"noopener", "noreferrer"} <= set(link.get_attribute("rel").split())
+        if not next_page.count() or next_page.is_disabled():
+            break
+        next_page.click()
+    assert visible == latest
+    page.fill("#filter", "AnalogIC")
+    assert page.locator("#entries a.entry").get_attribute("href") == ANALOGIC
     pages = ["index.html", "courses/index.html", "search.html", "local-services.html"]
     pages.extend(g["id"] + ".html" for g in groups)
     for path in pages:
         page.goto((ROOT / path).as_uri())
+        subsite = page.locator("#mainNav .subsite")
+        assert subsite.get_attribute("href") == ANALOGIC, path
+        assert subsite.get_attribute("target") == "_blank"
         for width in (1440, 320):
             page.set_viewport_size({"width": width, "height": 800})
+            if width == 320:
+                page.locator("#openNav").click()
+            assert subsite.is_visible(), (path, width)
+            if width == 320:
+                page.locator("#openNav").click()
             timer = page.locator("#footerUptime")
             assert timer.is_visible() and "本站已运行" in timer.text_content(), path
             assert timer.evaluate("""el => [...el.querySelectorAll('span')].every(s => {

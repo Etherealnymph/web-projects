@@ -6,14 +6,15 @@ To compare two runs, simulate a circuit in Circuit Lab and save the experiment t
 
 [GitHub Pages](https://etherealnymph.github.io/web-projects/workbench.html) · [Section source](../../../workbench.html) · [Local page](http://127.0.0.1:8123/workbench.html)
 
-## Directory (5)
+## Directory (6)
 
 Use the local HTTP server for simulation and experiment handoff. The course backup includes circuit projects. Export note text separately from Silicon Notes.
 
 [OpenCircuit EDA](../../../opencircuit-eda/README.md) includes a hierarchical workbench and a classic editor. See [local setup](../../../local-services.html).
 
-| Project | Purpose | Repository files |
+| Project | Purpose | Links and source |
 | --- | --- | --- |
+| AnalogIC · Analog integrated circuits | Browse analog IC projects and Cadence pre-simulation reports, search for schematics and papers, and run CircuitJS experiments. | [Visit AnalogIC](https://etherealnymph.github.io/analogic/index.html) |
 | Silicon Notes | Link lab notes, circuit snapshots and design decisions. | [Source](../../../silicon-notes/index.html) · [Guide](../../../silicon-notes/README_EN.md) |
 | Analog Atlas | Explore oscillator, reference and PLL topologies. | [Source](../../../analog-atlas/index.html) · [Guide](../../../analog-atlas/README_EN.md) |
 | Circuit Lab | Simulate circuits with ngspice and inspect waveforms. | [Source](../../../circuit-lab/index.html) · [Guide](../../../circuit-lab/README_EN.md) |

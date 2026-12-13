@@ -361,6 +361,43 @@ def commit_staged(root, view, message):
     git(root, "commit", "-m", message.strip())
 
 
+def previous_tree(root, head):
+    # Read actual parents, including boundary parents in shallow clones.
+    raw = git(root, "cat-file", "commit", head).split(b"\n\n", 1)[0]
+    parents = [row[7:].decode() for row in raw.splitlines() if row.startswith(b"parent ")]
+    if len(parents) > 1:
+        raise ValueError("合并提交有多个父提交，请在 Git 中指定要保留的主线。")
+    if parents:
+        tree = git(root, "rev-parse", "--verify", parents[0] + "^{tree}")
+    else:
+        tree = git(root, "mktree", data=b"")
+    title = git(root, "log", "-1", "--format=%s", head).decode(errors="replace").strip()
+    return tree.decode().strip(), title
+
+
+def local_revert_plan(root, view):
+    head = view.branch.head
+    if not head:
+        raise ValueError("当前分支还没有本地提交。")
+    if view.blocked or view.staged or any(label != "未跟踪" for label, _ in view.work):
+        raise RuntimeError("请先处理正在进行的 Git 操作、暂存内容和已跟踪文件的改动。")
+    tree, title = previous_tree(root, head)
+    changes = changed_files(root, head, tree)
+    if not changes:
+        raise ValueError("这条提交没有需要撤回的文件变化。")
+    return title, changes
+
+
+def revert_local(root, view):
+    current = check_ready(root, view)
+    _, changes = local_revert_plan(root, current)
+    untracked = (os.fsdecode(p) for p in git(root, "ls-files", "--others", "-z").split(b"\0") if p)
+    if next(overlaps(untracked, changes), None):
+        raise RuntimeError("待恢复的路径涉及未跟踪或被忽略的文件，已停止撤回。")
+    check_branch(root, current.branch)
+    git(root, "revert", "--no-edit", current.branch.head)
+
+
 def switch_branch(root, view, ref="", new=""):
     current = check_ready(root, view)
     if new:

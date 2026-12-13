@@ -329,10 +329,13 @@ class CollaborationWindow:
             ttk.Entry(self.footer, textvariable=self.branch_name).pack(side="left", fill="x", expand=True, padx=8)
             ttk.Button(self.footer, text="新建并切换…", command=self.create).pack(side="left")
         else:
+            if key == "outgoing":
+                ttk.Button(self.footer, text="撤回上次本地提交…", command=self.undo_local,
+                           state="normal" if view.branch.head else "disabled").pack(side="right")
             tips = {
                 "work": "按 Ctrl 或 Shift 多选。暂存后在“已暂存”中提交，提交仅保存在本地。",
                 "incoming": "显示远端独有的最近 100 次提交。在“远端文件”中查看涉及的路径。",
-                "outgoing": "显示最近 100 次待推送提交。推送保留提交历史，不包括未提交的文件。",
+                "outgoing": "显示最近 100 次待推送提交。撤回会生成本地反向提交，推送后远端才会变化。",
                 "files": "显示从共同祖先到远端的文件变化。快进拉取会更新整个仓库。",
                 "risks": "列出未解决的冲突和双方都涉及的路径。路径重叠不一定代表内容冲突。",
             }
@@ -422,6 +425,21 @@ class CollaborationWindow:
         if self.ask("切换分支", f"{prompt} {name}？\n这会更新整个工作区。"):
             self.run("切换分支", partial(repo.switch_branch, self.root, self.view, ref=self.refs[kind, name]),
                      tab="work", done="已切换分支。")
+
+    def undo_local(self):
+        view = self.view
+        try:
+            title, changes = repo.local_revert_plan(self.root, view)
+        except (OSError, RuntimeError, ValueError) as exc:
+            messagebox.showerror("撤回本地提交", str(exc), parent=self.win)
+            return
+        lines = [f"{action}  {path}" for action, path in changes]
+        self.owner.log_lines.put("撤回本地提交预览\n" + "\n".join(lines))
+        sample = "\n".join(lines[:8]) + ("\n…" if len(lines) > 8 else "")
+        if self.ask("撤回本地提交", f"{view.branch.local} · {view.branch.head[:12]}\n{title}\n\n"
+                    f"{sample}\n\n共 {len(lines)} 项。将改变工作区并新增一条反向提交，不会自动推送。继续吗？"):
+            self.run("撤回本地提交", partial(repo.revert_local, self.root, view),
+                     tab="outgoing", done="已在本地创建反向提交。确认后可推送到远端。")
 
     def create(self):
         name = self.branch_name.get().strip()

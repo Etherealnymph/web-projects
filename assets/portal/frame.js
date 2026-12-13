@@ -99,6 +99,7 @@
       <a href="games.html">游戏分区</a>
       <a href="courses/index.html">课程中心</a>
       <a href="#desk">我的空间</a>
+      <a class="subsite" href="https://etherealnymph.github.io/analogic/index.html" target="_blank" rel="noopener noreferrer" title="观澜模拟集成电路（新标签页）">AnalogIC<svg class="ico open" aria-hidden="true"><use href="#i-open"/></svg></a>
     </nav>
     <div class="utilities">
       <button type="button" id="paletteButton" aria-label="搜索全部项目" aria-haspopup="dialog"><svg class="ico search" aria-hidden="true"><use href="#i-search"/></svg> <span>搜索项目、课程、工具</span><kbd>Ctrl K</kbd></button>
@@ -200,7 +201,7 @@
         if (!home && link.closest(".mast, .identity")) link.href = prefix + "index.html";
       } else if (href.startsWith("#")) {
         if (!home) link.href = prefix + "index.html" + href;
-      } else {
+      } else if (!href.startsWith("https://")) {
         link.href = prefix + href;
       }
     }

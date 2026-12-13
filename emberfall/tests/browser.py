@@ -50,10 +50,10 @@ with sync_playwright() as pw:
     capture('across')
     key('m')
     click('#forts')
-    assert p.locator('#towns button').count()==21
+    assert p.locator('#towns button').count()==41
     capture('nation')
     p.locator('#towns button').nth(1).click()
-    click('#visit')
+    click('#visitCity')
     p.wait_for_function("document.querySelector('#phase').textContent==='等待指令'")
     key('4')
     key('t')
@@ -69,7 +69,7 @@ with sync_playwright() as pw:
     key('p')
     click('#leave')
     click('#deploy')
-    assert p.locator('[data-city]').count()==20
+    assert p.locator('[data-city]').count()==40
     capture('cities')
     click('#close')
     click('#enter')
@@ -136,7 +136,7 @@ with sync_playwright() as pw:
     key('m')
     click('#campMap')
     capture('frontier')
-    assert p.locator('#places button').count()==23
+    assert p.locator('#places button').count()==29
     p.locator('#places button').first.click()
     key('4')
     p.wait_for_timeout(540)

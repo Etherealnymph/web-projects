@@ -14,7 +14,7 @@ function clear(g,x,z){
 test('All 493 cities have 1024 times the footprint, at least 59000 lots and 1000 times both rosters',()=>{
   const w=new E.Wilds();
   assert.equal((E.span/160)**2,1024);
-  assert.equal(E.forts.length,20);
+  assert.equal(E.forts.length,40);
   assert.equal(E.strongholds.length,493);
   assert.equal(new Set(E.strongholds.map(q=>q.name)).size,493);
   assert.equal(new Set(E.places.map(p=>p.cityId)).size,473);
@@ -43,6 +43,10 @@ test('All 493 cities have 1024 times the footprint, at least 59000 lots and 1000
       for(let j=0;j<14;j++)a.support(g,1.2);
       assert.equal(g.phase,'ready');
       assert.equal(clear(g,p.x,p.z),true,q.name+' '+p.name);
+      Object.assign(g.p,{x:p.x,z:p.z});g.updateHeight();
+      assert.ok(E.use(g)&&g.p.wall);
+      assert.ok(E.use(g)&&!g.p.wall);
+      assert.ok(clear(g,g.p.x,g.p.z));
       assert.equal(clear(g,p.x+(i%2?0:40),p.z+(i%2?40:0)),false);
     }
   }
@@ -80,24 +84,22 @@ function walk(g,o){
 }
 test('No interact key needed. Doors and walls match terrain in the old town, new streets and villages',()=>{
   const w=new E.Wilds();
-  let count=0;
   for(const q of E.strongholds){
     const g=w.battle(q.id);
+    let count=0;
     for(const o of g.map.houses)verifyDoor(g,o);
-    if(q.source==null){
-    for(let x=-190;x<=190;x+=20)for(let z=-190;z<0;z+=20){
+    for(let x=-290;x<=290;x+=20)for(let z=-290;z<0;z+=20){
       const o=E.lot(g.id,x,z);if(!o)continue;
       count++;
       verifyDoor(g,o);
       for(const dz of [-5,0,5])
         assert.ok(Math.abs(g.map.height(x,z+dz)-E.districtHeight(g.id,x,z))<.001);
     }
-    }
+    assert.ok(count>=300,q.name+' has insufficient test coverage in the southern district');
     let x=170;
     while(!E.lot(q.id,x,-310)&&x<420)x+=20;
     walk(g,E.lot(q.id,x,-310));
   }
-  assert.equal(count,2872);
   const g=w.battle(0);
   walk(g,g.map.houses.find(h=>h.z===32));
   for(const place of E.places)for(const o of place.houses)verifyDoor(w,o);
@@ -147,9 +149,9 @@ test('A support order can stop, resume and open one gate without starting the ci
   assert.ok(!w.battle(0).map.state.open.some(Boolean));
 });
 
-test('Three naval campaigns with two independent 100-plane rosters, sorties, refits and ship attrition',()=>{
-  const ports=E.cities.map((_,i)=>i).filter(E.coast);
-  assert.equal(ports.length,3);
+test('All port cities support sorties, refits and ship attrition on two independent 100-plane rosters',()=>{
+  const ports=E.campaigns.map((_,i)=>i).filter(E.coast);
+  assert.equal(ports.length,92);
   assert.equal(new E.Battle(0).army.fleet,null);
   for(const id of ports){
     const g=new E.Battle(id),f=g.army.fleet;

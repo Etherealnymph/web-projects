@@ -84,9 +84,8 @@
       m.position.set(x,g.map.height(x,z),z);
     };
   }
-  function house(kind){
-    const b=new I.Batch(),wall=[0xded4be,0xccb697,0x96583c,0xefe7cc][kind];
-    const roof=[0x414955,0x394d4f,0x6c3932,0x2c4145][kind],wood=0x66392b;
+  function house(kind,style){
+    const b=new I.Batch(),{wall,roof,wood,flat}=E.paintCity(style);
     houseShell(b,0,0,0,10,10,wall);
     for(let f=0;f<=kind;f++){
       const y=f*3.2;
@@ -114,8 +113,11 @@
       }
     }
     const y=(kind+1)*3.2;
-    for(const s of [-1,1])b.box(0,y+.76,s*2.79,11.9,.31,6.23,roof,s*.28);
-    b.box(0,y+1.67,0,12,.3,.35,wood);
+    if(!flat){
+      for(const s of [-1,1])b.box(0,y+.76,s*2.79,11.9,.31,6.23,roof,s*.28);
+      b.box(0,y+1.67,0,12,.3,.35,wood);
+    }
+    E.facade(b,style,0,0,0,10,10,y);
     return b.geo();
   }
   function rampart(group,q,dx,dz,local){
@@ -181,8 +183,7 @@
     return ()=>{for(const [door,i] of gates)door.visible=!local.state.open[i];};
   }
   function cities(shared){
-    const models=Array.from({length:4},(_,i)=>house(i));
-    models.forEach(m=>shared.add(m));
+    const catalog=new Map();
     const garden=new I.Batch(),lamp=new I.Batch();
     garden.box(0,.18,0,7,.36,7,0x99836a);
     garden.box(0,.4,0,6.6,.12,6.6,0x6e8341);
@@ -202,11 +203,19 @@
     return (group,q,cx,cz,map)=>{
       const dx=cx-q.x,dz=cz-q.z,sub=new T.Group();
       sub.position.y=q.y-group.position.y;group.add(sub);
+      const city=E.campaigns[q.id],arch=city.architecture;
+      if(!catalog.has(arch)){
+        const models=Array.from({length:4},(_,i)=>house(i,arch));
+        models.forEach(m=>shared.add(m));catalog.set(arch,models);
+      }
+      const models=catalog.get(arch);
+      if(!dx&&city.style==='river'&&dz>-E.span)E.riverside(sub,dz,city);
       const updates=rampart(sub,q,dx,dz,map.cityMap(q));
       if(dx!==0||dz!==0){
         const homes=[[],[],[],[]],parks=[],lanterns=[],mat=new T.Matrix4(),color=new T.Color();
         for(let x=-70;x<80;x+=20)for(let z=-70;z<80;z+=20){
           const o=E.lot(q.id,x+dx,z+dz);
+          if(city.style==='river'&&Math.abs(x+dx-40)<20)continue;
           if(o)homes[o.type].push(o);
           else if(E.edge(x+dx,z+dz)<-16&&Math.hypot(x+dx,z+dz+E.half)>56)parks.push([x,z]);
           if((x+70)%40===0&&(z+70)%40===0&&E.edge(x+dx,z+dz)<-16)lanterns.push([x-6,z-6]);

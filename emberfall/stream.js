@@ -118,10 +118,12 @@
       const {lon,lat}=E.coordinates({x:cx,z:cz});
       const dry=E.clamp((108-lon)*.15,0,1)*E.clamp((lat-34)*.27,0,1);
 
+      const desert=bin.forts.some(q=>E.campaigns[q.id].style==='desert'&&E.edge(cx-q.x,cz-q.z)<320);
       for(let k=0;k<p.count;k++){
         const x=cx+p.getX(k),z=cz+p.getZ(k),y=map.relief(x,z);
         p.setY(k,y);uv.setXY(k,x*.18,z*.18);
         color(x,z,y);
+        if(desert)tint.lerp(sand,.8);
         colors.push(tint.r,tint.g,tint.b);
       }
       geo.setAttribute('color',new T.Float32BufferAttribute(colors,3));geo.computeVertexNormals();
@@ -129,6 +131,9 @@
       for(const q of bin.towns)if(E.tileX(q.x)===i&&E.tileZ(q.z)===j)village(group,q,cx,cz);
       const town=bin.forts.find(q=>E.edge(cx-q.x,cz-q.z)<=0);
       if(town){cityBlocks(group,town,cx,cz,map);return group;}
+      const bay=bin.forts.find(q=>E.coast(q.id)&&cx===q.x&&cz===q.z+160);
+      if(bay)E.coastScene(group,bay);
+      if(desert)return group;
       const count=Math.round(112-dry*87);
       const stand=new T.InstancedMesh(tree,foliage,count);
       stand.count=0;

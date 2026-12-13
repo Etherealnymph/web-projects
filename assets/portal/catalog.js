@@ -6,7 +6,7 @@ window.PORTAL_DATA = [
     "desc": "交互式工作台：电路仿真、模拟拓扑、札记、逻辑门与微型世界。",
     "accent": "#6366f1",
     "icon": "∿",
-    "total": 5,
+    "total": 6,
     "sub_categories": [
       {
         "tag": "交互工作台",
@@ -32,8 +32,12 @@ window.PORTAL_DATA = [
       },
       {
         "tag": "芯片设计",
-        "count": 1,
+        "count": 2,
         "preview": [
+          {
+            "title": "AnalogIC · 观澜模拟集成电路",
+            "icon": "IC"
+          },
           {
             "title": "OpenCircuit EDA 3.0",
             "icon": "∿"
@@ -42,6 +46,24 @@ window.PORTAL_DATA = [
       }
     ],
     "cards": [
+      {
+        "title": "AnalogIC · 观澜模拟集成电路",
+        "icon": "IC",
+        "tag": "芯片设计",
+        "desc": "在观澜子站浏览模拟 IC 工程和 Cadence 前仿真报告，检索电路图与论文，进入 CircuitJS 做实验。",
+        "entries": [
+          {
+            "href": "https://etherealnymph.github.io/analogic/index.html",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "span": "etherealnymph.github.io/analogic",
+            "label": "访问子站 →"
+          }
+        ],
+        "search": "AnalogIC Analog IC 模拟IC 模拟集成电路 观澜子站 模拟电路 芯片设计 Cadence 前仿真 电路图 论文检索 CircuitJS",
+        "section": "workbench",
+        "sectionTitle": "芯片工作台"
+      },
       {
         "title": "硅间札记",
         "icon": "笺",
@@ -1590,12 +1612,16 @@ window.PORTAL_DATA = [
     "desc": "多人在线 IO 游戏与本地游戏集合。",
     "accent": "#8b5cf6",
     "icon": "◆",
-    "total": 14,
+    "total": 18,
     "sub_categories": [
       {
         "tag": "在线游戏",
-        "count": 4,
+        "count": 5,
         "preview": [
+          {
+            "title": "tibo.dog · 小狗生存战",
+            "icon": "爪"
+          },
           {
             "title": "MK48.io",
             "icon": "🚢"
@@ -1666,8 +1692,20 @@ window.PORTAL_DATA = [
       },
       {
         "tag": "3D 漫游",
-        "count": 2,
+        "count": 5,
         "preview": [
+          {
+            "title": "GTA Shenzhen · 深圳自由探索",
+            "icon": "深"
+          },
+          {
+            "title": "漫游计划 · 上海陆家嘴",
+            "icon": "沪"
+          },
+          {
+            "title": "魔都 City · Modu City",
+            "icon": "城"
+          },
           {
             "title": "澜港 · Virworld",
             "icon": "澜"
@@ -1680,6 +1718,78 @@ window.PORTAL_DATA = [
       }
     ],
     "cards": [
+      {
+        "title": "GTA Shenzhen · 深圳自由探索",
+        "icon": "深",
+        "tag": "3D 漫游",
+        "desc": "在深圳街头驾车，或飞到高处俯瞰城市天际线。",
+        "entries": [
+          {
+            "href": "https://gtashenzhen.com/?utmsource=threejs.cc&utm_medium=referral&utm_campaign=case_directory",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "span": "gtashenzhen.com",
+            "label": "进入城市 →"
+          }
+        ],
+        "search": "深圳 GTA Shenzhen gtashenzhen 自由探索 飞行 驾车 开放世界 threejs",
+        "section": "games",
+        "sectionTitle": "游戏分区"
+      },
+      {
+        "title": "漫游计划 · 上海陆家嘴",
+        "icon": "沪",
+        "tag": "3D 漫游",
+        "desc": "漫游按真实比例还原的陆家嘴，登上 546 米高的上海中心观光厅。",
+        "entries": [
+          {
+            "href": "https://shanghai.kunkun1023.xyz/?utm_source=threejs.cc&utm_medium=referral&utm_campaign=case_directory",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "span": "shanghai.kunkun1023.xyz",
+            "label": "进入城市 →"
+          }
+        ],
+        "search": "漫游计划 上海 陆家嘴 上海中心 云端观光厅 上海塔 shanghai kunkun1023 三维 城市 threejs",
+        "section": "games",
+        "sectionTitle": "游戏分区"
+      },
+      {
+        "title": "魔都 City · Modu City",
+        "icon": "城",
+        "tag": "3D 漫游",
+        "desc": "在上海开放世界里探索外滩、陆家嘴和南京路，体验城市生活。",
+        "entries": [
+          {
+            "href": "https://modu.city/",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "span": "modu.city",
+            "label": "进入城市 →"
+          }
+        ],
+        "search": "魔都 City 上海 外滩 陆家嘴 南京路 modu.city 上海开放世界 城市生活 送餐",
+        "section": "games",
+        "sectionTitle": "游戏分区"
+      },
+      {
+        "title": "tibo.dog · 小狗生存战",
+        "icon": "爪",
+        "tag": "在线游戏",
+        "desc": "带领小狗伙伴移动、冲刺，躲开成群的敌人，坚持 15 分钟。",
+        "entries": [
+          {
+            "href": "https://tibo.dog/",
+            "target": "_blank",
+            "rel": "noopener noreferrer",
+            "span": "tibo.dog",
+            "label": "开始游戏 →"
+          }
+        ],
+        "search": "tibo dog 小狗 狗狗 生存 幸存者 像素 冲刺 闯关 poteto",
+        "section": "games",
+        "sectionTitle": "游戏分区"
+      },
       {
         "title": "MK48.io",
         "icon": "🚢",

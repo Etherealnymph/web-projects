@@ -6,7 +6,7 @@
 
 Jet-boat racing, capture the flag, sandboxes and online games.
 
-[GitHub Pages](https://etherealnymph.github.io/web-projects/games.html) · [页面源码 / Source](../../../games.html) · **14** 个项目 / project cards
+[GitHub Pages](https://etherealnymph.github.io/web-projects/games.html) · [页面源码 / Source](../../../games.html) · **18** 个项目 / project cards
 
 [![游戏分区 · Games](../../guanlan-games.jpg)](https://etherealnymph.github.io/web-projects/games.html)
 
@@ -17,3 +17,7 @@ Practice jumps in Tide Rush’s free ride, or place formations before starting t
 从[本地启动指南](../../../local-services.html)进入澜港和画卷之门。迷你世界也可直接跳转到洛神世界。
 
 See [local setup](../../../local-services.html) for Virworld and its painting gallery. Mini World includes a direct link to Luoshen.
+
+## 在线体验 · Online games
+
+[GTA Shenzhen · 深圳自由探索](https://gtashenzhen.com/?utmsource=threejs.cc&utm_medium=referral&utm_campaign=case_directory) · [漫游计划 · 上海陆家嘴](https://shanghai.kunkun1023.xyz/?utm_source=threejs.cc&utm_medium=referral&utm_campaign=case_directory) · [魔都 City · Modu City](https://modu.city/) · [tibo.dog · 小狗生存战](https://tibo.dog/)

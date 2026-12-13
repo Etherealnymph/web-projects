@@ -65,7 +65,8 @@
       army.members(p,272,(c,j,x,z)=>{
         const d=(p.x-x)**2+(p.z-z)**2;
         if(d<.46||d>270**2||c.detached&&Math.hypot(x-c.x,z-c.z)<2.45)return;
-        if(E.edge(x,z)<-16&&abs(x)<80&&abs(z)<80&&g.map.houses.some(h=>abs(x-h.x)<h.w/2&&abs(z-h.z)<h.d/2))return;
+        if(!c.onWall&&g.bases.some(b=>abs(x-b.x)<22&&abs(z-b.z)<17))return;
+        if(!c.onWall&&abs(x)<80&&abs(z)<80&&g.map.houses.some(h=>abs(x-h.x)<h.w/2&&abs(z-h.z)<h.d/2))return;
         const dir=c.gate*PI/2+(c.side>0?0:PI);
         const walk=!c.onWall&&!c.detached&&(Math.abs(c.toX-c.fromX)+Math.abs(c.toZ-c.fromZ)>.03);
         const stride=walk?sin(t*8+j):0,y=c.onWall?9.75:g.map.height(x,z);
@@ -77,7 +78,7 @@
         if(j===0&&!c.onWall&&!c.detached&&vehicleCount<16&&c.kind!==0){
           let v=vehicles[vehicleCount];
           if(!v){v=I.model(I.units[[3,2,1,4,3,5][c.kind]],c.side);root.add(v);vehicles.push(v);}
-          v.visible=true;v.position.set(x+3,y,z-4);v.rotation.y=dir;v.scale.setScalar(.8);vehicleCount++;
+          v.visible=true;v.position.set(x+3,g.map.height(x+3,z-4),z-4);v.rotation.y=dir;v.scale.setScalar(.8);vehicleCount++;
         }
       });
       for(let i=vehicleCount;i<vehicles.length;i++)vehicles[i].visible=false;

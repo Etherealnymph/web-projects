@@ -9,12 +9,15 @@
     [-337,-143],[-147,-150],[23,-138],[159,-142],[-318,12],[-177,37],[48,44],[326,45],
     [-287,183],[-155,221],[125,215],[305,207]].map(([x,z])=>({x,z}));
   const bases=[{name:'陆军营地',x:-90,z:70,mode:1},{name:'海军港口',x:224,z:245,mode:4},
-    {name:'空军机场',x:209,z:10,mode:3}];
+    {name:'空军机场',x:209,z:10,mode:3},
+    {name:'陆军营地 · 西',x:-249,z:43,mode:1},{name:'陆军营地 · 东',x:109,z:144,mode:1},
+    {name:'海军港口 · 西',x:-134,z:239,mode:4},{name:'海军港口 · 中',x:90,z:238,mode:4},
+    {name:'空军机场 · 西',x:-276,z:120,mode:3},{name:'空军机场 · 南',x:228,z:133,mode:3}];
   const center={x:0,z:0};
   const roads=[...[0,1,2,14].map(i=>[center,gates[i]]),[center,bases[0]],
     ...[[0,1],[3,0],[0,8],[0,4],[4,5],[5,6],[6,7],[7,1],[1,11],[5,10],[4,9],[8,9],[10,11],
        [12,13],[12,16],[16,17],[17,2],[2,18],[18,19],[15,19],[14,18]].map(([a,b])=>[gates[a],gates[b]]),
-    ...[[13,0],[17,0],[18,1],[19,1],[15,2],[14,2]].map(([i,b])=>[gates[i],bases[b]])];
+    ...[[13,0],[17,0],[18,1],[19,1],[15,2],[14,2],[12,3],[18,4],[17,5],[18,6],[16,7],[19,8]].map(([i,b])=>[gates[i],bases[b]])];
   const river=x=>-83+21*sin(x*.022)+9*sin(x*.049);
   const mountains=[[-346,-75,79,69],[-114,-243,108,82],[99,-245,93,57],[340,-165,74,46],
     [-210,74,86,66],[160,61,78,67],[295,165,100,82],[-110,197,41,38],[-269,232,104,76],[80,307,79,65]];
@@ -75,8 +78,7 @@
     });
     const height=(x,z)=>{
       let h=relief(x,z);
-      const port=bases[1];
-      if(abs(x-port.x)<3.5&&z>=port.z+3.5&&z<port.z+42.5)h=max(h,2);
+      for(const port of bases)if(port.mode===4&&abs(x-port.x)<3.5&&z>=port.z+3.5&&z<port.z+42.5)h=max(h,2);
       for(const q of crossings) {
         const dx=x-q.x,dz=z-q.z;
         const cross=abs(dx*cos(q.angle)-dz*sin(q.angle)),along=abs(dx*sin(q.angle)+dz*cos(q.angle));
@@ -90,6 +92,7 @@
   class Wilds extends E.Battle {
     constructor(){
       super(0);this.army=null;this.field=true;this.phase='roam';this.map=wildMap();
+      this.star=null;this.bases=bases.map(E.equip);
       this.units=[];this.count=0;this.hour=14.5;
       this.walkers=[];this.crowds=new Map();this.outposts=new Map();this.scan=0;
       Object.assign(this.p,{x:0,z:17,pitch:-.04,yaw:-.74});this.updateHeight();
@@ -142,20 +145,17 @@
       }else{
         if(E.extent(g.origin,{x:g.p.x+g.origin.x,z:g.p.z+g.origin.z})<108)return g;
         if(g.phase==='active')this.pending=g;
-        else if(g.army.artillery.some(b=>b.active||b.rounds)||g.army.fleet?.engaged)this.stationed.set(g.origin,g);
+        else if(g.star.casts||g.army.artillery.some(b=>b.active||b.rounds)||g.army.fleet?.engaged)this.stationed.set(g.origin,g);
         dest=this;
       }
       const a=g.origin||E.hub,b=dest.origin||E.hub;
       Object.assign(dest.p,g.p,{x:g.p.x+a.x-b.x,z:g.p.z+a.z-b.z});
       dest.weather=g.weather;dest.hour=g.hour;dest.budget=g.budget;dest.updateHeight();
-      if(dest===this)this.regroup();
+      if(dest===this)this.regroup();else dest.followSquad(0);
       return dest;
     }
     regroup(){
-      for(const u of this.units)if(u.side>0){
-        u.x=this.p.x+sin(u.id*2.4)*4;u.z=this.p.z+5;
-        u.y=this.map.height(u.x,u.z)+(u.k===3?11:1.06);
-      }
+      this.followSquad(0);
       this.populate();
     }
     visit(q){
@@ -174,7 +174,7 @@
     }
     populate(){
       const p=this.p,bin=E.around(p.x,p.z);
-      const villages=[...bin.towns,...gates,...bases,E.hub].filter(q=>E.distance(q,p)<112)
+      const villages=[...bin.towns,...gates,E.hub].filter(q=>E.distance(q,p)<112)
         .sort((a,b)=>E.distance(a,p)-E.distance(b,p)).slice(0,4);
       this.local=villages.find(q=>E.distance(q,p)<42);
       for(const q of this.crowds.keys())if(!villages.includes(q))this.crowds.delete(q);
@@ -225,18 +225,13 @@
     }
     choose(i){this.id=i;this.city=E.campaigns[i];this.goal=gates[i]||E.strongholds[i];}
     get near(){return gates.findIndex(q=>E.distance(q,this.p)<29);}
-    get base(){return bases.find(q=>E.distance(q,this.p)<32);}
+    get base(){return E.atBase(this);}
     supply(){
       const base=this.base;
       if(!base||this.p.respawn)return;
-      if(!this.changeMode(base.mode))return;
-      this.p.hp=100;this.p.energy=100;this.budget=max(150,this.budget);
+      E.provision(this,base,'supply');
+      if(!E.provision(this,base,'vehicle',base.mode))return;
       this.emit('notice',{text:base.name+' · 补给完成'});
-    }
-    ally(k) {
-      if(!this.field)return super.ally(k);
-      const x=this.p.x+sin(this.count*4)*3,z=this.p.z+4;
-      return this.spawn(k,1,x,z);
     }
     engage(u,dt){
       const friendly=u.side>0,home=friendly?this.p:u.home||camps[u.camp],spec=E.classes[u.k];
@@ -253,13 +248,17 @@
         if(this.rng()<.8)this.hurt(enemy,spec.hit*(friendly?1:.6));
       }
       if(u.k===2&&E.distance(u,this.p)<14&&this.p.hp)this.p.hp=min(100,this.p.hp+3*dt);
-      const turn=u.id*2.4+(friendly?0:this.time*.235),radius=friendly?5:14;
+      if(friendly){
+        if(enemy)u.angle=Math.atan2(u.x-enemy.x,u.z-enemy.z);
+        return;
+      }
+      const turn=u.id*2.4+this.time*.235,radius=14;
       const goal=enemy&&range>14?enemy:{x:home.x+sin(turn)*radius,z:home.z+cos(turn)*radius*.69};
       const d=E.distance(u,goal),face=enemy||goal;
       u.angle=Math.atan2(u.x-face.x,u.z-face.z);
-      u.walk=d>.3&&(!friendly||!enemy||range>14);
+      u.walk=d>.3;
       if(u.walk) {
-        const f=min(1,(friendly?max(7,hypot(this.p.vx,this.p.vz)+1):3)*dt/d);
+        const f=min(1,3*dt/d);
         const x=u.x+(goal.x-u.x)*f,z=u.z+(goal.z-u.z)*f,y=this.map.height(x,z);
         if(u.k===3||this.map.clear(x,z,y,y+1.9,.25)){
           u.stride=(u.stride||0)+d*f;u.x=x;u.z=z;
@@ -269,7 +268,7 @@
     }
     step(dt,input={}){
       for(const g of this.stationed.values()){
-        g.army.support(g,dt);g.army.fleet?.tick(dt);
+        E.starTick(g,dt);g.army.support(g,dt);g.army.fleet?.tick(dt);
         g.events.length=0;
       }
       if(this.pending&&this.pending.phase==='active'){
@@ -288,6 +287,7 @@
       }
       if((this.scan-=dt)<=0){this.scan=.38;this.populate();}
       for(const u of this.walkers)E.follow(u,this.map,dt,u.pace);
+      this.followSquad(dt);
       for(const u of this.units)if(u.hp)this.engage(u,dt);
       this.impacts(dt);this.units=this.units.filter(u=>u.hp>0);
       this.cool-=dt;

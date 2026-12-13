@@ -35,8 +35,8 @@ test('Low energy gives feedback without starting combat or issuing an order',()=
 });
 
 test('One explicit order per city. Quick reports match the simulation, including support.',()=>{
-  assert.equal(E.cities.length,20);
-  assert.equal(new Set(E.cities.map(c=>c.landmark)).size,20);
+  assert.equal(E.cities.length,40);
+  assert.equal(new Set(E.cities.map(c=>c.landmark)).size,40);
   E.cities.forEach((c,i)=>{
     const a=new E.Battle(i),b=new E.Battle(i);
     // Both runs start after the same amount of pre-order patrol time.
@@ -89,10 +89,10 @@ test('Posture, sprint, energy scope and cockpit transitions',()=>{
   assert.equal(p.energy,75);assert.ok(g.events.some(e=>e.scope));
 });
 
-test('All roads are passable, with two dry river crossings and 23 reachable destinations',()=>{
+test('All roads are passable, with two dry river crossings and 29 reachable destinations',()=>{
   const g=new E.Wilds(),{map}=g;
   const sites=[...map.gates,...map.bases];
-  assert.equal(sites.length,23);assert.equal(map.crossings.length,2);
+  assert.equal(sites.length,29);assert.equal(map.crossings.length,2);
   const connected=new Set([map.gates[0]]);
   for(let i=0;i<sites.length;i++)for(const [a,b] of map.roads){
     if(connected.has(a)||connected.has(b)){connected.add(a);connected.add(b);}
@@ -111,7 +111,7 @@ test('All roads are passable, with two dry river crossings and 23 reachable dest
     assert.equal(map.height(q.x,q.z),4.5);
   }
   for(const q of map.bases){
-    Object.assign(g.p,{x:q.x,z:q.z,hp:12});g.supply();
+    Object.assign(g.p,{x:q.x,z:q.z,hp:12,lift:0});g.supply();
     assert.equal(g.p.mode,q.mode);assert.equal(g.p.hp,100);
   }
 });
@@ -121,11 +121,18 @@ test('Outdoor encounters, time and weather run without starting a city mission',
     const g=new E.Wilds();g.changeMode(mode);
     g.p.yaw=Math.atan2(-260,182+17);
     let weather=false;
+    const participants=new Set();
     for(let i=0;i<1900&&g.near<0;i++){
       g.step(dt,{forward:1});
       if(g.weather)weather=true;
+      for(const e of g.events)if(e.type==='beam')participants.add(e.side);
+      g.events.length=0;
     }
-    assert.equal(g.near,0);assert.ok(g.stats.taken>0);
+    assert.equal(g.near,0);
+    // A vehicle can leave an encounter before it ends. The escort stays
+    // with the player instead of running after the patrol.
+    assert.deepEqual(participants,new Set([-1,1]));
+    if(mode===0)assert.ok(g.stats.taken>0);
     assert.ok(weather);assert.notEqual(g.hour,14.5);
     assert.equal(g.resolve(),false);assert.equal(g.phase,'roam');
   }
@@ -177,11 +184,13 @@ test('City transitions keep vehicle and velocity, preserve global position and n
     assert.ok(b.p.z>108);
     assert.equal(w.cross(b),w);
     assert.equal(w.p.mode,3);assert.equal(w.p.vz,b.p.vz);
+    assert.ok(w.units.filter(u=>u.side>0).every(u=>u.z<w.p.z));
     assert.equal(w.p.z,q.z+b.p.z);assert.ok(Math.abs(w.p.y-q.y-b.p.y)<1e-6);
     for(let i=0;i<(coastal?110:62);i++)w.step(dt,{forward:1});
     const back=w.cross(w);
     assert.equal(back.id,q.id);assert.equal(back.phase,'ready');assert.equal(back.p.mode,3);
     assert.equal(back.p.vz,w.p.vz);
+    assert.ok(back.units.filter(u=>u.side>0).every(u=>u.z>back.p.z));
     assert.ok(Math.abs(back.p.z+q.z-w.p.z)<1e-6);
     assert.ok(Math.abs(back.p.y+q.y-w.p.y)<1e-6);
   }

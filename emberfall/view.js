@@ -159,7 +159,7 @@
       const scene=this.scene=new T.Scene();this.game=game;
       this.roomLight=new T.PointLight(0xffd6a3,1.55,8);scene.add(this.roomLight);
       this.t=0;this.kick=0;this.hit=0;this.shake=0;this.lastShade=-50;this.step=0;this.wet=0;
-      this.interiors=E.interiors(scene);
+      this.interiors=E.interiors(scene);this.depots=E.depotView(scene);
       this.armies=E.formations(scene);this.env=E.stream(scene,game.world||game);this.actors=new Map();
       this.camera.far=640;this.mapCache=null;
       this.jet=I.model(I.units[8],1);this.jet.scale.setScalar(.9);scene.add(this.jet);
@@ -213,7 +213,7 @@
     actorsStep() {
       const g=this.game,t=this.t;
       const shadow=new T.Matrix4();this.feet.count=0;
-      const present=new Set([...g.units,...g.walkers,...(g.locals||[])]);
+      const present=new Set([...g.units,...g.walkers,...(g.locals||[]),...(g.staff||[])]);
       for(const [unit,m] of this.actors)if(!present.has(unit)){this.scene.remove(m);this.actors.delete(unit);}
       for(const u of present) {
         if(E.distance(u,g.p)>93){const old=this.actors.get(u);if(old)old.visible=false;continue;}
@@ -267,6 +267,22 @@
         }
         this.sprite(x,y+1,z,7+sin(t*13+x),0xff7221,.94,true);
         for(let j=0;j<4;j++)this.sprite(x+sin(j*20),y+1+sin(t*7+j)*.76,z+.5,2+sin(t*8+j),0xffb22e,1,true);
+      }
+      const star=g.star?.effect;
+      if(star){
+        const f=1-star.left/1.65;
+        for(let j=0;j<3;j++){
+          const pos=v=>{
+            const a=j*PI*2/3+v*6.28,r=(1-v)*3.4;
+            return {x:star.x+cos(a)*r,y:3+(1-v)*35,z:star.z+sin(a)*r};
+          };
+          const head=pos(f);
+          this.sprite(head.x,head.y,head.z,5.5,0x60fffa,1,true);
+          for(let n=0;n<9;n++){
+            const u=Math.max(0,f-n*.022);
+            this.line(pos(u),pos(Math.max(0,u-.022)),0x7fffff,.16*(1-n/10));
+          }
+        }
       }
       for(const a of g.shots) {
         function at(f) {
@@ -449,6 +465,7 @@
           m.fillStyle=c.side===1?'#62caff':'#ff6241';m.fillRect(c.x-3,c.z-3,6,6);
         }
         m.fillStyle='#416344';
+        for(const q of g.bases){m.fillStyle='#62dafa';m.fillRect(q.x-7,q.z-7,14,14);}
         for(const tree of g.map.trees)m.fillRect(tree.x-1.5,tree.z-1.5,3,3);
         m.strokeStyle='#aa926a';m.lineWidth=10;m.beginPath();
         for(let z=-45;z<=115;z+=3)m.lineTo(g.map.road(z),z);
@@ -486,7 +503,7 @@
       c.rotation.set(p.pitch+sin(this.t*94)*this.shake*.056,-p.yaw,E.isAir(p.mode)?E.clamp((p.vx*cos(p.yaw)+p.vz*sin(p.yaw))*.009,-.17,.17):0,'YXZ');
       const fov=zoom?360/PI*Math.atan(Math.tan(67*PI/360)/zoom):p.sprinting?76:67;
       c.fov+=(fov-c.fov)*min(1,dt*18);c.updateProjectionMatrix();c.updateMatrixWorld();
-      this.interiors(g);
+      this.interiors(g);this.depots(g);
       this.roomLight.intensity=g.room?2.15:0;
       if(g.room)this.roomLight.position.set(p.x,p.y+.41,p.z);
       const damp=g.weather===0?0:g.weather===1?.91:.73;

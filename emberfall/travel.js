@@ -119,38 +119,54 @@
     }
     return q;
   }
-  const forts=[[98.8,41.5],[120,30.5],[94,32],[102,31],[89,31],[101,39],[96,37],[119,44],[126,48],[114,29],
-    [116,31],[108,34],[110,30],[106,30],[101,23],[83,40],[94,29],[111,21],[118,25],[121,32]].map(([lon,lat],id)=>buildCity(project(lon,lat),id));
-
-  // Each place has a second, fictional destination with its own random seed,
-  // force roster, walls and completion record. Port scenery follows the game DEM.
-  const initials='霁绮鸣星凌晓枫碧千明澄流玉宁岚落照新望长苍云暮月青锦远烟';
-  const endings='竹霞岫沙川柳霜泉光澜峦雨原岩庭台渚林松津溪影岭';
-  const names=new Set(E.cities.map(c=>c.name));
-  const shore=new Set('沧州市 滨州市 日照市 漳州市 汕头市 汕尾市 深圳市 珠海市 湛江市 阳江市 防城港市'.split(' '));
-  function port(p){
-    if(shore.has(p.name))return true;
-    if(p.lon<106)return false;
-    for(const r of [0,.17,.35])for(let i=0;i<16;i++){
-      const x=p.x+r*480*scale*cos(i*Math.PI/8),z=p.z+r*560*scale*sin(i*Math.PI/8);
-      if(elevation(x,z)<0)return true;
+  const forts=E.cities.map((c,id)=>{
+    const p=places.find(q=>q.name===c.name);
+    if(!p&&!Number.isFinite(c.lon))throw Error('地名缺少坐标 '+c.name);
+    if(p){p.cityId=id;c.source=p.id;}
+    return buildCity(p?{x:p.x,z:p.z-(E.coast(id)?1360:560)}:project(c.lon,c.lat),id);
+  });
+  // Do not infer seaports from inland lakes on the coarse elevation grid.
+  const shore=new Set(('滨海新区 唐山市 秦皇岛市 沧州市 丹东市 锦州市 营口市 盘锦市 葫芦岛市 '+
+    '浦东新区 金山区 奉贤区 崇明区 南通市 连云港市 盐城市 宁波市 温州市 嘉兴市 舟山市 台州市 '+
+    '福州市 莆田市 泉州市 漳州市 宁德市 东营市 烟台市 潍坊市 威海市 日照市 滨州市 '+
+    '广州市 珠海市 汕头市 江门市 湛江市 茂名市 惠州市 汕尾市 阳江市 东莞市 中山市 潮州市 揭阳市 '+
+    '北海市 防城港市 钦州市 三沙市 儋州市 琼海市 文昌市 万宁市 东方市 澄迈县 临高县 昌江黎族自治县 陵水黎族自治县 乐东黎族自治县 '+
+    '新北市 台中市 台南市 桃园市 基隆市 新竹市 宜兰县 屏东县 花莲县 台东县 苗栗县 彰化县 云林县 澎湖县 '+
+    '香港 九龙城 新界 澳门 氹仔岛 路环岛').split(' '));
+  const port=p=>shore.has(p.name);
+  function regional(p){
+    const r=p.region,n=p.name;
+    if(/北京市|天津市|上海市|重庆市/.test(r))return {北京市:3,天津市:18,上海市:19,重庆市:11}[r];
+    if(/香港|澳门/.test(r))return r.includes('香港')?32:35;
+    if(port(p)){
+      if(/海南/.test(r))return 17;
+      if(/福建/.test(r))return 37;
+      if(/台湾/.test(r))return 39;
+      if(/山东/.test(r))return 30;
+      return p.lat>36?31:/广东|广西/.test(r)?32:34;
     }
-    return false;
+    if(/西藏|青海/.test(r)||/甘孜|阿坝|迪庆/.test(n))return 4;
+    if(/新疆/.test(r))return /喀什|阿克苏|和田|克孜勒苏/.test(n)?15:/阿勒泰|伊犁/.test(n)?6:23;
+    if(/酒泉|嘉峪关|张掖|武威|阿拉善|石嘴山|银川|乌海|金昌/.test(n))return 5;
+    if(/黑龙江|吉林/.test(r))return 2;
+    if(/黄石|鄂州|宜昌|荆州|黄冈|安庆|九江|芜湖|马鞍山|铜陵|镇江|南通|岳阳|长沙|南昌|柳州|梧州|宜宾|泸州|乐山|南充|绵阳/.test(n))return 28;
+    if(/江苏|浙江|安徽|江西/.test(r)&&p.lat<32.7)return 1;
+    if(/四川|贵州|云南/.test(r))return 12;
+    if(/福建|台湾/.test(r))return 38;
+    if(/广东|海南|广西/.test(r))return 35;
+    if(/内蒙古|山西|陕西|山东|河北|河南|甘肃|宁夏/.test(r))return 7;
+    return p.lat>39?2:12;
   }
   for(const p of places){
-    const id=E.campaigns.length,seed=Math.imul(id+415,72493)>>>0;
-    const options=port(p)?[17,18,19]:p.lat>43?[2,6,8,16]:p.y>54?[4,11,13]:
-      p.lon<105?[0,5,12,15]:p.lat<31?[1,3,9,10,14]:[0,3,7,9,12,15];
-    const template=options[seed%options.length],base=E.cities[template];
-    let name,n=(p.id*151)%(initials.length*endings.length);
-    do{
-      const start=initials[n%initials.length],end=endings[floor(n/initials.length)%endings.length];
-      name=start+end+(base.style==='coast'?'港':'城');n++;
-    }while(names.has(name)||name[0]===name[1]);
-    names.add(name);
-    E.campaigns.push({...base,name,seed,template,source:p.id,level:(id*7+1)%3,
-      goal:(id%2?1:-1)*(6+seed%11),gate:seed%10-5});
-    p.cityId=id;
+    if(p.cityId!=null){E.legacyIds[p.id]=p.cityId;continue;}
+    const id=E.campaigns.length,legacy=p.id+20,seed=Math.imul(legacy+415,72493)>>>0;
+    const template=regional(p),base=E.cities[template];
+    const style=port(p)?base.style==='strait'?'strait':'coast':['strait','coast'].includes(base.style)?(p.region==='上海市'?'river':'forest'):base.style;
+    const name=/北京市|上海市|重庆市|天津市/.test(p.region)?p.region+' · '+p.name:p.name;
+    const land=({desert:'荒漠与绿洲',coast:'滨海港湾',strait:'海峡岸线',river:'江岸街区',water:'水乡街巷',snow:'北国街区',gold:'北方街巷',high:'高原街区',forest:'城市街区'})[style];
+    E.campaigns.push({...base,name,style,land,seed,template,source:p.id,level:(legacy*7+1)%3,
+      landmark:'街区景观',goal:(legacy%2?1:-1)*(6+seed%11),gate:seed%10-5});
+    E.legacyIds[p.id]=p.cityId=id;
     buildCity({x:p.x,z:p.z-(E.coast(id)?1360:560)},id);
   }
   const hub={name:'远征营地',x:0,z:0};
@@ -240,12 +256,48 @@
         if(E.coast(q.id)&&dz>70){
           const water=smooth((dz-70)/35)*smooth((1720-abs(dx))/580)*smooth((1050-dz)/165);
           h=mix(h,-5,water);
+          const c=E.campaigns[q.id];
+          if(c.style==='strait'){
+            const bank=abs(dx)-372-c.variant*12-48*sin(.014*dz+c.variant);
+            const ridge=64+15*sin(dx*.043+dz*.014)+12*cos(dz*.061);
+            h+=smooth((bank+18)/65)*ridge*water*smooth((dz-90)/82);
+          }else if(q.id>=30&&q.id<35){
+            const r=hypot(abs(dx)-490,dz-250-c.variant*76);
+            h+=smooth((124-r)/106)*(22+sin(dx*.11)*4)*water;
+          }
+        }
+        if(dz>12&&dz<83&&abs(abs(dx)-160)<72){
+          const dist=max(abs(abs(dx)-160)-54,abs(dz-44)-16);
+          h=mix(h,q.y,smooth((7-dist)/7));
+        }
+        // Cut a continuous basin under the pier, including the tile seam.
+        if(E.coast(q.id)&&abs(dx-320)<38&&dz>36&&dz<118){
+          const basin=mix(2,-5,smooth((dz-76)/8));
+          const blend=smooth((38-abs(dx-320))/13)*smooth((dz-36)/8)*smooth((118-dz)/10);
+          h=mix(h,basin,blend);
         }
       }
       return h;
     }
     function height(x,z){
       if(abs(x)<=374&&abs(z)<=294)return core.height(x,z);
+      for(const q of around(x,z).forts){
+        const a=x-q.x,b=z-q.z;
+        if(E.coast(q.id)){
+          if(abs(a-320)<3.5&&b>60&&b<112)return 2;
+          if(abs(abs(a)-64)<=18&&b>=133.5&&b<=258.5)return 2.5;
+        }
+        const c=E.campaigns[q.id],profile=c.template??q.id;
+        if((profile===1||profile===10)&&abs(b-15)<13){
+          const dx=abs(a-(q.id%2?13:-13));
+          if(dx<6&&abs(b-11)<=1.95)return q.y+2.575-.033*(dx/.71)**2;
+          if(dx<4.2)return max(q.y-2.3,relief(x,z));
+        }
+        if(c.style==='river'&&b<74&&abs(a-40)<24&&b>-E.span+20){
+          if(E.deck(a,b))return q.y+.25;
+          return max(q.y-2.3,relief(x,z));
+        }
+      }
       return max(-.45,relief(x,z));
     }
     function clear(x,z,lo,hi,r){

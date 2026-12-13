@@ -23,6 +23,11 @@
     for(let i=0;i<=32;i+=4){
       box(104+i*21.6,68,2.5,692,'#aa9a74');box(104,68+i*21.6,692,2.5,'#aa9a74');
     }
+    if(g.city.style==='river'){
+      box(451,72,9,686,'#45abc5');
+      for(let j=0;j<32;j++)box(449,74+j*21.6,13,3,'#d4ccb8');
+    }
+    if(g.city.style==='desert')box(106,70,688,687,'#efae5440');
     ctx.strokeStyle='#d7c398';ctx.lineWidth=7;ctx.strokeRect(105,69,691,691);
     for(const c of army.companies)if(c.n){
       dot(x(c.x)+(c.id%3-1)*1.6,z(c.z),1+Math.sqrt(c.n)*.27,colors[c.side>0?0:1]);
@@ -36,9 +41,9 @@
     for(let i=0;i<4;i++){
       const v=army.fronts[i],a=x(v.x),b=z(v.z),open=g.map.state.open[i];
       const det=army.artillery[i];
-      if(det.active){
+      if(det.active||g.star.effect?.i===i){
         const bright=det.wait>.87;
-        ctx.strokeStyle=bright?'#fffacc':'#ffbf56';
+        ctx.strokeStyle=g.star.effect?.i===i?'#7cffff':bright?'#fffacc':'#ffbf56';
         ctx.lineWidth=bright?5:2;
         ctx.beginPath();ctx.arc(a,b,bright?21:17,0,PI*2);ctx.stroke();
       }
@@ -61,18 +66,19 @@
     ctx.fillStyle=colors[1];ctx.fillText('● 守军',254,873);
     ctx.fillStyle=colors[2];ctx.fillText('◎ 炮兵支援',368,873);
   }
-  function commandPanel(panel,g,done){
-    const a=g.army,f=a.fleet;
+  function commandPanel(panel,g,done,depots){
+    const a=g.army,f=a.fleet,sight=E.scenic[g.city.style];
     let selected=null;
     panel.innerHTML='<div class="warGrid"><div class="warMap"><canvas width="900" height="900" id="warChart" aria-label="全城四门和各部队实时位置"></canvas></div>'+
       '<div class="warOrders"><div class="warNumbers"><div>我方兵力<b id="blueCount"></b></div><div>守军兵力<b id="redCount"></b></div><div>城池面积<b>26.21 km²</b></div></div>'+
-      '<div id="opStage"></div><h3>合成旅指挥</h3><div class="commandRow"><select id="groupOrder" aria-label="选择合成旅"><option value="-1">全部 6 个旅</option>'+
+      '<div id="opStage"></div><div class="cityPoints"><button id="goDepot">基地整备 · H</button>'+
+      (sight?'<button id="lookout">'+sight[3]+'</button>':'')+'</div><h3>合成旅指挥</h3><div class="commandRow"><select id="groupOrder" aria-label="选择合成旅"><option value="-1">全部 6 个旅</option>'+
       a.brigades.map((b,i)=>'<option value="'+i+'">'+b.name+' · '+E.gates[b.gate].name+'</option>').join('')+'</select>'+
       '<button id="advance">前进</button><button class="primary" id="break">突破</button><button id="wait">待命</button></div>'+
       '<div id="rosterState"></div><p>前进或突破会下达本城指令。破门后，部队会继续向中心广场推进。战况实时更新。</p>'+
       '<h3>炮兵支援</h3><div class="commandRow"><select id="wallChoice" aria-label="选择城墙">'+
       a.fronts.map((v,i)=>'<option value="'+i+'">'+v.name+'城墙</option>').join('')+'</select>'+
-      '<button id="deployArtillery" class="primary">部署炮兵</button></div><div id="artState" aria-live="polite"></div>'+
+      '<button id="deployArtillery" class="primary">部署炮兵</button><button id="castStar">星陨导弹</button></div><div id="artState" aria-live="polite"></div>'+
       (f?'<h3>海上编队</h3><div id="seaState"></div>'+f.carriers.map((c,i)=>
         '<div class="fleetRow"><div><b>'+c.name+' · 100 架</b><small id="planes'+i+'"></small></div><button data-board="'+i+'">登舰</button><button data-launch="'+i+'">全机出动</button></div>').join('')+
         '<button id="sail">舰队出击</button>':'')+
@@ -91,9 +97,11 @@
       $('finishOrder').hidden=g.phase!=='active';
       $('rosterState').textContent=a.brigades.map((b,i)=>(i+1)+' 旅 '+b.order).join('　');
       const i=+$('wallChoice').value,battery=a.artillery[i],front=a.fronts[i],open=g.map.state.open[i];
+      $('castStar').textContent=g.star.effect?'星陨在途':g.star.cool>0?'充能 '+Math.ceil(g.star.cool)+'s':'星陨导弹 ×'+g.star.charges;
+      $('castStar').disabled=open||g.star.cool>0||!g.star.charges;
       $('deployArtillery').disabled=open||!battery.unit.n;
       $('deployArtillery').textContent=open?'城门已破':battery.active?'停止轰炸':'部署炮兵';
-      $('artState').textContent=front.name+' · '+(open?'已突破':battery.active?'炮兵轰炸中 '+Math.floor(front.progress)+'%':battery.unit.n?'炮兵待命':'已损失')+
+      $('artState').textContent=front.name+' · '+(open?'已突破':battery.active?'炮兵轰炸中 '+Math.floor(front.progress)+'%':battery.unit.n?'炮兵待命 · 突破 '+Math.floor(front.progress)+'%':'已损失')+
         '　累计 '+battery.rounds+' 轮　支援中 '+a.artillery.filter(b=>b.active).length+'/4';
       if(f){
         $('seaState').textContent=(f.won?'海域已控制':f.engaged?'海上交战中':'舰队待命')+'　护航舰 '+f.ships.filter(s=>s.hp&&s.side>0).length+' · 对方 '+f.ships.filter(s=>s.hp&&s.side<0).length;
@@ -114,6 +122,8 @@
       const i=+$('wallChoice').value;
       a.deploy(g,i,!a.artillery[i].active);update();
     };
+    $('goDepot').onclick=depots;
+    $('castStar').onclick=()=>{E.starCast(g,+$('wallChoice').value);update();};
     $('finishOrder').onclick=()=>{done();g.resolve();};
     const jump=(x,z,yaw=0,ship=-1)=>{
       const p=g.p;
@@ -122,7 +132,10 @@
       if(p.respawn)return;
       if(ship>=0){g.ship=ship;p.mode=10;}
       Object.assign(p,{x,z,yaw,pitch:p.mode===10?-.16:E.isAir(p.mode)?-.28:0,vx:0,vz:0,vy:0,lift:E.isAir(p.mode)?E.modes[p.mode].height:0});
-      g.updateHeight();done();
+      g.updateHeight();g.followSquad(0);done();
+    };
+    if(sight)$('lookout').onclick=()=>{
+      jump(sight[0],sight[1],sight[2]);g.p.pitch=sight[4];
     };
     if(f){
       $('sail').onclick=()=>{f.engaged=true;update();};
@@ -145,7 +158,7 @@
     };
     let street=170;
     while(!E.lot(g.id,street,-310)&&street<420)street+=20;
-    const posts=[[0,34,0],[2594,-2560,-PI/2],[0,-5154,PI],[-2594,-2560,PI/2],[street,-300,0],[0,-2510,0],[0,74,PI]];
+    const posts=[[0,34,0],[2594,-2560,-PI/2],[0,-5154,PI],[-2594,-2560,PI/2],[street,-300,0],[0,-2510,0],[53,155,PI+.4]];
     for(const b of panel.querySelectorAll('[data-post]'))b.onclick=()=>{
       const [x,z,yaw]=posts[+b.dataset.post];pick(x,z,b.textContent);
       if(!$('relocate').disabled)jump(x,z,yaw);

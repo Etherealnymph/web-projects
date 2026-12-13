@@ -5,47 +5,69 @@
   const clamp=(v,a,b)=>max(a,min(v,b));
   const random=s=>()=>((s=(Math.imul(s,1664525)+1013904223)>>>0)/4294967296);
   const distance=(a,b)=>hypot(a.x-b.x,a.z-b.z);
+  // Style controls terrain, architecture controls the buildings. Profiles are
+  // visual interpretations at game scale. No real facilities are modelled.
   const cities=[
-    {name:'云阙关',land:'暮色山岭',hour:16.8,weather:0,seed:71,goal:0,gate:0,boss:'镇关楼'},
-    {name:'烟水城',land:'江南水乡',hour:8.4,weather:1,seed:225,goal:-14,gate:6,boss:'望潮台'},
-    {name:'寒玉堡',land:'雪峰高地',hour:12.2,weather:2,seed:496,goal:17,gate:-5,boss:'凌霜阁'}
-  ];
-  // City styles define the roof palette, the skyline and the street plan.
-  const additions=[
-    ['苍松隘','西麓松林',6.6,3,'松风台','forest'],
-    ['望星城','高原星夜',21,0,'观星楼','high'],
-    ['赤岩关','丹霞石岭',16,0,'赤霞殿','red'],
-    ['玉川城','雪岭溪谷',9,2,'飞雪台','snow'],
-    ['雁回镇','金秋林海',15,0,'雁回塔','gold'],
-    ['霜林寨','林间雪寨',7,2,'雪松楼','snow'],
-    ['青瓷渡','河湾水镇',9,1,'临江楼','water'],
-    ['白鹭洲','雾中河滩',5.8,3,'白鹭台','water'],
-    ['铁壁关','峡谷石城',13,0,'铁壁楼','high'],
-    ['栖霞城','秋山红叶',17.2,0,'晚照台','red'],
-    ['飞云堡','双塔山城',12,3,'双云楼','high'],
-    ['碧竹镇','翠谷雨林',11,1,'听雨楼','forest'],
-    ['金台城','古道沙丘',14,0,'鎏金台','gold'],
-    ['落梅坞','西岭梅雪',16,2,'落梅阁','snow'],
-    ['潮汐港','南湾海港',6.8,0,'望海塔','coast'],
-    ['明月湾','海滨灯市',20,0,'明月台','coast'],
-    ['千帆城','东岸港城',10,1,'归帆楼','coast']
-  ];
-  ['gold','water','snow'].forEach((style,i)=>cities[i].style=style);
-  additions.forEach(([name,land,hour,weather,boss,style],k)=>cities.push({
-    name,land,hour,weather,boss,style,seed:1073+k*377,goal:(k%2?1:-1)*(7+k%6*2),gate:k%10-5
+    ['西安市','关中 · 灰砖城垣','钟鼓楼','gold','gray',16.8,0],
+    ['苏州市','江南 · 粉墙黛瓦','石拱桥','water','water',8.4,1],
+    ['哈尔滨市','松花江 · 冰雪街区','冰雕尖塔','snow','north',12.2,2],
+    ['北京市','华北 · 红墙金瓦','重檐门楼','gold','palace',15,0,116.4,39.9],
+    ['拉萨市','高原 · 红白山城','白墙经幡','high','tibet',16,0],
+    ['玉门市','河西 · 戈壁风场','戈壁风机','desert','sand',17,0,97,40.3],
+    ['香格里拉市','滇西北 · 高原古城','藏式木楼','snow','tibet',9,2,99.7,27.8],
+    ['大同市','晋北 · 古城砖塔','灰砖古塔','gold','gray',17,0],
+    ['漠河市','大兴安岭 · 雪松木屋','林间木塔','snow','wood',8.5,2,122.5,53],
+    ['宜兴市','太湖 · 陶都水乡','陶窑','water','water',10,1,119.8,31.4],
+    ['桐乡市','江南 · 水阁廊桥','水上廊亭','water','water',6.8,3,120.6,30.6],
+    ['重庆市','两江 · 山城层楼','江岸吊脚楼','river','terrace',18.7,0,106.6,29.6],
+    ['成都市','川西 · 竹影茶馆','川西茶楼','forest','wood',13.2,0],
+    ['大理市','苍洱 · 白族民居','白族照壁','high','water',10.5,0,100.2,25.6],
+    ['桂林市','漓江 · 喀斯特峰林','石灰岩峰','river','water',9,1],
+    ['喀什市','绿洲 · 土色街巷','雕花门廊','desert','sand',17.4,0,76,39.5],
+    ['丽江市','雪山 · 纳西木院','木构院落','high','wood',12,0],
+    ['三亚市','南海 · 椰林海湾','滨海长廊','coast','palm',6.8,0],
+    ['天津市','渤海 · 海河两岸','河畔摩天轮','coast','north',18.9,0,117.2,39.1],
+    ['上海市','东海 · 浦江天际线','滨江高塔','coast','glass',10,1,121.5,31.2],
+    ['敦煌市','沙漠 · 鸣沙山月牙泉','沙丘月泉','desert','sand',16.6,0,94.7,40.1],
+    ['中卫市','沙漠 · 黄河沙坡','沙坡水车','desert','sand',9.2,0],
+    ['吐鲁番市','沙漠 · 葡萄绿洲','葡萄荫架','desert','sand',17.8,0],
+    ['库尔勒市','沙漠 · 孔雀河畔','绿洲梨园','desert','sand',17,0,86.2,41.7],
+    ['和田市','沙漠 · 绿洲集市','土色拱廊','desert','sand',11.8,0,79.9,37.1],
+    ['武汉市','沿江 · 江汉交汇','黄鹤楼剪影','river','glass',8.3,0],
+    ['南京市','沿江 · 明城墙','砖砌城门','river','gray',16.4,0],
+    ['宜都市','沿江 · 清江入长江','江岸渡亭','river','wood',15.1,1,111.5,30.4],
+    ['江阴市','沿江 · 长江港口','临江吊机','river','glass',11.2,0,120.3,31.9],
+    ['兰州市','沿江 · 黄河河谷','黄河水车','river','gray',17.6,0],
+    ['青岛市','沿海 · 红瓦绿树','红顶钟塔','coast','redroof',10.4,0],
+    ['大连市','沿海 · 山海相拥','海岸灯塔','coast','north',17.2,0],
+    ['深圳市','沿海 · 玻璃天际线','玻璃尖塔','coast','glass',13.8,0],
+    ['荣成市','沿海 · 胶东渔村','海草房','coast','stone',7.6,0,122.5,37.2],
+    ['启东市','沿海 · 长江入海口','海堤风机','coast','glass',11.3,0,121.7,31.8],
+    ['海口市','海峡 · 琼州骑楼','南洋骑楼','strait','arcade',7.1,0],
+    ['雷州市','海峡 · 雷州半岛','石塔','strait','stone',16.2,0,110.1,20.9],
+    ['厦门市','海峡 · 鹭岛红砖','闽南燕尾脊','strait','minnan',8.9,0],
+    ['石狮市','海峡 · 闽南渔港','红砖大厝','strait','minnan',17.3,0,118.6,24.7],
+    ['高雄市','海峡 · 现代港湾','集装箱门吊','strait','glass',14.4,0]
+  ].map(([name,land,landmark,style,architecture,hour,weather,lon,lat],i)=>({
+    name,land,landmark,style,architecture,hour,weather,lon,lat,variant:i%5,boss:'南门街区',
+    level:i<3?i:(i*7+1)%3,tiers:2+(i%5===2||style==='high'?1:0),
+    seed:i<3?[71,225,496][i]:1073+(i-3)*377,
+    goal:i<3?[0,-14,17][i]:(i%2?-1:1)*(7+(i-3)%6*2),gate:i<3?[0,6,-5][i]:(i-3)%10-5
   }));
-  const landmarks=['铜鼓台','水车坊','寒晶柱','云松亭','浑天仪','赤岩石林','冰瀑塔','金叶坊','风雪钟楼','青瓷窑',
-    '白帆渡','方形石垒','红枫台','双子塔','翠竹林','金顶佛塔','梅花林','引航灯塔','月轮灯阵','三桅帆船'];
-  cities.forEach((c,i)=>{
-    c.landmark=landmarks[i];c.level=i<3?i:(i*7+1)%3;
-    c.tiers=2+(i%5===2||c.style==='high'?1:0);
-  });
-  // The original campaign remains a compact list in the menu. The atlas adds
-  // its regional scenarios to the same indexed rules and save format.
-  const campaigns=cities.slice();
+  const campaigns=cities.slice(),legacyIds=[];
+  function migrateProgress(data){
+    if(!data||data.catalog===3)return data;
+    const index=id=>Number(id)>=20?legacyIds[Number(id)-20]:Number(id);
+    const records={};
+    for(const [old,entry] of Object.entries(data.records||{})){
+      const id=index(old);
+      if(campaigns[id]&&(!records[id]||entry.time<records[id].time))records[id]=entry;
+    }
+    return {...data,records,selected:index(data.selected??0)??0,catalog:3};
+  }
   const weather=['晴','雨','雪','雾'];
   const classes=[
-    {name:'突击兵',model:'squad',cost:30,hp:100,pace:5.5,hit:13,info:'两名步兵，快速进城'},
+    {name:'突击兵',model:'squad',cost:30,hp:100,pace:5.5,hit:13,info:'两名步兵，随队跟进'},
     {name:'重装兵',model:'alpine',cost:40,hp:185,pace:4.6,hit:23,info:'一名重装兵，护甲厚实'},
     {name:'医疗兵',model:'corpsman',cost:35,hp:92,pace:5,hit:7,info:'持续修复周围友军护甲'},
     {name:'空勤兵',model:'tilt',cost:55,hp:165,pace:10,hit:22,info:'驾驶旋翼机提供空中支援'}
@@ -80,7 +102,18 @@
       h+=clamp((d-14)/20,0,1)*outside*(2.5+2.1*sin(x*.12+z*.1)+(c.style==='high'?4:c.level*.45));
       for(const t of trenches)if(abs(t.x-x)<t.w+2)
         h-=1.68*clamp((t.w+1-abs(x-t.x))*.7,0,1)*clamp((2.4-abs(z-t.z-.42*sin(x*.48)))*1.2,0,1);
-      if(c.style==='water'||c.style==='coast')h-=clamp((abs(x)-22)/4,0,1)*clamp((39-abs(z+18))/5,0,1)*4.1;
+      if(c.style==='river')h=E.riverBed(h,x,z,c);
+      if((c.template??id)===1||(c.template??id)===10){
+        const streamX=id%2?13:-13;
+        h-=4*clamp((4.2-abs(x-streamX))/1.7,0,1)*clamp((13-abs(z-15))/4,0,1);
+      }
+      if(id===20&&x<0&&z>20){
+        const r=hypot((x+43)*.62,z-51);
+        const cut=hypot((x+44)*.60,z-42);
+        h+=( -3.2-h)*clamp((16.5-r)*.24,0,1)*clamp((cut-9.6)*.32,0,1);
+      }
+      if(c.style==='desert')h+=E.dunes(c,x,z)*(id===20?clamp((hypot((x+43)*.62,z-51)-15)/10,0,1):1);
+      if(c.style==='water'||E.coast(id))h-=clamp((abs(x)-22)/4,0,1)*clamp((39-abs(z+18))/5,0,1)*4.1;
       for(const o of houses){
         const d=max(abs(x-o.x)-o.w/2,abs(z-o.z)-o.d/2);
         if(d<1.6){h+=(o.y-h)*clamp(1-d/1.6,0,1);break;}
@@ -103,22 +136,35 @@
       const z=-10-row*12;
       for(let i=-4;i<=4;i++){
         const x=12*i+Math.round(rng()*2);
-        if(abs(x-road(z))<11||hypot(x-c.goal,z+27)<13||
-           (abs(x)>22&&['water','coast'].includes(c.style)))continue;
+        if(c.style==='river'&&x>=12||abs(x-road(z))<11||hypot(x-c.goal,z+27)<13||
+           (abs(x)>22&&['water','coast','river','strait'].includes(c.style)))continue;
         house(x,z,7+rng()*2,7,1+Math.floor(rng()*2));
       }
     }
     house(c.goal,-49,12,11,3+c.level,true);
-    const landmark={x:(id%2?1:-1)*13,z:11};
-    block(landmark.x,landmark.z,6,5,7);
+    const towers=[];
+    if(['glass','north','terrace'].includes(c.architecture)||[25,26,29,37].includes(c.template??id)){
+      const rnd=random(c.seed);
+      for(let j=-5;j<=5;j++){
+        const x=j*13,z=-73+sin(j*13)*1.9;
+        if(c.style==='river'&&x>13)continue;
+        const h=12+rnd()*(c.architecture==='glass'?64:c.architecture==='terrace'?48:23);
+        towers.push({x,z,h,j});
+        block(x,z,9,7,h+2.3);
+      }
+    }
+    const landmark={x:(id%2&&c.style!=='river'?1:-1)*13,z:11};
+    if((c.template??id)!==1&&(c.template??id)!==10)block(landmark.x,landmark.z,6,5,7);
     for(const s of [-1,1]) {
+      if(s===1&&c.style==='river')continue;
       if(s*landmark.x<0)house(s*(19+c.level*2),10,8,6,1);
       house(s*31,13,8,7,2);
-      house(s*44,32,10,7,1+c.level);
+      if(c.style!=='desert')house(s*44,32,10,7,1+c.level);
     }
     for(let i=0;i<600;i++){
       const x=(rng()-.5)*185,z=(rng()-.5)*164;
-      if(abs(x-road(z))<9||abs(z)<5||height(x,z)<-1.2||
+      if(c.style==='desert'||abs(x-road(z))<9||abs(z)<5||height(x,z)<-1.2||
+        (c.style==='river'&&abs(x-40)<24)||
         (abs(x-landmark.x)<6&&z>landmark.z&&z<35)||
         trenches.some(t=>abs(x-t.x)<t.w+1&&abs(z-t.z)<3)||
         blocks.some(b=>abs(x-b.x)<b.w*.5+2&&abs(z-b.z)<b.d*.5+2))continue;
@@ -147,7 +193,7 @@
       }
       return end;
     }
-    return {blocks,houses,walls,trees,trenches,landmark,road,height,clear,ray,state};
+    return {blocks,houses,walls,trees,towers,trenches,landmark,road,height,clear,ray,state};
   }
   // Routes are closed polylines. Animation uses distance travelled, including at 4×.
   function follow(u,map,dt,speed) {
@@ -211,21 +257,70 @@
         this.spawn(i%4===3?1:0,-1,x,z);
       }
       this.army=new E.Legion(this);
+      this.bases=E.cityBases(id);
+      this.star={charges:3,cool:0,effect:null,casts:0};
       this.updateHeight();
     }
     emit(type,detail={}){this.events.push({type,...detail});}
     spawn(k,side,x,z) {
       const spec=classes[k],hp=spec.hp*(side<0?.76+this.city.level*.05:1);
-      const u={id:++this.count,k,side,x,z,hp,max:hp,lane:clamp(x,-3.6,3.6),
+      const u={id:++this.count,k,side,x,z,hp,max:hp,
         cool:this.rng(),angle:side===1?0:PI,walk:false,flash:0};
       u.y=this.map.height(x,z)+(k===3?13:1.06);
       if(side<0&&!this.field)patrol(this.map,u);
       this.units.push(u);return u;
     }
     ally(k) {
-      const n=this.count;
-      const lane=(n%2?-1:1)*(1.7+(n%3)*1.1);
-      this.spawn(k,1,k===3?9:lane,45+(n%3)*1.7);
+      const rank=this.friends;
+      const u=this.spawn(k,1,this.p.x,this.p.z);
+      this.trailSlot(u,rank,0);
+      return u;
+    }
+    // Keep the last travel direction while the player stops to look around.
+    // Independent brigade orders and local patrols never enter this loop.
+    followSquad(dt){
+      const p=this.p,speed=hypot(p.vx,p.vz);
+      if(!dt||!this.trail||speed>.12)
+        this.trail=speed>.12?{x:p.vx/speed,z:p.vz/speed}:{x:sin(p.yaw),z:-cos(p.yaw)};
+      let rank=0;
+      for(const u of this.units)if(u.side>0&&u.hp>0)this.trailSlot(u,rank++,dt);
+    }
+    trailSlot(u,rank,dt){
+      const p=this.p,dir=this.trail||{x:sin(p.yaw),z:-cos(p.yaw)};
+      const row=Math.floor(rank/2),sign=rank%2?1:-1,fly=u.k===3;
+      const offset=sign*(1.36+.52*(row%2)),depth=(p.mode?5:3.25)+row*2.24;
+      const behind=(x,z)=>(p.x-x)*dir.x+(p.z-z)*dir.z;
+      const dx=p.x-dir.x*depth-dir.z*offset-u.x,dz=p.z-dir.z*depth+dir.x*offset-u.z;
+      const d=hypot(dx,dz),v=max(7,hypot(p.vx,p.vz)+2.4);
+      const reset=!dt||d>26||behind(u.x,u.z)<1;
+      u.angle=Math.atan2(-dir.x,-dir.z);u.walk=false;
+      if(!reset&&d<.045)return;
+      const place=(x,z,snap)=>{
+        const y=this.map.height(x,z);
+        if(!fly&&!this.map.clear(x,z,y,y+1.84,.25))return false;
+        const step=hypot(x-u.x,z-u.z);
+        if(!snap&&step>.001){
+          u.stride=(u.stride||0)+step;u.walk=true;
+          u.angle=Math.atan2(u.x-x,u.z-z);
+        }
+        u.x=x;u.z=z;u.y=y+(fly?(this.field?11:14):1.06);
+        return true;
+      };
+      const t=reset?1:min(1,v*dt/d);
+      if(place(u.x+dx*t,u.z+dz*t,reset))return;
+      // Narrow passages: slide along a free axis, then fall into single file.
+      if(!reset){
+        const x=u.x+dx*t,z=u.z+dz*t;
+        if(behind(x,u.z)>=1&&abs(dx)>.01&&place(x,u.z,false))return;
+        if(behind(u.x,z)>=1&&abs(dz)>.01&&place(u.x,z,false))return;
+        if(d<4)return;
+      }
+      for(const side of [0,offset*.5,-offset,offset*1.8]){
+        for(const extra of [0,1.8,3.6,-1.6]){
+          const back=depth+extra+(rank%2)*.83;
+          if(place(p.x-dir.x*back-dir.z*side,p.z-dir.z*back+dir.x*side,true))return;
+        }
+      }
     }
     recruit(k) {
       const spec=classes[k],n=k===0?2:1;
@@ -266,6 +361,7 @@
       p.y=this.map.height(p.x,p.z)+p.lift+(E.isAir(p.mode)?0:p.mode?modes[p.mode].height:p.eye);
     }
     move(dt,input) {
+      E.crew(this,dt);
       const p=this.p;
       p.cool=max(0,p.cool-dt);p.special=max(0,p.special-dt);p.hit=max(0,p.hit-dt);
       p.energy=min(100,p.energy+dt*15);
@@ -397,21 +493,8 @@
         this.emit('beam',{a:{...u},b:{...target},side:u.side});
         if(this.rng()<(friend?.91:.74))this.hurt(target,spec.hit*(friend?1:.88));
       }
-      // Each formation travels through the open gate to this city's plaza only.
-      if(!friend){
-        follow(u,this.map,dt,2.55+(u.id%3)*.32);
-        if(target)u.angle=Math.atan2(u.x-target.x,u.z-target.z);
-        return;
-      }
-      const tx=this.map.road(u.z)+u.lane,tz=this.goal.z+((u.id%3)-1)*2;
-      u.walk=(!target||best>(fly?19:12))&&u.z>tz;
-      if(u.walk) {
-        u.z=max(!fly&&!this.map.state.open[0]?4:tz,u.z-dt*spec.pace);
-        u.x+=clamp(tx-u.x,-dt*spec.pace,dt*spec.pace);
-      }
-      const look=target||{x:tx,z:tz};
-      u.angle=Math.atan2(u.x-look.x,u.z-look.z);
-      u.y=this.map.height(u.x,u.z)+(fly?14+sin(this.time):1.06);
+      if(!friend)follow(u,this.map,dt,2.55+(u.id%3)*.32);
+      if(target)u.angle=Math.atan2(u.x-target.x,u.z-target.z);
     }
     elapse(dt) {
       this.time+=dt;this.hour=(this.hour+dt*.11)%24;
@@ -435,9 +518,11 @@
     }
     step(dt,input={}) {
       if(this.phase==='done')return;
+      E.starTick(this,dt);
       this.army.support(this,dt);
       if(this.phase==='ready'&&this.army.fleet)this.army.fleet.tick(dt,this);
       this.move(dt,input);
+      this.followSquad(dt);
       if(this.world)E.districtLife(this,dt);
       for(const u of this.walkers){
         if((this.phase==='active'||this.solo)&&!u.fleeing){
@@ -496,6 +581,6 @@
       return true;
     }
   }
-  Object.assign(E,{Battle,cities,campaigns,classes,modes,poses,weather,clamp,random,distance,terrain,follow,pedestrian,streetLife});
+  Object.assign(E,{Battle,cities,campaigns,migrateProgress,legacyIds,classes,modes,poses,weather,clamp,random,distance,terrain,follow,pedestrian,streetLife});
 })(typeof module==='object'?module.exports:window.Ember={});
-if(typeof module==='object'){require('./district.js');require('./legion.js');}
+if(typeof module==='object'){require('./district.js');require('./legion.js');require('./bases.js');}

@@ -19,9 +19,25 @@ from deploy_git import BRANCH, GIT_LOG, REMOTE, git, git_dir, repository
 
 
 APP_DIR = Path(sys.executable if getattr(sys, "frozen", False) else __file__).resolve().parent
-# In the portal checkout keep the original website as the default upload source.
-ROOT = (APP_DIR.parent if APP_DIR.name == "deploy-to-github"
-        and (APP_DIR.parent / "assets/portal/catalog.js").is_file() else APP_DIR)
+
+
+def startup_source(folder):
+    if folder.name != "deploy-to-github":
+        return folder
+    root = folder.parent
+    if not (root / ".git").exists():
+        return root if (root / "assets/portal/catalog.js").is_file() else folder
+    try:
+        saved = json.loads((git_dir(root) / "deploy-to-github-source.json").read_text(encoding="utf-8"))
+        source = (root / saved["source"]).resolve()
+        if source.is_relative_to(root) and source.is_dir() and repository(source) == root:
+            return source
+    except (OSError, RuntimeError, ValueError, TypeError, KeyError):
+        pass
+    return root
+
+
+ROOT = startup_source(APP_DIR)
 ICON = Path(__file__).resolve().with_name("icon.png")
 PREFERENCES = Path(os.environ.get("LOCALAPPDATA", Path.home())) / "GitHubDeploy" / "preferences.json"
 THEMES = {"system": "跟随系统", "light": "浅色", "dark": "深色"}
@@ -140,6 +156,8 @@ class Preview:
     tree: str
     changes: tuple
     destination: Destination
+    prefix: str = ""
+    undo: str = ""
 
 
 def entries(raw):
@@ -173,17 +191,19 @@ def record_upload(root, preview, commit):
     published = read_tree(root, preview.tree)
     for _, path in preview.changes:
         entry = published.get(path)
-        receipts[path] = [commit, [value.decode("ascii") for value in entry] if entry else None]
+        saved = [value.decode("ascii") for value in entry] if entry else None
+        receipts[path] = [commit, saved, preview.prefix]
     with tempfile.TemporaryDirectory(prefix="deploy-receipt-", dir=file.parent) as temp:
         pending = Path(temp) / file.name
         pending.write_text(json.dumps(receipts, ensure_ascii=False), encoding="utf-8")
         pending.replace(file)
 
 
-def create_preview(root, selection, destination=Destination()):
+def create_preview(root, selection, destination=Destination(), to_root=False):
     if not selection.entire_repo and not selection.allow:
         raise ValueError("请添加至少一条白名单，或勾选整个来源目录。")
     destination.validate(root)
+    prefix = selection.scope[0] + "/" if to_root and selection.scope else ""
     if repository(root) is None:
         git(root, "init", "-b", destination.branch)
     if git(root, "ls-files", "--unmerged"):
@@ -222,6 +242,10 @@ def create_preview(root, selection, destination=Destination()):
         original = read_tree(root, ancestor)
         head_entries = read_tree(root, head)
         _, receipts = read_receipts(root, destination)
+        # A different source may map to the same destination. Only this mapping
+        # owns deletions, even if the local repository does not have a HEAD yet.
+        receipts = {p: row for p, row in receipts.items()
+                    if (row[2] if len(row) >= 3 else "") == prefix}
 
         @cache
         def use_receipt(commit):
@@ -237,11 +261,18 @@ def create_preview(root, selection, destination=Destination()):
                     and git(root, "merge-base", commit, ancestor).decode().strip() != commit)
 
         local = read_tree(root, snapshot)
+        if prefix:
+            # Slice the source component(s), keeping the case of all child names.
+            depth = prefix.count("/")
+            local = {p.split("/", depth)[depth]: entry for p, entry in local.items()
+                     if selection.includes(p) and p.count("/") >= depth}
+            original = {}
+            head_entries = {}
         upstream = read_tree(root, remote_tree)
         changes = {}
         conflicts = []
         for path in sorted(original.keys() | local.keys() | receipts.keys()):
-            if not selection.includes(path):
+            if not selection.includes(prefix + path):
                 continue
             old, new, current = original.get(path), local.get(path), upstream.get(path)
             receipt = receipts.get(path)
@@ -259,7 +290,7 @@ def create_preview(root, selection, destination=Destination()):
         if conflicts:
             raise RuntimeError("以下文件在 GitHub 上也有修改，请先合并后重新预览：\n" + "\n".join(conflicts))
         if not changes:
-            return Preview(remote, remote_tree, (), destination)
+            return Preview(remote, remote_tree, (), destination, prefix)
 
         git(root, "read-tree", remote_tree, env=env)
         zero_oid = b"0" * len(remote_tree)
@@ -277,7 +308,33 @@ def create_preview(root, selection, destination=Destination()):
             ("删除" if new is None else "修改" if path in upstream else "新增", path)
             for path, new in changes.items()
         )
-        return Preview(remote, tree, labels, destination)
+        return Preview(remote, tree, labels, destination, prefix)
+
+
+def undo_preview(root, destination):
+    destination.validate(root)
+    if repository(root) is None:
+        raise ValueError("当前目录没有上传记录，请选择上次上传使用的本地仓库。")
+    _, receipts = read_receipts(root, destination)
+    head = destination.current_commit(root)
+    if not head or not any(entry[0] == head for entry in receipts.values()):
+        raise RuntimeError("远端最新提交与本机上传记录不匹配。为保护其他提交，已停止撤回。")
+    if destination.remote in git(root, "remote").decode().splitlines():
+        urls = git(root, "remote", "get-url", "--push", "--all", destination.remote).splitlines()
+        if urls != [git(root, "remote", "get-url", destination.remote).strip()]:
+            raise RuntimeError("拉取和推送地址不一致，请核对远端。")
+    git(root, "fetch", "--no-tags", "--no-write-fetch-head", destination.remote, head)
+    previous, title = repo.previous_tree(root, head)
+    current = read_tree(root, head)
+    restored = read_tree(root, previous)
+    paths = sorted(p for p in current.keys() | restored.keys() if current.get(p) != restored.get(p))
+    if not paths or any(p not in receipts or receipts[p][0] != head for p in paths):
+        raise RuntimeError("这次提交缺少完整的本地上传记录，无法安全撤回。")
+    labels = tuple(("删除" if p not in restored else "恢复" if p not in current else "还原", p)
+                   for p in paths)
+    sample = receipts[paths[0]]
+    return Preview(head, previous, labels, destination, sample[2] if len(sample) > 2 else "",
+                   f"{head[:12]} · {title}")
 
 
 def publish(root, preview, message):
@@ -316,8 +373,9 @@ class DeployWindow:
         self.reviewed_rules = None
         self.lists = {}
         self.all_files = tk.BooleanVar(value=False)
+        self.to_root = tk.BooleanVar(value=False)
         self.message = tk.StringVar(value=message)
-        self.status = tk.StringVar(value="使用右上角“仓库协作”拉取、提交和推送。按名单上传不会移动本地分支。")
+        self.status = tk.StringVar()
 
         window.title("GitHub 上传")
         self.app_icon = tk.PhotoImage(master=window, file=str(ICON))
@@ -360,17 +418,25 @@ class DeployWindow:
         self.collab_button.pack(side="right", padx=(8, 0))
         self.rule_panel(body, 0, "白名单")
         self.rule_panel(body, 1, "黑名单（优先排除）")
+        scope_bar = ttk.Frame(body)
+        scope_bar.grid(row=3, columnspan=2, sticky="ew", pady=(0, 8))
         self.scope_switch = ttk.Checkbutton(
-            body, text="整个来源目录（仍排除黑名单）", variable=self.all_files,
+            scope_bar, text="整个来源目录（仍排除黑名单）", variable=self.all_files,
             command=self.selection_changed,
         )
-        self.scope_switch.grid(row=3, columnspan=2, sticky="w", pady=(0, 8))
+        self.scope_switch.pack(side="left")
+        self.mapping_switch = ttk.Checkbutton(
+            scope_bar, text="将子目录内容直接发布到远端根目录", variable=self.to_root,
+            command=self.selection_changed)
+        self.mapping_switch.pack(side="left", padx=12)
+        self.undo_button = ttk.Button(scope_bar, text="撤回上次上传…", command=self.review_undo)
+        self.undo_button.pack(side="right")
         ttk.Label(body, text="待上传的变更").grid(row=4, columnspan=2, sticky="w")
         preview_frame = ttk.Frame(body)
         preview_frame.grid(row=5, columnspan=2, sticky="nsew", pady=(4, 8))
         self.output = ttk.Treeview(preview_frame, columns=("action", "path"), show="headings", height=6)
         self.output.heading("action", text="操作")
-        self.output.heading("path", text="仓库相对路径")
+        self.output.heading("path", text="远端仓库相对路径")
         self.output.column("action", width=70, stretch=False)
         self.output.column("path", width=580)
         scroll = ttk.Scrollbar(preview_frame, orient="vertical", command=self.output.yview)
@@ -400,6 +466,7 @@ class DeployWindow:
         ttk.Label(body, textvariable=self.status, wraplength=660).grid(row=9, columnspan=2, sticky="w", pady=(8, 0))
         self.watch_theme()
         self.load()
+        self.update_mapping()
         self.saved_settings = (self.config_path, self.settings())
         self.highlight_changed()
         for field in (self.remote, self.branch):
@@ -616,14 +683,23 @@ class DeployWindow:
         for box in self.lists.values():
             box.delete(0, "end")
         self.all_files.set(False)
+        self.to_root.set(False)
         remote, branch, self.local_branch = repo.default_target(self.root if self.config_path else None)
         self.remote.set(remote)
         self.branch.set(branch)
         self.load()
+        self.update_mapping()
         self.saved_settings = (self.config_path, self.settings())
         if entire_folder:
             self.all_files.set(True)
         self.selection_changed()
+
+    def update_mapping(self):
+        if self.source == self.root:
+            self.to_root.set(False)
+            self.mapping_switch.state(["disabled"])
+        else:
+            self.mapping_switch.state(["!disabled"])
 
     def selected_rules(self):
         box = self.lists[0]
@@ -641,7 +717,7 @@ class DeployWindow:
     def target_changed(self, *_):
         self.preview = None
         self.reviewed_rules = None
-        self.push_button.configure(state="disabled")
+        self.push_button.configure(state="disabled", text="上传到 GitHub")
         rows = self.output.get_children()
         if rows:
             self.output.delete(*rows)
@@ -655,7 +731,8 @@ class DeployWindow:
                 for value in config[key]:
                     self.lists[column].insert("end", normalize_rule(self.source, value))
             self.all_files.set(config["entire_repo"])
-            if config.get("local_branch", self.local_branch) == self.local_branch:
+            self.to_root.set(bool(config.get("to_root", False)))
+            if not config.get("local_branch") or config["local_branch"] == self.local_branch:
                 remote = config.get("remote", self.remote.get())
                 if remote != REMOTE or REMOTE in git(self.root, "remote").decode().splitlines():
                     self.remote.set(remote)
@@ -668,6 +745,7 @@ class DeployWindow:
             "allow": self.lists[0].get(0, "end"),
             "deny": self.lists[1].get(0, "end"),
             "entire_repo": self.all_files.get(),
+            "to_root": self.to_root.get(),
             "remote": self.remote.get().strip(),
             "branch": self.branch.get().strip(),
             "local_branch": self.local_branch,
@@ -685,12 +763,7 @@ class DeployWindow:
         return config
 
     def selection_changed(self):
-        previous_rows = self.output.get_children()
-        if previous_rows:
-            self.output.delete(*previous_rows)
-        self.preview = None
-        self.reviewed_rules = None
-        self.push_button.configure(state="disabled")
+        self.target_changed()
         self.highlight_changed()
         config = self.save()
         if config["deny"]:
@@ -719,10 +792,7 @@ class DeployWindow:
         if self.config_path is None and (allow or entire) and destination.remote:
             if not messagebox.askyesno("初始化 Git 仓库", f"将在以下目录创建本地 Git 仓库，再读取远端以生成预览：\n{self.source}", parent=self.window):
                 return
-        self.preview = None
-        rows = self.output.get_children()
-        if rows:
-            self.output.delete(*rows)
+        self.target_changed()
         self.reviewed_rules = selected
         if selected is not None:
             scope = f"白名单选中项（{len(selected)} 条）"
@@ -734,8 +804,13 @@ class DeployWindow:
             scope = "整个来源目录"
         else:
             scope = "当前白名单范围"
+        if config["to_root"]:
+            scope += " → 远端根目录"
+        elif relative.parts:
+            scope += f" → 远端 /{relative.as_posix()}/"
+        self.log_lines.put(f"{self.source} · {scope}")
         self.start(
-            create_preview, (self.root, selection, destination), partial(self.show_preview, scope),
+            create_preview, (self.root, selection, destination, config["to_root"]), partial(self.show_preview, scope),
             "正在获取 GitHub 分支并生成预览…",
         )
 
@@ -745,21 +820,52 @@ class DeployWindow:
         self.save()
         for row in preview.changes:
             self.output.insert("", "end", values=row)
+        if preview.undo:
+            self.push_button.configure(text="确认撤回…")
+            self.status.set(f"撤回 {preview.undo} · 共 {len(preview.changes)} 项，涉及整个提交，与当前名单无关。")
+            return
         self.status.set(f"{scope} · {len(preview.changes)} 项待上传变更")
 
+    def review_undo(self):
+        self.target_changed()
+        destination = Destination(self.remote.get().strip(), self.branch.get().strip())
+        self.start(undo_preview, (self.root, destination), partial(self.show_preview, "撤回预览"),
+                   "正在核对远端最新提交和本机上传记录…")
+
     def upload(self):
+        if not self.preview:
+            return
+        preview = self.preview
+        if preview.undo:
+            removed = sum(action == "删除" for action, _ in preview.changes)
+            prompt = (f"撤回 {preview.destination.label} 的整条提交？\n{preview.undo}\n\n"
+                      f"共 {len(preview.changes)} 项，其中删除 {removed} 个远端文件。\n"
+                      "将推送一条反向提交，保留历史和本地文件。")
+            if messagebox.askyesno("确认撤回远端提交", prompt, default="no", parent=self.window):
+                self.start(publish, (self.root, preview, "Revert upload " + preview.base),
+                           self.show_success, "正在推送反向提交…")
+            return
         message = self.message.get().strip()
         if not message:
             messagebox.showerror("提交说明为空", "请填写提交说明。", parent=self.window)
             return
-        if self.preview and messagebox.askyesno("确认上传", f"上传预览中的 {len(self.preview.changes)} 项变更到 {self.preview.destination.label}？", parent=self.window):
+        source = "仅上传子目录内容，省去目录前缀。" if preview.prefix else "保留仓库相对路径。"
+        if messagebox.askyesno("确认上传", f"来源：{self.source}\n{source}\n上传预览中的 {len(preview.changes)} 项变更到 {preview.destination.label}？", parent=self.window):
             self.start(publish, (self.root, self.preview, message), self.show_success, "正在上传预览提交…")
 
     def show_success(self, result):
         commit, warning = result
-        destination = self.preview.destination
-        self.preview = None
-        self.status.set(f"上传成功 · {commit[:12]} · {destination.branch}")
+        preview = self.preview
+        self.target_changed()
+        action = "撤回成功" if preview.undo else "上传成功"
+        self.status.set(f"{action} · {commit[:12]} · {preview.destination.branch}")
+        if not preview.undo and APP_DIR.name == "deploy-to-github" and self.root == APP_DIR.parent:
+            try:
+                saved = {"source": self.source.relative_to(self.root).as_posix()}
+                (git_dir(self.root) / "deploy-to-github-source.json").write_text(
+                    json.dumps(saved, ensure_ascii=False), encoding="utf-8")
+            except OSError as exc:
+                self.log_lines.put(f"下次启动目录未能保存：{exc}")
         if warning:
             messagebox.showwarning("本地记录", warning, parent=self.window)
 
@@ -771,7 +877,7 @@ class DeployWindow:
         self.review_exclusions.configure(state="disabled")
         for box in self.lists.values():
             box.configure(state="disabled")
-        for control in (self.scope_switch, self.source_button, self.folder_button, self.remote_entry, self.branch_entry, self.collab_button):
+        for control in (self.scope_switch, self.mapping_switch, self.undo_button, self.source_button, self.folder_button, self.remote_entry, self.branch_entry, self.collab_button):
             control.configure(state="disabled")
         self.push_button.configure(state="disabled")
 
@@ -801,8 +907,10 @@ class DeployWindow:
             for box in self.lists.values():
                 box.configure(state="normal")
             self.highlight_changed()
-            for control in (self.scope_switch, self.source_button, self.folder_button, self.remote_entry, self.branch_entry, self.collab_button):
+            for control in (self.scope_switch, self.mapping_switch, self.undo_button, self.source_button, self.folder_button, self.remote_entry, self.branch_entry, self.collab_button):
                 control.configure(state="normal")
+            if self.source == self.root:
+                self.mapping_switch.state(["disabled"])
             if error is not None:
                 self.preview = None
                 self.config_path = self.settings_file()

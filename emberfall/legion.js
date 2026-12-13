@@ -156,6 +156,7 @@
     }
     // Deterministic local slots for the nearby members of each formation.
     members(p,range,fn){
+      const biome=E.campaigns[this.city].style;
       for(const c of this.companies){
         if(!c.n||abs(c.x-p.x)>range+108||abs(c.z-p.z)>range+108)continue;
         for(let j=0;j<c.slots.length;j++){
@@ -163,6 +164,9 @@
           const across=c.onWall?(j%50-24.5)*1.55:((j%10)-4.5)*1.62;
           const along=c.onWall?floor(j/50)*1.45-.8:(floor(j/10)-4.5)*1.7;
           let x=c.x+[across,-along,-across,along][c.gate],z=c.z+[-along,-across,along,across][c.gate];
+          if(biome==='river'&&x>13&&x<66&&!c.onWall)x+=58;
+          if(biome==='desert'&&z>26&&x<-16&&x>-74)x-=68;
+          if(this.fleet&&z>68){x+=(x<0?-1:1)*82;z=21+z%46;}
           if(abs(x-p.x)>range||abs(z-p.z)>range)continue;
           if(!c.onWall&&E.edge(x,z)<-70&&E.lot(this.city,x,z)&&E.lane(x)>4&&E.lane(z)>4){
             if(c.gate%2)z=round(z/20)*20+sin(j)*2;

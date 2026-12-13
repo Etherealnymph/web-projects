@@ -100,16 +100,19 @@
   function build(scene,game,edgeColor) {
     const {map}=game,id=game.city.template??game.id,{height,road}=map,rand=E.random(game.city.seed+137);
     const style=game.field?'forest':game.city.style;
-    const snowy=style==='snow',water=style==='water'||style==='coast';
+    const arch=game.city.architecture,paint=E.paintCity(arch),desert=style==='desert';
+    const snowy=style==='snow',water=['coast','water','strait'].includes(style);
     const soil=surface(131),brick=surface(821,true);
     function mesh(geo,material,shadows=true){
       const o=new T.Mesh(geo,material);scene.add(o);o.castShadow=shadows;o.receiveShadow=true;return o;
     }
     const field=game.field;
+    const gabled=!field&&['redroof','stone','palm','north'].includes(arch);
+    const modern=!field&&['glass','redroof','palm','north','arcade'].includes(arch);
     const ground=(field?new T.PlaneGeometry(800,640,400,320):new T.PlaneGeometry(160,160,240,240)).rotateX(-PI/2);
     const {position:p,uv}=ground.attributes,colors=[];
-    const path=new T.Color(snowy?0xb4aaaa:water?0xa39d94:0xc39e78);
-    const grass=new T.Color(snowy?0xe2ecf7:water?0x779469:style==='forest'?0x70894b:style==='red'?0xb2724b:0xb08c50);
+    const path=new T.Color(desert?0xdda95f:snowy?0xb4aaaa:water?0xa39d94:0xc39e78);
+    const grass=new T.Color(desert?0xe9b871:snowy?0xe2ecf7:water||style==='river'?0x779469:style==='forest'?0x70894b:style==='red'?0xb2724b:0xb08c50);
     const tc=new T.Color();
     for(let i=0;i<p.count;i++){
       const x=p.getX(i),z=p.getZ(i),y=field?map.relief(x,z):height(x,z);
@@ -139,16 +142,16 @@
     ground.setAttribute('color',new T.Float32BufferAttribute(colors,3));ground.computeVertexNormals();
     mesh(ground,new T.MeshStandardMaterial({vertexColors:true,map:soil,bumpMap:soil,bumpScale:.076,roughness:water?.44:.88}),false);
     let ripples;
-    if(water) {
+    if(water||!field&&id===20) {
       const river=new T.PlaneGeometry(160,160).rotateX(-PI/2);
       ripples=surface(392);
       ripples.repeat.set(field?285:24,field?260:16);
       const waterMat=new T.MeshPhongMaterial({color:0x46888a,specular:0xd7f8ff,shininess:27,bumpMap:ripples,bumpScale:.16});
-      mesh(river,waterMat,false).position.y=field?0:-1.97;
+      mesh(river,waterMat,false).position.y=field?0:id===20?-1.8:-1.97;
     }
-    const b=new I.Batch(),stone=new I.Batch(),light=new I.Batch(),wood=0x603326;
-    const red=field?0x853327:[0x922d24,0x28635f,0x385881,0x456344,0x4c345d][id%5];
-    const tile=snowy?0xcecdca:water?0x3a5057:style==='red'?0x7c3524:style==='forest'?0x284b3c:0x3e4246;
+    const b=new I.Batch(),stone=new I.Batch(),light=new I.Batch(),wood=field?0x603326:paint.wood;
+    const red=field?0x853327:paint.wood;
+    const tile=field?0x284b3c:paint.roof;
     function roof(x,y,z,w,d,h,fancy) {
       // Sample each slope independently so eave corners curve up above the ridge ends.
       const point=(face,s,v)=>{
@@ -177,139 +180,52 @@
       for(const s of [-1,1])b.line(x+s*w*.25,y+h,z,x+s*(w*.25+.53),y+h+.48,z,.13,0xae8149);
     }
     function building(x,y,z,width,depth,floors,fancy=false,residential=false) {
+      const flat=!field&&(paint.flat||gabled);
+      if(!field&&!residential&&['arcade','tibet','sand','minnan','terrace'].includes(arch))E.facade(b,arch,x,y,z,width,depth,floors*4.15);
+      if(residential)E.facade(b,arch,x,y,z,width,depth,floors*4.15);
       for(let i=0;i<floors;i++){
-        const w=width-i*1.2,d=depth-i*.9,wall=water&&!fancy?0xd2cfbc:0x694033;
+        const w=width-(flat?0:i*1.2),d=depth-(flat?0:i*.9),wall=field?0x694033:paint.wall;
         const entrance=residential&&i===0;
         if(entrance)E.houseShell(b,x,y,z,w,d,wall);
         else{
           b.box(x,y+1.2,z,w,3.8,d,wall);
-          b.box(x,y+.2,z,w+.75,.48,d+.75,0x594b41);
+          b.box(x,y+.2,z,w+.75,.48,d+.75,modern?0xb7b7a6:0x594b41);
         }
         for(const s of [-1,1]){
           const n=Math.round(w/1.9);
           for(let k=0;k<=n;k++) {
             const col=x+w*(k/n-.5);
-            if(!entrance||Math.abs(col-x)>1.24)b.box(col,y+1.78,z+s*d/2,.19,3.35,.29,fancy?red:wood);
+            if(!modern&&(!entrance||Math.abs(col-x)>1.24))b.box(col,y+1.78,z+s*d/2,.19,3.35,.29,fancy?red:wood);
             if(k===n)continue;
             const cx=col+w/n*.5;
             if(entrance&&Math.abs(cx-x)<2.1)continue;
             const face=d*.5+(entrance?.13:0);
-            light.box(cx,y+1.9,z+s*(face+.04),w/n*.63,1.35,.06,rand()>.32?0xffaf52:0x5d4033);
+            const windowTint=arch==='glass'?0x33576b:0x485f64;
+            if(modern&&rand()>.21)b.box(cx,y+1.9,z+s*(face+.04),w/n*(arch==='glass'?.96:.72),2.01,.08,windowTint);
+            else light.box(cx,y+1.9,z+s*(face+.04),w/n*.63,1.35,.06,rand()>.32?0xffaf52:0x5d4033);
             b.box(cx,y+1.9,z+s*(face+.09),.09,1.5,.07,wood);
             b.box(cx,y+1.8,z+s*(face+.09),w/n,.11,.07,wood);
           }
           b.box(x+s*w/2,y+1.78,z,.2,3.35,.28,red);
-          if(fancy)for(const dir of [-1,1]){
+          if(fancy&&!modern)for(const dir of [-1,1]){
             const a=x+dir*(w*.5+.43),l=z+s*(d*.5+.55);
             b.line(a,y+3.19,l,a,y+2.23,l,.045,wood);
             light.ell(a,y+2.12,l,.34,.56,.34,0xff6423,9);
             b.box(a,y+1.43,l,.114,.33,.1,0xea9526);
           }
         }
-        b.box(x,y+3,z,w+1.8,.35,d+1.8,0x3c2720);
-        roof(x,y+3.12,z,w+3.7,d+3.7,i===floors-1?2.35:1.72,fancy);
+        b.box(x,y+3,z,w+1.8,.35,d+1.8,modern?0xd7d1bc:0x3c2720);
+        if(flat){
+          b.box(x,y+3.55,z,w,.99,d,wall);
+          b.box(x,y+4.08,z,w+.46,.24,d+.46,tile);
+          if(gabled&&i===floors-1)E.gable(b,x,y+4.17,z,w+1.5,d+1.5,arch==='stone'?3.5:2.63,arch);
+        }else roof(x,y+3.12,z,w+3.7,d+3.7,i===floors-1?2.35:1.72,fancy);
         y+=4.15;
       }
     }
     function landmark({x,z}){
-      const y=height(x,z),gold=0xe5a848,ink=0x333843;
-      const rim=(r,tilt=0,col=gold)=>b.add(new T.TorusGeometry(r,.18,9,48),col,x,y+5,z,tilt,0,0);
-      const pillar=(a,h,r,c)=>b.cyl(x+a,y+h*.5,z,r,r*1.1,h,c,14);
-      b.box(x,y+.12,z,6.2,.45,5.6,0x625a4d);
-      switch(id){
-        case 0:
-        case 8:
-          for(const s of [-1,1])pillar(2.7*s,7.6,.2,red);
-          roof(x,y+7,z,7.8,5,1.65,true);
-          if(id===0){
-            b.cyl(x,y+4.15,z,2.2,2.2,2.44,red,32,PI/2);
-            b.cyl(x,y+4.15,z+1.26,2,2,.1,0xe1bf86,32,PI/2);
-            for(let j=0;j<18;j++)b.ell(x+cos(j*.35)*1.86,y+4.15+sin(j*.35)*1.86,z+1.36,.09,.09,.09,gold,8);
-          }else{
-            b.line(x,y+7,z,x,y+5.8,z,.15,ink);
-            b.cyl(x,y+4,z,1.22,1.82,3.9,0x977348,24);
-            for(const h of [2,2.5,5])b.cyl(x,y+h,z,2-h*.1,2-h*.1,.15,gold,24);
-          }
-          break;
-        case 1:
-          rim(4,0,wood);rim(3.5,0,wood);pillar(0,5,.31,wood);
-          for(let j=0;j<16;j++){
-            const a=j*PI/8;
-            b.line(x,y+5,z,x+cos(a)*4,y+5+sin(a)*4,z,.115,wood);
-            b.box(x+cos(a)*4,y+5+sin(a)*4,z,.27,1.03,1.55,0xb2753a,0,0,a);
-          }
-          break;
-        case 2:
-        case 5:
-        case 6:
-          for(let j=-4;j<=4;j++){
-            const h=12-abs(j)*1.75+rand()*2;
-            b.cyl(x+j*.76,y+h*.5,z+sin(j*8),id===5?.65:.08,1.12,h,
-              id===5?0xad5232:id===6?0x93ccdf:0xb8e8fc,6,0,0,-j*.067);
-          }
-          break;
-        case 3:building(x,y,z,4,4,2,true);break;
-        case 4:
-        case 18:
-          pillar(0,2,1.69,ink);rim(3.6);rim(3.4,.82);rim(3.35,-.86);
-          light.ell(x,y+5,z,1.4,1.4,1.4,id===4?0x80deff:0xffcc72,24);
-          if(id===18)for(let j=0;j<18;j++)light.ell(x+3.6*cos(j*.35),y+5+3.6*sin(j*.35),z,.23,.33,.23,0xff6a28,8);
-          break;
-        case 7:
-          for(const s of [-1,1])pillar(s*2.6,8,.29,red);
-          for(const h of [5.2,6.6,8]){b.box(x,y+h,z,8,.34,.52,gold);roof(x,y+h+.15,z,8,2,.85,true);}
-          break;
-        case 9:
-          b.ell(x,y+.75,z,3.3,3.7,3.3,0x9f7653);
-          pillar(-1.24,8,.65,0x634936);
-          light.box(x,y+1.42,z+3.12,1.75,1.85,.3,0xff7221);
-          break;
-        case 10:
-        case 19:
-          b.ell(x,y+.6,z,5.4,1.4,1.7,wood);
-          for(let j=-1;j<=1;j++){
-            if(j&&id===10)continue;
-            const h=11-abs(j)*2.6;
-            pillar(j*3.3,h,.11,wood);
-            for(let k=0;k<4;k++){
-              const w=1.48-k*.095;
-              b.box(x+j*3.3,y+3.38+k*h*.17,z,w*2,h*.16,.2,id===10?0xfff5dc:0xb0462a,0,0,.05);
-              b.box(x+j*3.3,y+2.5+k*h*.17,z,w*2+.2,.11,.3,wood);
-            }
-          }
-          break;
-        case 11:
-        case 13:
-          for(const s of [-1,1]){
-            const h=id===11?7:13;
-            stone.box(x+s*2,y+h/2,z,3,h,3,0x6c717a);
-            if(id===13)roof(x+s*2,y+h,z,4,4,2,true);
-            else for(const f of [-1,0,1])stone.box(x+s*2+f,y+h+.4,z, .52,.93,3,0x564b49);
-          }
-          break;
-        case 12:
-        case 14:
-        case 16:
-          for(let j=0;j<(id===14?22:4);j++){
-            const a=rand()*6-3,h=5+rand()*6;
-            pillar(a,h,id===14?.078:.14,id===14?0x667942:wood);
-            for(let i=0;i<6;i++){
-              const r=id===14?.5:1.9;
-              b.ell(x+a+(rand()-.5)*r*2.4,y+h-rand()*3,z+(rand()-.5)*r*2,r,r*.65,r,
-                id===14?0x549357:id===16?0xf6a0a2:0xc23521,8);
-            }
-          }
-          break;
-        case 15:
-        case 17:
-          for(let j=0;j<5;j++){
-            const r=2.42-j*.25;
-            b.cyl(x,y+j*2.55+1.38,z,r-.24,r,2.56,id===15?red:j%2?0xc45536:0xe4d8b6,12);
-            if(id===15)b.cyl(x,y+j*2.55+2.32,z,r*.66,r*1.56,1.4,gold,8);
-          }
-          light.ell(x,y+13.46,z,1,1,1,0xffca55);
-          break;
-      }
+      E.landmark(b,light,x,id===1||id===10?0:height(x,z),z,game.city,id,roof);
+      E.skyline(b,light,game.city,id,height,map.towers,roof);
     }
     if(field){
       for(const q of map.crossings) {
@@ -331,28 +247,6 @@
         for(const s of [-1,1])building(x+s*10,16,z,4,4,1);
         b.box(x,12,z-dir*2.58,4,6,.25,wood);
       });
-      const place=(k,x,y,z,s=1,angle=0)=>{
-        const o=I.model(I.units[k],1);o.scale.setScalar(s);o.rotation.y=angle;
-        o.position.set(x,y,z);scene.add(o);
-      };
-      for(const q of map.bases){
-        const {x,z,mode}=q,y=height(x,z);
-        place(28,x-14,y,z-10);
-        if(mode===1){
-          for(let j=0;j<3;j++){place(29,x+j*8-6,y,z-9);place(1+j,x+j*9-10,y,z+9);}
-        }else if(mode===3){
-          b.box(x,9,z,96,.19,12,0x4b5557);
-          for(let j=-44;j<46;j+=6)b.box(x+j,9.115,z,3,.03,.42,0xfaf1d9);
-          place(8,x-5,y,z-10,.72);place(22,x+19,y,z-10);place(6,x-26,y,z+10);
-        }else{
-          b.box(x,1,z+23,7,2,39,0x80664d);
-          for(let j=0;j<10;j++){
-            b.box(x,2.01,z+5+j*4,7.1,.04,.08,0x574430);
-            for(const side of [-1,1])b.cyl(x+side*3.47,1.19,z+5+j*4,.25,.29,3.1,0x5d5146,10);
-          }
-          place(12,x-9,0,z+19);place(15,x+10,0,z+29);place(13,x-12,0,z+36);
-        }
-      }
     }else{
     for(const wall of map.walls) {
       const s=Math.sign(wall.x);
@@ -369,6 +263,12 @@
       stone.box(s*8.25,3,0,5.5,12,6,0x998f7b);
       for(const z of [14,33,47]){
         const x=s*(5.65+.5*sin(z)),y=height(x,z);
+        if(modern){
+          b.cyl(x,y+2.2,z,.06,.14,4.5,0x344049,9);
+          b.cyl(x,y+4.31,z,.4,.31,.17,0x253a40,10);
+          light.ell(x,y+4.73,z,.34,.43,.34,0xffe6b1,12);
+          continue;
+        }
         b.cyl(x,y+1.85,z,.08,.14,4.4,wood,7);
         b.box(x-s*.38,y+3.74,z,1.37,.13,.16,wood);
         light.ell(x-s*.78,y+3.13,z,.27,.47,.27,0xff7125,9);
@@ -382,7 +282,7 @@
     b.box(0,7.65,3.1,5,.0+1.47,.18,0xb68e58);b.box(0,7.65,3.22,4.8,1.29,.13,0x2f2521);
     const plaque=texture(256,(ctx,n)=>{
       ctx.font='bold 70px KaiTi,serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#ffdf8d';
-      ctx.fillText(game.city.name,128,128);
+      ctx.fillText(game.city.name,128,128,246);
     });
     mesh(new T.PlaneGeometry(4.36,3.4),new T.MeshBasicMaterial({map:plaque,transparent:true}),false).position.set(0,7.63,3.31);
     for(const o of map.houses)building(o.x,o.y,o.z,o.w,o.d,o.floors,o.special,true);
@@ -413,7 +313,7 @@
     masonry.setAttribute('uv',new T.Float32BufferAttribute(uvs,2));
     mesh(masonry,new T.MeshPhongMaterial({vertexColors:true,map:brick,bumpMap:brick,bumpScale:.12,shininess:4}));
     mesh(light.geo(),new T.MeshBasicMaterial({vertexColors:true}),false);
-    const pine=pineGeometry(rand,style,id);
+    const pine=!field&&!snowy&&(water||style==='river'||style==='forest')?E.townTree(arch):pineGeometry(rand,style,id);
     const trees=field?[]:map.trees.filter(q=>abs(q.x)<79&&abs(q.z)<79);
     if(field)for(let j=0;j<2550;j++){
       const x=rand()*777-387,z=rand()*604-302;
@@ -429,11 +329,11 @@
     forest.castShadow=forest.receiveShadow=true;scene.add(forest);
     // Tapered tufts along the roadside, one draw call.
     const verts=[],tints=[];
-    for(let i=0;i<(field?13500:4500);i++){
+    for(let i=0;i<(field?13500:desert?180:4500);i++){
       const x=field?rand()*600-300:rand()*64-32,z=field?rand()*520-260:rand()*60+5;
       if((field?map.path(x,z):abs(x))<5+rand()||height(x,z)<0)continue;
       const y=height(x,z)-.08;
-      tc.set(snowy?0xb9a687:water?0x66804a:0xb58a42).multiplyScalar(rand()*.9+.5);
+      tc.set(snowy?0xb9a687:water||style==='river'?0x66804a:0xb58a42).multiplyScalar(rand()*.9+.5);
       for(let j=0;j<6;j++) {
         const ax=x+rand()*.36,az=z+rand()*.35;
         verts.push(ax-.024,y,az,ax+.034,y,az,ax+rand()*.29-.16,y+.2+rand()*.49,az+rand()*.31-.15);

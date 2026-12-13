@@ -26,12 +26,17 @@ The browser stores theme preferences, bookmarks and progress. Before changing de
 
 ## Recent additions
 
-Choose **最近收录** in the homepage directory for the nine recent additions. The footer counts days, hours, minutes and seconds from **20 November 2026 at 00:00 Beijing time (UTC+8)**. It uses the same start time after a reload or device change.
+Choose **最近收录** in the homepage directory for the 14 recent additions. The footer counts days, hours, minutes and seconds from **20 November 2026 at 00:00 Beijing time (UTC+8)**. It uses the same start time after a reload or device change.
 
 When opened from a local file, pages that need HTTP point to the [setup guide](local-services.html). With the static server running, the portal opens them directly. Campus Market, Blog Platform and Stock Quote API each require a separate service.
 
-| Project source | What it does | Entry |
+| Project | What it does | Entry |
 | --- | --- | --- |
+| AnalogIC · Analog integrated circuits | Browse analog IC projects and Cadence pre-simulation reports, search for schematics and papers, and run CircuitJS experiments. | [Visit AnalogIC](https://etherealnymph.github.io/analogic/index.html) |
+| GTA Shenzhen | Drive through Shenzhen or fly above the city skyline. | [gtashenzhen.com](https://gtashenzhen.com/?utmsource=threejs.cc&utm_medium=referral&utm_campaign=case_directory) |
+| Wander Plan · Shanghai Lujiazui | Explore Lujiazui at full scale and visit Shanghai Tower’s observation deck at 546 metres. | [shanghai.kunkun1023.xyz](https://shanghai.kunkun1023.xyz/?utm_source=threejs.cc&utm_medium=referral&utm_campaign=case_directory) |
+| Modu City | Explore the Bund, Lujiazui and Nanjing Road in an open-world Shanghai. | [modu.city](https://modu.city/) |
+| tibo.dog | Dodge and dash with a pack of dogs in a 15-minute survival game. | [tibo.dog](https://tibo.dog/) |
 | [OpenCircuit EDA 3.0](opencircuit-eda/index.html) | Build hierarchical schematics, edit netlists and measure waveforms with ngspice. | [Open](https://etherealnymph.github.io/web-projects/opencircuit-eda/index.html) · [Guide](opencircuit-eda/README.md) |
 | [Virworld Harbor](virworld/index.html) | Explore the waterfront on foot, drive across the bridge or fly to the observation deck. | [Open](https://etherealnymph.github.io/web-projects/virworld/index.html) · [Guide](virworld/README.md) |
 | [Virworld · Portal to Paintings](virworld/paintings.html) | Travel through four landscapes inspired by Chinese scroll paintings and collect twelve stamps. | [Open](https://etherealnymph.github.io/web-projects/virworld/paintings.html) · [Guide](virworld/README.md) |
@@ -44,17 +49,17 @@ When opened from a local file, pages that need HTTP point to the [setup guide](l
 
 ## Sections
 
-The 11 sections contain 109 cards. [Site search](search.html) groups them by primary URL into 94 projects. A bookmark follows the same project across sections.
+The 11 sections contain 114 cards. [Site search](search.html) groups them by primary URL into 99 projects. A bookmark follows the same project across sections.
 
 | Section | Cards | What you can do | Page and source |
 | --- | --- | --- | --- |
-| [Chip Workbench](docs/sections/workbench/README_EN.md) | 5 | Circuit simulation, OpenCircuit EDA, analog topologies and digital logic | [Visit](https://etherealnymph.github.io/web-projects/workbench.html) · [`workbench.html`](workbench.html) |
+| [Chip Workbench](docs/sections/workbench/README_EN.md) | 6 | Circuit simulation, OpenCircuit EDA, analog topologies and digital logic | [Visit](https://etherealnymph.github.io/web-projects/workbench.html) · [`workbench.html`](workbench.html) |
 | [Personal Projects](docs/sections/personal-projects/README_EN.md) | 2 | Private writing and engineering notes | [Visit](https://etherealnymph.github.io/web-projects/personal-projects.html) · [`personal-projects.html`](personal-projects.html) |
 | [Study & Competitions](docs/sections/learning-quiz/README_EN.md) | 6 | Courses, quizzes, competitions, faculty profiles and student projects | [Visit](https://etherealnymph.github.io/web-projects/learning-quiz.html) · [`learning-quiz.html`](learning-quiz.html) |
 | [Daily Check-ins](docs/sections/checkin/README_EN.md) | 5 | Check-in pages and service dashboards | [Visit](https://etherealnymph.github.io/web-projects/checkin.html) · [`checkin.html`](checkin.html) |
 | [Engineering Community](docs/sections/forum/README_EN.md) | 6 | Electronics forums, discussion boards and course notes | [Visit](https://etherealnymph.github.io/web-projects/forum.html) · [`forum.html`](forum.html) |
 | [Local Projects](docs/sections/projects/README_EN.md) | 37 | Labs, tools, virtual worlds, 3D assets and local services | [Visit](https://etherealnymph.github.io/web-projects/projects.html) · [`projects.html`](projects.html) |
-| [Games](docs/sections/games/README_EN.md) | 14 | Racing, capture the flag, sandboxes, city tours and painted landscapes | [Visit](https://etherealnymph.github.io/web-projects/games.html) · [`games.html`](games.html) |
+| [Games](docs/sections/games/README_EN.md) | 18 | Racing, capture the flag, sandboxes, city tours and painted landscapes | [Visit](https://etherealnymph.github.io/web-projects/games.html) · [`games.html`](games.html) |
 | [Books](docs/sections/books/README_EN.md) | 3 | Chinese book search and reading portals | [Visit](https://etherealnymph.github.io/web-projects/books.html) · [`books.html`](books.html) |
 | [AI Tools & Services](docs/sections/ai/README_EN.md) | 16 | Chat, creative tools and service dashboards | [Visit](https://etherealnymph.github.io/web-projects/ai.html) · [`ai.html`](ai.html) |
 | [Electronic Design](docs/sections/eda/README_EN.md) | 12 | OpenCircuit EDA, datasheets, simulation models and online tools | [Visit](https://etherealnymph.github.io/web-projects/eda.html) · [`eda.html`](eda.html) |

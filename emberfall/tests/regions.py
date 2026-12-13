@@ -24,7 +24,7 @@ with sync_playwright() as pw:
     click('#regionsList')
     p.fill('#lookup','珠海')
     wait('#destination','双航母')
-    port=p.inner_text('#destination').split(' · ')[1]
+    port=p.inner_text('#destination').split(' · ')[0]
     shot('port-map')
     click('#visitCity')
     wait('#location',port)
@@ -47,14 +47,18 @@ with sync_playwright() as pw:
     p.fill('#lookup',port)
     wait('#destination','已解放')
     p.fill('#lookup','成都市')
-    inland=p.inner_text('#destination').split(' · ')[1]
+    inland=p.inner_text('#destination').split(' · ')[0]
     assert inland!=port
     click('#visit')
     wait('#location','成都市')
     wait('#campaignMap','进入城池')
-    key('g')
+    key('m')
+    wait('#toCityGate',inland)
+    click('#toCityGate')
     wait('#location',inland)
+    key('g')
     wait('#phase','等待指令')
+    wait('#location',inland)
     shot('inland')
     key('g')
     assert p.locator('[data-launch]').count()==0
@@ -65,6 +69,7 @@ with sync_playwright() as pw:
     p.fill('#lookup','拉萨市')
     click('#visitCity')
     wait('#phase','等待指令')
+    p.wait_for_function("!document.querySelector('#modal').open && document.querySelector('#loading').hidden")
     key('g')
     wait('#opStage','等待你的指令')
     shot('plateau-orders')
@@ -75,7 +80,7 @@ with sync_playwright() as pw:
         for selector in ['#visitCity','#visit','#navigate']:
             el=p.locator(selector)
             box=el.bounding_box()
-            assert box and box['x']>=0 and box['x']+box['width']<=w+.5,(selector,box)
+            assert box and box['x']>=0 and box['x']+box['width']<=w+.5 and box['y']+box['height']<=h+.5,(selector,box)
         shot('region-'+str(w))
     browser.close()
     assert not errors,errors

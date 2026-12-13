@@ -6,7 +6,28 @@
   const gates=[{x:0,z:0,name:'南门'},{x:half,z:-half,name:'东门'},
     {x:0,z:-span,name:'北门'},{x:-half,z:-half,name:'西门'}];
   const edge=(x,z)=>max(abs(x),abs(z+half))-half;
-  const coast=id=>E.campaigns[id].style==='coast';
+  const coast=id=>['coast','strait'].includes(E.campaigns[id].style);
+  function dunes(c,x,z){
+    const fade=E.clamp((z-13)/53,0,1)*E.clamp((abs(x)-14)/40,0,1);
+    return fade*(7.8+5.2*sin(.078*x+.04*z+c.variant)+2.4*cos(.125*z-.036*x));
+  }
+  function riverBed(h,x,z,c){
+    const bank=abs(x-40-1.6*sin(z*.04+c.variant));
+    const k=E.clamp((20-bank)/8,0,1)*E.clamp((21-abs(x-40))/6,0,1);
+    const channel=k*E.clamp((z+span-12)/26,0,1)*E.clamp((75-z)/15,0,1);
+    const ramp=E.clamp((28-abs(x-40))/4,0,1)*E.clamp((10-Math.min(abs(z-36),abs(z-crossing(z))))/5,0,1);
+    return h*(1-ramp)*(1-channel)-5*channel;
+  }
+  // Bridges intersect cross streets. The tile mesh and walking surface share
+  // the same deck elevation, while the channel itself stays below water.
+  const crossing=z=>Math.round((z+32)/160)*160-32;
+  const deck=(x,z)=>abs(x-40)<=24&&(abs(z-crossing(z))<=4.6||abs(z-36)<=4.6)&&z>-span+22;
+  const scenic={
+    desert:[-43,73,.02,'沙丘观景',-.45],
+    river:[18,54,.83,'沿江观景',-.11],
+    coast:[53,155,Math.PI+.4,'海岸码头',.01],
+    strait:[53,155,Math.PI+.36,'海峡观景',.02]
+  };
   const extent=(q,p)=>{
     const x=p.x-q.x,z=p.z-q.z;
     return coast(q.id)&&abs(x)<1180&&z>0?max(abs(x)-1080,z-850):edge(x,z);
@@ -15,6 +36,7 @@
   function lane(t){return abs(t-round(t/80)*80);}
   function lot(id,x,z){
     const a=floor(x/20),b=floor(z/20),cx=a*20+10,cz=b*20+10;
+    if(E.campaigns[id].style==='river'&&abs(cx-40)<20)return;
     if(edge(cx,cz)>-16||max(abs(cx),abs(cz))<80||hypot(cx,cz+half)<57)return;
     const seed=(Math.imul(a,73856093)^Math.imul(b,19349663)^Math.imul(id+79,83492791))>>>0;
     if((seed%17)===0||(abs(a%16)===7&&abs(b%16)<4))return;
@@ -25,10 +47,14 @@
   function slope(id,x,z){
     const e=edge(x,z),t=E.clamp((-e-30)/120,0,1);
     const hills=sin(.003*x+id)*sin(z*.004)*8+cos(x*.008+z*.005)*3;
-    return t*hills*E.clamp((hypot(x,z+half)-64)/86,0,1);
+    const river=E.campaigns[id].style==='river'?E.clamp((abs(x-40)-25)/42,0,1):1;
+    return river*t*hills*E.clamp((hypot(x,z+half)-64)/86,0,1);
   }
   function districtHeight(id,x,z){
-    const h=slope(id,x,z),o=lot(id,x,z);
+    const c=E.campaigns[id],o=lot(id,x,z);
+    let h=slope(id,x,z);
+    if(c.style==='river'&&abs(x-40)<21)h=riverBed(h,x,z,c);
+    if(c.style==='desert')h+=dunes(c,x,z);
     if(!o)return h;
     const k=E.clamp((9-max(abs(x-o.x),abs(z-o.z)))/3,0,1);
     return h+(slope(id,o.x,o.z)-h)*k;
@@ -165,6 +191,6 @@
   }
   const cityState=id=>({id,open:[false,false,false,false]});
   const isAir=m=>[3,6,7,8].includes(m);
-  Object.assign(E,{half,span,gates,edge,extent,coast,gateAt,lot,lane,districtHeight,openGround,
+  Object.assign(E,{half,span,gates,edge,extent,coast,dunes,riverBed,deck,scenic,gateAt,lot,lane,districtHeight,openGround,
     cityState,isAir,interaction,use,walkWall,districtLife,roomAt,homeParts,clearHome,door,lintel});
 })(typeof module==='object'?require('./campaign.js'):Ember);

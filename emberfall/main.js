@@ -27,11 +27,11 @@
   let strategic=null,lastChart=0;
   const paused=()=>modal.open&&!strategic||loading||document.hidden;
   function save(){
-    try{localStorage.setItem(storage,JSON.stringify({records,quality,sensitivity,selected,volume:sound.volume,music:sound.music,muted:sound.muted}));}
+    try{localStorage.setItem(storage,JSON.stringify({catalog:3,records,quality,sensitivity,selected,volume:sound.volume,music:sound.music,muted:sound.muted}));}
     catch{}
   }
   try{
-    const data=JSON.parse(localStorage.getItem(storage));
+    const data=E.migrateProgress(JSON.parse(localStorage.getItem(storage)));
     if(data){
       records=data.records||{};quality=data.quality||1;sensitivity=data.sensitivity||1;
       if(cities[data.selected])selected=data.selected;
@@ -47,7 +47,7 @@
     $('climate').innerHTML='<span>'+icon(['sun','rain','snow','rain'][c.weather])+weather[c.weather]+'</span><span>'+icon('clock')+time(c.hour)+'</span>';
     const n=Object.keys(records).length;
     label('score',pad2(n)+' / '+cities.length);
-    $('marks').innerHTML=E.cities.map((_,j)=>'<i class="'+(j<n*E.cities.length/cities.length?'on':'')+'"></i>').join('');
+    $('marks').innerHTML=E.cities.slice(0,20).map((_,j)=>'<i class="'+(j<n*20/cities.length?'on':'')+'"></i>').join('');
     $('sound').innerHTML=icon(sound.muted?'mute':'audio');
     save();
   }
@@ -102,7 +102,7 @@
     modal.className='wide campaignMap';
     $('mapFullscreen').hidden=false;$('changeMap').hidden=false;
     label('changeMap','全国地图');$('changeMap').onclick=atlas;
-    strategic=E.commandPanel(panel,game,close);lastChart=0;
+    strategic=E.commandPanel(panel,game,close,depots);lastChart=0;
   }
   $('campaignMap').onclick=armyMap;
   $('interact').onclick=interact;
@@ -126,8 +126,8 @@
   $('config').onclick=settings;
   function guide(){
     popup('Controls','操作指南',
-      '<p>进入城池就能单独行动。点击画面或「开火」，按住可连续发射。按 Q 才会派出部队，队伍会自行推进、增援和占领。再次按 Q 可直接结算本城。点击小地图或按 M 打开全国地图。在远征营地按 L 看局部路网，靠近驿站或基地按 E 互动。</p>'+
-      [['W A S D / Shift','移动 / 快跑'],['C / Z','蹲伏 / 卧倒，再按恢复站立'],['鼠标 / 方向键','转动视角'],['右键 / X / 滚轮','按住开镜 / 切换镜头 / 调倍率'],['左键 / F','脉冲或星瞳狙击 / 星火弹'],['G / M','全城指挥与炮兵部署 / 全国地图'],['E','破门后登墙或下墙，房屋可直接走入'],['V / 1–0','选择载具 / 快速切换'],['空格 / C','跳跃或上升 / 飞机下降'],['B / T','招募 / 切换速度'],['Esc / P','释放鼠标或暂停']].map(([key,name])=>'<div class="row"><b>'+key+'</b>'+name+'</div>').join('')+
+      '<p>进入城池就能单独行动。点击画面或「开火」，按住可连续发射。按 Q 才会派出部队，队伍会自行推进、增援和占领。再次按 Q 可直接结算本城。点击小地图或按 M 打开全国地图。搜索地名后选「进入城池」即可到达城外，选「城郊漫游」则先进入聚落。在远征营地按 L 看局部路网，靠近驿站或基地按 E 互动。</p>'+
+      [['W A S D / Shift','移动 / 快跑'],['C / Z','蹲伏 / 卧倒，再按恢复站立'],['鼠标 / 方向键','转动视角'],['右键 / X / 滚轮','按住开镜 / 切换镜头 / 调倍率'],['左键 / F','脉冲或星瞳狙击 / 星火弹'],['G / M','全城指挥与炮兵部署 / 全国地图'],['E','破门后登墙或下墙，房屋可直接走入'],['H / E','查看基地 / 在基地内整备'],['R','星陨导弹 · 城内支援技能'],['V / 1–0','选择载具 / 快速切换'],['空格 / C','跳跃或上升 / 飞机下降'],['B / T','招募 / 切换速度'],['Esc / P','释放鼠标或暂停']].map(([key,name])=>'<div class="row"><b>'+key+'</b>'+name+'</div>').join('')+
       '<p>点击场景锁定鼠标，Esc 释放。触屏拖动转向，摇杆推满快跑。小地图上绿色为行人，蓝色为友军，红色为对手，金色为目的地。</p>',game?pause:close);
   }
   $('guide').onclick=guide;
@@ -167,16 +167,24 @@
   }
   $('atlas').onclick=$('nation').onclick=$('miniMap').onclick=atlas;
   function cityList(){
-    popup('Campaigns','选择城池','<button id="regionsList" class="primary">全国地图 · 473 座地区城池</button><div class="options citylist">'+E.cities.map((c,i)=>
+    popup('Campaigns','选择城池','<div class="catalogTabs"><button id="regionsList">全国地图</button>'+
+      ['全部 40 城','沙漠','沿江','沿海','海峡'].map((t,i)=>'<button data-family="'+i+'" class="'+(i?'':'active')+'">'+t+'</button>').join('')+
+      '</div><div class="options citylist">'+E.cities.map((c,i)=>
       '<button data-city="'+i+'" class="'+(i===selected?'active':'')+'"><small>'+pad2(i+1)+(records[i]?' 已解放':'')+'</small>'+c.name+'<em>'+c.land+' · '+(E.coast(i)?'双航母':weather[c.weather])+'</em></button>').join('')+'</div>');
     modal.className='wide';
     $('regionsList').onclick=atlas;
+    const tabs=panel.querySelectorAll('[data-family]');
+    for(const b of tabs)b.onclick=()=>{
+      tabs.forEach(t=>t.classList.toggle('active',b===t));
+      const style=['','desert','river','coast','strait'][b.dataset.family];
+      panel.querySelectorAll('[data-city]').forEach(item=>item.hidden=!!style&&cities[item.dataset.city].style!==style);
+    };
     panel.querySelectorAll('[data-city]').forEach(b=>b.onclick=()=>{choose(+b.dataset.city);deploy();});
   }
   function deploy(){
     const c=cities[selected];
     popup('Campaign '+pad2(selected+1),c.name+' · '+c.land,
-      '<p>城外地标为'+c.landmark+'。突破城门，占领中心广场。四面城墙各长 5.12 公里。'+(E.coast(selected)?'沿海战区配有双航母舰队。':'')+(records[selected]?'上次用时 '+records[selected].time+' 秒。':'')+'</p>'+
+      '<p>风貌取材于'+c.landmark+'。城市为缩尺场景，环城墙和基地为游戏设施。四面城墙各长 5.12 公里。'+(E.coast(selected)?'沿海战区配有双航母舰队。':'')+(records[selected]?'上次用时 '+records[selected].time+' 秒。':'')+'</p>'+
       '<div class="row"><b>'+time(c.hour)+'　'+weather[c.weather]+'</b>友军 6,000 · 守军 '+((9+c.level*2)*1000).toLocaleString('zh-CN')+'</div>'+
       '<button class="primary" id="send">下令进攻</button><button id="direct">先进入战场</button><button id="roster">选择其他城池</button>',cityList);
     $('send').onclick=()=>load(outdoors().battle(selected),true);
@@ -248,7 +256,7 @@
       m.beginPath();m.arc(q.x,q.z,5,0,Math.PI*2);m.fillStyle='#ff5e43';m.fill();
     }
     function target(i){
-      if(E.cities[i]){g.choose(i);choose(i);}else g.goal=sites[i];
+      if(i<g.map.gates.length){g.choose(i);choose(i);}else g.goal=sites[i];
       close();show('目的地 · '+(sites[i].name||cities[i].name));
     }
     sites.forEach((q,i)=>{
@@ -270,7 +278,7 @@
   function interact(){
     if(E.use(game)){zoom=false;tick=0;return;}
     if(field.pending){field.pending.resolve();return;}
-    if(game.base){game.supply();return;}
+    if(E.atBase(game)){depots();return;}
     if(game.near<0){atlas();return;}
     choose(game.near);game.choose(selected);deploy();
   }
@@ -290,6 +298,7 @@
     popup('Mission report',g.city.name+(g.won?' · 已解放':' · 未完成'),
       '<p>本城任务已结束。部队原地待命。攻破 '+g.map.state.open.filter(Boolean).length+' / 4 门。</p>'+
       '<div class="row">剩余兵力<b>我方 '+army.total(g,1)+' · 守军 '+army.total(g,-1)+'</b></div>'+
+      (g.star.casts?'<div class="row">星陨支援<b>'+g.star.casts+' 次</b></div>':'')+
       (army.artillery.some(b=>b.rounds)?'<div class="row">炮兵支援<b>'+army.artillery.filter(b=>b.rounds).length+' 处城墙 · '+army.artillery.reduce((n,b)=>n+b.rounds,0)+' 轮</b></div>':'')+
       (army.fleet?'<div class="row">舰队行动<b>出动 '+army.fleet.sorties+' 架次 · '+(army.fleet.won?'海域已控制':'海域未控制')+'</b></div>':'')+
       [['作战用时',seconds+' 秒'],['击退守军',(s.taken+army.taken)+' 人 · 个人 '+s.personal+' 人'],['招募与增援',s.hired+' / '+s.saved+' 人'],['己方损失',(s.loss+army.loss)+' 人'],['解放进度',Object.keys(records).length+' / '+cities.length]].map(([k,v])=>'<div class="row">'+k+'<b>'+v+'</b></div>').join('')+
@@ -301,7 +310,7 @@
     $('pick').onclick=()=>{home();cityList();};$('quit').onclick=home;
   }
   function squad(){
-    popup('Reinforcements','招募部队','<p>补给 '+Math.floor(game.budget)+'　·　队伍 '+game.friends+' / 18</p>'+
+    popup('Reinforcements','招募部队','<p>随行小队跟在你身后，合成旅听从独立指令。</p><p>补给 '+Math.floor(game.budget)+'　·　队伍 '+game.friends+' / 18</p>'+
       classes.map((s,i)=>'<div class="row"><div class="unit">'+s.name+'<em>'+s.info+'</em></div><button data-hire="'+i+'" '+
         (s.cost>game.budget||game.friends+(i===0?2:1)>18?'disabled':'')+'>招募 · '+s.cost+'</button></div>').join('')+
       '<button id="backGame" class="primary">返回战场</button>');
@@ -309,6 +318,37 @@
     $('backGame').onclick=close;
   }
   $('squad').onclick=squad;
+  function depots(){
+    const g=game,here=E.atBase(g);
+    popup('Logistics',here?.name||'基地与战备',
+      (here?'<p>护甲 '+Math.ceil(g.p.hp)+'　个人补给 '+Math.floor(g.budget)+(g.star?'　星陨 '+g.star.charges+'/3':'')+'</p>'+
+        '<div class="depotActions"><button id="supplyStock" class="primary" '+(here.supplies<60?'disabled':'')+'>领取物资 · 60</button>'+
+        '<button id="staffStock" '+(here.reserve<2||g.friends>16?'disabled':'')+'>调入 2 人</button></div>'+
+        '<p>领取物资可恢复护甲和能量，补满星陨。人员可直接加入随行小队。</p>'+
+        '<div class="rideGrid">'+here.stock.map(s=>'<button data-gear="'+s.mode+'" '+(!s.left?'disabled':'')+'>'+modes[s.mode].name+' × '+s.left+'</button>').join('')+'</div>':
+        '<p>选择基地可直接前往。抵达后按 E 或 H 领取装备、补充人员和物资。</p>')+
+      '<div class="baseList">'+g.bases.map((q,i)=>'<button data-base="'+i+'" class="'+(q===here?'active':'')+'"><b>'+q.name+
+        '</b><span>'+q.reserve+' 人 · '+q.supplies+' 物资 · '+q.stock.reduce((n,s)=>n+s.left,0)+' 载具</span><small>'+
+        (q===here?'所在基地':'前往　'+Math.round(E.distance(q,g.p))+' m')+'</small></button>').join('')+'</div>'+
+      '<button id="depotDone">'+(here?'返回基地现场':'返回')+'</button>');
+    $('depotDone').onclick=close;
+    panel.querySelectorAll('[data-base]').forEach(btn=>btn.onclick=()=>{
+      const q=g.bases[btn.dataset.base];
+      if(E.visitBase(g,q)){
+        close();zoom=false;tick=0;show(q.name+' · E 领取物资和装备');
+      }else{close();show('恢复后可前往基地');}
+    });
+    if(here){
+      $('supplyStock').onclick=()=>{E.provision(g,here,'supply');depots();};
+      $('staffStock').onclick=()=>{E.provision(g,here,'staff');depots();};
+      panel.querySelectorAll('[data-gear]').forEach(btn=>btn.onclick=()=>{
+        const ok=E.provision(g,here,'vehicle',+btn.dataset.gear);
+        close();zoom=false;show(ok?modes[g.p.mode].name+' · 已领取':'当前无法领取');
+      });
+    }
+  }
+  $('depotBtn').onclick=depots;
+  $('starBtn').onclick=()=>E.starCast(game);
   function ride(i){
     if(i===10&&game.army?.fleet){
       const c=game.army.fleet.carriers[0];
@@ -335,12 +375,18 @@
     const destination=g.goal.name||g.city.name;
     const local=g.local?.name;
     const exploring=f&&g.goal.name&&E.distance(g.goal,p)<42;
-    const act=E.interaction(g);
+    const act=E.interaction(g)||(E.atBase(g)?'基地整备':'');
+    $('starBtn').hidden=!g.star;
+    if(g.star){
+      label('starText',g.star.cool>0?'充能 '+Math.ceil(g.star.cool)+'s':'星陨导弹 ×'+g.star.charges);
+      $('starBtn').disabled=g.star.cool>0;
+    }
     $('interact').hidden=!act;label('interact',act?'E　'+act:'');
     const regional=f&&g.local?.cityId!=null&&!field.pending;
     $('campaignMap').hidden=!!f&&!regional;
     if($('campaignMap').dataset.regional!==String(!!regional)){
       $('campaignMap').dataset.regional=String(!!regional);
+      $('campaignMap').title=regional?'进入对应城池 [G]':'全城指挥 [G]';
       $('campaignMap').innerHTML=(regional?'进入城池':'指挥')+' <kbd>G</kbd>';
     }
     label('phase',g.room?'室内 · '+g.room.label:p.wall?'城墙步道':f?'郊野远征':active?'解放行动':g.solo?'单独行动 · 部队待命':'等待指令');
@@ -497,8 +543,8 @@
     if(e.code==='Space'||e.code.startsWith('Arrow'))e.preventDefault();
     if(e.repeat)return;
     press(e.code);
-    const fn={KeyQ:order,KeyG:armyMap,KeyB:squad,KeyV:vehicle,KeyT:changeSpeed,KeyP:pause,Escape:pause,KeyM:atlas,KeyN:atlas,KeyL:worldMap,
-      KeyC:()=>game.stance(1),KeyZ:()=>game.stance(2),KeyX:()=>{zoom=!zoom;},KeyE:()=>{if(game.room)return;if(game.field||E.interaction(game))interact();else show('房屋直接走进门洞 · 破门后靠近城墙按 E');}}[e.code];
+    const fn={KeyQ:order,KeyG:armyMap,KeyH:depots,KeyR:()=>E.starCast(game),KeyB:squad,KeyV:vehicle,KeyT:changeSpeed,KeyP:pause,Escape:pause,KeyM:atlas,KeyN:atlas,KeyL:worldMap,
+      KeyC:()=>game.stance(1),KeyZ:()=>game.stance(2),KeyX:()=>{zoom=!zoom;},KeyE:()=>{if(game.room)return;if(game.field||E.interaction(game)||E.atBase(game))interact();else show('房屋直接走进门洞 · 破门后靠近城墙按 E');}}[e.code];
     if(fn)fn();
     if(/^Digit[0-9]$/.test(e.code))ride((Number(e.code.at(-1))+9)%10);
   });

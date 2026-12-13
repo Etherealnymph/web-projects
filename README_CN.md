@@ -26,12 +26,17 @@ python -m http.server 8123 --bind 127.0.0.1
 
 ## 最近收录
 
-在首页「项目目录」选择 **最近收录**，可一次查看这次新增的 9 个入口。页脚的「本站已运行」从北京时间 **2026 年 11 月 20 日零点** 起算，按当前时间显示累计天、时、分、秒。刷新或切换设备后继续使用同一起点。
+在首页「项目目录」选择 **最近收录**，可翻页查看 14 个入口。页脚的「本站已运行」从北京时间 **2026 年 11 月 20 日零点** 起算，按当前时间显示累计天、时、分、秒。刷新或切换设备后继续使用同一起点。
 
 直接双击首页时，需要 HTTP 的新增页面会先打开[本地启动指南](local-services.html)。通过静态服务访问首页即可直接进入这些页面。知集、博客平台和 A 股行情后端各有单独的服务。
 
-| 项目源码 | 用途 | 入口 |
+| 项目 | 用途 | 入口 |
 | --- | --- | --- |
+| AnalogIC · 观澜模拟集成电路 | 在观澜子站浏览模拟 IC 工程和 Cadence 前仿真报告，检索电路图与论文，进入 CircuitJS 做实验。 | [进入子站](https://etherealnymph.github.io/analogic/index.html) |
+| GTA Shenzhen · 深圳自由探索 | 在深圳街头驾车，或飞到高处俯瞰城市天际线。 | [gtashenzhen.com](https://gtashenzhen.com/?utmsource=threejs.cc&utm_medium=referral&utm_campaign=case_directory) |
+| 漫游计划 · 上海陆家嘴 | 漫游按真实比例还原的陆家嘴，登上 546 米高的上海中心观光厅。 | [shanghai.kunkun1023.xyz](https://shanghai.kunkun1023.xyz/?utm_source=threejs.cc&utm_medium=referral&utm_campaign=case_directory) |
+| 魔都 City · Modu City | 在上海开放世界里探索外滩、陆家嘴和南京路，体验城市生活。 | [modu.city](https://modu.city/) |
+| tibo.dog · 小狗生存战 | 带领小狗伙伴移动、冲刺，躲开成群的敌人，坚持 15 分钟。 | [tibo.dog](https://tibo.dog/) |
 | [OpenCircuit EDA 3.0](opencircuit-eda/index.html) | 搭建分层原理图，编辑网表，用 ngspice 仿真并在仪器台测量波形。 | [打开](https://etherealnymph.github.io/web-projects/opencircuit-eda/index.html) · [说明](opencircuit-eda/README.md) |
 | [澜港 · Virworld](virworld/index.html) | 在滨水城市步行、驾驶和飞行，穿过澄江跨海桥，登上观景厅拍摄明信片。 | [打开](https://etherealnymph.github.io/web-projects/virworld/index.html) · [说明](virworld/README.md) |
 | [画卷之门 · Virworld](virworld/paintings.html) | 进入四座立体画境，沿河乘船、步行寻访地标，收集十二枚印记。 | [打开](https://etherealnymph.github.io/web-projects/virworld/paintings.html) · [说明](virworld/README.md) |
@@ -44,17 +49,17 @@ python -m http.server 8123 --bind 127.0.0.1
 
 ## 主题分区
 
-11 个分区合计 109 张卡片。按主链接去重后，[全站搜索](search.html) 收录 94 个项目。同一项目在不同分区共用收藏状态。
+11 个分区合计 114 张卡片。按主链接去重后，[全站搜索](search.html) 收录 99 个项目。同一项目在不同分区共用收藏状态。
 
 | 分区说明 | 卡片数 | 内容 | 网页与源码 |
 | --- | --- | --- | --- |
-| [芯片工作台](docs/sections/workbench/README_CN.md) | 5 | 电路仿真、OpenCircuit EDA、拓扑探索与数字逻辑 | [打开](https://etherealnymph.github.io/web-projects/workbench.html) · [`workbench.html`](workbench.html) |
+| [芯片工作台](docs/sections/workbench/README_CN.md) | 6 | 电路仿真、OpenCircuit EDA、拓扑探索与数字逻辑 | [打开](https://etherealnymph.github.io/web-projects/workbench.html) · [`workbench.html`](workbench.html) |
 | [个人项目](docs/sections/personal-projects/README_CN.md) | 2 | 私人写作与工程札记 | [打开](https://etherealnymph.github.io/web-projects/personal-projects.html) · [`personal-projects.html`](personal-projects.html) |
 | [学习题库](docs/sections/learning-quiz/README_CN.md) | 6 | 课程、题库、竞赛、师资查询和大创招募 | [打开](https://etherealnymph.github.io/web-projects/learning-quiz.html) · [`learning-quiz.html`](learning-quiz.html) |
 | [每日签到](docs/sections/checkin/README_CN.md) | 5 | 常用服务的签到和个人中心入口 | [打开](https://etherealnymph.github.io/web-projects/checkin.html) · [`checkin.html`](checkin.html) |
 | [论坛社区](docs/sections/forum/README_CN.md) | 6 | 电子工程论坛、留言板与课程笔记 | [打开](https://etherealnymph.github.io/web-projects/forum.html) · [`forum.html`](forum.html) |
 | [本地项目](docs/sections/projects/README_CN.md) | 37 | 实验、工具、3D 漫游、模型库与本地服务 | [打开](https://etherealnymph.github.io/web-projects/projects.html) · [`projects.html`](projects.html) |
-| [游戏分区](docs/sections/games/README_CN.md) | 14 | 水上竞速、夺旗演习、沙盒、城市漫游与画境探索 | [打开](https://etherealnymph.github.io/web-projects/games.html) · [`games.html`](games.html) |
+| [游戏分区](docs/sections/games/README_CN.md) | 18 | 水上竞速、夺旗演习、沙盒、城市漫游与画境探索 | [打开](https://etherealnymph.github.io/web-projects/games.html) · [`games.html`](games.html) |
 | [书籍分区](docs/sections/books/README_CN.md) | 3 | 中文电子书检索与阅读入口 | [打开](https://etherealnymph.github.io/web-projects/books.html) · [`books.html`](books.html) |
 | [AI 分区](docs/sections/ai/README_CN.md) | 16 | 模型对话、创作工具与服务控制台 | [打开](https://etherealnymph.github.io/web-projects/ai.html) · [`ai.html`](ai.html) |
 | [电子设计](docs/sections/eda/README_CN.md) | 12 | OpenCircuit EDA、器件手册、仿真模型与在线工具 | [打开](https://etherealnymph.github.io/web-projects/eda.html) · [`eda.html`](eda.html) |

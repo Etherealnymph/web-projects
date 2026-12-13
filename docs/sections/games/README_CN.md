@@ -8,7 +8,7 @@
 
 [![游戏分区 · Games](../../guanlan-games.jpg)](https://etherealnymph.github.io/web-projects/games.html)
 
-## 项目清单 (14)
+## 项目清单 (18)
 
 《逐潮》和《群岛前线》都能从完整目录离线启动。点击或按键后启用声音，可在设置里分别调整配乐、事件音效、环境和移动声。联机站点需联网。
 
@@ -16,6 +16,10 @@
 
 | 项目 | 用途 | 资料或外站 |
 | --- | --- | --- |
+| GTA Shenzhen · 深圳自由探索 | 在深圳街头驾车，或飞到高处俯瞰城市天际线。 | [gtashenzhen.com](https://gtashenzhen.com/?utmsource=threejs.cc&utm_medium=referral&utm_campaign=case_directory) |
+| 漫游计划 · 上海陆家嘴 | 漫游按真实比例还原的陆家嘴，登上 546 米高的上海中心观光厅。 | [shanghai.kunkun1023.xyz](https://shanghai.kunkun1023.xyz/?utm_source=threejs.cc&utm_medium=referral&utm_campaign=case_directory) |
+| 魔都 City · Modu City | 在上海开放世界里探索外滩、陆家嘴和南京路，体验城市生活。 | [modu.city](https://modu.city/) |
+| tibo.dog · 小狗生存战 | 带领小狗伙伴移动、冲刺，躲开成群的敌人，坚持 15 分钟。 | [tibo.dog](https://tibo.dog/) |
 | MK48.io | 多人在线海战 IO 游戏，操控战舰对战、升级并争夺海域。 | [mk48.io](https://mk48.io/) |
 | Suroi 1v1 | 开源吃鸡风格射击游戏的一对一竞技模式，开局快、节奏紧凑。 | [1v1.suroi.io](https://1v1.suroi.io/) |
 | Kiomet | 多人即时战略游戏，占领领土、扩张势力并吞并对手。 | [kiomet.com](https://kiomet.com/) |

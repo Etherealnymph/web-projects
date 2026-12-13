@@ -19,9 +19,9 @@
     panel.innerHTML='<div class="geography"><div><canvas id="earth" width="1070" height="760" aria-label="全国漫游地图，点选任意落脚点"></canvas>'+
       '<div class="legend">● 地区城池　<span>◆ 精选城池</span>　◎ 当前位置　·　地图可自由选点</div></div>'+
       '<div class="atlasChoices"><input type="search" id="lookup" placeholder="搜索省份、城市或区县" aria-label="搜索地名"><div id="regions"></div>'+
-      '<div id="atlasLinks"></div><div id="towns"></div></div></div>'+
+      '<div id="atlasLinks"></div><div id="towns"></div><button id="toCityGate" hidden></button></div></div>'+
       '<div class="travelbar"><strong id="destination"></strong><button id="navigate">设为目的地</button><button id="visit">从这里出发</button><button id="visitCity" class="primary">进入城池</button></div>'+
-      '<p>缩尺地形 · '+E.places.length+' 个地名点 · 每处均有独立虚构城池。卫星底图 NASA Blue Marble，地名 modood、QWeather。'+
+      '<p>共 '+E.strongholds.length+' 个地点，含 40 座精选城市。地形和建筑按比例缩小并改编，城墙和基地为游戏设施。卫星底图 NASA Blue Marble，地名 modood、QWeather。'+
       (active?'当前行动正在进行，可设置目的地，结算后可快速前往。':'')+'</p>';
     const el=id=>panel.querySelector('#'+id);
     const canvas=el('earth'),ctx=canvas.getContext('2d'),list=el('regions'),towns=el('towns');
@@ -48,6 +48,13 @@
         ctx.save();ctx.translate(px(q),py(q));ctx.rotate(.785);
         ctx.fillStyle='#ffb457';ctx.fillRect(-5,-5,10,10);ctx.restore();
       }
+      const associated=selectedFort(selection);
+      if(associated){
+        const corner={x:associated.x-E.half,z:associated.z-E.span};
+        ctx.lineWidth=2;ctx.strokeStyle='#78eaff';
+        ctx.strokeRect(px(corner),py(corner),px(associated)*2-2*px(corner),py(associated)-py(corner));
+        dot(associated,3,'#78eaff');
+      }
       if(here){
         ctx.lineWidth=3;ctx.strokeStyle='#a3f8ff';ctx.setLineDash([8,9]);
         ctx.beginPath();ctx.moveTo(px(here),py(here));ctx.lineTo(px(selection),py(selection));ctx.stroke();ctx.setLineDash([]);
@@ -59,13 +66,18 @@
       const w=ctx.measureText(selection.name).width+32,l=E.clamp(x,2+w/2,1068-w/2),t=E.clamp(y-66,3,707);
       ctx.fillStyle='#0d151ceb';ctx.fillRect(l-w/2,t,w,46);ctx.fillStyle='#ffe0a0';ctx.fillText(selection.name,l,t+31);
     }
+    const selectedFort=q=>E.forts.includes(q)?q:E.strongholds[q.cityId];
     function select(q){
       selection=q;
-      const fort=E.strongholds[q.cityId];
-      el('destination').textContent=q.name+(fort?' · '+fort.name+(E.coast(fort.id)?' · 双航母':'')+(records[fort.id]?' · 已解放':''):'')+
+      const direct=E.forts.includes(q);
+      const fort=selectedFort(q);
+      el('visit').hidden=direct&&q.source==null;
+      el('destination').textContent=(fort?fort.name:q.name)+(fort?(E.coast(fort.id)?' · 双航母':'')+(records[fort.id]?' · 已解放':''):'')+
         (here?'　'+(E.distance(q,here)/1000).toFixed(2)+' km':'');
       el('visit').textContent=fort?'城郊漫游':here?'快速前往':'从这里出发';
       el('visit').classList.toggle('primary',!fort);
+      el('toCityGate').hidden=direct||!fort;
+      if(fort)el('toCityGate').textContent='前往'+fort.name+'南门 · 设为目的地';
       el('visitCity').hidden=!fort;
       el('visitCity').disabled=active;
       for(const b of towns.querySelectorAll('button'))b.classList.toggle('active',b.place===q);
@@ -82,24 +94,28 @@
       }
       towns.scrollTop=0;select(selected||choices[0]||r.towns[0]);
     }
-    const special={full:'远征营地与虚构城池',name:'战役',towns:[E.hub,...E.forts]};
+    const special={full:'远征营地与精选城市',name:'战役',towns:[E.hub,...E.forts]};
     function filter(q='',init=false){
       filterText=q;list.replaceChildren();
       const matches=regions.filter(r=>r.full.includes(q)||r.towns.some(t=>matchesPlace(t,q)));
       for(const r of matches) {
         const b=document.createElement('button');b.textContent=r.name;b.onclick=()=>show(r);list.append(b);
       }
-      if(!q||special.full.includes(q)||special.towns.some(t=>t.name.includes(q)))matches.push(special);
+      if(q&&special.towns.some(t=>t.source==null&&(t.name===q||t.name===q+'市')))matches.unshift(special);
+      else if(!q||special.full.includes(q)||special.towns.some(t=>t.name.includes(q)))matches.push(special);
       if(matches.length){
-        const near=init&&here&&[...E.places,...special.towns].sort((a,b)=>E.distance(here,a)-E.distance(here,b))[0];
+        const local=init&&here&&E.around(here.x,here.z).forts.find(f=>E.extent(f,here)<110);
+        const near=local?(E.places[local.source]||local):
+          init&&here&&[...E.places,...special.towns].sort((a,b)=>E.distance(here,a)-E.distance(here,b))[0];
         show(near?regions.find(r=>r.full===near.region)||special:matches[0],near||null);
-      }else {towns.textContent='未找到地名，请换一个关键词。';el('visitCity').hidden=true;}
+      }else {towns.textContent='未找到地名，请换一个关键词。';el('visitCity').hidden=el('toCityGate').hidden=true;}
       el('navigate').disabled=!matches.length;el('visit').disabled=active||!matches.length;
     }
     el('lookup').oninput=e=>filter(e.target.value.trim());
-    el('visitCity').onclick=()=>go(E.strongholds[selection.cityId],true);
-    el('navigate').onclick=()=>go(selection,false);el('visit').onclick=()=>go(selection,true);
-    const tab=document.createElement('button');tab.textContent='远征营地与 20 座精选城池';tab.id='forts';
+    el('toCityGate').onclick=()=>go(selectedFort(selection),false);
+    el('visitCity').onclick=()=>go(selectedFort(selection),true);
+    el('navigate').onclick=()=>go(selection,false);el('visit').onclick=()=>go(E.forts.includes(selection)?E.places[selection.source]||selection:selection,true);
+    const tab=document.createElement('button');tab.textContent='远征营地与 40 座精选城池';tab.id='forts';
     tab.onclick=()=>{el('lookup').value='';filter();show(special);};
     el('atlasLinks').append(tab);
     canvas.onclick=e=>{

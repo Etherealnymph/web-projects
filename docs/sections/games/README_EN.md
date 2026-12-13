@@ -8,7 +8,7 @@ Practice jumps in Tide Rush’s free ride, or place formations before starting t
 
 [![游戏分区 · Games](../../guanlan-games.jpg)](https://etherealnymph.github.io/web-projects/games.html)
 
-## Directory (14)
+## Directory (18)
 
 Tide Rush and Island Command run offline with their folders intact. A click or key press enables sound. Settings provide separate levels for music, cues, ambience and movement. Online games require a connection.
 
@@ -16,6 +16,10 @@ See [local setup](../../../local-services.html) for Virworld and its painting ga
 
 | Project | Purpose | Files or external site |
 | --- | --- | --- |
+| GTA Shenzhen | Drive through Shenzhen or fly above the city skyline. | [gtashenzhen.com](https://gtashenzhen.com/?utmsource=threejs.cc&utm_medium=referral&utm_campaign=case_directory) |
+| Wander Plan · Shanghai Lujiazui | Explore Lujiazui at full scale and visit Shanghai Tower’s observation deck at 546 metres. | [shanghai.kunkun1023.xyz](https://shanghai.kunkun1023.xyz/?utm_source=threejs.cc&utm_medium=referral&utm_campaign=case_directory) |
+| Modu City | Explore the Bund, Lujiazui and Nanjing Road in an open-world Shanghai. | [modu.city](https://modu.city/) |
+| tibo.dog | Dodge and dash with a pack of dogs in a 15-minute survival game. | [tibo.dog](https://tibo.dog/) |
 | MK48.io | Online multiplayer naval game. | [mk48.io](https://mk48.io/) |
 | Suroi 1v1 | Short head-to-head matches. | [1v1.suroi.io](https://1v1.suroi.io/) |
 | Kiomet | Multiplayer territory strategy. | [kiomet.com](https://kiomet.com/) |
