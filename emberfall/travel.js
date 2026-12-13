@@ -2,8 +2,9 @@
 (function(E){
   'use strict';
   const {sin,cos,abs,max,min,floor,round,sqrt,hypot}=Math;
-  const project=(lon,lat)=>({x:(lon-100)*480,z:(40.7-lat)*560});
-  const coordinates=({x,z})=>({lon:100+x/480,lat:40.7-z/560});
+  const scale=8;
+  const project=(lon,lat)=>({x:(lon-100)*480*scale,z:(40.7-lat)*560*scale});
+  const coordinates=({x,z})=>({lon:100+x/480/scale,lat:40.7-z/560/scale});
   const smooth=t=>{t=E.clamp(t,0,1);return t*t*(3-2*t);};
   const mix=(a,b,t)=>a+(b-a)*t;
   const dem=Uint8Array.from(atob(E.elevation),ch=>ch.charCodeAt(0));
@@ -30,7 +31,11 @@
   }
   function segment(type,a,b,pad=14){
     const dx=b.x-a.x,dz=b.z-a.z;
-    index(type,{a,b,dx,dz,inv:1/(dx*dx+dz*dz||1)},a,b,pad);
+    const n=Math.ceil(max(abs(dx),abs(dz))/280)||1;
+    for(let i=0;i<n;i++){
+      const u={x:a.x+dx*i/n,z:a.z+dz*i/n},v={x:a.x+dx*(i+1)/n,z:a.z+dz*(i+1)/n};
+      index(type,{a:u,b:v,dx:dx/n,dz:dz/n,inv:n*n/(dx*dx+dz*dz||1)},u,v,pad);
+    }
   }
   function nearest(lines,x,z){
     let d=1e8;
@@ -73,14 +78,24 @@
     places.push(q);index('towns',q,q,q,150);
   }
   // Fictional city centres occupy complete terrain tiles, clear of named towns.
+  const occupied=[];
   const forts=[[98.8,41.5],[120,30.5],[94,32],[102,31],[89,31],[101,39],[96,37],[119,44],[126,48],[114,29],
     [116,31],[108,34],[110,30],[106,30],[101,23],[83,40],[94,29],[111,21],[118,25],[121,32]].map(([lon,lat],id)=>{
     const h=project(lon,lat),q={id,name:E.cities[id].name};
     for(let n=0;;n++){
-      q.x=160*round(h.x/160+sqrt(n)*cos(n*2.4));q.z=80+160*floor(h.z/160+sqrt(n)*sin(n*2.4));
-      if((abs(q.x)>600||abs(q.z)>520)&&places.every(p=>E.distance(p,q)>225)&&!around(q.x,q.z).forts.length)break;
+      const d=480*sqrt(n);
+      q.x=160*round((h.x+d*cos(n*2.4))/160);
+      q.z=80+160*floor((h.z+d*sin(n*2.4))/160);
+      const cy=q.z-E.half;
+      if(max(abs(q.x),abs(cy))<3450)continue;
+      if(places.some(p=>abs(p.x-q.x)<2850&&p.z>q.z-5400&&p.z<q.z+(E.coast(id)?1100:280)))continue;
+      if(occupied.some(p=>abs(p.x-q.x)<5800&&abs(p.z-q.z)<6500))continue;
+      break;
     }
-    q.y=max(8,elevation(q.x,q.z));index('forts',q,q,q,140);return q;
+    occupied.push(q);
+    q.y=max(8,elevation(q.x,q.z));
+    index('forts',q,{x:q.x-E.half,z:q.z-E.span},{x:q.x+E.half,z:q.z+(E.coast(id)?850:0)},240);
+    return q;
   });
   const hub={name:'远征营地',x:0,z:0};
   // Connect every settlement and the hub, then add short alternative roads.
@@ -106,7 +121,7 @@
   }
   for(let i=0;i<nodes.length;i++){
     const near=nodes.map((q,j)=>({j,d:E.distance(q,nodes[i])})).sort((a,b)=>a.d-b.d);
-    for(const {j,d} of near.slice(1,4))if(d<950)link(i,j);
+    for(const {j,d} of near.slice(1,4))if(d<950*scale)link(i,j);
   }
   function path(x,z){
     const bin=around(x,z);
@@ -155,8 +170,16 @@
         h=mix(h,local,smooth((120-rim)/146));
       }
       for(const q of around(x,z).forts){
-        const dx=x-q.x,dz=z-q.z,d=max(abs(dx),abs(dz));
-        if(d<135)h=mix(h,q.y+cityMap(q).height(E.clamp(dx,-80,80),E.clamp(dz,-80,80)),smooth((135-d)/55));
+        const dx=x-q.x,dz=z-q.z,d=E.edge(dx,dz),near=max(abs(dx),abs(dz));
+        if(d<165){
+          const floor=E.districtHeight(q.id,dx,dz);
+          h=mix(h,q.y+floor,smooth((165-d)/145));
+          if(near<128)h=mix(h,q.y+cityMap(q).height(E.clamp(dx,-80,80),E.clamp(dz,-80,80)),smooth((128-near)/48));
+        }
+        if(E.coast(q.id)&&dz>70){
+          const water=smooth((dz-70)/35)*smooth((1720-abs(dx))/580)*smooth((1050-dz)/165);
+          h=mix(h,-5,water);
+        }
       }
       return h;
     }
@@ -167,7 +190,11 @@
     function clear(x,z,lo,hi,r){
       if(abs(x)<400&&abs(z)<320)return core.clear(x,z,lo,hi,r);
       const bin=around(x,z);
-      for(const q of bin.forts)if(!cityMap(q).clear(x-q.x,z-q.z,lo-q.y,hi-q.y,r))return false;
+      for(const q of bin.forts){
+        const m=cityMap(q),a=x-q.x,b=z-q.z;
+        if(!E.openGround(m.state,a,b,lo-q.y,hi-q.y,r))return false;
+        if(max(abs(a),abs(b))<=80&&!m.clear(a,b,lo-q.y,hi-q.y,r))return false;
+      }
       return !bin.houses.some(o=>lo<o.top&&abs(o.x-x)<o.w/2+r&&abs(o.z-z)<o.d/2+r);
     }
     function ray(a,b){
@@ -179,7 +206,13 @@
       return 1;
     }
     return {...core,forts,relief,height,clear,ray,cityMap,
-      path:(x,z)=>abs(x)<400&&abs(z)<320?min(core.path(x,z),path(x,z)):path(x,z)};
+      path:(x,z)=>{
+        for(const q of around(x,z).forts){
+          const a=x-q.x,b=z-q.z;
+          if(E.edge(a,b)<=0)return min(E.lane(a),E.lane(b))*1.23;
+        }
+        return abs(x)<400&&abs(z)<320?min(core.path(x,z),path(x,z)):path(x,z);
+      }};
   }
   Object.assign(E,{places,forts,hub,project,coordinates,tileX,tileZ,around,country,elevationAt:elevation});
 })(typeof module==='object'?require('./campaign.js'):Ember);

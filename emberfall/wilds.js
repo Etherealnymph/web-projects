@@ -89,7 +89,7 @@
   }
   class Wilds extends E.Battle {
     constructor(){
-      super(0);this.field=true;this.phase='roam';this.map=wildMap();
+      super(0);this.army=null;this.field=true;this.phase='roam';this.map=wildMap();
       this.units=[];this.count=0;this.hour=14.5;
       this.walkers=[];this.crowds=new Map();this.outposts=new Map();this.scan=0;
       Object.assign(this.p,{x:0,z:17,pitch:-.04,yaw:-.74});this.updateHeight();
@@ -110,7 +110,10 @@
       const b=new E.Battle(id),q=E.forts[id],map=this.map;
       b.world=this;b.origin=q;
       const local=map.cityMap(q);
+      local.state=b.map.state;
+      const global=p=>({x:p.x+q.x,z:p.z+q.z,y:p.y+q.y});
       b.map={...local,
+        ray:(a,b)=>max(abs(a.x),abs(a.z),abs(b.x),abs(b.z))<76?local.ray(a,b):map.ray(global(a),global(b)),
         height:(x,z)=>map.height(x+q.x,z+q.z)-q.y,
         clear:(x,z,lo,hi,r)=>map.clear(x+q.x,z+q.z,lo+q.y,hi+q.y,r)};
       b.updateHeight();return b;
@@ -124,16 +127,16 @@
       this.pending=null;
     }
     cross(g){
-      if(g.p.respawn||g.phase==='done')return g;
+      if(g.room||g.p.wall||g.p.respawn||g.phase==='done')return g;
       let dest;
       if(g===this){
-        if(this.rest&&max(abs(this.p.x-this.rest.x),abs(this.p.z-this.rest.z))>=108)this.rest=null;
-        const q=E.around(g.p.x,g.p.z).forts.find(q=>max(abs(g.p.x-q.x),abs(g.p.z-q.z))<96);
+        if(this.rest&&E.extent(this.rest,this.p)>=108)this.rest=null;
+        const q=E.around(g.p.x,g.p.z).forts.find(q=>E.extent(q,g.p)<96);
         if(!q||q===this.rest||this.pending&&this.pending.origin!==q)return g;
         dest=this.pending||this.battle(q.id);this.pending=null;
         if(this.goal!==q&&this.goal.name)dest.navigation={name:this.goal.name,x:this.goal.x-q.x,z:this.goal.z-q.z};
       }else{
-        if(max(abs(g.p.x),abs(g.p.z))<108)return g;
+        if(E.extent(g.origin,{x:g.p.x+g.origin.x,z:g.p.z+g.origin.z})<108)return g;
         if(g.phase==='active')this.pending=g;
         dest=this;
       }
@@ -152,8 +155,10 @@
     }
     visit(q){
       const p=this.p;
-      this.rest=null;
-      Object.assign(p,{x:q.x,z:q.z+(q.region?12:0),vx:0,vz:0,vy:0,yaw:0,pitch:p.mode===3?-.25:0,respawn:0,hp:100});
+      this.rest=null;this.room=null;
+      Object.assign(p,{wall:null,inside:false});
+      if(p.mode===10)p.mode=4;
+      Object.assign(p,{x:q.x,z:q.z+(q.region?12:0),vx:0,vz:0,vy:0,yaw:0,pitch:E.isAir(p.mode)?-.25:0,respawn:0,hp:100});
       if(!this.map.clear(p.x,p.z,this.map.height(p.x,p.z),Infinity,1.2)){
         for(let i=1;i<100;i++){
           p.x=q.x+Math.sin(i*2.4)*i;p.z=q.z+Math.cos(i*2.4)*i;
@@ -233,8 +238,8 @@
       u.cool-=dt;let enemy=null,range=u.k===3?49:34;
       if(!friendly&&E.distance(u,this.p)>100)return;
       for(const v of friendly?this.units:[this.p,...this.units]){
-        if(!v.hp||v.side===u.side)continue;
-        const d=E.distance(u,v);
+        if(!v.hp||v.inside||v.side===u.side)continue;
+        const d=hypot(u.x-v.x,u.z-v.z,u.y-v.y);
         if(d<range&&this.map.ray(u,v)===1){range=d;enemy=v;}
       }
       if(enemy&&u.cool<=0){
@@ -262,10 +267,16 @@
         this.pending.events.length=0;this.pending.step(dt);
       }
       const down=this.p.respawn>0;
-      if(this.p.y-this.p.lift<2&&this.p.mode!==3&&this.p.mode!==4)
+      const recovery=down?{x:this.p.x,z:this.p.z,yaw:this.p.yaw}:null;
+      if(this.p.y-this.p.lift<2&&!E.isAir(this.p.mode)&&this.p.mode!==4)
         input={...input,forward:(input.forward||0)*.48,right:(input.right||0)*.48};
       this.move(dt,input);this.elapse(dt);
-      if(down&&!this.p.respawn){this.p.z=17;this.updateHeight();this.regroup();}
+      E.districtLife(this,dt);
+      if(down&&!this.p.respawn){
+        if(abs(recovery.x)>400||abs(recovery.z)>320)Object.assign(this.p,recovery);
+        else this.p.z=17;
+        this.updateHeight();this.regroup();
+      }
       if((this.scan-=dt)<=0){this.scan=.38;this.populate();}
       for(const u of this.walkers)E.follow(u,this.map,dt,u.pace);
       for(const u of this.units)if(u.hp)this.engage(u,dt);

@@ -582,7 +582,7 @@ window.PORTAL_DATA = [
     "desc": "本地部署的实验工具、游戏、训练场与外部资源。",
     "accent": "#ec4899",
     "icon": "◈",
-    "total": 29,
+    "total": 31,
     "sub_categories": [
       {
         "tag": "芯片设计",
@@ -616,8 +616,12 @@ window.PORTAL_DATA = [
       },
       {
         "tag": "应用工具",
-        "count": 4,
+        "count": 5,
         "preview": [
+          {
+            "title": "Git 仓库协作与上传",
+            "icon": "Git"
+          },
           {
             "title": "股市训练场",
             "icon": "↗"
@@ -638,8 +642,12 @@ window.PORTAL_DATA = [
       },
       {
         "tag": "实验工具",
-        "count": 10,
+        "count": 11,
         "preview": [
+          {
+            "title": "数字滤波实验室",
+            "icon": "∿"
+          },
           {
             "title": "傅里叶轮廓实验室",
             "icon": "∿"
@@ -803,6 +811,24 @@ window.PORTAL_DATA = [
           }
         ],
         "search": "迷你世界 MiniWorld 像素宇宙 3D 沙盒 建造 战斗",
+        "section": "projects",
+        "sectionTitle": "本地项目"
+      },
+      {
+        "title": "Git 仓库协作与上传",
+        "icon": "Git",
+        "tag": "应用工具",
+        "desc": "Windows 桌面工具。指定远端和分支，查看协作提交，快进拉取，或按名单上传文件。",
+        "entries": [
+          {
+            "href": "index.html#git-tool",
+            "target": "",
+            "rel": "",
+            "span": "Windows · EXE",
+            "label": "下载与说明 →"
+          }
+        ],
+        "search": "Git GitHub Gitee deploy-to-github 仓库协作 上传 远端 分支 拉取 推送 下载 Windows EXE",
         "section": "projects",
         "sectionTitle": "本地项目"
       },

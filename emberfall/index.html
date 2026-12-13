@@ -49,9 +49,9 @@
   <div class="english">EMBERFALL</div>
   <nav>
    <button class="primary" id="enter">进入战场<svg><use href="#go"/></svg></button>
+   <button id="atlas" aria-keyshortcuts="M N"><svg><use href="#globe"/></svg>全国地图<kbd>M</kbd></button>
    <button id="roam"><svg><use href="#gate"/></svg>郊野远征</button>
    <button id="deploy"><svg><use href="#flag"/></svg>战役部署</button>
-   <button id="atlas"><svg><use href="#globe"/></svg>全国漫游</button>
    <button id="guide"><svg><use href="#book"/></svg>操作指南</button>
   </nav>
  </div>
@@ -74,9 +74,15 @@
  <div class="objective"><small id="phase"></small><b id="location"></b>
   <div class="bar"><i id="progress"></i></div><span id="mission"></span>
  </div>
- <div class="playtools"><span id="skyInfo"></span><button id="nation" title="全国漫游 [N]" aria-label="全国漫游"><svg><use href="#globe"/></svg></button><button id="pauseBtn" title="暂停" aria-label="暂停"><svg><use href="#pause"/></svg></button></div>
+ <div class="playtools"><span id="skyInfo"></span>
+  <button id="nation" title="全国地图 [M]" aria-label="全国地图" aria-keyshortcuts="M N"><svg><use href="#globe"/></svg><span>全国</span>地图<kbd>M</kbd></button>
+  <button id="campaignMap" title="全城指挥 [G]">指挥<kbd>G</kbd></button><button id="pauseBtn" title="暂停" aria-label="暂停"><svg><use href="#pause"/></svg></button>
+ </div>
  <div id="feedback" role="status"></div>
- <div class="vitals"><canvas width="300" height="300" id="map"></canvas>
+ <button id="interact" hidden></button>
+ <div id="actionFeedback"></div>
+ <div class="vitals">
+  <button id="miniMap" title="点击打开全国地图 [M]" aria-label="小地图，点击打开全国地图"><canvas width="300" height="300" id="map"></canvas></button>
   <div><strong id="ride"></strong><div id="status"></div>
    <div class="bar"><i id="life"></i></div>
    <div id="team"></div>
@@ -85,6 +91,7 @@
  <div class="loadout"><strong id="pulse">脉冲机枪</strong><div class="bar"><i id="energy"></i></div><span id="charge"></span></div>
  <div id="poseKeys">
    <button id="crouch"><kbd>C</kbd>蹲</button><button id="prone"><kbd>Z</kbd>趴</button><button id="optic"><kbd>X</kbd>开镜</button>
+   <button id="pulseBtn" data-key="fire" title="点击或按住左键开火">开火</button>
  </div>
  <div id="actions">
   <button id="orderBtn" class="primary"><kbd>Q</kbd>下令进攻</button>
@@ -95,13 +102,14 @@
  <div id="touch">
   <div id="pad"><i></i></div>
   <button data-key="Space">升</button><button data-key="KeyC">降</button>
-  <button data-key="KeyF">星火</button><button data-key="fire">脉冲</button>
+  <button data-key="KeyF">星火</button><button data-key="fire" id="touchFire">开火</button>
  </div>
 </section>
 <dialog id="modal">
  <div class="dialog-head">
   <div><small id="en"></small><h2 id="heading"></h2></div>
-  <button id="close" title="返回" aria-label="返回"><svg><use href="#exit"/></svg></button>
+  <div class="mapTools"><button id="changeMap" hidden>全国地图</button><button id="mapFullscreen" hidden>切换全屏</button>
+  <button id="close" title="返回" aria-label="返回"><svg><use href="#exit"/></svg></button></div>
  </div>
  <div id="panel"></div>
 </dialog>
@@ -112,15 +120,20 @@
 <script src="../island-command/models/src/units.js"></script>
 <script src="../island-command/models/src/soldiers.js"></script>
 <script src="campaign.js"></script>
+<script src="district.js"></script>
+<script src="legion.js"></script>
 <script src="regions.js"></script>
 <script src="elevation.js"></script>
 <script src="travel.js"></script>
 <script src="atlas.js"></script>
 <script src="wilds.js"></script>
 <script src="landscape.js"></script>
+<script src="citadel.js"></script>
+<script src="formations.js"></script>
 <script src="stream.js"></script>
 <script src="view.js"></script>
 <script src="audio.js"></script>
+<script src="strategy.js"></script>
 <script src="main.js"></script>
 </body>
 </html>

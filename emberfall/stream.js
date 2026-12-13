@@ -86,6 +86,7 @@
     const tree=E.pineGeometry(E.random(401),'forest',0,40);
     const foliage=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide});
     const shared=new Set([ground,tree,foliage,I.surface]);
+    const cityBlocks=E.citiesRenderer(shared);
     const water=new T.Mesh(new T.PlaneGeometry(2304,2304).rotateX(-PI/2),
       new T.MeshPhongMaterial({color:0x428994,specular:0xd3f6ff,shininess:28,bumpMap:ripples,bumpScale:.17}));
     ripples.repeat.set(288,288);root.add(water);scene.add(root);
@@ -107,6 +108,7 @@
         group.position.y=fort.y;
         group.animate=E.build(group,{id:fort.id,city:E.cities[fort.id],map:map.cityMap(fort)},
           (c,x,z,y,t)=>c.lerp(color(cx+x,cz+z,fort.y+y),t));
+        cityBlocks(group,fort,cx,cz,map);
         return group;
       }
       const geo=new T.PlaneGeometry(160,160,40,40).rotateX(-PI/2);
@@ -124,6 +126,8 @@
       geo.setAttribute('color',new T.Float32BufferAttribute(colors,3));geo.computeVertexNormals();
       const floor=new T.Mesh(geo,ground);floor.receiveShadow=true;group.add(floor);
       for(const q of bin.towns)if(E.tileX(q.x)===i&&E.tileZ(q.z)===j)village(group,q,cx,cz);
+      const town=bin.forts.find(q=>E.edge(cx-q.x,cz-q.z)<=0);
+      if(town){cityBlocks(group,town,cx,cz,map);return group;}
       const count=Math.round(112-dry*87);
       const stand=new T.InstancedMesh(tree,foliage,count);
       stand.count=0;

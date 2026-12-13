@@ -44,6 +44,8 @@ h1{font:italic 500 1em/1.16 STXingkai,"华文行楷",KaiTi,STKaiti,serif;letter-
 .hero nav button{justify-content:start;min-height:clamp(41px,6.1vh,72px);padding:0 1.2em;gap:1.05em;font-size:clamp(17px,1.37vw,28px);letter-spacing:.19em;font-weight:600}
 .hero nav button:not(.primary):hover{background:linear-gradient(90deg,#efac5030,transparent);transform:translateX(5px)}
 .hero nav button svg{width:1.15em;height:1.15em}
+#atlas,#nation{color:var(--gold2)}
+#atlas kbd{margin-left:auto;letter-spacing:0}
 .primary{font-weight:700;color:#231b13!important;background:linear-gradient(105deg,#ffcd77,#f7a347);text-shadow:none!important;clip-path:polygon(11px 0,100% 0,100% calc(100% - 11px),calc(100% - 11px) 100%,0 100%,0 11px)}
 .primary:hover:not(:disabled){background:linear-gradient(105deg,#ffe2a4,#ffb35c)}
 .hero nav .primary{position:relative;margin-bottom:1.5vh;min-height:clamp(52px,7.3vh,93px);font-size:clamp(19px,1.58vw,33px);padding:0 1.25em;justify-content:space-between}
@@ -86,11 +88,6 @@ h3{font-size:18px;color:var(--gold2);margin:16px 0 6px}
 .row input{width:45%}
 option{background:#141b20}
 dialog.wide{width:min(1050px,94vw)}
-.geography{display:grid;grid-template-columns:2fr 1fr;gap:16px}
-#earth{width:100%;background:#14212b;cursor:crosshair}
-#regions{display:grid;grid-template-columns:repeat(3,1fr);max-height:min(39vh,330px);overflow:auto;gap:4px;margin-top:10px}
-#panel #regions button{font-size:14px;padding:5px}
-#towns{max-height:14vh;overflow:auto}
 #lookup{width:100%}
 #scene,#markers,#lens,#hurt{position:absolute;inset:0;width:100%;height:100%}
 #play{touch-action:none;text-shadow:0 2px 5px #000c;--pad:clamp(14px,2.6vw,50px)}
@@ -102,14 +99,22 @@ dialog.wide{width:min(1050px,94vw)}
 .objective b{font-size:22px;display:block;letter-spacing:.12em}
 .objective span,.loadout span{font-size:13px}
 .playtools{right:var(--pad);top:var(--pad);font-weight:600}
+#nation{width:auto;gap:0;padding:0 12px;font-size:14px;background:#101921d6;border-color:#ffce8388}
+#nation svg{width:20px;height:20px;margin-right:7px}
+#nation kbd{margin-left:10px}
+#nation:hover,#miniMap:hover{box-shadow:0 0 0 2px var(--gold)}
 #skyInfo{background:#10161b85;padding:9px 14px;font-size:14px}
 #feedback{left:50%;top:19%;transform:translateX(-50%);font-size:16px;letter-spacing:.13em;color:#fff8e5;background:linear-gradient(90deg,transparent,#0c121bb3 20% 80%,transparent);padding:7px 54px;text-align:center}
 #feedback:empty{display:none}
+#actionFeedback{position:absolute;top:calc(50% + 32px);left:50%;transform:translateX(-50%);pointer-events:none;font-size:13px;font-weight:700;letter-spacing:.14em;border-radius:3px;background:#09252bd6;color:#9ff6ff;padding:3px 11px}
+#actionFeedback:empty{display:none}
+#actionFeedback[data-tone=warm]{color:#ffd78e;background:#301d0ad9}
 .vitals,.loadout,#actions{bottom:var(--pad)}
 .vitals{left:var(--pad);display:flex;align-items:end;gap:14px;font-size:14px}
 .vitals>div,.loadout{background:linear-gradient(90deg,#0a151cdb,#0f15198a);padding:10px 14px;min-width:155px}
 .vitals strong,.loadout strong{font-size:17px;letter-spacing:.1em}
-#map{width:clamp(108px,11vw,188px);height:auto;border-radius:50%;border:1px solid #f5ecd966}
+#miniMap{padding:0;pointer-events:auto;border:2px solid #f5ecd994;border-radius:50%;box-shadow:0 2px 14px #0006;overflow:hidden;-webkit-tap-highlight-color:transparent}
+#map{display:block;width:clamp(110px,12vw,190px);height:auto;border-radius:50%}
 .bar{background:#fff3;height:5px;margin:7px 0}
 .bar i{display:block;height:100%;background:var(--gold)}
 #life{background:#8ceccc}
@@ -120,10 +125,13 @@ kbd{padding:1px 5px;min-width:21px;line-height:1.25;font-family:inherit;font-siz
 #poseKeys{position:absolute;right:var(--pad);bottom:calc(var(--pad) + 92px);display:flex;gap:4px}
 #poseKeys button{padding:3px 8px;min-height:34px;letter-spacing:0;gap:5px;background:#121b24a6;font-size:13px}
 #poseKeys button.active{background:#8e5519e6;color:white}
+#poseKeys #pulseBtn{border:1px solid #afefff88;background:#112e3bea;color:#abe9ff;padding:3px 13px}
+#play [data-key="fire"]:active{background:#bdf8ff;color:#071b22}
 #poseKeys kbd{font-size:11px;min-width:17px;padding:0 3px}
 #touch{display:none}
-@media(max-width:1080px){#actions{bottom:calc(var(--pad) + 108px)}.vitals{gap:7px}#map{width:90px}.vitals>div{min-width:150px}}
+@media(max-width:1120px){#actions{bottom:calc(var(--pad) + 108px)}.vitals{gap:7px}#map{width:104px}.vitals>div{min-width:150px}}
 @media(pointer:coarse){
+ #nation kbd,#atlas kbd,#poseKeys #pulseBtn{display:none}
  #poseKeys{bottom:auto;top:155px}#poseKeys kbd{display:none}
  #poseKeys button{font-size:13px;min-width:38px}
  #actions kbd{display:none}#actions{bottom:14px;font-size:14px}
@@ -132,7 +140,7 @@ kbd{padding:1px 5px;min-width:21px;line-height:1.25;font-family:inherit;font-siz
  #pad i{display:block;width:44px;height:44px;background:#fffa;border-radius:100%}
  #touch button:nth-of-type(2){bottom:25px}#touch button:nth-of-type(3){bottom:152px;right:70px}
  #touch button:last-child{right:96px;bottom:64px;width:72px;height:72px;color:#ffce84;border-color:currentColor}
- .vitals{bottom:auto;top:122px}#map{display:none}.vitals>div,.loadout{font-size:11px;min-width:110px;padding:5px 8px}
+ .vitals{bottom:auto;top:122px;align-items:start;gap:5px}#map{width:92px}.vitals>div,.loadout{font-size:11px;min-width:110px;padding:5px 8px}
  .loadout{bottom:auto;top:73px}.loadout strong,.vitals strong{font-size:12px}
 }
 @media(max-width:720px){
@@ -141,9 +149,9 @@ kbd{padding:1px 5px;min-width:21px;line-height:1.25;font-family:inherit;font-siz
  .selector button{min-height:62px;padding:0 8px}
  #selected{gap:10px;padding:0 5px}#selected strong{font-size:18px}#climate{padding-left:12px}
  .saved{font-size:12px;gap:7px}#marks i{width:13px}
- .geography{grid-template-columns:1fr}#regions{grid-template-columns:repeat(4,1fr);max-height:140px}
  .objective{min-width:0;padding:6px 12px;font-size:12px}.objective b{font-size:16px}.objective span{font-size:11px}
  .playtools{gap:3px}#skyInfo{font-size:12px;padding:7px}
+ #nation{font-size:13px;padding:0 8px}#nation kbd{display:none}
  #feedback{font-size:12px;max-width:95vw;width:max-content;top:28%;padding:5px 16px}
  #actions{font-size:12px}#actions button{padding:5px 8px;min-height:34px}
  .options button{padding:7px!important}
@@ -162,7 +170,15 @@ kbd{padding:1px 5px;min-width:21px;line-height:1.25;font-family:inherit;font-siz
  #touch button:last-child{right:18px;bottom:22px;width:65px;height:65px}
  #touch button:nth-of-type(3){right:27px;bottom:91px;height:43px;width:46px}
  .vitals{top:110px}.loadout{top:65px}
- .vitals:not(:has(#map[style])){flex-direction:column}
+ .vitals{flex-direction:column;align-items:start}
+ #skyInfo{position:absolute;right:0;top:37px;white-space:nowrap;padding:2px 7px}
+ #nation span{display:none}
+ .objective{max-width:55vw}
+ .objective b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ #feedback{top:34%;font-size:12px}
+}
+@media(pointer:coarse) and (max-aspect-ratio:4/5){
+ .loadout{top:80px}#poseKeys{top:152px}
 }
 @media(max-height:570px) and (orientation:landscape){
  #poseKeys{bottom:auto;top:106px;right:var(--pad)}
@@ -175,6 +191,8 @@ kbd{padding:1px 5px;min-width:21px;line-height:1.25;font-family:inherit;font-siz
  .selector button{min-height:58px}.saved{padding:5px 0}
  .objective{padding:3px 14px}.objective b{font-size:15px}.objective .bar{margin:4px 0}
  .vitals{top:105px;bottom:auto}.vitals strong,#team{display:none}.loadout{top:65px;bottom:auto}
+ #map{width:clamp(68px,21vh,94px)}
+ #feedback{font-size:12px;white-space:nowrap;padding:5px 12px}
  #actions{bottom:12px}#actions button{padding:0 8px;min-height:35px;font-size:12px}
 }
 .citylist{grid-template-columns:repeat(5,1fr)}
@@ -185,27 +203,109 @@ kbd{padding:1px 5px;min-width:21px;line-height:1.25;font-family:inherit;font-siz
 @media(max-width:840px){.citylist{grid-template-columns:repeat(3,1fr)}#marks{display:none}.frontier{grid-template-columns:1fr}#places{grid-template-columns:repeat(3,1fr);max-height:130px}}
 @media(max-width:500px){.citylist{grid-template-columns:repeat(2,1fr)}}
 @media(prefers-reduced-motion:reduce){#motes{display:none}}
-.geography{grid-template-columns:minmax(0,1.93fr) minmax(245px,1fr);align-items:start}
-#earth{display:block;max-height:44vh}
+dialog.atlas{padding:20px;width:min(1100px,95vw);max-height:95dvh}
+.atlas .dialog-head{margin-bottom:12px}
+.atlas #en{display:none}
+.atlas #panel p{font-size:12px;line-height:1.4}
+.geography{display:grid;grid-template-columns:min(62%,max(330px,calc(132dvh - 317px))) minmax(0,1fr);gap:16px}
+#earth{display:block;width:100%;height:auto;aspect-ratio:1070/760;background:#14212b;cursor:crosshair}
 .legend{font-size:12px;color:#bbe4e8;padding-top:7px}
 .legend span{color:var(--gold)}
-#regions{grid-template-columns:repeat(4,1fr);max-height:min(28vh,260px)}
+.atlasChoices{display:flex;flex-direction:column;gap:8px;contain:size;overflow:auto}
+#regions{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;overflow:auto;max-height:min(25vh,220px);flex-shrink:0}
 #panel #regions button{padding:4px 1px;font-size:13px;min-height:29px}
-#panel #campMap,#panel #forts{margin-top:8px;width:100%;padding:6px;color:var(--gold2)}
-#towns{color:#bcd1d9;font-size:14px;line-height:2.4;max-height:12vh}
+#atlasLinks{display:flex;gap:4px}
+#panel #campMap,#panel #forts{flex-grow:1;padding:6px;min-height:34px;color:var(--gold2);font-size:14px;letter-spacing:0}
+#towns{color:#bcd1d9;font-size:14px;line-height:2.4;overflow:auto;min-height:55px}
 #panel #towns button{padding:3px 9px;font-size:14px;margin:2px;min-height:28px}
 .travelbar{display:flex;align-items:center;gap:9px;border-top:1px solid var(--border);padding-top:11px;flex-wrap:wrap}
 .travelbar strong{flex:1;color:var(--gold2);font-size:16px}
 .travelbar button{min-height:44px;padding:9px 21px}
 #panel .travelbar .primary{min-height:44px}
-#nation svg{width:20px;height:20px}
 @media(max-width:700px){
+ dialog.atlas{padding:12px}
  .geography{grid-template-columns:1fr;gap:9px}
+ .atlasChoices{contain:none}
+ #towns{max-height:105px}
  #regions{grid-template-columns:repeat(5,1fr);max-height:95px}
  #panel #regions button{font-size:12px}
  .travelbar strong{flex:100%}
  .travelbar button{flex:1;font-size:14px;padding:7px}
  .legend{font-size:10px}
+}
+@media(max-height:570px) and (orientation:landscape){
+ dialog.atlas{width:98vw;max-height:97dvh;padding:8px 12px}
+ .atlas .dialog-head{margin-bottom:6px}
+ .atlas h2{font-size:18px;margin:0}
+ .atlas #close{width:32px;min-height:32px}
+ .atlas #panel{gap:6px}
+ .geography{grid-template-columns:min(54%,max(248px,calc(134dvh - 186px))) minmax(0,1fr);gap:12px}
+ .atlasChoices{contain:size;gap:5px}
+ #lookup{padding:5px 9px;font-size:14px}
+ #regions{grid-template-columns:repeat(5,1fr);max-height:24vh}
+ #panel #regions button,#panel #towns button,#panel #atlasLinks button{font-size:12px;min-height:27px;padding:3px}
+ .legend{font-size:10px;padding-top:3px}
+ .travelbar{padding-top:5px}
+ .travelbar strong{flex:auto;font-size:13px}
+ #panel .travelbar button,#panel .travelbar .primary{flex:0 0 auto;min-height:34px;font-size:13px;padding:5px 10px}
+ .atlas #panel p{font-size:10px}
+}
+/* Full-window atlas and command room */
+#interact{position:absolute;left:50%;bottom:26%;transform:translateX(-50%);background:#08181fe8;border:1px solid #ffe1a3;color:#ffce84;font-weight:bold}
+#campaignMap{width:auto;color:#a7edff;padding:0 12px;background:#102934e0;border-color:#87daee88}
+.rideGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+#panel .rideGrid button{justify-content:start;padding:10px}
+.mapTools,.commandRow,.fleetRow,.cityPoints{display:flex;align-items:center;gap:7px}
+.mapTools button{background:#1b323c;border:1px solid var(--border)}
+dialog.wide.atlas,dialog.wide.campaignMap{position:fixed;inset:0;margin:0;width:100vw;height:100dvh;max-height:none;max-width:none;padding:clamp(12px,2vh,32px) clamp(12px,2.5vw,45px);background:radial-gradient(ellipse at top left,#20313b,#0b1117 78%)}
+.atlas .dialog-head,.campaignMap .dialog-head{margin-bottom:12px}
+.campaignMap #en{display:none}
+.warGrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(412px,1fr);gap:24px;align-items:start}
+.warMap{background:#0b161d;display:grid;place-items:center;border:1px solid #65777666}
+#warChart{width:min(100%,calc(100dvh - 114px));cursor:crosshair;display:block}
+.warOrders{max-height:calc(100dvh - 105px);overflow:auto;display:grid;gap:11px;align-content:start;padding:0 6px 14px}
+.warOrders h3{margin:7px 0 0;font-size:17px}
+.warNumbers{display:grid;grid-template-columns:repeat(3,1fr);background:#ffffff08;padding:14px;font-size:13px;color:#acbfc8}
+.warNumbers b{display:block;color:#fff;font-size:clamp(17px,1.55vw,26px)}
+#blueCount{color:#82e9ff}#redCount{color:#ff937a}
+#opStage{padding:7px 10px;border-left:3px solid var(--gold);background:#f8a33611;color:#ffce83}
+#rosterState,#seaState{font-size:13px;line-height:1.8;color:#a8dce1}
+.commandRow select{min-width:0;flex:1}
+#panel .warOrders button,#panel .commandRow select{padding:6px 10px;min-height:37px;font-size:14px;letter-spacing:0}
+.commandRow select option{background:#17232a}
+.cityPoints{flex-wrap:wrap}.cityPoints button{flex-grow:1}
+.fleetRow>div{flex:1}.fleetRow small{color:#aad2de;letter-spacing:0;margin-top:4px}
+#sail,#finishOrder{color:var(--gold2)}
+@media(min-width:701px) and (min-height:571px){
+ .geography{grid-template-columns:min(64%,max(330px,calc(136dvh - 292px))) minmax(0,1fr)}
+}
+@media(pointer:coarse),(max-width:820px){
+ #campaignMap kbd{display:none}
+ #campaignMap{padding:0 8px;font-size:13px}
+ .mapTools{gap:4px}.mapTools button{padding:4px 7px;font-size:12px;min-height:33px;letter-spacing:0}
+ .campaignMap h2{font-size:18px}
+}
+@media(max-width:920px) and (orientation:landscape){
+ .warGrid{grid-template-columns:1fr 1fr;gap:9px}
+ .warOrders{max-height:calc(100dvh - 72px);gap:7px}
+ .warNumbers{padding:6px}
+ #warChart{width:min(100%,calc(100dvh - 72px))}
+ #panel .warOrders button,#panel .commandRow select{font-size:12px;padding:4px 7px}
+}
+@media(max-height:570px){
+ dialog.wide.atlas,dialog.wide.campaignMap{padding:6px 12px}
+ .atlas .dialog-head,.campaignMap .dialog-head{margin-bottom:6px}
+ .mapTools button{min-height:30px;padding:4px 8px;font-size:13px}
+}
+@media(max-width:700px) and (orientation:portrait){
+ .warGrid{grid-template-columns:100%;gap:10px}
+ .warOrders{max-height:none;gap:7px}
+ #panel .warOrders button,#panel .commandRow select{font-size:12px;padding:4px 7px}
+ .campaignMap h2{font-size:15px;letter-spacing:0}
+ .rideGrid button{font-size:12px;letter-spacing:0}
+ .objective{max-width:48vw}
+ .playtools{gap:2px}
+ #nation{padding:0 5px}#nation svg{margin-right:4px}
 }
 </style>
 </head>
@@ -251,9 +351,9 @@ kbd{padding:1px 5px;min-width:21px;line-height:1.25;font-family:inherit;font-siz
   <div class="english">EMBERFALL</div>
   <nav>
    <button class="primary" id="enter">进入战场<svg><use href="#go"/></svg></button>
+   <button id="atlas" aria-keyshortcuts="M N"><svg><use href="#globe"/></svg>全国地图<kbd>M</kbd></button>
    <button id="roam"><svg><use href="#gate"/></svg>郊野远征</button>
    <button id="deploy"><svg><use href="#flag"/></svg>战役部署</button>
-   <button id="atlas"><svg><use href="#globe"/></svg>全国漫游</button>
    <button id="guide"><svg><use href="#book"/></svg>操作指南</button>
   </nav>
  </div>
@@ -276,9 +376,15 @@ kbd{padding:1px 5px;min-width:21px;line-height:1.25;font-family:inherit;font-siz
  <div class="objective"><small id="phase"></small><b id="location"></b>
   <div class="bar"><i id="progress"></i></div><span id="mission"></span>
  </div>
- <div class="playtools"><span id="skyInfo"></span><button id="nation" title="全国漫游 [N]" aria-label="全国漫游"><svg><use href="#globe"/></svg></button><button id="pauseBtn" title="暂停" aria-label="暂停"><svg><use href="#pause"/></svg></button></div>
+ <div class="playtools"><span id="skyInfo"></span>
+  <button id="nation" title="全国地图 [M]" aria-label="全国地图" aria-keyshortcuts="M N"><svg><use href="#globe"/></svg><span>全国</span>地图<kbd>M</kbd></button>
+  <button id="campaignMap" title="全城指挥 [G]">指挥<kbd>G</kbd></button><button id="pauseBtn" title="暂停" aria-label="暂停"><svg><use href="#pause"/></svg></button>
+ </div>
  <div id="feedback" role="status"></div>
- <div class="vitals"><canvas width="300" height="300" id="map"></canvas>
+ <button id="interact" hidden></button>
+ <div id="actionFeedback"></div>
+ <div class="vitals">
+  <button id="miniMap" title="点击打开全国地图 [M]" aria-label="小地图，点击打开全国地图"><canvas width="300" height="300" id="map"></canvas></button>
   <div><strong id="ride"></strong><div id="status"></div>
    <div class="bar"><i id="life"></i></div>
    <div id="team"></div>
@@ -287,6 +393,7 @@ kbd{padding:1px 5px;min-width:21px;line-height:1.25;font-family:inherit;font-siz
  <div class="loadout"><strong id="pulse">脉冲机枪</strong><div class="bar"><i id="energy"></i></div><span id="charge"></span></div>
  <div id="poseKeys">
    <button id="crouch"><kbd>C</kbd>蹲</button><button id="prone"><kbd>Z</kbd>趴</button><button id="optic"><kbd>X</kbd>开镜</button>
+   <button id="pulseBtn" data-key="fire" title="点击或按住左键开火">开火</button>
  </div>
  <div id="actions">
   <button id="orderBtn" class="primary"><kbd>Q</kbd>下令进攻</button>
@@ -297,13 +404,14 @@ kbd{padding:1px 5px;min-width:21px;line-height:1.25;font-family:inherit;font-siz
  <div id="touch">
   <div id="pad"><i></i></div>
   <button data-key="Space">升</button><button data-key="KeyC">降</button>
-  <button data-key="KeyF">星火</button><button data-key="fire">脉冲</button>
+  <button data-key="KeyF">星火</button><button data-key="fire" id="touchFire">开火</button>
  </div>
 </section>
 <dialog id="modal">
  <div class="dialog-head">
   <div><small id="en"></small><h2 id="heading"></h2></div>
-  <button id="close" title="返回" aria-label="返回"><svg><use href="#exit"/></svg></button>
+  <div class="mapTools"><button id="changeMap" hidden>全国地图</button><button id="mapFullscreen" hidden>切换全屏</button>
+  <button id="close" title="返回" aria-label="返回"><svg><use href="#exit"/></svg></button></div>
  </div>
  <div id="panel"></div>
 </dialog>
@@ -905,11 +1013,16 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
     {name:'玄甲 · 机甲',speed:9,height:3.7,armor:.32},
     {name:'流光 · 飞翼飞机',speed:28,height:12,armor:.65},
     {name:'逐浪 · 水陆艇',speed:19,height:2.2,armor:.55},
-    {name:'磐石 · 坦克',speed:11,height:1.92,armor:.24}
+    {name:'磐石 · 坦克',speed:11,height:1.92,armor:.24},
+    {name:'浮萤 · 无人机',speed:49,height:18,armor:.85},
+    {name:'霜隼 · 战斗机',speed:138,height:44,armor:.63},
+    {name:'云鲸 · 轰炸机',speed:92,height:62,armor:.42},
+    {name:'天幕 · 防空车',speed:15,height:2.8,armor:.34},
+    {name:'航母 · 舰桥',speed:15,height:16,armor:.16}
   ];
   const poses=[{name:'站立',eye:1.72,pace:1},{name:'蹲伏',eye:1.07,pace:.54},{name:'卧倒',eye:.49,pace:.24}];
   function terrain(id) {
-    const c=cities[id], blocks=[], houses=[],trees=[], trenches=[], walls=[];
+    const state=E.cityState(id),c=cities[id], blocks=[], houses=[],trees=[], trenches=[], walls=[];
     const road=z=>z>=0?0:c.goal*clamp((-z-6)/21,0,1);
     for(const side of [-1,1]) {
       trenches.push({x:side*18,z:23+c.gate,w:11});
@@ -983,7 +1096,7 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
       }
       return end;
     }
-    return {blocks,houses,walls,trees,trenches,landmark,road,height,clear,ray};
+    return {blocks,houses,walls,trees,trenches,landmark,road,height,clear,ray,state};
   }
   // Routes are closed polylines. Animation uses distance travelled, including at 4×.
   function follow(u,map,dt,speed) {
@@ -1031,7 +1144,7 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
       this.id=id; this.city=cities[id]; this.rng=random(seed||this.city.seed);
       this.map=terrain(id);
       this.walkers=streetLife(this.map);
-      this.phase='ready'; this.time=0; this.hour=this.city.hour;this.weather=this.city.weather;
+      this.phase='ready';this.solo=false;this.time=0;this.hour=this.city.hour;this.weather=this.city.weather;
       this.climate=random(seed||this.city.seed+41);
       this.nextWeather=13+this.climate()*7;
       this.goal={x:this.city.goal,z:-27};
@@ -1046,6 +1159,7 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
         const x=this.map.road(z)+(i%2?1:-1)*(1.1+this.rng()*3.2);
         this.spawn(i%4===3?1:0,-1,x,z);
       }
+      this.army=new E.Legion(this);
       this.updateHeight();
     }
     emit(type,detail={}){this.events.push({type,...detail});}
@@ -1071,17 +1185,20 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
       this.emit('notice',{text:spec.name+'已报到 × '+n});return true;
     }
     get friends(){return this.units.reduce((n,u)=>n+Number(u.side===1&&u.hp>0),0);}
-    order() {
+    order(all=true) {
       if(this.phase!=='ready')return false;
-      this.phase='active'; this.emit('order');return true;
+      this.phase='active';this.solo=false;
+      if(all)this.army.command(this,'突破');
+      this.emit('order');return true;
     }
     changeMode(m) {
-      if(this.p.respawn||m<0||m>=modes.length)return false;
+      if(this.p.respawn||this.room||this.p.wall||m<0||m>=modes.length)return false;
+      if(m===10&&!this.army?.fleet)return false;
       const p=this.p,base=this.map.height(p.x,p.z);
-      const h=m===3?max(12,p.lift):0;
+      const h=E.isAir(m)?max(modes[m].height,p.lift):0;
       if(!this.map.clear(p.x,p.z,base+h,base+h+modes[m].height,m?1.1:.28))return false;
       p.mode=m;p.lift=h;p.vx=p.vz=p.vy=0;p.pose=0;p.eye=1.72;p.sprinting=false;
-      if(m===3)p.pitch=-.28;
+      if(E.isAir(m))p.pitch=-.28;
       else p.pitch=0;
       this.updateHeight();this.emit('ride');return true;
     }
@@ -1092,7 +1209,9 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
     }
     updateHeight() {
       const p=this.p;
-      p.y=this.map.height(p.x,p.z)+p.lift+(p.mode===3?0:p.mode?modes[p.mode].height:p.eye);
+      if(p.wall){p.y=(p.wall.y||0)+10.3+p.eye;return;}
+      if(p.mode===10){p.y=21-(this.origin?.y||0);return;}
+      p.y=this.map.height(p.x,p.z)+p.lift+(E.isAir(p.mode)?0:p.mode?modes[p.mode].height:p.eye);
     }
     move(dt,input) {
       const p=this.p;
@@ -1101,12 +1220,15 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
       if(p.respawn>0) {
         p.respawn=max(0,p.respawn-dt);
         if(!p.respawn) {
-          Object.assign(p,{x:0,z:54,hp:100,yaw:0,mode:0,vx:0,vz:0,lift:0,vy:0,pitch:0,pose:0,eye:1.72,sprinting:false});
+          Object.assign(p,{x:0,z:54,wall:null,hp:100,yaw:0,mode:0,vx:0,vz:0,lift:0,vy:0,pitch:0,pose:0,eye:1.72,sprinting:false});
           this.updateHeight();
         }
         return;
       }
       if(!p.hit)p.hp=min(100,p.hp+dt*5);
+      if(this.room){E.walkInside(this,dt,input);return;}
+      if(p.wall)E.walkInside(this,dt,input);
+      else{
       let f=input.forward||0,r=input.right||0;
       p.sprinting=Boolean(input.run&&!input.scope&&!p.mode&&(f||r));
       if(p.sprinting)p.pose=0;
@@ -1117,8 +1239,8 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
       const ease=1-Math.exp(-dt*(p.mode===5?2.25:p.mode?4:14));
       p.vx+=((sin(p.yaw)*f+cos(p.yaw)*r)*v-p.vx)*ease;
       p.vz+=((-cos(p.yaw)*f+sin(p.yaw)*r)*v-p.vz)*ease;
-      if(p.mode===3){
-        const next=clamp(p.lift+(input.rise||0)*dt*13,5,52);
+      if(E.isAir(p.mode)){
+        const next=clamp(p.lift+(input.rise||0)*dt*29,5,180);
         const y=this.map.height(p.x,p.z)+next;
         if(this.map.clear(p.x,p.z,y-1,y+1,1.1))p.lift=next;
       } else {
@@ -1131,17 +1253,31 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
       for(const [key,speed] of [['x','vx'],['z','vz']]){
         const old=p[key]; p[key]=old+p[speed]*dt;
         const floor=this.map.height(p.x,p.z)+p.lift;
-        if(!this.map.clear(p.x,p.z,floor-(p.mode===3?1:0),floor+(p.mode===3?1:m.height),p.mode?1.1:.28)){
+        if(!this.map.clear(p.x,p.z,floor-(E.isAir(p.mode)?1:0),floor+(E.isAir(p.mode)?1:m.height),p.mode?1.1:.28)){
           p[key]=old;p[speed]=0;
         }
       }
+      if(p.mode===10&&this.army?.fleet){
+        p.x=clamp(p.x,-740,740);p.z=clamp(p.z,205,743);
+        const ship=this.army.fleet.carriers[this.ship||0];
+        ship.x=p.x;ship.z=p.z;
+      }
       this.updateHeight();
-      if(this.phase==='active'||this.field) {
-        if(input.special&&!p.special)this.fire(true);
-        if(input.fire&&p.cool===0&&p.energy>=(input.scope?25:7))this.fire(false,input.scope);
+      }
+      if(input.special){
+        if(!p.special)this.fire(true);
+        else if(input.specialTap)this.emit('blocked',{text:'星火冷却中'});
+      }
+      if(input.fire){
+        if(p.energy<(input.scope?25:7)){
+          if(input.fireTap)this.emit('blocked',{text:'能量恢复中'});
+        }else if(p.cool===0)this.fire(false,input.scope);
+        else if(input.fireTap)this.emit('blocked',{text:'冷却中'});
       }
     }
     fire(special,scope=false) {
+      // Solo input never gives a squad order or starts the city objective.
+      if(this.phase==='ready')this.solo=true;
       const p=this.p, dx=sin(p.yaw)*cos(p.pitch),dy=sin(p.pitch),dz=-cos(p.yaw)*cos(p.pitch);
       if(special)p.special=4;else {p.cool=scope?.82:.11;p.energy-=scope?25:7;}
       const reach=scope?255:145;
@@ -1153,12 +1289,22 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
         const radius=(special?2:.53)+d*(scope?.002:.009);
         if((x-d*dx)**2+((y-d*dy)*.64)**2+(z-d*dz)**2<radius*radius){victim=u;length=d;}
       }
+      let company=null;
+      if(this.army&&!special)this.army.members(p,125,(c,j,x,z)=>{
+        if(c.side>0)return;
+        const y=c.onWall?10.8:this.map.height(x,z)+1.04;
+        const d=(x-p.x)*dx+(z-p.z)*dz+(y-p.y)*dy;
+        if(d>0&&d<length&&(x-p.x-d*dx)**2+((y-p.y-d*dy)*.6)**2+(z-p.z-d*dz)**2<.5){
+          company=c;victim=null;length=d;
+        }
+      });
       const b={x:p.x+dx*length,y:p.y+dy*length,z:p.z+dz*length};
       if(special) {
         this.launch(p,b,1,true);
       }else {
         this.emit('beam',{a:{...p},b,side:1,own:true,scope});
-        if(victim)this.hurt(victim,scope?125:p.mode?49:36,true);
+        if(company){this.army.remove(company,1);this.stats.personal++;this.emit('hit');}
+        else if(victim)this.hurt(victim,scope?125:p.mode?49:36,true);
         else if(length<reach-1)this.emit('spark',b);
       }
     }
@@ -1185,9 +1331,9 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
       const spec=classes[u.k],friend=u.side>0,fly=u.k===3;
       u.cool-=dt;u.flash=max(0,u.flash-dt);
       let target=null,best=fly?42:friend?26:23;
-      const all=friend?this.units:[this.p,...this.units];
+      const all=friend?this.units:this.solo?[this.p]:[this.p,...this.units];
       for(const v of all) {
-        if(v.side===u.side||v.hp<=0)continue;
+        if(v.inside||v.side===u.side||v.hp<=0)continue;
         const d=distance(u,v);
         if(d<best&&this.map.ray(u,v)>.999){target=v;best=d;}
       }
@@ -1208,7 +1354,7 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
       const tx=this.map.road(u.z)+u.lane,tz=this.goal.z+((u.id%3)-1)*2;
       u.walk=(!target||best>(fly?19:12))&&u.z>tz;
       if(u.walk) {
-        u.z=max(tz,u.z-dt*spec.pace);
+        u.z=max(!fly&&!this.map.state.open[0]?4:tz,u.z-dt*spec.pace);
         u.x+=clamp(tx-u.x,-dt*spec.pace,dt*spec.pace);
       }
       const look=target||{x:tx,z:tz};
@@ -1229,7 +1375,7 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
         a.left-=dt;
         if(a.left<=0) {
           this.emit('burst',a.b);
-          for(const v of [this.p,...this.units])if(v.side!==a.side&&hypot(v.x-a.b.x,v.y-a.b.y,v.z-a.b.z)<6)
+          for(const v of [this.p,...this.units])if(!v.inside&&v.side!==a.side&&hypot(v.x-a.b.x,v.y-a.b.y,v.z-a.b.z)<6)
             this.hurt(v,a.own?125:28,a.own);
         }
       }
@@ -1237,9 +1383,10 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
     }
     step(dt,input={}) {
       if(this.phase==='done')return;
+      if(this.phase==='ready'&&this.army.fleet)this.army.fleet.tick(dt);
       this.move(dt,input);
       for(const u of this.walkers){
-        if(this.phase==='active'&&!u.fleeing){
+        if((this.phase==='active'||this.solo)&&!u.fleeing){
           u.fleeing=true;
           const out=u.z>0?1:-1;
           u.route=[];
@@ -1248,12 +1395,18 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
         }
         follow(u,this.map,dt,u.fleeing?3.7:u.pace);
       }
-      if(this.phase!=='active'){
+      if(!this.solo&&this.phase==='ready'){
         for(const u of this.units)if(u.side<0)follow(u,this.map,dt,1.75+u.id%4*.22);
         return;
       }
       this.walkers=this.walkers.filter(u=>abs(u.z)<71);
-      this.elapse(dt);
+      if(this.solo){
+        for(const u of this.units)if(u.side<0&&u.hp>0)this.advanceUnit(u,dt);
+        this.impacts(dt);
+        this.units=this.units.filter(u=>u.hp>0);
+        return;
+      }
+      this.elapse(dt);this.army.tick(this,dt);
       for(const u of this.units)if(u.hp>0)this.advanceUnit(u,dt);
       this.units=this.units.filter(u=>u.hp>0);
       this.barrage-=dt;
@@ -1279,10 +1432,6 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
         for(const k of [1,0,0,2])this.ally(k);
         this.stats.saved+=4;this.emit('notice',{text:'后备队抵达 · 4 人'});
       }
-      const nearby=u=>distance(u,this.goal)<9&&u.hp>0;
-      const defended=this.units.some(u=>u.side<0&&nearby(u));
-      const present=this.units.some(u=>u.side===1&&u.k!==3&&nearby(u))||(nearby(this.p)&&this.p.mode!==3);
-      if(present&&!defended)this.capture=min(100,this.capture+dt*16);
       if(this.capture>=100||this.time>=180) {
         this.phase='done';this.won=this.capture>=100;this.emit('end');
       }
@@ -1295,6 +1444,324 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
   }
   Object.assign(E,{Battle,cities,classes,modes,poses,weather,clamp,random,distance,terrain,follow,pedestrian,streetLife});
 })(typeof module==='object'?module.exports:window.Ember={});
+if(typeof module==='object'){require('./district.js');require('./legion.js');}
+
+</script>
+<script>
+// All distances in this module are local to a fictional city's southern gate.
+(function(E){
+  'use strict';
+  const {min,max,abs,sin,cos,floor,round,hypot}=Math;
+  const half=2560,span=half*2;
+  const gates=[{x:0,z:0,name:'南门'},{x:half,z:-half,name:'东门'},
+    {x:0,z:-span,name:'北门'},{x:-half,z:-half,name:'西门'}];
+  const edge=(x,z)=>max(abs(x),abs(z+half))-half;
+  const coast=id=>E.cities[id].style==='coast';
+  const extent=(q,p)=>{
+    const x=p.x-q.x,z=p.z-q.z;
+    return coast(q.id)&&abs(x)<1180&&z>0?max(abs(x)-1080,z-850):edge(x,z);
+  };
+  const gateAt=(x,z,r=7)=>gates.findIndex(q=>abs(x-q.x)<r&&abs(z-q.z)<r);
+  function lane(t){return abs(t-round(t/80)*80);}
+  function lot(id,x,z){
+    const a=floor(x/20),b=floor(z/20),cx=a*20+10,cz=b*20+10;
+    if(edge(cx,cz)>-16||max(abs(cx),abs(cz))<80||hypot(cx,cz+half)<57)return;
+    const seed=(Math.imul(a,73856093)^Math.imul(b,19349663)^Math.imul(id+79,83492791))>>>0;
+    if((seed%17)===0||(abs(a%16)===7&&abs(b%16)<4))return;
+    const type=(seed>>>8)%4;
+    return {x:cx,z:cz,w:10,d:10,type,top:6+type*3.2,seed};
+  }
+  // The centre is a civic square. Adjacent blocks share an uninterrupted street grid.
+  function districtHeight(id,x,z){
+    const e=edge(x,z),t=E.clamp((-e-30)/120,0,1);
+    const hills=sin(.003*x+id)*sin(z*.004)*8+cos(x*.008+z*.005)*3;
+    return t*hills*E.clamp((hypot(x,z+half)-64)/86,0,1);
+  }
+  function openGround(state,x,z,lo,hi,r){
+    const d=edge(x,z);
+    if(abs(d)<2.55+r&&lo<9.3){
+      const i=gateAt(x,z);
+      if(i<0||!state.open[i]||abs((i%2?z+half:x))>5.3-r)return false;
+    }
+    if(d>0||max(abs(x),abs(z))<=80)return true;
+    const o=lot(state.id,x,z);
+    return !o||lo>districtHeight(state.id,x,z)+o.top||abs(x-o.x)>5+r||abs(z-o.z)>5+r;
+  }
+  function nearestHouse(g){
+    const p=g.p,m=g.map;
+    if(g.field){
+      let best,d=7;
+      for(const q of E.around(p.x,p.z).towns)for(const o of q.houses){
+        const r=max(abs(o.x-p.x)-o.w/2,abs(o.z-p.z)-o.d/2);
+        if(r<d){best=o;d=r;}
+      }
+      return best;
+    }
+    const o=lot(g.id,p.x,p.z);
+    if(o)return o;
+    let best,d=7;
+    for(const h of m.houses){
+      const r=max(abs(h.x-p.x)-h.w/2,abs(h.z-p.z)-h.d/2);
+      if(r<d){d=r;best=h;}
+    }
+    return best;
+  }
+  function interaction(g){
+    const p=g.p;
+    if(g.room)return '离开房屋';
+    if(p.wall)return '下城墙';
+    if(p.mode||p.respawn||p.lift>0)return '';
+    const q=g.field?g.rest:g.origin;
+    if(!g.field||q){
+      const x=p.x-(g.field?q.x:0),z=p.z-(g.field?q.z:0);
+      const state=g.field?g.map.cityMap(q).state:g.map.state;
+      if(state?.open.some(Boolean)&&abs(edge(x,z))<11)return '登上城墙';
+    }
+    return nearestHouse(g)?'进入房屋':'';
+  }
+  function use(g){
+    const text=interaction(g),p=g.p;
+    if(!text)return false;
+    if(g.room){
+      Object.assign(p,g.room.returnTo,{inside:false,vx:0,vz:0});g.room=null;
+    }else if(text==='进入房屋'){
+      const o=nearestHouse(g);
+      g.room={x:0,z:2.55,house:o,returnTo:{x:p.x,z:p.z,yaw:p.yaw,pitch:p.pitch},label:['茶室','客栈','书屋','民居'][abs(round(o.x+o.z))%4]};
+      Object.assign(p,{yaw:0,pitch:-.06,vx:0,vz:0,inside:true});
+    }else{
+      const q=g.field?g.rest:{x:0,y:0,z:0};
+      let x=p.x-q.x,z=p.z-q.z;
+      if(p.wall){
+        const k=half-12;
+        x=E.clamp(x,-k,k);z=E.clamp(z+half,-k,k)-half;
+        const horizontal=abs(z+half)>=abs(x);
+        const baseX=x,baseZ=z;
+        for(let i=0;i<40;i++){
+          const slide=Math.ceil(i/2)*(i%2?1:-1);
+          x=(horizontal?baseX+slide:baseX);
+          z=(horizontal?baseZ:baseZ+slide);
+          const y=g.map.height(x+q.x,z+q.z);
+          if(g.map.clear(x+q.x,z+q.z,y,y+2,.38))break;
+        }
+        p.wall=null;p.pitch=-.05;
+      }else{
+        const k=half-5.9;
+        if(abs(x)>abs(z+half))x=Math.sign(x)*k;
+        else z=Math.sign(z+half)*k-half;
+        x=E.clamp(x,-k,k);z=E.clamp(z+half,-k,k)-half;
+        p.wall={...q};p.pitch=-.2;
+        p.yaw=abs(x)>=abs(z+half)?(x>0?0:Math.PI):(z>-half?Math.PI/2:-Math.PI/2);
+      }
+      Object.assign(p,{x:x+q.x,z:z+q.z,vx:0,vz:0,vy:0,lift:0});
+    }
+    g.updateHeight();return true;
+  }
+  function walkInside(g,dt,input){
+    const p=g.p,v=input.run?8:4.2;
+    const f=input.forward||0,r=input.right||0;
+    p.vx=(sin(p.yaw)*f+cos(p.yaw)*r)*v;p.vz=(-cos(p.yaw)*f+sin(p.yaw)*r)*v;
+    const x=p.x+p.vx*dt,z=p.z+p.vz*dt;
+    if(g.room){
+      const room=g.room;
+      const clear=(x,z)=>!(abs(x)<1.45&&abs(z+1.39)<.91||abs(abs(x)-3)<1.12&&z<-2.82);
+      const rx=E.clamp(room.x+p.vx*dt,-4.1,4.1),rz=E.clamp(room.z+p.vz*dt,-3.85,3.85);
+      if(clear(rx,room.z))room.x=rx;
+      if(clear(room.x,rz))room.z=rz;
+      if(room.z>=3.82&&abs(room.x)<1.55)use(g);
+    }else{
+      const q=p.wall,a=half-5.9,dx=x-q.x,dz=z-q.z+half;
+      p.x=q.x+E.clamp(dx,-a,a);p.z=q.z-half+E.clamp(dz,-a,a);
+      if(max(abs(dx),abs(dz))<a){
+        if(abs(dx)>abs(dz))p.x=q.x+Math.sign(dx)*a;
+        else p.z=q.z-half+Math.sign(dz)*a;
+      }
+    }
+    g.updateHeight();
+  }
+  const cityState=id=>({id,open:[false,false,false,false]});
+  const isAir=m=>[3,6,7,8].includes(m);
+  Object.assign(E,{half,span,gates,edge,extent,coast,gateAt,lot,lane,districtHeight,openGround,
+    cityState,isAir,interaction,use,walkInside});
+})(typeof module==='object'?require('./campaign.js'):Ember);
+
+</script>
+<script>
+// A formation stores the strength of a company. Locally simulated characters
+// are deducted from their parent companies, so the roster never counts them twice.
+(function(E){
+  'use strict';
+  const {min,max,abs,round,ceil,floor,sin,cos,PI}=Math;
+  const point=(gate,across,inward)=>{
+    const p=E.gates[gate];
+    return {x:p.x+[across,-inward,-across,inward][gate],
+      z:p.z+[-inward,-across,inward,across][gate]};
+  };
+  class Fleet{
+    constructor(){
+      this.carriers=[-1,1].map((s,i)=>({name:i?'沧溟号':'扶摇号',x:156*s,z:245+i*75,
+        planes:Array.from({length:100},(_,j)=>({id:j,phase:'deck',time:0}))}));
+      this.ships=[];
+      for(const side of [-1,1])for(let j=0;j<8;j++)this.ships.push({side,x:(j-3.5)*91,z:side>0?378+(j%2)*41:720-34*(j%2),hp:100});
+      this.engaged=false;this.sorties=0;this.elapsed=0;
+    }
+    ready(c){return c.planes.filter(p=>p.phase==='deck').length;}
+    get airborne(){return this.carriers.reduce((sum,c)=>sum+c.planes.filter(p=>p.phase==='flight').length,0);}
+    send(i,n=100){
+      const c=this.carriers[i];let launched=0;
+      for(const p of c.planes)if(p.phase==='deck'&&launched<n){
+        p.phase='flight';p.time=0;launched++;
+      }
+      this.sorties+=launched;
+      if(launched)this.engaged=true;
+      return launched;
+    }
+    tick(dt){
+      if(!this.engaged)return;
+      this.elapsed+=dt;
+      for(const c of this.carriers)for(const p of c.planes){
+        if(p.phase==='deck')continue;
+        p.time+=dt;
+        if(p.phase==='flight'&&p.time>=22+p.id%9){p.phase='refit';p.time=0;}
+        if(p.phase==='refit'&&p.time>=6){p.phase='deck';p.time=0;}
+      }
+      const alive=this.ships.filter(s=>s.hp>0);
+      for(const s of alive){
+        const target=alive.find(o=>o.side!==s.side);
+        if(!target)break;
+        s.z+=s.side*min(2.2*dt,max(0,abs(s.z-540)-77));
+        target.hp=max(0,target.hp-dt*(s.side>0?1.3+this.airborne*.03:.85));
+      }
+    }
+    get won(){return this.ships.every(s=>s.side>0||!s.hp);}
+  }
+  class Legion{
+    constructor(g){
+      this.companies=[];this.fronts=E.gates.map(q=>({...q,progress:0,depth:0}));
+      this.brigades=Array.from({length:6},(_,i)=>({name:'第'+(i+1)+'合成旅',gate:[0,1,2,3,0,2][i],order:'待命'}));
+      this.loss=0;this.taken=0;this.elapsed=0;this.clock=0;this.nextEffect=0;
+      this.fleet=E.coast(g.id)?new Fleet():null;
+      this.initial=[g.friends*1000,(g.units.length-g.friends)*1000];
+      for(const side of [1,-1]){
+        const base=this.initial[side>0?0:1]/1000;
+        for(let i=0;i<base*10;i++){
+          const brigade=floor(i/10),gate=side>0?this.brigades[brigade].gate:i%4;
+          const c={id:i,side,gate,brigade,n:i<base?99:100,kind:i%6,offset:side>0?i%10:floor(i/4)};
+          this.companies.push(c);
+        }
+      }
+      this.layout();
+    }
+    strength(side){
+      let n=0;for(const c of this.companies)if(c.side===side)n+=c.n;
+      return n;
+    }
+    total(g,side){return this.strength(side)+g.units.filter(u=>u.side===side&&u.hp>0).length;}
+    command(g,order='突破',i=-1){
+      if(g.phase==='done'||!['前进','突破','待命'].includes(order))return false;
+      if(g.phase==='ready'&&order!=='待命')g.order(false);
+      this.brigades.forEach((b,j)=>{if(i<0||i===j)b.order=order;});
+      this.layout();return true;
+    }
+    layout(){
+      for(const c of this.companies){
+        const f=this.fronts[c.gate],n=c.offset,sign=n%2?1:-1;
+        let offset=sign*(14+floor(n/2)%5*21),dist;
+        if(c.side>0){
+          const order=this.brigades[c.brigade].order;
+          const home=-(28+floor(n/4)*25+(c.brigade>3?86:0));
+          if(order==='待命')dist=home;
+          else if(f.progress<100)dist=home+min(1,this.elapsed/10)*(-13-floor(n/4)*21-home);
+          else dist=max(-11,f.depth-floor(n/2)*44-(c.brigade>3?132:0));
+        }else{
+          dist=n<2?18:floor(n/2)*158+26;
+          if(n<2)offset=sign*35;
+          if(f.depth>dist)dist=min(E.half-10,f.depth+28);
+          if(n===2||n===3){dist=0;offset=sign*82;}
+        }
+        c.onWall=c.side<0&&(n===2||n===3)&&f.progress<100;
+        if(dist>78&&!c.onWall)offset=round(offset/80)*80;
+        Object.assign(c,point(c.gate,offset,dist));
+      }
+    }
+    // Deterministic local slots for the nearby members of each formation.
+    members(p,range,fn){
+      for(const c of this.companies){
+        if(!c.n||abs(c.x-p.x)>range+108||abs(c.z-p.z)>range+108)continue;
+        for(let j=0;j<c.n;j++){
+          const across=c.onWall?(j%50-24.5)*1.55:((j%10)-4.5)*1.62;
+          const along=c.onWall?floor(j/50)*1.45-.8:(floor(j/10)-4.5)*1.7;
+          let x=c.x+[across,-along,-across,along][c.gate],z=c.z+[-along,-across,along,across][c.gate];
+          if(abs(x-p.x)>range||abs(z-p.z)>range)continue;
+          if(!c.onWall&&E.edge(x,z)<-70&&E.lot(0,x,z)&&E.lane(x)>4&&E.lane(z)>4){
+            if(c.gate%2)z=round(z/20)*20+sin(j)*2;
+            else x=round(x/20)*20+sin(j)*2;
+          }
+          fn(c,j,x,z);
+        }
+      }
+    }
+    remove(c,n){
+      const lost=min(c.n,n);c.n-=lost;
+      if(c.side>0)this.loss+=lost;else this.taken+=lost;
+      return lost;
+    }
+    drain(side,gate,n){
+      for(const c of this.companies)if(c.side===side&&c.gate===gate&&c.n){
+        n-=this.remove(c,n);if(!n)break;
+      }
+    }
+    tick(g,dt){
+      this.clock+=dt;
+      if(this.clock<.25)return;
+      const step=this.clock;this.clock=0;this.elapsed+=step;
+      if(this.fleet)this.fleet.tick(step);
+      let occupied=0;
+      const air=this.fleet?.airborne||0,mode=g.p.mode;
+      const support=([1,2,5,6,7,8,9].includes(mode)?1.13:1)+(air/480)+(this.fleet?.won?.24:0);
+      for(let i=0;i<4;i++){
+        const f=this.fronts[i];
+        let attack=0,guard=0;
+        for(const c of this.companies)if(c.gate===i){
+          if(c.side<0)guard+=c.n;
+          else{
+            const order=this.brigades[c.brigade].order;
+            attack+=c.n*(order==='突破'?1:order==='前进'?.77:0);
+          }
+        }
+        if(!attack)continue;
+        const power=E.clamp(attack/1050,.12,1.65)*support;
+        if(f.progress<100){
+          f.progress=min(100,f.progress+step*(4.1+power*5.3)/(1+guard/9500));
+          if(f.progress>=100){
+            g.map.state.open[i]=true;
+            g.emit('burst',{x:f.x,z:f.z,y:3});
+            g.emit('notice',{text:f.name+'已突破 · 靠近城墙按 E 攀登'});
+          }
+        }else{
+          f.depth=min(E.half,f.depth+step*(29+power*19));
+          if(f.depth>=E.half)occupied++;
+        }
+        if(guard){
+          this.drain(-1,i,ceil(step*power*(f.progress<100?16:40)));
+          this.drain(1,i,ceil(step*(1.2+guard*.0011)*(mode===9?.55:1)));
+        }
+      }
+      if(occupied)g.capture=min(100,g.capture+step*occupied*2.2);
+      this.layout();
+      if(g.time>=this.nextEffect){
+        this.nextEffect=g.time+1.55;
+        const i=this.fronts.findIndex((f,k)=>!g.map.state.open[k]&&E.distance(f,g.p)<190);
+        if(i>=0){
+          const a=point(i,Math.sin(g.time)>0?16:-16,0);
+          const b=point(i,Math.sin(g.time*2)*25,-34);
+          g.launch({...a,y:10},{...b,y:g.map.height(b.x,b.z)+.6},-1);
+          g.emit('burst',{...a,y:10});
+        }
+      }
+    }
+  }
+  Object.assign(E,{Legion,Fleet});
+})(typeof module==='object'?require('./campaign.js'):Ember);
 
 </script>
 <script>
@@ -1348,8 +1815,9 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
 (function(E){
   'use strict';
   const {sin,cos,abs,max,min,floor,round,sqrt,hypot}=Math;
-  const project=(lon,lat)=>({x:(lon-100)*480,z:(40.7-lat)*560});
-  const coordinates=({x,z})=>({lon:100+x/480,lat:40.7-z/560});
+  const scale=8;
+  const project=(lon,lat)=>({x:(lon-100)*480*scale,z:(40.7-lat)*560*scale});
+  const coordinates=({x,z})=>({lon:100+x/480/scale,lat:40.7-z/560/scale});
   const smooth=t=>{t=E.clamp(t,0,1);return t*t*(3-2*t);};
   const mix=(a,b,t)=>a+(b-a)*t;
   const dem=Uint8Array.from(atob(E.elevation),ch=>ch.charCodeAt(0));
@@ -1376,7 +1844,11 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
   }
   function segment(type,a,b,pad=14){
     const dx=b.x-a.x,dz=b.z-a.z;
-    index(type,{a,b,dx,dz,inv:1/(dx*dx+dz*dz||1)},a,b,pad);
+    const n=Math.ceil(max(abs(dx),abs(dz))/280)||1;
+    for(let i=0;i<n;i++){
+      const u={x:a.x+dx*i/n,z:a.z+dz*i/n},v={x:a.x+dx*(i+1)/n,z:a.z+dz*(i+1)/n};
+      index(type,{a:u,b:v,dx:dx/n,dz:dz/n,inv:n*n/(dx*dx+dz*dz||1)},u,v,pad);
+    }
   }
   function nearest(lines,x,z){
     let d=1e8;
@@ -1419,14 +1891,24 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
     places.push(q);index('towns',q,q,q,150);
   }
   // Fictional city centres occupy complete terrain tiles, clear of named towns.
+  const occupied=[];
   const forts=[[98.8,41.5],[120,30.5],[94,32],[102,31],[89,31],[101,39],[96,37],[119,44],[126,48],[114,29],
     [116,31],[108,34],[110,30],[106,30],[101,23],[83,40],[94,29],[111,21],[118,25],[121,32]].map(([lon,lat],id)=>{
     const h=project(lon,lat),q={id,name:E.cities[id].name};
     for(let n=0;;n++){
-      q.x=160*round(h.x/160+sqrt(n)*cos(n*2.4));q.z=80+160*floor(h.z/160+sqrt(n)*sin(n*2.4));
-      if((abs(q.x)>600||abs(q.z)>520)&&places.every(p=>E.distance(p,q)>225)&&!around(q.x,q.z).forts.length)break;
+      const d=480*sqrt(n);
+      q.x=160*round((h.x+d*cos(n*2.4))/160);
+      q.z=80+160*floor((h.z+d*sin(n*2.4))/160);
+      const cy=q.z-E.half;
+      if(max(abs(q.x),abs(cy))<3450)continue;
+      if(places.some(p=>abs(p.x-q.x)<2850&&p.z>q.z-5400&&p.z<q.z+(E.coast(id)?1100:280)))continue;
+      if(occupied.some(p=>abs(p.x-q.x)<5800&&abs(p.z-q.z)<6500))continue;
+      break;
     }
-    q.y=max(8,elevation(q.x,q.z));index('forts',q,q,q,140);return q;
+    occupied.push(q);
+    q.y=max(8,elevation(q.x,q.z));
+    index('forts',q,{x:q.x-E.half,z:q.z-E.span},{x:q.x+E.half,z:q.z+(E.coast(id)?850:0)},240);
+    return q;
   });
   const hub={name:'远征营地',x:0,z:0};
   // Connect every settlement and the hub, then add short alternative roads.
@@ -1452,7 +1934,7 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
   }
   for(let i=0;i<nodes.length;i++){
     const near=nodes.map((q,j)=>({j,d:E.distance(q,nodes[i])})).sort((a,b)=>a.d-b.d);
-    for(const {j,d} of near.slice(1,4))if(d<950)link(i,j);
+    for(const {j,d} of near.slice(1,4))if(d<950*scale)link(i,j);
   }
   function path(x,z){
     const bin=around(x,z);
@@ -1501,8 +1983,16 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
         h=mix(h,local,smooth((120-rim)/146));
       }
       for(const q of around(x,z).forts){
-        const dx=x-q.x,dz=z-q.z,d=max(abs(dx),abs(dz));
-        if(d<135)h=mix(h,q.y+cityMap(q).height(E.clamp(dx,-80,80),E.clamp(dz,-80,80)),smooth((135-d)/55));
+        const dx=x-q.x,dz=z-q.z,d=E.edge(dx,dz),near=max(abs(dx),abs(dz));
+        if(d<165){
+          const floor=E.districtHeight(q.id,dx,dz);
+          h=mix(h,q.y+floor,smooth((165-d)/145));
+          if(near<128)h=mix(h,q.y+cityMap(q).height(E.clamp(dx,-80,80),E.clamp(dz,-80,80)),smooth((128-near)/48));
+        }
+        if(E.coast(q.id)&&dz>70){
+          const water=smooth((dz-70)/35)*smooth((1720-abs(dx))/580)*smooth((1050-dz)/165);
+          h=mix(h,-5,water);
+        }
       }
       return h;
     }
@@ -1513,7 +2003,11 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
     function clear(x,z,lo,hi,r){
       if(abs(x)<400&&abs(z)<320)return core.clear(x,z,lo,hi,r);
       const bin=around(x,z);
-      for(const q of bin.forts)if(!cityMap(q).clear(x-q.x,z-q.z,lo-q.y,hi-q.y,r))return false;
+      for(const q of bin.forts){
+        const m=cityMap(q),a=x-q.x,b=z-q.z;
+        if(!E.openGround(m.state,a,b,lo-q.y,hi-q.y,r))return false;
+        if(max(abs(a),abs(b))<=80&&!m.clear(a,b,lo-q.y,hi-q.y,r))return false;
+      }
       return !bin.houses.some(o=>lo<o.top&&abs(o.x-x)<o.w/2+r&&abs(o.z-z)<o.d/2+r);
     }
     function ray(a,b){
@@ -1525,7 +2019,13 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
       return 1;
     }
     return {...core,forts,relief,height,clear,ray,cityMap,
-      path:(x,z)=>abs(x)<400&&abs(z)<320?min(core.path(x,z),path(x,z)):path(x,z)};
+      path:(x,z)=>{
+        for(const q of around(x,z).forts){
+          const a=x-q.x,b=z-q.z;
+          if(E.edge(a,b)<=0)return min(E.lane(a),E.lane(b))*1.23;
+        }
+        return abs(x)<400&&abs(z)<320?min(core.path(x,z),path(x,z)):path(x,z);
+      }};
   }
   Object.assign(E,{places,forts,hub,project,coordinates,tileX,tileZ,around,country,elevationAt:elevation});
 })(typeof module==='object'?require('./campaign.js'):Ember);
@@ -1552,8 +2052,9 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
   E.openAtlas=function(panel,here,go,active){
     panel.innerHTML='<div class="geography"><div><canvas id="earth" width="1070" height="760" aria-label="全国漫游地图，点选任意落脚点"></canvas>'+
       '<div class="legend">● 城镇　<span>◆ 虚构城池</span>　◎ 当前位置　·　地图可自由选点</div></div>'+
-      '<div><input type="search" id="lookup" placeholder="搜索省份、城市或区县" aria-label="搜索地名"><div id="regions"></div></div></div>'+
-      '<div id="towns"></div><div class="travelbar"><strong id="destination"></strong><button id="navigate">设为目的地</button><button class="primary" id="visit">从这里出发</button></div>'+
+      '<div class="atlasChoices"><input type="search" id="lookup" placeholder="搜索省份、城市或区县" aria-label="搜索地名"><div id="regions"></div>'+
+      '<div id="atlasLinks"></div><div id="towns"></div></div></div>'+
+      '<div class="travelbar"><strong id="destination"></strong><button id="navigate">设为目的地</button><button class="primary" id="visit">从这里出发</button></div>'+
       '<p>缩尺地形 · '+E.places.length+' 个地名点 · 街区由游戏生成。卫星底图 NASA Blue Marble，地名 modood、QWeather。'+
       (active?'当前行动正在进行，可设置目的地，结算后可快速前往。':'')+'</p>';
     const el=id=>panel.querySelector('#'+id);
@@ -1627,7 +2128,7 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
     el('navigate').onclick=()=>go(selection,false);el('visit').onclick=()=>go(selection,true);
     const tab=document.createElement('button');tab.textContent='远征营地与 20 座城池';tab.id='forts';
     tab.onclick=()=>{el('lookup').value='';filter();show(special);};
-    list.after(tab);
+    el('atlasLinks').append(tab);
     canvas.onclick=e=>{
       const x=e.offsetX*1070/canvas.clientWidth,y=e.offsetY*760/canvas.clientHeight;
       const d=r=>Math.hypot(px(r)-x,py(r)-y);
@@ -1735,7 +2236,7 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
   }
   class Wilds extends E.Battle {
     constructor(){
-      super(0);this.field=true;this.phase='roam';this.map=wildMap();
+      super(0);this.army=null;this.field=true;this.phase='roam';this.map=wildMap();
       this.units=[];this.count=0;this.hour=14.5;
       this.walkers=[];this.crowds=new Map();this.outposts=new Map();this.scan=0;
       Object.assign(this.p,{x:0,z:17,pitch:-.04,yaw:-.74});this.updateHeight();
@@ -1756,7 +2257,10 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
       const b=new E.Battle(id),q=E.forts[id],map=this.map;
       b.world=this;b.origin=q;
       const local=map.cityMap(q);
+      local.state=b.map.state;
+      const global=p=>({x:p.x+q.x,z:p.z+q.z,y:p.y+q.y});
       b.map={...local,
+        ray:(a,b)=>max(abs(a.x),abs(a.z),abs(b.x),abs(b.z))<76?local.ray(a,b):map.ray(global(a),global(b)),
         height:(x,z)=>map.height(x+q.x,z+q.z)-q.y,
         clear:(x,z,lo,hi,r)=>map.clear(x+q.x,z+q.z,lo+q.y,hi+q.y,r)};
       b.updateHeight();return b;
@@ -1770,16 +2274,16 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
       this.pending=null;
     }
     cross(g){
-      if(g.p.respawn||g.phase==='done')return g;
+      if(g.room||g.p.wall||g.p.respawn||g.phase==='done')return g;
       let dest;
       if(g===this){
-        if(this.rest&&max(abs(this.p.x-this.rest.x),abs(this.p.z-this.rest.z))>=108)this.rest=null;
-        const q=E.around(g.p.x,g.p.z).forts.find(q=>max(abs(g.p.x-q.x),abs(g.p.z-q.z))<96);
+        if(this.rest&&E.extent(this.rest,this.p)>=108)this.rest=null;
+        const q=E.around(g.p.x,g.p.z).forts.find(q=>E.extent(q,g.p)<96);
         if(!q||q===this.rest||this.pending&&this.pending.origin!==q)return g;
         dest=this.pending||this.battle(q.id);this.pending=null;
         if(this.goal!==q&&this.goal.name)dest.navigation={name:this.goal.name,x:this.goal.x-q.x,z:this.goal.z-q.z};
       }else{
-        if(max(abs(g.p.x),abs(g.p.z))<108)return g;
+        if(E.extent(g.origin,{x:g.p.x+g.origin.x,z:g.p.z+g.origin.z})<108)return g;
         if(g.phase==='active')this.pending=g;
         dest=this;
       }
@@ -1798,8 +2302,10 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
     }
     visit(q){
       const p=this.p;
-      this.rest=null;
-      Object.assign(p,{x:q.x,z:q.z+(q.region?12:0),vx:0,vz:0,vy:0,yaw:0,pitch:p.mode===3?-.25:0,respawn:0,hp:100});
+      this.rest=null;this.room=null;
+      Object.assign(p,{wall:null,inside:false});
+      if(p.mode===10)p.mode=4;
+      Object.assign(p,{x:q.x,z:q.z+(q.region?12:0),vx:0,vz:0,vy:0,yaw:0,pitch:E.isAir(p.mode)?-.25:0,respawn:0,hp:100});
       if(!this.map.clear(p.x,p.z,this.map.height(p.x,p.z),Infinity,1.2)){
         for(let i=1;i<100;i++){
           p.x=q.x+Math.sin(i*2.4)*i;p.z=q.z+Math.cos(i*2.4)*i;
@@ -1879,8 +2385,8 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
       u.cool-=dt;let enemy=null,range=u.k===3?49:34;
       if(!friendly&&E.distance(u,this.p)>100)return;
       for(const v of friendly?this.units:[this.p,...this.units]){
-        if(!v.hp||v.side===u.side)continue;
-        const d=E.distance(u,v);
+        if(!v.hp||v.inside||v.side===u.side)continue;
+        const d=hypot(u.x-v.x,u.z-v.z,u.y-v.y);
         if(d<range&&this.map.ray(u,v)===1){range=d;enemy=v;}
       }
       if(enemy&&u.cool<=0){
@@ -1908,10 +2414,15 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
         this.pending.events.length=0;this.pending.step(dt);
       }
       const down=this.p.respawn>0;
-      if(this.p.y-this.p.lift<2&&this.p.mode!==3&&this.p.mode!==4)
+      const recovery=down?{x:this.p.x,z:this.p.z,yaw:this.p.yaw}:null;
+      if(this.p.y-this.p.lift<2&&!E.isAir(this.p.mode)&&this.p.mode!==4)
         input={...input,forward:(input.forward||0)*.48,right:(input.right||0)*.48};
       this.move(dt,input);this.elapse(dt);
-      if(down&&!this.p.respawn){this.p.z=17;this.updateHeight();this.regroup();}
+      if(down&&!this.p.respawn){
+        if(abs(recovery.x)>400||abs(recovery.z)>320)Object.assign(this.p,recovery);
+        else this.p.z=17;
+        this.updateHeight();this.regroup();
+      }
       if((this.scan-=dt)<=0){this.scan=.38;this.populate();}
       for(const u of this.walkers)E.follow(u,this.map,dt,u.pace);
       for(const u of this.units)if(u.hp)this.engage(u,dt);
@@ -2400,6 +2911,296 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
 
 </script>
 <script>
+(function(E,T,I){
+  'use strict';
+  const {abs,max,min,sin,cos,PI}=Math;
+  // Shared geometry for streamed blocks. Door positions match the entry checks.
+  function house(kind){
+    const b=new I.Batch(),wall=[0xded4be,0xccb697,0x96583c,0xefe7cc][kind];
+    const roof=[0x414955,0x394d4f,0x6c3932,0x2c4145][kind],wood=0x66392b;
+    b.box(0,-.45,0,10.3,1.4,10.3,0x655d51);
+    for(let f=0;f<=kind;f++){
+      const y=f*3.2;
+      b.box(0,y+1.58,0,10,3.2,10,wall);
+      b.box(0,y+3.1,0,11,.28,11,roof);
+      for(const s of [-1,1]){
+        for(const t of [-1,1]){
+          b.box(t*4.9,y+1.5,s*4.9,.36,3.2,.36,wood);
+          b.box(t*3.2,y+1.76,s*5,2,1.45,.12,0x593c2b);
+          b.box(t*3.2,y+1.8,s*5.08,1.72,1.14,.08,0xf4ba6b);
+          b.box(t*3.2,y+1.8,s*5.14,.12,1.25,.06,wood);
+          b.box(t*5,y+1.7,s*2.7,.16,1.4,2.1,0x47403c);
+        }
+        if(f===0){
+          b.box(0,1.23,s*5.06,2.38,2.5,.19,0x623021);
+          b.box(0,1.23,s*5.17,.075,2.5,.06,0xb0783a);
+          b.box(0,2.62,s*5.21,3.65,.22,1,roof);
+          b.box(0,2.81,s*5.36,1.5,.22,.1,0xfac665);
+        }
+      }
+    }
+    const y=(kind+1)*3.2;
+    for(const s of [-1,1])b.box(0,y+.76,s*2.79,11.9,.31,6.23,roof,s*.28);
+    b.box(0,y+1.67,0,12,.3,.35,wood);
+    return b.geo();
+  }
+  function rampart(group,q,dx,dz,local){
+    const b=new I.Batch(),full=E.span,R=E.half;
+    const gates=[];
+    const sides=[];
+    if(dz===0)sides.push(0);
+    if(dx===R)sides.push(1);
+    if(dz===-full)sides.push(2);
+    if(dx===-R)sides.push(3);
+    for(const i of sides){
+      const vertical=i%2,along=vertical?dz+R:dx;
+      const sign=i<2?1:-1,gate=along===0;
+      if(abs(along)>R)continue;
+      const a=along===-R?0:-80,bound=along===R?0:80;
+      const box=(u,y,v,w,h,d,color)=>vertical?b.box(v*sign,y,u,d,h,w,color):b.box(u,y,v*sign,w,h,d,color);
+      for(const [lo,hi] of gate?[[a,-5.5],[5.5,bound]]:[[a,bound]]){
+        if(!(i===0&&gate)){
+          box((lo+hi)/2,3.6,0,hi-lo,12,5,0x8a8175);
+          box((lo+hi)/2,9.52,0,hi-lo,.45,5.5,0x504d48);
+          for(let k=lo+1;k<hi;k+=3)box(k,10.16,2.11,1.65,1.42,.95,0xa09480);
+        }else{
+          box(Math.sign(lo)*74.7,3,0,10.7,11,5,0x8a8175);
+        }
+        for(let k=lo+9;k<hi;k+=20){
+          box(k,3.7,2.65,2,10.8,.82,0x74695d);
+          box(k,7,3.1,1.11,3.5,.16,0xa83221);
+          box(k,7.3,3.2,.56,.65,.06,0xffc770);
+        }
+      }
+      // The continuous promenade runs along the inner side of the towers.
+      box((a+bound)/2,10.07,-4.72,bound-a,.46,5.1,0x61594b);
+      box((a+bound)/2,10.63,-7.12,bound-a,.65,.24,0xa58a65);
+      if(!gate){
+        box(0,5.6,0,10,14,8,0x796e63);
+        box(0,13.2,0,11,.66,9.1,0x354746);
+        box(0,14.2,0,8.7,1.65,6.8,0x8d3927);
+        box(0,15.24,0,12,.58,10,0x314245);
+      }else{
+        if(i!==0){
+          box(0,9.8,0,12,5.6,6,0x887c6f);
+          box(0,14,0,16,3.8,7,0x9c482e);
+          box(0,16.2,0,19,.9,10,0x354546);
+        }
+        const doors=new I.Batch();
+        for(const s of [-1,1]){
+          doors.box(s*2.75,3.15,0,5.45,6.5,.96,0x882d22);
+          for(const h of [1,3.2,5.5]){
+            doors.box(s*2.75,h,0,5.46,.24,1.15,0x4b2924);
+            for(let k=1;k<=5;k++)doors.box(s*k,h,0,.15,.15,1.27,0xffb14c);
+          }
+        }
+        const door=doors.mesh(I.surface);door.rotation.y=vertical?PI/2:0;
+        group.add(door);gates.push([door,i]);
+        for(const s of [-1,1]){
+          box(s*16,9.76,.12,3.8,1.75,3,0x553932);
+          box(s*16,10.9,.15,2.11,1.45,2.3,0x453e39);
+          box(s*16,11.13,1.52,1.03,.54,.32,0xff8539);
+        }
+      }
+    }
+    if(b.p.length)group.add(b.mesh(I.surface));
+    return ()=>{for(const [door,i] of gates)door.visible=!local.state.open[i];};
+  }
+  function cities(shared){
+    const models=Array.from({length:4},(_,i)=>house(i));
+    models.forEach(m=>shared.add(m));
+    return (group,q,cx,cz,map)=>{
+      const dx=cx-q.x,dz=cz-q.z,sub=new T.Group();
+      sub.position.y=q.y-group.position.y;group.add(sub);
+      const updates=rampart(sub,q,dx,dz,map.cityMap(q));
+      if(dx!==0||dz!==0){
+        const homes=[[],[],[],[]],mat=new T.Matrix4(),color=new T.Color();
+        for(let x=-70;x<80;x+=20)for(let z=-70;z<80;z+=20){
+          const o=E.lot(q.id,x+dx,z+dz);
+          if(o)homes[o.type].push(o);
+        }
+        homes.forEach((list,k)=>{
+          if(!list.length)return;
+          const m=new T.InstancedMesh(models[k],I.surface,list.length);
+          list.forEach((o,j)=>{
+            m.setMatrixAt(j,mat.makeTranslation(o.x-dx,E.districtHeight(q.id,o.x,o.z),o.z-dz));
+            m.setColorAt(j,color.setScalar(.73+(o.seed%54)*.009));
+          });
+          m.castShadow=m.receiveShadow=true;sub.add(m);
+        });
+        if(!dx&&dz===-E.half){
+          const b=new I.Batch();
+          for(let k=0;k<7;k++){
+            const w=31-k*3;
+            b.box(0,k*5+2,0,w,4.5,w,0x873825);
+            b.box(0,k*5+4.5,0,w+5,1,w+5,0x394649);
+            for(const s of [-1,1])b.box(0,k*5+2,s*w/2,w*.75,1.8,.18,0xffc066);
+          }
+          b.cyl(0,39,0,.03,1,11,0xffc563);
+          sub.add(b.mesh(I.surface));
+        }
+      }
+      const prior=group.animate;
+      group.animate=(...args)=>{prior?.(...args);updates();};
+    };
+  }
+  function interior(){
+    const room=new T.Scene(),b=new I.Batch();
+    const wood=0x693d2c,oak=0xa76b3d,paper=0xe7cda0;
+    for(let k=-8;k<=8;k++)b.box(0,-.1,k*.55,10,.2,.536,k%2?0x986544:0x865637);
+    for(const s of [-1,1]){
+      b.box(0,2.18,s*4.56,10,4.5,.2,paper);
+      b.box(s*4.65,2,0,.21,5,9.4,paper);
+      b.box(0,.39,s*4.4,10,.78,.2,wood);
+      b.box(s*4.52,.39,0,.2,.78,9,wood);
+      for(let k=-4;k<=4;k+=2){
+        b.box(k,2.2,s*4.38,.16,4.43,.18,wood);
+        b.box(s*4.4,2.2,k,.18,4.43,.18,wood);
+        b.box(k,4.12,0,.22,.4,9,wood);
+      }
+      b.box(s*4.37,2.32,0,.1,2.4,3.4,0xffe7ab);
+      for(let k=-5;k<=5;k++)b.box(s*4.27,2.3,k*.35,.13,2.6,.064,wood);
+      for(let k=0;k<4;k++)b.box(s*4.29,1.2+k*.74,0,.14,.063,3.6,wood);
+      b.box(s*3,1.43,-3.76,1.72,2.85,.9,wood);
+      for(let k=0;k<4;k++){
+        b.box(s*3,.49+k*.6,-3.25,1.8,.09,1,oak);
+        for(let j=0;j<7;j++)b.box(s*3-.62+j*.2,.76+k*.6,-3.39,.16,.42,.44,[0x406162,0x803825,0xaf894c][j%3]);
+      }
+    }
+    b.box(0,4.46,0,10,.21,10,wood);
+    b.box(0,1.61,4.33,2.42,3.2,.2,0x8d3422);
+    b.box(0,1.61,4.2,.11,3.2,.12,0xe5a142);
+    b.box(0,.014,-.85,4.5,.02,4.5,0xa34a34);
+    b.box(0,.83,-1.39,2.45,.16,1.42,oak);
+    for(const x of [-1,1])for(const z of [-1,1])b.box(x,.41,-1.39+z*.5,.14,.82,.14,wood);
+    b.ell(0,1.06,-1.4,.24,.23,.24,0x375551,12);
+    b.box(0,2.42,-4.31,1.39,2.45,.18,0xf8dda9);
+    for(const h of [1.17,3.67])b.box(0,h,-4.27,1.6,.12,.23,wood);
+    b.cyl(0,3.27,0,.42,.42,.68,0xe54a1f,16);
+    room.add(b.mesh(I.surface),new T.HemisphereLight(0xffefcc,0xb78873,1.49));
+    const light=new T.PointLight(0xffce82,2.6,9);light.position.set(0,3.1,0);room.add(light);
+    const scroll=E.texture(256,ctx=>{
+      ctx.fillStyle='#fae3b9';ctx.fillRect(0,0,256,256);ctx.font='bold 88px KaiTi';ctx.fillStyle='#3b2d20';
+      ctx.fillText('山',82,105);ctx.fillText('河',82,199);
+    });
+    const sheet=new T.Mesh(new T.PlaneGeometry(1.3,2.32),new T.MeshBasicMaterial({map:scroll}));
+    sheet.position.set(0,2.42,-4.195);room.add(sheet);
+    return room;
+  }
+  Object.assign(E,{citiesRenderer:cities,interior});
+})(Ember,THREE,Isles);
+
+</script>
+<script>
+(function(E,T,I){
+  'use strict';
+  const {abs,min,max,sin,cos,PI}=Math;
+  function marcher(side,step){
+    const b=new I.Batch(),suit=side>0?0x354e50:0x67453d,mark=side>0?0x32cefd:0xf03526;
+    b.box(0,1.19,0,.52,.69,.32,suit);
+    b.box(0,1.25,.22,.44,.51,.18,0x2b3531);
+    b.box(0,1.38,.32,.37,.086,.044,mark);
+    b.box(0,1.71,-.02,.32,.34,.31,0x3a3230);
+    b.cyl(0,1.85,0,.16,.24,.18,suit,7);
+    b.box(0,1.73,-.189,.32,.073,.05,mark);
+    for(const s of [-1,1]){
+      b.box(s*.148,.49,step*.121*s,.191,.92,.22,0x383e36,-s*step*.32);
+      b.box(s*.153,.09,-.031+step*.25*s,.2,.16,.33,0x262b2a);
+      b.box(s*.324,1.21,-.07,.148,.58,.19,suit,s*step*.2+.28);
+      b.box(s*.324,1.4,0,.17,.09,.21,mark);
+    }
+    return b.geo();
+  }
+  function carrier(){
+    const b=new I.Batch();
+    b.box(0,2,0,32,9,131,0x506371);
+    b.box(0,6,0,42,2,149,0x657683);
+    b.box(0,7,0,47,.8,157,0x343f4c);
+    for(const x of [-21,-16,-5,6,17,21])b.box(x,7.43,0,.23,.06,154,0xebe3bf);
+    for(let j=-72;j<=72;j+=7)b.box(-10,7.46,j,.33,.05,3.6,0xe6ba60);
+    for(let j=0;j<4;j++)b.box(18,9.3+j*3.3,17,9-j,3.4,29-j*4,0x83929c);
+    b.box(18,20,17,7,.92,19,0x1c394e);
+    b.cyl(18,25,17,.29,.67,13,0x777f85,9);
+    b.box(18,30,17,11,1,2,0xa4b3b7);
+    for(const side of [-1,1])for(let j=0;j<6;j++)b.box(side*22,6.7,-65+j*23,5,1.8,6,0x91a0a6);
+    return b.geo();
+  }
+  function plane(){
+    const b=new I.Batch();
+    b.cyl(0,0,0,.57,.28,5.5,0xc8d5d8,7,PI/2);
+    b.box(0,0,.4,5.6,.14,1.7,0x96a7ae);
+    b.box(0,.32,-.88,.56,.39,1.63,0x244859);
+    b.box(0,.6,2,.16,1.1,1.2,0x36b4e5);
+    return b.geo();
+  }
+  function formations(scene){
+    const root=new T.Group(),o=new T.Object3D();scene.add(root);
+    function mesh(geo,n){
+      const m=new T.InstancedMesh(geo,I.surface,n);
+      m.count=0;m.frustumCulled=false;m.receiveShadow=true;root.add(m);return m;
+    }
+    const troops=[1,-1].flatMap(s=>[-1,1].map(leg=>mesh(marcher(s,leg),2304)));
+    const craft=mesh(plane(),200),decks=mesh(carrier(),2),escorts=[];
+    const vehicles=[];
+    const put=(m,x,y,z,angle=0,scale=1)=>{
+      if(m.count>=m.instanceMatrix.count)return;
+      o.position.set(x,y,z);o.rotation.set(0,angle,0);o.scale.setScalar(scale);o.updateMatrix();
+      m.setMatrixAt(m.count++,o.matrix);
+    };
+    return (g,t)=>{
+      root.visible=!!g.army;if(!root.visible)return;
+      const army=g.army,p=g.p,navy=army.fleet;
+      for(const m of [...troops,craft,decks])m.count=0;
+      let vehicleCount=0;
+      army.members(p,272,(c,j,x,z)=>{
+        const d=(p.x-x)**2+(p.z-z)**2;
+        if(d<2||d>270**2)return;
+        if(E.edge(x,z)<-16&&abs(x)<80&&abs(z)<80&&g.map.houses.some(h=>abs(x-h.x)<h.w/2&&abs(z-h.z)<h.d/2))return;
+        const dir=c.gate*PI/2+(c.side>0?0:PI),walk=g.phase==='active'&&!c.onWall;
+        const stride=walk?sin(t*8+j):sin(j),y=c.onWall?9.75:g.map.height(x,z);
+        put(troops[(c.side>0?0:2)+(stride>0?1:0)],x,y+(walk?abs(stride)*.075:0),z,dir,.91);
+        if(j===0&&!c.onWall&&vehicleCount<16&&c.kind!==0){
+          let v=vehicles[vehicleCount];
+          if(!v){v=I.model(I.units[[3,2,1,4,3,5][c.kind]],c.side);root.add(v);vehicles.push(v);}
+          v.visible=true;v.position.set(x+3,y,z-4);v.rotation.y=dir;v.scale.setScalar(.8);vehicleCount++;
+        }
+      });
+      for(let i=vehicleCount;i<vehicles.length;i++)vehicles[i].visible=false;
+      for(const v of escorts)if(v)v.visible=false;
+      if(navy&&abs(p.x)<1400&&p.z>-465){
+        const sea=-g.origin.y;
+        navy.carriers.forEach((ship,i)=>{
+          put(decks,ship.x,sea,ship.z);
+          for(const jet of ship.planes){
+            if(jet.phase==='refit')continue;
+            const k=jet.id;
+            if(jet.phase==='deck'){
+              if(k<25)put(craft,ship.x-16+k%5*6,sea+8.04,ship.z+Math.floor(k/5)*9+19,0,.84);
+            }else{
+              const f=jet.time,a=f*.42+k*2.399+i*PI,r=78+(k%13)*10;
+              const blend=min(1,f/3,(22+k%9-f)/3);
+              const launch=(k%10-4.5)*5.2;
+              put(craft,ship.x+sin(a)*r*blend+launch*(1-blend),sea+9+blend*(38+(k%18)*3),
+                ship.z-cos(a)*r*blend-(1-blend)*(22+Math.floor(k/10)*7),-a-PI/2,1.13);
+            }
+          }
+        });
+        navy.ships.forEach((s,i)=>{
+          if(!s.hp)return;
+          const v=escorts[i]||(escorts[i]=I.model(I.units[15],s.side));
+          if(!v.parent)root.add(v);
+          v.visible=true;v.position.set(s.x,sea+.2+sin(t+i)*.4,s.z);
+          v.rotation.y=s.side===1?PI:0;v.scale.setScalar(5);
+        });
+      }
+      for(const m of [...troops,craft,decks])m.instanceMatrix.needsUpdate=true;
+    };
+  }
+  E.formations=formations;
+})(Ember,THREE,Isles);
+
+</script>
+<script>
 // The hub and the twenty detailed forts replace whole groups of regular terrain tiles.
 // Only a moving neighbourhood of tiles is resident. All samples use world coordinates.
 (function(E,T,I){
@@ -2488,6 +3289,7 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
     const tree=E.pineGeometry(E.random(401),'forest',0,40);
     const foliage=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide});
     const shared=new Set([ground,tree,foliage,I.surface]);
+    const cityBlocks=E.citiesRenderer(shared);
     const water=new T.Mesh(new T.PlaneGeometry(2304,2304).rotateX(-PI/2),
       new T.MeshPhongMaterial({color:0x428994,specular:0xd3f6ff,shininess:28,bumpMap:ripples,bumpScale:.17}));
     ripples.repeat.set(288,288);root.add(water);scene.add(root);
@@ -2509,6 +3311,7 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
         group.position.y=fort.y;
         group.animate=E.build(group,{id:fort.id,city:E.cities[fort.id],map:map.cityMap(fort)},
           (c,x,z,y,t)=>c.lerp(color(cx+x,cz+z,fort.y+y),t));
+        cityBlocks(group,fort,cx,cz,map);
         return group;
       }
       const geo=new T.PlaneGeometry(160,160,40,40).rotateX(-PI/2);
@@ -2526,6 +3329,8 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
       geo.setAttribute('color',new T.Float32BufferAttribute(colors,3));geo.computeVertexNormals();
       const floor=new T.Mesh(geo,ground);floor.receiveShadow=true;group.add(floor);
       for(const q of bin.towns)if(E.tileX(q.x)===i&&E.tileZ(q.z)===j)village(group,q,cx,cz);
+      const town=bin.forts.find(q=>E.edge(cx-q.x,cz-q.z)<=0);
+      if(town){cityBlocks(group,town,cx,cz,map);return group;}
       const count=Math.round(112-dry*87);
       const stand=new T.InstancedMesh(tree,foliage,count);
       stand.count=0;
@@ -2603,8 +3408,8 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
       }
       b.box(.067,-.083,.133,.144,.108,.28,0x664338);
     }else{
-      const tint=[0,0xffb951,0x79efff,0x9cffbf,0x52b3ff,0xf5ce8b][mode];
-      if(mode===1||mode===4) {
+      const tint=[0,0xffb951,0x79efff,0x9cffbf,0x52b3ff,0xf5ce8b,0x64edff,0x59f4cd,0xffc159,0x73efff,0x7adfff][mode];
+      if(mode===1||mode===4||mode===9||mode===10) {
         const wheel=new T.Group(),ring=new I.Batch();
         ring.add(new T.TorusGeometry(.143,.018,12,48),rubber,0,0,0);
         ring.cyl(0,0,0,.056,.052,.045,metal,12,PI/2);
@@ -2614,7 +3419,7 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
         }
         wheel.add(ring.mesh(I.surface));wheel.position.set(0,-.295,-.36);wheel.rotation.x=-.33;
         group.add(wheel);group.userData.wheel=wheel;
-        if(mode===1){
+        if(mode===1||mode===9||mode===10){
           b.box(0,.4,-.55,1.5,.13,.09,rubber);
           b.box(.205,.29,-.5,.2,.072,.033,metal);
           b.box(.205,.29,-.479,.18,.056,.013,0x50707c);
@@ -2633,7 +3438,15 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
           b.cyl(s*.236,-.18,-.39,.026,.027,.094,rubber,9);
           lit.box(s*.236,-.143,-.369,.029,.012,.014,tint);
         }
-      }else if(mode===3){
+        if(mode===10){
+          for(const s of [-1,1])b.line(s*.25,-.3,-.53,s*.32,.38,-.56,.029,metal);
+          b.box(0,-.255,-.5,.67,.1,.22,metal);
+        }
+        if(mode===9)lit.add(new T.TorusGeometry(.091,.004,6,36),tint,-.24,-.15,-.5);
+      }else if(mode===6){
+        for(const s of [-1,1])lit.box(s*.39,0,-.6,.006,.38,.004,tint);
+      }else if(E.isAir(mode)){
+        if(mode===8)for(const s of [-1,1])b.line(s*.16,-.3,-.5,s*.24,.4,-.52,.026,edge);
         b.add(new T.TorusGeometry(.536,.019,10,60,PI),rubber,0,-.146,-.68);
         b.add(new T.TorusGeometry(.519,.006,8,60,PI),edge,0,-.146,-.68);
         for(const s of [-1,1])b.line(s*.28,-.31,-.59,s*.14,-.218,-.56,.018,rubber);
@@ -2641,7 +3454,7 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
         lit.box(0,-.274,-.459,.2,.004,.014,tint);
       }
       for(const s of [-1,1]){
-        const x=s*(mode===3?.59:.52);
+        const x=s*(E.isAir(mode)?.59:.52);
         b.line(x,-.39,-.56,s*.65,.48,-.63,.051,rubber);
         b.line(x,-.38,-.55,s*.65,.48,-.62,.038,edge);
         b.line(x,-.39,-.56,s*.27,-.315,-.61,.08,metal);
@@ -2720,7 +3533,7 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
         for(const [k,color] of [[0,'#fff'],[.09,'#fffd'],[.33,'#ffffff55'],[1,'#fff0']])g.addColorStop(k,color);
         ctx.fillStyle=g;ctx.fillRect(0,0,128,128);
       });
-      this.models=new Map();this.quality=1;this.resize();
+      this.interior=E.interior();this.models=new Map();this.quality=1;this.resize();
     }
     resize(){
       const w=innerWidth,h=innerHeight;
@@ -2757,7 +3570,7 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
       this.clear();
       const scene=this.scene=new T.Scene();this.game=game;
       this.t=0;this.kick=0;this.hit=0;this.shake=0;this.lastShade=-50;this.step=0;this.wet=0;
-      this.env=E.stream(scene,game.world||game);this.actors=new Map();
+      this.armies=E.formations(scene);this.env=E.stream(scene,game.world||game);this.actors=new Map();
       this.camera.far=640;this.mapCache=null;
       this.jet=I.model(I.units[8],1);this.jet.scale.setScalar(.9);scene.add(this.jet);
       this.parked=[1,4,22].map((i,n)=>{
@@ -2804,16 +3617,16 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
       if(e.type==='beam'||e.type==='burst'||e.type==='spark'){
         if(e.own)this.kick=.12;
         if(e.type==='burst'&&E.distance(e,this.game.p)<16)this.shake=.18;
-        this.effects.push({...e,start:this.t,duration:e.type==='burst'?2:e.type==='beam'?.125:.24});
+        this.effects.push({...e,start:null,duration:e.type==='burst'?2:e.type==='beam'?.15:.24});
       }
     }
     actorsStep() {
       const g=this.game,t=this.t;
       const shadow=new T.Matrix4();this.feet.count=0;
-      const present=new Set([...g.units,...g.walkers]);
+      const present=new Set([...g.units,...g.walkers,...(g.locals||[])]);
       for(const [unit,m] of this.actors)if(!present.has(unit)){this.scene.remove(m);this.actors.delete(unit);}
       for(const u of present) {
-        if(g.field&&E.distance(u,g.p)>93){const old=this.actors.get(u);if(old)old.visible=false;continue;}
+        if(E.distance(u,g.p)>93){const old=this.actors.get(u);if(old)old.visible=false;continue;}
         const fly=u.k===3;
         let m=this.actors.get(u);
         if(!m) {
@@ -2893,8 +3706,10 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
         const f=1-a.left/a.life,h=at(f),c=a.side<0?orange:blue;
         this.sprite(h.x,h.y,h.z,2.8,c,1,true);this.line(h,at(max(0,f-.12)),c,.09);
       }
-      this.effects=this.effects.filter(e=>t-e.start<e.duration);
+      // Show new effects for at least one frame, even during accelerated play.
+      this.effects=this.effects.filter(e=>e.start===null||t-e.start<e.duration);
       for(const e of this.effects){
+        e.start??=t;
         const f=(t-e.start)/e.duration;
         if(e.type==='beam'){
           const color=e.side===1?blue:orange,a=e.own?new V(.27,-.18,-.9).applyQuaternion(this.camera.quaternion).add(this.camera.position):e.a;
@@ -2927,7 +3742,7 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
       }
     }
     instruments(ctx,w,h,p){
-      const speed=Math.round(hypot(p.vx,p.vz)*3.6),green=p.mode===3;
+      const speed=Math.round(hypot(p.vx,p.vz)*3.6),green=E.isAir(p.mode);
       ctx.save();ctx.translate(w*.5,h*.5);
       ctx.font='bold 13px Consolas, monospace';ctx.textAlign='center';
       ctx.strokeStyle=ctx.fillStyle=green?'#a9ffd0':p.mode===4?'#79e0ff':'#ffc477';
@@ -2960,7 +3775,10 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
       if(p.mode&&!zoom)this.instruments(ctx,w,h,p);
       ctx.save();ctx.translate(w/2,h/2);
       ctx.shadowColor='#111';ctx.shadowBlur=3;
-      ctx.strokeStyle=this.hit>0?'#ff8944':'#fff';ctx.lineWidth=1.55;
+      ctx.strokeStyle=this.hit>0?'#ff8944':this.kick>0?'#8cffff':'#fff';ctx.lineWidth=1.55;
+      if(this.kick>0){
+        ctx.beginPath();ctx.arc(0,0,27-this.kick*74,0,2*PI);ctx.stroke();
+      }
       for(let j=0;j<4;j++){ctx.rotate(PI/2);ctx.beginPath();ctx.moveTo(0,6);ctx.lineTo(0,14);ctx.stroke();}
       ctx.fillStyle='#fff';ctx.fillRect(-1,-1,2,2);ctx.restore();
       ctx.font='600 13px Segoe UI, Microsoft YaHei';ctx.textAlign='center';
@@ -2970,12 +3788,15 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
         if(abs(v.z)>1||abs(v.x)>1||abs(v.y)>1||(!target&&E.distance(u,p)>60))return;
         if(!target&&g.map.ray(eye,u)<.995)return;
         const x=(1+v.x)*w/2,y=(1-v.y)*h/2;
-        ctx.save();ctx.translate(x,y);
+        const nearCenter=abs(x-w/2)<72&&abs(y-h/2)<56;
+        ctx.save();ctx.translate(x,target&&nearCenter?h/2-43:y);
         const col=target?'#ffca68':u.side===1?'#77e1ff':'#ff5e46';
         ctx.fillStyle=col;ctx.shadowColor='#111';ctx.shadowBlur=4;
         if(target) {
-          ctx.fillStyle='#121a20ce';ctx.fillRect(-49,-32,98,22);ctx.fillStyle=col;
-          ctx.fillText((u.name||(g.field?g.city.name:g.city.boss))+'  '+Math.round(E.distance(u,p))+' m',0,-16);
+          const text=(u.name||(g.field?g.city.name:g.city.boss))+'  '+Math.round(E.distance(u,p))+' m';
+          const width=ctx.measureText(text).width+20;
+          ctx.fillStyle='#121a20ce';ctx.fillRect(-width/2,-32,width,22);ctx.fillStyle=col;
+          ctx.fillText(text,0,-16);
         }
         ctx.rotate(PI/4);
         const r=target?6:3.4;
@@ -3021,11 +3842,10 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
         ctx.font='bold 14px Consolas';ctx.fillStyle='#82f1ff';ctx.shadowBlur=5;ctx.shadowColor='#002028';
         ctx.fillText('星瞳  /  '+zoom+'×',0,radius*.82);ctx.restore();
       }
-      const m=this.mini;
-      m.fillStyle='#101b20dc';m.fillRect(0,0,300,300);
-      m.save();m.translate(150,150);
+      const m=this.mini,scale=g.field?.87:1.5;
+      m.fillStyle='#182b2d';m.fillRect(0,0,300,300);
+      m.save();m.translate(150,150);m.scale(scale,scale);m.translate(-p.x,-p.z);
       if(g.field){
-        m.scale(.87,.87);m.translate(-p.x,-p.z);
         if(!this.mapCache||E.distance(this.mapCache,p)>42){
           const canvas=document.createElement('canvas');canvas.width=canvas.height=112;
           const ctx=canvas.getContext('2d'),img=ctx.createImageData(112,112);
@@ -3045,37 +3865,66 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
         for(const q of E.forts)m.fillRect(q.x-9,q.z-9,18,18);
         for(const q of g.map.gates){m.fillStyle='#f7ecdb';m.fillRect(q.x-5,q.z-5,10,10);}
         for(const q of g.map.bases){m.fillStyle='#62dafa';m.fillRect(q.x-6,q.z-6,12,12);}
-      }else m.scale(2.08,2.08);
-      m.fillStyle='#b7ad9859';
-      if(!g.field)for(const b of g.map.blocks)if(b.w>1&&b.y<0)m.fillRect(b.x-b.w/2,b.z-b.d/2,b.w,b.d);
-      m.fillStyle='#84edab';
-      for(const u of g.walkers){m.beginPath();m.arc(u.x,u.z,g.field?2.7:1.3,0,PI*2);m.fill();}
-      for(const u of [g.goal,...g.units]) {
-        m.fillStyle=u===g.goal?'#ffc46b':u.side>0?'#79dfff':'#ff685a';
-        m.beginPath();m.arc(u.x,u.z,(u===g.goal?4:1.7)*(g.field?2.5:1),0,PI*2);m.fill();
+      }else{
+        m.fillStyle='#29463c';m.fillRect(-E.half,-E.span,E.span,E.span+80);
+        m.lineWidth=5;m.strokeStyle='#e9be82';m.strokeRect(-E.half,-E.span,E.span,E.span);
+        m.fillStyle='#ab9880';
+        for(let x=Math.floor(p.x/20)*20-120;x<p.x+120;x+=20)for(let z=Math.floor(p.z/20)*20-120;z<p.z+120;z+=20){
+          const o=E.lot(g.id,x,z);if(o)m.fillRect(o.x-5,o.z-5,10,10);
+        }
+        for(const c of g.army.companies)if(c.n){
+          m.fillStyle=c.side===1?'#62caff':'#ff6241';m.fillRect(c.x-3,c.z-3,6,6);
+        }
+        m.fillStyle='#416344';
+        for(const tree of g.map.trees)m.fillRect(tree.x-1.5,tree.z-1.5,3,3);
+        m.strokeStyle='#aa926a';m.lineWidth=10;m.beginPath();
+        for(let z=-45;z<=115;z+=3)m.lineTo(g.map.road(z),z);
+        m.stroke();
+        m.fillStyle='#bdb29b';
+        for(const b of g.map.blocks)if(b.w>1&&b.y<0)m.fillRect(b.x-b.w/2,b.z-b.d/2,b.w,b.d);
+        m.fillStyle='#0d2121';
+        for(const q of g.map.trenches)m.fillRect(q.x-q.w,q.z-1.4,2*q.w,2.8);
       }
-      m.translate(p.x,p.z);m.rotate(p.yaw);
-      if(g.field)m.scale(2,2);
-      m.fillStyle='#ffffff32';m.beginPath();m.moveTo(0,0);m.arc(0,0,25,-2.28,-.86);m.fill();
-      m.fillStyle='#fff';m.beginPath();m.moveTo(0,-6);m.lineTo(4,5);m.lineTo(0,3);m.lineTo(-4,5);m.fill();m.restore();
+      m.strokeStyle='#0b141c';m.lineWidth=1.3/scale;
+      m.fillStyle='#84edab';
+      for(const u of [...g.walkers,...(g.locals||[])]){m.beginPath();m.arc(u.x,u.z,3.3/scale,0,PI*2);m.fill();m.stroke();}
+      for(const u of g.units) {
+        m.fillStyle=u.side>0?'#79dfff':'#ff685a';
+        m.beginPath();m.arc(u.x,u.z,4.4/scale,0,PI*2);m.fill();m.stroke();
+      }
+      m.restore();m.save();m.translate(150,150);
+      m.font='bold 19px sans-serif';m.textAlign='center';m.fillStyle='#fff';
+      m.shadowColor='#000';m.shadowBlur=4;m.fillText('北',0,-126);
+      const factor=min(scale,114/max(.01,E.distance(p,dest)));
+      m.save();m.translate((dest.x-p.x)*factor,(dest.z-p.z)*factor);m.rotate(PI/4);
+      m.fillStyle='#ffbf41';m.fillRect(-6,-6,12,12);m.restore();
+      m.rotate(p.yaw);m.lineWidth=2;m.strokeStyle='#0d232c';
+      m.fillStyle='#cefcff42';m.beginPath();m.moveTo(0,0);m.arc(0,0,62,-2.28,-.86);m.fill();
+      m.fillStyle='#fff';m.beginPath();m.moveTo(0,-14);m.lineTo(10,11);m.lineTo(0,6);m.lineTo(-10,11);m.closePath();m.fill();m.stroke();m.restore();
     }
     draw(dt,zoom){
       const g=this.game,p=g.p,c=this.camera,r=this.renderer;
-      this.t+=dt;this.kick=max(0,this.kick-dt);this.hit=max(0,this.hit-dt);this.shake=max(0,this.shake-dt);
+      this.t+=dt;
       this.si=this.li=0;
       const rate=hypot(p.vx,p.vz);
       this.step+=dt*rate*1.67;
       const bob=sin(this.step)*min(1,rate*.24)*(p.mode||zoom||p.pose?.009:p.sprinting?.066:.04);
       c.position.set(p.x,p.y+bob,p.z);
-      c.rotation.set(p.pitch+sin(this.t*94)*this.shake*.056,-p.yaw,p.mode===3?E.clamp((p.vx*cos(p.yaw)+p.vz*sin(p.yaw))*.009,-.17,.17):0,'YXZ');
+      c.rotation.set(p.pitch+sin(this.t*94)*this.shake*.056,-p.yaw,E.isAir(p.mode)?E.clamp((p.vx*cos(p.yaw)+p.vz*sin(p.yaw))*.009,-.17,.17):0,'YXZ');
       const fov=zoom?360/PI*Math.atan(Math.tan(67*PI/360)/zoom):p.sprinting?76:67;
       c.fov+=(fov-c.fov)*min(1,dt*18);c.updateProjectionMatrix();c.updateMatrixWorld();
+      if(g.room){
+        c.position.set(g.room.x,p.eye+bob,g.room.z);
+        r.clear();r.render(this.interior,c);
+        this.ctx.clearRect(0,0,this.hud.width,this.hud.height);
+        return;
+      }
       const damp=g.weather===0?0:g.weather===1?.91:.73;
       this.wet+= (damp-this.wet)*(this.t<.18?1:min(1,dt*2.7));
       this.env(g,this.wet,this.t);
       if(g.weather===3)this.scene.fog.density=.021;
       if(g.field)this.scene.fog.density*=.62;
-      this.actorsStep();this.particles(dt);
+      this.actorsStep();this.armies(g,this.t);this.particles(dt);
       if(abs(this.lastShade-g.hour)>.23||!this.lastPos||E.distance(this.lastPos,p)>7){
         r.shadowMap.needsUpdate=true;this.lastShade=g.hour;this.lastPos={x:p.x,z:p.z};
       }
@@ -3088,6 +3937,7 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
       }
       if(cab.userData.wheel)cab.userData.wheel.rotation.z=-.57*(p.vx*cos(p.yaw)+p.vz*sin(p.yaw))/E.modes[p.mode].speed;
       if(!zoom)r.render(this.fg,this.cams);this.hudStep(zoom);
+      this.kick=max(0,this.kick-dt);this.hit=max(0,this.hit-dt);this.shake=max(0,this.shake-dt);
     }
   }
   E.View=View;
@@ -3198,17 +4048,177 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
 <script>
 (function(E){
   'use strict';
+  const {PI}=Math;
+  const $=id=>document.getElementById(id);
+  const fmt=n=>n.toLocaleString('zh-CN');
+  const colors=['#7adeff','#ff806b','#ffd083'];
+  function table(g,canvas,selected){
+    const army=g.army,ctx=canvas.getContext('2d');
+    const x=v=>450+v*.135,z=v=>760+v*.135;
+    const box=(a,b,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(a,b,w,h);};
+    const dot=(a,b,r,c)=>{ctx.fillStyle=c;ctx.beginPath();ctx.arc(a,b,r,0,7);ctx.fill();};
+    const name=(s,a,b,c='#fcf2d6')=>{
+      ctx.font='bold 17px Microsoft YaHei';ctx.textAlign='center';
+      const w=ctx.measureText(s).width+19;
+      box(a-w/2,b-14,w,27,'#07161de8');ctx.fillStyle=c;ctx.fillText(s,a,b+6);
+    };
+    box(0,0,900,900,'#122823');
+    if(army.fleet)box(0,773,900,127,'#164657');
+    for(let i=0;i<32;i++)for(let j=0;j<32;j++){
+      const c=E.random(Math.imul(i+1,73856093)^Math.imul(j,19349663)^g.id*937)();
+      box(105+i*21.6,69+j*21.6,20.4,20.4,c>.78?'#435f51':c>.37?'#405054':'#544e43');
+    }
+    for(let i=0;i<=32;i+=4){
+      box(104+i*21.6,68,2.5,692,'#aa9a74');box(104,68+i*21.6,692,2.5,'#aa9a74');
+    }
+    ctx.strokeStyle='#d7c398';ctx.lineWidth=7;ctx.strokeRect(105,69,691,691);
+    for(const c of army.companies)if(c.n){
+      dot(x(c.x)+(c.id%3-1)*1.6,z(c.z),1+Math.sqrt(c.n)*.27,colors[c.side>0?0:1]);
+    }
+    const f=army.fleet;
+    if(f){
+      for(const s of f.ships)if(s.hp)dot(x(s.x),z(s.z),4,colors[s.side>0?0:1]);
+      for(const c of f.carriers)box(x(c.x)-5,z(c.z)-9,10,18,'#a7f6ff');
+      name('海域 · 在空 '+f.airborne+' 架',690,828,colors[0]);
+    }
+    for(let i=0;i<4;i++){
+      const v=army.fronts[i],a=x(v.x),b=z(v.z),open=g.map.state.open[i];
+      box(a-9,b-9,18,18,open?'#7dedb3':'#ec9564');
+      name(v.name+' '+(open?'已破':Math.floor(v.progress)+'%'),a+[0,15,0,-15][i],b+[29,-35,-29,-35][i]);
+    }
+    name('中心广场 · '+Math.floor(g.capture)+'%',450,396);
+    name('北 ↑',38,33);
+    name('5.12 km',784,30);
+    if(selected){
+      const a=x(selected.x),b=z(selected.z);
+      ctx.strokeStyle=colors[2];ctx.lineWidth=3;ctx.beginPath();ctx.arc(a,b,15,0,7);ctx.stroke();
+    }
+    const a=x(g.p.x),b=z(g.p.z);
+    dot(a,b,8,'#09232c');dot(a,b,5,'#fff');
+    ctx.save();ctx.translate(a,b);ctx.rotate(g.p.yaw);box(-2,-18,4,10,'white');ctx.restore();
+    ctx.textAlign='left';ctx.font='17px Microsoft YaHei';
+    ctx.fillStyle='#c6e1e2';ctx.fillText('● 自己',27,873);
+    ctx.fillStyle=colors[0];ctx.fillText('● 我军',140,873);
+    ctx.fillStyle=colors[1];ctx.fillText('● 守军',254,873);
+  }
+  function commandPanel(panel,g,done){
+    const a=g.army,f=a.fleet;
+    let selected=null;
+    panel.innerHTML='<div class="warGrid"><div class="warMap"><canvas width="900" height="900" id="warChart" aria-label="全城四门和各部队实时位置"></canvas></div>'+
+      '<div class="warOrders"><div class="warNumbers"><div>我方兵力<b id="blueCount"></b></div><div>守军兵力<b id="redCount"></b></div><div>城池面积<b>26.21 km²</b></div></div>'+
+      '<div id="opStage"></div><h3>合成旅指挥</h3><div class="commandRow"><select id="groupOrder" aria-label="选择合成旅"><option value="-1">全部 6 个旅</option>'+
+      a.brigades.map((b,i)=>'<option value="'+i+'">'+b.name+' · '+E.gates[b.gate].name+'</option>').join('')+'</select>'+
+      '<button id="advance">前进</button><button class="primary" id="break">突破</button><button id="wait">待命</button></div>'+
+      '<div id="rosterState"></div><p>前进或突破会下达本城指令。破门后，部队会继续向中心广场推进。战况实时更新。</p>'+
+      (f?'<h3>海上编队</h3><div id="seaState"></div>'+f.carriers.map((c,i)=>
+        '<div class="fleetRow"><div><b>'+c.name+' · 100 架</b><small id="planes'+i+'"></small></div><button data-board="'+i+'">登舰</button><button data-launch="'+i+'">全机出动</button></div>').join('')+
+        '<button id="sail">舰队出击</button>':'')+
+      '<h3>城内移动</h3><div class="cityPoints">'+E.gates.map((p,i)=>'<button data-post="'+i+'">'+p.name+'</button>').join('')+
+      '<button data-post="4">住宅区</button><button data-post="5">中心广场</button>'+(f?'<button data-post="6">海岸</button>':'')+'</div>'+
+      '<p>点选地图可前往附近街道。破门前可在城外各门间移动，空中载具可越过城墙。</p><button id="relocate" disabled>请在地图上选点</button>'+
+      '<button id="finishOrder">直达本城战报</button></div></div>';
+    const info=t=>$('opStage').textContent=t;
+    function update(){
+      if(selected&&g.map.state.open.includes(true)&&$('relocate').disabled){
+        $('relocate').disabled=false;$('relocate').textContent='前往所选地点';
+      }
+      $('blueCount').textContent=fmt(a.total(g,1));
+      $('redCount').textContent=fmt(a.total(g,-1));
+      info(g.phase==='ready'?'等待你的指令 · 仅指挥当前城池':('行动 '+Math.floor(g.time)+' s　已破 '+g.map.state.open.filter(Boolean).length+'/4 门　占领 '+Math.floor(g.capture)+'%'));
+      $('finishOrder').hidden=g.phase!=='active';
+      $('rosterState').textContent=a.brigades.map((b,i)=>(i+1)+' 旅 '+b.order).join('　');
+      if(f){
+        $('seaState').textContent=(f.won?'海域已控制':f.engaged?'海上交战中':'舰队待命')+'　护航舰 '+f.ships.filter(s=>s.hp&&s.side>0).length+' · 对方 '+f.ships.filter(s=>s.hp&&s.side<0).length;
+        f.carriers.forEach((c,i)=>{
+          const n=f.ready(c),air=c.planes.filter(p=>p.phase==='flight').length;
+          $('planes'+i).textContent='待飞 '+n+' · 在空 '+air+' · 整备 '+(100-air-n);
+          panel.querySelector('[data-launch="'+i+'"]').disabled=!n;
+        });
+        $('sail').disabled=f.engaged;
+      }
+      table(g,$('warChart'),selected);
+    }
+    const order=t=>{a.command(g,t,+$('groupOrder').value);update();};
+    $('advance').onclick=()=>order('前进');$('break').onclick=()=>order('突破');$('wait').onclick=()=>order('待命');
+    $('finishOrder').onclick=()=>{done();g.resolve();};
+    const jump=(x,z,yaw=0,ship=-1)=>{
+      const p=g.p;
+      if(g.room)E.use(g);
+      p.wall=null;p.inside=false;
+      if(p.mode===10){p.mode=0;p.eye=1.72;}
+      if(p.respawn)return;
+      if(ship>=0){g.ship=ship;p.mode=10;}
+      Object.assign(p,{x,z,yaw,pitch:p.mode===10?-.16:E.isAir(p.mode)?-.28:0,vx:0,vz:0,vy:0,lift:E.isAir(p.mode)?E.modes[p.mode].height:0});
+      g.updateHeight();done();
+    };
+    if(f){
+      $('sail').onclick=()=>{f.engaged=true;update();};
+      for(const b of panel.querySelectorAll('[data-launch]'))b.onclick=()=>{f.send(+b.dataset.launch);update();};
+      for(const b of panel.querySelectorAll('[data-board]'))b.onclick=()=>{
+        const i=+b.dataset.board,c=f.carriers[i];jump(c.x,c.z,PI,i);
+      };
+    }
+    function pick(x,z,label){
+      selected={x,z};table(g,$('warChart'),selected);
+      const inner=E.edge(x,z)<0,ready=!inner||g.map.state.open.includes(true)||E.isAir(g.p.mode);
+      $('relocate').disabled=!ready;
+      $('relocate').textContent=ready?'前往'+label:'城门尚未攻破 · 可选择城外或切换空中载具';
+    }
+    $('warChart').onclick=e=>{
+      const r=e.target.getBoundingClientRect();
+      const x=E.clamp(Math.round(((e.clientX-r.left)/r.width*900-450)/2.7)*20,-2620,2620);
+      const z=E.clamp(Math.round(((e.clientY-r.top)/r.height*900-760)/2.7)*20,-5180,f?810:80);
+      pick(x,z,'所选地点');
+    };
+    const posts=[[0,34,0],[2594,-2560,-PI/2],[0,-5154,PI],[-2594,-2560,PI/2],[160,-300,0],[0,-2510,0],[0,74,PI]];
+    for(const b of panel.querySelectorAll('[data-post]'))b.onclick=()=>{
+      const [x,z,yaw]=posts[+b.dataset.post];pick(x,z,b.textContent);
+      if(!$('relocate').disabled)jump(x,z,yaw);
+    };
+    $('relocate').onclick=()=>{
+      let {x,z}=selected;
+      for(let i=0;i<32;i++){
+        const y=g.map.height(x,z);
+        if(g.map.clear(x,z,y,y+5,1.3)&&Math.hypot(x,z+E.half)>22)break;
+        x+=3;
+      }
+      jump(x,z);
+    };
+    update();return update;
+  }
+  E.commandPanel=commandPanel;
+})(Ember);
+
+</script>
+<script>
+(function(E){
+  'use strict';
   const $=id=>document.getElementById(id),modal=$('modal'),panel=$('panel');
   const {cities,classes,modes,weather,clamp}=E;
   const sound=new E.Sound(),storage='emberfall-v1';
   let game=null,field=null,view=null,selected=0,quality=1,sensitivity=1,speed=1;
   let records={},nextFrame=0,acc=0,previous=0,tick=0,notice=0,loading=false;
   let back=null,drag=null,pad=null,zoom=false,magnify=4,stick={x:0,y:0},keys=new Set();
+  // A down/up pair can fit entirely between two 30 Hz simulation ticks.
+  const taps=new Set();
+  let feedbackTimer;
+  function press(key){
+    if(!game||paused())return;
+    if(key==='fire'||key==='KeyF')taps.add(key);
+    keys.add(key);
+  }
+  function actionFeedback(text,warm=false){
+    clearTimeout(feedbackTimer);
+    $('actionFeedback').dataset.tone=warm?'warm':'cool';
+    label('actionFeedback',text);
+    feedbackTimer=setTimeout(()=>label('actionFeedback',''),warm?800:510);
+  }
   const pad2=n=>String(n).padStart(2,'0');
   const time=h=>pad2(Math.floor(h))+':'+pad2(Math.floor(h*60+.001)%60);
   const icon=name=>'<svg><use href="#'+name+'"/></svg>';
   const label=(el,text)=>{if($(el).textContent!==text)$(el).textContent=text;};
-  const paused=()=>modal.open||loading||document.hidden;
+  let strategic=null,lastChart=0;
+  const paused=()=>modal.open&&!strategic||loading||document.hidden;
   function save(){
     try{localStorage.setItem(storage,JSON.stringify({records,quality,sensitivity,selected,volume:sound.volume,music:sound.music,muted:sound.muted}));}
     catch{}
@@ -3241,15 +4251,17 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
     $('motes').append(el);
   }
   function release(){
-    keys.clear();drag=pad=null;zoom=false;stick={x:0,y:0};
+    keys.clear();taps.clear();drag=pad=null;zoom=false;stick={x:0,y:0};
+    clearTimeout(feedbackTimer);label('actionFeedback','');
     $('pad').firstElementChild.style.transform='';
     if(document.pointerLockElement)document.exitPointerLock();
   }
   function close(){
-    modal.close();previous=performance.now();back=null;
+    strategic=null;modal.close();previous=performance.now();back=null;
     if(document.activeElement instanceof HTMLElement)document.activeElement.blur();
   }
   function popup(en,title,html,onBack=close){
+    strategic=null;$('mapFullscreen').hidden=$('changeMap').hidden=true;
     release();back=onBack;
     label('en',en);label('heading',title);panel.innerHTML=html;
     modal.className='';$('close').hidden=!onBack;
@@ -3273,7 +4285,17 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
     try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}
     catch{show('当前窗口不支持全屏');}
   }
-  $('expand').onclick=fullscreen;
+  $('expand').onclick=$('mapFullscreen').onclick=fullscreen;
+  function armyMap(){
+    if(!game||game.field){atlas();return;}
+    popup('Command',game.city.name+' · 全城指挥','');
+    modal.className='wide campaignMap';
+    $('mapFullscreen').hidden=false;$('changeMap').hidden=false;
+    label('changeMap','全国地图');$('changeMap').onclick=atlas;
+    strategic=E.commandPanel(panel,game,close);lastChart=0;
+  }
+  $('campaignMap').onclick=armyMap;
+  $('interact').onclick=interact;
   function settings(){
     popup('Settings','游戏设置',
       [['volume','主音量',sound.volume,0,1],['music','配乐',sound.music,0,1],['sense','视角灵敏度',sensitivity,.2,2]].map(([id,title,v,min,max])=>
@@ -3294,9 +4316,9 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
   $('config').onclick=settings;
   function guide(){
     popup('Controls','操作指南',
-      '<p>进入城池后，按 Q 下令。队伍会自行推进、增援和占领。再次按 Q 可直接结算本城。按 M 或 N 打开全国地图，选择地名或任意位置。在远征营地按 L 看局部路网，靠近驿站或基地按 E 互动。绿色圆点是行人，红色是巡逻队。</p>'+
+      '<p>进入城池就能单独行动。点击画面或「开火」，按住可连续发射。按 Q 才会派出部队，队伍会自行推进、增援和占领。再次按 Q 可直接结算本城。点击小地图或按 M 打开全国地图。在远征营地按 L 看局部路网，靠近驿站或基地按 E 互动。</p>'+
       [['W A S D / Shift','移动 / 快跑'],['C / Z','蹲伏 / 卧倒，再按恢复站立'],['鼠标 / 方向键','转动视角'],['右键 / X / 滚轮','按住开镜 / 切换镜头 / 调倍率'],['左键 / F','脉冲或星瞳狙击 / 星火弹'],['V / 1–6','选择载具 / 快速切换'],['空格 / C','跳跃或上升 / 飞机下降'],['B / T','招募 / 切换速度'],['Esc / P','释放鼠标或暂停']].map(([key,name])=>'<div class="row"><b>'+key+'</b>'+name+'</div>').join('')+
-      '<p>点击场景锁定鼠标。触屏向外推满摇杆可快跑，拖动右侧转向。蓝色为友军，红色为对手，金色为目的地。</p>',game?pause:close);
+      '<p>点击场景锁定鼠标，Esc 释放。触屏拖动转向，摇杆推满快跑。小地图上绿色为行人，蓝色为友军，红色为对手，金色为目的地。</p>',game?pause:close);
   }
   $('guide').onclick=guide;
   function outdoors(){
@@ -3308,9 +4330,14 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
   }
   function atlas(){
     const pos=game&&{x:game.p.x+(game.origin?.x||0),z:game.p.z+(game.origin?.z||0)};
-    popup('Free roam','全国漫游','');modal.className='wide';
+    popup('Map','全国地图','');modal.className='wide atlas';
+    $('mapFullscreen').hidden=false;
+    if(game&&!game.field){
+      $('changeMap').hidden=false;label('changeMap','全城指挥');$('changeMap').onclick=armyMap;
+    }
     E.openAtlas(panel,pos,(q,visit)=>{
       const w=outdoors();
+      if(game?.room)E.use(game);
       if(visit&&E.forts.includes(q)){choose(q.id);load(w.battle(q.id));return;}
       if(visit){
         if(game&&!game.field){
@@ -3329,18 +4356,18 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
       $('forts').after(local);
     }
   }
-  $('atlas').onclick=$('nation').onclick=atlas;
+  $('atlas').onclick=$('nation').onclick=$('miniMap').onclick=atlas;
   function cityList(){
     popup('Campaigns','选择城池','<div class="options citylist">'+cities.map((c,i)=>
-      '<button data-city="'+i+'" class="'+(i===selected?'active':'')+'"><small>'+pad2(i+1)+(records[i]?' 已解放':'')+'</small>'+c.name+'<em>'+c.land+' · '+weather[c.weather]+'</em></button>').join('')+'</div>');
+      '<button data-city="'+i+'" class="'+(i===selected?'active':'')+'"><small>'+pad2(i+1)+(records[i]?' 已解放':'')+'</small>'+c.name+'<em>'+c.land+' · '+(E.coast(i)?'双航母':weather[c.weather])+'</em></button>').join('')+'</div>');
     modal.className='wide';
     panel.querySelectorAll('[data-city]').forEach(b=>b.onclick=()=>{choose(+b.dataset.city);deploy();});
   }
   function deploy(){
     const c=cities[selected];
     popup('Campaign '+pad2(selected+1),c.name+' · '+c.land,
-      '<p>城外地标为'+c.landmark+'。夺取'+c.boss+'，解放'+c.name+'。'+(records[selected]?'上次用时 '+records[selected].time+' 秒。':'')+'</p>'+
-      '<div class="row"><b>'+time(c.hour)+'　'+weather[c.weather]+'</b>守军 '+(9+c.level*2)+' 人 · '+(1+c.level)+' 批增援</div>'+
+      '<p>城外地标为'+c.landmark+'。突破城门，占领中心广场。四面城墙各长 5.12 公里。'+(E.coast(selected)?'沿海战区配有双航母舰队。':'')+(records[selected]?'上次用时 '+records[selected].time+' 秒。':'')+'</p>'+
+      '<div class="row"><b>'+time(c.hour)+'　'+weather[c.weather]+'</b>友军 6,000 · 守军 '+((9+c.level*2)*1000).toLocaleString('zh-CN')+'</div>'+
       '<button class="primary" id="send">下令进攻</button><button id="direct">先进入战场</button><button id="roster">查看全部 20 座城</button>',cityList);
     $('send').onclick=()=>load(outdoors().battle(selected),true);
     $('direct').onclick=()=>load(outdoors().battle(selected));
@@ -3374,8 +4401,8 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
         $('orderBtn').classList.add('primary');
         if(issued)game.order();
         const touch=matchMedia('(pointer:coarse)').matches;
-        show(game.field?(touch?'点击地球图标选择目的地':'M 全国漫游 · 绿色为行人 · 红色为巡逻队'):
-          issued?'指令已接收 · 部队出发':touch?'拖动转向 · 点击下令进攻':'N 全国漫游 · Q 下令进攻 · V 选择载具',3.4);
+        show(game.field?(touch?'点击小地图选择目的地':'M 全国地图 · 绿色为行人 · 红色为巡逻队'):
+          issued?'指令已接收 · 部队出发':touch?'点按开火 · 拖动转向 · 点击小地图展开':'G 全城指挥 · M 全国地图 · Q 全旅突破',4);
         previous=performance.now();acc=0;tick=0;loading=false;frame(previous);
       }catch(e){
         console.error(e);home();
@@ -3387,18 +4414,18 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
   function pause(){
     if(!game||game.phase==='done')return;
     popup('Paused','已暂停','<button class="primary" id="resume">继续</button>'+
-      (game.field?'<button id="mapBtn">全国漫游</button>':'<button id="toField">返回郊野</button>')+
+      '<button id="mapBtn">全国地图</button>'+(game.field?'':'<button id="toField">返回郊野</button>')+
       '<button id="opts">游戏设置</button><button id="help">操作指南</button><button id="leave">回到主菜单</button>'+
       (game.field?'':'<p>离开将结束当前城池的战斗。已完成的战报保留在本机。</p>'));
     $('resume').onclick=close;
-    if(game.field)$('mapBtn').onclick=atlas;else $('toField').onclick=roam;
+    $('mapBtn').onclick=atlas;if(!game.field)$('toField').onclick=roam;
     $('opts').onclick=settings;$('help').onclick=guide;$('leave').onclick=home;
   }
   $('pauseBtn').onclick=pause;
   function worldMap(){
     if(!game.field||Math.abs(game.p.x)>400||Math.abs(game.p.z)>320){atlas();return;}
     const g=game;
-    popup('Frontier','远征营地','<button id="toNation" class="primary">全国漫游 · 自选目的地</button><div class="frontier"><canvas id="chart" width="800" height="640"></canvas><div id="places"></div></div>'+
+    popup('Frontier','远征营地','<button id="toNation" class="primary">全国地图 · 自选目的地</button><div class="frontier"><canvas id="chart" width="800" height="640"></canvas><div id="places"></div></div>'+
       '<p>这里是远征营地的局部路网，可从任一方向离开。蓝色为基地，城池同名驿站可快速前往该城。到达后按 E。</p>');
     modal.className='wide';
     const m=$('chart').getContext('2d');
@@ -3431,6 +4458,7 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
     };
   }
   function interact(){
+    if(E.use(game)){zoom=false;tick=0;return;}
     if(field.pending){field.pending.resolve();return;}
     if(game.base){game.supply();return;}
     if(game.near<0){atlas();return;}
@@ -3444,12 +4472,17 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
   }
   $('orderBtn').onclick=order;
   function report(g=game){
+    if(g.room)E.use(g);
+    if(g.p.wall)E.use(g);
+    const army=g.army;
     const s=g.stats,seconds=Math.round(g.time*10)/10;
     release();
     if(g.won){records[g.id]={time:seconds,...s};save();}
     popup('Mission report',g.city.name+(g.won?' · 已解放':' · 未完成'),
-      '<p>本城任务已结束。部队原地待命。</p>'+
-      [['作战用时',seconds+' 秒'],['击退守军',s.taken+' 人 · 个人 '+s.personal+' 人'],['招募与增援',s.hired+' / '+s.saved+' 人'],['己方损失',s.loss+' 人'],['解放进度',Object.keys(records).length+' / '+cities.length]].map(([k,v])=>'<div class="row">'+k+'<b>'+v+'</b></div>').join('')+
+      '<p>本城任务已结束。部队原地待命。攻破 '+g.map.state.open.filter(Boolean).length+' / 4 门。</p>'+
+      '<div class="row">剩余兵力<b>我方 '+army.total(g,1)+' · 守军 '+army.total(g,-1)+'</b></div>'+
+      (army.fleet?'<div class="row">舰队行动<b>出动 '+army.fleet.sorties+' 架次 · '+(army.fleet.won?'海域已控制':'海域未控制')+'</b></div>':'')+
+      [['作战用时',seconds+' 秒'],['击退守军',(s.taken+army.taken)+' 人 · 个人 '+s.personal+' 人'],['招募与增援',s.hired+' / '+s.saved+' 人'],['己方损失',(s.loss+army.loss)+' 人'],['解放进度',Object.keys(records).length+' / '+cities.length]].map(([k,v])=>'<div class="row">'+k+'<b>'+v+'</b></div>').join('')+
       '<button id="return" class="primary">原地继续漫游</button><button id="pick">选择城池</button><button id="quit">回到主菜单</button>',null);
     $('return').onclick=()=>{
       field.continueFrom(game);
@@ -3467,12 +4500,17 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
   }
   $('squad').onclick=squad;
   function ride(i){
-    if(game.changeMode(i)){zoom=false;close();show(modes[i].name+(i===3?' · 空格上升 / C 下降':''));}
+    if(i===10&&game.army?.fleet){
+      const c=game.army.fleet.carriers[0];
+      if(game.room)E.use(game);
+      game.p.wall=null;game.ship=0;Object.assign(game.p,{x:c.x,z:c.z,yaw:Math.PI});
+    }
+    if(game.changeMode(i)){zoom=false;close();show(modes[i].name+(E.isAir(i)?' · 空格上升 / C 下降':''));}
     else {close();show('空间不足或正在恢复，请移至空地后重试');}
   }
   function vehicle(){
-    popup('Transport','选择载具',modes.map((m,i)=>'<button data-ride="'+i+'" class="'+(game.p.mode===i?'active':'')+'"><kbd>'+(i+1)+'</kbd>'+m.name+'</button>').join('')+
-      '<p>飞翼可升降。机甲能跳跃。水陆艇可快速穿越河道。切换载具不会恢复护甲。</p>');
+    popup('Transport','选择载具','<div class="rideGrid">'+modes.map((m,i)=>i===10&&!game.army?.fleet?'':'<button data-ride="'+i+'" class="'+(game.p.mode===i?'active':'')+'"><kbd>'+(i===10?'舰':(i+1)%10)+'</kbd>'+m.name+'</button>').join('')+
+      '</div><p>空中载具可升降。无人机提供高空视野，战斗机用于快速跨城，轰炸机和防空车提供编队加成。沿海城市可在指挥界面登舰。</p>');
     panel.querySelectorAll('[data-ride]').forEach(b=>b.onclick=()=>ride(+b.dataset.ride));
   }
   $('vehicle').onclick=vehicle;
@@ -3486,12 +4524,15 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
     const destination=g.goal.name||g.city.name;
     const local=g.local?.name;
     const exploring=f&&g.goal.name&&E.distance(g.goal,p)<42;
-    label('phase',f?'郊野远征':active?'解放行动':'等待指令');
+    const act=E.interaction(g);
+    $('interact').hidden=!act;label('interact',act?'E　'+act:'');
+    $('campaignMap').hidden=!!f;
+    label('phase',g.room?'室内 · '+g.room.label:p.wall?'城墙步道':f?'郊野远征':active?'解放行动':g.solo?'单独行动 · 部队待命':'等待指令');
     label('location',f?local&&local!==destination?local+' → '+destination:destination:g.city.name+' · '+Math.floor(g.capture)+'%');
-    label('mission',field.pending?field.pending.city.name+' · 行动中 '+Math.floor(field.pending.capture)+'%':f?exploring?(g.goal.region||'已抵达')+' · N 选择下一站':Math.round(E.distance(g.goal,p))+' m · N 全国漫游':
-      '占领'+g.city.boss+' · 守军 '+(g.units.length-g.friends));
+    label('mission',field.pending?field.pending.city.name+' · 行动中 '+Math.floor(field.pending.capture)+'%':f?exploring?(g.goal.region||'已抵达')+' · 选择下一站':Math.round(E.distance(g.goal,p))+' m · 全国地图':
+      (active?'已破 '+g.map.state.open.filter(Boolean).length+'/4 门':'全城 26.21 km²')+' · 守军 '+g.army.total(g,-1).toLocaleString('zh-CN'));
     label('skyInfo',time(g.hour)+'　'+weather[g.weather]);
-    label('team',g.friends+' 名友军 · '+Math.floor(g.budget)+' 补给');
+    label('team',(f?g.friends:g.army.total(g,1).toLocaleString('zh-CN'))+' 名友军 · '+Math.floor(g.budget)+' 补给');
     label('status','护甲 '+Math.ceil(p.hp)+'　'+Math.round(Math.hypot(p.vx,p.vz)*3.6)+' km/h');
     label('ride',p.mode?modes[p.mode].name:'单兵 · '+(p.sprinting?'快跑':E.poses[p.pose].name));
     label('pulse',zoom?'星瞳狙击 · '+magnify+'×':'脉冲机枪');
@@ -3503,7 +4544,7 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
     $('progress').style.width=(f?g.completed.size/g.map.camps.length*100:g.capture)+'%';
     $('life').style.width=p.hp+'%';$('energy').style.width=p.energy+'%';
     $('hurt').style.opacity=clamp(p.hit-2,0,.65);
-    const action=field.pending?'直达战报':f?g.base?'补给':g.near>=0?'驿站 · '+cities[g.near].name:'全国漫游':active?'直达战报':'下令进攻';
+    const action=field.pending?'直达战报':f?g.base?'补给':g.near>=0?'驿站 · '+cities[g.near].name:'全国地图':active?'直达战报':'下令进攻';
     if($('orderBtn').dataset.action!==action){
       $('orderBtn').innerHTML='<kbd>'+(field.pending?'Q':f?g.near>=0||g.base?'E':'M':'Q')+'</kbd>'+action;
       $('orderBtn').dataset.action=action;
@@ -3522,11 +4563,19 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
       p.pitch=clamp(p.pitch+axis('ArrowUp','ArrowDown')*turn*1.25,-1.37,1.37);
       const input={forward:axis('KeyW','KeyS')-stick.y,right:axis('KeyD','KeyA')+stick.x,
         scope:zoom,run:keys.has('ShiftLeft')||keys.has('ShiftRight')||(!p.pose&&Math.hypot(stick.x,stick.y)>.97),
-        rise:axis('Space','KeyC'),fire:keys.has('fire'),special:keys.has('KeyF')};
+        rise:axis('Space','KeyC')};
       acc+=elapsed*speed;
-      while(acc>=1/30){game.step(1/30,input);acc-=1/30;}
+      while(acc>=1/30){
+        input.fireTap=taps.has('fire');input.specialTap=taps.has('KeyF');
+        input.fire=input.fireTap||keys.has('fire');
+        input.special=input.specialTap||keys.has('KeyF');
+        game.step(1/30,input);taps.clear();acc-=1/30;
+      }
       for(const e of game.events){
         view.event(e);sound.event(e,p);
+        if(e.own&&(e.type==='beam'||e.type==='launch'))actionFeedback(e.type==='launch'?'星火已发射':'已开火');
+        if(e.type==='hit')actionFeedback('命中',true);
+        if(e.type==='blocked')actionFeedback(e.text,true);
         if(e.type==='notice')show(e.text);
         if(e.type==='end')report();
       }
@@ -3535,10 +4584,12 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
       const current=field.pending?.phase==='done'?game:field.cross(game);
       if(current!==game){
         game=current;view.focus(game);tick=0;
-        if(game.field)show(field.pending?'部队继续行动 · Q 查看战报':'进入郊野 · N 全国漫游');
+        if(game.field)show(field.pending?'部队继续行动 · Q 查看战报':'进入郊野 · M 全国地图');
         else {choose(game.id);show('进入'+game.city.name+(game.phase==='active'?' · 行动中':' · 等待你的指令'));}
       }
-      if(game.phase!=='done')view.draw(elapsed*speed,zoom?magnify:0);
+      if(strategic){
+        if(now-lastChart>130){strategic();lastChart=now;}
+      }else if(game.phase!=='done')view.draw(elapsed*speed,zoom?magnify:0);
       if(now>tick||!elapsed){widgets();tick=now+70;}
     }
     nextFrame=requestAnimationFrame(frame);
@@ -3553,14 +4604,27 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
   scene.onpointerdown=e=>{
     if(!game||paused())return;
     if(e.pointerType==='touch'){
-      scene.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,y:e.clientY};return;
+      e.preventDefault();
+      scene.setPointerCapture(e.pointerId);
+      drag={id:e.pointerId,x:e.clientX,y:e.clientY,motion:0,tapStart:e.timeStamp};
+      return;
     }
     if(!document.pointerLockElement){
       drag={id:e.pointerId,x:e.clientX,y:e.clientY};
       try{scene.requestPointerLock?.()?.catch(()=>{});}catch{}
     }
-    if(e.button===0)keys.add('fire');if(e.button===2)zoom=true;
+    if(e.button===0)press('fire');if(e.button===2)zoom=true;
   };
+  // Pointer events report the first mouse button only when two are held.
+  scene.onmousedown=e=>{
+    if(!game||paused()||e.buttons!==3)return;
+    if(e.button===0)press('fire');
+    if(e.button===2)zoom=true;
+  };
+  window.addEventListener('mouseup',e=>{
+    if(e.button===0)keys.delete('fire');
+    if(e.button===2)zoom=false;
+  });
   document.addEventListener('mousemove',e=>{
     if(document.pointerLockElement===scene&&game&&!paused())look(e.movementX,e.movementY);
   });
@@ -3571,23 +4635,43 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
       const len=Math.max(34,Math.hypot(x,y));stick={x:x/len,y:y/len};
       $('pad').firstElementChild.style.transform='translate('+stick.x*34+'px,'+stick.y*34+'px)';
     }else if(!document.pointerLockElement&&drag?.id===e.pointerId){
+      if(drag.tapStart!=null)drag.motion+=Math.hypot(e.clientX-drag.x,e.clientY-drag.y);
       look((e.clientX-drag.x)*1.7,(e.clientY-drag.y)*1.7);drag.x=e.clientX;drag.y=e.clientY;
     }
   });
   $('pad').onpointerdown=e=>{pad=e.pointerId;$('pad').setPointerCapture(pad);};
-  document.querySelectorAll('[data-key]').forEach(b=>b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);keys.add(b.dataset.key);});
+  document.querySelectorAll('[data-key]').forEach(b=>{
+    b.onpointerdown=e=>{
+      if(e.button!==0)return;
+      b.setPointerCapture(e.pointerId);press(b.dataset.key);
+    };
+    b.onclick=e=>{
+      // Keyboard or assistive activation has no preceding pointerdown.
+      if(e.detail===0&&game&&!paused())taps.add(b.dataset.key);
+    };
+  });
   function up(e){
     if(e.pointerType!=='touch'){if(!e.button)keys.delete('fire');else zoom=false;}
     if(e.target.dataset?.key)keys.delete(e.target.dataset.key);
-    if(e.pointerId===drag?.id)drag=null;
+    if(e.pointerId===drag?.id){
+      if(e.type==='pointerup'&&drag.tapStart!=null&&e.timeStamp-drag.tapStart<330&&drag.motion<9)taps.add('fire');
+      drag=null;
+    }
     if(e.pointerId===pad){pad=null;stick={x:0,y:0};$('pad').firstElementChild.style.transform='';}
   }
   window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);
   document.addEventListener('pointerlockchange',()=>{drag=null;if(!document.pointerLockElement){keys.delete('fire');zoom=false;}});
   document.addEventListener('keydown',e=>{
-    if(modal.open||loading||e.ctrlKey||e.altKey||e.metaKey)return;
+    if(loading||e.ctrlKey||e.altKey||e.metaKey)return;
+    if(modal.open){
+      if(!e.repeat&&strategic&&e.code==='KeyG'){close();return;}
+      if(!e.repeat&&strategic&&e.code==='KeyM'){atlas();return;}
+      if(!e.repeat&&$('earth')&&e.target.tagName!=='INPUT'&&['KeyM','KeyN'].includes(e.code))close();
+      return;
+    }
     sound.start();
     if(!game){
+      if(!e.repeat&&(e.code==='KeyM'||e.code==='KeyN'))atlas();
       if(e.code==='ArrowRight')choose(selected+1);
       if(e.code==='ArrowLeft')choose(selected-1);
       if(e.code==='Enter'&&document.activeElement===document.body)$('enter').click();
@@ -3595,11 +4679,11 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
     }
     if(e.code==='Space'||e.code.startsWith('Arrow'))e.preventDefault();
     if(e.repeat)return;
-    keys.add(e.code);
-    const fn={KeyQ:order,KeyB:squad,KeyV:vehicle,KeyT:changeSpeed,KeyP:pause,Escape:pause,KeyM:atlas,KeyN:atlas,KeyL:worldMap,
-      KeyC:()=>game.stance(1),KeyZ:()=>game.stance(2),KeyX:()=>{zoom=!zoom;},KeyE:()=>game.field&&interact()}[e.code];
+    press(e.code);
+    const fn={KeyQ:order,KeyG:armyMap,KeyB:squad,KeyV:vehicle,KeyT:changeSpeed,KeyP:pause,Escape:pause,KeyM:atlas,KeyN:atlas,KeyL:worldMap,
+      KeyC:()=>game.stance(1),KeyZ:()=>game.stance(2),KeyX:()=>{zoom=!zoom;},KeyE:()=>{if(game.field||E.interaction(game))interact();else show('靠近房屋，或在破门后靠近城墙');}}[e.code];
     if(fn)fn();
-    if(/^Digit[1-6]$/.test(e.code))ride(Number(e.code.at(-1))-1);
+    if(/^Digit[0-9]$/.test(e.code))ride((Number(e.code.at(-1))+9)%10);
   });
   document.addEventListener('keyup',e=>keys.delete(e.code));
   window.addEventListener('blur',release);

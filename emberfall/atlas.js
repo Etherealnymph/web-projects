@@ -18,8 +18,9 @@
   E.openAtlas=function(panel,here,go,active){
     panel.innerHTML='<div class="geography"><div><canvas id="earth" width="1070" height="760" aria-label="全国漫游地图，点选任意落脚点"></canvas>'+
       '<div class="legend">● 城镇　<span>◆ 虚构城池</span>　◎ 当前位置　·　地图可自由选点</div></div>'+
-      '<div><input type="search" id="lookup" placeholder="搜索省份、城市或区县" aria-label="搜索地名"><div id="regions"></div></div></div>'+
-      '<div id="towns"></div><div class="travelbar"><strong id="destination"></strong><button id="navigate">设为目的地</button><button class="primary" id="visit">从这里出发</button></div>'+
+      '<div class="atlasChoices"><input type="search" id="lookup" placeholder="搜索省份、城市或区县" aria-label="搜索地名"><div id="regions"></div>'+
+      '<div id="atlasLinks"></div><div id="towns"></div></div></div>'+
+      '<div class="travelbar"><strong id="destination"></strong><button id="navigate">设为目的地</button><button class="primary" id="visit">从这里出发</button></div>'+
       '<p>缩尺地形 · '+E.places.length+' 个地名点 · 街区由游戏生成。卫星底图 NASA Blue Marble，地名 modood、QWeather。'+
       (active?'当前行动正在进行，可设置目的地，结算后可快速前往。':'')+'</p>';
     const el=id=>panel.querySelector('#'+id);
@@ -93,7 +94,7 @@
     el('navigate').onclick=()=>go(selection,false);el('visit').onclick=()=>go(selection,true);
     const tab=document.createElement('button');tab.textContent='远征营地与 20 座城池';tab.id='forts';
     tab.onclick=()=>{el('lookup').value='';filter();show(special);};
-    list.after(tab);
+    el('atlasLinks').append(tab);
     canvas.onclick=e=>{
       const x=e.offsetX*1070/canvas.clientWidth,y=e.offsetY*760/canvas.clientHeight;
       const d=r=>Math.hypot(px(r)-x,py(r)-y);

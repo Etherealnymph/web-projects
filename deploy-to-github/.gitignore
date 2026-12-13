@@ -1,0 +1,2 @@
+# PyInstaller bundles these extension modules with the Windows executable.
+!/deploy-to-github-runtime/*.pyd

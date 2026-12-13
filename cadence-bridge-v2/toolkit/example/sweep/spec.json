@@ -1,6 +1,0 @@
-{
-  "seed": 1213,
-  "grid": {"supply": [1.62, 1.8, 1.98]},
-  "samples": 4,
-  "gaussian": {"R": {"mean": 10000, "sigma": 300}}
-}

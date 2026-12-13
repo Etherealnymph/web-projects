@@ -6,11 +6,26 @@
   let game=null,field=null,view=null,selected=0,quality=1,sensitivity=1,speed=1;
   let records={},nextFrame=0,acc=0,previous=0,tick=0,notice=0,loading=false;
   let back=null,drag=null,pad=null,zoom=false,magnify=4,stick={x:0,y:0},keys=new Set();
+  // A down/up pair can fit entirely between two 30 Hz simulation ticks.
+  const taps=new Set();
+  let feedbackTimer;
+  function press(key){
+    if(!game||paused())return;
+    if(key==='fire'||key==='KeyF')taps.add(key);
+    keys.add(key);
+  }
+  function actionFeedback(text,warm=false){
+    clearTimeout(feedbackTimer);
+    $('actionFeedback').dataset.tone=warm?'warm':'cool';
+    label('actionFeedback',text);
+    feedbackTimer=setTimeout(()=>label('actionFeedback',''),warm?800:510);
+  }
   const pad2=n=>String(n).padStart(2,'0');
   const time=h=>pad2(Math.floor(h))+':'+pad2(Math.floor(h*60+.001)%60);
   const icon=name=>'<svg><use href="#'+name+'"/></svg>';
   const label=(el,text)=>{if($(el).textContent!==text)$(el).textContent=text;};
-  const paused=()=>modal.open||loading||document.hidden;
+  let strategic=null,lastChart=0;
+  const paused=()=>modal.open&&!strategic||loading||document.hidden;
   function save(){
     try{localStorage.setItem(storage,JSON.stringify({records,quality,sensitivity,selected,volume:sound.volume,music:sound.music,muted:sound.muted}));}
     catch{}
@@ -43,15 +58,17 @@
     $('motes').append(el);
   }
   function release(){
-    keys.clear();drag=pad=null;zoom=false;stick={x:0,y:0};
+    keys.clear();taps.clear();drag=pad=null;zoom=false;stick={x:0,y:0};
+    clearTimeout(feedbackTimer);label('actionFeedback','');
     $('pad').firstElementChild.style.transform='';
     if(document.pointerLockElement)document.exitPointerLock();
   }
   function close(){
-    modal.close();previous=performance.now();back=null;
+    strategic=null;modal.close();previous=performance.now();back=null;
     if(document.activeElement instanceof HTMLElement)document.activeElement.blur();
   }
   function popup(en,title,html,onBack=close){
+    strategic=null;$('mapFullscreen').hidden=$('changeMap').hidden=true;
     release();back=onBack;
     label('en',en);label('heading',title);panel.innerHTML=html;
     modal.className='';$('close').hidden=!onBack;
@@ -75,7 +92,17 @@
     try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}
     catch{show('当前窗口不支持全屏');}
   }
-  $('expand').onclick=fullscreen;
+  $('expand').onclick=$('mapFullscreen').onclick=fullscreen;
+  function armyMap(){
+    if(!game||game.field){atlas();return;}
+    popup('Command',game.city.name+' · 全城指挥','');
+    modal.className='wide campaignMap';
+    $('mapFullscreen').hidden=false;$('changeMap').hidden=false;
+    label('changeMap','全国地图');$('changeMap').onclick=atlas;
+    strategic=E.commandPanel(panel,game,close);lastChart=0;
+  }
+  $('campaignMap').onclick=armyMap;
+  $('interact').onclick=interact;
   function settings(){
     popup('Settings','游戏设置',
       [['volume','主音量',sound.volume,0,1],['music','配乐',sound.music,0,1],['sense','视角灵敏度',sensitivity,.2,2]].map(([id,title,v,min,max])=>
@@ -96,9 +123,9 @@
   $('config').onclick=settings;
   function guide(){
     popup('Controls','操作指南',
-      '<p>进入城池后，按 Q 下令。队伍会自行推进、增援和占领。再次按 Q 可直接结算本城。按 M 或 N 打开全国地图，选择地名或任意位置。在远征营地按 L 看局部路网，靠近驿站或基地按 E 互动。绿色圆点是行人，红色是巡逻队。</p>'+
+      '<p>进入城池就能单独行动。点击画面或「开火」，按住可连续发射。按 Q 才会派出部队，队伍会自行推进、增援和占领。再次按 Q 可直接结算本城。点击小地图或按 M 打开全国地图。在远征营地按 L 看局部路网，靠近驿站或基地按 E 互动。</p>'+
       [['W A S D / Shift','移动 / 快跑'],['C / Z','蹲伏 / 卧倒，再按恢复站立'],['鼠标 / 方向键','转动视角'],['右键 / X / 滚轮','按住开镜 / 切换镜头 / 调倍率'],['左键 / F','脉冲或星瞳狙击 / 星火弹'],['V / 1–6','选择载具 / 快速切换'],['空格 / C','跳跃或上升 / 飞机下降'],['B / T','招募 / 切换速度'],['Esc / P','释放鼠标或暂停']].map(([key,name])=>'<div class="row"><b>'+key+'</b>'+name+'</div>').join('')+
-      '<p>点击场景锁定鼠标。触屏向外推满摇杆可快跑，拖动右侧转向。蓝色为友军，红色为对手，金色为目的地。</p>',game?pause:close);
+      '<p>点击场景锁定鼠标，Esc 释放。触屏拖动转向，摇杆推满快跑。小地图上绿色为行人，蓝色为友军，红色为对手，金色为目的地。</p>',game?pause:close);
   }
   $('guide').onclick=guide;
   function outdoors(){
@@ -110,9 +137,14 @@
   }
   function atlas(){
     const pos=game&&{x:game.p.x+(game.origin?.x||0),z:game.p.z+(game.origin?.z||0)};
-    popup('Free roam','全国漫游','');modal.className='wide';
+    popup('Map','全国地图','');modal.className='wide atlas';
+    $('mapFullscreen').hidden=false;
+    if(game&&!game.field){
+      $('changeMap').hidden=false;label('changeMap','全城指挥');$('changeMap').onclick=armyMap;
+    }
     E.openAtlas(panel,pos,(q,visit)=>{
       const w=outdoors();
+      if(game?.room)E.use(game);
       if(visit&&E.forts.includes(q)){choose(q.id);load(w.battle(q.id));return;}
       if(visit){
         if(game&&!game.field){
@@ -131,18 +163,18 @@
       $('forts').after(local);
     }
   }
-  $('atlas').onclick=$('nation').onclick=atlas;
+  $('atlas').onclick=$('nation').onclick=$('miniMap').onclick=atlas;
   function cityList(){
     popup('Campaigns','选择城池','<div class="options citylist">'+cities.map((c,i)=>
-      '<button data-city="'+i+'" class="'+(i===selected?'active':'')+'"><small>'+pad2(i+1)+(records[i]?' 已解放':'')+'</small>'+c.name+'<em>'+c.land+' · '+weather[c.weather]+'</em></button>').join('')+'</div>');
+      '<button data-city="'+i+'" class="'+(i===selected?'active':'')+'"><small>'+pad2(i+1)+(records[i]?' 已解放':'')+'</small>'+c.name+'<em>'+c.land+' · '+(E.coast(i)?'双航母':weather[c.weather])+'</em></button>').join('')+'</div>');
     modal.className='wide';
     panel.querySelectorAll('[data-city]').forEach(b=>b.onclick=()=>{choose(+b.dataset.city);deploy();});
   }
   function deploy(){
     const c=cities[selected];
     popup('Campaign '+pad2(selected+1),c.name+' · '+c.land,
-      '<p>城外地标为'+c.landmark+'。夺取'+c.boss+'，解放'+c.name+'。'+(records[selected]?'上次用时 '+records[selected].time+' 秒。':'')+'</p>'+
-      '<div class="row"><b>'+time(c.hour)+'　'+weather[c.weather]+'</b>守军 '+(9+c.level*2)+' 人 · '+(1+c.level)+' 批增援</div>'+
+      '<p>城外地标为'+c.landmark+'。突破城门，占领中心广场。四面城墙各长 5.12 公里。'+(E.coast(selected)?'沿海战区配有双航母舰队。':'')+(records[selected]?'上次用时 '+records[selected].time+' 秒。':'')+'</p>'+
+      '<div class="row"><b>'+time(c.hour)+'　'+weather[c.weather]+'</b>友军 6,000 · 守军 '+((9+c.level*2)*1000).toLocaleString('zh-CN')+'</div>'+
       '<button class="primary" id="send">下令进攻</button><button id="direct">先进入战场</button><button id="roster">查看全部 20 座城</button>',cityList);
     $('send').onclick=()=>load(outdoors().battle(selected),true);
     $('direct').onclick=()=>load(outdoors().battle(selected));
@@ -176,8 +208,8 @@
         $('orderBtn').classList.add('primary');
         if(issued)game.order();
         const touch=matchMedia('(pointer:coarse)').matches;
-        show(game.field?(touch?'点击地球图标选择目的地':'M 全国漫游 · 绿色为行人 · 红色为巡逻队'):
-          issued?'指令已接收 · 部队出发':touch?'拖动转向 · 点击下令进攻':'N 全国漫游 · Q 下令进攻 · V 选择载具',3.4);
+        show(game.field?(touch?'点击小地图选择目的地':'M 全国地图 · 绿色为行人 · 红色为巡逻队'):
+          issued?'指令已接收 · 部队出发':touch?'点按开火 · 拖动转向 · 点击小地图展开':'G 全城指挥 · M 全国地图 · Q 全旅突破',4);
         previous=performance.now();acc=0;tick=0;loading=false;frame(previous);
       }catch(e){
         console.error(e);home();
@@ -189,18 +221,18 @@
   function pause(){
     if(!game||game.phase==='done')return;
     popup('Paused','已暂停','<button class="primary" id="resume">继续</button>'+
-      (game.field?'<button id="mapBtn">全国漫游</button>':'<button id="toField">返回郊野</button>')+
+      '<button id="mapBtn">全国地图</button>'+(game.field?'':'<button id="toField">返回郊野</button>')+
       '<button id="opts">游戏设置</button><button id="help">操作指南</button><button id="leave">回到主菜单</button>'+
       (game.field?'':'<p>离开将结束当前城池的战斗。已完成的战报保留在本机。</p>'));
     $('resume').onclick=close;
-    if(game.field)$('mapBtn').onclick=atlas;else $('toField').onclick=roam;
+    $('mapBtn').onclick=atlas;if(!game.field)$('toField').onclick=roam;
     $('opts').onclick=settings;$('help').onclick=guide;$('leave').onclick=home;
   }
   $('pauseBtn').onclick=pause;
   function worldMap(){
     if(!game.field||Math.abs(game.p.x)>400||Math.abs(game.p.z)>320){atlas();return;}
     const g=game;
-    popup('Frontier','远征营地','<button id="toNation" class="primary">全国漫游 · 自选目的地</button><div class="frontier"><canvas id="chart" width="800" height="640"></canvas><div id="places"></div></div>'+
+    popup('Frontier','远征营地','<button id="toNation" class="primary">全国地图 · 自选目的地</button><div class="frontier"><canvas id="chart" width="800" height="640"></canvas><div id="places"></div></div>'+
       '<p>这里是远征营地的局部路网，可从任一方向离开。蓝色为基地，城池同名驿站可快速前往该城。到达后按 E。</p>');
     modal.className='wide';
     const m=$('chart').getContext('2d');
@@ -233,6 +265,7 @@
     };
   }
   function interact(){
+    if(E.use(game)){zoom=false;tick=0;return;}
     if(field.pending){field.pending.resolve();return;}
     if(game.base){game.supply();return;}
     if(game.near<0){atlas();return;}
@@ -246,12 +279,17 @@
   }
   $('orderBtn').onclick=order;
   function report(g=game){
+    if(g.room)E.use(g);
+    if(g.p.wall)E.use(g);
+    const army=g.army;
     const s=g.stats,seconds=Math.round(g.time*10)/10;
     release();
     if(g.won){records[g.id]={time:seconds,...s};save();}
     popup('Mission report',g.city.name+(g.won?' · 已解放':' · 未完成'),
-      '<p>本城任务已结束。部队原地待命。</p>'+
-      [['作战用时',seconds+' 秒'],['击退守军',s.taken+' 人 · 个人 '+s.personal+' 人'],['招募与增援',s.hired+' / '+s.saved+' 人'],['己方损失',s.loss+' 人'],['解放进度',Object.keys(records).length+' / '+cities.length]].map(([k,v])=>'<div class="row">'+k+'<b>'+v+'</b></div>').join('')+
+      '<p>本城任务已结束。部队原地待命。攻破 '+g.map.state.open.filter(Boolean).length+' / 4 门。</p>'+
+      '<div class="row">剩余兵力<b>我方 '+army.total(g,1)+' · 守军 '+army.total(g,-1)+'</b></div>'+
+      (army.fleet?'<div class="row">舰队行动<b>出动 '+army.fleet.sorties+' 架次 · '+(army.fleet.won?'海域已控制':'海域未控制')+'</b></div>':'')+
+      [['作战用时',seconds+' 秒'],['击退守军',(s.taken+army.taken)+' 人 · 个人 '+s.personal+' 人'],['招募与增援',s.hired+' / '+s.saved+' 人'],['己方损失',(s.loss+army.loss)+' 人'],['解放进度',Object.keys(records).length+' / '+cities.length]].map(([k,v])=>'<div class="row">'+k+'<b>'+v+'</b></div>').join('')+
       '<button id="return" class="primary">原地继续漫游</button><button id="pick">选择城池</button><button id="quit">回到主菜单</button>',null);
     $('return').onclick=()=>{
       field.continueFrom(game);
@@ -269,12 +307,17 @@
   }
   $('squad').onclick=squad;
   function ride(i){
-    if(game.changeMode(i)){zoom=false;close();show(modes[i].name+(i===3?' · 空格上升 / C 下降':''));}
+    if(i===10&&game.army?.fleet){
+      const c=game.army.fleet.carriers[0];
+      if(game.room)E.use(game);
+      game.p.wall=null;game.ship=0;Object.assign(game.p,{x:c.x,z:c.z,yaw:Math.PI});
+    }
+    if(game.changeMode(i)){zoom=false;close();show(modes[i].name+(E.isAir(i)?' · 空格上升 / C 下降':''));}
     else {close();show('空间不足或正在恢复，请移至空地后重试');}
   }
   function vehicle(){
-    popup('Transport','选择载具',modes.map((m,i)=>'<button data-ride="'+i+'" class="'+(game.p.mode===i?'active':'')+'"><kbd>'+(i+1)+'</kbd>'+m.name+'</button>').join('')+
-      '<p>飞翼可升降。机甲能跳跃。水陆艇可快速穿越河道。切换载具不会恢复护甲。</p>');
+    popup('Transport','选择载具','<div class="rideGrid">'+modes.map((m,i)=>i===10&&!game.army?.fleet?'':'<button data-ride="'+i+'" class="'+(game.p.mode===i?'active':'')+'"><kbd>'+(i===10?'舰':(i+1)%10)+'</kbd>'+m.name+'</button>').join('')+
+      '</div><p>空中载具可升降。无人机提供高空视野，战斗机用于快速跨城，轰炸机和防空车提供编队加成。沿海城市可在指挥界面登舰。</p>');
     panel.querySelectorAll('[data-ride]').forEach(b=>b.onclick=()=>ride(+b.dataset.ride));
   }
   $('vehicle').onclick=vehicle;
@@ -288,12 +331,15 @@
     const destination=g.goal.name||g.city.name;
     const local=g.local?.name;
     const exploring=f&&g.goal.name&&E.distance(g.goal,p)<42;
-    label('phase',f?'郊野远征':active?'解放行动':'等待指令');
+    const act=E.interaction(g);
+    $('interact').hidden=!act;label('interact',act?'E　'+act:'');
+    $('campaignMap').hidden=!!f;
+    label('phase',g.room?'室内 · '+g.room.label:p.wall?'城墙步道':f?'郊野远征':active?'解放行动':g.solo?'单独行动 · 部队待命':'等待指令');
     label('location',f?local&&local!==destination?local+' → '+destination:destination:g.city.name+' · '+Math.floor(g.capture)+'%');
-    label('mission',field.pending?field.pending.city.name+' · 行动中 '+Math.floor(field.pending.capture)+'%':f?exploring?(g.goal.region||'已抵达')+' · N 选择下一站':Math.round(E.distance(g.goal,p))+' m · N 全国漫游':
-      '占领'+g.city.boss+' · 守军 '+(g.units.length-g.friends));
+    label('mission',field.pending?field.pending.city.name+' · 行动中 '+Math.floor(field.pending.capture)+'%':f?exploring?(g.goal.region||'已抵达')+' · 选择下一站':Math.round(E.distance(g.goal,p))+' m · 全国地图':
+      (active?'已破 '+g.map.state.open.filter(Boolean).length+'/4 门':'全城 26.21 km²')+' · 守军 '+g.army.total(g,-1).toLocaleString('zh-CN'));
     label('skyInfo',time(g.hour)+'　'+weather[g.weather]);
-    label('team',g.friends+' 名友军 · '+Math.floor(g.budget)+' 补给');
+    label('team',(f?g.friends:g.army.total(g,1).toLocaleString('zh-CN'))+' 名友军 · '+Math.floor(g.budget)+' 补给');
     label('status','护甲 '+Math.ceil(p.hp)+'　'+Math.round(Math.hypot(p.vx,p.vz)*3.6)+' km/h');
     label('ride',p.mode?modes[p.mode].name:'单兵 · '+(p.sprinting?'快跑':E.poses[p.pose].name));
     label('pulse',zoom?'星瞳狙击 · '+magnify+'×':'脉冲机枪');
@@ -305,7 +351,7 @@
     $('progress').style.width=(f?g.completed.size/g.map.camps.length*100:g.capture)+'%';
     $('life').style.width=p.hp+'%';$('energy').style.width=p.energy+'%';
     $('hurt').style.opacity=clamp(p.hit-2,0,.65);
-    const action=field.pending?'直达战报':f?g.base?'补给':g.near>=0?'驿站 · '+cities[g.near].name:'全国漫游':active?'直达战报':'下令进攻';
+    const action=field.pending?'直达战报':f?g.base?'补给':g.near>=0?'驿站 · '+cities[g.near].name:'全国地图':active?'直达战报':'下令进攻';
     if($('orderBtn').dataset.action!==action){
       $('orderBtn').innerHTML='<kbd>'+(field.pending?'Q':f?g.near>=0||g.base?'E':'M':'Q')+'</kbd>'+action;
       $('orderBtn').dataset.action=action;
@@ -324,11 +370,19 @@
       p.pitch=clamp(p.pitch+axis('ArrowUp','ArrowDown')*turn*1.25,-1.37,1.37);
       const input={forward:axis('KeyW','KeyS')-stick.y,right:axis('KeyD','KeyA')+stick.x,
         scope:zoom,run:keys.has('ShiftLeft')||keys.has('ShiftRight')||(!p.pose&&Math.hypot(stick.x,stick.y)>.97),
-        rise:axis('Space','KeyC'),fire:keys.has('fire'),special:keys.has('KeyF')};
+        rise:axis('Space','KeyC')};
       acc+=elapsed*speed;
-      while(acc>=1/30){game.step(1/30,input);acc-=1/30;}
+      while(acc>=1/30){
+        input.fireTap=taps.has('fire');input.specialTap=taps.has('KeyF');
+        input.fire=input.fireTap||keys.has('fire');
+        input.special=input.specialTap||keys.has('KeyF');
+        game.step(1/30,input);taps.clear();acc-=1/30;
+      }
       for(const e of game.events){
         view.event(e);sound.event(e,p);
+        if(e.own&&(e.type==='beam'||e.type==='launch'))actionFeedback(e.type==='launch'?'星火已发射':'已开火');
+        if(e.type==='hit')actionFeedback('命中',true);
+        if(e.type==='blocked')actionFeedback(e.text,true);
         if(e.type==='notice')show(e.text);
         if(e.type==='end')report();
       }
@@ -337,10 +391,12 @@
       const current=field.pending?.phase==='done'?game:field.cross(game);
       if(current!==game){
         game=current;view.focus(game);tick=0;
-        if(game.field)show(field.pending?'部队继续行动 · Q 查看战报':'进入郊野 · N 全国漫游');
+        if(game.field)show(field.pending?'部队继续行动 · Q 查看战报':'进入郊野 · M 全国地图');
         else {choose(game.id);show('进入'+game.city.name+(game.phase==='active'?' · 行动中':' · 等待你的指令'));}
       }
-      if(game.phase!=='done')view.draw(elapsed*speed,zoom?magnify:0);
+      if(strategic){
+        if(now-lastChart>130){strategic();lastChart=now;}
+      }else if(game.phase!=='done')view.draw(elapsed*speed,zoom?magnify:0);
       if(now>tick||!elapsed){widgets();tick=now+70;}
     }
     nextFrame=requestAnimationFrame(frame);
@@ -355,14 +411,27 @@
   scene.onpointerdown=e=>{
     if(!game||paused())return;
     if(e.pointerType==='touch'){
-      scene.setPointerCapture(e.pointerId);drag={id:e.pointerId,x:e.clientX,y:e.clientY};return;
+      e.preventDefault();
+      scene.setPointerCapture(e.pointerId);
+      drag={id:e.pointerId,x:e.clientX,y:e.clientY,motion:0,tapStart:e.timeStamp};
+      return;
     }
     if(!document.pointerLockElement){
       drag={id:e.pointerId,x:e.clientX,y:e.clientY};
       try{scene.requestPointerLock?.()?.catch(()=>{});}catch{}
     }
-    if(e.button===0)keys.add('fire');if(e.button===2)zoom=true;
+    if(e.button===0)press('fire');if(e.button===2)zoom=true;
   };
+  // Pointer events report the first mouse button only when two are held.
+  scene.onmousedown=e=>{
+    if(!game||paused()||e.buttons!==3)return;
+    if(e.button===0)press('fire');
+    if(e.button===2)zoom=true;
+  };
+  window.addEventListener('mouseup',e=>{
+    if(e.button===0)keys.delete('fire');
+    if(e.button===2)zoom=false;
+  });
   document.addEventListener('mousemove',e=>{
     if(document.pointerLockElement===scene&&game&&!paused())look(e.movementX,e.movementY);
   });
@@ -373,23 +442,43 @@
       const len=Math.max(34,Math.hypot(x,y));stick={x:x/len,y:y/len};
       $('pad').firstElementChild.style.transform='translate('+stick.x*34+'px,'+stick.y*34+'px)';
     }else if(!document.pointerLockElement&&drag?.id===e.pointerId){
+      if(drag.tapStart!=null)drag.motion+=Math.hypot(e.clientX-drag.x,e.clientY-drag.y);
       look((e.clientX-drag.x)*1.7,(e.clientY-drag.y)*1.7);drag.x=e.clientX;drag.y=e.clientY;
     }
   });
   $('pad').onpointerdown=e=>{pad=e.pointerId;$('pad').setPointerCapture(pad);};
-  document.querySelectorAll('[data-key]').forEach(b=>b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);keys.add(b.dataset.key);});
+  document.querySelectorAll('[data-key]').forEach(b=>{
+    b.onpointerdown=e=>{
+      if(e.button!==0)return;
+      b.setPointerCapture(e.pointerId);press(b.dataset.key);
+    };
+    b.onclick=e=>{
+      // Keyboard or assistive activation has no preceding pointerdown.
+      if(e.detail===0&&game&&!paused())taps.add(b.dataset.key);
+    };
+  });
   function up(e){
     if(e.pointerType!=='touch'){if(!e.button)keys.delete('fire');else zoom=false;}
     if(e.target.dataset?.key)keys.delete(e.target.dataset.key);
-    if(e.pointerId===drag?.id)drag=null;
+    if(e.pointerId===drag?.id){
+      if(e.type==='pointerup'&&drag.tapStart!=null&&e.timeStamp-drag.tapStart<330&&drag.motion<9)taps.add('fire');
+      drag=null;
+    }
     if(e.pointerId===pad){pad=null;stick={x:0,y:0};$('pad').firstElementChild.style.transform='';}
   }
   window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);
   document.addEventListener('pointerlockchange',()=>{drag=null;if(!document.pointerLockElement){keys.delete('fire');zoom=false;}});
   document.addEventListener('keydown',e=>{
-    if(modal.open||loading||e.ctrlKey||e.altKey||e.metaKey)return;
+    if(loading||e.ctrlKey||e.altKey||e.metaKey)return;
+    if(modal.open){
+      if(!e.repeat&&strategic&&e.code==='KeyG'){close();return;}
+      if(!e.repeat&&strategic&&e.code==='KeyM'){atlas();return;}
+      if(!e.repeat&&$('earth')&&e.target.tagName!=='INPUT'&&['KeyM','KeyN'].includes(e.code))close();
+      return;
+    }
     sound.start();
     if(!game){
+      if(!e.repeat&&(e.code==='KeyM'||e.code==='KeyN'))atlas();
       if(e.code==='ArrowRight')choose(selected+1);
       if(e.code==='ArrowLeft')choose(selected-1);
       if(e.code==='Enter'&&document.activeElement===document.body)$('enter').click();
@@ -397,11 +486,11 @@
     }
     if(e.code==='Space'||e.code.startsWith('Arrow'))e.preventDefault();
     if(e.repeat)return;
-    keys.add(e.code);
-    const fn={KeyQ:order,KeyB:squad,KeyV:vehicle,KeyT:changeSpeed,KeyP:pause,Escape:pause,KeyM:atlas,KeyN:atlas,KeyL:worldMap,
-      KeyC:()=>game.stance(1),KeyZ:()=>game.stance(2),KeyX:()=>{zoom=!zoom;},KeyE:()=>game.field&&interact()}[e.code];
+    press(e.code);
+    const fn={KeyQ:order,KeyG:armyMap,KeyB:squad,KeyV:vehicle,KeyT:changeSpeed,KeyP:pause,Escape:pause,KeyM:atlas,KeyN:atlas,KeyL:worldMap,
+      KeyC:()=>game.stance(1),KeyZ:()=>game.stance(2),KeyX:()=>{zoom=!zoom;},KeyE:()=>{if(game.field||E.interaction(game))interact();else show('靠近房屋，或在破门后靠近城墙');}}[e.code];
     if(fn)fn();
-    if(/^Digit[1-6]$/.test(e.code))ride(Number(e.code.at(-1))-1);
+    if(/^Digit[0-9]$/.test(e.code))ride((Number(e.code.at(-1))+9)%10);
   });
   document.addEventListener('keyup',e=>keys.delete(e.code));
   window.addEventListener('blur',release);

@@ -53,11 +53,16 @@
     {name:'玄甲 · 机甲',speed:9,height:3.7,armor:.32},
     {name:'流光 · 飞翼飞机',speed:28,height:12,armor:.65},
     {name:'逐浪 · 水陆艇',speed:19,height:2.2,armor:.55},
-    {name:'磐石 · 坦克',speed:11,height:1.92,armor:.24}
+    {name:'磐石 · 坦克',speed:11,height:1.92,armor:.24},
+    {name:'浮萤 · 无人机',speed:49,height:18,armor:.85},
+    {name:'霜隼 · 战斗机',speed:138,height:44,armor:.63},
+    {name:'云鲸 · 轰炸机',speed:92,height:62,armor:.42},
+    {name:'天幕 · 防空车',speed:15,height:2.8,armor:.34},
+    {name:'航母 · 舰桥',speed:15,height:16,armor:.16}
   ];
   const poses=[{name:'站立',eye:1.72,pace:1},{name:'蹲伏',eye:1.07,pace:.54},{name:'卧倒',eye:.49,pace:.24}];
   function terrain(id) {
-    const c=cities[id], blocks=[], houses=[],trees=[], trenches=[], walls=[];
+    const state=E.cityState(id),c=cities[id], blocks=[], houses=[],trees=[], trenches=[], walls=[];
     const road=z=>z>=0?0:c.goal*clamp((-z-6)/21,0,1);
     for(const side of [-1,1]) {
       trenches.push({x:side*18,z:23+c.gate,w:11});
@@ -131,7 +136,7 @@
       }
       return end;
     }
-    return {blocks,houses,walls,trees,trenches,landmark,road,height,clear,ray};
+    return {blocks,houses,walls,trees,trenches,landmark,road,height,clear,ray,state};
   }
   // Routes are closed polylines. Animation uses distance travelled, including at 4×.
   function follow(u,map,dt,speed) {
@@ -179,7 +184,7 @@
       this.id=id; this.city=cities[id]; this.rng=random(seed||this.city.seed);
       this.map=terrain(id);
       this.walkers=streetLife(this.map);
-      this.phase='ready'; this.time=0; this.hour=this.city.hour;this.weather=this.city.weather;
+      this.phase='ready';this.solo=false;this.time=0;this.hour=this.city.hour;this.weather=this.city.weather;
       this.climate=random(seed||this.city.seed+41);
       this.nextWeather=13+this.climate()*7;
       this.goal={x:this.city.goal,z:-27};
@@ -194,6 +199,7 @@
         const x=this.map.road(z)+(i%2?1:-1)*(1.1+this.rng()*3.2);
         this.spawn(i%4===3?1:0,-1,x,z);
       }
+      this.army=new E.Legion(this);
       this.updateHeight();
     }
     emit(type,detail={}){this.events.push({type,...detail});}
@@ -219,17 +225,20 @@
       this.emit('notice',{text:spec.name+'已报到 × '+n});return true;
     }
     get friends(){return this.units.reduce((n,u)=>n+Number(u.side===1&&u.hp>0),0);}
-    order() {
+    order(all=true) {
       if(this.phase!=='ready')return false;
-      this.phase='active'; this.emit('order');return true;
+      this.phase='active';this.solo=false;
+      if(all)this.army.command(this,'突破');
+      this.emit('order');return true;
     }
     changeMode(m) {
-      if(this.p.respawn||m<0||m>=modes.length)return false;
+      if(this.p.respawn||this.room||this.p.wall||m<0||m>=modes.length)return false;
+      if(m===10&&!this.army?.fleet)return false;
       const p=this.p,base=this.map.height(p.x,p.z);
-      const h=m===3?max(12,p.lift):0;
+      const h=E.isAir(m)?max(modes[m].height,p.lift):0;
       if(!this.map.clear(p.x,p.z,base+h,base+h+modes[m].height,m?1.1:.28))return false;
       p.mode=m;p.lift=h;p.vx=p.vz=p.vy=0;p.pose=0;p.eye=1.72;p.sprinting=false;
-      if(m===3)p.pitch=-.28;
+      if(E.isAir(m))p.pitch=-.28;
       else p.pitch=0;
       this.updateHeight();this.emit('ride');return true;
     }
@@ -240,7 +249,9 @@
     }
     updateHeight() {
       const p=this.p;
-      p.y=this.map.height(p.x,p.z)+p.lift+(p.mode===3?0:p.mode?modes[p.mode].height:p.eye);
+      if(p.wall){p.y=(p.wall.y||0)+10.3+p.eye;return;}
+      if(p.mode===10){p.y=21-(this.origin?.y||0);return;}
+      p.y=this.map.height(p.x,p.z)+p.lift+(E.isAir(p.mode)?0:p.mode?modes[p.mode].height:p.eye);
     }
     move(dt,input) {
       const p=this.p;
@@ -249,12 +260,15 @@
       if(p.respawn>0) {
         p.respawn=max(0,p.respawn-dt);
         if(!p.respawn) {
-          Object.assign(p,{x:0,z:54,hp:100,yaw:0,mode:0,vx:0,vz:0,lift:0,vy:0,pitch:0,pose:0,eye:1.72,sprinting:false});
+          Object.assign(p,{x:0,z:54,wall:null,hp:100,yaw:0,mode:0,vx:0,vz:0,lift:0,vy:0,pitch:0,pose:0,eye:1.72,sprinting:false});
           this.updateHeight();
         }
         return;
       }
       if(!p.hit)p.hp=min(100,p.hp+dt*5);
+      if(this.room){E.walkInside(this,dt,input);return;}
+      if(p.wall)E.walkInside(this,dt,input);
+      else{
       let f=input.forward||0,r=input.right||0;
       p.sprinting=Boolean(input.run&&!input.scope&&!p.mode&&(f||r));
       if(p.sprinting)p.pose=0;
@@ -265,8 +279,8 @@
       const ease=1-Math.exp(-dt*(p.mode===5?2.25:p.mode?4:14));
       p.vx+=((sin(p.yaw)*f+cos(p.yaw)*r)*v-p.vx)*ease;
       p.vz+=((-cos(p.yaw)*f+sin(p.yaw)*r)*v-p.vz)*ease;
-      if(p.mode===3){
-        const next=clamp(p.lift+(input.rise||0)*dt*13,5,52);
+      if(E.isAir(p.mode)){
+        const next=clamp(p.lift+(input.rise||0)*dt*29,5,180);
         const y=this.map.height(p.x,p.z)+next;
         if(this.map.clear(p.x,p.z,y-1,y+1,1.1))p.lift=next;
       } else {
@@ -279,17 +293,31 @@
       for(const [key,speed] of [['x','vx'],['z','vz']]){
         const old=p[key]; p[key]=old+p[speed]*dt;
         const floor=this.map.height(p.x,p.z)+p.lift;
-        if(!this.map.clear(p.x,p.z,floor-(p.mode===3?1:0),floor+(p.mode===3?1:m.height),p.mode?1.1:.28)){
+        if(!this.map.clear(p.x,p.z,floor-(E.isAir(p.mode)?1:0),floor+(E.isAir(p.mode)?1:m.height),p.mode?1.1:.28)){
           p[key]=old;p[speed]=0;
         }
       }
+      if(p.mode===10&&this.army?.fleet){
+        p.x=clamp(p.x,-740,740);p.z=clamp(p.z,205,743);
+        const ship=this.army.fleet.carriers[this.ship||0];
+        ship.x=p.x;ship.z=p.z;
+      }
       this.updateHeight();
-      if(this.phase==='active'||this.field) {
-        if(input.special&&!p.special)this.fire(true);
-        if(input.fire&&p.cool===0&&p.energy>=(input.scope?25:7))this.fire(false,input.scope);
+      }
+      if(input.special){
+        if(!p.special)this.fire(true);
+        else if(input.specialTap)this.emit('blocked',{text:'星火冷却中'});
+      }
+      if(input.fire){
+        if(p.energy<(input.scope?25:7)){
+          if(input.fireTap)this.emit('blocked',{text:'能量恢复中'});
+        }else if(p.cool===0)this.fire(false,input.scope);
+        else if(input.fireTap)this.emit('blocked',{text:'冷却中'});
       }
     }
     fire(special,scope=false) {
+      // Solo input never gives a squad order or starts the city objective.
+      if(this.phase==='ready')this.solo=true;
       const p=this.p, dx=sin(p.yaw)*cos(p.pitch),dy=sin(p.pitch),dz=-cos(p.yaw)*cos(p.pitch);
       if(special)p.special=4;else {p.cool=scope?.82:.11;p.energy-=scope?25:7;}
       const reach=scope?255:145;
@@ -301,12 +329,22 @@
         const radius=(special?2:.53)+d*(scope?.002:.009);
         if((x-d*dx)**2+((y-d*dy)*.64)**2+(z-d*dz)**2<radius*radius){victim=u;length=d;}
       }
+      let company=null,slot=-1;
+      if(this.army&&!special)this.army.members(p,125,(c,j,x,z)=>{
+        if(c.side>0)return;
+        const y=c.onWall?10.8:this.map.height(x,z)+1.04;
+        const d=(x-p.x)*dx+(z-p.z)*dz+(y-p.y)*dy;
+        if(d>0&&d<length&&(x-p.x-d*dx)**2+((y-p.y-d*dy)*.6)**2+(z-p.z-d*dz)**2<.5){
+          company=c;slot=j;victim=null;length=d;
+        }
+      });
       const b={x:p.x+dx*length,y:p.y+dy*length,z:p.z+dz*length};
       if(special) {
         this.launch(p,b,1,true);
       }else {
         this.emit('beam',{a:{...p},b,side:1,own:true,scope});
-        if(victim)this.hurt(victim,scope?125:p.mode?49:36,true);
+        if(company){this.army.remove(company,1,slot);this.stats.personal++;this.emit('hit');}
+        else if(victim)this.hurt(victim,scope?125:p.mode?49:36,true);
         else if(length<reach-1)this.emit('spark',b);
       }
     }
@@ -333,9 +371,9 @@
       const spec=classes[u.k],friend=u.side>0,fly=u.k===3;
       u.cool-=dt;u.flash=max(0,u.flash-dt);
       let target=null,best=fly?42:friend?26:23;
-      const all=friend?this.units:[this.p,...this.units];
+      const all=friend?this.units:this.solo?[this.p]:[this.p,...this.units];
       for(const v of all) {
-        if(v.side===u.side||v.hp<=0)continue;
+        if(v.inside||v.side===u.side||v.hp<=0)continue;
         const d=distance(u,v);
         if(d<best&&this.map.ray(u,v)>.999){target=v;best=d;}
       }
@@ -356,7 +394,7 @@
       const tx=this.map.road(u.z)+u.lane,tz=this.goal.z+((u.id%3)-1)*2;
       u.walk=(!target||best>(fly?19:12))&&u.z>tz;
       if(u.walk) {
-        u.z=max(tz,u.z-dt*spec.pace);
+        u.z=max(!fly&&!this.map.state.open[0]?4:tz,u.z-dt*spec.pace);
         u.x+=clamp(tx-u.x,-dt*spec.pace,dt*spec.pace);
       }
       const look=target||{x:tx,z:tz};
@@ -377,7 +415,7 @@
         a.left-=dt;
         if(a.left<=0) {
           this.emit('burst',a.b);
-          for(const v of [this.p,...this.units])if(v.side!==a.side&&hypot(v.x-a.b.x,v.y-a.b.y,v.z-a.b.z)<6)
+          for(const v of [this.p,...this.units])if(!v.inside&&v.side!==a.side&&hypot(v.x-a.b.x,v.y-a.b.y,v.z-a.b.z)<6)
             this.hurt(v,a.own?125:28,a.own);
         }
       }
@@ -385,9 +423,11 @@
     }
     step(dt,input={}) {
       if(this.phase==='done')return;
+      if(this.phase==='ready'&&this.army.fleet)this.army.fleet.tick(dt,this);
       this.move(dt,input);
+      if(this.world)E.districtLife(this,dt);
       for(const u of this.walkers){
-        if(this.phase==='active'&&!u.fleeing){
+        if((this.phase==='active'||this.solo)&&!u.fleeing){
           u.fleeing=true;
           const out=u.z>0?1:-1;
           u.route=[];
@@ -396,12 +436,18 @@
         }
         follow(u,this.map,dt,u.fleeing?3.7:u.pace);
       }
-      if(this.phase!=='active'){
+      if(!this.solo&&this.phase==='ready'){
         for(const u of this.units)if(u.side<0)follow(u,this.map,dt,1.75+u.id%4*.22);
         return;
       }
       this.walkers=this.walkers.filter(u=>abs(u.z)<71);
-      this.elapse(dt);
+      if(this.solo){
+        for(const u of this.units)if(u.side<0&&u.hp>0)this.advanceUnit(u,dt);
+        this.impacts(dt);
+        this.units=this.units.filter(u=>u.hp>0);
+        return;
+      }
+      this.elapse(dt);this.army.tick(this,dt);
       for(const u of this.units)if(u.hp>0)this.advanceUnit(u,dt);
       this.units=this.units.filter(u=>u.hp>0);
       this.barrage-=dt;
@@ -427,10 +473,6 @@
         for(const k of [1,0,0,2])this.ally(k);
         this.stats.saved+=4;this.emit('notice',{text:'后备队抵达 · 4 人'});
       }
-      const nearby=u=>distance(u,this.goal)<9&&u.hp>0;
-      const defended=this.units.some(u=>u.side<0&&nearby(u));
-      const present=this.units.some(u=>u.side===1&&u.k!==3&&nearby(u))||(nearby(this.p)&&this.p.mode!==3);
-      if(present&&!defended)this.capture=min(100,this.capture+dt*16);
       if(this.capture>=100||this.time>=180) {
         this.phase='done';this.won=this.capture>=100;this.emit('end');
       }
@@ -443,3 +485,4 @@
   }
   Object.assign(E,{Battle,cities,classes,modes,poses,weather,clamp,random,distance,terrain,follow,pedestrian,streetLife});
 })(typeof module==='object'?module.exports:window.Ember={});
+if(typeof module==='object'){require('./district.js');require('./legion.js');}

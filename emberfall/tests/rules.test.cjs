@@ -4,6 +4,36 @@ const E = require('../campaign.js');
 require('../wilds.js');
 const dt=1/30;
 
+test('The first solo pulse works with the squad on standby. Only an order starts the mission',()=>{
+  const g=new E.Battle(0);
+  const squad=g.units.filter(u=>u.side>0);
+  const positions=squad.map(u=>[u.x,u.z]);
+  g.step(dt,{fire:true,fireTap:true});
+  assert.equal(g.events.filter(e=>e.type==='beam'&&e.own).length,1);
+  assert.equal(g.p.energy,93);assert.ok(g.solo);
+  g.step(dt,{fire:true,fireTap:true});
+  assert.ok(g.events.some(e=>e.type==='blocked'));
+  g.step(dt,{special:true,specialTap:true});
+  assert.equal(g.shots.length,1);
+  for(let i=0;i<35;i++)g.step(dt);
+  assert.equal(g.shots.length,0);
+  assert.equal(g.phase,'ready');assert.equal(g.time,0);assert.equal(g.capture,0);
+  assert.deepEqual(squad.map(u=>[u.x,u.z]),positions);
+  assert.equal(g.events.some(e=>e.type==='order'),false);
+  assert.equal(g.resolve(),false);assert.equal(g.order(),true);
+  assert.equal(g.solo,false);assert.equal(g.phase,'active');
+  g.step(dt);assert.ok(g.time>0);
+});
+
+test('Low energy gives feedback without starting combat or issuing an order',()=>{
+  const g=new E.Battle(1);
+  g.p.energy=0;
+  g.step(dt,{fire:true,fireTap:true});
+  assert.ok(g.events.some(e=>e.type==='blocked'&&e.text.includes('能量')));
+  assert.equal(g.solo,false);assert.equal(g.phase,'ready');
+  assert.equal(g.events.some(e=>e.type==='beam'),false);
+});
+
 test('One explicit order per city. Quick reports match the simulation, including support.',()=>{
   assert.equal(E.cities.length,20);
   assert.equal(new Set(E.cities.map(c=>c.landmark)).size,20);
@@ -128,7 +158,7 @@ test('On foot across the old four edge limits, over sea and between provinces',(
   assert.ok(w.p.z<z-8);
   const from=E.places.find(q=>q.name==='徐州市'),to=E.places.find(q=>q.name==='枣庄市');
   w.visit(from);assert.notEqual(from.region,to.region);
-  for(let i=0;i<1900&&E.distance(w.p,to)>6;i++)w.step(dt,{forward:1,run:true});
+  for(let i=0;i<10800&&E.distance(w.p,to)>6;i++)w.step(dt,{forward:1,run:true});
   assert.equal(w.local,to);
   assert.ok(E.distance(w.p,to)<6);
 });
@@ -139,12 +169,13 @@ test('City transitions keep vehicle and velocity, preserve global position and n
     const b=w.battle(q.id);
     assert.ok(b.changeMode(3));
     b.p.lift=36;
-    for(let i=0;i<80;i++)b.step(dt,{forward:-1});
+    const coastal=E.coast(q.id);
+    for(let i=0;i<(coastal?995:80);i++)b.step(dt,{forward:-1});
     assert.ok(b.p.z>108);
     assert.equal(w.cross(b),w);
     assert.equal(w.p.mode,3);assert.equal(w.p.vz,b.p.vz);
     assert.equal(w.p.z,q.z+b.p.z);assert.ok(Math.abs(w.p.y-q.y-b.p.y)<1e-6);
-    for(let i=0;i<62;i++)w.step(dt,{forward:1});
+    for(let i=0;i<(coastal?110:62);i++)w.step(dt,{forward:1});
     const back=w.cross(w);
     assert.equal(back.id,q.id);assert.equal(back.phase,'ready');assert.equal(back.p.mode,3);
     assert.equal(back.p.vz,w.p.vz);
