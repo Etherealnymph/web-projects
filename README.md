@@ -28,7 +28,7 @@ The homepage and both games also open directly from their own `index.html` files
 | --- | --- | --- |
 | [群岛前线 · Island Command](island-command/README.md) | [中文](island-command/README_CN.md) · [EN](island-command/README_EN.md) | [演习 / Gameplay](island-command/previews/islands.jpg) · [音频 / Audio](island-command/previews/sound.wav) |
 | [逐潮 · Tide Rush](tide-rush/README.md) | [中文](tide-rush/README_CN.md) · [EN](tide-rush/README_EN.md) | [竞速 / Race](tide-rush/previews/race.jpg) · [音频 / Audio](tide-rush/previews/sound.wav) |
-| [第十一届集创赛 · CICIEC](ciciec/README.md) | [中文](ciciec/README_CN.md) · [EN](ciciec/README_EN.md) | [赛题目录 / Tracks](ciciec/11ciciecindex.html) |
+| [数感训练场 · Number Sense Trainer](number-sense-trainer.src/README.md) | [中文](number-sense-trainer.src/README_CN.md) · [EN](number-sense-trainer.src/README_EN.md) | [开始训练 / Play](number-sense-trainer.html) · [试听 / Audio](number-sense-trainer.src/docs/preview.wav) |
 | [课程中心 · Course Center](courses/README.md) | [中文](courses/README_CN.md) · [EN](courses/README_EN.md) | [课程目录 / Subjects](courses/index.html) |
 | [模型库 · 3D Assets](island-command/models/README.md) | [中文](island-command/models/README_CN.md) · [EN](island-command/models/README_EN.md) | [145 GLB](island-command/models/manifest.json) · [ZIP](island-command/models.zip) |
 
@@ -48,15 +48,15 @@ The **最近收录** filter lists 14 recent additions. The footer shows elapsed 
 
 ## 主题分区 · Sections
 
-11 个分区，114 张卡片，按主链接去重后共 99 个项目。
+11 个分区，113 张卡片，按主链接去重后共 98 个项目。
 
-11 sections with 114 cards and 99 distinct projects. Some projects appear in more than one section.
+11 sections with 113 cards and 98 distinct projects. Some projects appear in more than one section.
 
 | 分区 · Section | 卡片数 · Cards | 说明 · Guides | 网页与源码 · Page and source |
 | --- | --- | --- | --- |
 | [芯片工作台 · Chip Workbench](docs/sections/workbench/README.md) | 6 | [中文](docs/sections/workbench/README_CN.md) · [EN](docs/sections/workbench/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/workbench.html) · [`workbench.html`](workbench.html) |
 | [个人项目 · Personal Projects](docs/sections/personal-projects/README.md) | 2 | [中文](docs/sections/personal-projects/README_CN.md) · [EN](docs/sections/personal-projects/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/personal-projects.html) · [`personal-projects.html`](personal-projects.html) |
-| [学习题库 · Study & Competitions](docs/sections/learning-quiz/README.md) | 6 | [中文](docs/sections/learning-quiz/README_CN.md) · [EN](docs/sections/learning-quiz/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/learning-quiz.html) · [`learning-quiz.html`](learning-quiz.html) |
+| [学习题库 · Study & Competitions](docs/sections/learning-quiz/README.md) | 5 | [中文](docs/sections/learning-quiz/README_CN.md) · [EN](docs/sections/learning-quiz/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/learning-quiz.html) · [`learning-quiz.html`](learning-quiz.html) |
 | [每日签到 · Daily Check-ins](docs/sections/checkin/README.md) | 5 | [中文](docs/sections/checkin/README_CN.md) · [EN](docs/sections/checkin/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/checkin.html) · [`checkin.html`](checkin.html) |
 | [论坛社区 · Engineering Community](docs/sections/forum/README.md) | 6 | [中文](docs/sections/forum/README_CN.md) · [EN](docs/sections/forum/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/forum.html) · [`forum.html`](forum.html) |
 | [本地项目 · Local Projects](docs/sections/projects/README.md) | 37 | [中文](docs/sections/projects/README_CN.md) · [EN](docs/sections/projects/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/projects.html) · [`projects.html`](projects.html) |

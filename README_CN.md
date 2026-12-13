@@ -49,13 +49,13 @@ python -m http.server 8123 --bind 127.0.0.1
 
 ## 主题分区
 
-11 个分区合计 114 张卡片。按主链接去重后，[全站搜索](search.html) 收录 99 个项目。同一项目在不同分区共用收藏状态。
+11 个分区合计 113 张卡片。按主链接去重后，[全站搜索](search.html) 收录 98 个项目。同一项目在不同分区共用收藏状态。
 
 | 分区说明 | 卡片数 | 内容 | 网页与源码 |
 | --- | --- | --- | --- |
 | [芯片工作台](docs/sections/workbench/README_CN.md) | 6 | 电路仿真、OpenCircuit EDA、拓扑探索与数字逻辑 | [打开](https://etherealnymph.github.io/web-projects/workbench.html) · [`workbench.html`](workbench.html) |
 | [个人项目](docs/sections/personal-projects/README_CN.md) | 2 | 私人写作与工程札记 | [打开](https://etherealnymph.github.io/web-projects/personal-projects.html) · [`personal-projects.html`](personal-projects.html) |
-| [学习题库](docs/sections/learning-quiz/README_CN.md) | 6 | 课程、题库、竞赛、师资查询和大创招募 | [打开](https://etherealnymph.github.io/web-projects/learning-quiz.html) · [`learning-quiz.html`](learning-quiz.html) |
+| [学习题库](docs/sections/learning-quiz/README_CN.md) | 5 | 课程、题库、竞赛、师资查询和大创招募 | [打开](https://etherealnymph.github.io/web-projects/learning-quiz.html) · [`learning-quiz.html`](learning-quiz.html) |
 | [每日签到](docs/sections/checkin/README_CN.md) | 5 | 常用服务的签到和个人中心入口 | [打开](https://etherealnymph.github.io/web-projects/checkin.html) · [`checkin.html`](checkin.html) |
 | [论坛社区](docs/sections/forum/README_CN.md) | 6 | 电子工程论坛、留言板与课程笔记 | [打开](https://etherealnymph.github.io/web-projects/forum.html) · [`forum.html`](forum.html) |
 | [本地项目](docs/sections/projects/README_CN.md) | 37 | 实验、工具、3D 漫游、模型库与本地服务 | [打开](https://etherealnymph.github.io/web-projects/projects.html) · [`projects.html`](projects.html) |
@@ -81,7 +81,6 @@ python -m http.server 8123 --bind 127.0.0.1
 | --- | --- | --- | --- |
 | **群岛前线** | [EN](island-command/README_EN.md) · [中文](island-command/README_CN.md) | [打开](https://etherealnymph.github.io/web-projects/island-command/index.html) | 三张群岛地图上的即时夺旗演习，附可复用的模型库。 |
 | **逐潮** | [EN](tide-rush/README_EN.md) · [中文](tide-rush/README_CN.md) | [打开](https://etherealnymph.github.io/web-projects/tide-rush/index.html) | 喷射艇竞速、自由航行和跳台空翻。 |
-| **第十一届集创赛** | [EN](ciciec/README_EN.md) · [中文](ciciec/README_CN.md) | [打开](https://etherealnymph.github.io/web-projects/ciciec/11ciciecindex.html) | 技术方向、赛题、选题推荐和企业资料。 |
 | **课程中心** | [EN](courses/README_EN.md) · [中文](courses/README_CN.md) | [打开](https://etherealnymph.github.io/web-projects/courses/index.html) | 按学科浏览实验、管理课件、查询术语和导出进度。 |
 | **烽火山河** | [中文](emberfall/README.md) | [打开](https://etherealnymph.github.io/web-projects/emberfall/index.html) | 在三维山川与二十座虚构城池间探索。 |
 | **Git 仓库协作与上传** | [中文](deploy-to-github/README.md) | [下载入口](https://etherealnymph.github.io/web-projects/index.html#git-tool) | 用于查看协作提交、快进拉取和选择文件上传的 Windows 工具。 |
@@ -98,7 +97,7 @@ python -m http.server 8123 --bind 127.0.0.1
 | **逻辑织机** / Logic Loom | [EN](logic-loom/README_EN.md) · [中文](logic-loom/README_CN.md) | [打开](https://etherealnymph.github.io/web-projects/logic-loom/) | 20 关从 NAND 门搭出 8 位 CPU。 |
 | **大学生数学竞赛** / Math Competition | [EN](math-competition/README_EN.md) · [中文](math-competition/README_CN.md) | [打开](https://etherealnymph.github.io/web-projects/math-competition/web/) | 208 道竞赛题、完整解答与一题一屏放映。 |
 | **迷你世界** / Mini World | [EN](mini-world/README_EN.md) · [中文](mini-world/README_CN.md) | [打开](https://etherealnymph.github.io/web-projects/mini-world/) | 浏览器 3D 方块沙盒，十个世界与载具。 |
-| **数感训练场** / Number Sense Trainer | [EN](number-sense-trainer.src/README_EN.md) · [中文](number-sense-trainer.src/README_CN.md) | [打开](https://etherealnymph.github.io/web-projects/number-sense-trainer.html) |  |
+| **数感训练场** / Number Sense Trainer | [EN](number-sense-trainer.src/README_EN.md) · [中文](number-sense-trainer.src/README_CN.md) | [打开](https://etherealnymph.github.io/web-projects/number-sense-trainer.html) | 在 7 种模式中练习原式还原、24 点和心算，挑战 12 站山径与每日任务，重练错题。 |
 | **开源电路 EDA** / OpenCircuit EDA | [中文](opencircuit-eda/README.md) | [打开](https://etherealnymph.github.io/web-projects/opencircuit-eda/) | 编辑分层原理图与网表，使用 ngspice 仿真，并可打开经典绘图编辑器。 |
 | **半导体物理与器件** / Semiconductor Devices | [EN](semiconductor-devices/README_EN.md) · [中文](semiconductor-devices/README_CN.md) | [打开](https://etherealnymph.github.io/web-projects/semiconductor-devices/) | 一页一题的半导体物理期末复习。 |
 | **硅间札记** / Silicon Notes | [EN](silicon-notes/README_EN.md) · [中文](silicon-notes/README_CN.md) | [打开](https://etherealnymph.github.io/web-projects/silicon-notes/) | 本地优先的芯片设计笔记，带证据链。 |

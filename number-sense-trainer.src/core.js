@@ -385,7 +385,7 @@
     if (a.funcs.length) {
       txt += '用到的函数：' + a.funcs.map(function (f) { return FUNC_CN[f] || f; }).join('、') + '。';
     }
-    if (extra.indexOf('超越数') >= 0) txt += '（超越数的小数位是"随机"的，只能靠记忆里的前几位去认。）';
+    if (extra.indexOf('超越数') >= 0) txt += '可以先对照常数表，试试乘除一个小整数。';
     return txt;
   }
 

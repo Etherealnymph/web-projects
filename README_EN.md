@@ -49,13 +49,13 @@ When opened from a local file, pages that need HTTP point to the [setup guide](l
 
 ## Sections
 
-The 11 sections contain 114 cards. [Site search](search.html) groups them by primary URL into 99 projects. A bookmark follows the same project across sections.
+The 11 sections contain 113 cards. [Site search](search.html) groups them by primary URL into 98 projects. A bookmark follows the same project across sections.
 
 | Section | Cards | What you can do | Page and source |
 | --- | --- | --- | --- |
 | [Chip Workbench](docs/sections/workbench/README_EN.md) | 6 | Circuit simulation, OpenCircuit EDA, analog topologies and digital logic | [Visit](https://etherealnymph.github.io/web-projects/workbench.html) · [`workbench.html`](workbench.html) |
 | [Personal Projects](docs/sections/personal-projects/README_EN.md) | 2 | Private writing and engineering notes | [Visit](https://etherealnymph.github.io/web-projects/personal-projects.html) · [`personal-projects.html`](personal-projects.html) |
-| [Study & Competitions](docs/sections/learning-quiz/README_EN.md) | 6 | Courses, quizzes, competitions, faculty profiles and student projects | [Visit](https://etherealnymph.github.io/web-projects/learning-quiz.html) · [`learning-quiz.html`](learning-quiz.html) |
+| [Study & Competitions](docs/sections/learning-quiz/README_EN.md) | 5 | Courses, quizzes, competitions, faculty profiles and student projects | [Visit](https://etherealnymph.github.io/web-projects/learning-quiz.html) · [`learning-quiz.html`](learning-quiz.html) |
 | [Daily Check-ins](docs/sections/checkin/README_EN.md) | 5 | Check-in pages and service dashboards | [Visit](https://etherealnymph.github.io/web-projects/checkin.html) · [`checkin.html`](checkin.html) |
 | [Engineering Community](docs/sections/forum/README_EN.md) | 6 | Electronics forums, discussion boards and course notes | [Visit](https://etherealnymph.github.io/web-projects/forum.html) · [`forum.html`](forum.html) |
 | [Local Projects](docs/sections/projects/README_EN.md) | 37 | Labs, tools, virtual worlds, 3D assets and local services | [Visit](https://etherealnymph.github.io/web-projects/projects.html) · [`projects.html`](projects.html) |
@@ -81,7 +81,6 @@ The page column uses the repository’s GitHub Pages URLs. Run your local checko
 | --- | --- | --- | --- |
 | **Island Command** | [EN](island-command/README_EN.md) · [中文](island-command/README_CN.md) | [Open](https://etherealnymph.github.io/web-projects/island-command/index.html) | A three-map capture-the-flag exercise with a reusable 3D asset library. |
 | **Tide Rush** | [EN](tide-rush/README_EN.md) · [中文](tide-rush/README_CN.md) | [Open](https://etherealnymph.github.io/web-projects/tide-rush/index.html) | Jet-boat races, solo practice and aerial rolls. |
-| **11th CICIEC** | [EN](ciciec/README_EN.md) · [中文](ciciec/README_CN.md) | [Open](https://etherealnymph.github.io/web-projects/ciciec/11ciciecindex.html) | Track directories, briefs, selection notes and sponsor profiles. |
 | **Course Center** | [EN](courses/README_EN.md) · [中文](courses/README_CN.md) | [Open](https://etherealnymph.github.io/web-projects/courses/index.html) | Browse subjects, manage slides, look up terms and export progress. |
 | **Emberfall** | [中文](emberfall/README.md) | [Open](https://etherealnymph.github.io/web-projects/emberfall/index.html) | Explore twenty fictional cities on foot or in vehicles in this first-person 3D game. |
 | **Git collaboration and uploads** | [中文](deploy-to-github/README.md) | [Download page](https://etherealnymph.github.io/web-projects/index.html#git-tool) | A Windows tool for reviewing branch changes, fast-forwarding and uploading selected files. |
@@ -98,7 +97,7 @@ The page column uses the repository’s GitHub Pages URLs. Run your local checko
 | **Logic Loom** / 逻辑织机 | [EN](logic-loom/README_EN.md) · [中文](logic-loom/README_CN.md) | [Open](https://etherealnymph.github.io/web-projects/logic-loom/) | Build an 8-bit CPU from NAND gates in 20 levels. |
 | **Math Competition** / 大学生数学竞赛 | [EN](math-competition/README_EN.md) · [中文](math-competition/README_CN.md) | [Open](https://etherealnymph.github.io/web-projects/math-competition/web/) | 208 competition problems with full solutions and a projector. |
 | **Mini World** / 迷你世界 | [EN](mini-world/README_EN.md) · [中文](mini-world/README_CN.md) | [Open](https://etherealnymph.github.io/web-projects/mini-world/) | Browser 3D voxel sandbox with ten worlds and vehicles. |
-| **Number Sense Trainer** / 数感训练场 | [EN](number-sense-trainer.src/README_EN.md) · [中文](number-sense-trainer.src/README_CN.md) | [Open](https://etherealnymph.github.io/web-projects/number-sense-trainer.html) |  |
+| **Number Sense Trainer** / 数感训练场 | [EN](number-sense-trainer.src/README_EN.md) · [中文](number-sense-trainer.src/README_CN.md) | [Open](https://etherealnymph.github.io/web-projects/number-sense-trainer.html) | Play seven modes including Make 24 and mental sprints. Collect stars across 12 stops, try a daily challenge and revisit missed problems. |
 | **OpenCircuit EDA** / 开源电路 EDA | [中文](opencircuit-eda/README.md) | [Open](https://etherealnymph.github.io/web-projects/opencircuit-eda/) | Build hierarchical schematics, edit netlists and measure waveforms with ngspice. |
 | **Semiconductor Devices** / 半导体物理与器件 | [EN](semiconductor-devices/README_EN.md) · [中文](semiconductor-devices/README_CN.md) | [Open](https://etherealnymph.github.io/web-projects/semiconductor-devices/) | One-page-per-question semiconductor physics final review. |
 | **Silicon Notes** / 硅间札记 | [EN](silicon-notes/README_EN.md) · [中文](silicon-notes/README_CN.md) | [Open](https://etherealnymph.github.io/web-projects/silicon-notes/) | Local-first chip-design notebook with evidence tracking. |

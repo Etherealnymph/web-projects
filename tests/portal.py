@@ -1,7 +1,7 @@
 """Check the local portal with an isolated Chrome profile and a controlled clock."""
 from datetime import datetime, timedelta
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 from playwright.sync_api import sync_playwright
 
@@ -26,17 +26,42 @@ def check_timer(page):
     page.clock.resume()
 
 
+def check_local_link(href):
+    path = urlsplit(href)
+    if path.scheme or path.netloc or not path.path:
+        return
+    target = ROOT / unquote(path.path)
+    if target.is_dir():
+        target = target / "index.html"
+    assert target.is_file(), href
+
+
 def check_portal(page):
     groups = page.evaluate("window.PORTAL_DATA")
-    entries = [entry for g in groups for card in g["cards"] for entry in card["entries"]]
-    for entry in entries:
-        path = urlsplit(entry["href"])
-        if path.scheme:
-            continue
-        target = ROOT / path.path
-        if target.is_dir():
-            target = target / "index.html"
-        assert target.is_file(), entry
+    primary = set()
+    for group in groups:
+        cards = group["cards"]
+        assert group["total"] == len(cards), group["id"]
+        for category in group["sub_categories"]:
+            items = [c for c in cards if c["tag"] == category["tag"]]
+            assert category["count"] == len(items), category["tag"]
+            assert all(p["title"] in {c["title"] for c in items} for p in category["preview"]), category["tag"]
+        for card in cards:
+            primary.add(card["entries"][0]["href"])
+            for entry in card["entries"]:
+                check_local_link(entry["href"])
+
+    # The homepage highlights and no-script navigation are authored separately.
+    for promo in page.locator(".promos .promo").all():
+        key = promo.get_attribute("data-key")
+        assert key in primary and promo.locator("a.entry").get_attribute("href") == key, key
+        check_local_link(promo.locator("img").get_attribute("src"))
+    offline = page.context.browser.new_page(java_script_enabled=False)
+    for name in ["index", *(g["id"] for g in groups)]:
+        offline.goto((ROOT / (name + ".html")).as_uri())
+        for href in offline.locator("a[href]").evaluate_all("a => a.map(el => el.getAttribute('href'))"):
+            check_local_link(href)
+    offline.close()
     latest = page.locator("#recentAdditions a").evaluate_all(
         "links => links.map(link => link.getAttribute('href'))")
     page.locator('#filters [data-group="latest"]').click()

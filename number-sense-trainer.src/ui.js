@@ -24,7 +24,7 @@
   }
   var SUP_DIGITS = ['⁰', '¹', '²', '³', '⁴', '⁵', '⁶', '⁷', '⁸', '⁹'];
   function sup(n) { return String(n).split('').map(function (c) { return SUP_DIGITS[+c] || c; }).join(''); }
-  function tolText(d) { return '5×10⁻' + sup(d) + '（也就是 ' + NS.formatPrecise(0.5 * Math.pow(10, -d)) + '）'; }
+  function tolText(d) { return '5×10⁻' + sup(d+1) + '（' + NS.formatPrecise(0.5 * Math.pow(10, -d)) + '）'; }
   function timeText(sec) {
     if (sec < 60) return sec.toFixed(1) + ' 秒';
     return Math.floor(sec / 60) + ' 分 ' + Math.round(sec % 60) + ' 秒';
@@ -48,7 +48,7 @@
   var profile = Object.assign({
     player: '无名数感师', totalScore: 0, rounds: 0, solved: 0,
     bestRound: 0, bestStreak: 0, totalTime: 0,
-    theme: 'dark', sound: true, peek: false, tier: 2, autoTier: true
+    theme: 'light', sound: true, peek: false, tier: 2, autoTier: true
   }, loadJSON(KEY.profile, {}));
   var logs = loadJSON(KEY.log, []);
   var rank = loadJSON(KEY.rank, []);
@@ -74,34 +74,102 @@
     bestStreak: profile.bestStreak,
     roundsPerGame: 10,
     round: 0, gameScore: 0, streak: 0, gameSolved: 0, gameTime: 0,
-    cur: null, timer: null, nextTimer: null, nextCountdown: null
+    cur: null, finished: false
   };
 
   /* ---------------- 音效 ---------------- */
-  var audioCtx = null;
-  function beep(freq, dur, type, gain) {
-    if (!S.sound) return;
-    try {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      var o = audioCtx.createOscillator(), g = audioCtx.createGain();
-      o.type = type || 'sine';
-      o.frequency.value = freq;
-      g.gain.value = gain || 0.05;
-      o.connect(g); g.connect(audioCtx.destination);
-      var t = audioCtx.currentTime;
-      g.gain.setValueAtTime(g.gain.value, t);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-      o.start(t); o.stop(t + dur + 0.02);
-    } catch (e) { /* 静默失败 */ }
-  }
-  var sfx = {
-    click: function () { beep(520, 0.05, 'square', 0.025); },
-    type: function () { beep(760, 0.03, 'triangle', 0.015); },
-    good: function () { beep(660, 0.12, 'sine', 0.06); setTimeout(function () { beep(880, 0.16, 'sine', 0.06); }, 90); setTimeout(function () { beep(1180, 0.2, 'sine', 0.05); }, 190); },
-    bad: function () { beep(220, 0.18, 'sawtooth', 0.05); setTimeout(function () { beep(160, 0.22, 'sawtooth', 0.045); }, 110); },
-    tick: function () { beep(400, 0.04, 'sine', 0.02); }
-  };
+  const audio=window.CampSound;
+  audio.configure(profile);
+  const sfx={};
+  for(const name of ['click','type','good','bad','tick','win','move','hint']) sfx[name]=combo=>audio.play(name,combo);
 
+  // Each mode has its own clock. Sleeping tabs and open dialogs do not spend play time.
+  const clocks=Object.create(null);
+  let mark=performance.now(), running=!document.hidden, manualPause=false;
+  function now(){return (clocks[S.mode]||0)+(running?performance.now()-mark:0)}
+  function syncClock(nextMode=S.mode){
+    clocks[S.mode]=now();mark=performance.now();
+    S.mode=nextMode;
+    running=!manualPause&&!document.hidden&&!$('dialog[open]');
+    audio.pause(manualPause);
+  }
+  function pause(value){
+    manualPause=value;syncClock();
+    $('#paused').hidden=!value;
+    for(const node of $$('.vista,.panel,.sidebar,.modes,.shortcuts')) node.inert=value;
+    if(value)$('#resumeBtn').focus({preventScroll:true});
+  }
+  function banner(title,headline,note,index,length,seconds,score,streak){
+    $('#qProgress').textContent=length?'第 '+index+' / '+length+' 题':title;
+    $('#steps').innerHTML=Array.from({length},(_,i)=>'<i class="'+(i+1<index?'past':i+1===index?'current':'')+'"></i>').join('');
+    $('#qTier').textContent=title;
+    $('#qTarget').textContent=headline;
+    $('#qTarget').className='target'+(String(headline).length>13?' long':String(headline).length>9?' medium':'');
+    $('#qNote').textContent=note;
+    $('#qTimer').classList.remove('urgent');
+    $('#qTimer').textContent=seconds;
+    S.visibleScore=score||0;S.visibleStreak=streak||0;
+    refreshHud();
+  }
+  function dayKey(date=new Date()){
+    return [date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-');
+  }
+  function updatePassport(){
+    const level=1+Math.floor(S.totalScore/1000);
+    const names=['新手徒步者','林间行者','山野向导','云海领航员','雪山探索家','数感大师'];
+    $('#level').textContent='Lv. '+level+'　'+names[Math.min(names.length-1,Math.floor((level-1)/3))];
+    $('#xpFill').style.width=(S.totalScore%1000/10)+'%';
+    $('#xp').textContent=(S.totalScore%1000)+' / 1000 XP';
+    $('#goal').textContent='今日答对 '+(profile.day===dayKey()?profile.today||0:0)+' 题';
+    $('#mistakesCount').textContent=profile.mistakes.length;
+    $('#dailyBtn').classList.toggle('checked',profile.daily===dayKey());
+    $('#dailyBtn').title=profile.daily===dayKey()?'今日已完成，可再练习':'每天一组新题';
+  }
+  function validQuestion(q){
+    if(!q || typeof q!=='object')return false;
+    if(q.kind==='cards')return typeof q.answer==='string' && Array.isArray(q.values) &&
+      q.values.length===4 && q.values.every(n=>Number.isInteger(n)&&n>0&&n<=13);
+    if(typeof q.expr!=='string')return false;
+    if(q.kind==='classic')return typeof q.answer==='string' && NS.tryEvaluate(q.answer).ok;
+    if(q.kind==='estimate')return Number.isFinite(q.truth);
+    if(q.kind==='line')return [q.min,q.max,q.truth].every(Number.isFinite) &&
+      q.min<q.max && q.min<=q.truth && q.truth<=q.max;
+    return q.kind==='choice' && Array.isArray(q.options) && q.options.length>=2 &&
+      q.options.length<=4 && q.options.every(x=>typeof x==='string') && q.options.includes(q.answer);
+  }
+  function normalize(){
+    profile.mistakes=Array.isArray(profile.mistakes)?profile.mistakes.filter(validQuestion).slice(0,60):[];
+    profile.stars=Array.isArray(profile.stars)?Array.from(profile.stars.slice(0,12),n=>Number.isInteger(n)&&n>=0&&n<=3?n:0):[];
+    if(!profile.modes||typeof profile.modes!=='object')profile.modes={};
+    profile.fxVolume=Number.isFinite(profile.fxVolume)?profile.fxVolume:72;
+    profile.musicVolume=Number.isFinite(profile.musicVolume)?profile.musicVolume:0;
+    profile.advance=profile.advance!==false;
+    profile.today=Number(profile.today)||0;
+    document.body.classList.toggle('calm',!!profile.lowMotion);
+    audio.configure(profile);
+  }
+  function burst(){
+    if(!Element.prototype.animate||profile.lowMotion||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    const board=$('.vista');
+    for(let i=0;i<22;i++){
+      const chip=el('i','confetti');board.append(chip);
+      chip.style.background=['#ffe19c','#ff9263','#95edd0','#fff'][i%4];
+      const dx=(Math.random()-.5)*Math.min(board.clientWidth,500);
+      chip.animate([{transform:'translate(0,0)',opacity:1},{transform:'translate('+dx+'px,-'+(35+Math.random()*80)+'px) rotate(140deg)',offset:.4},{transform:'translate('+dx*1.4+'px,160px) rotate(420deg)',opacity:0}],{duration:800+Math.random()*480,easing:'ease-out'}).onfinish=()=>chip.remove();
+    }
+  }
+  function remember(question){
+    const key=JSON.stringify(question);
+    profile.mistakes=[question,...profile.mistakes.filter(q=>JSON.stringify(q)!==key)].slice(0,60);
+  }
+  function hydrateMistakes(){
+    if(profile.mistakes)return;
+    profile.mistakes=[];
+    for(const e of logs.slice().reverse())if(!e.ok && e.mode==='classic' && e.target && e.shown){
+      remember({kind:'classic',expr:e.shown,answer:e.target});
+    }
+  }
+  hydrateMistakes();normalize();
   /* ---------------- 浮层提示 ---------------- */
   var toastTimer = null;
   function toast(msg, kind) {
@@ -114,10 +182,12 @@
 
   /* ---------------- 顶栏 ---------------- */
   function refreshHud() {
-    $('#hudScore').textContent = S.gameScore;
-    $('#hudStreak').textContent = S.streak;
+    $('#hudScore').textContent = S.mode==='classic'?S.gameScore:S.visibleScore;
+    $('#hudStreak').textContent = S.mode==='classic'?S.streak:S.visibleStreak;
     $('#hudTotal').textContent = S.totalScore;
     $('#soundBtn').classList.toggle('off', !S.sound);
+    $('#soundBtn').setAttribute('aria-pressed',String(S.sound));
+    updatePassport();
   }
 
   /* ---------------- 按钮盘 ---------------- */
@@ -134,7 +204,7 @@
       title: '运算', keys: [
         ['+', '+', 'k'], ['−', '-', 'k'], ['×', '×', 'k'], ['÷', '÷', 'k'],
         ['^', '^', 'k'], ['√', '√', 'k'], ['(', '(', 'k'], [')', ')', 'k'],
-        ['!', '!', 'k'], ['/', '/', 'k'], ['.', null, 'k locked']
+        ['!', '!', 'k'], ['/', '/', 'k'], ['π', 'π', 'k'], ['e', 'e', 'k']
       ]
     },
     {
@@ -161,9 +231,9 @@
           b.title = '答案里不允许出现小数点';
           b.classList.add('locked');
         } else if (cls.indexOf('act-back') >= 0) {
-          b.onclick = function () { doBackspace(); };
+          b.id='backspaceBtn';b.onclick=doBackspace;
         } else if (cls.indexOf('act-clear') >= 0) {
-          b.onclick = function () { $('#answerInput').value = ''; updateValidity(); $('#answerInput').focus(); sfx.click(); };
+          b.id='clearBtn';b.onclick = function () { $('#answerInput').value = ''; updateValidity();sfx.click(); };
         } else {
           b.onclick = function () { insertAnswer(ins); sfx.type(); };
         }
@@ -177,7 +247,7 @@
     var box = el('div', 'pad-group');
     box.appendChild(el('h5', null, '常数'));
     var keys = el('div', 'pad-keys');
-    NS.CONSTANTS.filter(function (c) { return c.quick; }).forEach(function (c) {
+    NS.CONSTANTS.filter(function (c) { return (c.quick && !['π','e'].includes(c.sym)) || ['√7','τ','√10'].includes(c.sym); }).forEach(function (c) {
       var b = el('button', 'pad-btn soft', c.sym);
       b.setAttribute('type', 'button');
       b.title = c.cn + '（' + c.cat + '）';
@@ -189,12 +259,13 @@
   }
 
   function insertAnswer(text) {
+    if(S.cur.done)return;
     var inp = $('#answerInput');
     var start = inp.selectionStart === null ? inp.value.length : inp.selectionStart;
     var end = inp.selectionEnd === null ? start : inp.selectionEnd;
     inp.value = inp.value.slice(0, start) + text + inp.value.slice(end);
     var pos = start + text.length;
-    inp.focus();
+    if(!matchMedia('(pointer:coarse)').matches)inp.focus({preventScroll:true});
     try { inp.setSelectionRange(pos, pos); } catch (e) { }
     updateValidity();
   }
@@ -209,7 +280,7 @@
     } else {
       inp.value = inp.value.slice(0, start) + inp.value.slice(end);
     }
-    inp.focus();
+    if(!matchMedia('(pointer:coarse)').matches)inp.focus({preventScroll:true});
     try { inp.setSelectionRange(start, start); } catch (e) { }
     updateValidity();
     sfx.click();
@@ -245,7 +316,7 @@
     var box = $('#validity');
     var raw = $('#answerInput').value;
     if (S.cur && S.cur.done) { box.className = 'validity'; box.textContent = '本题已结束'; return; }
-    if (!raw.trim()) { box.className = 'validity'; box.textContent = '等待输入……'; return; }
+    if (!raw.trim()) { box.className = 'validity'; box.textContent = '支持键盘输入，按 Enter 提交'; return; }
     var c = checkAnswer(raw);
     if (!c.ok) { box.className = 'validity bad'; box.textContent = '✗ ' + c.msg; return; }
     if (S.peek) {
@@ -253,7 +324,7 @@
       box.textContent = '= ' + NS.formatPrecise(c.value, 12);
     } else {
       box.className = 'validity ok';
-      box.textContent = '✓ 表达式合法（数值已隐藏，用右侧验算区偷偷看）';
+      box.textContent = '✓ 表达式合法';
     }
   }
 
@@ -263,44 +334,54 @@
     return Math.min(4, 1 + Math.floor(S.streak / 2));
   }
 
-  function stopTimer() {
-    if (S.timer) { clearInterval(S.timer); S.timer = null; }
+  function classicHeader(){
+    const cur=S.cur,t=cur.target;
+    banner('原式还原　/　'+t.tierName+' · '+t.label,t.shown,'四舍五入到 '+t.digits+' 位小数，试着还原它的原式',S.round,S.roundsPerGame,
+      (cur.elapsed??((now()-cur.t0)/1000)).toFixed(1)+' 秒',S.gameScore,S.streak);
+    $('#qCaption').textContent='用整数、运算符和常数拼出原式。小数请改写成分数。';
+    $('#qNote').title='允许与原值相差半个末位单位，精确还原有额外奖励。';
+    if(S.finished)banner('原式还原 · 结算',S.gameScore+' 分','解出 '+S.gameSolved+' / '+S.roundsPerGame+' 题',0,0,'已结束',S.gameScore,S.streak);
+    $('#submitBtn').innerHTML=(S.finished?'再来一局':cur.done?'下一题':'提交答案')+' <svg class="ic" aria-hidden="true"><use href="#ic-arrow"/></svg>';
+    $('#answerInput').disabled=cur.done;
+    $('#quickHint').lastChild.textContent=!cur.hints.includes(1)?'提示 −20':!cur.hints.includes(2)?'提示 −45':'查看提示';
+    $('#pad').inert=cur.done;
+    $('#pad').hidden=cur.done;
+    for(const b of $$('#quickHint,#revealBtn'))b.disabled=cur.done;
+    if(cur.done)updateValidity();
   }
-  function startTimer() {
-    stopTimer();
-    var t0 = S.cur.t0;
-    S.timer = setInterval(function () {
-      if (!S.cur) return;
-      var sec = (performance.now() - t0) / 1000;
-      $('#qTimer').textContent = sec.toFixed(1) + ' 秒';
-    }, 100);
+
+  function tick(){
+    if(!running)return;
+    if(S.mode==='classic' && S.cur){
+      if(!S.cur.done)$('#qTimer').textContent=((now()-S.cur.t0)/1000).toFixed(1)+' 秒';
+      else if(!S.finished && S.cur.advanceAt && profile.advance){
+        const left=S.cur.advanceAt-now();
+        const n=$('#nextCount');
+        if(n)n.textContent=Math.max(0,Math.ceil(left/1000))+' 秒后自动继续';
+        if(left<=0)nextRound();
+      }
+    }else if(S.mode==='compare'||S.mode==='estimate')window.MiniGames.tick();
+    else window.Arcade.tick();
   }
 
   function startGame() {
-    S.round = 0; S.gameScore = 0; S.streak = 0; S.gameSolved = 0; S.gameTime = 0;
+    S.finished=false; S.round = 0; S.gameScore = 0; S.streak = 0; S.gameSolved = 0; S.gameTime = 0;
     S.cur = null;
     refreshHud();
     newRound();
   }
 
   function newRound() {
-    clearTimeout(S.nextTimer);
-    clearInterval(S.nextCountdown);
-    stopTimer();
     if (S.round >= S.roundsPerGame) { showSummary(); return; }
     S.round++;
-    profile.rounds++;
     var tier = currentTier();
-    var t = NS.makeTarget(tier, { avoid: S.cur && S.cur.target ? S.cur.target.shown : null });
+    var t = !profile.rounds && !S.cur && tier===1
+      ? {display:'π/2',value:Math.PI/2,shown:'1.5708',tier:1,tierName:'简单',label:'常数与分数',digits:4}
+      : NS.makeTarget(tier, {avoid:S.cur?.target.shown});
     S.cur = {
-      target: t, t0: performance.now(), hints: [], wrongs: 0,
+      target: t, t0: now(), hints: [], wrongs: 0,
       revealed: false, done: false, calcUses: 0
     };
-    $('#qTier').textContent = t.tierName + ' · ' + t.label;
-    $('#qProgress').textContent = '第 ' + S.round + ' / ' + S.roundsPerGame + ' 题';
-    $('#qCaption').textContent = '这个数由有理数、无理数、超越数组合而成，已被四舍五入到 ' + t.digits + ' 位小数。请还原它未截断的原式。';
-    $('#qTarget').textContent = t.shown;
-    $('#qNote').textContent = '判定规则：你算出的值四舍五入到 ' + t.digits + ' 位小数后，必须等于上面的数（允许误差 ' + tolText(t.digits) + '）。';
     $('#answerInput').value = '';
     $('#feedback').innerHTML = '';
     $('#hintList').innerHTML = '<span class="muted">还没有使用提示。</span>';
@@ -311,8 +392,8 @@
       b.classList.toggle('active', S.autoTier ? v === 0 : v === S.tier);
     });
     updateValidity();
-    startTimer();
-    if (S.mode === 'classic') $('#answerInput').focus();
+    classicHeader();runCalc();
+    if(!matchMedia('(pointer:coarse)').matches && document.activeElement===$('#submitBtn'))$('#answerInput').focus({preventScroll:true});
   }
 
   function renderScoreLines(score) {
@@ -323,18 +404,19 @@
   }
 
   function submitAnswer() {
-    if (!S.cur) return;
+    if (!S.cur||!running) return;
+    if (S.finished) { startGame(); return; }
     if (S.cur.done) { nextRound(); return; }
     var raw = $('#answerInput').value;
     var c = checkAnswer(raw);
     if (!c.ok) { toast(c.msg, 'bad'); sfx.bad(); return; }
     var t = S.cur.target;
     var j = NS.judge(c.value, t.value, t.digits);
-    var seconds = (performance.now() - S.cur.t0) / 1000;
+    var seconds = (now() - S.cur.t0) / 1000;
 
     if (!j.matchRound) {
       S.cur.wrongs++;
-      sfx.bad();
+      S.streak=0;refreshHud();sfx.bad();
       var dd = NS.digitDiff(t.shown, c.value);
       var sameCount = 0;
       for (var i = 0; i < dd.length; i++) {
@@ -362,11 +444,10 @@
 
     // —— 答对 ——
     S.cur.done = true;
-    stopTimer();
     var perfect = j.exact;
     var canonical = exprKey(raw) === exprKey(t.display);
     var score = NS.scoreRound({
-      tier: t.tier, seconds: seconds, hints: S.cur.hints,
+      tier: t.tier, seconds: seconds, hintsUsed: S.cur.hints,
       wrongs: S.cur.wrongs, perfect: perfect, canonical: canonical,
       streak: S.streak, revealed: S.cur.revealed
     });
@@ -376,12 +457,7 @@
     S.totalScore += score.total;
     S.gameSolved++;
     S.gameTime += seconds;
-    profile.solved++;
-    profile.totalTime += seconds;
-    profile.bestRound = Math.max(profile.bestRound, score.total);
-    saveProfile();
-    refreshHud();
-    sfx.good();
+    S.cur.elapsed=seconds;classicHeader();sfx.good(S.streak);burst();
 
     pushLog({
       mode: 'classic', tier: t.tier, tierName: t.tierName, target: t.display,
@@ -410,26 +486,18 @@
     $('#feedback').innerHTML = html2;
     bindFeedbackActions();
 
-    var left = 5;
-    S.nextCountdown = setInterval(function () {
-      left--;
-      var n = $('#nextCount');
-      if (n) n.textContent = left + ' 秒后自动继续';
-      if (left <= 0) clearInterval(S.nextCountdown);
-    }, 1000);
-    S.nextTimer = setTimeout(function () { nextRound(); }, 5200);
+    if(profile.advance)S.cur.advanceAt=now()+5200;
+    else $('#nextCount').remove();
   }
 
   function revealAnswer() {
     if (!S.cur || S.cur.done) return;
     S.cur.revealed = true;
     S.cur.done = true;
-    stopTimer();
     var t = S.cur.target;
     var r = NS.tryEvaluate(t.display);
-    var seconds = (performance.now() - S.cur.t0) / 1000;
-    profile.totalTime += seconds;
-    S.streak = 0;
+    var seconds = (now() - S.cur.t0) / 1000;
+    S.cur.elapsed=seconds;S.streak = 0;classicHeader();sfx.hint();
     refreshHud();
     pushLog({
       mode: 'classic', tier: t.tier, tierName: t.tierName, target: t.display,
@@ -452,7 +520,7 @@
     $$('#feedback [data-act]').forEach(function (b) {
       b.onclick = function () {
         var a = b.dataset.act;
-        if (a === 'next') { clearTimeout(S.nextTimer); clearInterval(S.nextCountdown); nextRound(); }
+        if (a === 'next') { nextRound(); }
         else if (a === 'toCalc') { switchTab('calc'); $('#calcInput').value = $('#answerInput').value; runCalc(); }
         else if (a === 'hint1') { switchTab('hint'); useHint(1); }
       };
@@ -460,8 +528,8 @@
   }
 
   function showSummary() {
-    clearTimeout(S.nextTimer);
-    stopTimer();
+    if(S.finished)return;S.finished=true;classicHeader();
+    if(S.gameSolved){sfx.win();burst()}else sfx.hint();
     var acc = profile.rounds ? Math.round(profile.solved / profile.rounds * 100) : 0;
     var avg = S.gameSolved ? S.gameTime / S.gameSolved : 0;
     $('#feedback').innerHTML = '<div class="fb">' +
@@ -477,14 +545,12 @@
     $$('#feedback [data-act]').forEach(function (b) {
       b.onclick = function () {
         if (b.dataset.act === 'again') startGame();
-        else submitRank(S.gameScore, '经典模式', '10 题 · 解出 ' + S.gameSolved + ' 题 · 平均 ' + timeText(avg));
+        else if(!b.disabled){b.disabled=!!S.gameScore;submitRank(S.gameScore, '经典模式', '10 题 · 解出 ' + S.gameSolved + ' 题 · 平均 ' + timeText(avg));}
       };
     });
   }
 
   function nextRound() {
-    clearTimeout(S.nextTimer);
-    clearInterval(S.nextCountdown);
     if (S.round >= S.roundsPerGame) { showSummary(); return; }
     newRound();
   }
@@ -496,7 +562,7 @@
     var item = el('div', 'hint-item');
     item.innerHTML = '<h6>提示 ' + level + '</h6><div>' + esc(text) + '</div>';
     box.appendChild(item);
-    box.scrollTop = box.scrollHeight;
+    box.scrollTop = box.scrollHeight; if(level<3){const info=el('div','inline-clue',text);$('#feedback').prepend(info);}
   }
 
   function useHint(level) {
@@ -507,8 +573,9 @@
     S.cur.hints.push(level);
     if (level === 1) pushHint(1, NS.structureHint(t.display));
     else if (level === 2) pushHint(2, NS.typeHint(t.display));
-    else { pushHint(3, '原式：' + t.display); revealAnswer(); }
-    sfx.click();
+    else { revealAnswer();return; }
+    classicHeader();
+    sfx.hint();
   }
 
   /* ---------------- 侧栏：验算 ---------------- */
@@ -532,12 +599,12 @@
       return;
     }
     var html = '<div class="calc-value">' + esc(NS.formatPrecise(r.value)) + '</div>';
-    if (S.cur && S.cur.target) {
+    if (S.mode==='classic' && S.cur && S.cur.target) {
       var t = S.cur.target;
       var j = NS.judge(r.value, t.value, t.digits);
       var verdict, cls;
       if (j.exact) { verdict = '完全精确，就是它！'; cls = 'verdict-ok'; }
-      else if (j.matchRound) { verdict = '可以四舍五入成目标数 —— 判定通过！'; cls = 'verdict-ok'; }
+      else if (j.matchRound) { verdict = '误差在允许范围内，判定通过'; cls = 'verdict-ok'; }
       else if (j.rel < 1e-3) { verdict = '非常接近，但还差一点点'; cls = 'verdict-near'; }
       else { verdict = '离目标还远'; cls = 'verdict-bad'; }
       html += '<div class="calc-line"><span>目标显示值</span><span class="v">' + esc(t.shown) + '</span></div>' +
@@ -580,7 +647,7 @@
     var box = $('#constTable');
     box.innerHTML = '';
     NS.CONSTANTS.forEach(function (c) {
-      var row = el('div', 'const-row');
+      var row = el('button', 'const-row');
       row.title = (c.note || '') + '  （点一下填入验算区）';
       row.innerHTML = '<span class="sym">' + esc(c.sym) + '</span>' +
         '<span class="cn">' + esc(c.cn) + ' <span class="cat">' + esc(c.cat) + '</span></span>' +
@@ -596,6 +663,20 @@
 
   /* ---------------- 侧栏：记录 / 排行 ---------------- */
   function pushLog(entry) {
+    if (entry.mode!=='classic') {
+      S.totalScore+=entry.score||0;
+      S.bestStreak=Math.max(S.bestStreak,entry.streak||0);
+    }
+    profile.rounds++;
+    if(profile.day!==dayKey()){profile.day=dayKey();profile.today=0}
+    if(entry.ok){
+      profile.today++;profile.solved++;profile.totalTime+=entry.seconds||0;
+      profile.modes[entry.mode]=true;
+    }
+    profile.bestRound=Math.max(profile.bestRound,entry.score||0);
+    if(entry.mode==='classic' && (!entry.ok||entry.wrongs))remember({kind:'classic',expr:entry.shown,answer:entry.target});
+    if(!entry.ok && entry.question)remember(entry.question);
+    saveProfile();refreshHud();checkAwards();
     entry.ts = Date.now();
     entry.name = S.player;
     logs.unshift(entry);
@@ -623,17 +704,17 @@
 
     $('#logCount').textContent = logs.length ? '（最近 ' + logs.length + ' 条）' : '';
     var list = $('#logList');
-    if (!logs.length) { list.innerHTML = '<span class="muted">还没有记录，去答一题吧。</span>'; return; }
+    if (!logs.length) { list.innerHTML = '<span class="muted">完成一次训练后，记录会出现在这里。</span>'; return; }
     list.innerHTML = logs.slice(0, 60).map(function (e) {
       var okCls = e.ok ? 'ok' : 'no';
       var title = e.ok ? '✓ 答对' : (e.revealed ? '✗ 看了答案' : '✗ 未解出');
       return '<div class="log-item ' + okCls + '">' +
-        '<div class="top"><span class="expr">' + esc(e.shown || '') + '</span><span>' + title + (e.score ? ' +' + e.score : '') + '</span></div>' +
+        '<div class="top"><span class="expr">' + esc(e.shown || '') + '</span><span>' + title + (e.score ? ' +' + Number(e.score) : '') + '</span></div>' +
         '<div class="expr">' + esc(e.target || '') + '</div>' +
         '<div class="meta">' + esc(e.tierName || '') + ' · 你的答案 ' + esc(e.userExpr || '—') +
-        ' · ' + (e.seconds ? e.seconds.toFixed(1) + 's' : '—') +
-        (e.wrongs ? ' · 错 ' + e.wrongs + ' 次' : '') +
-        (e.hints && e.hints.length ? ' · 提示 ' + e.hints.length + ' 次' : '') +
+        ' · ' + (e.seconds ? Number(e.seconds).toFixed(1) + 's' : '—') +
+        (e.wrongs ? ' · 错 ' + Number(e.wrongs) + ' 次' : '') +
+        (e.hints && e.hints.length ? ' · 提示 ' + Number(e.hints.length) + ' 次' : '') +
         ' · ' + dateText(e.ts) + '</div></div>';
     }).join('');
   }
@@ -657,7 +738,7 @@
       var medal = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : ('#' + (i + 1));
       return '<div class="rank-item' + (r.name === S.player ? ' me' : '') + '">' +
         '<div class="top"><span class="' + (i === 0 ? 'no1' : '') + '">' + medal + ' ' + esc(r.name) + '</span>' +
-        '<span class="score">' + r.score + '</span></div>' +
+        '<span class="score">' + Number(r.score) + '</span></div>' +
         '<div class="meta">' + esc(r.mode) + ' · ' + esc(r.detail || '') + ' · ' + dateText(r.ts) + '</div></div>';
     }).join('');
   }
@@ -665,25 +746,121 @@
   /* ---------------- 侧栏 Tab ---------------- */
   function switchTab(name) {
     $$('#sideTabs button').forEach(function (b) { b.classList.toggle('active', b.dataset.tab === name); });
+    if(innerWidth<=940 && name!=='calc' && (name==='rank'||name==='log'))$('.sidebar').scrollIntoView({block:'nearest'});
     $$('.tabpane').forEach(function (p) { p.classList.toggle('active', p.id === 'tab-' + name); });
   }
 
   /* ---------------- 模式切换 ---------------- */
-  function setMode(mode) {
-    S.mode = mode;
-    $$('#modeNav .mode-btn').forEach(function (b) { b.classList.toggle('active', b.dataset.mode === mode); });
-    $$('.panel').forEach(function (p) { p.classList.toggle('active', p.id === 'panel-' + mode); });
-    if (window.MiniGames) window.MiniGames.onModeChange(mode, S);
-    if (mode === 'classic') {
-      if (!S.cur) startGame();
-      else $('#answerInput').focus();
-    }
+  function setMode(mode, action) {
+    if(manualPause)pause(false);
+    if(action==='daily'||action==='review')mode=action;
+    syncClock(mode);
+    $('#dailyBtn').setAttribute('aria-pressed',String(mode==='daily'));
+    $('#mistakeBtn').setAttribute('aria-pressed',String(mode==='review'));
+    document.body.dataset.mode=mode;
+    $$('#modeNav .mode-btn').forEach(b=>{
+      b.classList.toggle('active',b.dataset.mode===mode);
+      b.setAttribute('aria-pressed',String(b.dataset.mode===mode));
+    });
+    const basic=['classic','compare','estimate'].includes(mode);
+    $$('.panel').forEach(p=>p.classList.toggle('active',p.id==='panel-'+(basic?mode:'arcade')));
+    $('#qNote').removeAttribute('title');
+    if(mode==='classic'){
+      if(!S.cur)startGame();
+      else classicHeader();
+    }else if(basic) window.MiniGames.enter(mode);
+    else window.Arcade.enter(mode,action);
+    if(mode!=='classic'&& $('#tab-hint').classList.contains('active'))switchTab('calc');
+    $('#sideTabs [data-tab="hint"]').disabled=mode!=='classic';
+    runCalc();
+    if(action)showQuestion();
   }
-
-  /* ---------------- 主题 / 音效 ---------------- */
-  function applyTheme() {
-    document.body.dataset.theme = S.theme;
-    $('#themeBtn').textContent = S.theme === 'dark' ? '◐' : '☀';
+  function applyTheme(){
+    document.body.dataset.theme=S.theme;
+    $('#themeBtn').setAttribute('aria-pressed',String(S.theme==='dark'));
+  }
+  function settings(){
+    for(const k of ['fxVolume','musicVolume']){
+      const input=$('#'+k);
+      input.value=profile[k];input.nextElementSibling.value=input.value+'%';
+    }
+    $('#advance').checked=profile.advance;
+    $('#lowMotion').checked=!!profile.lowMotion;
+    $('#muteAll').textContent=S.sound?'全部静音':'开启声音';
+  }
+  function toggleSound(){
+    S.sound=!S.sound;saveProfile();audio.configure(profile);refreshHud();settings();
+    if(S.sound){audio.unlock();sfx.good()}
+  }
+  function awards(){
+    return [
+        ['第一步','答对第一题',profile.solved>0],['小步快跑','单局连续答对 5 题',profile.bestStreak>=5],
+        ['多面手','在 5 种训练中得分',Object.keys(profile.modes).length>=5],['登山家','通过 6 道山径关卡',profile.stars.filter(Boolean).length>=6],
+        ['再来一次','重练并解决一道错题',profile.recovered>0],['每日一练','完成一次每日挑战',!!profile.daily],
+        ['满天星','山径闯关收集 36 颗星',profile.stars.reduce((a,b)=>a+b,0)>=36],['万分俱乐部','累计总分达到 10000',S.totalScore>=10000]
+      ];
+  }
+  let previousAwards;
+  function checkAwards(reset=false){
+    const current=awards().filter(a=>a[2]).map(a=>a[0]);
+    const unlocked=reset?[]:current.filter(name=>!previousAwards.has(name));
+    previousAwards=new Set(current);
+    $('#awardsBtn').title='成就手册 · '+current.length+' / 8';
+    if(unlocked.length)toast('★　解锁成就　'+unlocked.join(' · '),'earned');
+  }
+  function showQuestion(){
+    if(matchMedia('(max-width:1000px)').matches && $('.vista').getBoundingClientRect().top<0)
+      $('.vista').scrollIntoView({block:'start'});
+  }
+  function bindCamp(){
+    checkAwards(true);
+    for(const d of $$('dialog.sheet')){
+      d.querySelector('[data-close]').onclick=()=>d.close();
+      d.addEventListener('close',()=>syncClock());
+    }
+    const open=d=>{d.showModal();syncClock()};
+    $('#settingsBtn').onclick=()=>{settings();open($('#settings'))};
+    $('#awardsBtn').onclick=()=>{
+      const achievements=awards();
+      $('#awardsBody').innerHTML=achievements.map(([title,note,ok])=>'<div class="award '+(ok?'earned':'')+'"><b>'+(ok?'★ ':'☆ ')+title+'</b><span>'+note+'</span></div>').join('');
+      open($('#awards'));
+    };
+    $('#pauseBtn').onclick=()=>pause(true);$('#resumeBtn').onclick=()=>pause(false);
+    $('#dailyBtn').onclick=()=>setMode('trail','daily');
+    $('#journeyBtn').onclick=()=>setMode('trail','map');
+    $('#mistakeBtn').onclick=()=>setMode('trail','review');
+    $('#quickHint').onclick=()=>{
+      switchTab('hint');
+      const next=[1,2].find(i=>!S.cur.hints.includes(i));
+      if(next)useHint(next);
+      else $('.sidebar').scrollIntoView({block:'nearest'});
+    };
+    $('#muteAll').onclick=toggleSound;
+    $('#testSound').onclick=()=>{if(!S.sound)toggleSound();else sfx.win()};
+    for(const k of ['fxVolume','musicVolume']){
+      $('#'+k).oninput=function(){
+        profile[k]=+this.value;
+        if(profile[k]>0)S.sound=true;
+        saveProfile();audio.configure(profile);audio.unlock();settings();refreshHud();
+      };
+    }
+    $('#advance').onchange=function(){
+      profile.advance=this.checked;
+      if(!this.checked && S.cur){S.cur.advanceAt=0;$('#nextCount')?.remove()}
+      saveProfile();
+    };
+    $('#lowMotion').onchange=function(){profile.lowMotion=this.checked;normalize();saveProfile()};
+    document.addEventListener('visibilitychange',()=>{syncClock();updatePassport()});
+    document.addEventListener('keydown',e=>{
+      if($('dialog[open]')||e.isComposing||e.altKey||e.ctrlKey||e.metaKey)return;
+      if(e.key==='Escape' && manualPause){pause(false);return}
+      if(e.target.matches('input,textarea,select'))return;
+      if(e.key.toLowerCase()==='p'){e.preventDefault();pause(!manualPause)}
+    });
+    new MutationObserver(()=>syncClock()).observe(document.body,{attributes:true,subtree:true,attributeFilter:['open']});
+    const glossary=$('.course-glossary-launch');
+    if(glossary)$('#glossaryMount').append(glossary);
+    setInterval(tick,80);
   }
 
   /* ---------------- 导入导出 ---------------- */
@@ -704,14 +881,23 @@
     reader.onload = function () {
       try {
         var d = JSON.parse(String(reader.result));
-        if (d.profile) { profile = Object.assign(profile, d.profile); }
-        if (Array.isArray(d.logs)) logs = d.logs.concat(logs).slice(0, 200);
-        if (Array.isArray(d.rank)) { rank = rank.concat(d.rank); rank.sort(function (a, b) { return b.score - a.score; }); rank = rank.slice(0, 50); }
-        S.totalScore = profile.totalScore || S.totalScore;
-        S.player = profile.player || S.player;
-        $('#playerName').value = S.player;
-        saveJSON(KEY.profile, profile); saveJSON(KEY.log, logs); saveJSON(KEY.rank, rank);
-        renderLog(); renderRank(); refreshHud();
+        if(!d.profile || typeof d.profile!=='object' || !Array.isArray(d.logs)||!Array.isArray(d.rank))throw Error('bad save');
+        const imported=d.profile;
+        for(const k of ['totalScore','rounds','solved','totalTime','bestRound','bestStreak']){
+          if(!Number.isFinite(imported[k])||imported[k]<0)throw Error('bad number');
+        }
+        if(typeof imported.player!=='string'||!['light','dark'].includes(imported.theme)||!NS.TIER_CN[imported.tier])throw Error('profile');
+        if(!d.logs.concat(d.rank).every(e=>e && typeof e==='object' && Number.isFinite(e.score)))throw Error('records');
+        if(imported.mistakes && (!Array.isArray(imported.mistakes)||!imported.mistakes.every(validQuestion)))throw Error('questions');
+        if(!confirm('导入将替换本机的进度、记录和排行榜。确定继续？'))return;
+        profile={...imported};
+        logs=d.logs.slice(0,200); rank=d.rank.slice(0,50);
+        hydrateMistakes();normalize();
+        Object.assign(S,{player:profile.player,theme:profile.theme,sound:!!profile.sound,peek:!!profile.peek,
+          autoTier:!!profile.autoTier,tier:profile.tier,bestStreak:profile.bestStreak,totalScore:profile.totalScore});
+        $('#playerName').value=S.player;$('#peekChk').checked=S.peek;
+        applyTheme();saveProfile();saveJSON(KEY.log,logs);saveJSON(KEY.rank,rank);
+        renderLog();renderRank();resetGames();
         toast('存档已导入', 'ok');
       } catch (e) { toast('导入失败：文件格式不对', 'bad'); }
     };
@@ -719,7 +905,11 @@
   }
 
   /* ---------------- 初始化 ---------------- */
+  function resetGames(){
+    checkAwards(true);S.cur=null;window.MiniGames.reset();window.Arcade.reset();setMode('classic');
+  }
   function init() {
+    bindCamp();
     applyTheme();
     $('#playerName').value = S.player;
     $('#peekChk').checked = S.peek;
@@ -734,13 +924,14 @@
     // 顶栏
     $('#playerName').oninput = function () { S.player = this.value.trim() || '无名数感师'; saveProfile(); renderRank(); };
     $('#themeBtn').onclick = function () { S.theme = S.theme === 'dark' ? 'light' : 'dark'; applyTheme(); saveProfile(); sfx.click(); };
-    $('#soundBtn').onclick = function () { S.sound = !S.sound; refreshHud(); saveProfile(); sfx.click(); };
+    $('#soundBtn').onclick=toggleSound;
     $$('#modeNav .mode-btn').forEach(function (b) { b.onclick = function () { setMode(b.dataset.mode); sfx.click(); }; });
 
     // 难度
     $$('#tierSeg button').forEach(function (b) {
       b.onclick = function () {
         var v = +b.dataset.tier;
+        if(b.classList.contains('active'))return;
         if (v === 0) { S.autoTier = true; toast('自适应：连击越多，难度越高'); }
         else { S.autoTier = false; S.tier = v; toast('难度固定为「' + NS.TIER_CN[v] + '」（' + NS.DIGITS[v] + ' 位小数）'); }
         saveProfile();
@@ -749,8 +940,8 @@
           x.classList.toggle('active', S.autoTier ? xv === 0 : xv === S.tier);
         });
         if (S.mode === 'classic') {
-          if (S.round >= S.roundsPerGame) startGame();       // 本局已结束，换难度直接开新局
-          else if (!S.cur || S.cur.done) newRound();
+          if(S.finished)startGame();
+          else {if(!S.cur.done)S.round--;newRound()}
         }
         sfx.click();
       };
@@ -758,10 +949,8 @@
 
     // 答题
     $('#submitBtn').onclick = submitAnswer;
-    $('#backspaceBtn').onclick = doBackspace;
-    $('#clearBtn').onclick = function () { $('#answerInput').value = ''; updateValidity(); $('#answerInput').focus(); };
     $('#revealBtn').onclick = function () { if (S.cur && !S.cur.done) revealAnswer(); };
-    $('#answerInput').addEventListener('input', updateValidity);
+    $('#answerInput').addEventListener('input',()=>{updateValidity();sfx.type()});
     $('#answerInput').addEventListener('keydown', function (e) {
       if (e.key === 'Enter') { e.preventDefault(); submitAnswer(); }
       if (e.key === 'Escape') { this.value = ''; updateValidity(); }
@@ -781,7 +970,7 @@
       if (!confirm('确定清空本机保存的所有成绩与记录？')) return;
       logs = []; rank = [];
       profile = { player: S.player, totalScore: 0, rounds: 0, solved: 0, bestRound: 0, bestStreak: 0, totalTime: 0, theme: S.theme, sound: S.sound, peek: S.peek, tier: S.tier, autoTier: S.autoTier };
-      S.totalScore = 0; S.bestStreak = 0;
+      S.totalScore = 0; S.bestStreak = 0;normalize();resetGames();
       saveJSON(KEY.profile, profile); saveJSON(KEY.log, logs); saveJSON(KEY.rank, rank);
       renderLog(); renderRank(); refreshHud();
       toast('数据已清空', 'ok');
@@ -793,13 +982,14 @@
 
     // 全局快捷键（输入框内的回车由各自的监听器处理，避免重复提交）
     document.addEventListener('keydown', function (e) {
-      if (S.mode !== 'classic') return;
+      if (S.mode !== 'classic'||!running||e.isComposing||e.repeat) return;
       var tag = (e.target.tagName || '').toLowerCase();
-      if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+      if (['input','textarea','select','button'].includes(tag)) return;
       if (e.key === 'Enter') { e.preventDefault(); submitAnswer(); }
+      else if(!S.cur.done && !e.ctrlKey&&!e.metaKey&&/^[0-9a-zA-Zπ√+*()./^!-]$/.test(e.key)){e.preventDefault();insertAnswer(e.key);sfx.type()}
     });
 
-    startGame();
+    setMode('classic');
   }
 
   // 供小游戏模块复用
@@ -808,7 +998,7 @@
     saveJSON: saveJSON, loadJSON: loadJSON, KEY: KEY,
     pushLog: pushLog, submitRank: submitRank, get profile() { return profile; },
     setProfile: function (p) { profile = p; }, refreshHud: refreshHud,
-    timeText: timeText, dateText: dateText, fmt: NS.formatPrecise
+    now,banner,saveProfile,setMode,checkAwards,showQuestion,remember,dayKey,burst,checkAnswer,get running(){return running},timeText: timeText, dateText: dateText, fmt: NS.formatPrecise
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

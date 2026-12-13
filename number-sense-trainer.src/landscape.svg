@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 274" preserveAspectRatio="none" class="landscape" aria-hidden="true">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#104e59"/><stop offset=".54" stop-color="#277c7c"/><stop offset="1" stop-color="#a4c8a1"/></linearGradient>
+ <linearGradient id="mist" x2="0" y2="1"><stop stop-color="#b9d7bc"/><stop offset="1" stop-color="#5eafa1"/></linearGradient>
+ <linearGradient id="water" x2="0" y2="1"><stop stop-color="#8abeb0"/><stop offset=".65" stop-color="#35908a"/><stop offset="1" stop-color="#1b706f"/></linearGradient>
+ <radialGradient id="afterglow"><stop stop-color="#ffc465" stop-opacity=".6"/><stop offset="1" stop-color="#ffd88a" stop-opacity="0"/></radialGradient>
+ <radialGradient id="shade"><stop stop-color="#0e454c" stop-opacity=".68"/><stop offset="1" stop-color="#104350" stop-opacity="0"/></radialGradient>
+ <path id="spruce" d="M0 0 -5 18 -2 16 -9 30 -5 28 -13 44 -7 40 -16 55 -8 52 -20 70 -2 66 -2 78 2 78 2 66 18 71 9 53 16 55 6 41 12 43 4 28 9 30 2 16 5 18Z"/>
+ <path id="bough" d="M0 0 -7 22 -3 20 -12 38 -6 35 -16 56 -7 52 -21 78 -1 72 1 83 3 72 23 79 9 52 17 56 6 35 12 38 3 20 7 22Z"/>
+ <path id="shine" d="m0-5 1.2 3.8L5 0 1.2 1.2 0 5 -1.2 1.2 -5 0 -1.2-1.2Z"/>
+ <g id="forest">
+   <use href="#spruce" transform="translate(0 22) scale(.42)"/><use href="#bough" transform="translate(12 8) scale(.65)"/>
+   <use href="#spruce" transform="translate(21 17) scale(.53)"/><use href="#bough" transform="translate(35 0) scale(.72)"/>
+   <use href="#spruce" transform="translate(50 13) scale(.64)"/><use href="#spruce" transform="translate(60 24) scale(.4)"/>
+ </g>
+</defs>
+<rect width="900" height="274" fill="url(#sky)"/>
+<ellipse cx="761" cy="144" rx="186" ry="155" fill="url(#afterglow)"/>
+<g fill="none" stroke="#fbf6cc" stroke-opacity=".16">
+<circle cx="758" cy="127" r="53"/><circle cx="758" cy="127" r="63"/><circle cx="758" cy="127" r="86" stroke-dasharray="1 5"/>
+<path d="M-38 137C116 11 163 56 274 119S523 170 663 92 S794 -7 940 36" stroke-dasharray="4 7"/>
+</g>
+<g fill="#fff3c2" class="glints">
+<use href="#shine" x="146" y="86"/><use href="#shine" x="293" y="51"/><use href="#shine" x="586" y="79"/><use href="#shine" x="686" y="42"/><use href="#shine" x="832" y="82"/>
+<circle cx="47" cy="77" r="1.5"/><circle cx="193" cy="55" r="1.3"/><circle cx="344" cy="71" r="1"/><circle cx="546" cy="41" r="1.5"/><circle cx="632" cy="21" r="1"/><circle cx="665" cy="93" r="1.6"/><circle cx="869" cy="62" r="1"/>
+</g>
+<circle cx="758" cy="127" r="41" fill="#ffce77"/>
+<path d="M720 143h76a41 41 0 0 1-76 0" fill="#ffb459"/>
+<g fill="#d5e7c5" opacity=".44">
+<path d="M0 113h103c-10-8-19-8-25-8-12-15-23-9-27-10C36 79 22 97 20 101L0 98Z"/>
+<path d="M643 122h101q-14-8-29-7c-7-11-22-14-33-1q-18-2-39 8M770 100h130V78q-22-2-38 11-18-11-38 5-29-2-54 6"/>
+</g>
+<path d="M0 155 91 118 142 146 215 94 281 155 302 142 383 201 575 198 669 143 698 152 799 105 841 124 900 95V234H0Z" fill="url(#mist)"/>
+<path d="m215 94-38 39 22-9-6 19 26-23 12 10-2-13 19 9ZM800 105l-43 22 18-4-11 15 27-14 10-10 11 10-2-8 24 6Z" fill="#d8e7ce"/>
+<path d="M0 161 88 104 142 165 163 152 215 94 207 132 234 145 229 166 290 190 336 207 472 224H0M900 99l-43 19-22 35-24-21-12-27-9 38-57 18-22 35-64 21H900" fill="#4f9f92"/>
+<path d="m88 104-33 36 25-14-5 20 15-26 12 14Z" fill="#ffe4ae"/>
+<path d="M0 120Q68 137 98 159T211 194L296 216H0M900 122l-85 49-49 5-40 22-89 16H900" fill="#267774"/>
+<rect y="209" width="900" height="65" fill="url(#water)"/>
+<path d="M383 216h272m-183 7h54m-105 7h135m26 0h81m-35 7h56M330 250h119m48-8h74m-103 16h72" stroke="#c4e6ca" stroke-width="1" opacity=".42"/>
+<path d="M0 187 90 163 179 196 259 201 385 211H0M900 160 837 166 766 195 605 211H900" fill="#21675f"/>
+<g fill="#196159"><use href="#forest" transform="translate(40 132) scale(.8)"/><use href="#forest" transform="translate(93 150) scale(.62)"/><use href="#forest" transform="translate(140 167) scale(.59)"/><use href="#forest" transform="translate(736 157) scale(.77)"/><use href="#forest" transform="translate(769 143) scale(.92)"/><use href="#forest" transform="translate(815 107) scale(1.32)"/></g>
+<path fill="#114e4b" d="M0 146C116 176 155 213 292 226L366 231 0 237ZM900 135Q852 188 768 205L617 221H900Z"/>
+<ellipse cx="449" cy="136" rx="339" ry="152" fill="url(#shade)"/>
+<g fill="#0c4341"><use href="#spruce" transform="translate(5 67) scale(2.1)"/><use href="#spruce" transform="translate(64 116) scale(1.52)"/><use href="#bough" transform="translate(108 152) scale(.9)"/><use href="#spruce" transform="translate(876 71) scale(2.26)"/><use href="#bough" transform="translate(833 151) scale(1.2)"/></g>
+<path d="M0 215Q48 188 117 217T257 234L406 274H0ZM900 195Q842 189 783 217T635 246L552 274H900Z" fill="#0a3938"/>
+<path d="M0 212q54-23 143 11t123 18l-45-7-65-14-28-6Q50 172 0 201ZM900 191q-65-9-140 31l-67 15 58-6q70-33 149-28" fill="#54886b"/>
+<!-- 营地 -->
+<g transform="translate(109 153)">
+<path fill="#ffaf41" d="m0 68 44-58 63 15 34 48-58 3Z"/>
+<path fill="#e47833" d="m44 10 37 66 60-3-34-48Z"/>
+<path fill="#fff1a7" d="m44 10 1 57-45 1Z"/>
+<path fill="#693b2e" d="M23 68 44 22 65 71Z"/><path fill="#ffc663" d="M40 57h9v10h-9Z"/>
+<path d="m-12 72 62-70m-12 0 47 76m19-57 43 54" stroke="#163e3c" fill="none" stroke-width="2.4"/>
+<path d="M103 27V-15" stroke="#193d3a" stroke-width="2"/><path fill="#ff7540" d="M104-15q13 0 27 8l-27 8Z"/>
+<path d="m77 61 41-3" stroke="#ffa946" stroke-width="2"/>
+</g>
+<g transform="translate(743 149)">
+<path fill="#d4955a" d="m-3 72 8-63 5-6 3 8-8 60Z"/>
+<path fill="#efa550" d="m-24 18 56 3 12 10-12 9-58-4Z"/><path fill="#985533" d="m-26 36 58 4 12-9-12 12-58-4Z"/>
+<path fill="#ffe49e" d="m-31 43 50 3-2 17-51-4-11-10Z"/>
+<path d="m-9 28 27 1-4-5m4 5-5 4M6 53l-24-2 4-4m-4 4 4 4" fill="none" stroke="#814939" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M253 101q10-2 13 6 1-10 11-11m-94-16q6-1 9 4 1-6 7-7m410 68q7-3 13 4 1-8 9-10" fill="none" stroke="#113f47" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M0 231Q45 221 78 246t97 8l71 20H0M900 224Q835 212 801 246l-119 28h218" fill="#072f32"/>
+<g fill="#ffbf57"><use href="#shine" x="96" y="235"/><use href="#shine" x="268" y="218"/><use href="#shine" x="815" y="215"/><circle cx="285" cy="248" r="2"/><circle cx="655" cy="248" r="2"/><circle cx="165" cy="249" r="2.3"/></g>
+</svg>

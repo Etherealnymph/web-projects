@@ -1,549 +1,517 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#115d55">
 <title>数感训练场 · Number Sense Lab</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%2312695c'/%3E%3Cpath d='M4 30L16 10 23 22 28 15 37 30Z' fill='white'/%3E%3C/svg%3E">
 <style>
-/* ===== 数感训练场 · 样式 ===== */
-:root {
-  --bg: #0b1020;
-  --bg-soft: #121a33;
-  --card: rgba(21, 30, 56, 0.86);
-  --card-2: rgba(30, 41, 74, 0.72);
-  --line: rgba(122, 152, 220, 0.22);
-  --line-strong: rgba(140, 175, 255, 0.42);
-  --text: #e8eeff;
-  --muted: #8fa0c8;
-  --accent: #5ce1e6;
-  --accent-2: #8b7bff;
-  --ok: #4ade80;
-  --bad: #ff7a8a;
-  --warn: #ffc861;
-  --shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
-  --radius: 16px;
-  --mono: "JetBrains Mono", "Cascadia Mono", Consolas, "SFMono-Regular", Menlo, monospace;
+*{box-sizing:border-box}
+:root{--mono:"Cascadia Mono","SFMono-Regular",Consolas,monospace;--round:21px}
+body{--bg:#f2f5ef;--card:#fffefa;--paper:#f5f7f2;--key:#fff;--text:#1b3734;--muted:#607670;--accent:#106c58;--tint:#e2f2e7;--warm:#ae511c;--peach:#fff1dc;--line:#dfe7de;--line-strong:#c3d5cd;--ok:#107755;--bad:#c8442a;--warn:#a76512;--shadow:0 5px 17px #27473608,0 1px 2px #25483905;--keyshadow:#d7e0da;margin:0;min-height:100vh;background:var(--bg);font:14px/1.55 "Segoe UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:var(--text)}
+body[data-theme=dark]{color-scheme:dark;--bg:#0e1d20;--card:#162b2c;--key:#21393a;--paper:#1d3335;--text:#f1f6ea;--muted:#adc4bb;--accent:#79e5bd;--line:#304544;--line-strong:#436260;--tint:#204538;--warm:#ffc079;--peach:#443425;--ok:#7ae3ad;--bad:#ff9e82;--warn:#ffc671;--keyshadow:#102123}
+h1,h2,h3,h4,h5,h6,p{margin:0}
+button,input,select{font:inherit;color:inherit;min-width:0}
+button{cursor:pointer;padding:0;background:none;border:0;touch-action:manipulation;transition:background .17s,box-shadow .17s,transform .13s,color .15s}
+button:disabled{cursor:default;opacity:.56}
+button:not(:disabled):active{transform:translateY(2px)}
+:focus-visible{outline:3px solid #f4a53e;outline-offset:3px}
+input[type=checkbox],input[type=range]{accent-color:var(--accent)}
+input:not([type=checkbox],[type=range]){border:1px solid var(--line-strong);background:var(--key);border-radius:11px;padding:12px 14px}
+input:not([type=checkbox],[type=range]):focus{outline:none;box-shadow:0 0 0 3px var(--tint);border-color:var(--accent)}
+::placeholder{color:var(--muted);font-weight:400;opacity:.9}
+[hidden],.panel,.tabpane,body[data-theme=light] .sun,body[data-theme=dark] .moon,#soundBtn.off .sound,#soundBtn:not(.off) .mute{display:none!important}
+.panel.active,.tabpane.active{display:block!important;animation:fade .22s ease-out}
+@keyframes fade{from{opacity:.56;transform:translateY(3px)}}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}
+.spacer{flex:1}
+.muted,.caption,.mode-note,small{color:var(--muted);font-size:13px}
+.wrap{width:min(1250px,94%);margin:auto}
+.topbar{background:var(--card);border-bottom:1px solid var(--line)}
+.top-inner,.brand,.tools,.hud,.hud>div,.modes,.modes button,.quest-head,.quest-actions,.seg,.answer-row,.answer-tools,.plain,.btn,.icon-btn,#pauseBtn,.player,.profile label,.shortcuts,.shortcuts button,.tabs,.xp-text,.sheet-head,.sheet label,.setting-actions,.game-row,.fb-actions,.mode-note,footer{display:flex;align-items:center}
+.top-inner{min-height:83px;gap:clamp(16px,3.2vw,55px)}
+.brand{gap:12px;white-space:nowrap}
+.brand h1{font-size:23px;font-weight:800;letter-spacing:.06em;line-height:1.25}
+.brand small{font:bold 10px/1.2 "Segoe UI",sans-serif;letter-spacing:.18em;color:var(--accent)}
+.hud{margin-left:auto;gap:30px}
+.hud>div{gap:8px;color:var(--muted);font-size:13px}
+.hud b{font:700 20px var(--mono);color:var(--text)}
+.star,.trophy{color:#dc9228;fill:#ffda72}.fire{color:#dc612c;fill:#ffaf51}
+.tools{gap:10px;padding-left:24px;border-left:1px solid var(--line)}
+.icon-btn{justify-content:center;width:40px;height:40px;border-radius:12px;color:var(--text);border:1px solid var(--line);background:var(--card)}
+.icon-btn:hover,.chip:hover,.plain:hover,.tabs button:hover,.mode-btn:hover,.shortcuts button:hover,.btn:hover{background:var(--tint);color:var(--accent)}
+.modes{gap:clamp(4px,.7vw,12px);margin:23px 0 20px;justify-content:space-between}
+.modes button{font-weight:650;font-size:15px;justify-content:center;gap:8px;border-radius:12px;min-height:45px;padding:0 clamp(9px,1.25vw,23px);white-space:nowrap}
+.mode-btn{color:var(--muted)}
+.mode-btn.active,.primary.btn{background:#126b56;color:white;box-shadow:0 3px 0 #084d40}
+.primary.btn:hover,.mode-btn.active:hover{background:#0e8167;color:white}
+#dailyBtn{background:var(--peach);color:var(--warm);border:1px solid #dc963b55;margin-left:auto}
+#dailyBtn:hover{box-shadow:inset 0 0 0 1px #f2b365}
+#dailyBtn.checked::after{content:'✓'}
+#dailyBtn[aria-pressed=true]{box-shadow:inset 0 0 0 2px currentColor}
+#mistakeBtn[aria-pressed=true]{background:var(--tint);color:var(--accent)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 348px;align-items:start;gap:22px}
+.card{background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:var(--round);min-width:0}
+.stage{overflow:hidden;position:relative}
+.vista{color:#fff;position:relative;overflow:hidden;isolation:isolate;background:#154a4e}
+.landscape{position:absolute;z-index:-1;inset:0;height:100%;width:100%}
+[data-theme=dark] .landscape{filter:saturate(.9) brightness(.81)}
+.glints{animation:glow 3s ease-in-out infinite alternate}
+@keyframes glow{to{opacity:.48}}
+.horizon{min-height:clamp(223px,18vw,260px);padding:18px 26px 30px;display:flex;flex-direction:column}
+.quest-head{gap:10px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.quest-head .flag{color:#ffce76;width:17px;fill:#ffb95c55}
+#steps{display:flex;gap:4px;margin-left:5px}
+#steps i{width:15px;height:5px;background:#ffffff3a;border-radius:5px}
+#steps .current{background:#ffcd68}#steps .past{background:#aff3cf}
+#pauseBtn{font:600 13px var(--mono);border:1px solid #ffffff40;gap:8px;padding:7px 11px;background:#062d393d;border-radius:10px}
+#pauseBtn:hover{background:#072f42af}
+#pauseBtn .ic{width:16px;height:16px}
+#pauseBtn .pause{border-left:1px solid #ffffff48;padding-left:7px;width:22px;stroke-width:3}
+#qTimer.urgent{color:#ffd18b}
+.peak{flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:2px 8% 10px;gap:9px;text-shadow:0 2px 9px #14444366}
+#qTier{font-size:14px;letter-spacing:.085em;color:#d0efdd;font-weight:600}
+.target{font-size:clamp(40px,4.8vw,74px);line-height:1.15;letter-spacing:.025em;font-weight:740;font-variant-numeric:tabular-nums;word-break:break-word}
+[data-mode=classic] .target{font:700 clamp(58px,6.1vw,92px)/1.01 var(--mono);letter-spacing:.035em;color:#fffcee}
+#qTarget.medium{font-size:clamp(34px,4.2vw,60px)}
+#qTarget.long{font-size:clamp(28px,3.3vw,47px)}
+#qNote{color:#fffdf0;font-size:14px;letter-spacing:.04em}
+.confetti{position:absolute;pointer-events:none;left:50%;top:52%;width:7px;height:10px;border-radius:2px}
+.panel{padding:23px 27px 28px;min-height:320px}
+.quest-actions{gap:12px;margin-bottom:17px;flex-wrap:wrap}
+.seg{padding:4px;background:var(--paper);border:1px solid var(--line);border-radius:11px;gap:2px;margin-right:auto}
+.seg button{font-size:13px;color:var(--muted);padding:6px clamp(10px,1.24vw,23px);border-radius:8px;font-weight:600}
+.seg .active{color:var(--accent);background:var(--key);box-shadow:0 2px 6px #22392c1b}
+.seg button:hover{color:var(--accent)}
+.plain{color:var(--muted);gap:5px;font-size:13px;font-weight:600;padding:7px;border-radius:9px}
+.plain .ic{width:17px;height:17px}
+#quickHint{color:var(--warm);background:var(--peach);padding-inline:12px}
+#quickHint .ic{fill:#ffcb634a}
+#qCaption{margin-bottom:9px}
+.answer-row{gap:12px}
+.answer-row input{flex:1;height:52px;font:600 20px var(--mono);padding:10px 16px}
+.answer-row input::placeholder{font:14px "Microsoft YaHei",sans-serif}
+.btn{font-size:14px;min-height:41px;justify-content:center;gap:8px;background:var(--key);border:1px solid var(--line-strong);padding:8px 16px;font-weight:600;border-radius:11px}
+.btn.primary{border-color:transparent}
+.answer-row .btn{min-height:49px;padding-inline:25px;font-size:16px}
+.answer-tools,.mode-note,.sheet-head,.xp-text,footer{justify-content:space-between;gap:10px}
+.answer-tools{font-size:12px;color:var(--muted);min-height:38px;padding-top:3px}
+.switch{display:flex;align-items:center;gap:5px;white-space:nowrap;cursor:pointer}
+.switch input{width:15px;height:15px}
+.validity{overflow-wrap:anywhere}
+.pad{display:grid;grid-template-columns:1.02fr 1.1fr 1.36fr;gap:0 19px;margin-top:6px}
+.pad-group:first-child,.pad-group:nth-child(2){grid-row:span 2}
+.pad-group h5{font-size:13px;letter-spacing:.14em;color:var(--muted);margin-bottom:9px}
+.pad-keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.pad-group:nth-child(3) .pad-keys,.pad-group:nth-child(4) .pad-keys{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+.pad-group:nth-child(4){align-self:end}
+.pad-btn,.operator,.number-card,.choice{border-radius:10px;background:var(--key);border:1px solid var(--line);box-shadow:0 3px var(--keyshadow);height:44px;font:600 19px var(--mono)}
+.pad-btn.soft{font:550 15px var(--mono);height:43px;letter-spacing:-.55px;background:var(--paper)}
+.pad-group:nth-child(2) button{background:var(--tint);color:var(--accent);box-shadow:0 3px var(--line-strong)}
+.pad-group:nth-child(3) button{font-size:14px}
+.pad-group:nth-child(4) button{font-size:15px}
+.pad-btn.act-back,.pad-btn.act-clear{background:var(--peach);color:var(--warm);font-weight:600;font-size:12px;letter-spacing:0}
+.pad .pad-btn:hover,.choice:hover,.operator:hover,.number-card:hover{border-color:var(--accent);transform:translateY(-1px)}
+.pad .pad-btn:active,.choice:active{box-shadow:0 1px var(--keyshadow);transform:translateY(2px)}
+.side{display:grid;gap:17px;min-width:0}
+.passport{padding:18px 20px 0;position:relative}
+.player{gap:13px}
+.fox{width:62px;height:62px;flex:none}
+.profile{flex:1;min-width:0}
+.profile label{gap:4px;width:fit-content;max-width:100%}
+.profile label input#playerName{border:none;background:transparent;font-size:17px;font-weight:700;padding:0;width:11ch;border-radius:4px}
+.profile label input#playerName:focus{width:100%}
+.profile .pen{width:14px;color:var(--muted)}
+#level{font-size:12px;color:var(--accent);font-weight:600}
+#awardsBtn{background:var(--peach);color:var(--warm);border:none}
+#awardsBtn .ic{width:24px;height:24px}
+.xp,.timer-bar{height:7px;border-radius:5px;overflow:hidden;background:var(--paper);margin:15px 0 6px}
+.xp i,.timer-bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#36ac85,#94d59a);transition:width .25s}
+.xp-text{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.shortcuts{border-top:1px solid var(--line);margin:13px -8px 0;padding:7px 0}
+.shortcuts button{flex:1;gap:7px;font-size:13px;justify-content:center;border-radius:9px;padding:8px 0;font-weight:600}
+.shortcuts b{font-size:12px;color:var(--warm);background:var(--peach);border-radius:10px;min-width:19px}
+.shortcuts svg{width:17px;color:var(--accent)}
+.sidebar{overflow:hidden}
+.tabs{padding:0 9px;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;min-height:50px;font-weight:650;color:var(--muted);font-size:13px;border-bottom:3px solid transparent;padding-top:3px}
+.tabs button.active{color:var(--accent);border-color:var(--accent)}
+.tab-body{padding:16px 18px 19px}
+#tab-calc>p{font-size:12px;margin-bottom:10px}
+.tab-body input[type=text]{width:100%;font:15px var(--mono);padding:10px 11px}
+.chip-row,.fb-actions,.setting-actions,.game-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
+.chip{min-width:31px;height:29px;flex:auto;background:var(--paper);border:1px solid var(--line);padding:0 8px;font:600 13px var(--mono);border-radius:7px}
+.calc-out,.hint-item,.stat,.rank-item,.log-item,.inline-clue{background:var(--paper);padding:10px 12px;margin-top:12px;border-radius:11px;overflow-wrap:anywhere;font-size:13px}
+.calc-value,.calc-line .v,.verdict-ok,.validity.ok,.log-item.ok .top{color:var(--ok)}
+.verdict-bad,.validity.bad,.log-item.no .top,.danger{color:var(--bad)}
+.verdict-near,.warn,.no1{color:var(--warn)}
+.calc-value{font:700 18px var(--mono)}
+.calc-line,.fb-line,.rank-item .top,.log-item .top,.award{display:flex;justify-content:space-between;gap:9px;align-items:baseline;padding:4px 0}
+.calc-line .v,.fb-line .v,.score-total{font:600 14px var(--mono);text-align:right}
+.calc-out .muted{font-size:12px}
+.digit-compare{display:flex;gap:3px;flex-wrap:wrap;margin-top:8px}
+.dc{padding:2px 5px;background:var(--peach);color:var(--bad);border-radius:4px;font:600 13px var(--mono)}
+.dc.ok{background:var(--tint);color:var(--ok)}
+.sec-title{margin:13px 0 8px;font-size:14px}
+.sec-title .muted{font-weight:400;font-size:11px}
+.const-table,.log-list,.rank-list{overflow:auto;max-height:255px;scrollbar-width:thin}
+.const-row{display:grid;width:100%;text-align:left;grid-template-columns:45px 1fr auto;align-items:center;padding:9px 4px;gap:5px;cursor:pointer;border-bottom:1px solid var(--line)}
+.const-row:hover{background:var(--tint)}
+.const-row .sym{font:700 15px var(--mono);color:var(--accent)}
+.const-row .cn,.meta,.stat span{font-size:12px;color:var(--muted)}
+.const-row .cat{display:block;font-size:10px}
+.const-row .val{font:13px var(--mono)}
+.hint-actions{display:grid;gap:9px;margin:15px 0}
+.hint-actions .btn{justify-content:space-between}
+.hint-item h6{font-size:13px;color:var(--accent)}
+.stat-grid,.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{margin:0}.stat b{display:block;font-size:18px}
+.log-list,.rank-list{max-height:390px}
+.log-item,.rank-item{margin:0 0 8px}
+.log-item .top,.rank-item .top{font-weight:600}
+.help-list{padding-left:18px;color:var(--muted);font-size:13px}
+.help-list li{margin-bottom:8px}
+footer{padding:24px 0 28px;font-size:12px;color:var(--muted)}
+#glossaryMount .course-glossary-launch{position:static;background:none;border:none;color:var(--accent);font:inherit;box-shadow:none;padding:4px}
+.mode-note{margin-bottom:20px}
+.feedback:empty,.clue:empty,.digit-compare:empty{display:none}
+.fb{margin:14px 0 8px;background:var(--paper);padding:17px 20px;border:1px solid var(--line);border-radius:14px;font-size:14px;overflow-wrap:anywhere;animation:fade .25s}
+.fb.good,.correct{background:var(--tint)!important;color:var(--ok)}
+.fb.bad,.wrong{background:var(--peach)!important;color:var(--warm)}
+.fb-title{font-weight:700;font-size:18px;margin-bottom:6px}
+.fb-line{font-size:13px;color:var(--text);border-bottom:1px dashed var(--line-strong)}
+.fb-line span:first-child{min-width:32%}
+.badge,kbd{display:inline-block;font:600 12px var(--mono);padding:3px 6px;border:1px solid var(--line-strong);border-radius:6px}
+.fb-actions,.game-row,.setting-actions{gap:10px}
+.tiny{font-size:12px;min-height:34px;padding:6px 10px}
+.fb>.btn{margin-top:14px}
+.duel{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:19px;align-items:center}
+.duel-side{display:grid;gap:17px;place-content:center;text-align:center;background:var(--paper);border:2px solid var(--line);border-radius:18px;min-height:176px}
+.duel-side:not(:disabled):hover{border-color:var(--accent);transform:translateY(-3px)}
+.duel-expr{font:700 clamp(20px,2.4vw,38px) var(--mono);overflow-wrap:anywhere}
+.duel-vs{font-weight:800;color:var(--muted)}
+.duel-side.correct,.choice.correct{border-color:var(--ok);opacity:1}
+.duel-side.wrong,.choice.wrong{border-color:var(--bad);opacity:1}
+.timer-bar{margin:0 0 19px;height:9px}
+.timer-bar i{transition:width .08s linear}
+.game-row{justify-content:center;margin-top:23px}
+.game-row .btn{flex:0 1 auto}
+.route,.deck,.ops{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.route{gap:14px}
+.stop{display:grid;grid-template-columns:1fr;text-align:left;padding:13px 16px;gap:5px;background:var(--paper);border:1px solid var(--line);border-radius:14px}
+.stop strong{font-size:16px}.stop span{font-size:12px;color:var(--muted)}
+.stop:not(:disabled){background:var(--tint);color:var(--accent);border-color:var(--accent)}
+.stop.cleared span,.stars{color:var(--warm);letter-spacing:.1em}
+.stop:hover:not(:disabled){transform:translateY(-4px)}
+.deck{display:flex;justify-content:center;gap:clamp(7px,1vw,17px);margin:8px 0 25px}
+.number-card{width:21%;height:clamp(115px,11vw,173px);border-radius:16px;display:grid;place-content:center;gap:14px;color:var(--accent);font-size:clamp(22px,3vw,48px)}
+.number-card small{font:500 12px var(--mono);overflow-wrap:anywhere}
+.number-card[data-value]:disabled{opacity:.86}
+.number-card strong{overflow-wrap:anywhere}
+.number-card.combined{animation:combine .32s ease-out}
+.number-card:first-child:nth-last-child(2),.number-card:first-child:nth-last-child(2)~.number-card{width:38%}
+.number-card:only-child{width:min(76%,300px)}
+@keyframes combine{from{opacity:.5;transform:translateY(8px) scale(.84)}60%{transform:translateY(-3px) scale(1.04)}}
+.ops{max-width:400px;margin:auto}
+.operator{background:var(--paper);font-size:24px}
+.selected,.number-card.selected{background:#126b56;color:#fff;border-color:#126b56;transform:translateY(-4px)}
+.selected small{color:#e6fff4}
+.clue,.center,.lead,.stars{text-align:center;margin:20px auto 0}
+.lead,.stars{font-size:21px;font-weight:650;margin-top:32px}
+.stars{font-size:38px}
+.clue,.inline-clue{color:var(--accent);font-weight:600}
+.choices{gap:16px}
+.choice{display:flex;align-items:center;padding:22px;gap:10px;height:105px;font-size:27px}
+.choice b{flex:1;text-align:center;font-family:var(--mono);overflow-wrap:anywhere}
+.choice kbd{color:var(--muted)}
+.axis{margin:12px 6% 44px}
+.axis-number{text-align:center;font:600 19px var(--mono);color:var(--accent)}
+.axis input{width:100%;margin:23px 0 0;cursor:pointer;height:32px;display:block}
+.ticks{position:relative;height:23px;margin:0 8px;background:repeating-linear-gradient(to right,var(--line-strong) 0 1px,transparent 1px 2.5%) top/100% 7px no-repeat}
+.ticks span{position:absolute;transform:translate(-50%,10px);font:13px var(--mono)}
+.ticks span:nth-child(2){left:25%}.ticks span:nth-child(3){left:50%}.ticks span:nth-child(4){left:75%}.ticks span:nth-child(5){left:100%}
+.pin{position:absolute;top:-35px;height:38px;background:#f09b21;width:4px;border-radius:8px}
+.pin:before{content:'';position:absolute;top:0;width:12px;height:12px;border-radius:8px;background:inherit;left:-4px}
+#paused{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:var(--card);z-index:4}
+#paused h2{margin:8px 0}#paused button{margin:20px auto}
+.sheet{width:min(440px,94%);padding:24px;border:none;background:var(--card);color:var(--text);border-radius:22px;box-shadow:0 20px 80px #031d2944}
+.sheet::backdrop{background:#06272588;backdrop-filter:blur(4px)}
+.sheet-head{margin-bottom:16px}.sheet h2{font-size:20px}
+.sheet label,.award{justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:14px 0;flex-wrap:wrap}
+.sheet label input[type=range]{margin-left:auto;flex:1;max-width:158px}
+.sheet label output{min-width:42px;text-align:right}
+.sheet input[type=checkbox]{width:20px;height:20px}
+.sheet p{margin-top:16px}
+.award{color:var(--muted);font-size:13px}
+.award.earned b{color:var(--warm)}
+.toast{position:fixed;bottom:30px;left:50%;z-index:90;pointer-events:none;transform:translate(-50%,20px);opacity:0;background:#133e37;color:white;box-shadow:var(--shadow);border-radius:15px;max-width:92vw;width:max-content;padding:13px 20px;transition:.2s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.bad{background:#893f2b}
+.toast.earned{background:#17483d;color:#ffeab0;border:1px solid #f2b455;box-shadow:0 6px 26px #063d323d;font-weight:650}
+@media(max-width:1180px){
+.layout{grid-template-columns:minmax(0,1fr) 314px;gap:16px}
+.panel{padding:19px}
+.modes button{font-size:14px;gap:6px;padding:0 10px}
+.pad{grid-template-columns:1fr 1fr 1.23fr;gap:12px}
+.pad-group:nth-child(3) .pad-keys,.pad-group:nth-child(4) .pad-keys{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pad-group:nth-child(3) .pad-keys{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pad-group:nth-child(1) .pad-btn,.pad-group:nth-child(2) .pad-btn{height:58px}
+.tab-body{padding:14px}
+.const-row .cat{display:none}
+.seg button{padding-inline:10px}
+.quest-actions{gap:6px}
+.hud{gap:16px}
+.horizon{padding-inline:18px}
 }
-body[data-theme="light"] {
-  --bg: #eef2fb;
-  --bg-soft: #ffffff;
-  --card: rgba(255, 255, 255, 0.92);
-  --card-2: rgba(240, 244, 255, 0.9);
-  --line: rgba(60, 90, 160, 0.18);
-  --line-strong: rgba(60, 90, 160, 0.34);
-  --text: #16203a;
-  --muted: #5f6f92;
-  --accent: #0d8f9c;
-  --accent-2: #5b48e0;
-  --ok: #128a4a;
-  --bad: #c62b45;
-  --warn: #a8690a;
-  --shadow: 0 14px 34px rgba(40, 60, 120, 0.16);
+@media(max-width:1000px){
+.layout{grid-template-columns:1fr}
+.wrap{max-width:840px}
+.side{grid-template-columns:1fr 1.35fr;align-items:start}
+.hud span{display:none}
+.tools{padding-left:16px}
+.modes{gap:6px}
+.modes button{padding-inline:9px;font-size:13px;gap:4px}
+.modes .ic{width:17px}
+.seg button{padding-inline:16px}
 }
-
-* { box-sizing: border-box; }
-
-html, body { height: 100%; }
-
-body {
-  margin: 0;
-  background:
-    radial-gradient(1100px 600px at 12% -8%, rgba(92, 225, 230, 0.13), transparent 60%),
-    radial-gradient(900px 520px at 100% 0%, rgba(139, 123, 255, 0.16), transparent 58%),
-    var(--bg);
-  color: var(--text);
-  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
-  font-size: 14px;
-  line-height: 1.6;
-  min-height: 100%;
+@media(max-width:850px){
+.modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.modes button{min-height:37px;background:var(--card);font-size:14px}
+.modes .active{background:#126b56}
+#dailyBtn{margin:0}
+.hud b{font-size:16px}.tools{padding-left:0;border:none;gap:6px}
 }
-
-h1, h2, h3, h4 { margin: 0; font-weight: 650; }
-code, kbd, .mono { font-family: var(--mono); }
-kbd {
-  font-family: var(--mono);
-  font-size: 11px;
-  padding: 1px 5px;
-  border-radius: 5px;
-  border: 1px solid var(--line-strong);
-  background: rgba(127, 160, 255, 0.12);
+@media(max-width:700px){
+.wrap{width:94%}.top-inner{min-height:0;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:12px 0 9px}
+.brand{gap:8px}.brand h1{font-size:18px}.brand small{font-size:8px;letter-spacing:.12em}.brand svg{width:36px;height:36px}
+.hud{order:3;width:100%;justify-content:space-around;border-top:1px solid var(--line);padding-top:8px;gap:3px}
+.hud span{display:block;font-size:11px}.hud>div{gap:5px}.hud .ic{width:16px;height:16px}
+.icon-btn{width:34px;height:34px;border-radius:9px}
+.modes{margin:13px 0;gap:7px 6px}
+.modes button{padding:4px 1px;font-size:12px;gap:4px}
+.modes .ic{width:15px}
+.layout,.side{grid-template-columns:minmax(0,1fr);gap:13px}
+.horizon{min-height:198px;padding:12px 13px 26px}
+.quest-head{font-size:11px;gap:5px}
+#pauseBtn{font-size:11px;padding:5px 7px;gap:5px}
+#steps{gap:3px}#steps i{width:8px;height:4px}
+.peak{gap:6px;padding:4px 2px 0}
+#qTier{font-size:12px;letter-spacing:.04em}
+#qNote{font-size:12px;max-width:83%;text-shadow:0 1px 5px #003334}
+#qTarget.target{font-size:clamp(29px,8vw,44px)}
+body[data-mode=classic] #qTarget.target{font-size:clamp(40px,13vw,65px)}
+#qTarget.target.medium,body[data-mode=classic] #qTarget.target.medium{font-size:clamp(27px,7.6vw,44px)}
+#qTarget.target.long,body[data-mode=classic] #qTarget.target.long{font-size:clamp(20px,5.5vw,32px)}
+.landscape{width:117%;left:-8%}
+.vista:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,#0b454b88 5%,transparent 80%);z-index:-1}
+.panel{padding:14px;min-height:240px}
+.seg{width:100%;padding:3px}.seg button{flex:auto;padding:6px 2px;font-size:12px;min-height:31px}
+.quest-actions{justify-content:flex-end;gap:7px;margin-bottom:9px}
+.plain{font-size:12px;padding:5px}
+#qCaption{font-size:12px}
+.answer-row{gap:7px}
+.answer-row .btn{padding-inline:11px;font-size:13px;min-height:44px;gap:4px}
+.answer-row input:not([type=range]){height:46px;font-size:16px;padding:9px}
+.answer-row input::placeholder{font-size:12px}
+.answer-tools{font-size:11px;min-height:34px}
+.pad{grid-template-columns:1fr 1fr;gap:14px 10px}
+.pad-group:first-child,.pad-group:nth-child(2){grid-row:auto}
+.pad-group:nth-child(1) .pad-btn,.pad-group:nth-child(2) .pad-btn{height:42px}
+.pad-group:nth-child(3),.pad-group:nth-child(4){grid-column:1/-1}
+.pad-group:nth-child(3) .pad-keys,.pad-group:nth-child(4) .pad-keys{grid-template-columns:repeat(6,minmax(0,1fr))}
+.pad-keys{gap:8px 6px}.pad-group h5{margin-bottom:6px;font-size:12px}.pad-btn.soft{font-size:13px;height:39px}
+.duel{gap:8px}.duel-side{min-height:128px;padding:6px}.duel-expr{font-size:19px}
+.duel-side small{font-size:11px}.duel-vs{font-size:11px}
+.game-row{gap:9px}.game-row button{padding:9px;font-size:13px}
+.route{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.stop{padding:7px 9px}.stop strong{font-size:13px}
+.choice{padding:10px;height:75px;gap:4px;font-size:21px}
+.choices{gap:9px}.choice kbd{display:none}
+.number-card{width:23%;height:102px;border-radius:12px;font-size:22px}
+.number-card small{font-size:10px}
+.axis{margin-inline:12px}
+.fb{padding:13px}.fb-title{font-size:15px}
+.fb-line{font-size:12px}.fb-line .v{font-size:13px}
+footer{font-size:11px;flex-wrap:wrap;justify-content:center}
+.sheet{padding:18px}
 }
-.muted { color: var(--muted); }
-.spacer { flex: 1; }
-
-/* ---------- 顶栏 ---------- */
-.topbar {
-  position: sticky; top: 0; z-index: 30;
-  display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: center;
-  padding: 12px 22px;
-  background: linear-gradient(180deg, rgba(11, 16, 32, 0.94), rgba(11, 16, 32, 0.72));
-  backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--line);
-}
-body[data-theme="light"] .topbar { background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.78)); }
-
-.brand { display: flex; align-items: center; gap: 12px; }
-.logo {
-  width: 42px; height: 42px; flex: 0 0 42px;
-  display: grid; place-items: center;
-  border-radius: 13px;
-  font: 700 22px/1 var(--mono);
-  color: #06121f;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  box-shadow: 0 8px 20px rgba(92, 225, 230, 0.32);
-}
-.brand-text h1 { font-size: 18px; letter-spacing: 0.4px; }
-.brand-text p { margin: 0; font-size: 12px; color: var(--muted); }
-
-.modes { display: flex; gap: 8px; margin-left: 8px; }
-.mode-btn {
-  display: flex; flex-direction: column; align-items: flex-start;
-  padding: 7px 14px; min-width: 96px;
-  border-radius: 12px; cursor: pointer;
-  border: 1px solid var(--line);
-  background: var(--card-2);
-  color: var(--text);
-  transition: 0.18s;
-}
-.mode-btn b { font-size: 13px; }
-.mode-btn span { font-size: 11px; color: var(--muted); }
-.mode-btn:hover { border-color: var(--line-strong); transform: translateY(-1px); }
-.mode-btn.active {
-  border-color: transparent;
-  background: linear-gradient(135deg, rgba(92, 225, 230, 0.22), rgba(139, 123, 255, 0.28));
-  box-shadow: inset 0 0 0 1px var(--line-strong);
-}
-.mode-btn.active span { color: var(--text); }
-
-.hud { display: flex; align-items: center; gap: 14px; margin-left: auto; flex-wrap: wrap; }
-.hud-item { display: flex; flex-direction: column; line-height: 1.25; }
-.hud-item span { font-size: 11px; color: var(--muted); }
-.hud-item b { font: 650 16px/1.2 var(--mono); }
-.hud-item input {
-  width: 108px; padding: 3px 8px;
-  font: 600 13px/1.4 inherit;
-  color: var(--text);
-  background: var(--card-2);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-}
-.icon-btn {
-  width: 34px; height: 34px; border-radius: 10px; cursor: pointer;
-  border: 1px solid var(--line); background: var(--card-2); color: var(--text);
-  font-size: 15px;
-}
-.icon-btn:hover { border-color: var(--line-strong); }
-.icon-btn.off { opacity: 0.4; }
-
-/* ---------- 布局 ---------- */
-.layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 390px;
-  gap: 18px;
-  padding: 18px 22px 40px;
-  align-items: start;
-}
-.stage { min-width: 0; }
-.panel { display: none; }
-.panel.active { display: block; animation: fade 0.25s ease; }
-@keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-
-.card {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: 18px 20px 20px;
-  backdrop-filter: blur(8px);
-}
-
-/* ---------- 题目区 ---------- */
-.quest-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
-.badge {
-  padding: 3px 11px; border-radius: 999px;
-  font-size: 12px; font-weight: 650;
-  color: #06121f;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-}
-.qmeta { font: 600 12px/1.4 var(--mono); color: var(--muted); }
-
-.seg { display: flex; gap: 4px; padding: 3px; border-radius: 11px; background: var(--card-2); border: 1px solid var(--line); }
-.seg button {
-  padding: 4px 11px; border-radius: 8px; cursor: pointer;
-  border: 0; background: transparent; color: var(--muted); font-size: 12px; font-weight: 600;
-}
-.seg button.active { background: linear-gradient(135deg, rgba(92, 225, 230, 0.28), rgba(139, 123, 255, 0.32)); color: var(--text); }
-
-.caption { margin: 6px 0 2px; color: var(--muted); font-size: 13px; }
-
-.target {
-  font: 700 clamp(30px, 6.4vw, 56px)/1.25 var(--mono);
-  letter-spacing: 2px;
-  padding: 12px 4px 6px;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2) 70%);
-  -webkit-background-clip: text; background-clip: text;
-  color: transparent;
-  word-break: break-all;
-  user-select: all;
-}
-.target.small { font-size: clamp(24px, 4.6vw, 40px); padding-bottom: 10px; }
-.target-note { font: 500 12px/1.5 var(--mono); color: var(--muted); margin-bottom: 10px; }
-
-.answer-box { margin-top: 12px; }
-.answer-row { display: flex; gap: 10px; }
-.answer-row input {
-  flex: 1; min-width: 0;
-  padding: 12px 14px;
-  font: 600 17px/1.4 var(--mono);
-  letter-spacing: 0.5px;
-  color: var(--text);
-  background: var(--card-2);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  outline: none;
-}
-.answer-row input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(92, 225, 230, 0.16); }
-.answer-tools { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
-.validity { font: 600 12px/1.4 var(--mono); color: var(--muted); }
-.validity.ok { color: var(--ok); }
-.validity.bad { color: var(--bad); }
-.switch { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--muted); cursor: pointer; }
-
-.btn {
-  padding: 9px 15px; border-radius: 11px; cursor: pointer;
-  border: 1px solid var(--line);
-  background: var(--card-2);
-  color: var(--text);
-  font-size: 13px; font-weight: 600;
-  transition: 0.15s;
-  white-space: nowrap;
-}
-.btn:hover { border-color: var(--line-strong); transform: translateY(-1px); }
-.btn:active { transform: none; }
-.btn.primary {
-  border-color: transparent;
-  color: #05121d;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  box-shadow: 0 8px 20px rgba(92, 225, 230, 0.24);
-}
-.btn.tiny { padding: 5px 10px; font-size: 12px; }
-.btn.warn { border-color: rgba(255, 200, 97, 0.4); color: var(--warn); }
-.btn.danger { border-color: rgba(255, 122, 138, 0.4); color: var(--bad); }
-.btn em { font-style: normal; opacity: 0.7; font-size: 11px; margin-left: 4px; }
-.btn[disabled] { opacity: 0.45; cursor: not-allowed; transform: none; }
-
-/* ---------- 按钮盘 ---------- */
-.pad { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 14px; }
-.pad-group { border: 1px solid var(--line); border-radius: 13px; padding: 8px 9px 10px; background: rgba(127, 160, 255, 0.05); }
-.pad-group > h5 { margin: 0 0 7px; font-size: 11px; font-weight: 700; letter-spacing: 1px; color: var(--muted); text-transform: uppercase; }
-.pad-keys { display: flex; flex-wrap: wrap; gap: 5px; }
-.pad-btn {
-  min-width: 40px; height: 36px; padding: 0 10px;
-  border-radius: 9px; cursor: pointer;
-  border: 1px solid var(--line);
-  background: var(--card-2);
-  color: var(--text);
-  font: 600 15px/1 var(--mono);
-  transition: 0.12s;
-}
-.pad-btn:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
-.pad-btn:active { transform: scale(0.96); }
-.pad-btn.soft { font-size: 13px; }
-.pad-btn.wide { min-width: 68px; }
-
-/* ---------- 反馈 ---------- */
-.feedback { margin-top: 14px; }
-.feedback:empty { display: none; }
-.fb {
-  border-radius: 13px; padding: 13px 15px;
-  border: 1px solid var(--line);
-  background: var(--card-2);
-  animation: fade 0.22s ease;
-}
-.fb.good { border-color: rgba(74, 222, 128, 0.45); background: rgba(74, 222, 128, 0.1); }
-.fb.bad { border-color: rgba(255, 122, 138, 0.45); background: rgba(255, 122, 138, 0.1); }
-.fb.warn { border-color: rgba(255, 200, 97, 0.45); background: rgba(255, 200, 97, 0.1); }
-.fb-title { font-weight: 700; font-size: 15px; margin-bottom: 6px; }
-.fb.good .fb-title { color: var(--ok); }
-.fb.bad .fb-title { color: var(--bad); }
-.fb.warn .fb-title { color: var(--warn); }
-.fb-line { font-size: 13px; display: flex; justify-content: space-between; gap: 12px; padding: 2px 0; }
-.fb-line .v { font-family: var(--mono); }
-.fb-sep { height: 1px; background: var(--line); margin: 9px 0; }
-.fb .kv { font-family: var(--mono); font-size: 13px; }
-.fb-actions { display: flex; gap: 8px; margin-top: 11px; flex-wrap: wrap; }
-.score-total { font: 700 20px/1.2 var(--mono); color: var(--accent); }
-
-/* ---------- 比大小 ---------- */
-.duel { display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; align-items: stretch; margin: 16px 0 10px; }
-.duel-side {
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
-  padding: 26px 12px; min-height: 132px;
-  border-radius: 15px; cursor: pointer;
-  border: 1px solid var(--line);
-  background: var(--card-2);
-  color: var(--text);
-  transition: 0.16s;
-}
-.duel-side:hover { border-color: var(--accent); transform: translateY(-2px); }
-.duel-side .duel-label { font-size: 11px; letter-spacing: 1px; color: var(--muted); }
-.duel-side .duel-expr { font: 700 clamp(20px, 3.2vw, 30px)/1.3 var(--mono); }
-.duel-side.correct { border-color: var(--ok); background: rgba(74, 222, 128, 0.14); }
-.duel-side.wrong { border-color: var(--bad); background: rgba(255, 122, 138, 0.14); }
-.duel-vs { display: grid; place-items: center; font: 700 15px/1 var(--mono); color: var(--muted); }
-.timer-bar { height: 6px; border-radius: 999px; background: var(--card-2); overflow: hidden; margin-top: 6px; }
-.timer-bar > i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 0.1s linear; }
-
-/* ---------- 侧栏 ---------- */
-.sidebar {
-  position: sticky; top: 84px;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  overflow: hidden;
-  backdrop-filter: blur(8px);
-}
-.tabs { display: flex; border-bottom: 1px solid var(--line); background: var(--card-2); }
-.tabs button {
-  flex: 1; padding: 11px 4px; cursor: pointer;
-  border: 0; background: transparent; color: var(--muted);
-  font-size: 13px; font-weight: 650;
-  border-bottom: 2px solid transparent;
-}
-.tabs button.active { color: var(--text); border-bottom-color: var(--accent); background: rgba(92, 225, 230, 0.07); }
-.tab-body { padding: 15px 16px 18px; max-height: calc(100vh - 150px); overflow-y: auto; }
-.tabpane { display: none; }
-.tabpane.active { display: block; animation: fade 0.2s ease; }
-.tab-body input[type="text"] {
-  width: 100%; padding: 10px 12px;
-  font: 600 15px/1.4 var(--mono);
-  color: var(--text); background: var(--card-2);
-  border: 1px solid var(--line); border-radius: 11px; outline: none;
-}
-.tab-body input[type="text"]:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(92, 225, 230, 0.14); }
-.sec-title { margin: 16px 0 8px; font-size: 13px; letter-spacing: 0.5px; }
-.sec-title .muted { font-weight: 400; font-size: 11px; }
-
-.chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
-.chip {
-  padding: 5px 10px; border-radius: 999px; cursor: pointer;
-  border: 1px solid var(--line); background: var(--card-2);
-  color: var(--text); font: 600 13px/1.3 var(--mono);
-}
-.chip:hover { border-color: var(--accent); color: var(--accent); }
-
-.calc-out { margin-top: 12px; padding: 11px 12px; border-radius: 11px; background: rgba(127, 160, 255, 0.07); border: 1px solid var(--line); font-size: 13px; }
-.calc-value { font: 700 19px/1.35 var(--mono); word-break: break-all; }
-.calc-line { display: flex; justify-content: space-between; gap: 10px; font-size: 12.5px; }
-.calc-line .v { font-family: var(--mono); }
-.verdict-ok { color: var(--ok); font-weight: 700; }
-.verdict-bad { color: var(--bad); font-weight: 700; }
-.verdict-near { color: var(--warn); font-weight: 700; }
-
-.digit-compare { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 10px; font: 600 13px/1.5 var(--mono); }
-.dc { padding: 1px 4px; border-radius: 5px; background: rgba(255, 122, 138, 0.14); color: var(--bad); }
-.dc.ok { background: rgba(74, 222, 128, 0.16); color: var(--ok); }
-.dc.dot { background: transparent; color: var(--muted); padding: 1px 0; }
-
-.const-table { display: flex; flex-direction: column; gap: 5px; }
-.const-row {
-  display: grid; grid-template-columns: 62px 1fr auto; gap: 8px; align-items: baseline;
-  padding: 6px 9px; border-radius: 10px; cursor: pointer;
-  border: 1px solid transparent; background: rgba(127, 160, 255, 0.05);
-}
-.const-row:hover { border-color: var(--line-strong); }
-.const-row .sym { font: 700 14px/1.3 var(--mono); color: var(--accent); }
-.const-row .val { font: 500 12px/1.4 var(--mono); color: var(--text); text-align: right; }
-.const-row .cn { font-size: 12px; color: var(--muted); }
-.const-row .cat { font-size: 11px; padding: 1px 6px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
-
-.hint-actions { display: flex; flex-direction: column; gap: 8px; }
-.hint-actions .btn { text-align: left; }
-.hint-list { margin-top: 13px; display: flex; flex-direction: column; gap: 9px; }
-.hint-item { padding: 10px 12px; border-radius: 11px; border: 1px solid var(--line); background: var(--card-2); font-size: 13px; animation: fade 0.25s ease; }
-.hint-item h6 { margin: 0 0 4px; font-size: 11px; letter-spacing: 1px; color: var(--accent); }
-.hint-item .ans { font: 700 16px/1.4 var(--mono); color: var(--warn); word-break: break-all; }
-
-.stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-.stat {
-  padding: 9px 11px; border-radius: 11px;
-  border: 1px solid var(--line); background: var(--card-2);
-}
-.stat span { display: block; font-size: 11px; color: var(--muted); }
-.stat b { font: 700 17px/1.3 var(--mono); }
-
-.log-list, .rank-list { display: flex; flex-direction: column; gap: 7px; max-height: 320px; overflow-y: auto; }
-.log-item, .rank-item {
-  padding: 8px 11px; border-radius: 11px; font-size: 12.5px;
-  border: 1px solid var(--line); background: rgba(127, 160, 255, 0.05);
-}
-.log-item.ok { border-left: 3px solid var(--ok); }
-.log-item.no { border-left: 3px solid var(--bad); }
-.log-item .top, .rank-item .top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
-.log-item .expr { font-family: var(--mono); font-weight: 650; word-break: break-all; }
-.log-item .meta, .rank-item .meta { font-size: 11px; color: var(--muted); }
-.rank-item .score { font: 700 15px/1.2 var(--mono); color: var(--accent); }
-.rank-item.me { border-color: var(--line-strong); background: rgba(92, 225, 230, 0.1); }
-.rank-item .no1 { color: var(--warn); }
-
-.help-list { margin: 6px 0 0; padding-left: 20px; font-size: 13px; }
-.help-list li { margin-bottom: 5px; }
-.help-list code { background: rgba(127, 160, 255, 0.14); padding: 1px 5px; border-radius: 5px; font-size: 12px; }
-
-/* ---------- 浮层 ---------- */
-.toast {
-  position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 20px);
-  padding: 11px 20px; border-radius: 12px;
-  background: var(--card); border: 1px solid var(--line-strong);
-  box-shadow: var(--shadow);
-  font-size: 13px; font-weight: 600;
-  opacity: 0; pointer-events: none; transition: 0.24s; z-index: 60;
-  max-width: 80vw;
-}
-.toast.show { opacity: 1; transform: translate(-50%, 0); }
-.toast.ok { border-color: rgba(74, 222, 128, 0.6); }
-.toast.bad { border-color: rgba(255, 122, 138, 0.6); }
-
-/* ---------- 响应式 ---------- */
-@media (max-width: 1080px) {
-  .layout { grid-template-columns: minmax(0, 1fr); }
-  .sidebar { position: static; }
-  .tab-body { max-height: none; }
-}
-@media (max-width: 720px) {
-  .layout { padding: 12px 12px 30px; }
-  .topbar { padding: 10px 12px; gap: 10px; }
-  .brand-text p { display: none; }
-  .modes { order: 3; width: 100%; }
-  .mode-btn { flex: 1; min-width: 0; align-items: center; }
-  .hud { margin-left: 0; gap: 10px; }
-  .duel { grid-template-columns: 1fr; }
-  .duel-vs { padding: 2px 0; }
-  .card { padding: 14px; }
-}
-
-::-webkit-scrollbar { width: 9px; height: 9px; }
-::-webkit-scrollbar-thumb { background: rgba(127, 160, 255, 0.28); border-radius: 9px; }
-::-webkit-scrollbar-track { background: transparent; }
+@media(max-width:390px){.modes .ic{display:none}.hud span{font-size:10px}#steps i{width:5px}.pad-btn.act-back{font-size:10px}.answer-row .btn svg{display:none}.seg button{padding-inline:0}.quest-actions{gap:4px}}
+body.calm *,body.calm *::before,body.calm *::after{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 </style>
 </head>
-<body data-theme="dark">
+<body data-theme="light" data-mode="classic">
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs><symbol id="ic-classic" viewBox="0 0 24 24"><path d="M5 6h14m-10 0c0 6 0 10-3 13m9-13v10q0 5 5 2"/></symbol><symbol id="ic-compare" viewBox="0 0 24 24"><path d="m9 5-6 6 6 6m6-12 6 6-6 6"/></symbol><symbol id="ic-estimate" viewBox="0 0 24 24"><path d="M2 12h5m10 0h5M12 2v5m0 10v5M12 4a8 8 0 1 0 .1 0M12 10a2 2 0 1 0 .1 0"/></symbol><symbol id="ic-cards" viewBox="0 0 24 24"><path d="M7 5h12v16H7zM4 17 2 3l12-2m-1 9-2 3 2 3 2-3z"/></symbol><symbol id="ic-line" viewBox="0 0 24 24"><path d="M2 12h20M4 8v8m4-6v4m4-8v12m4-8v4m4-6v8"/></symbol><symbol id="ic-rush" viewBox="0 0 24 24"><path d="m14 2-11 12h8l-1 8 11-13h-8z"/></symbol><symbol id="ic-trail" viewBox="0 0 24 24"><path d="M1 20 9 5l4 8 3-6 7 13zm5-9 3 2 2-3M16 7V2h5l-2 2 2 1h-5"/></symbol><symbol id="ic-sun" viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 .1 0M12 2v2M12 20v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></symbol><symbol id="ic-moon" viewBox="0 0 24 24"><path d="M20 14a9 9 0 1 1-10-11 8 8 0 0 0 10 11Z"/></symbol><symbol id="ic-sound" viewBox="0 0 24 24"><path d="M11 4 6 9H2v6h4l5 5zM15 9q3 3 0 6M18 5q7 7 0 14"/></symbol><symbol id="ic-mute" viewBox="0 0 24 24"><path d="M11 4 6 9H2v6h4l5 5zM16 9l6 6m0-6-6 6"/></symbol><symbol id="ic-adjust" viewBox="0 0 24 24"><path d="M4 5h10m4 0h2M4 12h3m4 0h9M4 19h9m4 0h3M16 3a2 2 0 1 0 .1 0M9 10a2 2 0 1 0 .1 0M15 17a2 2 0 1 0 .1 0"/></symbol><symbol id="ic-star" viewBox="0 0 24 24"><path d="m12 2 3 6.5 7 .9-5 5 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5-5 7-.9z"/></symbol><symbol id="ic-fire" viewBox="0 0 24 24"><path d="M12 2c8 6 9 10 7 15-2 6-12 6-14 0-2-5 0-8 2-10l2 4q4-3 3-9Zm0 11q-6 6 0 8 6-2 0-8Z"/></symbol><symbol id="ic-trophy" viewBox="0 0 24 24"><path d="M6 3h12v5q0 7-6 8-6-1-6-8zM6 5H2q0 7 6 7m10-7h4q0 7-6 7m-4 4v5m-5 0h10"/></symbol><symbol id="ic-clock" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 .1 0M12 7v6l3 2"/></symbol><symbol id="ic-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/></symbol><symbol id="ic-help" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 .1 0M9 9a3 3 0 1 1 5 2l-2 2v1m0 3h.01"/></symbol><symbol id="ic-hint" viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zM10 21h4"/></symbol><symbol id="ic-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol><symbol id="ic-calendar" viewBox="0 0 24 24"><path d="M4 5h16v16H4zM8 3v4m8-4v4M4 10h16m-12 5 3 3 5-5"/></symbol><symbol id="ic-refresh" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 1 5M4 5v6h6"/></symbol><symbol id="ic-flag" viewBox="0 0 24 24"><path d="M5 22V4q3-3 7 0t8 0v10q-4 3-8 0t-7 0"/></symbol><symbol id="ic-x" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol><symbol id="ic-book" viewBox="0 0 24 24"><path d="M12 6Q6 2 2 5v14q5-3 10 0 5-3 10 0V5q-4-3-10 1v13"/></symbol><symbol id="ic-pen" viewBox="0 0 24 24"><path d="m4 15 12-12 5 5-12 12-6 1zM14 5l5 5"/></symbol><symbol id="ic-medal" viewBox="0 0 24 24"><path d="M12 3a7 7 0 1 0 .1 0M7 15l-1 7 6-3 6 3-1-7M10 10l2 2 3-4"/></symbol></defs></svg>
+<header class="topbar">
+ <div class="wrap top-inner">
+  <div class="brand">
+   <svg viewBox="0 0 52 52" width="48" height="48" aria-hidden="true"><rect x="1" y="1" width="50" height="50" rx="15" fill="#116a59"/><circle cx="35" cy="14" r="6" fill="#ffbd57"/><path d="M6 38 20 12l9 17 6-9 11 18Z" fill="#fbfff6"/><path d="m14 38 6-12 7 12Z" fill="#49af8e"/><path d="M28 38l7-12 5 12Z" fill="#91d9be"/></svg>
+   <div><h1>数感训练场</h1><small>NUMBER SENSE LAB</small></div>
+  </div>
+  <div class="hud" aria-live="polite">
+   <div><svg class="ic star" aria-hidden="true"><use href="#ic-star"/></svg><span>本局</span><b id="hudScore">0</b></div>
+   <div><svg class="ic fire" aria-hidden="true"><use href="#ic-fire"/></svg><span>连击</span><b id="hudStreak">0</b></div>
+   <div><svg class="ic trophy" aria-hidden="true"><use href="#ic-trophy"/></svg><span>总分</span><b id="hudTotal">0</b></div>
+  </div>
+  <div class="tools">
+   <button class="icon-btn" id="soundBtn" title="全部声音开关" aria-label="全部声音开关"><svg class="ic sound" aria-hidden="true"><use href="#ic-sound"/></svg><svg class="ic mute" aria-hidden="true"><use href="#ic-mute"/></svg></button>
+   <button class="icon-btn" id="themeBtn" title="明暗主题" aria-label="明暗主题"><svg class="ic sun" aria-hidden="true"><use href="#ic-sun"/></svg><svg class="ic moon" aria-hidden="true"><use href="#ic-moon"/></svg></button>
+   <button class="icon-btn" id="settingsBtn" title="音量与训练设置" aria-label="音量与训练设置"><svg class="ic adjust" aria-hidden="true"><use href="#ic-adjust"/></svg></button>
+  </div>
+ </div>
+</header>
+<div class="wrap app">
+ <nav class="modes" id="modeNav" aria-label="训练模式">
+ <button class="mode-btn active" data-mode="classic"><svg class="ic classic" aria-hidden="true"><use href="#ic-classic"/></svg>原式还原</button>
+ <button class="mode-btn" data-mode="compare"><svg class="ic compare" aria-hidden="true"><use href="#ic-compare"/></svg>比大小</button>
+ <button class="mode-btn" data-mode="estimate"><svg class="ic estimate" aria-hidden="true"><use href="#ic-estimate"/></svg>估数挑战</button>
+ <button class="mode-btn" data-mode="cards"><svg class="ic cards" aria-hidden="true"><use href="#ic-cards"/></svg>24 点</button>
+ <button class="mode-btn" data-mode="line"><svg class="ic line" aria-hidden="true"><use href="#ic-line"/></svg>数轴定位</button>
+ <button class="mode-btn" data-mode="rush"><svg class="ic rush" aria-hidden="true"><use href="#ic-rush"/></svg>心算冲刺</button>
+ <button class="mode-btn" data-mode="trail"><svg class="ic trail" aria-hidden="true"><use href="#ic-trail"/></svg>山径闯关</button>
+ <button id="dailyBtn"><svg class="ic calendar" aria-hidden="true"><use href="#ic-calendar"/></svg>每日挑战</button>
+ </nav>
+ <main class="layout">
+  <section class="stage card">
+   <div class="vista">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 274" preserveAspectRatio="none" class="landscape" aria-hidden="true">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#104e59"/><stop offset=".54" stop-color="#277c7c"/><stop offset="1" stop-color="#a4c8a1"/></linearGradient>
+ <linearGradient id="mist" x2="0" y2="1"><stop stop-color="#b9d7bc"/><stop offset="1" stop-color="#5eafa1"/></linearGradient>
+ <linearGradient id="water" x2="0" y2="1"><stop stop-color="#8abeb0"/><stop offset=".65" stop-color="#35908a"/><stop offset="1" stop-color="#1b706f"/></linearGradient>
+ <radialGradient id="afterglow"><stop stop-color="#ffc465" stop-opacity=".6"/><stop offset="1" stop-color="#ffd88a" stop-opacity="0"/></radialGradient>
+ <radialGradient id="shade"><stop stop-color="#0e454c" stop-opacity=".68"/><stop offset="1" stop-color="#104350" stop-opacity="0"/></radialGradient>
+ <path id="spruce" d="M0 0 -5 18 -2 16 -9 30 -5 28 -13 44 -7 40 -16 55 -8 52 -20 70 -2 66 -2 78 2 78 2 66 18 71 9 53 16 55 6 41 12 43 4 28 9 30 2 16 5 18Z"/>
+ <path id="bough" d="M0 0 -7 22 -3 20 -12 38 -6 35 -16 56 -7 52 -21 78 -1 72 1 83 3 72 23 79 9 52 17 56 6 35 12 38 3 20 7 22Z"/>
+ <path id="shine" d="m0-5 1.2 3.8L5 0 1.2 1.2 0 5 -1.2 1.2 -5 0 -1.2-1.2Z"/>
+ <g id="forest">
+   <use href="#spruce" transform="translate(0 22) scale(.42)"/><use href="#bough" transform="translate(12 8) scale(.65)"/>
+   <use href="#spruce" transform="translate(21 17) scale(.53)"/><use href="#bough" transform="translate(35 0) scale(.72)"/>
+   <use href="#spruce" transform="translate(50 13) scale(.64)"/><use href="#spruce" transform="translate(60 24) scale(.4)"/>
+ </g>
+</defs>
+<rect width="900" height="274" fill="url(#sky)"/>
+<ellipse cx="761" cy="144" rx="186" ry="155" fill="url(#afterglow)"/>
+<g fill="none" stroke="#fbf6cc" stroke-opacity=".16">
+<circle cx="758" cy="127" r="53"/><circle cx="758" cy="127" r="63"/><circle cx="758" cy="127" r="86" stroke-dasharray="1 5"/>
+<path d="M-38 137C116 11 163 56 274 119S523 170 663 92 S794 -7 940 36" stroke-dasharray="4 7"/>
+</g>
+<g fill="#fff3c2" class="glints">
+<use href="#shine" x="146" y="86"/><use href="#shine" x="293" y="51"/><use href="#shine" x="586" y="79"/><use href="#shine" x="686" y="42"/><use href="#shine" x="832" y="82"/>
+<circle cx="47" cy="77" r="1.5"/><circle cx="193" cy="55" r="1.3"/><circle cx="344" cy="71" r="1"/><circle cx="546" cy="41" r="1.5"/><circle cx="632" cy="21" r="1"/><circle cx="665" cy="93" r="1.6"/><circle cx="869" cy="62" r="1"/>
+</g>
+<circle cx="758" cy="127" r="41" fill="#ffce77"/>
+<path d="M720 143h76a41 41 0 0 1-76 0" fill="#ffb459"/>
+<g fill="#d5e7c5" opacity=".44">
+<path d="M0 113h103c-10-8-19-8-25-8-12-15-23-9-27-10C36 79 22 97 20 101L0 98Z"/>
+<path d="M643 122h101q-14-8-29-7c-7-11-22-14-33-1q-18-2-39 8M770 100h130V78q-22-2-38 11-18-11-38 5-29-2-54 6"/>
+</g>
+<path d="M0 155 91 118 142 146 215 94 281 155 302 142 383 201 575 198 669 143 698 152 799 105 841 124 900 95V234H0Z" fill="url(#mist)"/>
+<path d="m215 94-38 39 22-9-6 19 26-23 12 10-2-13 19 9ZM800 105l-43 22 18-4-11 15 27-14 10-10 11 10-2-8 24 6Z" fill="#d8e7ce"/>
+<path d="M0 161 88 104 142 165 163 152 215 94 207 132 234 145 229 166 290 190 336 207 472 224H0M900 99l-43 19-22 35-24-21-12-27-9 38-57 18-22 35-64 21H900" fill="#4f9f92"/>
+<path d="m88 104-33 36 25-14-5 20 15-26 12 14Z" fill="#ffe4ae"/>
+<path d="M0 120Q68 137 98 159T211 194L296 216H0M900 122l-85 49-49 5-40 22-89 16H900" fill="#267774"/>
+<rect y="209" width="900" height="65" fill="url(#water)"/>
+<path d="M383 216h272m-183 7h54m-105 7h135m26 0h81m-35 7h56M330 250h119m48-8h74m-103 16h72" stroke="#c4e6ca" stroke-width="1" opacity=".42"/>
+<path d="M0 187 90 163 179 196 259 201 385 211H0M900 160 837 166 766 195 605 211H900" fill="#21675f"/>
+<g fill="#196159"><use href="#forest" transform="translate(40 132) scale(.8)"/><use href="#forest" transform="translate(93 150) scale(.62)"/><use href="#forest" transform="translate(140 167) scale(.59)"/><use href="#forest" transform="translate(736 157) scale(.77)"/><use href="#forest" transform="translate(769 143) scale(.92)"/><use href="#forest" transform="translate(815 107) scale(1.32)"/></g>
+<path fill="#114e4b" d="M0 146C116 176 155 213 292 226L366 231 0 237ZM900 135Q852 188 768 205L617 221H900Z"/>
+<ellipse cx="449" cy="136" rx="339" ry="152" fill="url(#shade)"/>
+<g fill="#0c4341"><use href="#spruce" transform="translate(5 67) scale(2.1)"/><use href="#spruce" transform="translate(64 116) scale(1.52)"/><use href="#bough" transform="translate(108 152) scale(.9)"/><use href="#spruce" transform="translate(876 71) scale(2.26)"/><use href="#bough" transform="translate(833 151) scale(1.2)"/></g>
+<path d="M0 215Q48 188 117 217T257 234L406 274H0ZM900 195Q842 189 783 217T635 246L552 274H900Z" fill="#0a3938"/>
+<path d="M0 212q54-23 143 11t123 18l-45-7-65-14-28-6Q50 172 0 201ZM900 191q-65-9-140 31l-67 15 58-6q70-33 149-28" fill="#54886b"/>
+<!-- 营地 -->
+<g transform="translate(109 153)">
+<path fill="#ffaf41" d="m0 68 44-58 63 15 34 48-58 3Z"/>
+<path fill="#e47833" d="m44 10 37 66 60-3-34-48Z"/>
+<path fill="#fff1a7" d="m44 10 1 57-45 1Z"/>
+<path fill="#693b2e" d="M23 68 44 22 65 71Z"/><path fill="#ffc663" d="M40 57h9v10h-9Z"/>
+<path d="m-12 72 62-70m-12 0 47 76m19-57 43 54" stroke="#163e3c" fill="none" stroke-width="2.4"/>
+<path d="M103 27V-15" stroke="#193d3a" stroke-width="2"/><path fill="#ff7540" d="M104-15q13 0 27 8l-27 8Z"/>
+<path d="m77 61 41-3" stroke="#ffa946" stroke-width="2"/>
+</g>
+<g transform="translate(743 149)">
+<path fill="#d4955a" d="m-3 72 8-63 5-6 3 8-8 60Z"/>
+<path fill="#efa550" d="m-24 18 56 3 12 10-12 9-58-4Z"/><path fill="#985533" d="m-26 36 58 4 12-9-12 12-58-4Z"/>
+<path fill="#ffe49e" d="m-31 43 50 3-2 17-51-4-11-10Z"/>
+<path d="m-9 28 27 1-4-5m4 5-5 4M6 53l-24-2 4-4m-4 4 4 4" fill="none" stroke="#814939" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="M253 101q10-2 13 6 1-10 11-11m-94-16q6-1 9 4 1-6 7-7m410 68q7-3 13 4 1-8 9-10" fill="none" stroke="#113f47" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M0 231Q45 221 78 246t97 8l71 20H0M900 224Q835 212 801 246l-119 28h218" fill="#072f32"/>
+<g fill="#ffbf57"><use href="#shine" x="96" y="235"/><use href="#shine" x="268" y="218"/><use href="#shine" x="815" y="215"/><circle cx="285" cy="248" r="2"/><circle cx="655" cy="248" r="2"/><circle cx="165" cy="249" r="2.3"/></g>
+</svg>
 
-<div class="app">
-
-  <header class="topbar">
-    <div class="brand">
-      <span class="logo">π</span>
-      <div class="brand-text">
-        <h1>数感训练场</h1>
-        <p>看清一个小数，用按钮拼出它未被四舍五入前的原式</p>
+    <div class="horizon">
+      <div class="quest-head">
+        <svg class="ic flag" aria-hidden="true"><use href="#ic-flag"/></svg><span id="qProgress"></span><div id="steps"></div>
+        <span class="spacer"></span>
+        <button id="pauseBtn" title="暂停训练" aria-label="暂停训练"><svg class="ic clock" aria-hidden="true"><use href="#ic-clock"/></svg><span id="qTimer">0.0 秒</span><svg class="ic pause" aria-hidden="true"><use href="#ic-pause"/></svg></button>
+      </div>
+      <div class="peak">
+        <div id="qTier"></div>
+        <div id="qTarget" class="target"></div>
+        <div id="qNote"></div>
       </div>
     </div>
-
-    <nav class="modes" id="modeNav">
-      <button class="mode-btn active" data-mode="classic"><b>经典模式</b><span>还原原式</span></button>
-      <button class="mode-btn" data-mode="compare"><b>比大小</b><span>谁的值更大</span></button>
-      <button class="mode-btn" data-mode="estimate"><b>估数挑战</b><span>盲估数值</span></button>
-    </nav>
-
-    <div class="hud">
-      <label class="hud-item"><span>玩家</span><input id="playerName" maxlength="12" value="无名数感师"></label>
-      <div class="hud-item"><span>本局</span><b id="hudScore">0</b></div>
-      <div class="hud-item"><span>连击</span><b id="hudStreak">0</b></div>
-      <div class="hud-item"><span>总分</span><b id="hudTotal">0</b></div>
-      <button class="icon-btn" id="themeBtn" title="切换明暗主题">◐</button>
-      <button class="icon-btn" id="soundBtn" title="音效开关">♪</button>
+   </div>
+   <div class="panel active" id="panel-classic">
+     <div class="quest-actions">
+       <div class="seg" id="tierSeg" aria-label="难度">
+        <button data-tier="1">简单</button><button data-tier="2">普通</button><button data-tier="3">困难</button><button data-tier="4">专家</button><button data-tier="0">自适应</button>
+       </div>
+       <button id="quickHint" class="plain"><svg class="ic hint" aria-hidden="true"><use href="#ic-hint"/></svg>提示</button>
+       <button id="revealBtn" class="plain"><svg class="ic book" aria-hidden="true"><use href="#ic-book"/></svg>看答案</button>
+     </div>
+     <p id="qCaption" class="caption"></p>
+     <div class="answer-row">
+       <input id="answerInput" type="text" autocomplete="off" spellcheck="false" aria-label="输入原式" maxlength="140" placeholder="输入原式，例如 3π/7 + 4/9">
+       <button class="btn primary" id="submitBtn">提交答案 <svg class="ic arrow" aria-hidden="true"><use href="#ic-arrow"/></svg></button>
+     </div>
+     <div class="answer-tools">
+       <span id="validity" class="validity" aria-live="polite"></span>
+       <label class="switch"><input type="checkbox" id="peekChk">实时验算</label>
+     </div>
+     <div class="feedback" id="feedback" aria-live="polite"></div>
+     <div class="pad" id="pad"></div>
+   </div>
+   <div class="panel" id="panel-compare">
+     <div class="timer-bar"><i id="cmpTimerBar"></i></div>
+     <div class="mode-note"><span id="cmpProgress"></span><span id="cmpScore"></span></div>
+     <div class="duel">
+       <button class="duel-side" id="cmpLeft"><span class="duel-expr"></span><small>左边更大　←</small></button>
+       <span class="duel-vs">VS</span>
+       <button class="duel-side" id="cmpRight"><span class="duel-expr"></span><small>右边更大　→</small></button>
+     </div>
+     <div class="feedback" id="cmpFeedback" aria-live="polite"></div>
+   </div>
+   <div class="panel" id="panel-estimate">
+     <div class="mode-note"><span id="estProgress"></span><span id="estScore"></span></div>
+     <span id="estExpr" hidden></span>
+     <div class="answer-row">
+       <input id="estInput" type="text" inputmode="decimal" autocomplete="off" placeholder="估计值，可以输入小数" aria-label="估计值">
+       <button class="btn primary" id="estSubmit">提交估计 <svg class="ic arrow" aria-hidden="true"><use href="#ic-arrow"/></svg></button>
+     </div>
+     <div id="estFeedback" class="feedback" aria-live="polite"></div>
+   </div>
+   <div id="panel-arcade" class="panel"></div>
+   <div id="paused" hidden><div><svg class="ic pause" aria-hidden="true"><use href="#ic-pause"/></svg><h2>休息一下</h2><p>已暂停计时，当前进度保留。</p><button class="btn primary" id="resumeBtn">继续训练 <svg class="ic arrow" aria-hidden="true"><use href="#ic-arrow"/></svg></button></div></div>
+  </section>
+  <aside class="side">
+   <section class="card passport">
+    <div class="player">
+      <svg class="fox" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="39" fill="#fde4b2"/><path d="M15 70q27 18 50 0L56 51H25Z" fill="#196f60"/><path d="M23 60q12 14 34 0l1 7q-16 12-36 0Z" fill="#f4b943"/><path d="M16 40Q7 5 15 8L33 22Q40 19 47 22L67 8Q73 7 63 40l7 10Q39 83 10 50Z" fill="#ed7b34"/><path d="m18 31-2-15 11 10m34 5 3-15-11 10" fill="#833e2f"/><path d="M10 50Q20 37 40 50q23-14 30 0-28 35-60 0" fill="#fff9df"/><g fill="#412d24"><ellipse cx="27" cy="40" rx="2.8" ry="3.8"/><ellipse cx="53" cy="40" rx="2.8" ry="3.8"/><path d="M35 49Q40 46 45 49Q40 57 35 49"/></g><path d="M35 54Q38 57 40 53q2 4 5 1" stroke="#412d24" stroke-width="1.6" fill="none"/><path d="M20 28Q22 4 44 8Q56 10 55 26L26 30Z" fill="#208268"/><path d="M22 27Q41 19 63 24Q67 31 23 31Z" fill="#105347"/><path d="m33 20 4-7 4 6Z" fill="#ffe2a0"/></svg>
+      <div class="profile"><label><input id="playerName" maxlength="12" aria-label="玩家名称" value="无名数感师"><svg class="ic pen" aria-hidden="true"><use href="#ic-pen"/></svg></label><span id="level"></span></div>
+      <button id="awardsBtn" class="icon-btn" aria-label="成就手册" title="成就手册"><svg class="ic medal" aria-hidden="true"><use href="#ic-medal"/></svg></button>
     </div>
-  </header>
-
-  <main class="layout">
-    <section class="stage">
-
-      <!-- ================= 经典模式 ================= -->
-      <div class="panel active" id="panel-classic">
-        <div class="card quest">
-          <div class="quest-head">
-            <span class="badge" id="qTier">普通</span>
-            <span class="qmeta" id="qProgress">第 1 / 10 题</span>
-            <span class="qmeta" id="qTimer">0.0 秒</span>
-            <span class="spacer"></span>
-            <div class="seg" id="tierSeg">
-              <button data-tier="1">简单</button>
-              <button data-tier="2" class="active">普通</button>
-              <button data-tier="3">困难</button>
-              <button data-tier="4">专家</button>
-              <button data-tier="0" title="随连击自动加难">自适应</button>
-            </div>
-          </div>
-
-          <p class="caption" id="qCaption">这个数已被四舍五入到 6 位小数，请还原它未截断的原式。</p>
-          <div class="target" id="qTarget">—</div>
-          <div class="target-note" id="qNote"></div>
-
-          <div class="answer-box">
-            <div class="answer-row">
-              <input id="answerInput" type="text" autocomplete="off" spellcheck="false"
-                     placeholder="用下面的按钮拼出原式，例如 (1+√5)/2 或 3π/7 ＋4/9">
-              <button class="btn primary" id="submitBtn">提交答案 <kbd>Enter</kbd></button>
-            </div>
-            <div class="answer-tools">
-              <span class="validity" id="validity">等待输入……</span>
-              <label class="switch"><input type="checkbox" id="peekChk"> 实时显示数值（练习用）</label>
-              <button class="btn tiny" id="backspaceBtn">退格 ⌫</button>
-              <button class="btn tiny" id="clearBtn">清空</button>
-              <button class="btn tiny" id="revealBtn">我不会，看答案</button>
-            </div>
-          </div>
-
-          <div class="pad" id="pad"></div>
-
-          <div class="feedback" id="feedback"></div>
-        </div>
-      </div>
-
-      <!-- ================= 比大小 ================= -->
-      <div class="panel" id="panel-compare">
-        <div class="card quest">
-          <div class="quest-head">
-            <span class="badge">比大小</span>
-            <span class="qmeta" id="cmpProgress">第 1 / 10 题</span>
-            <span class="qmeta" id="cmpScore">本局 0 分</span>
-          </div>
-          <p class="caption">别按计算器——凭数感判断哪一边的值更大。答得越快，分越高。</p>
-          <div class="duel">
-            <button class="duel-side" id="cmpLeft"><span class="duel-label">左边更大</span><span class="duel-expr">—</span></button>
-            <div class="duel-vs">VS</div>
-            <button class="duel-side" id="cmpRight"><span class="duel-label">右边更大</span><span class="duel-expr">—</span></button>
-          </div>
-          <div class="timer-bar"><i id="cmpTimerBar"></i></div>
-          <div class="feedback" id="cmpFeedback"></div>
-        </div>
-      </div>
-
-      <!-- ================= 估数挑战 ================= -->
-      <div class="panel" id="panel-estimate">
-        <div class="card quest">
-          <div class="quest-head">
-            <span class="badge">估数挑战</span>
-            <span class="qmeta" id="estProgress">第 1 / 8 题</span>
-            <span class="qmeta" id="estScore">本局 0 分</span>
-          </div>
-          <p class="caption">写下这个式子的数值估计（可以用小数）。误差越小，得分越高。</p>
-          <div class="target small" id="estExpr">—</div>
-          <div class="answer-row">
-            <input id="estInput" type="text" autocomplete="off" placeholder="例如 1.4427">
-            <button class="btn primary" id="estSubmit">提交估计 <kbd>Enter</kbd></button>
-          </div>
-          <div class="feedback" id="estFeedback"></div>
-        </div>
-      </div>
-
-    </section>
-
-    <!-- ================= 侧栏 ================= -->
-    <aside class="sidebar">
+    <div class="xp"><i id="xpFill"></i></div><div class="xp-text"><span id="goal"></span><span id="xp"></span></div>
+    <div class="shortcuts">
+      <button id="mistakeBtn"><svg class="ic refresh" aria-hidden="true"><use href="#ic-refresh"/></svg>错题重练 <b id="mistakesCount">0</b></button>
+      <button id="journeyBtn"><svg class="ic trail" aria-hidden="true"><use href="#ic-trail"/></svg>闯关地图</button>
+    </div>
+   </section>
+   <section class="sidebar card">
       <div class="tabs" id="sideTabs">
         <button data-tab="calc" class="active">验算区</button>
         <button data-tab="hint">提示</button>
@@ -555,7 +523,7 @@ body[data-theme="light"] .topbar { background: linear-gradient(180deg, rgba(255,
       <div class="tab-body">
 
         <section class="tabpane active" id="tab-calc">
-          <p class="muted">把你的猜想丢进来试试。这里允许写小数，怎么算都行。</p>
+          <p class="muted">支持小数、函数与常数。点击常数可填入。</p>
           <input id="calcInput" type="text" autocomplete="off" spellcheck="false" placeholder="比如 3π/7 + 4/9">
           <div class="chip-row" id="calcChips"></div>
           <div class="calc-out" id="calcOut"><span class="muted">输入一个表达式即可开始验算。</span></div>
@@ -566,7 +534,7 @@ body[data-theme="light"] .topbar { background: linear-gradient(180deg, rgba(255,
         </section>
 
         <section class="tabpane" id="tab-hint">
-          <p class="muted">提示会扣分，但总比卡住强。</p>
+          <p class="muted">原式还原可查看两级提示。</p>
           <div class="hint-actions">
             <button class="btn" id="hint1Btn">① 结构提示 <em>-20</em></button>
             <button class="btn" id="hint2Btn">② 类型提示 <em>-45</em></button>
@@ -596,13 +564,22 @@ body[data-theme="light"] .topbar { background: linear-gradient(180deg, rgba(255,
         </section>
 
         <section class="tabpane" id="tab-help">
+          <h4 class="sec-title">选择训练</h4>
+          <ul class="help-list">
+            <li>比大小每题 15 秒，按左右键选择。估数挑战允许小数，相对误差不超过 3% 算答对。</li>
+            <li>24 点里先选一张牌，再点运算符和另一张牌。四张牌各用一次，除法保留分数。试试先凑出 6 × 4 或 3 × 8。</li>
+            <li>数轴定位可拖动或用方向键微调。越靠近正确位置得分越高。</li>
+            <li>心算冲刺用数字键 1 到 4 选择答案，连续答对加分。按 P 暂停。</li>
+            <li>山径闯关每站 5 题，答对 3、4、5 题分别得 1、2、3 星。每日挑战以本机日期出题，首轮答对至少 3 题奖励 150 XP。</li>
+            <li>积分同时计入经验，每 1000 XP 升一级。错题重练每次最多 10 题，答对后从错题本移除。</li>
+          </ul>
           <h4 class="sec-title">怎么玩</h4>
           <ol class="help-list">
             <li>屏幕中央给出一个<b>已经四舍五入过</b>的十进制小数，它由有理数、无理数、超越数组合而成。</li>
-            <li>你要用按钮拼出它<b>未被截断的原式</b>。判定标准：你算出的值必须落在"能四舍五入成屏幕上那个数"的范围里。</li>
+            <li>用整数和常数拼出原式。与原值相差不超过显示精度的半个末位单位即通过。例如显示 4 位小数时，允许误差为 0.00005。</li>
             <li>答案里<b>不许出现小数点</b>——想写 1.5 就写 3/2。这既是防作弊，也是数感的核心。</li>
             <li>数值完全精确（误差小于 1e-9）有额外加分；和出题人的写法完全一致还有"正中靶心"加分。</li>
-            <li>右侧<b>验算区</b>可以随便试算，看你的值离目标还差多少、前几位小数对上了。</li>
+            <li><b>验算区</b>可以随便试算，看你的值离目标还差多少、前几位小数对上了。</li>
           </ol>
           <h4 class="sec-title">表达式写法</h4>
           <ul class="help-list">
@@ -619,16 +596,29 @@ body[data-theme="light"] .topbar { background: linear-gradient(180deg, rgba(255,
             <li>数字键盘直接敲表达式，按钮盘只是辅助。</li>
           </ul>
           <h4 class="sec-title">关于"数感"</h4>
-          <p class="muted">熟悉常数的小数前几位，是识别原式的唯一捷径：π≈3.14159265、e≈2.71828183、√2≈1.41421356、φ≈1.61803399、ln2≈0.69314718、γ≈0.57721566、ζ(3)≈1.20205690、G≈0.91596559。剩下的就是把小数拆成"某个常数 × 有理数"的直觉。</p>
+          <p class="muted">熟悉常数的小数前几位，是识别原式的方法之一：π≈3.14159265、e≈2.71828183、√2≈1.41421356、φ≈1.61803399、ln2≈0.69314718、γ≈0.57721566、ζ(3)≈1.20205690、G≈0.91596559。剩下的就是把小数拆成"某个常数 × 有理数"的直觉。</p>
         </section>
 
       </div>
-    </aside>
-  </main>
+   </section>
+  </aside>
+ </main>
+ <footer><span>数感训练场　/　NUMBER SENSE LAB</span><span id="glossaryMount"></span><span>进度保存在本机浏览器</span></footer>
 </div>
-
-<div class="toast" id="toast"></div>
-
+<dialog id="settings" class="sheet">
+ <div class="sheet-head"><h2>训练设置</h2><button class="icon-btn" data-close aria-label="关闭"><svg class="ic x" aria-hidden="true"><use href="#ic-x"/></svg></button></div>
+ <label>按键与答题音效<input id="fxVolume" type="range" min="0" max="100"><output></output></label>
+ <label>营地音乐<input id="musicVolume" type="range" min="0" max="100"><output></output></label>
+ <div class="setting-actions"><button class="btn" id="testSound">试听音效</button><button class="btn" id="muteAll"></button></div>
+ <label>自动进入下一题<input type="checkbox" id="advance"></label>
+ <label>减少动态效果<input type="checkbox" id="lowMotion"></label>
+ <p class="muted">音乐与音效由浏览器实时合成。切换窗口或暂停时自动静音。自动下一题用于原式还原、比大小和估数。</p>
+</dialog>
+<dialog id="awards" class="sheet">
+ <div class="sheet-head"><h2>成就手册</h2><button class="icon-btn" data-close aria-label="关闭"><svg class="ic x" aria-hidden="true"><use href="#ic-x"/></svg></button></div>
+ <div id="awardsBody"></div>
+</dialog>
+<div class="toast" role="status" id="toast"></div>
 <script>
 /* =========================================================================
  * 数感训练场 · 核心逻辑（纯计算，零 DOM 依赖，可在 Node 中直接测试）
@@ -1017,7 +1007,7 @@ body[data-theme="light"] .topbar { background: linear-gradient(180deg, rgba(255,
     if (a.funcs.length) {
       txt += '用到的函数：' + a.funcs.map(function (f) { return FUNC_CN[f] || f; }).join('、') + '。';
     }
-    if (extra.indexOf('超越数') >= 0) txt += '（超越数的小数位是"随机"的，只能靠记忆里的前几位去认。）';
+    if (extra.indexOf('超越数') >= 0) txt += '可以先对照常数表，试试乘除一个小整数。';
     return txt;
   }
 
@@ -1305,6 +1295,255 @@ body[data-theme="light"] .topbar { background: linear-gradient(180deg, rgba(255,
 
 </script>
 <script>
+/* Deterministic question sets and exact rational arithmetic. */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.Puzzles = factory();
+})(globalThis, function () {
+  'use strict';
+  function seeded(label) {
+    let n = 2166136261;
+    for (const c of String(label)) n = Math.imul(n ^ c.charCodeAt(0), 16777619);
+    return function () {
+      n = n + 0x6D2B79F5 | 0;
+      let x = Math.imul(n ^ n >>> 15, 1 | n);
+      x ^= x + Math.imul(x ^ x >>> 7, 61 | x);
+      return ((x ^ x >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  const rand = (rng, a, b) => a + Math.floor(rng() * (b - a + 1));
+  const pick = (rng, a) => a[rand(rng, 0, a.length - 1)];
+  function shuffle(rng, a) {
+    a = a.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = rand(rng, 0, i);
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+  function fraction(n, d = 1, expr = String(n)) {
+    if (!d) return null;
+    let x = Math.abs(n), y = Math.abs(d);
+    while (y) [x,y] = [y,x % y];
+    x *= Math.sign(d);
+    n /= x; d /= x;
+    return {n, d, expr, label: d === 1 ? String(n) : n + '/' + d};
+  }
+  function combine(a,b,op) {
+    const text = '(' + a.expr + op + b.expr + ')';
+    if (op === '+') return fraction(a.n*b.d + b.n*a.d, a.d*b.d, text);
+    if (op === '−') return fraction(a.n*b.d - b.n*a.d, a.d*b.d, text);
+    if (op === '×') return fraction(a.n*b.n, a.d*b.d, text);
+    if (op === '÷') return fraction(a.n*b.d, a.d*b.n, text);
+    return null;
+  }
+  const numbers = values => values.map(n => fraction(n));
+  function solve(cards) {
+    if (cards.length === 1) return cards[0].n === 24 * cards[0].d ? {expr:cards[0].expr, moves:[]} : null;
+    for (let i=0;i<cards.length;i++) for (let j=0;j<cards.length;j++) {
+      if (i===j) continue;
+      for (const op of ['+','×','−','÷']) {
+        if (i>j && (op==='+' || op==='×')) continue;
+        const a=cards[i], b=cards[j], v=combine(a,b,op);
+        if (!v) continue;
+        const rest=cards.filter((_,k)=>k!==i && k!==j);
+        const sol=solve([...rest,v]);
+        if (sol) {
+          sol.moves.unshift({i,j,op,label:a.label+' '+op+' '+b.label+' = '+v.label});
+          return sol;
+        }
+      }
+    }
+    return null;
+  }
+  function cards(rng=Math.random, level=1) {
+    for(let tries=0; tries<40; tries++) {
+      const values=Array.from({length:4},()=>rand(rng,1,level>=3?13:9));
+      const answer=solve(numbers(values));
+      if (answer) return {kind:'cards',values,answer:answer.expr};
+    }
+    return {kind:'cards',values:[1,2,3,4],answer:'1×2×3×4'};
+  }
+  function line(rng=Math.random, level=1) {
+    const type=rand(rng,0,Math.min(3,level));
+    let expr, truth, min=0, max=1;
+    if (type===0) {
+      const d=rand(rng,3,18), n=rand(rng,1,d-1);
+      expr=n+' / '+d; truth=n/d;
+    } else if (type===1) {
+      const v=pick(rng,[2,3,5,6,7,8,10,11,12,14,15,17,18,19,20,21,22,23]);
+      expr='√'+v; truth=Math.sqrt(v); max=5;
+    } else if (type===2) {
+      const a=rand(rng,1,9), b=rand(rng,3,12);
+      expr=a+'π / '+b; truth=a*Math.PI/b; min=Math.floor(truth)-1; max=min+3;
+    } else {
+      const a=rand(rng,2,9), b=rand(rng,3,9);
+      expr='ln('+a+') − √'+b; truth=Math.log(a)-Math.sqrt(b); min=-3; max=1;
+    }
+    return {kind:'line',expr,truth,min,max};
+  }
+  function pinpoint(q,fraction) {
+    const value=q.min+(q.max-q.min)*fraction;
+    const error=Math.abs(value-q.truth)/(q.max-q.min);
+    return {value,error,score:Math.max(0,Math.round(120-600*error)),ok:error<=.08+1e-9};
+  }
+  function choice(rng, kind='math',level=1) {
+    const r=(a,b)=>rand(rng,a,b);
+    let expr,answer,note,values;
+    if (kind==='sequence') {
+      const start=r(1,12), step=r(2,8), change=level===1?0:r(1,5);
+      const seq=Array.from({length:5},(_,i)=>start+step*i+change*i*(i-1)/2);
+      answer=seq.pop(); expr=seq.join('，')+'，?';
+      note=change?'相邻两数的差每次增加 '+change+'，最后一步加 '+(step+change*3)+'。':'每次加 '+step+'。';
+    } else if (kind==='max') {
+      const base=r(7,18), nums=shuffle(rng,[1,2,3,4]);
+      const options=nums.map(n=>({t:(base+n-1)+' / '+(base+n), v:(base+n-1)/(base+n)}));
+      values=options.map(o=>o.t); answer=options.find(o=>o.v===Math.max(...options.map(o=>o.v))).t;
+      expr='哪个分数最大？'; note='每项都比 1 少一个单位分数。分母越大，差距越小。';
+    } else {
+      const a=r(3,level*12+6), b=r(2,level*5+5), c=r(2,9);
+      switch(r(0,level===1?2:level===2?4:6)){
+        case 0: answer=a+b; expr=a+' + '+b; break;
+        case 1: answer=a; expr=(a+b)+' − '+b; break;
+        case 2: answer=b*c; expr=b+' × '+c; break;
+        case 3: answer=a; expr=(a*c)+' ÷ '+c; break;
+        case 4: answer=a+b*c; expr=a+' + '+b+' × '+c; note='先算乘法，'+b+' × '+c+' = '+b*c+'。'; break;
+        case 5: answer=b*b-c; expr=b+'² − '+c; break;
+        case 6: {
+          const rate=pick(rng,[5,10,15,20,25,30,40,60,75]), base=b*20;
+          answer=base*rate/100;expr=base+' × '+rate+'%';note=rate+'% 等于 '+rate+'/100。';break;
+        }
+      }
+      note=note||expr+' = '+answer;
+    }
+    if(!values) {
+      const offsets=shuffle(rng,[-10,-5,-2,-1,1,2,5,10]);
+      values=[answer,...offsets.slice(0,3).map(n=>answer+n)].map(String);
+    }
+    return {kind:'choice',expr,answer:String(answer),options:shuffle(rng,values),note};
+  }
+  const stages=['溪谷起点','蕨叶小径','松林木桥','山间驿站','云杉坡','湖畔营地','风铃峡谷','鸟鸣岭','星落山口','日照岩壁','云上栈道','雪线之巅'];
+  function expedition(index,seed){
+    const rng=seeded(seed), level=Math.min(4,1+Math.floor(index/3));
+    const types=shuffle(rng,['math','line','sequence',index>1?'max':'math',index>2?'cards':'line']);
+    return types.map(t=>t==='line'?line(rng,level):t==='cards'?cards(rng,level):choice(rng,t,level));
+  }
+  return {seeded,shuffle,stages,expedition,choice,line,pinpoint,cards,combine,numbers,solve};
+});
+
+</script>
+<script>
+/* A small stereo instrument. All timing is in the AudioContext clock. */
+(function () {
+  'use strict';
+  let ctx, master, fx, music, echo, loop, cursor=0, beat=0, lastKey=0, suspended=false;
+  const options={sound:true,fxVolume:72,musicVolume:0};
+  const hz=n=>440*Math.pow(2,(n-69)/12);
+  function gain(bus,to,time=.025) {
+    bus.gain.setTargetAtTime(to,ctx.currentTime,time);
+  }
+  function unlock() {
+    if (!options.sound || document.hidden) return;
+    if(!ctx) {
+      const Audio=window.AudioContext||window.webkitAudioContext;
+      if(!Audio) return;
+      try {
+        ctx=new Audio();
+        const limit=ctx.createDynamicsCompressor();
+        limit.threshold.value=-13;limit.knee.value=12;limit.ratio.value=5;
+        master=ctx.createGain();master.connect(limit).connect(ctx.destination);
+        fx=ctx.createGain();music=ctx.createGain();
+        fx.connect(master); music.connect(master);
+        echo=ctx.createDelay(.5);echo.delayTime.value=.21;
+        const tone=ctx.createBiquadFilter();tone.frequency.value=2300;
+        const tail=ctx.createGain();tail.gain.value=.19;
+        echo.connect(tone).connect(tail).connect(echo);tail.connect(fx);
+        fx.gain.value=options.fxVolume/100;
+        music.gain.value=options.musicVolume/100;
+        master.gain.value=0;
+        mix();
+      } catch (_) {ctx=null;return}
+    }
+    if(ctx.state==='suspended')ctx.resume().catch(()=>{});
+  }
+  function note(bus,t,n,vol,duration,wave='sine',pan=0,bend=0,send=false){
+    const osc=ctx.createOscillator(), env=ctx.createGain();
+    osc.type=wave;osc.frequency.value=hz(n);
+    if(bend)osc.frequency.exponentialRampToValueAtTime(hz(n+bend),t+duration*.65);
+    env.gain.setValueAtTime(0,t);
+    env.gain.linearRampToValueAtTime(vol,t+Math.min(.012,duration/5));
+    env.gain.exponentialRampToValueAtTime(.0001,t+duration);
+    osc.connect(env);
+    if(ctx.createStereoPanner) {
+      const p=ctx.createStereoPanner();p.pan.value=pan;env.connect(p).connect(bus);
+    } else env.connect(bus);
+    if(send) env.connect(echo);
+    osc.start(t);osc.stop(t+duration+.01);
+  }
+  function pluck(t,key,pan,vol=1){
+    note(fx,t,key,.20*vol,.54,'sine',pan,0,true);
+    note(fx,t,key+12.03,.065*vol,.23,'triangle',pan);
+    note(fx,t,key+19,.04*vol,.13,'sine',pan);
+  }
+  function schedule(){
+    const chords=[[50,57,61,64],[45,52,57,61],[47,54,57,62],[43,50,57,59]];
+    if(cursor<ctx.currentTime)cursor=ctx.currentTime+.03;
+    while(cursor<ctx.currentTime+.23){
+      const chord=chords[Math.floor(beat/8)%4], slot=beat%8;
+      if(!slot) {
+        note(music,cursor,chord[0]-12,.17,3.7);
+        chord.slice(1).forEach((key,i)=>note(music,cursor+i*.07,key,.07,3.3,'sine',i*.4-.4));
+      }
+      if(slot!==3 && slot!==7) {
+        const key=chord[[0,2,1,3,2,3,1,2][slot]]+12;
+        note(music,cursor,key,.092,1.05,'sine',slot%2?.3:-.24);
+        note(music,cursor,key+12,.016,.38,'triangle',.19);
+      }
+      if(slot===7 && beat%16===15) note(music,cursor,beat%32===15?76:78,.044,1.35);
+      cursor+=60/84/2;beat++;
+    }
+  }
+  function mix(){
+    if(!ctx)return;
+    const audible=options.sound&&!document.hidden&&!suspended;
+    gain(master,audible?.88:0,.012);
+    gain(fx,options.fxVolume/100);
+    gain(music,options.musicVolume/100);
+    if(audible&&options.musicVolume>0){
+      if(!loop){schedule();loop=setInterval(schedule,110)}
+    }else{clearInterval(loop);loop=null}
+    if(document.hidden&&ctx.state==='running')ctx.suspend().catch(()=>{});
+    if(!document.hidden && audible && ctx.state==='suspended')ctx.resume().catch(()=>{});
+  }
+  function play(id,combo=0){
+    if(suspended||document.hidden||!options.sound||!options.fxVolume)return;
+    unlock();if(!ctx)return;
+    const t=ctx.currentTime+.008;
+    if(id==='type'||id==='click'){
+      if(t-lastKey<.034&&lastKey)return;
+      lastKey=t;const key=id==='type'?79:68;
+      note(fx,t,key,.08,.084,'sine',0,-4);note(fx,t,key-12,.048,.053,'triangle',0,-6);
+    } else if(id==='bad'){
+      note(fx,t,57,.15,.36,'triangle',-.15,-2);note(fx,t+.115,52,.15,.44,'sine',.13,-3);
+    } else if(id==='tick'){
+      note(fx,t,81,.09,.131,'sine',0,-1);
+    } else {
+      const keys=id==='win'?[62,66,69,74,78,81]:id==='hint'?[76,74]:id==='move'?[64,69]:combo>=3?[69,74,78,81]:[66,69,74];
+      keys.forEach((k,i)=>pluck(t+i*(id==='win'?.104:.079),k,(i/(keys.length-1)-.5)*.65,id==='hint'?.57:.85));
+    }
+  }
+  function configure(p){
+    for(const k of ['fxVolume','musicVolume'])options[k]=Number.isFinite(+p[k])?Math.max(0,Math.min(100,+p[k])):options[k];
+    options.sound=!!p.sound;mix();
+  }
+  document.addEventListener('pointerdown',unlock,{capture:true,passive:true});
+  document.addEventListener('keydown',unlock,true);
+  document.addEventListener('visibilitychange',mix);
+  window.CampSound={configure,unlock,play,pause(v){suspended=v;mix()}};
+})();
+
+</script>
+<script>
 /* =========================================================================
  * 数感训练场 · 界面与游戏流程
  * 依赖 core.js 暴露的 window.NS
@@ -1331,7 +1570,7 @@ body[data-theme="light"] .topbar { background: linear-gradient(180deg, rgba(255,
   }
   var SUP_DIGITS = ['⁰', '¹', '²', '³', '⁴', '⁵', '⁶', '⁷', '⁸', '⁹'];
   function sup(n) { return String(n).split('').map(function (c) { return SUP_DIGITS[+c] || c; }).join(''); }
-  function tolText(d) { return '5×10⁻' + sup(d) + '（也就是 ' + NS.formatPrecise(0.5 * Math.pow(10, -d)) + '）'; }
+  function tolText(d) { return '5×10⁻' + sup(d+1) + '（' + NS.formatPrecise(0.5 * Math.pow(10, -d)) + '）'; }
   function timeText(sec) {
     if (sec < 60) return sec.toFixed(1) + ' 秒';
     return Math.floor(sec / 60) + ' 分 ' + Math.round(sec % 60) + ' 秒';
@@ -1355,7 +1594,7 @@ body[data-theme="light"] .topbar { background: linear-gradient(180deg, rgba(255,
   var profile = Object.assign({
     player: '无名数感师', totalScore: 0, rounds: 0, solved: 0,
     bestRound: 0, bestStreak: 0, totalTime: 0,
-    theme: 'dark', sound: true, peek: false, tier: 2, autoTier: true
+    theme: 'light', sound: true, peek: false, tier: 2, autoTier: true
   }, loadJSON(KEY.profile, {}));
   var logs = loadJSON(KEY.log, []);
   var rank = loadJSON(KEY.rank, []);
@@ -1381,34 +1620,102 @@ body[data-theme="light"] .topbar { background: linear-gradient(180deg, rgba(255,
     bestStreak: profile.bestStreak,
     roundsPerGame: 10,
     round: 0, gameScore: 0, streak: 0, gameSolved: 0, gameTime: 0,
-    cur: null, timer: null, nextTimer: null, nextCountdown: null
+    cur: null, finished: false
   };
 
   /* ---------------- 音效 ---------------- */
-  var audioCtx = null;
-  function beep(freq, dur, type, gain) {
-    if (!S.sound) return;
-    try {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      var o = audioCtx.createOscillator(), g = audioCtx.createGain();
-      o.type = type || 'sine';
-      o.frequency.value = freq;
-      g.gain.value = gain || 0.05;
-      o.connect(g); g.connect(audioCtx.destination);
-      var t = audioCtx.currentTime;
-      g.gain.setValueAtTime(g.gain.value, t);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-      o.start(t); o.stop(t + dur + 0.02);
-    } catch (e) { /* 静默失败 */ }
-  }
-  var sfx = {
-    click: function () { beep(520, 0.05, 'square', 0.025); },
-    type: function () { beep(760, 0.03, 'triangle', 0.015); },
-    good: function () { beep(660, 0.12, 'sine', 0.06); setTimeout(function () { beep(880, 0.16, 'sine', 0.06); }, 90); setTimeout(function () { beep(1180, 0.2, 'sine', 0.05); }, 190); },
-    bad: function () { beep(220, 0.18, 'sawtooth', 0.05); setTimeout(function () { beep(160, 0.22, 'sawtooth', 0.045); }, 110); },
-    tick: function () { beep(400, 0.04, 'sine', 0.02); }
-  };
+  const audio=window.CampSound;
+  audio.configure(profile);
+  const sfx={};
+  for(const name of ['click','type','good','bad','tick','win','move','hint']) sfx[name]=combo=>audio.play(name,combo);
 
+  // Each mode has its own clock. Sleeping tabs and open dialogs do not spend play time.
+  const clocks=Object.create(null);
+  let mark=performance.now(), running=!document.hidden, manualPause=false;
+  function now(){return (clocks[S.mode]||0)+(running?performance.now()-mark:0)}
+  function syncClock(nextMode=S.mode){
+    clocks[S.mode]=now();mark=performance.now();
+    S.mode=nextMode;
+    running=!manualPause&&!document.hidden&&!$('dialog[open]');
+    audio.pause(manualPause);
+  }
+  function pause(value){
+    manualPause=value;syncClock();
+    $('#paused').hidden=!value;
+    for(const node of $$('.vista,.panel,.sidebar,.modes,.shortcuts')) node.inert=value;
+    if(value)$('#resumeBtn').focus({preventScroll:true});
+  }
+  function banner(title,headline,note,index,length,seconds,score,streak){
+    $('#qProgress').textContent=length?'第 '+index+' / '+length+' 题':title;
+    $('#steps').innerHTML=Array.from({length},(_,i)=>'<i class="'+(i+1<index?'past':i+1===index?'current':'')+'"></i>').join('');
+    $('#qTier').textContent=title;
+    $('#qTarget').textContent=headline;
+    $('#qTarget').className='target'+(String(headline).length>13?' long':String(headline).length>9?' medium':'');
+    $('#qNote').textContent=note;
+    $('#qTimer').classList.remove('urgent');
+    $('#qTimer').textContent=seconds;
+    S.visibleScore=score||0;S.visibleStreak=streak||0;
+    refreshHud();
+  }
+  function dayKey(date=new Date()){
+    return [date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-');
+  }
+  function updatePassport(){
+    const level=1+Math.floor(S.totalScore/1000);
+    const names=['新手徒步者','林间行者','山野向导','云海领航员','雪山探索家','数感大师'];
+    $('#level').textContent='Lv. '+level+'　'+names[Math.min(names.length-1,Math.floor((level-1)/3))];
+    $('#xpFill').style.width=(S.totalScore%1000/10)+'%';
+    $('#xp').textContent=(S.totalScore%1000)+' / 1000 XP';
+    $('#goal').textContent='今日答对 '+(profile.day===dayKey()?profile.today||0:0)+' 题';
+    $('#mistakesCount').textContent=profile.mistakes.length;
+    $('#dailyBtn').classList.toggle('checked',profile.daily===dayKey());
+    $('#dailyBtn').title=profile.daily===dayKey()?'今日已完成，可再练习':'每天一组新题';
+  }
+  function validQuestion(q){
+    if(!q || typeof q!=='object')return false;
+    if(q.kind==='cards')return typeof q.answer==='string' && Array.isArray(q.values) &&
+      q.values.length===4 && q.values.every(n=>Number.isInteger(n)&&n>0&&n<=13);
+    if(typeof q.expr!=='string')return false;
+    if(q.kind==='classic')return typeof q.answer==='string' && NS.tryEvaluate(q.answer).ok;
+    if(q.kind==='estimate')return Number.isFinite(q.truth);
+    if(q.kind==='line')return [q.min,q.max,q.truth].every(Number.isFinite) &&
+      q.min<q.max && q.min<=q.truth && q.truth<=q.max;
+    return q.kind==='choice' && Array.isArray(q.options) && q.options.length>=2 &&
+      q.options.length<=4 && q.options.every(x=>typeof x==='string') && q.options.includes(q.answer);
+  }
+  function normalize(){
+    profile.mistakes=Array.isArray(profile.mistakes)?profile.mistakes.filter(validQuestion).slice(0,60):[];
+    profile.stars=Array.isArray(profile.stars)?Array.from(profile.stars.slice(0,12),n=>Number.isInteger(n)&&n>=0&&n<=3?n:0):[];
+    if(!profile.modes||typeof profile.modes!=='object')profile.modes={};
+    profile.fxVolume=Number.isFinite(profile.fxVolume)?profile.fxVolume:72;
+    profile.musicVolume=Number.isFinite(profile.musicVolume)?profile.musicVolume:0;
+    profile.advance=profile.advance!==false;
+    profile.today=Number(profile.today)||0;
+    document.body.classList.toggle('calm',!!profile.lowMotion);
+    audio.configure(profile);
+  }
+  function burst(){
+    if(!Element.prototype.animate||profile.lowMotion||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    const board=$('.vista');
+    for(let i=0;i<22;i++){
+      const chip=el('i','confetti');board.append(chip);
+      chip.style.background=['#ffe19c','#ff9263','#95edd0','#fff'][i%4];
+      const dx=(Math.random()-.5)*Math.min(board.clientWidth,500);
+      chip.animate([{transform:'translate(0,0)',opacity:1},{transform:'translate('+dx+'px,-'+(35+Math.random()*80)+'px) rotate(140deg)',offset:.4},{transform:'translate('+dx*1.4+'px,160px) rotate(420deg)',opacity:0}],{duration:800+Math.random()*480,easing:'ease-out'}).onfinish=()=>chip.remove();
+    }
+  }
+  function remember(question){
+    const key=JSON.stringify(question);
+    profile.mistakes=[question,...profile.mistakes.filter(q=>JSON.stringify(q)!==key)].slice(0,60);
+  }
+  function hydrateMistakes(){
+    if(profile.mistakes)return;
+    profile.mistakes=[];
+    for(const e of logs.slice().reverse())if(!e.ok && e.mode==='classic' && e.target && e.shown){
+      remember({kind:'classic',expr:e.shown,answer:e.target});
+    }
+  }
+  hydrateMistakes();normalize();
   /* ---------------- 浮层提示 ---------------- */
   var toastTimer = null;
   function toast(msg, kind) {
@@ -1421,10 +1728,12 @@ body[data-theme="light"] .topbar { background: linear-gradient(180deg, rgba(255,
 
   /* ---------------- 顶栏 ---------------- */
   function refreshHud() {
-    $('#hudScore').textContent = S.gameScore;
-    $('#hudStreak').textContent = S.streak;
+    $('#hudScore').textContent = S.mode==='classic'?S.gameScore:S.visibleScore;
+    $('#hudStreak').textContent = S.mode==='classic'?S.streak:S.visibleStreak;
     $('#hudTotal').textContent = S.totalScore;
     $('#soundBtn').classList.toggle('off', !S.sound);
+    $('#soundBtn').setAttribute('aria-pressed',String(S.sound));
+    updatePassport();
   }
 
   /* ---------------- 按钮盘 ---------------- */
@@ -1441,7 +1750,7 @@ body[data-theme="light"] .topbar { background: linear-gradient(180deg, rgba(255,
       title: '运算', keys: [
         ['+', '+', 'k'], ['−', '-', 'k'], ['×', '×', 'k'], ['÷', '÷', 'k'],
         ['^', '^', 'k'], ['√', '√', 'k'], ['(', '(', 'k'], [')', ')', 'k'],
-        ['!', '!', 'k'], ['/', '/', 'k'], ['.', null, 'k locked']
+        ['!', '!', 'k'], ['/', '/', 'k'], ['π', 'π', 'k'], ['e', 'e', 'k']
       ]
     },
     {
@@ -1468,9 +1777,9 @@ body[data-theme="light"] .topbar { background: linear-gradient(180deg, rgba(255,
           b.title = '答案里不允许出现小数点';
           b.classList.add('locked');
         } else if (cls.indexOf('act-back') >= 0) {
-          b.onclick = function () { doBackspace(); };
+          b.id='backspaceBtn';b.onclick=doBackspace;
         } else if (cls.indexOf('act-clear') >= 0) {
-          b.onclick = function () { $('#answerInput').value = ''; updateValidity(); $('#answerInput').focus(); sfx.click(); };
+          b.id='clearBtn';b.onclick = function () { $('#answerInput').value = ''; updateValidity();sfx.click(); };
         } else {
           b.onclick = function () { insertAnswer(ins); sfx.type(); };
         }
@@ -1484,7 +1793,7 @@ body[data-theme="light"] .topbar { background: linear-gradient(180deg, rgba(255,
     var box = el('div', 'pad-group');
     box.appendChild(el('h5', null, '常数'));
     var keys = el('div', 'pad-keys');
-    NS.CONSTANTS.filter(function (c) { return c.quick; }).forEach(function (c) {
+    NS.CONSTANTS.filter(function (c) { return (c.quick && !['π','e'].includes(c.sym)) || ['√7','τ','√10'].includes(c.sym); }).forEach(function (c) {
       var b = el('button', 'pad-btn soft', c.sym);
       b.setAttribute('type', 'button');
       b.title = c.cn + '（' + c.cat + '）';
@@ -1496,12 +1805,13 @@ body[data-theme="light"] .topbar { background: linear-gradient(180deg, rgba(255,
   }
 
   function insertAnswer(text) {
+    if(S.cur.done)return;
     var inp = $('#answerInput');
     var start = inp.selectionStart === null ? inp.value.length : inp.selectionStart;
     var end = inp.selectionEnd === null ? start : inp.selectionEnd;
     inp.value = inp.value.slice(0, start) + text + inp.value.slice(end);
     var pos = start + text.length;
-    inp.focus();
+    if(!matchMedia('(pointer:coarse)').matches)inp.focus({preventScroll:true});
     try { inp.setSelectionRange(pos, pos); } catch (e) { }
     updateValidity();
   }
@@ -1516,7 +1826,7 @@ body[data-theme="light"] .topbar { background: linear-gradient(180deg, rgba(255,
     } else {
       inp.value = inp.value.slice(0, start) + inp.value.slice(end);
     }
-    inp.focus();
+    if(!matchMedia('(pointer:coarse)').matches)inp.focus({preventScroll:true});
     try { inp.setSelectionRange(start, start); } catch (e) { }
     updateValidity();
     sfx.click();
@@ -1552,7 +1862,7 @@ body[data-theme="light"] .topbar { background: linear-gradient(180deg, rgba(255,
     var box = $('#validity');
     var raw = $('#answerInput').value;
     if (S.cur && S.cur.done) { box.className = 'validity'; box.textContent = '本题已结束'; return; }
-    if (!raw.trim()) { box.className = 'validity'; box.textContent = '等待输入……'; return; }
+    if (!raw.trim()) { box.className = 'validity'; box.textContent = '支持键盘输入，按 Enter 提交'; return; }
     var c = checkAnswer(raw);
     if (!c.ok) { box.className = 'validity bad'; box.textContent = '✗ ' + c.msg; return; }
     if (S.peek) {
@@ -1560,7 +1870,7 @@ body[data-theme="light"] .topbar { background: linear-gradient(180deg, rgba(255,
       box.textContent = '= ' + NS.formatPrecise(c.value, 12);
     } else {
       box.className = 'validity ok';
-      box.textContent = '✓ 表达式合法（数值已隐藏，用右侧验算区偷偷看）';
+      box.textContent = '✓ 表达式合法';
     }
   }
 
@@ -1570,44 +1880,54 @@ body[data-theme="light"] .topbar { background: linear-gradient(180deg, rgba(255,
     return Math.min(4, 1 + Math.floor(S.streak / 2));
   }
 
-  function stopTimer() {
-    if (S.timer) { clearInterval(S.timer); S.timer = null; }
+  function classicHeader(){
+    const cur=S.cur,t=cur.target;
+    banner('原式还原　/　'+t.tierName+' · '+t.label,t.shown,'四舍五入到 '+t.digits+' 位小数，试着还原它的原式',S.round,S.roundsPerGame,
+      (cur.elapsed??((now()-cur.t0)/1000)).toFixed(1)+' 秒',S.gameScore,S.streak);
+    $('#qCaption').textContent='用整数、运算符和常数拼出原式。小数请改写成分数。';
+    $('#qNote').title='允许与原值相差半个末位单位，精确还原有额外奖励。';
+    if(S.finished)banner('原式还原 · 结算',S.gameScore+' 分','解出 '+S.gameSolved+' / '+S.roundsPerGame+' 题',0,0,'已结束',S.gameScore,S.streak);
+    $('#submitBtn').innerHTML=(S.finished?'再来一局':cur.done?'下一题':'提交答案')+' <svg class="ic" aria-hidden="true"><use href="#ic-arrow"/></svg>';
+    $('#answerInput').disabled=cur.done;
+    $('#quickHint').lastChild.textContent=!cur.hints.includes(1)?'提示 −20':!cur.hints.includes(2)?'提示 −45':'查看提示';
+    $('#pad').inert=cur.done;
+    $('#pad').hidden=cur.done;
+    for(const b of $$('#quickHint,#revealBtn'))b.disabled=cur.done;
+    if(cur.done)updateValidity();
   }
-  function startTimer() {
-    stopTimer();
-    var t0 = S.cur.t0;
-    S.timer = setInterval(function () {
-      if (!S.cur) return;
-      var sec = (performance.now() - t0) / 1000;
-      $('#qTimer').textContent = sec.toFixed(1) + ' 秒';
-    }, 100);
+
+  function tick(){
+    if(!running)return;
+    if(S.mode==='classic' && S.cur){
+      if(!S.cur.done)$('#qTimer').textContent=((now()-S.cur.t0)/1000).toFixed(1)+' 秒';
+      else if(!S.finished && S.cur.advanceAt && profile.advance){
+        const left=S.cur.advanceAt-now();
+        const n=$('#nextCount');
+        if(n)n.textContent=Math.max(0,Math.ceil(left/1000))+' 秒后自动继续';
+        if(left<=0)nextRound();
+      }
+    }else if(S.mode==='compare'||S.mode==='estimate')window.MiniGames.tick();
+    else window.Arcade.tick();
   }
 
   function startGame() {
-    S.round = 0; S.gameScore = 0; S.streak = 0; S.gameSolved = 0; S.gameTime = 0;
+    S.finished=false; S.round = 0; S.gameScore = 0; S.streak = 0; S.gameSolved = 0; S.gameTime = 0;
     S.cur = null;
     refreshHud();
     newRound();
   }
 
   function newRound() {
-    clearTimeout(S.nextTimer);
-    clearInterval(S.nextCountdown);
-    stopTimer();
     if (S.round >= S.roundsPerGame) { showSummary(); return; }
     S.round++;
-    profile.rounds++;
     var tier = currentTier();
-    var t = NS.makeTarget(tier, { avoid: S.cur && S.cur.target ? S.cur.target.shown : null });
+    var t = !profile.rounds && !S.cur && tier===1
+      ? {display:'π/2',value:Math.PI/2,shown:'1.5708',tier:1,tierName:'简单',label:'常数与分数',digits:4}
+      : NS.makeTarget(tier, {avoid:S.cur?.target.shown});
     S.cur = {
-      target: t, t0: performance.now(), hints: [], wrongs: 0,
+      target: t, t0: now(), hints: [], wrongs: 0,
       revealed: false, done: false, calcUses: 0
     };
-    $('#qTier').textContent = t.tierName + ' · ' + t.label;
-    $('#qProgress').textContent = '第 ' + S.round + ' / ' + S.roundsPerGame + ' 题';
-    $('#qCaption').textContent = '这个数由有理数、无理数、超越数组合而成，已被四舍五入到 ' + t.digits + ' 位小数。请还原它未截断的原式。';
-    $('#qTarget').textContent = t.shown;
-    $('#qNote').textContent = '判定规则：你算出的值四舍五入到 ' + t.digits + ' 位小数后，必须等于上面的数（允许误差 ' + tolText(t.digits) + '）。';
     $('#answerInput').value = '';
     $('#feedback').innerHTML = '';
     $('#hintList').innerHTML = '<span class="muted">还没有使用提示。</span>';
@@ -1618,8 +1938,8 @@ body[data-theme="light"] .topbar { background: linear-gradient(180deg, rgba(255,
       b.classList.toggle('active', S.autoTier ? v === 0 : v === S.tier);
     });
     updateValidity();
-    startTimer();
-    if (S.mode === 'classic') $('#answerInput').focus();
+    classicHeader();runCalc();
+    if(!matchMedia('(pointer:coarse)').matches && document.activeElement===$('#submitBtn'))$('#answerInput').focus({preventScroll:true});
   }
 
   function renderScoreLines(score) {
@@ -1630,18 +1950,19 @@ body[data-theme="light"] .topbar { background: linear-gradient(180deg, rgba(255,
   }
 
   function submitAnswer() {
-    if (!S.cur) return;
+    if (!S.cur||!running) return;
+    if (S.finished) { startGame(); return; }
     if (S.cur.done) { nextRound(); return; }
     var raw = $('#answerInput').value;
     var c = checkAnswer(raw);
     if (!c.ok) { toast(c.msg, 'bad'); sfx.bad(); return; }
     var t = S.cur.target;
     var j = NS.judge(c.value, t.value, t.digits);
-    var seconds = (performance.now() - S.cur.t0) / 1000;
+    var seconds = (now() - S.cur.t0) / 1000;
 
     if (!j.matchRound) {
       S.cur.wrongs++;
-      sfx.bad();
+      S.streak=0;refreshHud();sfx.bad();
       var dd = NS.digitDiff(t.shown, c.value);
       var sameCount = 0;
       for (var i = 0; i < dd.length; i++) {
@@ -1669,11 +1990,10 @@ body[data-theme="light"] .topbar { background: linear-gradient(180deg, rgba(255,
 
     // —— 答对 ——
     S.cur.done = true;
-    stopTimer();
     var perfect = j.exact;
     var canonical = exprKey(raw) === exprKey(t.display);
     var score = NS.scoreRound({
-      tier: t.tier, seconds: seconds, hints: S.cur.hints,
+      tier: t.tier, seconds: seconds, hintsUsed: S.cur.hints,
       wrongs: S.cur.wrongs, perfect: perfect, canonical: canonical,
       streak: S.streak, revealed: S.cur.revealed
     });
@@ -1683,12 +2003,7 @@ body[data-theme="light"] .topbar { background: linear-gradient(180deg, rgba(255,
     S.totalScore += score.total;
     S.gameSolved++;
     S.gameTime += seconds;
-    profile.solved++;
-    profile.totalTime += seconds;
-    profile.bestRound = Math.max(profile.bestRound, score.total);
-    saveProfile();
-    refreshHud();
-    sfx.good();
+    S.cur.elapsed=seconds;classicHeader();sfx.good(S.streak);burst();
 
     pushLog({
       mode: 'classic', tier: t.tier, tierName: t.tierName, target: t.display,
@@ -1717,26 +2032,18 @@ body[data-theme="light"] .topbar { background: linear-gradient(180deg, rgba(255,
     $('#feedback').innerHTML = html2;
     bindFeedbackActions();
 
-    var left = 5;
-    S.nextCountdown = setInterval(function () {
-      left--;
-      var n = $('#nextCount');
-      if (n) n.textContent = left + ' 秒后自动继续';
-      if (left <= 0) clearInterval(S.nextCountdown);
-    }, 1000);
-    S.nextTimer = setTimeout(function () { nextRound(); }, 5200);
+    if(profile.advance)S.cur.advanceAt=now()+5200;
+    else $('#nextCount').remove();
   }
 
   function revealAnswer() {
     if (!S.cur || S.cur.done) return;
     S.cur.revealed = true;
     S.cur.done = true;
-    stopTimer();
     var t = S.cur.target;
     var r = NS.tryEvaluate(t.display);
-    var seconds = (performance.now() - S.cur.t0) / 1000;
-    profile.totalTime += seconds;
-    S.streak = 0;
+    var seconds = (now() - S.cur.t0) / 1000;
+    S.cur.elapsed=seconds;S.streak = 0;classicHeader();sfx.hint();
     refreshHud();
     pushLog({
       mode: 'classic', tier: t.tier, tierName: t.tierName, target: t.display,
@@ -1759,7 +2066,7 @@ body[data-theme="light"] .topbar { background: linear-gradient(180deg, rgba(255,
     $$('#feedback [data-act]').forEach(function (b) {
       b.onclick = function () {
         var a = b.dataset.act;
-        if (a === 'next') { clearTimeout(S.nextTimer); clearInterval(S.nextCountdown); nextRound(); }
+        if (a === 'next') { nextRound(); }
         else if (a === 'toCalc') { switchTab('calc'); $('#calcInput').value = $('#answerInput').value; runCalc(); }
         else if (a === 'hint1') { switchTab('hint'); useHint(1); }
       };
@@ -1767,8 +2074,8 @@ body[data-theme="light"] .topbar { background: linear-gradient(180deg, rgba(255,
   }
 
   function showSummary() {
-    clearTimeout(S.nextTimer);
-    stopTimer();
+    if(S.finished)return;S.finished=true;classicHeader();
+    if(S.gameSolved){sfx.win();burst()}else sfx.hint();
     var acc = profile.rounds ? Math.round(profile.solved / profile.rounds * 100) : 0;
     var avg = S.gameSolved ? S.gameTime / S.gameSolved : 0;
     $('#feedback').innerHTML = '<div class="fb">' +
@@ -1784,14 +2091,12 @@ body[data-theme="light"] .topbar { background: linear-gradient(180deg, rgba(255,
     $$('#feedback [data-act]').forEach(function (b) {
       b.onclick = function () {
         if (b.dataset.act === 'again') startGame();
-        else submitRank(S.gameScore, '经典模式', '10 题 · 解出 ' + S.gameSolved + ' 题 · 平均 ' + timeText(avg));
+        else if(!b.disabled){b.disabled=!!S.gameScore;submitRank(S.gameScore, '经典模式', '10 题 · 解出 ' + S.gameSolved + ' 题 · 平均 ' + timeText(avg));}
       };
     });
   }
 
   function nextRound() {
-    clearTimeout(S.nextTimer);
-    clearInterval(S.nextCountdown);
     if (S.round >= S.roundsPerGame) { showSummary(); return; }
     newRound();
   }
@@ -1803,7 +2108,7 @@ body[data-theme="light"] .topbar { background: linear-gradient(180deg, rgba(255,
     var item = el('div', 'hint-item');
     item.innerHTML = '<h6>提示 ' + level + '</h6><div>' + esc(text) + '</div>';
     box.appendChild(item);
-    box.scrollTop = box.scrollHeight;
+    box.scrollTop = box.scrollHeight; if(level<3){const info=el('div','inline-clue',text);$('#feedback').prepend(info);}
   }
 
   function useHint(level) {
@@ -1814,8 +2119,9 @@ body[data-theme="light"] .topbar { background: linear-gradient(180deg, rgba(255,
     S.cur.hints.push(level);
     if (level === 1) pushHint(1, NS.structureHint(t.display));
     else if (level === 2) pushHint(2, NS.typeHint(t.display));
-    else { pushHint(3, '原式：' + t.display); revealAnswer(); }
-    sfx.click();
+    else { revealAnswer();return; }
+    classicHeader();
+    sfx.hint();
   }
 
   /* ---------------- 侧栏：验算 ---------------- */
@@ -1839,12 +2145,12 @@ body[data-theme="light"] .topbar { background: linear-gradient(180deg, rgba(255,
       return;
     }
     var html = '<div class="calc-value">' + esc(NS.formatPrecise(r.value)) + '</div>';
-    if (S.cur && S.cur.target) {
+    if (S.mode==='classic' && S.cur && S.cur.target) {
       var t = S.cur.target;
       var j = NS.judge(r.value, t.value, t.digits);
       var verdict, cls;
       if (j.exact) { verdict = '完全精确，就是它！'; cls = 'verdict-ok'; }
-      else if (j.matchRound) { verdict = '可以四舍五入成目标数 —— 判定通过！'; cls = 'verdict-ok'; }
+      else if (j.matchRound) { verdict = '误差在允许范围内，判定通过'; cls = 'verdict-ok'; }
       else if (j.rel < 1e-3) { verdict = '非常接近，但还差一点点'; cls = 'verdict-near'; }
       else { verdict = '离目标还远'; cls = 'verdict-bad'; }
       html += '<div class="calc-line"><span>目标显示值</span><span class="v">' + esc(t.shown) + '</span></div>' +
@@ -1887,7 +2193,7 @@ body[data-theme="light"] .topbar { background: linear-gradient(180deg, rgba(255,
     var box = $('#constTable');
     box.innerHTML = '';
     NS.CONSTANTS.forEach(function (c) {
-      var row = el('div', 'const-row');
+      var row = el('button', 'const-row');
       row.title = (c.note || '') + '  （点一下填入验算区）';
       row.innerHTML = '<span class="sym">' + esc(c.sym) + '</span>' +
         '<span class="cn">' + esc(c.cn) + ' <span class="cat">' + esc(c.cat) + '</span></span>' +
@@ -1903,6 +2209,20 @@ body[data-theme="light"] .topbar { background: linear-gradient(180deg, rgba(255,
 
   /* ---------------- 侧栏：记录 / 排行 ---------------- */
   function pushLog(entry) {
+    if (entry.mode!=='classic') {
+      S.totalScore+=entry.score||0;
+      S.bestStreak=Math.max(S.bestStreak,entry.streak||0);
+    }
+    profile.rounds++;
+    if(profile.day!==dayKey()){profile.day=dayKey();profile.today=0}
+    if(entry.ok){
+      profile.today++;profile.solved++;profile.totalTime+=entry.seconds||0;
+      profile.modes[entry.mode]=true;
+    }
+    profile.bestRound=Math.max(profile.bestRound,entry.score||0);
+    if(entry.mode==='classic' && (!entry.ok||entry.wrongs))remember({kind:'classic',expr:entry.shown,answer:entry.target});
+    if(!entry.ok && entry.question)remember(entry.question);
+    saveProfile();refreshHud();checkAwards();
     entry.ts = Date.now();
     entry.name = S.player;
     logs.unshift(entry);
@@ -1930,17 +2250,17 @@ body[data-theme="light"] .topbar { background: linear-gradient(180deg, rgba(255,
 
     $('#logCount').textContent = logs.length ? '（最近 ' + logs.length + ' 条）' : '';
     var list = $('#logList');
-    if (!logs.length) { list.innerHTML = '<span class="muted">还没有记录，去答一题吧。</span>'; return; }
+    if (!logs.length) { list.innerHTML = '<span class="muted">完成一次训练后，记录会出现在这里。</span>'; return; }
     list.innerHTML = logs.slice(0, 60).map(function (e) {
       var okCls = e.ok ? 'ok' : 'no';
       var title = e.ok ? '✓ 答对' : (e.revealed ? '✗ 看了答案' : '✗ 未解出');
       return '<div class="log-item ' + okCls + '">' +
-        '<div class="top"><span class="expr">' + esc(e.shown || '') + '</span><span>' + title + (e.score ? ' +' + e.score : '') + '</span></div>' +
+        '<div class="top"><span class="expr">' + esc(e.shown || '') + '</span><span>' + title + (e.score ? ' +' + Number(e.score) : '') + '</span></div>' +
         '<div class="expr">' + esc(e.target || '') + '</div>' +
         '<div class="meta">' + esc(e.tierName || '') + ' · 你的答案 ' + esc(e.userExpr || '—') +
-        ' · ' + (e.seconds ? e.seconds.toFixed(1) + 's' : '—') +
-        (e.wrongs ? ' · 错 ' + e.wrongs + ' 次' : '') +
-        (e.hints && e.hints.length ? ' · 提示 ' + e.hints.length + ' 次' : '') +
+        ' · ' + (e.seconds ? Number(e.seconds).toFixed(1) + 's' : '—') +
+        (e.wrongs ? ' · 错 ' + Number(e.wrongs) + ' 次' : '') +
+        (e.hints && e.hints.length ? ' · 提示 ' + Number(e.hints.length) + ' 次' : '') +
         ' · ' + dateText(e.ts) + '</div></div>';
     }).join('');
   }
@@ -1964,7 +2284,7 @@ body[data-theme="light"] .topbar { background: linear-gradient(180deg, rgba(255,
       var medal = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : ('#' + (i + 1));
       return '<div class="rank-item' + (r.name === S.player ? ' me' : '') + '">' +
         '<div class="top"><span class="' + (i === 0 ? 'no1' : '') + '">' + medal + ' ' + esc(r.name) + '</span>' +
-        '<span class="score">' + r.score + '</span></div>' +
+        '<span class="score">' + Number(r.score) + '</span></div>' +
         '<div class="meta">' + esc(r.mode) + ' · ' + esc(r.detail || '') + ' · ' + dateText(r.ts) + '</div></div>';
     }).join('');
   }
@@ -1972,25 +2292,121 @@ body[data-theme="light"] .topbar { background: linear-gradient(180deg, rgba(255,
   /* ---------------- 侧栏 Tab ---------------- */
   function switchTab(name) {
     $$('#sideTabs button').forEach(function (b) { b.classList.toggle('active', b.dataset.tab === name); });
+    if(innerWidth<=940 && name!=='calc' && (name==='rank'||name==='log'))$('.sidebar').scrollIntoView({block:'nearest'});
     $$('.tabpane').forEach(function (p) { p.classList.toggle('active', p.id === 'tab-' + name); });
   }
 
   /* ---------------- 模式切换 ---------------- */
-  function setMode(mode) {
-    S.mode = mode;
-    $$('#modeNav .mode-btn').forEach(function (b) { b.classList.toggle('active', b.dataset.mode === mode); });
-    $$('.panel').forEach(function (p) { p.classList.toggle('active', p.id === 'panel-' + mode); });
-    if (window.MiniGames) window.MiniGames.onModeChange(mode, S);
-    if (mode === 'classic') {
-      if (!S.cur) startGame();
-      else $('#answerInput').focus();
-    }
+  function setMode(mode, action) {
+    if(manualPause)pause(false);
+    if(action==='daily'||action==='review')mode=action;
+    syncClock(mode);
+    $('#dailyBtn').setAttribute('aria-pressed',String(mode==='daily'));
+    $('#mistakeBtn').setAttribute('aria-pressed',String(mode==='review'));
+    document.body.dataset.mode=mode;
+    $$('#modeNav .mode-btn').forEach(b=>{
+      b.classList.toggle('active',b.dataset.mode===mode);
+      b.setAttribute('aria-pressed',String(b.dataset.mode===mode));
+    });
+    const basic=['classic','compare','estimate'].includes(mode);
+    $$('.panel').forEach(p=>p.classList.toggle('active',p.id==='panel-'+(basic?mode:'arcade')));
+    $('#qNote').removeAttribute('title');
+    if(mode==='classic'){
+      if(!S.cur)startGame();
+      else classicHeader();
+    }else if(basic) window.MiniGames.enter(mode);
+    else window.Arcade.enter(mode,action);
+    if(mode!=='classic'&& $('#tab-hint').classList.contains('active'))switchTab('calc');
+    $('#sideTabs [data-tab="hint"]').disabled=mode!=='classic';
+    runCalc();
+    if(action)showQuestion();
   }
-
-  /* ---------------- 主题 / 音效 ---------------- */
-  function applyTheme() {
-    document.body.dataset.theme = S.theme;
-    $('#themeBtn').textContent = S.theme === 'dark' ? '◐' : '☀';
+  function applyTheme(){
+    document.body.dataset.theme=S.theme;
+    $('#themeBtn').setAttribute('aria-pressed',String(S.theme==='dark'));
+  }
+  function settings(){
+    for(const k of ['fxVolume','musicVolume']){
+      const input=$('#'+k);
+      input.value=profile[k];input.nextElementSibling.value=input.value+'%';
+    }
+    $('#advance').checked=profile.advance;
+    $('#lowMotion').checked=!!profile.lowMotion;
+    $('#muteAll').textContent=S.sound?'全部静音':'开启声音';
+  }
+  function toggleSound(){
+    S.sound=!S.sound;saveProfile();audio.configure(profile);refreshHud();settings();
+    if(S.sound){audio.unlock();sfx.good()}
+  }
+  function awards(){
+    return [
+        ['第一步','答对第一题',profile.solved>0],['小步快跑','单局连续答对 5 题',profile.bestStreak>=5],
+        ['多面手','在 5 种训练中得分',Object.keys(profile.modes).length>=5],['登山家','通过 6 道山径关卡',profile.stars.filter(Boolean).length>=6],
+        ['再来一次','重练并解决一道错题',profile.recovered>0],['每日一练','完成一次每日挑战',!!profile.daily],
+        ['满天星','山径闯关收集 36 颗星',profile.stars.reduce((a,b)=>a+b,0)>=36],['万分俱乐部','累计总分达到 10000',S.totalScore>=10000]
+      ];
+  }
+  let previousAwards;
+  function checkAwards(reset=false){
+    const current=awards().filter(a=>a[2]).map(a=>a[0]);
+    const unlocked=reset?[]:current.filter(name=>!previousAwards.has(name));
+    previousAwards=new Set(current);
+    $('#awardsBtn').title='成就手册 · '+current.length+' / 8';
+    if(unlocked.length)toast('★　解锁成就　'+unlocked.join(' · '),'earned');
+  }
+  function showQuestion(){
+    if(matchMedia('(max-width:1000px)').matches && $('.vista').getBoundingClientRect().top<0)
+      $('.vista').scrollIntoView({block:'start'});
+  }
+  function bindCamp(){
+    checkAwards(true);
+    for(const d of $$('dialog.sheet')){
+      d.querySelector('[data-close]').onclick=()=>d.close();
+      d.addEventListener('close',()=>syncClock());
+    }
+    const open=d=>{d.showModal();syncClock()};
+    $('#settingsBtn').onclick=()=>{settings();open($('#settings'))};
+    $('#awardsBtn').onclick=()=>{
+      const achievements=awards();
+      $('#awardsBody').innerHTML=achievements.map(([title,note,ok])=>'<div class="award '+(ok?'earned':'')+'"><b>'+(ok?'★ ':'☆ ')+title+'</b><span>'+note+'</span></div>').join('');
+      open($('#awards'));
+    };
+    $('#pauseBtn').onclick=()=>pause(true);$('#resumeBtn').onclick=()=>pause(false);
+    $('#dailyBtn').onclick=()=>setMode('trail','daily');
+    $('#journeyBtn').onclick=()=>setMode('trail','map');
+    $('#mistakeBtn').onclick=()=>setMode('trail','review');
+    $('#quickHint').onclick=()=>{
+      switchTab('hint');
+      const next=[1,2].find(i=>!S.cur.hints.includes(i));
+      if(next)useHint(next);
+      else $('.sidebar').scrollIntoView({block:'nearest'});
+    };
+    $('#muteAll').onclick=toggleSound;
+    $('#testSound').onclick=()=>{if(!S.sound)toggleSound();else sfx.win()};
+    for(const k of ['fxVolume','musicVolume']){
+      $('#'+k).oninput=function(){
+        profile[k]=+this.value;
+        if(profile[k]>0)S.sound=true;
+        saveProfile();audio.configure(profile);audio.unlock();settings();refreshHud();
+      };
+    }
+    $('#advance').onchange=function(){
+      profile.advance=this.checked;
+      if(!this.checked && S.cur){S.cur.advanceAt=0;$('#nextCount')?.remove()}
+      saveProfile();
+    };
+    $('#lowMotion').onchange=function(){profile.lowMotion=this.checked;normalize();saveProfile()};
+    document.addEventListener('visibilitychange',()=>{syncClock();updatePassport()});
+    document.addEventListener('keydown',e=>{
+      if($('dialog[open]')||e.isComposing||e.altKey||e.ctrlKey||e.metaKey)return;
+      if(e.key==='Escape' && manualPause){pause(false);return}
+      if(e.target.matches('input,textarea,select'))return;
+      if(e.key.toLowerCase()==='p'){e.preventDefault();pause(!manualPause)}
+    });
+    new MutationObserver(()=>syncClock()).observe(document.body,{attributes:true,subtree:true,attributeFilter:['open']});
+    const glossary=$('.course-glossary-launch');
+    if(glossary)$('#glossaryMount').append(glossary);
+    setInterval(tick,80);
   }
 
   /* ---------------- 导入导出 ---------------- */
@@ -2011,14 +2427,23 @@ body[data-theme="light"] .topbar { background: linear-gradient(180deg, rgba(255,
     reader.onload = function () {
       try {
         var d = JSON.parse(String(reader.result));
-        if (d.profile) { profile = Object.assign(profile, d.profile); }
-        if (Array.isArray(d.logs)) logs = d.logs.concat(logs).slice(0, 200);
-        if (Array.isArray(d.rank)) { rank = rank.concat(d.rank); rank.sort(function (a, b) { return b.score - a.score; }); rank = rank.slice(0, 50); }
-        S.totalScore = profile.totalScore || S.totalScore;
-        S.player = profile.player || S.player;
-        $('#playerName').value = S.player;
-        saveJSON(KEY.profile, profile); saveJSON(KEY.log, logs); saveJSON(KEY.rank, rank);
-        renderLog(); renderRank(); refreshHud();
+        if(!d.profile || typeof d.profile!=='object' || !Array.isArray(d.logs)||!Array.isArray(d.rank))throw Error('bad save');
+        const imported=d.profile;
+        for(const k of ['totalScore','rounds','solved','totalTime','bestRound','bestStreak']){
+          if(!Number.isFinite(imported[k])||imported[k]<0)throw Error('bad number');
+        }
+        if(typeof imported.player!=='string'||!['light','dark'].includes(imported.theme)||!NS.TIER_CN[imported.tier])throw Error('profile');
+        if(!d.logs.concat(d.rank).every(e=>e && typeof e==='object' && Number.isFinite(e.score)))throw Error('records');
+        if(imported.mistakes && (!Array.isArray(imported.mistakes)||!imported.mistakes.every(validQuestion)))throw Error('questions');
+        if(!confirm('导入将替换本机的进度、记录和排行榜。确定继续？'))return;
+        profile={...imported};
+        logs=d.logs.slice(0,200); rank=d.rank.slice(0,50);
+        hydrateMistakes();normalize();
+        Object.assign(S,{player:profile.player,theme:profile.theme,sound:!!profile.sound,peek:!!profile.peek,
+          autoTier:!!profile.autoTier,tier:profile.tier,bestStreak:profile.bestStreak,totalScore:profile.totalScore});
+        $('#playerName').value=S.player;$('#peekChk').checked=S.peek;
+        applyTheme();saveProfile();saveJSON(KEY.log,logs);saveJSON(KEY.rank,rank);
+        renderLog();renderRank();resetGames();
         toast('存档已导入', 'ok');
       } catch (e) { toast('导入失败：文件格式不对', 'bad'); }
     };
@@ -2026,7 +2451,11 @@ body[data-theme="light"] .topbar { background: linear-gradient(180deg, rgba(255,
   }
 
   /* ---------------- 初始化 ---------------- */
+  function resetGames(){
+    checkAwards(true);S.cur=null;window.MiniGames.reset();window.Arcade.reset();setMode('classic');
+  }
   function init() {
+    bindCamp();
     applyTheme();
     $('#playerName').value = S.player;
     $('#peekChk').checked = S.peek;
@@ -2041,13 +2470,14 @@ body[data-theme="light"] .topbar { background: linear-gradient(180deg, rgba(255,
     // 顶栏
     $('#playerName').oninput = function () { S.player = this.value.trim() || '无名数感师'; saveProfile(); renderRank(); };
     $('#themeBtn').onclick = function () { S.theme = S.theme === 'dark' ? 'light' : 'dark'; applyTheme(); saveProfile(); sfx.click(); };
-    $('#soundBtn').onclick = function () { S.sound = !S.sound; refreshHud(); saveProfile(); sfx.click(); };
+    $('#soundBtn').onclick=toggleSound;
     $$('#modeNav .mode-btn').forEach(function (b) { b.onclick = function () { setMode(b.dataset.mode); sfx.click(); }; });
 
     // 难度
     $$('#tierSeg button').forEach(function (b) {
       b.onclick = function () {
         var v = +b.dataset.tier;
+        if(b.classList.contains('active'))return;
         if (v === 0) { S.autoTier = true; toast('自适应：连击越多，难度越高'); }
         else { S.autoTier = false; S.tier = v; toast('难度固定为「' + NS.TIER_CN[v] + '」（' + NS.DIGITS[v] + ' 位小数）'); }
         saveProfile();
@@ -2056,8 +2486,8 @@ body[data-theme="light"] .topbar { background: linear-gradient(180deg, rgba(255,
           x.classList.toggle('active', S.autoTier ? xv === 0 : xv === S.tier);
         });
         if (S.mode === 'classic') {
-          if (S.round >= S.roundsPerGame) startGame();       // 本局已结束，换难度直接开新局
-          else if (!S.cur || S.cur.done) newRound();
+          if(S.finished)startGame();
+          else {if(!S.cur.done)S.round--;newRound()}
         }
         sfx.click();
       };
@@ -2065,10 +2495,8 @@ body[data-theme="light"] .topbar { background: linear-gradient(180deg, rgba(255,
 
     // 答题
     $('#submitBtn').onclick = submitAnswer;
-    $('#backspaceBtn').onclick = doBackspace;
-    $('#clearBtn').onclick = function () { $('#answerInput').value = ''; updateValidity(); $('#answerInput').focus(); };
     $('#revealBtn').onclick = function () { if (S.cur && !S.cur.done) revealAnswer(); };
-    $('#answerInput').addEventListener('input', updateValidity);
+    $('#answerInput').addEventListener('input',()=>{updateValidity();sfx.type()});
     $('#answerInput').addEventListener('keydown', function (e) {
       if (e.key === 'Enter') { e.preventDefault(); submitAnswer(); }
       if (e.key === 'Escape') { this.value = ''; updateValidity(); }
@@ -2088,7 +2516,7 @@ body[data-theme="light"] .topbar { background: linear-gradient(180deg, rgba(255,
       if (!confirm('确定清空本机保存的所有成绩与记录？')) return;
       logs = []; rank = [];
       profile = { player: S.player, totalScore: 0, rounds: 0, solved: 0, bestRound: 0, bestStreak: 0, totalTime: 0, theme: S.theme, sound: S.sound, peek: S.peek, tier: S.tier, autoTier: S.autoTier };
-      S.totalScore = 0; S.bestStreak = 0;
+      S.totalScore = 0; S.bestStreak = 0;normalize();resetGames();
       saveJSON(KEY.profile, profile); saveJSON(KEY.log, logs); saveJSON(KEY.rank, rank);
       renderLog(); renderRank(); refreshHud();
       toast('数据已清空', 'ok');
@@ -2100,13 +2528,14 @@ body[data-theme="light"] .topbar { background: linear-gradient(180deg, rgba(255,
 
     // 全局快捷键（输入框内的回车由各自的监听器处理，避免重复提交）
     document.addEventListener('keydown', function (e) {
-      if (S.mode !== 'classic') return;
+      if (S.mode !== 'classic'||!running||e.isComposing||e.repeat) return;
       var tag = (e.target.tagName || '').toLowerCase();
-      if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+      if (['input','textarea','select','button'].includes(tag)) return;
       if (e.key === 'Enter') { e.preventDefault(); submitAnswer(); }
+      else if(!S.cur.done && !e.ctrlKey&&!e.metaKey&&/^[0-9a-zA-Zπ√+*()./^!-]$/.test(e.key)){e.preventDefault();insertAnswer(e.key);sfx.type()}
     });
 
-    startGame();
+    setMode('classic');
   }
 
   // 供小游戏模块复用
@@ -2115,7 +2544,7 @@ body[data-theme="light"] .topbar { background: linear-gradient(180deg, rgba(255,
     saveJSON: saveJSON, loadJSON: loadJSON, KEY: KEY,
     pushLog: pushLog, submitRank: submitRank, get profile() { return profile; },
     setProfile: function (p) { profile = p; }, refreshHud: refreshHud,
-    timeText: timeText, dateText: dateText, fmt: NS.formatPrecise
+    now,banner,saveProfile,setMode,checkAwards,showQuestion,remember,dayKey,burst,checkAnswer,get running(){return running},timeText: timeText, dateText: dateText, fmt: NS.formatPrecise
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
@@ -2124,228 +2553,462 @@ body[data-theme="light"] .topbar { background: linear-gradient(180deg, rgba(255,
 
 </script>
 <script>
-/* =========================================================================
- * 数感训练场 · 小游戏（比大小 / 估数挑战）
- * ========================================================================= */
-(function () {
+/* Timed comparison and estimation share a resumable round lifecycle. */
+(() => {
   'use strict';
-
-  var NS = window.NS;
-  var App = window.NSApp;
-  if (!NS || !App) return;
-  var $ = App.$, $$ = App.$$, el = App.el, esc = App.esc;
-
-  /* ================= 比大小 ================= */
-  var CMP = { total: 10, round: 0, score: 0, right: 0, cur: null, t0: 0, raf: null, locked: false, gen: 0 };
-  var CMP_LIMIT = 15;
-  var currentMode = 'classic';
-
-  function cmpReset() {
-    cancelAnimationFrame(CMP.raf);
-    CMP.round = 0; CMP.score = 0; CMP.right = 0; CMP.cur = null; CMP.locked = false; CMP.gen++;
+  const A=window.NSApp,N=window.NS,{$,esc,now}=A;
+  const sessions={};
+  const labels={compare:'比大小',estimate:'估数挑战'};
+  const line=(name,text)=>'<div class="fb-line"><span>'+esc(name)+'</span><b class="v">'+esc(text)+'</b></div>';
+  function enter(mode){
+    if(!sessions[mode]){
+      sessions[mode]={mode,round:0,total:mode==='compare'?10:8,score:0,right:0,streak:0,best:0};
+      next(sessions[mode]);
+    }else header(sessions[mode]);
   }
-
-  function cmpStart() {
-    cmpReset();
-    $('#cmpFeedback').innerHTML = '';
-    cmpNext();
+  function header(s){
+    const cmp=s.mode==='compare',prefix=cmp?'#cmp':'#est';
+    $(prefix+'Progress').textContent='第 '+s.round+' / '+s.total+' 题';
+    $(prefix+'Score').textContent='本局 '+s.score+' 分';
+    A.banner(labels[s.mode],s.end?'本局完成':cmp?'哪个更大？':s.q.display,
+      s.end?'答对 '+s.right+' 题':cmp?'15 秒内选出较大的数，支持键盘左右键':'估计这个式子的值，相对误差越小得分越高',
+      s.round,s.total,'0.0 秒',s.score,s.streak);
+    timer(s);
   }
-
-  function cmpStop() { cancelAnimationFrame(CMP.raf); CMP.locked = true; }
-
-  function cmpNext() {
-    if (CMP.round >= CMP.total) { cmpSummary(); return; }
-    CMP.round++;
-    CMP.gen++;
-    CMP.locked = false;
-    CMP.cur = NS.makeComparePair();
-    CMP.t0 = performance.now();
-    $('#cmpProgress').textContent = '第 ' + CMP.round + ' / ' + CMP.total + ' 题';
-    $('#cmpScore').textContent = '本局 ' + CMP.score + ' 分';
-    $('#cmpLeft').className = 'duel-side';
-    $('#cmpRight').className = 'duel-side';
-    $('#cmpLeft').querySelector('.duel-expr').textContent = CMP.cur.left.display;
-    $('#cmpRight').querySelector('.duel-expr').textContent = CMP.cur.right.display;
-    $('#cmpLeft').disabled = false;
-    $('#cmpRight').disabled = false;
-    $('#cmpFeedback').innerHTML = '';
-    tick();
-  }
-
-  function tick() {
-    if (CMP.locked || !CMP.cur) return;
-    var el2 = performance.now() - CMP.t0;
-    var left = Math.max(0, CMP_LIMIT * 1000 - el2);
-    $('#cmpTimerBar').style.width = (left / (CMP_LIMIT * 1000) * 100) + '%';
-    if (left <= 0) { cmpAnswer(null); return; }
-    CMP.raf = requestAnimationFrame(tick);
-  }
-
-  function cmpAnswer(side) {
-    if (CMP.locked || !CMP.cur) return;
-    CMP.locked = true;
-    cancelAnimationFrame(CMP.raf);
-    var cur = CMP.cur;
-    var seconds = (performance.now() - CMP.t0) / 1000;
-    var correct = side === cur.bigger;
-    var gain = 0;
-    if (correct) {
-      var speed = Math.max(0, Math.round((CMP_LIMIT - Math.min(seconds, CMP_LIMIT)) / CMP_LIMIT * 40));
-      gain = 60 + speed;
-      CMP.score += gain;
-      CMP.right++;
-      App.sfx.good();
-    } else {
-      App.sfx.bad();
+  function timer(s){
+    const elapsed=s.elapsed??(now()-s.start)/1000;
+    const left=Math.max(0,15-elapsed);
+    const cmp=s.mode==='compare';
+    $('#qTimer').textContent=(cmp?left:elapsed).toFixed(1)+' 秒';
+    if(cmp)$('#cmpTimerBar').style.width=(left/15*100)+'%';
+    if(!s.locked&&cmp){
+      if(left<=0){answer(s,null);return}
+      if(left<3 && Math.ceil(left)!==s.warning){s.warning=Math.ceil(left);A.sfx.tick()}
     }
-    $('#cmpLeft').className = 'duel-side' + (cur.bigger === 'left' ? ' correct' : (side === 'left' ? ' wrong' : ''));
-    $('#cmpRight').className = 'duel-side' + (cur.bigger === 'right' ? ' correct' : (side === 'right' ? ' wrong' : ''));
-    $('#cmpLeft').disabled = true;
-    $('#cmpRight').disabled = true;
-    $('#cmpScore').textContent = '本局 ' + CMP.score + ' 分';
-
-    var title = side === null ? '超时了！' : (correct ? '答对了 +' + gain : '答错了');
-    var info = '<div class="fb ' + (correct ? 'good' : 'bad') + '">' +
-      '<div class="fb-title">' + title + '</div>' +
-      '<div class="fb-line"><span>' + esc(cur.left.display) + '</span><span class="v">' + esc(NS.formatPrecise(cur.left.value, 10)) + '</span></div>' +
-      '<div class="fb-line"><span>' + esc(cur.right.display) + '</span><span class="v">' + esc(NS.formatPrecise(cur.right.value, 10)) + '</span></div>' +
-      '<div class="fb-line"><span>倍数关系</span><span class="v">较大者约为较小者的 ' +
-      (Math.max(cur.left.value, cur.right.value) / Math.min(cur.left.value, cur.right.value)).toFixed(3) + ' 倍</span></div>' +
-      '<div class="fb-line"><span>用时</span><span class="v">' + seconds.toFixed(1) + ' 秒</span></div>' +
-      '<div class="fb-actions"><button class="btn tiny" data-cmp="next">下一题</button></div></div>';
-    $('#cmpFeedback').innerHTML = info;
-    $$('#cmpFeedback [data-cmp]').forEach(function (b) { b.onclick = cmpNext; });
-    App.pushLog({
-      mode: 'compare', tierName: '比大小', shown: cur.left.display + '  vs  ' + cur.right.display,
-      target: (cur.bigger === 'left' ? cur.left : cur.right).display,
-      userExpr: side === null ? '（超时）' : (side === 'left' ? cur.left.display : cur.right.display),
-      ok: correct, score: gain, seconds: seconds, wrongs: correct ? 0 : 1
-    });
-    var myGen = CMP.gen;
-    setTimeout(function () { if (CMP.gen === myGen && CMP.locked) cmpNext(); }, 2200);
   }
-
-  function cmpSummary() {
-    var acc = Math.round(CMP.right / CMP.total * 100);
-    $('#cmpFeedback').innerHTML = '<div class="fb">' +
-      '<div class="fb-title">比大小 · 一局结束</div>' +
-      '<div class="fb-line"><span>本局得分</span><span class="score-total">' + CMP.score + '</span></div>' +
-      '<div class="fb-line"><span>答对</span><span class="v">' + CMP.right + ' / ' + CMP.total + '（' + acc + '%）</span></div>' +
-      '<div class="fb-actions"><button class="btn primary" data-cmp="rank">记入排行榜</button>' +
-      '<button class="btn" data-cmp="again">再来一局</button></div></div>';
-    $$('#cmpFeedback [data-cmp]').forEach(function (b) {
-      b.onclick = function () {
-        if (b.dataset.cmp === 'again') cmpStart();
-        else App.submitRank(CMP.score, '比大小', CMP.right + '/' + CMP.total + ' 正确');
-      };
-    });
-  }
-
-  /* ================= 估数挑战 ================= */
-  var EST = { total: 8, round: 0, score: 0, best: 0, cur: null, t0: 0, locked: false, gen: 0 };
-
-  function estReset() { EST.round = 0; EST.score = 0; EST.best = 0; EST.cur = null; EST.locked = false; EST.gen++; }
-
-  function estStart() {
-    estReset();
-    $('#estFeedback').innerHTML = '';
-    estNext();
-  }
-
-  function estNext() {
-    if (EST.round >= EST.total) { estSummary(); return; }
-    EST.round++;
-    EST.gen++;
-    EST.locked = false;
-    EST.cur = NS.makeEstimateTarget();
-    EST.t0 = performance.now();
-    $('#estProgress').textContent = '第 ' + EST.round + ' / ' + EST.total + ' 题';
-    $('#estScore').textContent = '本局 ' + EST.score + ' 分';
-    $('#estExpr').textContent = EST.cur.display;
-    $('#estInput').value = '';
-    $('#estFeedback').innerHTML = '';
-    $('#estInput').focus();
-  }
-
-  function estSubmit() {
-    if (EST.locked || !EST.cur) return;
-    var raw = $('#estInput').value.trim();
-    if (!/^-?\d+(\.\d+)?$|^-?\.\d+$/.test(raw)) {
-      App.toast('请填一个纯数字（可以带小数点），比如 1.4427', 'bad');
-      return;
+  function next(s){
+    if(s.round>=s.total){summary(s);return}
+    s.round++;s.start=now();s.elapsed=null;s.locked=false;s.warning=0;s.nextAt=null;
+    const cmp=s.mode==='compare';
+    s.q=cmp?N.makeComparePair():N.makeEstimateTarget();
+    s.box=$(cmp?'#cmpFeedback':'#estFeedback');s.box.innerHTML='';
+    if(cmp){
+      for(const side of ['Left','Right']){
+        const b=$('#cmp'+side);b.disabled=false;b.className='duel-side';
+        b.querySelector('.duel-expr').textContent=s.q[side.toLowerCase()].display;
+      }
+    }else{
+      $('#estExpr').textContent=s.q.display;
+      $('#estInput').value='';$('#estInput').disabled=false;
+      $('#estSubmit').disabled=false;
+      if(!matchMedia('(pointer:coarse)').matches)$('#estInput').focus({preventScroll:true});
     }
-    EST.locked = true;
-    var guess = parseFloat(raw);
-    var truth = EST.cur.value;
-    var res = NS.estimateScore(guess, truth);
-    EST.score += res.score;
-    EST.best = Math.max(EST.best, res.score);
-    $('#estScore').textContent = '本局 ' + EST.score + ' 分';
-    if (res.score >= 80) App.sfx.good(); else if (res.score === 0) App.sfx.bad(); else App.sfx.click();
-    App.pushLog({
-      mode: 'estimate', tierName: '估数挑战', shown: EST.cur.display,
-      target: EST.cur.display, userExpr: raw + '（真实值 ' + NS.formatPrecise(truth, 10) + '）',
-      ok: res.score >= 55, score: res.score,
-      seconds: (performance.now() - EST.t0) / 1000, wrongs: res.score >= 55 ? 0 : 1
-    });
-
-    $('#estFeedback').innerHTML = '<div class="fb ' + (res.score >= 80 ? 'good' : res.score >= 30 ? 'warn' : 'bad') + '">' +
-      '<div class="fb-title">' + esc(res.grade) + ' +' + res.score + '</div>' +
-      '<div class="fb-line"><span>你的估计</span><span class="v">' + esc(raw) + '</span></div>' +
-      '<div class="fb-line"><span>真实值</span><span class="v">' + esc(NS.formatPrecise(truth, 12)) + '</span></div>' +
-      '<div class="fb-line"><span>相对误差</span><span class="v">' + (res.rel * 100).toFixed(3) + '%</span></div>' +
-      '<div class="fb-line"><span>出题原式</span><span class="v">' + esc(EST.cur.display) + '</span></div>' +
-      '<div class="fb-actions"><button class="btn primary" data-est="next">下一题 <kbd>Enter</kbd></button></div></div>';
-    $$('#estFeedback [data-est]').forEach(function (b) { b.onclick = estNext; });
-    var myGen = EST.gen;
-    setTimeout(function () { if (EST.gen === myGen && EST.locked) estNext(); }, 3000);
+    header(s);
   }
-
-  function estSummary() {
-    $('#estFeedback').innerHTML = '<div class="fb">' +
-      '<div class="fb-title">估数挑战 · 一局结束</div>' +
-      '<div class="fb-line"><span>本局得分</span><span class="score-total">' + EST.score + '</span></div>' +
-      '<div class="fb-line"><span>单题最高</span><span class="v">' + EST.best + ' 分</span></div>' +
-      '<div class="fb-line"><span>平均每題</span><span class="v">' + (EST.score / EST.total).toFixed(1) + ' 分</span></div>' +
-      '<div class="fb-actions"><button class="btn primary" data-est="rank">记入排行榜</button>' +
-      '<button class="btn" data-est="again">再来一局</button></div></div>';
-    $$('#estFeedback [data-est]').forEach(function (b) {
-      b.onclick = function () {
-        if (b.dataset.est === 'again') estStart();
-        else App.submitRank(EST.score, '估数挑战', '平均 ' + (EST.score / EST.total).toFixed(1) + ' 分/题');
-      };
-    });
+  function answer(s,side){
+    if(!s||s.locked||!A.running||s.mode!==A.S.mode)return;
+    const cmp=s.mode==='compare',q=s.q,seconds=(now()-s.start)/1000;
+    let ok,gain,userExpr,shown,target,detail,title,question;
+    if(cmp){
+      if(seconds>=15)side=null;
+      ok=side===q.bigger;
+      gain=ok?60+Math.round(Math.max(0,15-seconds)/15*40):0;
+      for(const k of ['Left','Right']){
+        const b=$('#cmp'+k);b.disabled=true;
+        if(q.bigger===k.toLowerCase())b.classList.add('correct');
+        else if(side===k.toLowerCase())b.classList.add('wrong');
+      }
+      title=!side?'时间到':ok?'答对了':'再看一眼';
+      shown=q.left.display+' vs '+q.right.display;target=q[q.bigger].display;
+      userExpr=side?q[side].display:'超时';
+      detail=line(q.left.display,N.formatPrecise(q.left.value,10))+line(q.right.display,N.formatPrecise(q.right.value,10))+
+        line('倍数关系','较大者约为较小者的 '+(Math.max(q.left.value,q.right.value)/Math.min(q.left.value,q.right.value)).toFixed(3)+' 倍');
+      question={kind:'choice',expr:'哪个更大？',options:[q.left.display,q.right.display],answer:target,
+        note:[q.left,q.right].map(v=>v.display+' ≈ '+N.formatPrecise(v.value,7)).join('，')};
+    }else{
+      const raw=$('#estInput').value.trim();
+      if(!/^-?(?:\d+\.?\d*|\.\d+)$/.test(raw)||!Number.isFinite(+raw)){A.toast('请输入一个有限数值，可以用小数','bad');return}
+      const value=q.value,res=N.estimateScore(+raw,value);
+      ok=res.score>=55;gain=res.score;title=res.grade;
+      shown=q.display;target=N.formatPrecise(value,12);userExpr=raw;
+      detail=line('你的估计',raw)+line('真实值',target)+line('相对误差',(res.rel*100).toFixed(3)+'%')+
+        line('调整方向',+raw===value?'正好':+raw<value?'偏小，向上调':'偏大，向下调');
+      question={kind:'estimate',expr:q.display,truth:value};
+      $('#estInput').disabled=true;$('#estSubmit').disabled=true;
+    }
+    s.elapsed=seconds;s.locked=true;s.score+=gain;s.best=Math.max(s.best,gain);
+    s.streak=ok?s.streak+1:0;if(ok)s.right++;
+    (ok?A.sfx.good:A.sfx.bad)(s.streak);
+    if(ok&&s.streak%3===0)A.burst();
+    header(s);
+    A.pushLog({mode:s.mode,tierName:labels[s.mode],shown,target,userExpr,ok,score:gain,seconds,question,streak:s.streak,wrongs:ok?0:1});
+    s.box.innerHTML='<div class="fb '+(ok?'good':'bad')+'"><div class="fb-title">'+esc(title)+'　+'+gain+'</div>'+detail+
+      '<div class="fb-actions"><button class="btn primary">'+(s.round===s.total?'查看成绩':'下一题')+' <kbd>Enter</kbd></button></div></div>';
+    s.box.querySelector('button').onclick=()=>next(s);
+    if(A.profile.advance)s.nextAt=now()+(cmp?2800:3800);
   }
-
-  /* ================= 绑定 ================= */
-  function bind() {
-    $('#cmpLeft').onclick = function () { cmpAnswer('left'); };
-    $('#cmpRight').onclick = function () { cmpAnswer('right'); };
-    $('#estSubmit').onclick = estSubmit;
-    $('#estInput').addEventListener('keydown', function (e) {
-      if (e.key === 'Enter') { e.preventDefault(); if (EST.locked) estNext(); else estSubmit(); }
-    });
-    document.addEventListener('keydown', function (e) {
-      if (currentMode !== 'estimate' || !EST.locked) return;
-      var tag = (e.target.tagName || '').toLowerCase();
-      if (tag === 'input' || tag === 'textarea') return;
-      if (e.key === 'Enter') { e.preventDefault(); estNext(); }
-    });
+  function summary(s){
+    if(s.end)return;
+    s.end=true;s.nextAt=null;header(s);
+    if(s.right){A.sfx.win();A.burst()}else A.sfx.hint();
+    s.box.innerHTML='<div class="fb good"><div class="fb-title">'+labels[s.mode]+' · 本局 '+s.score+' 分</div>'+
+      line('答对',s.right+' / '+s.total)+line('单题最高',s.best+' 分')+
+      '<div class="fb-actions"><button class="btn primary">再来一局</button><button class="btn">记入排行榜</button></div></div>';
+    const [again,rank]=s.box.querySelectorAll('button');
+    again.onclick=()=>{delete sessions[s.mode];enter(s.mode)};
+    rank.onclick=()=>{rank.disabled=s.score>0;A.submitRank(s.score,labels[s.mode],s.right+'/'+s.total+' 正确')};
   }
+  function tick(){
+    const s=sessions[A.S.mode];if(!s||s.end)return;
+    if(!s.locked)timer(s);
+    if(!A.profile.advance)s.nextAt=null;
+    if(s.nextAt&&now()>=s.nextAt)next(s);
+  }
+  $('#cmpLeft').onclick=()=>answer(sessions.compare,'left');
+  $('#cmpRight').onclick=()=>answer(sessions.compare,'right');
+  $('#estSubmit').onclick=()=>answer(sessions.estimate);
+  document.addEventListener('keydown',e=>{
+    const s=sessions[A.S.mode];
+    if(!s||!A.running||s.end||e.repeat||e.isComposing||e.target.matches('input:not(#estInput),textarea,select'))return;
+    if(!s.locked && s.mode==='compare' && ['ArrowLeft','ArrowRight'].includes(e.key)){
+      e.preventDefault();answer(s,e.key==='ArrowLeft'?'left':'right');
+    }else if(e.key==='Enter'){
+      if(e.target.matches('button')&&!e.target.closest('.duel'))return;
+      e.preventDefault();if(s.locked)next(s);else if(s.mode==='estimate')answer(s);
+    }
+  });
+  window.MiniGames={enter,tick,reset(){delete sessions.compare;delete sessions.estimate}};
+})();
 
-  window.MiniGames = {
-    onModeChange: function (mode) {
-      currentMode = mode;
-      if (mode === 'compare') { if (CMP.round >= CMP.total || CMP.round === 0 || !CMP.cur) cmpStart(); }
-      else cmpStop();
-      if (mode === 'estimate') { if (EST.round >= EST.total || EST.round === 0 || !EST.cur) estStart(); }
-    },
-    cmpStart: cmpStart,
-    estStart: estStart
-  };
-
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
-  else bind();
+</script>
+<script>
+/* Mountain trail, repeatable drills, daily route and review. */
+(() => {
+  'use strict';
+  const A=window.NSApp,P=window.Puzzles,{$,now}=A;
+  const board=$('#panel-arcade');
+  const names={cards:'24 点',line:'数轴定位',rush:'心算冲刺',trail:'山径闯关',daily:'每日挑战',review:'错题重练'};
+  const runs=new Map();
+  let s=null;
+  function button(text,fn,cls='btn'){
+    const b=A.el('button',cls,text);
+    b.type='button';
+    b.onclick=()=>{if(A.running)fn(b)};
+    return b;
+  }
+  const add=(...children)=>board.append(...children);
+  function row(...children){
+    const n=A.el('div','game-row');n.append(...children);return n;
+  }
+  const text=(v,c='caption')=>A.el('p',c,v);
+  function cardPrompt(q){return q.values.join(' · ')}
+  function prompt(q){return q.kind==='cards'?cardPrompt(q):q.expr}
+  function sceneTitle(){
+    if(s.type==='trail')return '第 '+(s.level+1)+' 关 · '+P.stages[s.level];
+    return names[s.type];
+  }
+  function header(){
+    const q=s.q;
+    const hints={
+      cards:'依次点一张牌、一个运算符、另一张牌，凑出 24',
+      line:'把标记放在数值对应的位置，误差不超过全长的 8%',
+      choice:'选出正确答案，也可以按数字键',
+      classic:'还原这个小数的原式，不能使用小数点',
+      estimate:'估计式子的数值，相对误差不超过 3%'
+    };
+    A.banner(sceneTitle(),q.kind==='cards'?'凑出 24':q.expr,hints[q.kind],
+      s.index+1,s.type==='rush'?0:s.list.length,'0 秒',s.score,s.streak);
+    if(s.type==='rush')$('#qProgress').textContent='已答 '+s.index+' 题';
+    if(!s.done)showClock();
+  }
+  function showClock(){
+    const seconds=s.type==='rush'?Math.max(0,(s.until-now())/1000):((s.finishedAt??now())-s.start)/1000;
+    $('#qTimer').textContent=seconds.toFixed(1)+' 秒';
+    if(s.type==='rush'){
+      $('#qTimer').classList.toggle('urgent',seconds<=5);
+      const n=Math.ceil(seconds);
+      if(n<=5 && n>0 && n!==s.last){s.last=n;A.sfx.tick()}
+      const bar=board.querySelector('.timer-bar i');
+      if(bar)bar.style.width=100*seconds/s.duration+'%';
+    }
+  }
+  function intro(type){
+    if(type==='trail'){map();return}
+    if(type==='rush'){
+      A.banner('心算冲刺','准备好了吗？','四选一，连击越高，每题加分越多',0,0,'待开始');
+      add(text('选择一局的时间。答对加分，答错会中断连击。','lead'));
+      add(row(...[30,60,90].map(n=>button(n+' 秒',()=>start('rush',n),'btn '+(n===60?'primary':'')))));
+      add(text('键盘按 1 – 4 选择，按 P 暂停。','caption center'));return;
+    }
+    start(type);
+  }
+  function map(){
+    board.replaceChildren();s=null;
+    const trail=runs.get('trail');
+    if(trail&&!trail.done)trail.mapAt??=now();
+    const stars=A.profile.stars,total=stars.reduce((v,n)=>v+n,0);
+    A.banner('山径闯关','十二站登顶','每站 5 题，答对 3 题解锁下一站。可重复挑战。',0,0,total+' / 36 ★');
+    const grid=A.el('div','route');
+    P.stages.forEach((v,i)=>{
+      const n=stars[i]||0;
+      const resume=trail&&!trail.done&&trail.level===i;
+      const b=button('',()=>resume?restore(trail):start('trail',i),'stop'+(n?' cleared':''));
+      b.disabled=i>0&&!stars[i-1];
+      b.append(A.el('small','',String(i+1).padStart(2,'0')),A.el('strong','',v),A.el('span','',b.disabled?'未解锁':'★'.repeat(n)+'☆'.repeat(3-n)));
+      grid.append(b);
+    });
+    add(grid);
+    if(trail&&!trail.done)add(row(button('继续第 '+(trail.level+1)+' 关',()=>restore(trail),'btn primary')));
+  }
+  function start(type,arg){
+    let list,level=arg||0,seed;
+    if(type==='daily'){
+      seed=A.dayKey();list=P.expedition(6,'daily:'+seed);
+    }else if(type==='trail'){
+      seed='route:'+level;list=P.expedition(level,seed);
+    }else if(type==='review'){
+      list=A.profile.mistakes.slice(0,10);
+      if(!list.length){
+        s=null;board.replaceChildren();
+        A.banner('错题重练','没有待复习的题','做错或看过答案的题会自动收录在这里',0,0,'练习');
+        add(row(button('返回原式还原',()=>A.setMode('classic'),'btn primary'),button('去闯关',()=>A.setMode('trail','map'))));
+        return;
+      }
+    }else if(type==='rush')list=[];
+    else{
+      list=[];
+      while(list.length<6){
+        const q=P[type](Math.random,1+Math.floor(list.length/2));
+        if(!list.some(t=>prompt(q)===prompt(t)))list.push(q);
+      }
+    }
+    s={type,level,seed,list,duration:arg,until:now()+1000*arg,index:0,score:0,right:0,streak:0,best:0,view:document.createDocumentFragment()};
+    runs.set(type,s);next();
+  }
+  function restore(run){
+    s=run;
+    if(s.mapAt!=null){if(!s.locked)s.start+=now()-s.mapAt;s.mapAt=null}
+    if(s.done){summary();return}
+    board.replaceChildren(s.view);header();
+  }
+  function detach(){
+    if(s && !s.done && board.childNodes.length)s.view.replaceChildren(...board.childNodes);
+  }
+  function enter(mode,action){
+    const type=action==='map'?'trail':action||mode;
+    if(s && s.type===type&&!action && !s.done){header();return}
+    detach();s=null;board.replaceChildren();
+    const old=runs.get(type);
+    if(action==='map')map();
+    else if(old&&!old.done&&(type!=='daily'||old.seed===A.dayKey()))restore(old);
+    else if(type==='daily'||type==='review')start(type);
+    else intro(type);
+  }
+  function next(){
+    if(s.type!=='rush'&&s.index>=s.list.length){s.done=true;complete();return}
+    s.locked=false;s.start=now();s.finishedAt=null;s.hints=0;s.advanceAt=0;
+    if(s.type==='rush'){
+      let q;
+      do{q=P.choice(Math.random,'math',Math.min(4,1+Math.floor(s.index/5)))}while(q.expr===s.q?.expr);
+      s.q=q;
+    }else s.q=s.list[s.index];
+    board.replaceChildren();
+    if(s.type==='rush'){
+      const bar=A.el('div','timer-bar');bar.append(A.el('i'));add(bar);
+    }
+    const funcs={cards:drawCards,line:drawLine,choice:drawChoice,classic:drawInput,estimate:drawInput};
+    funcs[s.q.kind]();header();
+    if(s.type!=='rush')A.showQuestion();
+    if(s.type==='trail')add(row(button('返回闯关地图',()=>{detach();map()},'plain')));
+  }
+  function drawCards(){
+    const q=s.q,deck=A.el('div','deck'),ops=A.el('div','ops'),clue=text('','clue');
+    const history=[P.numbers(q.values)];
+    let selected=-1,op='';
+    function state(){return history[history.length-1]}
+    function draw(){
+      const hand=state();
+      deck.replaceChildren();
+      hand.forEach((v,i)=>{
+        const b=button('',()=>{
+          if(selected<0 || !op || selected===i){
+            selected=i===selected?-1:i;op='';A.sfx.type();draw();return;
+          }
+          const result=P.combine(hand[selected],v,op);
+          if(!result){A.toast('除数不能为 0','bad');return}
+          const rest=hand.filter((_,j)=>j!==i&&j!==selected);
+          history.push([...rest,result]);selected=-1;op='';clue.textContent='';
+          draw();
+          deck.lastElementChild.classList.add('combined');
+          if(rest.length)A.sfx.move();
+          if(!rest.length){
+            if(result.n===24*result.d)settle(true,result.expr,'四张牌全部用上，结果是 24。',Math.max(60,150-30*s.hints));
+            else{clue.textContent='结果是 '+result.label+'。可以撤销，换一种组合。';A.sfx.bad()}
+          }
+        },'number-card'+(i===selected?' selected':''));
+        b.dataset.value=v.label;
+        b.append(A.el('strong','',v.label),A.el('small','',v.expr===v.label?'数牌 '+(i+1):v.expr));
+        b.setAttribute('aria-pressed',String(i===selected));deck.append(b);
+      });
+      ops.replaceChildren();
+      for(const mark of ['+','−','×','÷']){
+        const b=button(mark,()=>{op=op===mark?'':mark;A.sfx.click();draw()},'operator'+(mark===op?' selected':''));
+        b.disabled=selected<0||hand.length<2;ops.append(b);
+      }
+      undo.disabled=history.length<=1;
+    }
+    function rollback(reset){
+      if(history.length>1)history.splice(reset?1:history.length-1);
+      selected=-1;op='';clue.textContent='';draw();A.sfx.click();
+    }
+    const undo=button('撤销',()=>rollback(false));
+    const clueBtn=button('提示一步',()=>{
+      const sol=P.solve(state());
+      if(sol){s.hints++;clue.textContent=sol.moves[0].label+'　（提示扣 30 分，最低 60 分）'}
+      else clue.textContent='这组数无法得到 24，请撤销或重置。';
+      A.sfx.hint();
+    });
+    add(deck,ops,clue,row(undo,button('重置',()=>rollback(true)),clueBtn,button('看解法',()=>settle(false,'看解法',q.answer+' = 24',0))));
+    draw();
+  }
+  function drawChoice(){
+    const q=s.q;
+    const box=A.el('div','choices');
+    q.options.forEach((label,i)=>{
+      const b=button('',()=>{
+        const ok=label===q.answer;
+        for(const [j,child] of Array.from(box.children).entries()){
+          if(q.options[j]===q.answer)child.classList.add('correct');
+          else if(j===i)child.classList.add('wrong');
+        }
+        settle(ok,label,'答案是 '+q.answer+'。'+q.note,ok?100+Math.min(5,s.streak)*10:0);
+      },'choice');
+      b.append(A.el('kbd','',String(i+1)),A.el('b','',label));box.append(b);
+    });
+    add(box);
+    if(s.type==='rush')add(row(button('提前结算',()=>{s.done=true;complete()},'plain end-early')));
+  }
+  function drawLine(){
+    const q=s.q;
+    const line=A.el('div','axis');
+    const label=A.el('div','axis-number');
+    const range=A.el('input');range.type='range';range.min=0;range.max=1000;range.value=500;range.setAttribute('aria-label','数轴位置');
+    const ticks=A.el('div','ticks');
+    for(let i=0;i<=4;i++)ticks.append(A.el('span','',String(+(q.min+(q.max-q.min)*i/4).toFixed(3))));
+    const update=()=>{label.textContent='我的落点　'+P.pinpoint(q,+range.value/1000).value.toFixed(3)};
+    range.oninput=update;range.onchange=()=>A.sfx.type();update();line.append(label,range,ticks);
+    const submit=button('确认位置',()=>{
+      const r=P.pinpoint(q,+range.value/1000),pin=A.el('i','pin');
+      pin.style.left=100*(q.truth-q.min)/(q.max-q.min)+'%';ticks.append(pin);
+      settle(r.ok,String(+r.value.toFixed(4)),'黄色标记为正确位置 '+(+q.truth.toFixed(5))+'，偏差占全长 '+(r.error*100).toFixed(2)+'%。',r.score);
+    },'btn primary');
+    add(line,row(button('向左微调',()=>{range.stepDown();update()}),submit,button('向右微调',()=>{range.stepUp();update()})));
+  }
+  function drawInput(){
+    const q=s.q,inp=A.el('input');
+    inp.placeholder=q.kind==='classic'?'请输入原式，支持 pi 和 sqrt(2)':'请输入估计值';
+    inp.setAttribute('aria-label',inp.placeholder);
+    function submit(){
+      const value=inp.value.trim();
+      let ok,note;
+      if(q.kind==='classic'){
+        const ans=A.checkAnswer(value);
+        if(!ans.ok){A.toast(ans.msg,'bad');return}
+        const truth=window.NS.tryEvaluate(q.answer);
+        ok=truth.ok&&window.NS.judge(ans.value,truth.value,(q.expr.split('.')[1]||'').length).matchRound;
+        note='参考原式　'+q.answer;
+      }else{
+        if(!value||!Number.isFinite(+value)){A.toast('请输入数值','bad');return}
+        ok=window.NS.estimateScore(+value,q.truth).score>=55;note='真实值　'+q.truth.toPrecision(8);
+      }
+      settle(ok,value,note,ok?100:0);
+    }
+    inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();submit()}};
+    const box=row(inp,button('提交',submit,'btn primary'));box.className='answer-row';add(box);
+  }
+  function settle(ok,user,note,points){
+    if(s.locked||!A.running||s.done)return;
+    if(s.type==='rush'&&now()>=s.until){s.done=true;complete();return}
+    s.locked=true;s.finishedAt=now();s.score+=points;
+    if(ok)s.right++;
+    s.streak=ok?s.streak+1:0;s.best=Math.max(s.streak,s.best);
+    const q=s.q;
+    if(s.type==='review'&&ok){
+      const key=JSON.stringify(q);
+      A.profile.mistakes=A.profile.mistakes.filter(m=>JSON.stringify(m)!==key);
+      A.profile.recovered=(A.profile.recovered||0)+1;
+    }
+    header();
+    A.pushLog({mode:s.type,tierName:sceneTitle(),shown:prompt(q),target:q.answer||String(+q.truth.toFixed(6)),
+      userExpr:user,ok,score:points,seconds:(s.finishedAt-s.start)/1000,streak:s.streak,wrongs:ok?0:1,question:q});
+    (ok?A.sfx.good:A.sfx.bad)(s.streak);
+    if(ok&&(q.kind==='cards'||s.streak===3))A.burst();
+    board.querySelectorAll('input,button').forEach(b=>b.disabled=true);
+    const feedback=A.el('div','fb '+(ok?'good':'bad'));feedback.setAttribute('role','status');
+    feedback.append(A.el('div','fb-title',(ok?'答对了':'再试试')+'　+'+points+' 分'),text(note));
+    if(s.type==='rush')s.advanceAt=now()+(ok?480:1150);
+    else feedback.append(button(s.index===s.list.length-1?'查看成绩':'下一题　→',advance,'btn primary'));
+    add(feedback);
+  }
+  function advance(){
+    if(!s.locked||s.done)return;
+    s.index++;next();
+  }
+  function complete(){
+    if(s.completed)return;
+    s.completed=true;s.done=true;
+    if(s.type==='trail'){
+      const stars=Math.max(0,s.right-2);
+      A.profile.stars[s.level]=Math.max(stars,A.profile.stars[s.level]||0);
+      // Sparse arrays must remain numeric when exported to JSON.
+      for(let i=0;i<=s.level;i++)A.profile.stars[i]??=0;
+    }
+    if(s.type==='daily'&&A.profile.daily!==s.seed){
+      A.profile.daily=s.seed;
+      if(s.right>=3){s.bonus=150;A.S.totalScore+=150}
+    }
+    A.saveProfile();A.refreshHud();A.checkAwards();summary();
+    if(s.right>=(s.type==='trail'?3:1)){A.sfx.win();A.burst()}else A.sfx.hint();
+  }
+  function summary(){
+    const run=s;
+    $('#qTimer').classList.remove('urgent');
+    const amount=s.type==='rush'?s.index+Number(!!s.locked):s.list.length;
+    const stars=Math.max(0,s.right-2);
+    const route=s.type==='trail',daily=s.type==='daily';
+    const title=route?(stars?'通过第 '+(s.level+1)+' 关':'再接再厉'):sceneTitle()+' · 结算';
+    A.banner(title,s.score+' 分','答对 '+s.right+' / '+amount+' 题　·　最高连击 '+s.best,0,0,'已结束',s.score,s.streak);
+    board.replaceChildren();
+    if(route)add(text('★'.repeat(stars)+'☆'.repeat(3-stars),'stars'));
+    if(route&&!stars)add(text('本关答对 3 题即可过关，重试时题目不变。','caption center'));
+    if(daily)add(text(s.bonus?'首轮达标，额外获得 150 XP。':'今日挑战已完成。明天再来领取新题！','caption center'));
+    if(s.type==='review')add(text('本轮复习结束，错题本还剩 '+A.profile.mistakes.length+' 题。','caption center'));
+    const again=button(s.type==='review'?'继续复习':'再来一局',()=>start(run.type,run.level),'btn primary');
+    const rank=button('记入排行榜',b=>{b.disabled=!!s.score;A.submitRank(s.score,sceneTitle(),s.right+'/'+amount+' 正确')});
+    const controls=row(again,rank);
+    if(route){
+      controls.append(button('闯关地图',map));
+      if(stars&&s.level<11)controls.prepend(button('下一关',()=>start('trail',run.level+1),'btn primary'));
+    }
+    if(s.type==='rush')controls.append(button('换个时长',()=>{board.replaceChildren();s=null;intro('rush')}));
+    add(controls);
+  }
+  function tick(){
+    if(!s||s.done||s.type!=='rush'&&s.locked)return;
+    showClock();
+    if(s.type==='rush'){
+      if(now()>=s.until){s.done=true;complete()}
+      else if(s.advanceAt&&now()>=s.advanceAt)advance();
+    }
+  }
+  document.addEventListener('keydown',e=>{
+    if(!s||s.done||!A.running||e.repeat||!board.classList.contains('active')||e.target.matches('input,textarea,select'))return;
+    if(s.locked && s.type!=='rush' && e.key==='Enter' && !e.target.matches('button')){e.preventDefault();advance();return}
+    if(!s.locked && s.q.kind==='choice'&&/^[1-4]$/.test(e.key)){
+      e.preventDefault();board.querySelectorAll('.choice')[+e.key-1]?.click();
+    }
+  });
+  window.Arcade={enter,tick,reset(){s=null;runs.clear();board.replaceChildren()}};
 })();
 
 </script>

@@ -4,7 +4,7 @@
 
 # Number Sense Trainer
 
-**Rebuild the unreduced expression behind a rounded number — plus estimation and comparison mini-games.**
+**Recognize π/2 in 1.5708, make 24 with four cards, and collect 36 stars along a mountain trail.**
 
 [![English](https://img.shields.io/badge/English-README__EN-2f6feb?style=flat-square)](README_EN.md) [![中文](https://img.shields.io/badge/%E4%B8%AD%E6%96%87-README__CN-d1492f?style=flat-square)](README_CN.md) [![README](https://img.shields.io/badge/README-index-6e7781?style=flat-square)](README.md)
 
@@ -14,17 +14,29 @@
 
 </div>
 
-## Overview
+## First puzzle
 
-The main mode shows a value rounded to four decimals and asks you to reconstruct the expression that produced it, using constants, operators and functions. The playable page is a single generated HTML file; this folder holds the readable source.
+When the game shows `1.5708`, enter `pi/2` or tap `π`, `/`, and `2`, then press Enter. You can experiment with decimals, fractions and functions in the calculator. Use fractions for decimals in a submitted expression. The game interface is in Chinese.
 
-## Features
+[Mobile view](docs/mobile.png) · [Trail at night](docs/trail.png) · [Music and effects (WAV)](docs/preview.wav)
 
-- Classic mode: compose the original expression from numbers, operators, constants and functions; answers are accepted within 5×10⁻⁵.
-- Three modes: Classic, Bigger-or-Smaller and Estimation Challenge.
-- Four difficulty levels plus adaptive difficulty, per-round timer and streak scoring.
-- Constant library with π, e, φ, γ, √2…√10, ln 2/3/10, ζ(3) and Catalan, each labelled algebraic, transcendental or unknown.
-- A zero-DOM recursive-descent parser/evaluator that is unit-tested in Node.
+## Seven modes
+
+| Mode | How to play |
+| --- | --- |
+| Expression recovery | Reconstruct ten expressions. Choose 4, 6, 8 or 10 decimal places, or adaptive difficulty. Answers must be within half a unit of the last displayed place of the original value. |
+| Comparison | Pick the larger expression in 15 seconds with a tap or the arrow keys. Compare both values after answering. |
+| Estimation | Estimate eight values. A relative error of 3% or less counts as correct. |
+| Make 24 | Select a card, an operator and a second card. Each of the six hands has a solution. Undo a move, reset the hand or request a hint. |
+| Number line | Place six estimates on a slider using touch or the arrow keys. A marker shows the true value. The tolerance is 8% of the line length. |
+| Mental sprint | Choose 30, 60 or 90 seconds and press 1–4 to answer. Streaks earn extra points. |
+| Mountain trail | Play five mixed puzzles at each of 12 stops. Three, four or five correct answers earn one, two or three stars. A single star unlocks the next stop. |
+
+- **Daily challenge** uses the local date to select five puzzles. Get at least three right on your first completed run of the day for 150 extra XP.
+- **Review** keeps up to 60 missed or revealed puzzles. Replay up to ten at a time. Correct answers leave the queue.
+- **Progress** awards a level every 1,000 XP. Open the medal next to the avatar to view eight achievements. Save scores to a local leaderboard after a round.
+- **Sound** starts after an interaction. Music defaults to off. Settings include separate music and effects levels, with a master mute in the toolbar.
+- **Pause** by clicking the timer or pressing `P` outside a text field. Switching modes or hiding the page pauses the previous timer. Settings also include reduced motion and auto-advance for the first three modes.
 
 ## Live entry
 
@@ -34,25 +46,32 @@ The main mode shows a value rounded to four decimals and asks you to reconstruct
 | Direct page | [https://etherealnymph.github.io/web-projects/number-sense-trainer.html](https://etherealnymph.github.io/web-projects/number-sense-trainer.html) |
 | Local | Open the generated page at the repository root (`../number-sense-trainer.html`), or rebuild it with `node build.js`. |
 
-## Project structure
+## Build and test
 
-```text
-number-sense-trainer.src/
-├─ shell.html          # HTML shell
-├─ styles.css
-├─ core.js             # constants, tokenizer, parser, generator, scoring
-├─ ui.js               # interface and game flow
-├─ minigames.js        # comparison + estimation games
-├─ build.js            # inlines everything into ../number-sense-trainer.html
-├─ test-core.js        # Node tests for the core
-├─ e2e-driver.js
-├─ docs/screenshot.png
-└─ README.md / README_EN.md / README_CN.md
+Run these commands in `number-sense-trainer.src/`. The build and the first two test suites use Node.js. Browser tests also require Python, Playwright and a local Google Chrome installation.
+
+```sh
+node build.js
+node test-core.js
+node --test test-puzzles.js
+python test-browser.py
 ```
 
-## Boundaries and notes
+| File | Purpose |
+| --- | --- |
+| `shell.html`, `styles.css`, `landscape.svg` | Layout, light and dark themes, and vector scenery |
+| `core.js`, `puzzles.js` | Constants, expression parser, scoring, rational arithmetic and puzzle generators |
+| `ui.js`, `minigames.js`, `arcade.js` | Game flow, clocks, progress and review |
+| `sound.js` | Web Audio synthesis, stereo placement and mixing |
+| `build.js` | Inlines the game and the shared `../courses/glossary.js`, overwriting `../number-sense-trainer.html` |
+| `test-core.js`, `test-puzzles.js`, `test-browser.py`, `e2e-driver.js` | Logic, puzzle, browser, audio and save tests |
+| `docs/` | Screenshots and an audio sample. The game runs independently of these files. |
 
-- `build.js` overwrites the root page `number-sense-trainer.html`; edit the source here, not the generated file.
+## Saves and offline play
+
+The generated HTML works on its own. Edit the sources here and rebuild. Progress, the last 200 recorded answers and the local leaderboard use the original browser storage keys `ns.profile.v1`, `ns.log.v1` and `ns.rank.v1`. Switching modes preserves an active round. Reloading starts a new one.
+
+Local files, hosted pages and other browsers have separate saves. Use the records tab (记录) to export a JSON backup before moving to another browser. Confirming an import replaces existing data.
 
 ## Other projects
 

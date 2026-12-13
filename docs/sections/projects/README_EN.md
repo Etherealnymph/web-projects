@@ -21,7 +21,7 @@ Each card counts once even if it has multiple links. See [local setup](../../../
 | Bilingual Dictionary | Look up technical terms in Chinese and English. | [Source](../../../bilingual-dictionary/index.html) · [Guide](../../../bilingual-dictionary/README_EN.md) |
 | Fourier Contour | Reconstruct an outline with rotating circles. | [Source](../../../fourier-contour/index.html) · [Guide](../../../fourier-contour/README_EN.md) |
 | Vocabulary Quiz | Practice 180 multiple-choice vocabulary questions. | [Source](../../../vocabulary-quiz-180.html) |
-| Number Sense Trainer | Practice timed estimates and mental arithmetic. | [Source](../../../number-sense-trainer.html) · [Guide](../../../number-sense-trainer.src/README_EN.md) |
+| Number Sense Trainer | Play seven modes including Make 24 and mental sprints. Collect stars across 12 stops, try a daily challenge and revisit missed problems. | [Source](../../../number-sense-trainer.html) · [Guide](../../../number-sense-trainer.src/README_EN.md) |
 | Tidal Soundscape | Mix layers of synthesized ambience. | [Source](../../../soundscape/index.html) · [Guide](../../../soundscape/README_EN.md) |
 | Cosmic History | Explore a timeline of the universe. | [Source](../../../cosmic-history.html) |
 | Ecosystem Simulator | Watch populations respond to changing conditions. | [Source](../../../ecosystem-simulator.html) |

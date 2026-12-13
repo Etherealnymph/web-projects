@@ -1,223 +1,126 @@
-/* =========================================================================
- * 数感训练场 · 小游戏（比大小 / 估数挑战）
- * ========================================================================= */
-(function () {
+/* Timed comparison and estimation share a resumable round lifecycle. */
+(() => {
   'use strict';
-
-  var NS = window.NS;
-  var App = window.NSApp;
-  if (!NS || !App) return;
-  var $ = App.$, $$ = App.$$, el = App.el, esc = App.esc;
-
-  /* ================= 比大小 ================= */
-  var CMP = { total: 10, round: 0, score: 0, right: 0, cur: null, t0: 0, raf: null, locked: false, gen: 0 };
-  var CMP_LIMIT = 15;
-  var currentMode = 'classic';
-
-  function cmpReset() {
-    cancelAnimationFrame(CMP.raf);
-    CMP.round = 0; CMP.score = 0; CMP.right = 0; CMP.cur = null; CMP.locked = false; CMP.gen++;
+  const A=window.NSApp,N=window.NS,{$,esc,now}=A;
+  const sessions={};
+  const labels={compare:'比大小',estimate:'估数挑战'};
+  const line=(name,text)=>'<div class="fb-line"><span>'+esc(name)+'</span><b class="v">'+esc(text)+'</b></div>';
+  function enter(mode){
+    if(!sessions[mode]){
+      sessions[mode]={mode,round:0,total:mode==='compare'?10:8,score:0,right:0,streak:0,best:0};
+      next(sessions[mode]);
+    }else header(sessions[mode]);
   }
-
-  function cmpStart() {
-    cmpReset();
-    $('#cmpFeedback').innerHTML = '';
-    cmpNext();
+  function header(s){
+    const cmp=s.mode==='compare',prefix=cmp?'#cmp':'#est';
+    $(prefix+'Progress').textContent='第 '+s.round+' / '+s.total+' 题';
+    $(prefix+'Score').textContent='本局 '+s.score+' 分';
+    A.banner(labels[s.mode],s.end?'本局完成':cmp?'哪个更大？':s.q.display,
+      s.end?'答对 '+s.right+' 题':cmp?'15 秒内选出较大的数，支持键盘左右键':'估计这个式子的值，相对误差越小得分越高',
+      s.round,s.total,'0.0 秒',s.score,s.streak);
+    timer(s);
   }
-
-  function cmpStop() { cancelAnimationFrame(CMP.raf); CMP.locked = true; }
-
-  function cmpNext() {
-    if (CMP.round >= CMP.total) { cmpSummary(); return; }
-    CMP.round++;
-    CMP.gen++;
-    CMP.locked = false;
-    CMP.cur = NS.makeComparePair();
-    CMP.t0 = performance.now();
-    $('#cmpProgress').textContent = '第 ' + CMP.round + ' / ' + CMP.total + ' 题';
-    $('#cmpScore').textContent = '本局 ' + CMP.score + ' 分';
-    $('#cmpLeft').className = 'duel-side';
-    $('#cmpRight').className = 'duel-side';
-    $('#cmpLeft').querySelector('.duel-expr').textContent = CMP.cur.left.display;
-    $('#cmpRight').querySelector('.duel-expr').textContent = CMP.cur.right.display;
-    $('#cmpLeft').disabled = false;
-    $('#cmpRight').disabled = false;
-    $('#cmpFeedback').innerHTML = '';
-    tick();
-  }
-
-  function tick() {
-    if (CMP.locked || !CMP.cur) return;
-    var el2 = performance.now() - CMP.t0;
-    var left = Math.max(0, CMP_LIMIT * 1000 - el2);
-    $('#cmpTimerBar').style.width = (left / (CMP_LIMIT * 1000) * 100) + '%';
-    if (left <= 0) { cmpAnswer(null); return; }
-    CMP.raf = requestAnimationFrame(tick);
-  }
-
-  function cmpAnswer(side) {
-    if (CMP.locked || !CMP.cur) return;
-    CMP.locked = true;
-    cancelAnimationFrame(CMP.raf);
-    var cur = CMP.cur;
-    var seconds = (performance.now() - CMP.t0) / 1000;
-    var correct = side === cur.bigger;
-    var gain = 0;
-    if (correct) {
-      var speed = Math.max(0, Math.round((CMP_LIMIT - Math.min(seconds, CMP_LIMIT)) / CMP_LIMIT * 40));
-      gain = 60 + speed;
-      CMP.score += gain;
-      CMP.right++;
-      App.sfx.good();
-    } else {
-      App.sfx.bad();
+  function timer(s){
+    const elapsed=s.elapsed??(now()-s.start)/1000;
+    const left=Math.max(0,15-elapsed);
+    const cmp=s.mode==='compare';
+    $('#qTimer').textContent=(cmp?left:elapsed).toFixed(1)+' 秒';
+    if(cmp)$('#cmpTimerBar').style.width=(left/15*100)+'%';
+    if(!s.locked&&cmp){
+      if(left<=0){answer(s,null);return}
+      if(left<3 && Math.ceil(left)!==s.warning){s.warning=Math.ceil(left);A.sfx.tick()}
     }
-    $('#cmpLeft').className = 'duel-side' + (cur.bigger === 'left' ? ' correct' : (side === 'left' ? ' wrong' : ''));
-    $('#cmpRight').className = 'duel-side' + (cur.bigger === 'right' ? ' correct' : (side === 'right' ? ' wrong' : ''));
-    $('#cmpLeft').disabled = true;
-    $('#cmpRight').disabled = true;
-    $('#cmpScore').textContent = '本局 ' + CMP.score + ' 分';
-
-    var title = side === null ? '超时了！' : (correct ? '答对了 +' + gain : '答错了');
-    var info = '<div class="fb ' + (correct ? 'good' : 'bad') + '">' +
-      '<div class="fb-title">' + title + '</div>' +
-      '<div class="fb-line"><span>' + esc(cur.left.display) + '</span><span class="v">' + esc(NS.formatPrecise(cur.left.value, 10)) + '</span></div>' +
-      '<div class="fb-line"><span>' + esc(cur.right.display) + '</span><span class="v">' + esc(NS.formatPrecise(cur.right.value, 10)) + '</span></div>' +
-      '<div class="fb-line"><span>倍数关系</span><span class="v">较大者约为较小者的 ' +
-      (Math.max(cur.left.value, cur.right.value) / Math.min(cur.left.value, cur.right.value)).toFixed(3) + ' 倍</span></div>' +
-      '<div class="fb-line"><span>用时</span><span class="v">' + seconds.toFixed(1) + ' 秒</span></div>' +
-      '<div class="fb-actions"><button class="btn tiny" data-cmp="next">下一题</button></div></div>';
-    $('#cmpFeedback').innerHTML = info;
-    $$('#cmpFeedback [data-cmp]').forEach(function (b) { b.onclick = cmpNext; });
-    App.pushLog({
-      mode: 'compare', tierName: '比大小', shown: cur.left.display + '  vs  ' + cur.right.display,
-      target: (cur.bigger === 'left' ? cur.left : cur.right).display,
-      userExpr: side === null ? '（超时）' : (side === 'left' ? cur.left.display : cur.right.display),
-      ok: correct, score: gain, seconds: seconds, wrongs: correct ? 0 : 1
-    });
-    var myGen = CMP.gen;
-    setTimeout(function () { if (CMP.gen === myGen && CMP.locked) cmpNext(); }, 2200);
   }
-
-  function cmpSummary() {
-    var acc = Math.round(CMP.right / CMP.total * 100);
-    $('#cmpFeedback').innerHTML = '<div class="fb">' +
-      '<div class="fb-title">比大小 · 一局结束</div>' +
-      '<div class="fb-line"><span>本局得分</span><span class="score-total">' + CMP.score + '</span></div>' +
-      '<div class="fb-line"><span>答对</span><span class="v">' + CMP.right + ' / ' + CMP.total + '（' + acc + '%）</span></div>' +
-      '<div class="fb-actions"><button class="btn primary" data-cmp="rank">记入排行榜</button>' +
-      '<button class="btn" data-cmp="again">再来一局</button></div></div>';
-    $$('#cmpFeedback [data-cmp]').forEach(function (b) {
-      b.onclick = function () {
-        if (b.dataset.cmp === 'again') cmpStart();
-        else App.submitRank(CMP.score, '比大小', CMP.right + '/' + CMP.total + ' 正确');
-      };
-    });
-  }
-
-  /* ================= 估数挑战 ================= */
-  var EST = { total: 8, round: 0, score: 0, best: 0, cur: null, t0: 0, locked: false, gen: 0 };
-
-  function estReset() { EST.round = 0; EST.score = 0; EST.best = 0; EST.cur = null; EST.locked = false; EST.gen++; }
-
-  function estStart() {
-    estReset();
-    $('#estFeedback').innerHTML = '';
-    estNext();
-  }
-
-  function estNext() {
-    if (EST.round >= EST.total) { estSummary(); return; }
-    EST.round++;
-    EST.gen++;
-    EST.locked = false;
-    EST.cur = NS.makeEstimateTarget();
-    EST.t0 = performance.now();
-    $('#estProgress').textContent = '第 ' + EST.round + ' / ' + EST.total + ' 题';
-    $('#estScore').textContent = '本局 ' + EST.score + ' 分';
-    $('#estExpr').textContent = EST.cur.display;
-    $('#estInput').value = '';
-    $('#estFeedback').innerHTML = '';
-    $('#estInput').focus();
-  }
-
-  function estSubmit() {
-    if (EST.locked || !EST.cur) return;
-    var raw = $('#estInput').value.trim();
-    if (!/^-?\d+(\.\d+)?$|^-?\.\d+$/.test(raw)) {
-      App.toast('请填一个纯数字（可以带小数点），比如 1.4427', 'bad');
-      return;
+  function next(s){
+    if(s.round>=s.total){summary(s);return}
+    s.round++;s.start=now();s.elapsed=null;s.locked=false;s.warning=0;s.nextAt=null;
+    const cmp=s.mode==='compare';
+    s.q=cmp?N.makeComparePair():N.makeEstimateTarget();
+    s.box=$(cmp?'#cmpFeedback':'#estFeedback');s.box.innerHTML='';
+    if(cmp){
+      for(const side of ['Left','Right']){
+        const b=$('#cmp'+side);b.disabled=false;b.className='duel-side';
+        b.querySelector('.duel-expr').textContent=s.q[side.toLowerCase()].display;
+      }
+    }else{
+      $('#estExpr').textContent=s.q.display;
+      $('#estInput').value='';$('#estInput').disabled=false;
+      $('#estSubmit').disabled=false;
+      if(!matchMedia('(pointer:coarse)').matches)$('#estInput').focus({preventScroll:true});
     }
-    EST.locked = true;
-    var guess = parseFloat(raw);
-    var truth = EST.cur.value;
-    var res = NS.estimateScore(guess, truth);
-    EST.score += res.score;
-    EST.best = Math.max(EST.best, res.score);
-    $('#estScore').textContent = '本局 ' + EST.score + ' 分';
-    if (res.score >= 80) App.sfx.good(); else if (res.score === 0) App.sfx.bad(); else App.sfx.click();
-    App.pushLog({
-      mode: 'estimate', tierName: '估数挑战', shown: EST.cur.display,
-      target: EST.cur.display, userExpr: raw + '（真实值 ' + NS.formatPrecise(truth, 10) + '）',
-      ok: res.score >= 55, score: res.score,
-      seconds: (performance.now() - EST.t0) / 1000, wrongs: res.score >= 55 ? 0 : 1
-    });
-
-    $('#estFeedback').innerHTML = '<div class="fb ' + (res.score >= 80 ? 'good' : res.score >= 30 ? 'warn' : 'bad') + '">' +
-      '<div class="fb-title">' + esc(res.grade) + ' +' + res.score + '</div>' +
-      '<div class="fb-line"><span>你的估计</span><span class="v">' + esc(raw) + '</span></div>' +
-      '<div class="fb-line"><span>真实值</span><span class="v">' + esc(NS.formatPrecise(truth, 12)) + '</span></div>' +
-      '<div class="fb-line"><span>相对误差</span><span class="v">' + (res.rel * 100).toFixed(3) + '%</span></div>' +
-      '<div class="fb-line"><span>出题原式</span><span class="v">' + esc(EST.cur.display) + '</span></div>' +
-      '<div class="fb-actions"><button class="btn primary" data-est="next">下一题 <kbd>Enter</kbd></button></div></div>';
-    $$('#estFeedback [data-est]').forEach(function (b) { b.onclick = estNext; });
-    var myGen = EST.gen;
-    setTimeout(function () { if (EST.gen === myGen && EST.locked) estNext(); }, 3000);
+    header(s);
   }
-
-  function estSummary() {
-    $('#estFeedback').innerHTML = '<div class="fb">' +
-      '<div class="fb-title">估数挑战 · 一局结束</div>' +
-      '<div class="fb-line"><span>本局得分</span><span class="score-total">' + EST.score + '</span></div>' +
-      '<div class="fb-line"><span>单题最高</span><span class="v">' + EST.best + ' 分</span></div>' +
-      '<div class="fb-line"><span>平均每題</span><span class="v">' + (EST.score / EST.total).toFixed(1) + ' 分</span></div>' +
-      '<div class="fb-actions"><button class="btn primary" data-est="rank">记入排行榜</button>' +
-      '<button class="btn" data-est="again">再来一局</button></div></div>';
-    $$('#estFeedback [data-est]').forEach(function (b) {
-      b.onclick = function () {
-        if (b.dataset.est === 'again') estStart();
-        else App.submitRank(EST.score, '估数挑战', '平均 ' + (EST.score / EST.total).toFixed(1) + ' 分/题');
-      };
-    });
+  function answer(s,side){
+    if(!s||s.locked||!A.running||s.mode!==A.S.mode)return;
+    const cmp=s.mode==='compare',q=s.q,seconds=(now()-s.start)/1000;
+    let ok,gain,userExpr,shown,target,detail,title,question;
+    if(cmp){
+      if(seconds>=15)side=null;
+      ok=side===q.bigger;
+      gain=ok?60+Math.round(Math.max(0,15-seconds)/15*40):0;
+      for(const k of ['Left','Right']){
+        const b=$('#cmp'+k);b.disabled=true;
+        if(q.bigger===k.toLowerCase())b.classList.add('correct');
+        else if(side===k.toLowerCase())b.classList.add('wrong');
+      }
+      title=!side?'时间到':ok?'答对了':'再看一眼';
+      shown=q.left.display+' vs '+q.right.display;target=q[q.bigger].display;
+      userExpr=side?q[side].display:'超时';
+      detail=line(q.left.display,N.formatPrecise(q.left.value,10))+line(q.right.display,N.formatPrecise(q.right.value,10))+
+        line('倍数关系','较大者约为较小者的 '+(Math.max(q.left.value,q.right.value)/Math.min(q.left.value,q.right.value)).toFixed(3)+' 倍');
+      question={kind:'choice',expr:'哪个更大？',options:[q.left.display,q.right.display],answer:target,
+        note:[q.left,q.right].map(v=>v.display+' ≈ '+N.formatPrecise(v.value,7)).join('，')};
+    }else{
+      const raw=$('#estInput').value.trim();
+      if(!/^-?(?:\d+\.?\d*|\.\d+)$/.test(raw)||!Number.isFinite(+raw)){A.toast('请输入一个有限数值，可以用小数','bad');return}
+      const value=q.value,res=N.estimateScore(+raw,value);
+      ok=res.score>=55;gain=res.score;title=res.grade;
+      shown=q.display;target=N.formatPrecise(value,12);userExpr=raw;
+      detail=line('你的估计',raw)+line('真实值',target)+line('相对误差',(res.rel*100).toFixed(3)+'%')+
+        line('调整方向',+raw===value?'正好':+raw<value?'偏小，向上调':'偏大，向下调');
+      question={kind:'estimate',expr:q.display,truth:value};
+      $('#estInput').disabled=true;$('#estSubmit').disabled=true;
+    }
+    s.elapsed=seconds;s.locked=true;s.score+=gain;s.best=Math.max(s.best,gain);
+    s.streak=ok?s.streak+1:0;if(ok)s.right++;
+    (ok?A.sfx.good:A.sfx.bad)(s.streak);
+    if(ok&&s.streak%3===0)A.burst();
+    header(s);
+    A.pushLog({mode:s.mode,tierName:labels[s.mode],shown,target,userExpr,ok,score:gain,seconds,question,streak:s.streak,wrongs:ok?0:1});
+    s.box.innerHTML='<div class="fb '+(ok?'good':'bad')+'"><div class="fb-title">'+esc(title)+'　+'+gain+'</div>'+detail+
+      '<div class="fb-actions"><button class="btn primary">'+(s.round===s.total?'查看成绩':'下一题')+' <kbd>Enter</kbd></button></div></div>';
+    s.box.querySelector('button').onclick=()=>next(s);
+    if(A.profile.advance)s.nextAt=now()+(cmp?2800:3800);
   }
-
-  /* ================= 绑定 ================= */
-  function bind() {
-    $('#cmpLeft').onclick = function () { cmpAnswer('left'); };
-    $('#cmpRight').onclick = function () { cmpAnswer('right'); };
-    $('#estSubmit').onclick = estSubmit;
-    $('#estInput').addEventListener('keydown', function (e) {
-      if (e.key === 'Enter') { e.preventDefault(); if (EST.locked) estNext(); else estSubmit(); }
-    });
-    document.addEventListener('keydown', function (e) {
-      if (currentMode !== 'estimate' || !EST.locked) return;
-      var tag = (e.target.tagName || '').toLowerCase();
-      if (tag === 'input' || tag === 'textarea') return;
-      if (e.key === 'Enter') { e.preventDefault(); estNext(); }
-    });
+  function summary(s){
+    if(s.end)return;
+    s.end=true;s.nextAt=null;header(s);
+    if(s.right){A.sfx.win();A.burst()}else A.sfx.hint();
+    s.box.innerHTML='<div class="fb good"><div class="fb-title">'+labels[s.mode]+' · 本局 '+s.score+' 分</div>'+
+      line('答对',s.right+' / '+s.total)+line('单题最高',s.best+' 分')+
+      '<div class="fb-actions"><button class="btn primary">再来一局</button><button class="btn">记入排行榜</button></div></div>';
+    const [again,rank]=s.box.querySelectorAll('button');
+    again.onclick=()=>{delete sessions[s.mode];enter(s.mode)};
+    rank.onclick=()=>{rank.disabled=s.score>0;A.submitRank(s.score,labels[s.mode],s.right+'/'+s.total+' 正确')};
   }
-
-  window.MiniGames = {
-    onModeChange: function (mode) {
-      currentMode = mode;
-      if (mode === 'compare') { if (CMP.round >= CMP.total || CMP.round === 0 || !CMP.cur) cmpStart(); }
-      else cmpStop();
-      if (mode === 'estimate') { if (EST.round >= EST.total || EST.round === 0 || !EST.cur) estStart(); }
-    },
-    cmpStart: cmpStart,
-    estStart: estStart
-  };
-
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
-  else bind();
+  function tick(){
+    const s=sessions[A.S.mode];if(!s||s.end)return;
+    if(!s.locked)timer(s);
+    if(!A.profile.advance)s.nextAt=null;
+    if(s.nextAt&&now()>=s.nextAt)next(s);
+  }
+  $('#cmpLeft').onclick=()=>answer(sessions.compare,'left');
+  $('#cmpRight').onclick=()=>answer(sessions.compare,'right');
+  $('#estSubmit').onclick=()=>answer(sessions.estimate);
+  document.addEventListener('keydown',e=>{
+    const s=sessions[A.S.mode];
+    if(!s||!A.running||s.end||e.repeat||e.isComposing||e.target.matches('input:not(#estInput),textarea,select'))return;
+    if(!s.locked && s.mode==='compare' && ['ArrowLeft','ArrowRight'].includes(e.key)){
+      e.preventDefault();answer(s,e.key==='ArrowLeft'?'left':'right');
+    }else if(e.key==='Enter'){
+      if(e.target.matches('button')&&!e.target.closest('.duel'))return;
+      e.preventDefault();if(s.locked)next(s);else if(s.mode==='estimate')answer(s);
+    }
+  });
+  window.MiniGames={enter,tick,reset(){delete sessions.compare;delete sessions.estimate}};
 })();

@@ -8,6 +8,10 @@ const read = (f) => fs.readFileSync(path.join(dir, f), 'utf8');
 
 const shell = read('shell.html');
 const parts = {
+  '<!--@LANDSCAPE-->': read('landscape.svg'),
+  '/*@ENGINE*/': read('puzzles.js'),
+  '/*@SOUND*/': read('sound.js'),
+  '/*@ARCADE*/': read('arcade.js'),
   '/*@STYLES*/': read('styles.css'),
   '/*@CORE*/': read('core.js'),
   '/*@UI*/': read('ui.js'),
@@ -20,10 +24,10 @@ for (const key of Object.keys(parts)) {
   if (out.indexOf(key) < 0) throw new Error('模板里找不到占位符 ' + key);
   out = out.replace(key, () => parts[key]);
 }
-if (/\/\*@(STYLES|CORE|UI|MINI|GLOSSARY)\*\//.test(out)) throw new Error('还有占位符没被替换');
+if (/\/\*@(STYLES|CORE|UI|MINI|ENGINE|SOUND|ARCADE|GLOSSARY)\*\//.test(out)) throw new Error('还有占位符没被替换');
 
 // 粗查：内联后的脚本不能出现 </script>，否则 HTML 会被提前截断
-['core.js', 'ui.js', 'minigames.js', '../courses/glossary.js'].forEach((f) => {
+['core.js', 'puzzles.js', 'sound.js', 'arcade.js', 'ui.js', 'minigames.js', '../courses/glossary.js'].forEach((f) => {
   if (read(f).toLowerCase().includes('</script')) throw new Error(f + ' 里含有 </script>，无法内联');
 });
 

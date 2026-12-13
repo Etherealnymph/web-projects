@@ -94,6 +94,10 @@
       ok('反馈已清空', feedbackText().trim() === '');
 
       /* ---------- 8. 记录与排行 ---------- */
+      q('#answerInput').value = window.NSApp.S.cur.target.display;
+      fire(q('#answerInput'), 'input');
+      q('#submitBtn').click();
+      ok('第二题按原式作答成功', feedbackText().includes('答对了'));
       document.querySelector('#sideTabs button[data-tab="log"]').click();
       ok('记录里有条目', document.querySelectorAll('#logList .log-item').length >= 2, document.querySelectorAll('#logList .log-item').length + ' 条');
       window.NSApp.submitRank(777, '自检', '来自 e2e');

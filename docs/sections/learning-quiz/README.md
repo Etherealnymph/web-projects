@@ -2,15 +2,15 @@
 
 [简体中文](README_CN.md) · [English](README_EN.md) · [分区索引 / All sections](../README.md) · [观澜 / Guanlan](../../../README.md)
 
-课程、习题、竞赛命题与复习记录。
+数学竞赛、器件习题、课程复习与校园资料。
 
-Courses, exercises, competition briefs and review history.
+Math competitions, device physics, course review and campus resources.
 
-[GitHub Pages](https://etherealnymph.github.io/web-projects/learning-quiz.html) · [页面源码 / Source](../../../learning-quiz.html) · **6** 个项目 / project cards
+[GitHub Pages](https://etherealnymph.github.io/web-projects/learning-quiz.html) · [页面源码 / Source](../../../learning-quiz.html) · **5** 个项目 / project cards
 
-备赛时从集创赛目录选择技术方向，再看企业命题和选题建议。复习数学或器件课时，先在题库记录答题结果，再到课程中心看当天要复习的题。
+在大学生数学竞赛题库按专题选题，或到半导体物理与器件题库查看解题步骤。打开课程中心，可以继续上次的复习。
 
-For the chip design competition, start with a track, read the sponsor brief and compare it with the selection notes. For math or device physics, record answers in the question bank and open the Course Center to see what is due today.
+Practice math competition problems by topic or work through semiconductor device solutions. Open the Course Center to pick up where you left off.
 
 「校园资料」可按研究方向检索师资，并查看大创项目的招募信息和历史记录。
 

@@ -238,19 +238,15 @@ window.PORTAL_DATA = [
     "id": "learning-quiz",
     "title": "学习题库",
     "subtitle": "竞赛与复习",
-    "desc": "大学生数学竞赛、半导体物理与器件等学习题库。",
+    "desc": "大学生数学竞赛、半导体物理与器件题库、师资查询和大创招募。",
     "accent": "#f97316",
     "icon": "∑",
-    "total": 6,
+    "total": 5,
     "sub_categories": [
       {
         "tag": "竞赛复习",
-        "count": 2,
+        "count": 1,
         "preview": [
-          {
-            "title": "第十一届集创赛赛题目录",
-            "icon": "芯"
-          },
           {
             "title": "大学生数学竞赛",
             "icon": "∑"
@@ -300,24 +296,6 @@ window.PORTAL_DATA = [
         ],
         "search": "课程中心 分区 题库 错题 PPT 课件 术语 词汇 学习进度",
         "section": "learning-quiz"
-      },
-      {
-        "title": "第十一届集创赛赛题目录",
-        "icon": "芯",
-        "tag": "竞赛复习",
-        "desc": "按 14 个技术方向浏览集创赛赛题，查看选题推荐、企业资料和本科题目合集。",
-        "entries": [
-          {
-            "href": "ciciec/11ciciecindex.html",
-            "target": "",
-            "rel": "",
-            "span": "ciciec/11ciciecindex.html",
-            "label": "浏览赛题 →"
-          }
-        ],
-        "search": "第十一届集创赛 ciciec 11ciciec 集成电路创新创业大赛 芯片 竞赛 赛题 命题 选题 企业",
-        "section": "learning-quiz",
-        "sectionTitle": "学习题库"
       },
       {
         "title": "大学生数学竞赛",
@@ -1079,7 +1057,7 @@ window.PORTAL_DATA = [
         "title": "数感训练场",
         "icon": "#",
         "tag": "学习训练",
-        "desc": "数字直觉和心算小游戏集合，提供多种互动训练模式。",
+        "desc": "从还原原式到 24 点和心算冲刺，体验 7 种训练模式、12 站闯关和每日挑战。",
         "entries": [
           {
             "href": "number-sense-trainer.html",
@@ -1089,7 +1067,7 @@ window.PORTAL_DATA = [
             "label": "开始训练 →"
           }
         ],
-        "search": "数感 数学 训练 数字",
+        "search": "数感 数学 训练 数字 原式还原 比大小 估数 24点 24 点 数轴定位 心算冲刺 山径闯关 每日挑战 错题重练",
         "section": "projects",
         "sectionTitle": "本地项目"
       },
@@ -2972,7 +2950,7 @@ window.PORTAL_SECTIONS = [
     "id": "learning-quiz",
     "title": "学习题库",
     "subtitle": "竞赛与复习",
-    "desc": "大学生数学竞赛、半导体物理与器件等学习题库。",
+    "desc": "大学生数学竞赛、半导体物理与器件题库、师资查询和大创招募。",
     "accent": "#f97316",
     "icon": "∑"
   },

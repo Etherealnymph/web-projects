@@ -21,7 +21,7 @@
 | 双语专业词典 | 面向电子、电气和计算机相关词汇的双语查询工具，适合学习和查阅专业术语。 | [源码](../../../bilingual-dictionary/index.html) · [说明](../../../bilingual-dictionary/README_CN.md) |
 | 傅里叶轮廓实验室 | 将图形轮廓分解为傅里叶旋转分量，支持示例图形、参数调整和动画演示。 | [源码](../../../fourier-contour/index.html) · [说明](../../../fourier-contour/README_CN.md) |
 | 词汇选择题刷题 | 180 题英语词汇选择题练习，适合快速刷题、检查词义和巩固记忆。 | [源码](../../../vocabulary-quiz-180.html) |
-| 数感训练场 | 数字直觉和心算小游戏集合，提供多种互动训练模式。 | [源码](../../../number-sense-trainer.html) · [说明](../../../number-sense-trainer.src/README_CN.md) |
+| 数感训练场 | 在 7 种模式中练习原式还原、24 点和心算，挑战 12 站山径与每日任务，重练错题。 | [源码](../../../number-sense-trainer.html) · [说明](../../../number-sense-trainer.src/README_CN.md) |
 | 潮汐声景 | 实时合成 18 种自然、空间、音乐与噪声，混合出你的专注、睡眠和放松背景。 | [源码](../../../soundscape/index.html) · [说明](../../../soundscape/README_CN.md) |
 | 宇宙历史 | 沿时间轴浏览宇宙与太阳系的演化。 | [源码](../../../cosmic-history.html) |
 | 生态系统模拟器 | 观察生态系统中生物、资源和环境因素的动态变化。 | [源码](../../../ecosystem-simulator.html) |

@@ -1,128 +1,119 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#115d55">
 <title>数感训练场 · Number Sense Lab</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%2312695c'/%3E%3Cpath d='M4 30L16 10 23 22 28 15 37 30Z' fill='white'/%3E%3C/svg%3E">
 <style>
 /*@STYLES*/
 </style>
 </head>
-<body data-theme="dark">
-
-<div class="app">
-
-  <header class="topbar">
-    <div class="brand">
-      <span class="logo">π</span>
-      <div class="brand-text">
-        <h1>数感训练场</h1>
-        <p>看清一个小数，用按钮拼出它未被四舍五入前的原式</p>
+<body data-theme="light" data-mode="classic">
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs><symbol id="ic-classic" viewBox="0 0 24 24"><path d="M5 6h14m-10 0c0 6 0 10-3 13m9-13v10q0 5 5 2"/></symbol><symbol id="ic-compare" viewBox="0 0 24 24"><path d="m9 5-6 6 6 6m6-12 6 6-6 6"/></symbol><symbol id="ic-estimate" viewBox="0 0 24 24"><path d="M2 12h5m10 0h5M12 2v5m0 10v5M12 4a8 8 0 1 0 .1 0M12 10a2 2 0 1 0 .1 0"/></symbol><symbol id="ic-cards" viewBox="0 0 24 24"><path d="M7 5h12v16H7zM4 17 2 3l12-2m-1 9-2 3 2 3 2-3z"/></symbol><symbol id="ic-line" viewBox="0 0 24 24"><path d="M2 12h20M4 8v8m4-6v4m4-8v12m4-8v4m4-6v8"/></symbol><symbol id="ic-rush" viewBox="0 0 24 24"><path d="m14 2-11 12h8l-1 8 11-13h-8z"/></symbol><symbol id="ic-trail" viewBox="0 0 24 24"><path d="M1 20 9 5l4 8 3-6 7 13zm5-9 3 2 2-3M16 7V2h5l-2 2 2 1h-5"/></symbol><symbol id="ic-sun" viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 .1 0M12 2v2M12 20v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></symbol><symbol id="ic-moon" viewBox="0 0 24 24"><path d="M20 14a9 9 0 1 1-10-11 8 8 0 0 0 10 11Z"/></symbol><symbol id="ic-sound" viewBox="0 0 24 24"><path d="M11 4 6 9H2v6h4l5 5zM15 9q3 3 0 6M18 5q7 7 0 14"/></symbol><symbol id="ic-mute" viewBox="0 0 24 24"><path d="M11 4 6 9H2v6h4l5 5zM16 9l6 6m0-6-6 6"/></symbol><symbol id="ic-adjust" viewBox="0 0 24 24"><path d="M4 5h10m4 0h2M4 12h3m4 0h9M4 19h9m4 0h3M16 3a2 2 0 1 0 .1 0M9 10a2 2 0 1 0 .1 0M15 17a2 2 0 1 0 .1 0"/></symbol><symbol id="ic-star" viewBox="0 0 24 24"><path d="m12 2 3 6.5 7 .9-5 5 1.2 7-6.2-3.3-6.2 3.3 1.2-7-5-5 7-.9z"/></symbol><symbol id="ic-fire" viewBox="0 0 24 24"><path d="M12 2c8 6 9 10 7 15-2 6-12 6-14 0-2-5 0-8 2-10l2 4q4-3 3-9Zm0 11q-6 6 0 8 6-2 0-8Z"/></symbol><symbol id="ic-trophy" viewBox="0 0 24 24"><path d="M6 3h12v5q0 7-6 8-6-1-6-8zM6 5H2q0 7 6 7m10-7h4q0 7-6 7m-4 4v5m-5 0h10"/></symbol><symbol id="ic-clock" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 .1 0M12 7v6l3 2"/></symbol><symbol id="ic-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/></symbol><symbol id="ic-help" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 .1 0M9 9a3 3 0 1 1 5 2l-2 2v1m0 3h.01"/></symbol><symbol id="ic-hint" viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zM10 21h4"/></symbol><symbol id="ic-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol><symbol id="ic-calendar" viewBox="0 0 24 24"><path d="M4 5h16v16H4zM8 3v4m8-4v4M4 10h16m-12 5 3 3 5-5"/></symbol><symbol id="ic-refresh" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 1 5M4 5v6h6"/></symbol><symbol id="ic-flag" viewBox="0 0 24 24"><path d="M5 22V4q3-3 7 0t8 0v10q-4 3-8 0t-7 0"/></symbol><symbol id="ic-x" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol><symbol id="ic-book" viewBox="0 0 24 24"><path d="M12 6Q6 2 2 5v14q5-3 10 0 5-3 10 0V5q-4-3-10 1v13"/></symbol><symbol id="ic-pen" viewBox="0 0 24 24"><path d="m4 15 12-12 5 5-12 12-6 1zM14 5l5 5"/></symbol><symbol id="ic-medal" viewBox="0 0 24 24"><path d="M12 3a7 7 0 1 0 .1 0M7 15l-1 7 6-3 6 3-1-7M10 10l2 2 3-4"/></symbol></defs></svg>
+<header class="topbar">
+ <div class="wrap top-inner">
+  <div class="brand">
+   <svg viewBox="0 0 52 52" width="48" height="48" aria-hidden="true"><rect x="1" y="1" width="50" height="50" rx="15" fill="#116a59"/><circle cx="35" cy="14" r="6" fill="#ffbd57"/><path d="M6 38 20 12l9 17 6-9 11 18Z" fill="#fbfff6"/><path d="m14 38 6-12 7 12Z" fill="#49af8e"/><path d="M28 38l7-12 5 12Z" fill="#91d9be"/></svg>
+   <div><h1>数感训练场</h1><small>NUMBER SENSE LAB</small></div>
+  </div>
+  <div class="hud" aria-live="polite">
+   <div><svg class="ic star" aria-hidden="true"><use href="#ic-star"/></svg><span>本局</span><b id="hudScore">0</b></div>
+   <div><svg class="ic fire" aria-hidden="true"><use href="#ic-fire"/></svg><span>连击</span><b id="hudStreak">0</b></div>
+   <div><svg class="ic trophy" aria-hidden="true"><use href="#ic-trophy"/></svg><span>总分</span><b id="hudTotal">0</b></div>
+  </div>
+  <div class="tools">
+   <button class="icon-btn" id="soundBtn" title="全部声音开关" aria-label="全部声音开关"><svg class="ic sound" aria-hidden="true"><use href="#ic-sound"/></svg><svg class="ic mute" aria-hidden="true"><use href="#ic-mute"/></svg></button>
+   <button class="icon-btn" id="themeBtn" title="明暗主题" aria-label="明暗主题"><svg class="ic sun" aria-hidden="true"><use href="#ic-sun"/></svg><svg class="ic moon" aria-hidden="true"><use href="#ic-moon"/></svg></button>
+   <button class="icon-btn" id="settingsBtn" title="音量与训练设置" aria-label="音量与训练设置"><svg class="ic adjust" aria-hidden="true"><use href="#ic-adjust"/></svg></button>
+  </div>
+ </div>
+</header>
+<div class="wrap app">
+ <nav class="modes" id="modeNav" aria-label="训练模式">
+ <button class="mode-btn active" data-mode="classic"><svg class="ic classic" aria-hidden="true"><use href="#ic-classic"/></svg>原式还原</button>
+ <button class="mode-btn" data-mode="compare"><svg class="ic compare" aria-hidden="true"><use href="#ic-compare"/></svg>比大小</button>
+ <button class="mode-btn" data-mode="estimate"><svg class="ic estimate" aria-hidden="true"><use href="#ic-estimate"/></svg>估数挑战</button>
+ <button class="mode-btn" data-mode="cards"><svg class="ic cards" aria-hidden="true"><use href="#ic-cards"/></svg>24 点</button>
+ <button class="mode-btn" data-mode="line"><svg class="ic line" aria-hidden="true"><use href="#ic-line"/></svg>数轴定位</button>
+ <button class="mode-btn" data-mode="rush"><svg class="ic rush" aria-hidden="true"><use href="#ic-rush"/></svg>心算冲刺</button>
+ <button class="mode-btn" data-mode="trail"><svg class="ic trail" aria-hidden="true"><use href="#ic-trail"/></svg>山径闯关</button>
+ <button id="dailyBtn"><svg class="ic calendar" aria-hidden="true"><use href="#ic-calendar"/></svg>每日挑战</button>
+ </nav>
+ <main class="layout">
+  <section class="stage card">
+   <div class="vista">
+    <!--@LANDSCAPE-->
+    <div class="horizon">
+      <div class="quest-head">
+        <svg class="ic flag" aria-hidden="true"><use href="#ic-flag"/></svg><span id="qProgress"></span><div id="steps"></div>
+        <span class="spacer"></span>
+        <button id="pauseBtn" title="暂停训练" aria-label="暂停训练"><svg class="ic clock" aria-hidden="true"><use href="#ic-clock"/></svg><span id="qTimer">0.0 秒</span><svg class="ic pause" aria-hidden="true"><use href="#ic-pause"/></svg></button>
+      </div>
+      <div class="peak">
+        <div id="qTier"></div>
+        <div id="qTarget" class="target"></div>
+        <div id="qNote"></div>
       </div>
     </div>
-
-    <nav class="modes" id="modeNav">
-      <button class="mode-btn active" data-mode="classic"><b>经典模式</b><span>还原原式</span></button>
-      <button class="mode-btn" data-mode="compare"><b>比大小</b><span>谁的值更大</span></button>
-      <button class="mode-btn" data-mode="estimate"><b>估数挑战</b><span>盲估数值</span></button>
-    </nav>
-
-    <div class="hud">
-      <label class="hud-item"><span>玩家</span><input id="playerName" maxlength="12" value="无名数感师"></label>
-      <div class="hud-item"><span>本局</span><b id="hudScore">0</b></div>
-      <div class="hud-item"><span>连击</span><b id="hudStreak">0</b></div>
-      <div class="hud-item"><span>总分</span><b id="hudTotal">0</b></div>
-      <button class="icon-btn" id="themeBtn" title="切换明暗主题">◐</button>
-      <button class="icon-btn" id="soundBtn" title="音效开关">♪</button>
+   </div>
+   <div class="panel active" id="panel-classic">
+     <div class="quest-actions">
+       <div class="seg" id="tierSeg" aria-label="难度">
+        <button data-tier="1">简单</button><button data-tier="2">普通</button><button data-tier="3">困难</button><button data-tier="4">专家</button><button data-tier="0">自适应</button>
+       </div>
+       <button id="quickHint" class="plain"><svg class="ic hint" aria-hidden="true"><use href="#ic-hint"/></svg>提示</button>
+       <button id="revealBtn" class="plain"><svg class="ic book" aria-hidden="true"><use href="#ic-book"/></svg>看答案</button>
+     </div>
+     <p id="qCaption" class="caption"></p>
+     <div class="answer-row">
+       <input id="answerInput" type="text" autocomplete="off" spellcheck="false" aria-label="输入原式" maxlength="140" placeholder="输入原式，例如 3π/7 + 4/9">
+       <button class="btn primary" id="submitBtn">提交答案 <svg class="ic arrow" aria-hidden="true"><use href="#ic-arrow"/></svg></button>
+     </div>
+     <div class="answer-tools">
+       <span id="validity" class="validity" aria-live="polite"></span>
+       <label class="switch"><input type="checkbox" id="peekChk">实时验算</label>
+     </div>
+     <div class="feedback" id="feedback" aria-live="polite"></div>
+     <div class="pad" id="pad"></div>
+   </div>
+   <div class="panel" id="panel-compare">
+     <div class="timer-bar"><i id="cmpTimerBar"></i></div>
+     <div class="mode-note"><span id="cmpProgress"></span><span id="cmpScore"></span></div>
+     <div class="duel">
+       <button class="duel-side" id="cmpLeft"><span class="duel-expr"></span><small>左边更大　←</small></button>
+       <span class="duel-vs">VS</span>
+       <button class="duel-side" id="cmpRight"><span class="duel-expr"></span><small>右边更大　→</small></button>
+     </div>
+     <div class="feedback" id="cmpFeedback" aria-live="polite"></div>
+   </div>
+   <div class="panel" id="panel-estimate">
+     <div class="mode-note"><span id="estProgress"></span><span id="estScore"></span></div>
+     <span id="estExpr" hidden></span>
+     <div class="answer-row">
+       <input id="estInput" type="text" inputmode="decimal" autocomplete="off" placeholder="估计值，可以输入小数" aria-label="估计值">
+       <button class="btn primary" id="estSubmit">提交估计 <svg class="ic arrow" aria-hidden="true"><use href="#ic-arrow"/></svg></button>
+     </div>
+     <div id="estFeedback" class="feedback" aria-live="polite"></div>
+   </div>
+   <div id="panel-arcade" class="panel"></div>
+   <div id="paused" hidden><div><svg class="ic pause" aria-hidden="true"><use href="#ic-pause"/></svg><h2>休息一下</h2><p>已暂停计时，当前进度保留。</p><button class="btn primary" id="resumeBtn">继续训练 <svg class="ic arrow" aria-hidden="true"><use href="#ic-arrow"/></svg></button></div></div>
+  </section>
+  <aside class="side">
+   <section class="card passport">
+    <div class="player">
+      <svg class="fox" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="39" fill="#fde4b2"/><path d="M15 70q27 18 50 0L56 51H25Z" fill="#196f60"/><path d="M23 60q12 14 34 0l1 7q-16 12-36 0Z" fill="#f4b943"/><path d="M16 40Q7 5 15 8L33 22Q40 19 47 22L67 8Q73 7 63 40l7 10Q39 83 10 50Z" fill="#ed7b34"/><path d="m18 31-2-15 11 10m34 5 3-15-11 10" fill="#833e2f"/><path d="M10 50Q20 37 40 50q23-14 30 0-28 35-60 0" fill="#fff9df"/><g fill="#412d24"><ellipse cx="27" cy="40" rx="2.8" ry="3.8"/><ellipse cx="53" cy="40" rx="2.8" ry="3.8"/><path d="M35 49Q40 46 45 49Q40 57 35 49"/></g><path d="M35 54Q38 57 40 53q2 4 5 1" stroke="#412d24" stroke-width="1.6" fill="none"/><path d="M20 28Q22 4 44 8Q56 10 55 26L26 30Z" fill="#208268"/><path d="M22 27Q41 19 63 24Q67 31 23 31Z" fill="#105347"/><path d="m33 20 4-7 4 6Z" fill="#ffe2a0"/></svg>
+      <div class="profile"><label><input id="playerName" maxlength="12" aria-label="玩家名称" value="无名数感师"><svg class="ic pen" aria-hidden="true"><use href="#ic-pen"/></svg></label><span id="level"></span></div>
+      <button id="awardsBtn" class="icon-btn" aria-label="成就手册" title="成就手册"><svg class="ic medal" aria-hidden="true"><use href="#ic-medal"/></svg></button>
     </div>
-  </header>
-
-  <main class="layout">
-    <section class="stage">
-
-      <!-- ================= 经典模式 ================= -->
-      <div class="panel active" id="panel-classic">
-        <div class="card quest">
-          <div class="quest-head">
-            <span class="badge" id="qTier">普通</span>
-            <span class="qmeta" id="qProgress">第 1 / 10 题</span>
-            <span class="qmeta" id="qTimer">0.0 秒</span>
-            <span class="spacer"></span>
-            <div class="seg" id="tierSeg">
-              <button data-tier="1">简单</button>
-              <button data-tier="2" class="active">普通</button>
-              <button data-tier="3">困难</button>
-              <button data-tier="4">专家</button>
-              <button data-tier="0" title="随连击自动加难">自适应</button>
-            </div>
-          </div>
-
-          <p class="caption" id="qCaption">这个数已被四舍五入到 6 位小数，请还原它未截断的原式。</p>
-          <div class="target" id="qTarget">—</div>
-          <div class="target-note" id="qNote"></div>
-
-          <div class="answer-box">
-            <div class="answer-row">
-              <input id="answerInput" type="text" autocomplete="off" spellcheck="false"
-                     placeholder="用下面的按钮拼出原式，例如 (1+√5)/2 或 3π/7 ＋4/9">
-              <button class="btn primary" id="submitBtn">提交答案 <kbd>Enter</kbd></button>
-            </div>
-            <div class="answer-tools">
-              <span class="validity" id="validity">等待输入……</span>
-              <label class="switch"><input type="checkbox" id="peekChk"> 实时显示数值（练习用）</label>
-              <button class="btn tiny" id="backspaceBtn">退格 ⌫</button>
-              <button class="btn tiny" id="clearBtn">清空</button>
-              <button class="btn tiny" id="revealBtn">我不会，看答案</button>
-            </div>
-          </div>
-
-          <div class="pad" id="pad"></div>
-
-          <div class="feedback" id="feedback"></div>
-        </div>
-      </div>
-
-      <!-- ================= 比大小 ================= -->
-      <div class="panel" id="panel-compare">
-        <div class="card quest">
-          <div class="quest-head">
-            <span class="badge">比大小</span>
-            <span class="qmeta" id="cmpProgress">第 1 / 10 题</span>
-            <span class="qmeta" id="cmpScore">本局 0 分</span>
-          </div>
-          <p class="caption">别按计算器——凭数感判断哪一边的值更大。答得越快，分越高。</p>
-          <div class="duel">
-            <button class="duel-side" id="cmpLeft"><span class="duel-label">左边更大</span><span class="duel-expr">—</span></button>
-            <div class="duel-vs">VS</div>
-            <button class="duel-side" id="cmpRight"><span class="duel-label">右边更大</span><span class="duel-expr">—</span></button>
-          </div>
-          <div class="timer-bar"><i id="cmpTimerBar"></i></div>
-          <div class="feedback" id="cmpFeedback"></div>
-        </div>
-      </div>
-
-      <!-- ================= 估数挑战 ================= -->
-      <div class="panel" id="panel-estimate">
-        <div class="card quest">
-          <div class="quest-head">
-            <span class="badge">估数挑战</span>
-            <span class="qmeta" id="estProgress">第 1 / 8 题</span>
-            <span class="qmeta" id="estScore">本局 0 分</span>
-          </div>
-          <p class="caption">写下这个式子的数值估计（可以用小数）。误差越小，得分越高。</p>
-          <div class="target small" id="estExpr">—</div>
-          <div class="answer-row">
-            <input id="estInput" type="text" autocomplete="off" placeholder="例如 1.4427">
-            <button class="btn primary" id="estSubmit">提交估计 <kbd>Enter</kbd></button>
-          </div>
-          <div class="feedback" id="estFeedback"></div>
-        </div>
-      </div>
-
-    </section>
-
-    <!-- ================= 侧栏 ================= -->
-    <aside class="sidebar">
+    <div class="xp"><i id="xpFill"></i></div><div class="xp-text"><span id="goal"></span><span id="xp"></span></div>
+    <div class="shortcuts">
+      <button id="mistakeBtn"><svg class="ic refresh" aria-hidden="true"><use href="#ic-refresh"/></svg>错题重练 <b id="mistakesCount">0</b></button>
+      <button id="journeyBtn"><svg class="ic trail" aria-hidden="true"><use href="#ic-trail"/></svg>闯关地图</button>
+    </div>
+   </section>
+   <section class="sidebar card">
       <div class="tabs" id="sideTabs">
         <button data-tab="calc" class="active">验算区</button>
         <button data-tab="hint">提示</button>
@@ -134,7 +125,7 @@
       <div class="tab-body">
 
         <section class="tabpane active" id="tab-calc">
-          <p class="muted">把你的猜想丢进来试试。这里允许写小数，怎么算都行。</p>
+          <p class="muted">支持小数、函数与常数。点击常数可填入。</p>
           <input id="calcInput" type="text" autocomplete="off" spellcheck="false" placeholder="比如 3π/7 + 4/9">
           <div class="chip-row" id="calcChips"></div>
           <div class="calc-out" id="calcOut"><span class="muted">输入一个表达式即可开始验算。</span></div>
@@ -145,7 +136,7 @@
         </section>
 
         <section class="tabpane" id="tab-hint">
-          <p class="muted">提示会扣分，但总比卡住强。</p>
+          <p class="muted">原式还原可查看两级提示。</p>
           <div class="hint-actions">
             <button class="btn" id="hint1Btn">① 结构提示 <em>-20</em></button>
             <button class="btn" id="hint2Btn">② 类型提示 <em>-45</em></button>
@@ -175,13 +166,22 @@
         </section>
 
         <section class="tabpane" id="tab-help">
+          <h4 class="sec-title">选择训练</h4>
+          <ul class="help-list">
+            <li>比大小每题 15 秒，按左右键选择。估数挑战允许小数，相对误差不超过 3% 算答对。</li>
+            <li>24 点里先选一张牌，再点运算符和另一张牌。四张牌各用一次，除法保留分数。试试先凑出 6 × 4 或 3 × 8。</li>
+            <li>数轴定位可拖动或用方向键微调。越靠近正确位置得分越高。</li>
+            <li>心算冲刺用数字键 1 到 4 选择答案，连续答对加分。按 P 暂停。</li>
+            <li>山径闯关每站 5 题，答对 3、4、5 题分别得 1、2、3 星。每日挑战以本机日期出题，首轮答对至少 3 题奖励 150 XP。</li>
+            <li>积分同时计入经验，每 1000 XP 升一级。错题重练每次最多 10 题，答对后从错题本移除。</li>
+          </ul>
           <h4 class="sec-title">怎么玩</h4>
           <ol class="help-list">
             <li>屏幕中央给出一个<b>已经四舍五入过</b>的十进制小数，它由有理数、无理数、超越数组合而成。</li>
-            <li>你要用按钮拼出它<b>未被截断的原式</b>。判定标准：你算出的值必须落在"能四舍五入成屏幕上那个数"的范围里。</li>
+            <li>用整数和常数拼出原式。与原值相差不超过显示精度的半个末位单位即通过。例如显示 4 位小数时，允许误差为 0.00005。</li>
             <li>答案里<b>不许出现小数点</b>——想写 1.5 就写 3/2。这既是防作弊，也是数感的核心。</li>
             <li>数值完全精确（误差小于 1e-9）有额外加分；和出题人的写法完全一致还有"正中靶心"加分。</li>
-            <li>右侧<b>验算区</b>可以随便试算，看你的值离目标还差多少、前几位小数对上了。</li>
+            <li><b>验算区</b>可以随便试算，看你的值离目标还差多少、前几位小数对上了。</li>
           </ol>
           <h4 class="sec-title">表达式写法</h4>
           <ul class="help-list">
@@ -198,24 +198,46 @@
             <li>数字键盘直接敲表达式，按钮盘只是辅助。</li>
           </ul>
           <h4 class="sec-title">关于"数感"</h4>
-          <p class="muted">熟悉常数的小数前几位，是识别原式的唯一捷径：π≈3.14159265、e≈2.71828183、√2≈1.41421356、φ≈1.61803399、ln2≈0.69314718、γ≈0.57721566、ζ(3)≈1.20205690、G≈0.91596559。剩下的就是把小数拆成"某个常数 × 有理数"的直觉。</p>
+          <p class="muted">熟悉常数的小数前几位，是识别原式的方法之一：π≈3.14159265、e≈2.71828183、√2≈1.41421356、φ≈1.61803399、ln2≈0.69314718、γ≈0.57721566、ζ(3)≈1.20205690、G≈0.91596559。剩下的就是把小数拆成"某个常数 × 有理数"的直觉。</p>
         </section>
 
       </div>
-    </aside>
-  </main>
+   </section>
+  </aside>
+ </main>
+ <footer><span>数感训练场　/　NUMBER SENSE LAB</span><span id="glossaryMount"></span><span>进度保存在本机浏览器</span></footer>
 </div>
-
-<div class="toast" id="toast"></div>
-
+<dialog id="settings" class="sheet">
+ <div class="sheet-head"><h2>训练设置</h2><button class="icon-btn" data-close aria-label="关闭"><svg class="ic x" aria-hidden="true"><use href="#ic-x"/></svg></button></div>
+ <label>按键与答题音效<input id="fxVolume" type="range" min="0" max="100"><output></output></label>
+ <label>营地音乐<input id="musicVolume" type="range" min="0" max="100"><output></output></label>
+ <div class="setting-actions"><button class="btn" id="testSound">试听音效</button><button class="btn" id="muteAll"></button></div>
+ <label>自动进入下一题<input type="checkbox" id="advance"></label>
+ <label>减少动态效果<input type="checkbox" id="lowMotion"></label>
+ <p class="muted">音乐与音效由浏览器实时合成。切换窗口或暂停时自动静音。自动下一题用于原式还原、比大小和估数。</p>
+</dialog>
+<dialog id="awards" class="sheet">
+ <div class="sheet-head"><h2>成就手册</h2><button class="icon-btn" data-close aria-label="关闭"><svg class="ic x" aria-hidden="true"><use href="#ic-x"/></svg></button></div>
+ <div id="awardsBody"></div>
+</dialog>
+<div class="toast" role="status" id="toast"></div>
 <script>
 /*@CORE*/
+</script>
+<script>
+/*@ENGINE*/
+</script>
+<script>
+/*@SOUND*/
 </script>
 <script>
 /*@UI*/
 </script>
 <script>
 /*@MINI*/
+</script>
+<script>
+/*@ARCADE*/
 </script>
 <script data-course="math">
 /*@GLOSSARY*/

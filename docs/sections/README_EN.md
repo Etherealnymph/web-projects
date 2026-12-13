@@ -2,7 +2,7 @@
 
 [简体中文](README_CN.md) · **English** · [Overview](README.md) · [Repository](../../README_EN.md) · [Site search](https://etherealnymph.github.io/web-projects/search.html)
 
-The portal contains 99 distinct projects across 11 sections. The 114 cards include repeated entries for projects that belong in more than one section. Each guide links to the HTML file, lists the projects and identifies destinations hosted elsewhere.
+The portal contains 98 distinct projects across 11 sections. The 113 cards include repeated entries for projects that belong in more than one section. Each guide links to the HTML file, lists the projects and identifies destinations hosted elsewhere.
 
 Choose **最近收录** in the homepage directory for the 14 recent additions. Press **Ctrl + K** or **⌘ K** to search across sections. The footer counts days, hours, minutes and seconds from **20 November 2026 at 00:00 Beijing time (UTC+8)**. It uses the same start time after a reload or device change.
 
@@ -10,7 +10,7 @@ Choose **最近收录** in the homepage directory for the 14 recent additions. P
 | --- | --- | --- | --- |
 | [Chip Workbench](workbench/README_EN.md) | 6 | Circuit simulation, OpenCircuit EDA, analog topologies and digital logic | [Visit](https://etherealnymph.github.io/web-projects/workbench.html) · [`workbench.html`](../../workbench.html) |
 | [Personal Projects](personal-projects/README_EN.md) | 2 | Private writing and engineering notes | [Visit](https://etherealnymph.github.io/web-projects/personal-projects.html) · [`personal-projects.html`](../../personal-projects.html) |
-| [Study & Competitions](learning-quiz/README_EN.md) | 6 | Courses, quizzes, competitions, faculty profiles and student projects | [Visit](https://etherealnymph.github.io/web-projects/learning-quiz.html) · [`learning-quiz.html`](../../learning-quiz.html) |
+| [Study & Competitions](learning-quiz/README_EN.md) | 5 | Courses, quizzes, competitions, faculty profiles and student projects | [Visit](https://etherealnymph.github.io/web-projects/learning-quiz.html) · [`learning-quiz.html`](../../learning-quiz.html) |
 | [Daily Check-ins](checkin/README_EN.md) | 5 | Check-in pages and service dashboards | [Visit](https://etherealnymph.github.io/web-projects/checkin.html) · [`checkin.html`](../../checkin.html) |
 | [Engineering Community](forum/README_EN.md) | 6 | Electronics forums, discussion boards and course notes | [Visit](https://etherealnymph.github.io/web-projects/forum.html) · [`forum.html`](../../forum.html) |
 | [Local Projects](projects/README_EN.md) | 37 | Labs, tools, virtual worlds, 3D assets and local services | [Visit](https://etherealnymph.github.io/web-projects/projects.html) · [`projects.html`](../../projects.html) |
