@@ -96,6 +96,7 @@
       this.ui = new MW.UI(this);
       this.ui.init();
       this.airRace = new MW.AirRace(this);
+      if (MW.LuoWorld) this.luo = new MW.LuoWorld(this);
       MW.SFX.configure(this.settings);
       this.bindEvents();
       this.loadSkillFile();
@@ -343,6 +344,7 @@
       requestAnimationFrame(this._frame);
       const raw = this.clock.getDelta();
       if (document.hidden || this.contextLost) return;
+      if (this.state === 'luoshen') { this.luo.tick(raw); return; }
       // Never render the obscured world during loading, menus or a flight pause.
       if (this.state === 'flight') {
         if (this.airRace.paused) return;
@@ -689,6 +691,8 @@
     }
 
     async startWorld(id) {
+      if (id === 'luoshen' && this.luo) return this.luo.open();
+      if (this.state === 'luoshen') this.luo.close();
       if (this.state === 'loading') return;
       this.state = 'loading';
       const def = MW.WORLDS.find(w => w.id === id) || MW.WORLDS[0];
@@ -2815,7 +2819,7 @@
       const auto = params.get('world');
       if (auto) {
         setTimeout(() => {
-          if (MW.WORLDS.some(w => w.id === auto)) window.MW.game.startWorld(auto);
+          if (auto === 'luoshen' || MW.WORLDS.some(w => w.id === auto)) window.MW.game.startWorld(auto);
         }, 120);
       }
     } catch (e) {
