@@ -629,6 +629,20 @@
   .field, .form-grid, .form-wrap, .checks{min-width:0}
   @media(max-width:980px){.topics{grid-template-columns:1fr}}
   @media(max-width:560px){.grid.roles,.grid.two,.form-grid,.checks{grid-template-columns:minmax(0,1fr)}}
+  .syllabus{margin-top:36px;line-height:1.75;color:var(--muted)}
+  .syllabus details{margin-top:16px;border:1px solid var(--line);border-radius:16px;padding:0 clamp(14px,3vw,26px);background:var(--panel)}
+  .syllabus summary{padding:18px 0;cursor:pointer;font-weight:700;color:var(--text);font-size:17px}
+  .syllabus details[open] summary{border-bottom:1px solid var(--line);color:var(--accent)}
+  .syllabus h3,.syllabus strong,.study h4{color:var(--text)}
+  .syllabus p{font-size:15px;margin:14px 0}
+  .syllabus .experiment{border-left:3px solid var(--accent);background:rgba(62,224,200,.07);padding:12px 16px}
+  .study{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:12px;list-style:none;padding:0;counter-reset:step}
+  .study li{background:rgba(130,166,219,.07);border-radius:12px;padding:16px;counter-increment:step}
+  .study h4{margin:0}.study h4:before{content:counter(step,decimal-leading-zero);color:var(--accent);margin-right:12px}
+  .study p{margin:7px 0 0;font-size:14px}
+  .syllabus .topic-actions{margin-bottom:18px}
+  .up-study{background:none;color:var(--accent);font:inherit;font-size:14px;cursor:pointer;border:none;padding:6px 0}
+  .topics .topic-actions .up-study{width:100%;text-align:left}
 </style>
 </head>
 <body id="top">
@@ -705,7 +719,7 @@
         </div>
         <div class="cta-row">
           <a class="btn" href="#apply"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>立即报名</a>
-          <button type="button" class="btn ghost switch-view-btn" data-target-view="detail"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>对比三道题与岗位 →</button>
+          <button type="button" class="btn ghost switch-view-btn" data-target-view="detail"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>看三道题要学什么 →</button>
 
         </div>
 
@@ -900,15 +914,15 @@
       <div class="wrap">
         <div class="sec-head">
           <div class="sec-head-text">
-            <h2>三道候选题，选一个方向深入做</h2>
+            <h2>三道题要做什么、学什么</h2>
             <p>
-              以下列出部分赛题指标，方便比较工作量。大创拟围绕一个具体问题做对照实验，研究范围和验收目标与导师商定。
+              先看三题概览，再看下方的分步练习和团队分工。指标节选自赛题，练习是组队建议。大创拟围绕一个具体问题做对照实验，研究范围和验收目标与导师商定。
             </p>
           </div>
           <button type="button" class="btn small switch-view-btn" data-target-view="active">前往正在招募与报名 →</button>
         </div>
 
-        <div class="features-grid topics" aria-label="三道候选题">
+        <div id="topic-overview" class="features-grid topics" aria-label="三道候选题">
           <div class="feat-item">
             <div class="feat-top"><div class="feat-num">01 · 180 nm · 1.8 V</div><svg class="ico" style="color:var(--accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
             <b>清集集团 · Bandgap 带隙基准</b>
@@ -919,7 +933,8 @@
             <span><strong>资源</strong>　需确认 1.8 V 器件、双极型晶体管和电阻模型。</span>
             <div class="topic-actions">
               <a href="https://univ.ciciec.com/qingji.html" target="_blank" rel="noopener">赛题原文 ↗</a>
-              <button type="button" class="btn small" data-topic="1">选为首选并报名</button>
+              <button type="button" class="btn small" data-study="1" aria-controls="study-1">查看学习路线 ↓</button>
+              <button type="button" class="up-study" data-topic="1">选为首选并报名 →</button>
             </div>
           </div>
           <div class="feat-item">
@@ -932,7 +947,8 @@
             <span><strong>资源</strong>　需确认 3.3 V 器件支持 3.0～3.6 V 工作范围，并有失配模型。</span>
             <div class="topic-actions">
               <a href="https://univ.ciciec.com/huichuang-xingzhan.html" target="_blank" rel="noopener">赛题原文 ↗</a>
-              <button type="button" class="btn small" data-topic="2">选为首选并报名</button>
+              <button type="button" class="btn small" data-study="2" aria-controls="study-2">查看学习路线 ↓</button>
+              <button type="button" class="up-study" data-topic="2">选为首选并报名 →</button>
             </div>
           </div>
           <div class="feat-item">
@@ -945,11 +961,25 @@
             <span><strong>资源</strong>　需确认 1.8 V 器件。数字部分另需 Verilog、Vivado 和匹配的 FPGA 板卡。</span>
             <div class="topic-actions">
               <a href="https://univ.ciciec.com/qingruan-jingzun.html" target="_blank" rel="noopener">赛题原文 ↗</a>
-              <button type="button" class="btn small" data-topic="3">选为首选并报名</button>
+              <button type="button" class="btn small" data-study="3" aria-controls="study-3">查看学习路线 ↓</button>
+              <button type="button" class="up-study" data-topic="3">选为首选并报名 →</button>
             </div>
           </div>
 </div>
         <p class="topic-note"><strong>定题前先试跑一次仿真。</strong> 我们会向实验室确认可授权使用的工艺设计套件（PDK）、器件模型及版图规则。拟用 Cadence Virtuoso 画电路和版图，用 Spectre / ADE 验证指标，再做 DRC、LVS 和寄生提取后的仿真。具体代工厂和工具版本待确认。</p>
+        <div class="syllabus"><h3>从哪里开始学</h3><p>只学过模电或数电也可以加入。先看自己想承担的工作，组队后再一起练习。以下内容不作为报名门槛。</p><details><summary>模拟方向共用基础 · 从工作点到版图</summary><ol class="study"><li><h4>电路基础</h4><p>复习 MOS 工作区、跨导、输出电阻、电流镜、差分对和负反馈。</p><p><strong>练习</strong>　打开已有运放工程，标出各支路电流和关键管的饱和裕量。降低供电，找出最先偏离预期工作区的器件。</p></li><li><h4>独立搭仿真</h4><p>在 Virtuoso 画原理图，用 ADE 和 Spectre 设置直流工作点、参数扫描、瞬态和交流分析。</p><p><strong>练习</strong>　保存测试平台和测量表达式。改变一个参数，先预测曲线会往哪边走，再用仿真验证。</p></li><li><h4>看最差情况</h4><p>区分工艺角、电压、温度（PVT）和器件随机失配。学习批量仿真与 Monte Carlo 统计。</p><p><strong>练习</strong>　先跑典型角 TT，再换一个极端条件。记录指标、条件和失败原因。用 Python 或表格汇总，用手算抽查一个点。</p></li><li><h4>从原理图到版图</h4><p>学习器件分指、对称布局、匹配、保护环和寄生效应，熟悉工艺库的版图规则。</p><p><strong>练习</strong>　先画一对电流镜，完成设计规则检查（DRC）、版图与原理图一致性检查（LVS）。提取寄生（PEX）后复跑同一测试。</p></li></ol></details><details open id="study-1"><summary>01　清集集团 · Bandgap 带隙基准</summary>
+ <p>让芯片有一把稳定的电压标尺。先把两种随温度反向变化的电压按比例相加，再解决真实电路在低供电下能否启动、带负载时输出会不会偏移的问题。</p><p class="experiment"><strong>第一个小实验</strong>　先用理想偏置跑两只双极型晶体管（BJT）。交一张叠加曲线，标出 VBE、放大后的 ΔVBE 和两者之和，解释为什么相加后斜率变小。</p>
+ <ol class="study"><li><h4>温度补偿</h4><p>学习 BJT 的基极－发射极电压 VBE 与电流密度的关系，理解负温度系数 CTAT 和正比于绝对温度的 PTAT。</p><p><strong>练习</strong>　在相同电流、不同发射极面积下扫 −40～125 °C。取高电流密度管减低电流密度管得到 ΔVBE。调节 k，观察 VREF ≈ VBE + k·ΔVBE 的斜率与曲率。</p></li><li><h4>误差放大器与偏置</h4><p>复习虚短成立条件、输入共模范围、输出摆幅、电流镜误差和环路稳定性。</p><p><strong>练习</strong>　把理想放大器换成晶体管级运放，在 1.62 V 下逐支路检查裕量。用稳定性分析查看环路增益与相位裕度，解释负载改变后的差异。</p></li><li><h4>上电启动</h4><p>理解自偏置环路的零电流工作点、启动注入和正常工作后的退出条件。</p><p><strong>练习</strong>　不强行给核心预置正常电压。分别快、慢上电，叠加电源、启动支路电流和 VREF 波形，检查是否在 100 μs 内建立并退出启动。</p></li><li><h4>精度与抗干扰</h4><p>分清直流电源调整率、负载调整率、交流电源抑制比（PSRR）和积分噪声。</p><p><strong>练习</strong>　分别扫电源和负载，交流分析测电源扰动传到输出的比例，噪声分析记录积分频带。换工艺角后标出最差结果。</p></li><li><h4>版图与后续实操</h4><p>学习电阻阵列、BJT 单元匹配、走线压降和热梯度。晋级后再补制造、封装和器件测试。</p><p><strong>练习</strong>　比较版图前后温漂和启动时间。后续练习读器件特性曲线，说明工艺或封装参数改变了什么。</p></li></ol>
+ <p><strong>怎么分工</strong>　适合做过运放仿真、喜欢反馈和精度分析的同学。可以分别负责基准核心与运放、启动与测试、匹配版图与后仿。</p><p><strong>大创怎么做</strong>　固定供电、负载和电流预算，对比两种电阻比或补偿结构。用全温区峰峰值、启动时间和静态电流说明改善温漂的代价。</p>
+ <div class="topic-actions"><button class="up-study" type="button" data-study="0">↑ 返回三题对比</button><button type="button" class="btn small" data-topic="1">选为首选并报名</button></div></details><details open id="study-2"><summary>02　慧创星瀚 · 低功耗比较器</summary>
+ <p>当两个输入只差几毫伏时，电路要迅速给出高低电平。加入迟滞可以减少阈值附近的反复跳变，锁存则允许外部控制何时保留判断结果。</p><p class="experiment"><strong>第一个小实验</strong>　先搭差分输入、判决级与缓冲。用三角波找两个翻转点，再换阶跃测两个方向的延迟。交一张带阈值标记的曲线和一张延迟波形。</p>
+ <ol class="study"><li><h4>差分输入与判决</h4><p>从运放的线性放大转到大信号翻转。学习输入共模范围、增益、再生和输出充放电。</p><p><strong>练习</strong>　先在 3.3 V 供电、1.65 V 共模下观察内部节点，再在 3.0 V 和 3.6 V 下扫共模。找出判决级和输出缓冲分别用了多少时间。</p></li><li><h4>迟滞与失调</h4><p>学习正反馈和可切换反馈支路。用上扫、下扫的差分翻转电压区分窗口宽度和中心偏移。</p><p><strong>练习</strong>　分别测 10 mV、30 mV 两档。若上扫为 +7 mV、下扫为 −3 mV，迟滞宽度是 10 mV，中心偏移为 +2 mV。单向扫描无法区分两者。</p></li><li><h4>延迟与功耗</h4><p>学习过驱量、输入边沿、容性负载和传播延迟。区分静态电流与翻转电流。</p><p><strong>练习</strong>　用 20 mV 过驱、10 pF 负载，从输入 50% 点量到输出中点。上升、下降各测 10 次，取两个平均值中较大者。静态电流另在无翻转时测。</p></li><li><h4>锁存与统计</h4><p>学习 LE 控制的透明、保持与解锁时序，区分工艺变化和输入对的局部失配。</p><p><strong>练习</strong>　保持期间改变输入，检查输出能否保持并在解锁后恢复。典型条件下跑至少 100 次 Monte Carlo，报告失调、迟滞、双向延迟的分布和合格率。</p></li><li><h4>版图与板测</h4><p>学习输入对对称布局、数字输出隔离、PCB 去耦、探头负载和 LabVIEW 自动测试。</p><p><strong>练习</strong>　对照前后仿延迟。晋级后画测试板，列出激励、采样和判定步骤，练习用机台测试组委会提供的商用比较器。</p></li></ol>
+ <p><strong>怎么分工</strong>　适合喜欢瞬态波形和调试的同学。可分为比较器核心、迟滞与锁存、失配统计与版图、PCB 与测试程序。后两项可兼任。</p><p><strong>大创怎么做</strong>　保持输入激励和 10 pF 负载不变，扫描偏置电流。对比最慢方向延迟、静态电流和失调分布，判断降低电流后哪项先超限。</p>
+ <div class="topic-actions"><button class="up-study" type="button" data-study="0">↑ 返回三题对比</button><button type="button" class="btn small" data-topic="2">选为首选并报名</button></div></details><details open id="study-3"><summary>03　青软晶尊 · 片上热保护 + AES-128</summary>
+ <p>温度升高时发出保护信号，降温后再恢复。完整赛题还要在 FPGA 上验证 AES-128 加解密。两部分可以分工并行，先各自交出可复现的结果。</p><p class="experiment"><strong>第一个小实验</strong>　模拟组交一张带方向箭头的升降温曲线。数字组用同一组已知明文、密钥和标准密文分别验证加密与解密，并展示四个 32 位字的装载顺序。</p>
+ <ol class="study"><li><h4>模拟 · 温度传感</h4><p>学习温敏电压、参考电压、低电流偏置和温度斜率。理解比较器失调如何变成温度误差。</p><p><strong>练习</strong>　扫温画出温敏与参考电压。在交点附近，若两者之差的斜率为 1 mV/°C，2 mV 的失调约带来 2 °C 的误差。用实际斜率重算。</p></li><li><h4>模拟 · 双阈值保护</h4><p>学习正反馈、状态保持、上电状态和抗扰动。区分升温触发与降温恢复。</p><p><strong>练习</strong>　从低温未保护状态升至 125 °C，再从高温保护状态降至 −40 °C。标出 110 ± 5 °C、95 ± 5 °C 两个窗口，检查 100 °C 时是否保留此前状态。</p></li><li><h4>模拟 · 功耗与版图</h4><p>学习微安级电流分配、漏电、器件匹配和电源敏感性。</p><p><strong>练习</strong>　在 1.8 V 下逐工艺角检查阈值。在 TT、1.8 V、25 °C 测完整保护电路平均电流是否 ≤20 μA，完成版图 DRC 和 LVS。</p></li><li><h4>数字 · RTL 与接口</h4><p>先学 Verilog 的组合逻辑、时序逻辑、非阻塞赋值、复位、有限状态机和测试平台。</p><p><strong>练习</strong>　暂时绕过算法，先写四次 32 位输入、128 位寄存、四次 32 位读出的回环测试。核对字序、ready 和 complete 的时机。</p></li><li><h4>数字 · AES-128</h4><p>学习 ECB 单块处理、字节排布、密钥扩展、字节代换、行移位、列混合、轮密钥加及对应逆变换。</p><p><strong>练习</strong>　先验证一轮，再做初始轮密钥加和 10 轮运算，末轮省略列混合。用 NIST 标准向量独立核对加密、解密，再测试更换密钥和连续输入。</p></li><li><h4>数字 · FPGA 验证</h4><p>学习 Vivado 综合与实现、XDC 引脚和时钟约束、时序报告、JTAG 下载及 TFT 显示。</p><p><strong>练习</strong>　先在目标器件 XC7A35T-2FGG484C 上综合，检查资源与时序，再上板对照仿真和显示结果。记录一次完整操作的时钟周期数。</p></li></ol>
+ <p><strong>怎么分工</strong>　喜欢模拟的同学负责传感、阈值和版图，学过数电的同学负责 RTL 与测试平台，熟悉 FPGA 的同学负责约束、下载和显示。无需每人学完两条线。</p><p><strong>大创怎么做</strong>　大创可只研究热保护。固定电流预算，对比两种阈值生成方式在各工艺角的触发和恢复温度。如果按完整赛题准备，数字组从第一阶段就要参与。</p>
+ <div class="topic-actions"><button class="up-study" type="button" data-study="0">↑ 返回三题对比</button><button type="button" class="btn small" data-topic="3">选为首选并报名</button></div></details></div>
 
 
 
@@ -1040,7 +1070,7 @@
 
         <div class="bonus-banner">
           <div>
-            <strong>第一次合作</strong>　先选一个小实验，带来一张扫温曲线、一组比较器延迟波形或一份 AES 测试结果。组队后一起复现，再决定研究重点。
+            <strong>第一次合作</strong>　组队后一起做第一个小实验。可以从扫温曲线、比较器延迟波形或一组 AES 测试结果开始，再决定研究重点。
           </div>
           <span class="badge warn">组队后开展</span>
         </div>
@@ -1936,6 +1966,17 @@
 
   const formWrap = document.getElementById("formWrap");
   const applySection = document.getElementById("apply");
+  document.querySelectorAll("[data-study]").forEach(button => {
+    button.addEventListener("click", () => {
+      const n = button.dataset.study;
+      const target = document.getElementById(n === "0" ? "topic-overview" : "study-" + n);
+      if (n !== "0") target.open = true;
+      const focus = target.querySelector(n === "0" ? "button" : "summary");
+      focus.focus({preventScroll:true});
+      const offset = document.querySelector(".topnav").offsetHeight + 12;
+      window.scrollBy({top:target.getBoundingClientRect().top - offset, behavior:"instant"});
+    });
+  });
   document.querySelectorAll(".role-btn, [data-topic]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       const targetRole = btn.getAttribute("data-role");
