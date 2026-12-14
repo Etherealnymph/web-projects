@@ -6,12 +6,13 @@
 
 [GitHub Pages](https://etherealnymph.github.io/web-projects/portal/projects.html) · [分区源码](../../../projects.html) · [本地打开](http://127.0.0.1:8123/portal/projects.html)
 
-## 项目清单 (37)
+## 项目清单 (38)
 
 部分项目含多个入口，每张卡片计数一次。知集、博客和行情服务需要单独启动，详见[本地启动指南](../../../local-services.html)。
 
 | 项目 | 用途 | 仓库文件 |
 | --- | --- | --- |
+| 票匣 · 发票工作台 | 规范 PDF 发票名称、按限额凑票，用已报销金额查找可能遗漏的发票。 | [源码](../../../../invoice-studio/index.html) · [说明](../../../../invoice-studio/README.md) |
 | 数字滤波实验室 | 使用模拟信号或麦克风，实时对比 IIR、FIR 滤波前后的波形、频谱和幅频响应。 | [源码](../../../../digital-filter-lab/index.html) |
 | GM/ID Studio | 浏览晶体管参数曲线和工作点。 | [源码](../../../../gm-id-studio/dist/GM-ID-Studio.html) · [说明](../../../../gm-id-studio/README_CN.md) |
 | 霓虹疾驰 · NEON RUSH | 在霓虹赛道躲避障碍、收集能量核心。 | [源码](../../../../neon-rush-3d/index.html) |

@@ -6,12 +6,13 @@ Start with the digital oscilloscope to inspect a signal in time. Open its FFT ed
 
 [GitHub Pages](https://etherealnymph.github.io/web-projects/portal/projects.html) · [Section source](../../../projects.html) · [Local page](http://127.0.0.1:8123/portal/projects.html)
 
-## Directory (37)
+## Directory (38)
 
 Each card counts once even if it has multiple links. See [local setup](../../../local-services.html) for Campus Market, Blog Platform and Stock Quote API.
 
 | Project | Purpose | Repository files |
 | --- | --- | --- |
+| Invoice Studio | Rename PDF invoices, split them by budget and find unreimbursed combinations. | [Source](../../../../invoice-studio/index.html) · [Guide](../../../../invoice-studio/README.md) |
 | Digital Filter Lab | Compare digital filters and inspect their responses. | [Source](../../../../digital-filter-lab/index.html) |
 | GM/ID Studio | Explore transistor design curves. | [Source](../../../../gm-id-studio/dist/GM-ID-Studio.html) · [Guide](../../../../gm-id-studio/README_EN.md) |
 | Neon Rush | Dodge obstacles and collect cores in a 3D runner. | [Source](../../../../neon-rush-3d/index.html) |

@@ -42,10 +42,11 @@ Each project keeps its entry page, assets, source and tests together. The shared
 
 ## 最近收录 · Recent additions
 
-首页「项目目录」的 **最近收录** 汇集 13 个入口。页脚从北京时间 **2026-11-20 00:00** 起按秒显示本站运行时长。
+首页「项目目录」的 **最近收录** 汇集 14 个入口。页脚从北京时间 **2026-11-20 00:00** 起按秒显示本站运行时长。
 
-The **最近收录** filter lists 13 recent additions. The footer shows elapsed time since **2026-11-20 00:00 UTC+8** and updates every second.
+The **最近收录** filter lists 14 recent additions. The footer shows elapsed time since **2026-11-20 00:00 UTC+8** and updates every second.
 
+- [票匣 · Invoice Studio](https://etherealnymph.github.io/web-projects/invoice-studio/) · [发票整理、凑票与寻宝 / Guide](invoice-studio/README.md)
 - [AnalogIC · 观澜模拟集成电路](https://etherealnymph.github.io/analogic/index.html)
 - [GTA Shenzhen · 深圳自由探索](https://gtashenzhen.com/?utmsource=threejs.cc&utm_medium=referral&utm_campaign=case_directory) · [漫游计划 · 上海陆家嘴](https://shanghai.kunkun1023.xyz/?utm_source=threejs.cc&utm_medium=referral&utm_campaign=case_directory) · [魔都 City · Modu City](https://modu.city/) · [tibo.dog · 小狗生存战](https://tibo.dog/)
 - [学院师资库 / Faculty](ic-faculty/index.html) · [大创招募 / Recruitment](recruitment/index.html)
@@ -56,9 +57,9 @@ The **最近收录** filter lists 13 recent additions. The footer shows elapsed 
 
 ## 主题分区 · Sections
 
-11 个分区，111 张卡片，按主链接去重后共 97 个项目。
+11 个分区，112 张卡片，按主链接去重后共 98 个项目。
 
-11 sections with 111 cards and 97 distinct projects. Some projects appear in more than one section.
+11 sections with 112 cards and 98 distinct projects. Some projects appear in more than one section.
 
 | 分区 · Section | 卡片数 · Cards | 说明 · Guides | 网页与源码 · Page and source |
 | --- | --- | --- | --- |
@@ -67,7 +68,7 @@ The **最近收录** filter lists 13 recent additions. The footer shows elapsed 
 | [学习题库 · Study & Competitions](portal/docs/sections/learning-quiz/README.md) | 5 | [中文](portal/docs/sections/learning-quiz/README_CN.md) · [EN](portal/docs/sections/learning-quiz/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/portal/learning-quiz.html) · [`portal/learning-quiz.html`](portal/learning-quiz.html) |
 | [每日签到 · Daily Check-ins](portal/docs/sections/checkin/README.md) | 5 | [中文](portal/docs/sections/checkin/README_CN.md) · [EN](portal/docs/sections/checkin/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/portal/checkin.html) · [`portal/checkin.html`](portal/checkin.html) |
 | [论坛社区 · Engineering Community](portal/docs/sections/forum/README.md) | 6 | [中文](portal/docs/sections/forum/README_CN.md) · [EN](portal/docs/sections/forum/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/portal/forum.html) · [`portal/forum.html`](portal/forum.html) |
-| [本地项目 · Local Projects](portal/docs/sections/projects/README.md) | 37 | [中文](portal/docs/sections/projects/README_CN.md) · [EN](portal/docs/sections/projects/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/portal/projects.html) · [`portal/projects.html`](portal/projects.html) |
+| [本地项目 · Local Projects](portal/docs/sections/projects/README.md) | 38 | [中文](portal/docs/sections/projects/README_CN.md) · [EN](portal/docs/sections/projects/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/portal/projects.html) · [`portal/projects.html`](portal/projects.html) |
 | [游戏分区 · Games](portal/docs/sections/games/README.md) | 18 | [中文](portal/docs/sections/games/README_CN.md) · [EN](portal/docs/sections/games/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/portal/games.html) · [`portal/games.html`](portal/games.html) |
 | [书籍分区 · Books](portal/docs/sections/books/README.md) | 3 | [中文](portal/docs/sections/books/README_CN.md) · [EN](portal/docs/sections/books/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/portal/books.html) · [`portal/books.html`](portal/books.html) |
 | [AI 分区 · AI Tools & Services](portal/docs/sections/ai/README.md) | 16 | [中文](portal/docs/sections/ai/README_CN.md) · [EN](portal/docs/sections/ai/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/portal/ai.html) · [`portal/ai.html`](portal/ai.html) |

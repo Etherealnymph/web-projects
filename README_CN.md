@@ -33,12 +33,13 @@ python -m http.server 8123 --bind 127.0.0.1
 
 ## 最近收录
 
-在首页「项目目录」选择 **最近收录**，可翻页查看 13 个入口。页脚的「本站已运行」从北京时间 **2026 年 11 月 20 日零点** 起算，按当前时间显示累计天、时、分、秒。刷新或切换设备后继续使用同一起点。
+在首页「项目目录」选择 **最近收录**，可翻页查看 14 个入口。页脚的「本站已运行」从北京时间 **2026 年 11 月 20 日零点** 起算，按当前时间显示累计天、时、分、秒。刷新或切换设备后继续使用同一起点。
 
 直接双击首页时，需要 HTTP 的新增页面会先打开[本地启动指南](portal/local-services.html)。通过静态服务访问首页即可直接进入这些页面。知集、博客平台和 A 股行情后端各有单独的服务。
 
 | 项目 | 用途 | 入口 |
 | --- | --- | --- |
+| [票匣 · 发票工作台](invoice-studio/index.html) | 读取本机 PDF 发票，批量命名、按限额凑票，按已报销金额反查未报销组合。 | [打开](https://etherealnymph.github.io/web-projects/invoice-studio/) · [说明](invoice-studio/README.md) |
 | AnalogIC · 观澜模拟集成电路 | 在观澜子站浏览模拟 IC 工程和 Cadence 前仿真报告，检索电路图与论文，进入 CircuitJS 做实验。 | [进入子站](https://etherealnymph.github.io/analogic/index.html) |
 | GTA Shenzhen · 深圳自由探索 | 在深圳街头驾车，或飞到高处俯瞰城市天际线。 | [gtashenzhen.com](https://gtashenzhen.com/?utmsource=threejs.cc&utm_medium=referral&utm_campaign=case_directory) |
 | 漫游计划 · 上海陆家嘴 | 漫游按真实比例还原的陆家嘴，登上 546 米高的上海中心观光厅。 | [shanghai.kunkun1023.xyz](https://shanghai.kunkun1023.xyz/?utm_source=threejs.cc&utm_medium=referral&utm_campaign=case_directory) |
@@ -55,7 +56,7 @@ python -m http.server 8123 --bind 127.0.0.1
 
 ## 主题分区
 
-11 个分区合计 111 张卡片。按主链接去重后，[全站搜索](portal/search.html) 收录 97 个项目。同一项目在不同分区共用收藏状态。
+11 个分区合计 112 张卡片。按主链接去重后，[全站搜索](portal/search.html) 收录 98 个项目。同一项目在不同分区共用收藏状态。
 
 | 分区说明 | 卡片数 | 内容 | 网页与源码 |
 | --- | --- | --- | --- |
@@ -64,7 +65,7 @@ python -m http.server 8123 --bind 127.0.0.1
 | [学习题库](portal/docs/sections/learning-quiz/README_CN.md) | 5 | 课程、题库、竞赛、师资查询和大创招募 | [打开](https://etherealnymph.github.io/web-projects/portal/learning-quiz.html) · [`portal/learning-quiz.html`](portal/learning-quiz.html) |
 | [每日签到](portal/docs/sections/checkin/README_CN.md) | 5 | 常用服务的签到和个人中心入口 | [打开](https://etherealnymph.github.io/web-projects/portal/checkin.html) · [`portal/checkin.html`](portal/checkin.html) |
 | [论坛社区](portal/docs/sections/forum/README_CN.md) | 6 | 电子工程论坛、留言板与课程笔记 | [打开](https://etherealnymph.github.io/web-projects/portal/forum.html) · [`portal/forum.html`](portal/forum.html) |
-| [本地项目](portal/docs/sections/projects/README_CN.md) | 37 | 实验、工具、3D 漫游、模型库与本地服务 | [打开](https://etherealnymph.github.io/web-projects/portal/projects.html) · [`portal/projects.html`](portal/projects.html) |
+| [本地项目](portal/docs/sections/projects/README_CN.md) | 38 | 实验、工具、3D 漫游、模型库与本地服务 | [打开](https://etherealnymph.github.io/web-projects/portal/projects.html) · [`portal/projects.html`](portal/projects.html) |
 | [游戏分区](portal/docs/sections/games/README_CN.md) | 18 | 水上竞速、夺旗演习、沙盒、城市漫游与画境探索 | [打开](https://etherealnymph.github.io/web-projects/portal/games.html) · [`portal/games.html`](portal/games.html) |
 | [书籍分区](portal/docs/sections/books/README_CN.md) | 3 | 中文电子书检索与阅读入口 | [打开](https://etherealnymph.github.io/web-projects/portal/books.html) · [`portal/books.html`](portal/books.html) |
 | [AI 分区](portal/docs/sections/ai/README_CN.md) | 16 | 模型对话、创作工具与服务控制台 | [打开](https://etherealnymph.github.io/web-projects/portal/ai.html) · [`portal/ai.html`](portal/ai.html) |
@@ -90,6 +91,7 @@ python -m http.server 8123 --bind 127.0.0.1
 | **课程中心** | [EN](courses/README_EN.md) · [中文](courses/README_CN.md) | [打开](https://etherealnymph.github.io/web-projects/courses/index.html) | 按学科浏览实验、管理课件、查询术语和导出进度。 |
 | **烽火山河** | [中文](emberfall/README.md) | [打开](https://etherealnymph.github.io/web-projects/emberfall/index.html) | 在三维山川与二十座虚构城池间探索。 |
 | **Git 仓库协作与上传** | [中文](deploy-to-github/README.md) | [下载入口](https://etherealnymph.github.io/web-projects/index.html#git-tool) | 用于查看协作提交、快进拉取和选择文件上传的 Windows 工具。 |
+| **票匣 · 发票工作台** | [使用说明](invoice-studio/README.md) | [打开](https://etherealnymph.github.io/web-projects/invoice-studio/) | 在浏览器处理 PDF，双击本地版启动脚本可粘贴完整路径。 |
 | **数字滤波实验室** | [页面源码](digital-filter-lab/index.html) | [打开](https://etherealnymph.github.io/web-projects/digital-filter-lab/) | 比较数字滤波器的响应。 |
 | **硅海图谱** / Analog Atlas | [EN](analog-atlas/README_EN.md) · [中文](analog-atlas/README_CN.md) | [打开](https://etherealnymph.github.io/web-projects/analog-atlas/) | 振荡器、基准源与 PLL 的模拟设计空间浏览器。 |
 | **中英双语词典** / Bilingual Dictionary | [EN](bilingual-dictionary/README_EN.md) · [中文](bilingual-dictionary/README_CN.md) | [打开](https://etherealnymph.github.io/web-projects/bilingual-dictionary/) | 1,684 词条的电子与计算机中英词典。 |

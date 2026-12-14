@@ -1,0 +1,6 @@
+__pycache__/
+tmp/
+*.pdf
+*.zip
+*.csv
+*.local.txt

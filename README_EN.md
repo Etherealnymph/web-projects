@@ -33,12 +33,13 @@ The browser stores theme preferences, bookmarks and progress. Before changing de
 
 ## Recent additions
 
-Choose **最近收录** in the homepage directory for the 13 recent additions. The footer counts days, hours, minutes and seconds from **20 November 2026 at 00:00 Beijing time (UTC+8)**. It uses the same start time after a reload or device change.
+Choose **最近收录** in the homepage directory for the 14 recent additions. The footer counts days, hours, minutes and seconds from **20 November 2026 at 00:00 Beijing time (UTC+8)**. It uses the same start time after a reload or device change.
 
 When opened from a local file, pages that need HTTP point to the [setup guide](portal/local-services.html). With the static server running, the portal opens them directly. Campus Market, Blog Platform and Stock Quote API each require a separate service.
 
 | Project | What it does | Entry |
 | --- | --- | --- |
+| [Invoice Studio](invoice-studio/index.html) | Rename PDF invoices locally, split them by budget and find possible unreimbursed invoices from the paid amount. | [Open](https://etherealnymph.github.io/web-projects/invoice-studio/) · [Guide](invoice-studio/README.md) |
 | AnalogIC · Analog integrated circuits | Browse analog IC projects and Cadence pre-simulation reports, search for schematics and papers, and run CircuitJS experiments. | [Visit AnalogIC](https://etherealnymph.github.io/analogic/index.html) |
 | GTA Shenzhen | Drive through Shenzhen or fly above the city skyline. | [gtashenzhen.com](https://gtashenzhen.com/?utmsource=threejs.cc&utm_medium=referral&utm_campaign=case_directory) |
 | Wander Plan · Shanghai Lujiazui | Explore Lujiazui at full scale and visit Shanghai Tower’s observation deck at 546 metres. | [shanghai.kunkun1023.xyz](https://shanghai.kunkun1023.xyz/?utm_source=threejs.cc&utm_medium=referral&utm_campaign=case_directory) |
@@ -55,7 +56,7 @@ When opened from a local file, pages that need HTTP point to the [setup guide](p
 
 ## Sections
 
-The 11 sections contain 111 cards. [Site search](portal/search.html) groups them by primary URL into 97 projects. A bookmark follows the same project across sections.
+The 11 sections contain 112 cards. [Site search](portal/search.html) groups them by primary URL into 98 projects. A bookmark follows the same project across sections.
 
 | Section | Cards | What you can do | Page and source |
 | --- | --- | --- | --- |
@@ -64,7 +65,7 @@ The 11 sections contain 111 cards. [Site search](portal/search.html) groups them
 | [Study & Competitions](portal/docs/sections/learning-quiz/README_EN.md) | 5 | Courses, quizzes, competitions, faculty profiles and student projects | [Visit](https://etherealnymph.github.io/web-projects/portal/learning-quiz.html) · [`portal/learning-quiz.html`](portal/learning-quiz.html) |
 | [Daily Check-ins](portal/docs/sections/checkin/README_EN.md) | 5 | Check-in pages and service dashboards | [Visit](https://etherealnymph.github.io/web-projects/portal/checkin.html) · [`portal/checkin.html`](portal/checkin.html) |
 | [Engineering Community](portal/docs/sections/forum/README_EN.md) | 6 | Electronics forums, discussion boards and course notes | [Visit](https://etherealnymph.github.io/web-projects/portal/forum.html) · [`portal/forum.html`](portal/forum.html) |
-| [Local Projects](portal/docs/sections/projects/README_EN.md) | 37 | Labs, tools, virtual worlds, 3D assets and local services | [Visit](https://etherealnymph.github.io/web-projects/portal/projects.html) · [`portal/projects.html`](portal/projects.html) |
+| [Local Projects](portal/docs/sections/projects/README_EN.md) | 38 | Labs, tools, virtual worlds, 3D assets and local services | [Visit](https://etherealnymph.github.io/web-projects/portal/projects.html) · [`portal/projects.html`](portal/projects.html) |
 | [Games](portal/docs/sections/games/README_EN.md) | 18 | Racing, capture the flag, sandboxes, city tours and painted landscapes | [Visit](https://etherealnymph.github.io/web-projects/portal/games.html) · [`portal/games.html`](portal/games.html) |
 | [Books](portal/docs/sections/books/README_EN.md) | 3 | Chinese book search and reading portals | [Visit](https://etherealnymph.github.io/web-projects/portal/books.html) · [`portal/books.html`](portal/books.html) |
 | [AI Tools & Services](portal/docs/sections/ai/README_EN.md) | 16 | Chat, creative tools and service dashboards | [Visit](https://etherealnymph.github.io/web-projects/portal/ai.html) · [`portal/ai.html`](portal/ai.html) |
@@ -90,6 +91,7 @@ The page column uses the repository’s GitHub Pages URLs. Run your local checko
 | **Course Center** | [EN](courses/README_EN.md) · [中文](courses/README_CN.md) | [Open](https://etherealnymph.github.io/web-projects/courses/index.html) | Browse subjects, manage slides, look up terms and export progress. |
 | **Emberfall** | [中文](emberfall/README.md) | [Open](https://etherealnymph.github.io/web-projects/emberfall/index.html) | Explore twenty fictional cities on foot or in vehicles in this first-person 3D game. |
 | **Git collaboration and uploads** | [中文](deploy-to-github/README.md) | [Download page](https://etherealnymph.github.io/web-projects/index.html#git-tool) | A Windows tool for reviewing branch changes, fast-forwarding and uploading selected files. |
+| **Invoice Studio** | [Guide](invoice-studio/README.md) | [Open](https://etherealnymph.github.io/web-projects/invoice-studio/) | Process PDFs in the browser or use the local launcher to enter absolute paths. |
 | **Digital Filter Lab** | [Source](digital-filter-lab/index.html) | [Open](https://etherealnymph.github.io/web-projects/digital-filter-lab/) | Compare digital filter responses. |
 | **Analog Atlas** / 硅海图谱 | [EN](analog-atlas/README_EN.md) · [中文](analog-atlas/README_CN.md) | [Open](https://etherealnymph.github.io/web-projects/analog-atlas/) | Analog design-space explorer for oscillators, references and PLLs. |
 | **Bilingual Dictionary** / 中英双语词典 | [EN](bilingual-dictionary/README_EN.md) · [中文](bilingual-dictionary/README_CN.md) | [Open](https://etherealnymph.github.io/web-projects/bilingual-dictionary/) | 1,684-entry EN⇄ZH dictionary for electronics and CS. |

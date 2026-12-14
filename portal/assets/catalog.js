@@ -647,7 +647,7 @@ window.PORTAL_DATA = [
     "desc": "本地部署的实验工具、游戏、训练场与外部资源。",
     "accent": "#ec4899",
     "icon": "◈",
-    "total": 37,
+    "total": 38,
     "sub_categories": [
       {
         "tag": "芯片设计",
@@ -681,8 +681,12 @@ window.PORTAL_DATA = [
       },
       {
         "tag": "应用工具",
-        "count": 5,
+        "count": 6,
         "preview": [
+          {
+            "title": "票匣 · 发票工作台",
+            "icon": "票"
+          },
           {
             "title": "Git 仓库协作与上传",
             "icon": "Git"
@@ -853,6 +857,25 @@ window.PORTAL_DATA = [
       }
     ],
     "cards": [
+      {
+        "title": "票匣 · 发票工作台",
+        "icon": "票",
+        "tag": "应用工具",
+        "desc": "在本机读取 PDF 发票，批量规范命名、按限额凑票，或用已报销金额反查未报销组合。",
+        "entries": [
+          {
+            "href": "invoice-studio/index.html",
+            "target": "",
+            "rel": "",
+            "span": "invoice-studio/index.html",
+            "label": "打开发票工作台 →",
+            "fileHelp": "invoice-studio"
+          }
+        ],
+        "search": "票匣 发票系统 发票整理 凑票 寻宝 已报销 未报销 组合 PDF CSV ZIP 批量重命名 invoice",
+        "section": "projects",
+        "sectionTitle": "本地项目"
+      },
       {
         "title": "数字滤波实验室",
         "icon": "∿",

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="local-session" content="">
+  <meta name="referrer" content="no-referrer">
+  <title>票匣 · 发票工作台</title>
+  <link rel="icon" href="static/logo.svg">
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <div class="brand"><img src="static/logo.svg" width="38" height="38" alt="">票匣</div>
+    <nav aria-label="操作模式">
+      <button data-mode="sort" aria-current="page"><i data-i="papers"></i>发票整理</button>
+      <button data-mode="split"><i data-i="split"></i>凑票模式</button>
+      <button data-mode="hunt"><i data-i="compass"></i>寻宝模式</button>
+    </nav>
+    <div class="tools"><span class="safe"><i data-i="shield"></i>仅在本机处理</span>
+      <label class="theme-picker">
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path class="system" d="M4 4h16q2 0 2 2v10H2V6q0-2 2-2ZM12 16v4m-4 0h8"/>
+          <path class="light" d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>
+          <path class="dark" d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/>
+        </svg>
+        <select id="theme" aria-label="外观主题" autocomplete="off">
+          <option value="system">跟随系统</option>
+          <option value="light">浅色</option>
+          <option value="dark">暗色</option>
+        </select>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+      </label>
+      <button id="help"><i data-i="help"></i>使用帮助</button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <div><h1 id="heading">发票整理</h1><p id="description">识别 PDF 发票内容，按商品名称和金额批量重命名。</p></div>
+    <div class="actions">
+      <button id="demo" class="outline"><i data-i="play"></i>载入示例</button>
+      <button id="import" class="primary"><i data-i="folder"></i>选择文件夹</button>
+      <input type="file" id="directory" webkitdirectory multiple hidden>
+      <input type="file" id="pdfs" accept=".pdf" multiple hidden>
+    </div>
+  </div>
+  <div id="notice" role="status">若页面未启动，请双击同目录的 start.cmd 或通过 GitHub Pages 打开。直接打开 HTML 无法加载 PDF 模块。</div>
+  <div class="layout">
+    <section class="panel work">
+      <div id="sourceLine" class="path">
+        <i data-i="folder"></i>
+        <input id="source" type="password" autocomplete="off" aria-label="读取文件夹路径（隐藏）" placeholder="未选择读取文件夹">
+        <button class="link" id="readPath">读取</button>
+      </div>
+      <div class="section-head">
+        <div class="tabs"><button id="listTab" class="active">发票清单 <b id="count">0</b></button>
+          <button id="resultTab" hidden>匹配结果</button></div>
+        <div id="listTools">
+          <label class="find"><i data-i="search"></i><input type="search" id="search" placeholder="搜索商品或票号" aria-label="搜索商品、原件标识或票号"></label>
+          <button id="clear" class="square" title="清空清单" aria-label="清空清单" hidden><i data-i="trash"></i></button>
+        </div>
+        <button id="csv" class="link" hidden><i data-i="download"></i>导出组合 CSV</button>
+      </div>
+      <div id="list">
+        <div id="warnings" hidden></div>
+        <div id="drop">
+          <img src="static/tray.svg" alt="" width="216" height="152" draggable="false">
+          <h2>拖入发票文件夹</h2>
+          <p>或 <button class="link" id="selectPdfs">选择 PDF 文件</button>，支持一次导入多张</p>
+        </div>
+        <div id="table" hidden></div>
+      </div>
+      <div id="results" hidden></div>
+      <footer class="summary">
+        <div><span id="chosen">已选 0 张</span><button class="link" id="saveList" hidden><i data-i="download"></i>导出清单</button></div>
+        <div>合计金额 <strong id="total">¥0.00</strong></div>
+      </footer>
+    </section>
+    <aside>
+      <section id="calculation" class="panel config" hidden>
+        <h2><i data-i="calc"></i><span id="calcHeading">凑票设置</span></h2>
+        <label class="field"><span id="amountTitle">凑票限额</span>
+          <span class="amount"><em>¥</em><input id="amount" inputmode="decimal" placeholder="0.00" autocomplete="off"></span>
+        </label>
+        <div id="rules">
+          <p>优先规则 <small>可多选</small></p>
+          <label><input type="checkbox" value="big">大金额优先</label>
+          <label><input type="checkbox" value="small">小金额优先</label>
+          <label><input type="checkbox" value="near" checked>接近度优先</label>
+        </div>
+        <div id="delta"></div>
+        <button id="compute" class="primary wide">计算凑票方案</button>
+      </section>
+      <section class="panel config">
+        <h2><i data-i="sliders"></i>输出设置</h2>
+        <div class="fields">
+          <label class="field">批次<input id="batch" value="发票1" autocomplete="off" maxlength="24"></label>
+          <label class="field">姓名或代号<input id="code" autocomplete="off" maxlength="20" placeholder="选填"></label>
+          <label class="field">日期<input id="date" autocomplete="off" maxlength="12" placeholder="月.日"></label>
+        </div>
+        <div class="preference" id="preference" hidden>
+          <small id="preferenceHint" role="status">留空可清除本机默认值</small>
+          <button class="link" id="saveCode">保存到本机</button>
+        </div>
+        <div id="names"></div>
+        <label class="field">输出位置</label>
+        <div class="path dest">
+          <i data-i="folder"></i><input id="output" type="password" aria-label="输出路径（隐藏）" placeholder="默认下载 ZIP 压缩包" autocomplete="off">
+          <button id="pickOut" class="link">选择</button>
+        </div>
+        <div class="outputInfo"><small id="outTip">未选择目录时，保留文件夹结构下载。</small><button class="link" id="resetOut" hidden>重置</button></div>
+        <button id="export" class="primary wide" disabled><i data-i="download"></i><span id="exportTitle">导出整理结果</span></button>
+        <p class="fine"><i data-i="check"></i>保留原始文件，附带发票清单 CSV</p>
+      </section>
+      <div class="tip" id="tip"><i data-i="bulb"></i><div><b>命名示例</b><p>电源模块-12.50.pdf</p><p>同名文件自动追加 -2、-3 等序号。</p></div></div>
+    </aside>
+  </div>
+</main>
+<dialog id="modal"><div class="modal-title"><h2 id="modalTitle"></h2><button aria-label="关闭" id="close" class="square"><i data-i="close"></i></button></div><div id="body"></div></dialog>
+<div id="busy" hidden><section><div class="spin"></div><b id="busyText">正在处理</b><button class="link" id="stop" hidden>取消</button></section></div>
+</body>
+</html>
