@@ -3,50 +3,202 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <title>AI 工具大全</title>
   <link rel="stylesheet" href="mystyle.css">
-  <link rel="icon" href="../portal/assets/guanlan.svg" type="image/x-icon">
+  <link rel="icon" href="../portal/assets/guanlan.svg" type="image/svg+xml">
   <style>
-    /* 页面主容器 */
-    .markdown-body{ max-width:1100px; margin:100px auto 120px; background: rgba(255,255,255,0.02); padding:32px; border-radius:12px; color: #e6f3f2; box-shadow: 0 10px 30px rgba(2,8,12,0.6); }
-    .markdown-body h1, .markdown-body h2, .markdown-body h3{ color: var(--accent); }
-    /* 更大字号，便于阅读 */
-    .markdown-body h1{ font-size: clamp(34px, 5.5vw, 64px); }
-    .markdown-body h2{ font-size: clamp(22px, 3.2vw, 40px); margin-top:18px }
-    .markdown-body h3{ font-size: clamp(18px, 2.6vw, 28px); margin-top:12px }
-    .topbar{ position: fixed; left:0; right:0; top:12px; z-index:1002; display:flex; gap:12px; align-items:center; padding:8px 16px; background: rgba(4,67,57,0.42); backdrop-filter: blur(6px); border-radius:12px; width:fit-content; margin:auto; left:0; right:0 }
-    #bgCanvas, #bgCanvasFallback{ position: fixed; inset:0; z-index:0; pointer-events:none; display:block }
-    main{ position: relative; z-index:1001 }
-    /* 保证 markdown 中的外链在深色背景下可见 */
-    .markdown-body a{ color: var(--accent); }
+    * { box-sizing: border-box; }
+    #bgCanvasFallback { position: fixed; inset: 0; z-index: 0; pointer-events: none; display: block; }
+    .markdown-body {
+      max-width: 1100px;
+      margin: clamp(32px, 10vh, 100px) auto 120px;
+      padding: clamp(12px, 3vw, 32px);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.02);
+      box-shadow: 0 10px 30px rgba(2, 8, 12, 0.6);
+    }
+    .markdown-body section + section { margin-top: clamp(28px, 5vh, 48px); }
+    .markdown-body header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px 20px;
+      margin-bottom: 16px;
+    }
+    .markdown-body h2 { margin: 0; color: var(--accent); font-size: clamp(24px, 3vw, 34px); line-height: 1.35; }
+    .ranking-note { margin: 0; color: var(--muted); font-size: 13px; word-break: keep-all; text-wrap: balance; }
+    .ranking-note a { color: var(--accent); text-underline-offset: 3px; }
+    .link-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .markdown-body section:nth-of-type(2) .link-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .link-item a {
+      display: grid;
+      grid-template-columns: 44px 1fr auto;
+      gap: 10px 14px;
+      align-items: center;
+      align-content: start;
+      height: 100%;
+      padding: 18px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+      box-shadow: 0 6px 18px rgba(2, 8, 12, 0.45);
+      color: #edfffc;
+      text-decoration: none;
+      font-size: 20px;
+      font-weight: 700;
+      transition: border-color .16s, background-color .16s;
+    }
+    .link-item img {
+      width: 44px;
+      height: 44px;
+      padding: 7px;
+      border-radius: 12px;
+      background: #fff;
+      object-fit: contain;
+    }
+    .link-item a::after {
+      content: '↗' / '';
+      grid-area: 1 / 3;
+      font: 20px/1 system-ui, sans-serif;
+      color: #86bbb4;
+    }
+    .link-item p {
+      grid-column: 1 / -1;
+      margin: 0;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--muted);
+      word-break: keep-all;
+      text-wrap: balance;
+    }
+    .link-item a:hover, .link-item a:focus-visible { background-color: rgba(141, 229, 205, 0.06); border-color: var(--accent); }
+    .link-item a:hover::after, .link-item a:focus-visible::after { color: var(--accent); }
+    .markdown-body a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
-    /* 简化后的链接列表 */
-    .link-list{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap:12px }
-    .link-item{ padding:12px 14px; border-radius:10px; background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); box-shadow: 0 6px 18px rgba(2,8,12,0.45); }
-    .link-item a{ font-weight:700; color: #e9fffb; text-decoration:none; font-size:1.12rem }
-    .link-item p{ margin:6px 0 0; color:var(--muted); font-size:1rem }
+    @media (max-width: 960px) {
+      .markdown-body section:nth-of-type(2) .link-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 740px) {
+      .link-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .markdown-body { margin: 28px auto 0; }
+      .link-list, .markdown-body section:nth-of-type(2) .link-list { grid-template-columns: 1fr; gap: 10px; }
+      .link-item a { padding: 14px 16px; gap: 8px 12px; }
+    }
   </style>
 </head>
 <body>
-  <main id="content" class="markdown-body"><section><h2>国内 AI 工具</h2><ul class="link-list"><li class="link-item"><a target="_blank" rel="noopener noreferrer" href="https://www.doubao.com/chat">豆包</a><p>日常闲聊 · 情感陪伴 · 生活化问答</p></li>
-<li class="link-item"><a target="_blank" rel="noopener noreferrer" href="https://www.qianwen.com/">千问</a><p>办公自动化 · 电商运营 · 企业服务</p></li>
-<li class="link-item"><a target="_blank" rel="noopener noreferrer" href="https://yuanbao.tencent.com/chat">元宝</a><p>微信生态协作 · 社交内容创作</p></li>
-<li class="link-item"><a target="_blank" rel="noopener noreferrer" href="https://yiyan.baidu.com/">文心</a><p>知识问答 · 多模态创作 · 行业解决方案</p></li>
-<li class="link-item"><a target="_blank" rel="noopener noreferrer" href="https://chat.deepseek.com/">Deepseek</a><p>理工推理 · 代码开发 · 金融量化</p></li>
-<li class="link-item"><a target="_blank" rel="noopener noreferrer" href="https://www.kimi.com/">Kimi</a><p>长文本处理 · 信息整合</p></li>
-<li class="link-item"><a target="_blank" rel="noopener noreferrer" href="https://www.bigmodel.cn/">智谱 GLM</a><p>逻辑推理 · 学术写作 · 企业级服务</p></li>
-<li class="link-item"><a target="_blank" rel="noopener noreferrer" href="https://xinghuo.xfyun.cn/desk">讯飞星火</a><p>语音交互 · 教育学习 · 医疗 / 工业场景</p></li></ul></section>
-<section><h2>国际 AI 工具</h2><ul class="link-list"><li class="link-item"><a target="_blank" rel="noopener noreferrer" href="https://chat.openai.com">ChatGPT</a><p>通用对话 · 创意生成 · 代码开发 · 企业办公</p></li>
-<li class="link-item"><a target="_blank" rel="noopener noreferrer" href="https://www.anthropic.com">Claude</a><p>长文本深度分析 · 企业级安全合规 · 创意写作</p></li>
-<li class="link-item"><a target="_blank" rel="noopener noreferrer" href="https://gemini.google.com">Gemini</a><p>多模态交互 · 科学计算 · 实时信息检索</p></li>
-<li class="link-item"><a target="_blank" rel="noopener noreferrer" href="https://grok.x.ai">Grok</a><p>实时信息获取 · 风格化对话 · 科技领域讨论</p></li></ul></section></main>
+  <!-- 直接打开本地文件或无法读取 AI.md 时，保留完整的可点击列表。 -->
+  <main id="content" class="markdown-body">
+    <section>
+      <header>
+        <h2>国内 AI 工具</h2>
+        <p class="ranking-note">排序参考 <a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener noreferrer">Artificial Analysis 智能指数</a> · 2026-12-16 · 暂无评分的工具列在末尾</p>
+      </header>
+      <ul class="link-list">
+        <li class="link-item">
+          <a href="https://agent.minimaxi.com/chat" target="_blank" rel="noopener noreferrer">
+            <img src="logos/minimax-color.svg" alt="">MiniMax
+            <p>智能体任务&nbsp;· 网页开发&nbsp;· 办公自动化</p>
+          </a>
+        </li>
+        <li class="link-item">
+          <a href="https://www.kimi.com/" target="_blank" rel="noopener noreferrer">
+            <img src="logos/kimi-color.svg" alt="">Kimi
+            <p>长文本处理&nbsp;· 信息整合</p>
+          </a>
+        </li>
+        <li class="link-item">
+          <a href="https://www.qianwen.com/" target="_blank" rel="noopener noreferrer">
+            <img src="logos/qwen-color.svg" alt="">千问
+            <p>办公自动化&nbsp;· 电商运营&nbsp;· 企业服务</p>
+          </a>
+        </li>
+        <li class="link-item">
+          <a href="https://www.bigmodel.cn/" target="_blank" rel="noopener noreferrer">
+            <img src="logos/chatglm-color.svg" alt="">GLM
+            <p>逻辑推理&nbsp;· 学术写作&nbsp;· 企业级服务</p>
+          </a>
+        </li>
+        <li class="link-item">
+          <a href="https://chat.deepseek.com/" target="_blank" rel="noopener noreferrer">
+            <img src="logos/deepseek-color.svg" alt="">DeepSeek
+            <p>理工推理&nbsp;· 代码开发&nbsp;· 金融量化</p>
+          </a>
+        </li>
+        <li class="link-item">
+          <a href="https://yuanbao.tencent.com/chat" target="_blank" rel="noopener noreferrer">
+            <img src="logos/yuanbao-color.svg" alt="">元宝
+            <p>微信生态协作&nbsp;· 社交内容创作</p>
+          </a>
+        </li>
+        <li class="link-item">
+          <a href="https://yiyan.baidu.com/" target="_blank" rel="noopener noreferrer">
+            <img src="logos/wenxin-color.svg" alt="">文心
+            <p>知识问答&nbsp;· 多模态创作&nbsp;· 行业解决方案</p>
+          </a>
+        </li>
+        <li class="link-item">
+          <a href="https://www.doubao.com/chat" target="_blank" rel="noopener noreferrer">
+            <img src="logos/doubao-color.svg" alt="">豆包
+            <p>日常闲聊&nbsp;· 情感陪伴&nbsp;· 生活化问答</p>
+          </a>
+        </li>
+        <li class="link-item">
+          <a href="https://xinghuo.xfyun.cn/desk" target="_blank" rel="noopener noreferrer">
+            <img src="logos/spark-color.svg" alt="">讯飞星火
+            <p>语音交互&nbsp;· 教育学习&nbsp;· 医疗 / 工业场景</p>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <section>
+      <header>
+        <h2>国际 AI 工具</h2>
+      </header>
+      <ul class="link-list">
+        <li class="link-item">
+          <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">
+            <img src="logos/openai.svg" alt="">ChatGPT
+            <p>通用对话&nbsp;· 创意生成&nbsp;· 代码开发&nbsp;· 企业办公</p>
+          </a>
+        </li>
+        <li class="link-item">
+          <a href="https://claude.ai/" target="_blank" rel="noopener noreferrer">
+            <img src="logos/claude-color.svg" alt="">Claude
+            <p>长文本深度分析&nbsp;· 企业级安全合规&nbsp;· 创意写作</p>
+          </a>
+        </li>
+        <li class="link-item">
+          <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">
+            <img src="logos/gemini-color.svg" alt="">Gemini
+            <p>多模态交互&nbsp;· 科学计算&nbsp;· 实时信息检索</p>
+          </a>
+        </li>
+        <li class="link-item">
+          <a href="https://grok.com/" target="_blank" rel="noopener noreferrer">
+            <img src="logos/grok.svg" alt="">Grok
+            <p>实时信息获取&nbsp;· 风格化对话&nbsp;· 科技领域讨论</p>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </main>
 
-
-  <!-- 客户端 Markdown 渲染（marked），并在渲染前删除指定章节 -->
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <script>
     (async function(){
+      startFallbackBg();
+      if (location.protocol === 'file:') return;
+
       const container = document.getElementById('content');
       const removeTitles = ['仓库亮点','为什么选这个合集','使用指南','贡献指南','避坑提醒','项目进度','联系我'];
 
@@ -78,23 +230,29 @@
       }
 
       try{
-        if (location.protocol === 'file:' || !window.marked) { startFallbackBg(); return; }
-        const res = await fetch('AI.md');
+        const [res, { marked }] = await Promise.all([
+          fetch('AI.md'),
+          import('https://cdn.jsdelivr.net/npm/marked@15.0.12/lib/marked.esm.js')
+        ]);
         if(!res.ok) throw new Error('无法加载 AI.md');
         let md = await res.text();
         md = stripSections(md);
         const temp = document.createElement('div');
         temp.innerHTML = marked.parse(md);
 
-        // 原有的链接提取 & 分组逻辑（与之前一致）
-        container.innerHTML = '';
+        // 先在内存中生成列表，加载失败时保留本地版本。
+        const content = document.createDocumentFragment();
         let currentMajor = null;
 
         function makeMajor(title){
           const sec = document.createElement('section');
-          const h = document.createElement('h2'); h.innerText = title; sec.appendChild(h);
+          const header = document.createElement('header');
+          const h = document.createElement('h2');
+          h.textContent = title;
+          header.appendChild(h);
+          sec.appendChild(header);
           sec._list = document.createElement('ul'); sec._list.className = 'link-list'; sec.appendChild(sec._list);
-          container.appendChild(sec);
+          content.appendChild(sec);
           return sec;
         }
 
@@ -104,6 +262,36 @@
           const ul = document.createElement('ul'); ul.className = 'link-list'; div.appendChild(ul);
           sec.appendChild(div);
           return ul;
+        }
+
+        function makeLink(anchor){
+          const link = document.createElement('a');
+          link.href = anchor.href;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          const logo = anchor.querySelector('img');
+          if (logo) {
+            const img = document.createElement('img');
+            img.src = logo.getAttribute('src');
+            img.alt = '';
+            link.appendChild(img);
+          }
+          link.append(anchor.textContent.trim() || logo?.alt || anchor.href);
+          return link;
+        }
+
+        function appendTool(list, anchor, description){
+          const item = document.createElement('li');
+          item.className = 'link-item';
+          const link = makeLink(anchor);
+          if (description) {
+            const p = document.createElement('p');
+            // 分隔点随前一个短语换行。
+            p.textContent = description.replaceAll(' · ', '\u00a0· ');
+            link.appendChild(p);
+          }
+          item.appendChild(link);
+          list.appendChild(item);
         }
 
         let currentSubList = null;
@@ -126,40 +314,39 @@
             if(!currentMajor) currentMajor = makeMajor('其他');
             currentSubList = makeSub(currentMajor, node.innerText.trim()); return;
           }
-          const anchors = Array.from(node.querySelectorAll ? node.querySelectorAll('a') : []);
+          if (tag === 'blockquote' && currentMajor) {
+            const note = document.createElement('p');
+            note.className = 'ranking-note';
+            for (const part of node.querySelector('p')?.childNodes || []) {
+              note.append(part.nodeName === 'A' ? makeLink(part) : part.textContent);
+            }
+            currentMajor.querySelector('header').appendChild(note);
+            return;
+          }
+          const anchors = Array.from(node.querySelectorAll('a[href]'));
           if(anchors.length === 0) return;
           if(!currentMajor) currentMajor = makeMajor('其他');
           const targetList = currentSubList || currentMajor._list;
           if(tag === 'table'){
-            Array.from(node.querySelectorAll('tr')).forEach(tr=>{
-              const a = tr.querySelector('a'); if(!a) return;
-              const href = a.getAttribute('href') || a.href; if(!href) return;
-              const title = a.innerText.trim() || href;
-              const other = Array.from(tr.children).map(td=>td.innerText.trim()).filter(t=>t && !t.includes(title)).join(' · ');
-              const li = document.createElement('li'); li.className = 'link-item';
-              const link = document.createElement('a'); link.href = href; link.innerText = title; link.target='_blank'; link.rel='noopener noreferrer';
-              li.appendChild(link);
-              if(other) { const p = document.createElement('p'); p.innerText = other; li.appendChild(p); }
-              targetList.appendChild(li);
+            node.querySelectorAll('tr').forEach(tr=>{
+              const a = tr.querySelector('a[href]');
+              if (!a) return;
+              const other = Array.from(tr.children).filter(td=>!td.contains(a))
+                .map(td=>td.textContent.trim()).filter(Boolean).join(' · ');
+              appendTool(targetList, a, other);
             });
             return;
           }
           anchors.forEach(a=>{
-            const href = a.getAttribute('href') || a.href; if(!href) return;
-            const title = a.innerText.trim() || href;
-            const desc = a.title || (a.nextSibling && a.nextSibling.textContent && a.nextSibling.textContent.trim()) || '';
-            const li = document.createElement('li'); li.className = 'link-item';
-            const link = document.createElement('a'); link.href = href; link.innerText = title; link.target='_blank'; link.rel='noopener noreferrer';
-            li.appendChild(link);
-            if(desc) { const p = document.createElement('p'); p.innerText = desc; li.appendChild(p); }
-            targetList.appendChild(li);
+            const desc = a.title || a.nextSibling?.textContent.trim();
+            appendTool(targetList, a, desc);
           });
         });
 
-        if(container.children.length === 0) container.innerHTML = temp.innerHTML;
-        setTimeout(()=>{ const bg = document.getElementById('bgCanvas'); if(!bg || bg.width===0) startFallbackBg(); }, 600);
-
-      }catch(e){ startFallbackBg(); }
+        if (content.querySelector('.link-item')) container.replaceChildren(content);
+      } catch (error) {
+        console.warn('无法读取 AI.md，已使用内置列表。', error);
+      }
 
       // 回退背景（保留原实现）
       function startFallbackBg(){
