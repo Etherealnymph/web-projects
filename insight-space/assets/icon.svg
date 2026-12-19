@@ -1,11 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="体悟集">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#b07a35"/>
-      <stop offset="100%" stop-color="#2f6b5f"/>
-    </linearGradient>
-  </defs>
-  <rect width="128" height="128" rx="30" fill="url(#g)"/>
-  <text x="64" y="88" font-size="72" text-anchor="middle" fill="#fff"
-        font-family="Songti SC, Noto Serif SC, SimSun, Georgia, serif">体</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="ink" gradientUnits="userSpaceOnUse" x2="108.91089" y2="89.10891"><stop stop-color="#009AE4"/><stop offset=".5" stop-color="#6C78D2"/><stop offset="1" stop-color="#9F50A3"/></linearGradient></defs><path fill="none" stroke="url(#ink)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" d="M10 20Q30 14 50 28Q70 14 90 20V81Q70 75 50 88Q30 75 10 81ZM50 28V88M23 39L36 43M23 55L36 59M77 39L64 43M77 55L64 59"/></svg>

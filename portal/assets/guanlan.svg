@@ -1,11 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
-  <clipPath id="disc"><circle cx="24" cy="24" r="23"/></clipPath>
-  <g clip-path="url(#disc)">
-    <path fill="#fff3dc" d="M0 0h48v48H0z"/>
-    <circle cx="15" cy="14" r="7.5" fill="#e14624"/>
-    <path fill="#114789" d="M-1 31C17 34 20-2 48 7v42H0Z"/>
-    <path fill="#1967be" d="M0 37C19 38 29 7 48 17v33H0Z"/>
-    <path fill="#fffbef" d="M0 32C23 36 18 5 41 10c-4 0-9 3-9 8 3-4 8-6 13-4-5 0-8 3-8 6 4-2 9-1 12 2v3c-17-12-25 17-49 9ZM0 38c22 7 35-22 50-7v2C35 19 20 49 0 39Z"/>
-    <path fill="#0b386f" d="M8 41c16 6 25-13 42-6v15H8Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="tide" gradientUnits="userSpaceOnUse" x2="108.91089" y2="89.10891">
+      <stop stop-color="#009AE4"/>
+      <stop offset=".5" stop-color="#6C78D2"/>
+      <stop offset="1" stop-color="#9F50A3"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#tide)">
+    <circle cx="15" cy="15.5" r="9"/>
+    <path d="M6 76C31 78 60 69 63 47C66 29 48 21 34 30Q27 32 22 39Q22 32 27 27Q21 29 17 35C21 25 33 16 43 14L37 13Q50 5 63 10L59 6C80 9 94 27 94 48C89 37 82 38 75 48C80 31 71 17 57 16C80 25 73 54 52 66Q73 58 81 45C72 72 35 92 6 76Z"/>
+    <path d="M15 85C46 94 74 70 85 49Q89 44 94 51C87 79 51 107 15 85Z"/>
+    <path d="M9 63Q27 65 49 58L41 66Q32 70 18 69Z"/>
+    <path d="M30 58V35Q42 40 45 54Z"/>
+    <path d="M11 58Q15 48 25 42V58Z"/>
   </g>
 </svg>
+

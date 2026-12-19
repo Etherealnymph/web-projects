@@ -36,4 +36,4 @@ Blog Platform is the only server-side application in this collection. It needs N
 
 ---
 
-**Contact · 联系方式:** Etherealnymph · [2115487769@qq.com](mailto:2115487769@qq.com)
+**Contact · 联系方式:** Etherealnymph

@@ -142,4 +142,4 @@ The page column uses the repository’s GitHub Pages URLs. Run your local checko
 
 The [portal guide](portal/assets/README_EN.md) explains the catalog, navigation and cards. Include the page path, steps to reproduce, browser and a screenshot when reporting a problem.
 
-[Original notes](docs/README_ORIGINAL.md) · [Issues](https://github.com/Etherealnymph/web-projects/issues) · [Etherealnymph](https://github.com/Etherealnymph) · [2115487769@qq.com](mailto:2115487769@qq.com)
+[Original notes](docs/README_ORIGINAL.md) · [Issues](https://github.com/Etherealnymph/web-projects/issues) · [Etherealnymph](https://github.com/Etherealnymph)

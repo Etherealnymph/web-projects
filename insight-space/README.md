@@ -36,4 +36,4 @@ Insight Space is a small private community site: recommendations, diaries, poetr
 
 ---
 
-**Contact · 联系方式:** Etherealnymph · [2115487769@qq.com](mailto:2115487769@qq.com)
+**Contact · 联系方式:** Etherealnymph

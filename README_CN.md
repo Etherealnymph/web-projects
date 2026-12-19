@@ -142,4 +142,4 @@ python -m http.server 8123 --bind 127.0.0.1
 
 参阅 [门户维护说明](portal/assets/README_CN.md) 了解项目目录、导航和卡片的关系。报告问题时请附入口路径、复现步骤、浏览器和截图。
 
-[原始说明](docs/README_ORIGINAL.md) · [问题反馈](https://github.com/Etherealnymph/web-projects/issues) · [Etherealnymph](https://github.com/Etherealnymph) · [2115487769@qq.com](mailto:2115487769@qq.com)
+[原始说明](docs/README_ORIGINAL.md) · [问题反馈](https://github.com/Etherealnymph/web-projects/issues) · [Etherealnymph](https://github.com/Etherealnymph)

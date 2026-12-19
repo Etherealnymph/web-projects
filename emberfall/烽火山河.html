@@ -28,7 +28,7 @@ header,footer{position:absolute;left:var(--edge);right:var(--edge);display:flex;
 header{top:4vh}
 .brand,.tools,.saved,.selector,.hero nav button{text-shadow:0 2px 9px #0009}
 .brand{font-size:clamp(14px,1.1vw,19px);letter-spacing:.22em;font-weight:600;color:#fffaee}
-.brand svg{width:2.6em;height:2.6em;color:var(--gold);filter:drop-shadow(0 1px 3px #0006)}
+.brand svg{width:2.6em;height:2.6em;color:var(--gold)}
 .tools,.playtools{display:flex;gap:8px;align-items:center}
 .tools button,.playtools button,#close{background:#10151a61;border:1px solid var(--border);width:43px;padding:0;backdrop-filter:blur(12px)}
 .tools button:hover,.playtools button:hover,#close:hover,.selector button:hover{background:#070b1166}
@@ -339,7 +339,7 @@ dialog.wide.atlas,dialog.wide.campaignMap{position:fixed;inset:0;margin:0;width:
    <feTurbulence type="fractalNoise" baseFrequency=".13 .4" numOctaves="3" seed="3" result="grain"/>
    <feDisplacementMap in="SourceGraphic" in2="grain" scale="4" xChannelSelector="R" yChannelSelector="G"/>
   </filter>
-  <symbol id="sigil" viewBox="0 0 40 36"><path fill="currentColor" stroke="none" d="M20 1 35 25 26 21 20 11 14 21 5 25ZM0 14l17 12 3-9 3 9 17-12-20 21Z"/></symbol>
+  <linearGradient id="badgeInk" x2="108.91%" y2="89.11%"><stop stop-color="#009AE4"/><stop offset=".5" stop-color="#6C78D2"/><stop offset="1" stop-color="#9F50A3"/></linearGradient><symbol id="sigil" viewBox="0 0 40 36"><path fill="url(#badgeInk)" stroke="none" d="M20 1 35 25 26 21 20 11 14 21 5 25ZM0 14l17 12 3-9 3 9 17-12-20 21Z"/></symbol>
   <symbol id="audio" viewBox="0 0 24 24"><path d="m3 9 4 0 5-4v14l-5-4H3zM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
   <symbol id="mute" viewBox="0 0 24 24"><path d="m3 9 4 0 5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
   <symbol id="full" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>

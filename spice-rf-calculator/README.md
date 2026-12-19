@@ -35,4 +35,4 @@ Pick a device and a corner, set geometry and bias, and read the operating point,
 
 ---
 
-**Contact · 联系方式:** Etherealnymph · [2115487769@qq.com](mailto:2115487769@qq.com)
+**Contact · 联系方式:** Etherealnymph

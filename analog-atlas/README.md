@@ -36,4 +36,4 @@ Analog Atlas turns nine analytical analog topologies into an explorable design s
 
 ---
 
-**Contact · 联系方式:** Etherealnymph · [2115487769@qq.com](mailto:2115487769@qq.com)
+**Contact · 联系方式:** Etherealnymph

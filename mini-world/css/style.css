@@ -172,11 +172,14 @@ kbd {
 }
 .load-card { width: min(460px, 88vw); text-align: center; animation: fadeUp 0.4s ease both; }
 .load-logo { display: inline-grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 4px; width: 48px; height: 48px; margin-bottom: 22px; }
-.load-logo span { border-radius: 2px; animation: pulseBlock 1.4s ease-in-out infinite; }
-.load-logo span:nth-child(1) { background: var(--orange); }
-.load-logo span:nth-child(2) { background: var(--gold); animation-delay: .15s; }
-.load-logo span:nth-child(3) { background: var(--cyan); animation-delay: .3s; }
-.load-logo span:nth-child(4) { background: #3b4657; animation-delay: .45s; }
+.load-logo span {
+  background-image:linear-gradient(129deg,#009AE4,#6C78D2,#9F50A3);
+  background-size:48px 48px;
+  animation:pulseBlock 1.4s ease-in-out infinite;
+}
+.load-logo span:nth-child(2) { background-position:right top; animation-delay:.15s }
+.load-logo span:nth-child(3) { background-position:left bottom; animation-delay:.3s }
+.load-logo span:nth-child(4) { background-position:right bottom; animation-delay:.45s }
 @keyframes pulseBlock { 0%,100% { opacity: .45; transform: scale(.92); } 50% { opacity: 1; transform: scale(1); } }
 .load-card h2 { margin: 0 0 8px; font-size: 22px; letter-spacing: 2px; }
 .load-card p { margin: 0; color: var(--muted); font-size: 12px; }

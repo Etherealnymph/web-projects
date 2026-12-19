@@ -51,6 +51,42 @@ def check_portal(page):
             for entry in card["entries"]:
                 check_local_link(entry["href"])
 
+    downloads = page.locator('.actions a[href="portal/downloads.html"]')
+    assert downloads.count() == 1
+    directory = page.context.browser.new_page()
+    directory.set_default_timeout(5000)
+    directory.route("https://**/*", lambda route: route.abort())
+    directory.goto((ROOT / downloads.get_attribute("href")).as_uri())
+    links = directory.locator("a[download]")
+    assert links.count() >= 9
+    for link in links.all():
+        check_local_link(link.get_attribute("href"), ROOT / "portal")
+    directory.click("#messageFab")
+    assert directory.locator("#messageForm input:required").count() == 0
+    requests = []
+
+    def accept(route):
+        requests.append(route.request.post_data_json)
+        route.fulfill(json={"success": True})
+
+    directory.route("https://formsubmit.co/ajax/7fd10ed1b226ce28de8b72ec224c1932", accept)
+    directory.fill("#messageBody", "这是一条测试留言")
+    directory.click("#messageSubmit")
+    directory.wait_for_selector("#formStatus.success")
+    assert [k for k in requests[0] if not k.startswith("_")] == ["message"]
+    directory.reload()
+    directory.set_viewport_size({"width": 375, "height": 760})
+    directory.click("#footerMessage")
+    directory.fill("#messageName", "  小林  ")
+    directory.fill("#messageContact", " visitor@example.com ")
+    directory.fill("#messageBody", "希望收到回复")
+    directory.click("#messageSubmit")
+    directory.wait_for_selector("#formStatus.success")
+    assert requests[1]["name"] == "小林"
+    assert requests[1]["contact"] == "visitor@example.com"
+    assert directory.input_value("#messageContact") == ""
+    directory.close()
+
     # The homepage highlights and no-script navigation are authored separately.
     for promo in page.locator(".promos .promo").all():
         key = promo.get_attribute("data-key")
@@ -84,7 +120,7 @@ def check_portal(page):
     assert visible == latest
     page.fill("#filter", "AnalogIC")
     assert page.locator("#entries a.entry").get_attribute("href") == ANALOGIC
-    pages = ["index.html", "courses/index.html", "portal/search.html", "portal/local-services.html"]
+    pages = ["index.html", "courses/index.html", "portal/search.html", "portal/local-services.html", "portal/downloads.html"]
     pages.extend("portal/" + g["id"] + ".html" for g in groups)
     for path in pages:
         page.goto((ROOT / path).as_uri())

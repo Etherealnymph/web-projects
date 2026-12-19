@@ -274,7 +274,7 @@ summary::-webkit-details-marker{display:none}
   .promo p{font-size:13px}
   .ocean p{max-width:43vw}
 }
-@media(max-width:1100px){
+@media(max-width:1280px){
   #paletteButton{width:40px;border-radius:50%;background:none;border:none;color:var(--text);padding:0;justify-content:center;margin-right:0}
   #paletteButton:hover{background:var(--accent-soft)}
   #paletteButton .ico{width:21px;height:21px}
@@ -380,4 +380,20 @@ summary::-webkit-details-marker{display:none}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *{transition:none!important}
+}
+
+@media (min-width:861px) and (max-width:1440px){
+  .mast-inner{gap:2.5vw}
+  .main-nav{gap:1.55vw}
+}
+.actions{flex-wrap:wrap}
+@media (max-width:520px){
+  .ocean .actions{gap:7px}
+  .ocean .actions a{padding-inline:10px;font-size:13px;gap:4px}
+  .ocean .actions .ico{display:none}
+}
+
+.mast .ico,.heading h2 .ico,.actions a:not(.primary) .ico,.library .ico,.shelves h3 .ico,
+.tile-meta .ico,#filters button:not([aria-pressed="true"]):not(.active) .ico{
+  stroke:url(#portalInk) currentColor;
 }

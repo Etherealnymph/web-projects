@@ -58,6 +58,7 @@
   }
 
   const header = `<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+  <defs><linearGradient id="portalInk" gradientUnits="userSpaceOnUse" x2="26.14" y2="21.39"><stop stop-color="#009AE4"/><stop offset=".5" stop-color="#6C78D2"/><stop offset="1" stop-color="#9F50A3"/></linearGradient></defs>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.8 14A9.2 9.2 0 0 1 10 3.2 9.1 9.1 0 1 0 20.8 14Z"/></symbol>
@@ -82,12 +83,13 @@
   <symbol id="i-ai" viewBox="0 0 24 24"><path d="M10 4q0 9 9 9-9 0-9 9 0-9-9-9 9 0 9-9Zm9-2v6m-3-3h6"/></symbol>
   <symbol id="i-eda" viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></symbol>
   <symbol id="i-modules" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 20V12m9-5-9 5-9-5m4.5-2.5 9 5"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 15v5h18v-5"/></symbol>
   <symbol id="i-waves" viewBox="0 0 36 20"><path d="M1 7Q6 2 12 7t11 0T35 7M1 14q5-5 11 0t11 0t12 0" stroke-width="2.4"/></symbol>
 </svg>
 <a class="skip" href="#projects">跳到项目目录</a>
 <header class="mast">
   <div class="wrap mast-inner">
-    <a class="identity" href="#top" aria-label="观澜首页"><img src="portal/assets/guanlan.svg" width="39" height="39" alt="">观澜</a>
+    <a class="identity" href="#top" aria-label="观澜首页"><img src="portal/assets/guanlan.svg?v=sail" width="39" height="39" alt="">观澜</a>
     <nav class="main-nav" id="mainNav" aria-label="主导航">
       <a href="#top">首页</a>
       <details class="directory-menu">
@@ -98,6 +100,7 @@
       </details>
       <a href="portal/games.html">游戏分区</a>
       <a href="courses/index.html">课程中心</a>
+      <a href="portal/downloads.html">下载中心</a>
       <a href="#desk">我的空间</a>
       <a class="subsite" href="https://etherealnymph.github.io/analogic/index.html" target="_blank" rel="noopener noreferrer" title="观澜模拟集成电路（新标签页）">AnalogIC<svg class="ico open" aria-hidden="true"><use href="#i-open"/></svg></a>
     </nav>
@@ -112,7 +115,7 @@
   const footer = `<footer>
   <div class="wrap bottom">
     <div class="footer-brand">
-      <a class="identity" href="#top"><img src="portal/assets/guanlan.svg" width="32" height="32" alt="">观澜</a>
+      <a class="identity" href="#top"><img src="portal/assets/guanlan.svg?v=sail" width="32" height="32" alt="">观澜</a>
       <span>实验与造物</span>
     </div>
     <span class="footer-uptime" id="footerUptime" role="timer" aria-live="off" title="自 2026-11-20 00:00:00（北京时间）起持续运行">
@@ -133,7 +136,7 @@
     <div class="modal-head">
       <div>
         <h2 id="msgTitle">留言</h2>
-        <div class="sub">写下你的想法、问题或合作意向，提交后将自动推送至我的邮箱。</div>
+        <div class="sub">欢迎写下你的想法、问题或合作意向。</div>
       </div>
       <button class="modal-close" id="messageClose" aria-label="关闭">×</button>
     </div>
@@ -141,19 +144,19 @@
       <form id="messageForm" novalidate>
         <div class="form-row">
           <div class="form-field">
-            <label>称呼<span class="req">*</span></label>
-            <input type="text" name="name" required maxlength="40" placeholder="如何称呼你">
+            <label for="messageName">称呼（选填）</label>
+            <input id="messageName" type="text" name="name" maxlength="40" placeholder="如何称呼你">
           </div>
           <div class="form-field">
-            <label>邮箱</label>
-            <input type="email" name="email" maxlength="80" placeholder="可选，方便回复你">
+            <label for="messageContact">联系方式（选填）</label>
+            <input id="messageContact" type="text" name="contact" maxlength="160" placeholder="邮箱、微信或 QQ 等">
           </div>
         </div>
         <div class="form-field">
-          <label>留言内容<span class="req">*</span></label>
-          <textarea name="message" required minlength="5" maxlength="2000" placeholder="写下你想说的…"></textarea>
+          <label for="messageBody">留言内容<span class="req">*</span></label>
+          <textarea id="messageBody" name="message" required minlength="5" maxlength="2000" placeholder="写下你想说的…"></textarea>
         </div>
-        <p class="form-meta">提交即同意将你的称呼、邮箱与留言内容通过 Formsubmit.co 加密发送至站点所有者邮箱。我们不会存储或公开你的信息。</p>
+        <p class="form-meta">如需回复，请留下联系方式。你填写的信息将通过 FormSubmit 转交站点管理员，不会在页面公开。</p>
         <button type="submit" class="btn-submit" id="messageSubmit"><span class="btn-label">发送留言</span></button>
         <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
       </form>
@@ -212,6 +215,7 @@
   if (home) primary[0].setAttribute("aria-current","page");
   else if (page === "games") primary[1].setAttribute("aria-current","page");
   else if (page === "courses") primary[2].setAttribute("aria-current","page");
+  else if (page === "downloads") primary[3].setAttribute("aria-current","page");
   else if (page !== "search") $("mainNav").querySelector("summary").classList.add("current");
 
   const source = window.PORTAL_DATA || [];

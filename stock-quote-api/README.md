@@ -36,4 +36,4 @@ Three endpoints over AKShare's Eastmoney snapshot: a health probe, a catalogue o
 
 ---
 
-**Contact · 联系方式:** Etherealnymph · [2115487769@qq.com](mailto:2115487769@qq.com)
+**Contact · 联系方式:** Etherealnymph

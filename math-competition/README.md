@@ -35,4 +35,4 @@ Everything here came from 295 photos of 22 lectures, de-duplicated into 208 prob
 
 ---
 
-**Contact · 联系方式:** Etherealnymph · [2115487769@qq.com](mailto:2115487769@qq.com)
+**Contact · 联系方式:** Etherealnymph

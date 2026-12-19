@@ -81,6 +81,6 @@ spice-rf-calculator/
 
 ## 作者
 
-**Etherealnymph** — [2115487769@qq.com](mailto:2115487769@qq.com)
+**Etherealnymph**
 
 更多项目：[web-projects](https://github.com/Etherealnymph/web-projects) · [项目总入口](https://etherealnymph.github.io/web-projects/index.html#projects)

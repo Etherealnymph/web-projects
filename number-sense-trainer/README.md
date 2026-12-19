@@ -39,4 +39,4 @@ Try seven modes, a daily challenge and a personal review queue. Open the standal
 
 ---
 
-**Contact · 联系方式:** Etherealnymph · [2115487769@qq.com](mailto:2115487769@qq.com)
+**Contact · 联系方式:** Etherealnymph

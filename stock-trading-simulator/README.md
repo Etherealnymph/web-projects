@@ -36,4 +36,4 @@ A practice terminal for A-share investing: quotes, watchlist, simulated orders, 
 
 ---
 
-**Contact · 联系方式:** Etherealnymph · [2115487769@qq.com](mailto:2115487769@qq.com)
+**Contact · 联系方式:** Etherealnymph

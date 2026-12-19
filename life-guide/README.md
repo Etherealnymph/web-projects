@@ -36,4 +36,4 @@ A searchable life guide built around cost-benefit: every entry states the money,
 
 ---
 
-**Contact · 联系方式:** Etherealnymph · [2115487769@qq.com](mailto:2115487769@qq.com)
+**Contact · 联系方式:** Etherealnymph

@@ -1,0 +1,254 @@
+"""Tk controls shared by the main window and its modal dialogs."""
+import json
+import sys
+import tempfile
+from pathlib import Path
+import tkinter as tk
+from tkinter import font, ttk
+
+from deploy_i18n import tr, render
+
+OPTIONS = {
+    "language": ("zh", "en"),
+    "theme": ("system", "light", "dark"),
+    "font_size": (9, 10, 11, 12, 14),
+    "geometry": ("960x720", "1080x820", "1280x900", "1440x960"),
+}
+DEFAULTS = dict(language="zh", theme="system", font_size=10, geometry="1080x820")
+
+
+def load_preferences(path):
+    try:
+        data = json.loads(path.read_text(encoding="utf8"))
+    except (OSError, ValueError):
+        return DEFAULTS.copy()
+    if not isinstance(data, dict):
+        return DEFAULTS.copy()
+    if isinstance(data.get("dark"), bool):
+        data.setdefault("theme", "dark" if data["dark"] else "light")
+    return {k: data[k] if data.get(k) in OPTIONS[k] and type(data[k]) is type(v) else v
+            for k, v in DEFAULTS.items()}
+
+
+def save_preferences(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=path.parent) as folder:
+        pending = Path(folder) / path.name
+        pending.write_text(json.dumps(data), encoding="utf8")
+        pending.replace(path)
+
+
+class Caption(tk.StringVar):
+    """Keep the original format arguments so language changes preserve user data."""
+    def __init__(self, master, message=""):
+        self.message = message
+        super().__init__(master, value=render(message))
+
+    def set(self, message):
+        self.message = message
+        super().set(render(message))
+
+    def refresh(self):
+        self.set(self.message)
+
+
+def set_fonts(root, size):
+    for name in ("TkDefaultFont", "TkTextFont", "TkHeadingFont", "TkMenuFont"):
+        font.nametofont(name, root=root).configure(family="Microsoft YaHei UI", size=size)
+    font.nametofont("TkFixedFont", root=root).configure(family="Consolas", size=size)
+    height = font.nametofont("TkDefaultFont", root=root).metrics("linespace")
+    ttk.Style(root).configure("Treeview", rowheight=height + 8)
+
+
+def fit_window(win, geometry, minimum=(780, 560)):
+    width, height = map(int, geometry.split("x"))
+    width = min(width, win.winfo_screenwidth() - 36)
+    height = min(height, win.winfo_screenheight() - 90)
+    win.minsize(min(width, minimum[0]), min(height, minimum[1]))
+    win.geometry(f"{width}x{height}")
+
+
+def scroll_body(win):
+    """Use the available window at normal sizes, with overflow for high DPI and large fonts."""
+    outer = ttk.Frame(win)
+    outer.pack(fill="both", expand=True)
+    outer.rowconfigure(0, weight=1)
+    outer.columnconfigure(0, weight=1)
+    canvas = tk.Canvas(outer, highlightthickness=0, width=1, height=1)
+    canvas.grid(row=0, column=0, sticky="nsew")
+    body = ttk.Frame(canvas, padding=14)
+    item = canvas.create_window(0, 0, window=body, anchor="nw")
+    x = ttk.Scrollbar(outer, orient="horizontal", command=canvas.xview)
+    y = ttk.Scrollbar(outer, orient="vertical", command=canvas.yview)
+    canvas.configure(xscrollcommand=x.set, yscrollcommand=y.set)
+
+    pending = False
+
+    def layout():
+        nonlocal pending
+        pending = False
+        w, h = canvas.winfo_width(), canvas.winfo_height()
+        if w <= 1 or h <= 1:
+            return
+        rw, rh = body.winfo_reqwidth(), body.winfo_reqheight()
+        if rw > w:
+            x.grid(row=1, column=0, sticky="ew")
+        else:
+            x.grid_remove()
+        if rh > h:
+            y.grid(row=0, column=1, sticky="ns")
+        else:
+            y.grid_remove()
+        width, height = max(w, rw), max(h, rh)
+        canvas.itemconfigure(item, width=width, height=height)
+        canvas.configure(scrollregion=(0, 0, width, height))
+
+    def wheel(event):
+        if event.widget.winfo_class() not in ("Text", "Treeview", "Listbox"):
+            scroll = canvas.xview_scroll if event.state & 1 else canvas.yview_scroll
+            scroll(-int(event.delta / 120), "units")
+
+    def schedule(_event=None):
+        # Defer scrollbar changes until Tk has mapped the canvas and finished its grid pass.
+        nonlocal pending
+        if not pending:
+            pending = True
+            canvas.after_idle(layout)
+
+    win.bind("<MouseWheel>", wheel, add="+")
+    canvas.bind("<Configure>", schedule)
+    body.bind("<Configure>", schedule)
+    win.bind("<<LayoutChanged>>", schedule, add="+")
+    schedule()
+    return body
+
+
+def title_bar(win, dark):
+    if sys.platform == "win32":
+        import ctypes
+        from ctypes import wintypes
+        try:
+            hwnd = wintypes.HWND(int(win.frame(), 16))
+            mode = wintypes.BOOL(dark)
+            ctypes.windll.dwmapi.DwmSetWindowAttribute(hwnd, 20, ctypes.byref(mode), ctypes.sizeof(mode))
+        except (OSError, AttributeError, ValueError, tk.TclError):
+            pass  # Older Windows versions do not expose this title-bar setting.
+
+
+def paint(widget, dark, surface, field, text, border, selected):
+    if isinstance(widget, (tk.Tk, tk.Toplevel)):
+        widget.configure(background=surface)
+        title_bar(widget, dark)
+    elif isinstance(widget, tk.Canvas):
+        widget.configure(background=surface)
+    elif isinstance(widget, (tk.Listbox, tk.Text)):
+        widget.configure(background=field, foreground=text, highlightbackground=border,
+                         highlightcolor=selected, selectbackground=selected, selectforeground="#ffffff")
+        if isinstance(widget, tk.Text):
+            widget.configure(insertbackground=text)
+            widget.tag_configure("minus", foreground="#ffaaa6" if dark else "#a42227")
+            widget.tag_configure("plus", foreground="#87edb3" if dark else "#116535")
+    for child in widget.winfo_children():
+        paint(child, dark, surface, field, text, border, selected)
+
+
+def settings(owner):
+    win = tk.Toplevel(owner.window)
+    win.transient(owner.window)
+    win.resizable(False, False)
+    controls = ttk.Frame(win, padding=20)
+    controls.pack(fill="both", expand=True)
+    captions = []
+
+    def caption(key):
+        var = Caption(win, tr(key))
+        captions.append(var)
+        return var
+
+    def refresh():
+        win.title(tr("preferences"))
+        for var in captions:
+            var.refresh()
+        win.update_idletasks()
+        if win.winfo_reqwidth() > win.winfo_screenwidth()-40:
+            for row in groups:
+                for i, button in enumerate(row.winfo_children()):
+                    button.grid_configure(row=i//2, column=i%2)
+
+    def select(key, value):
+        owner.change_preference(key, value)
+        refresh()
+
+    groups = []
+    variables = {}
+    for n, (key, values) in enumerate(OPTIONS.items()):
+        ttk.Label(controls, textvariable=caption(key)).grid(row=n, column=0, sticky="w", padx=(0, 16), pady=10)
+        group = ttk.Frame(controls)
+        group.grid(row=n, column=1, sticky="w")
+        groups.append(group)
+        variables[key] = tk.StringVar(win, value=owner.preferences[key])
+        for i, value in enumerate(values):
+            label = ({"textvariable": caption(value)} if key in ("language", "theme") else
+                     {"text": f"{value} pt" if key == "font_size" else value.replace("x", " × ")})
+            ttk.Radiobutton(group, variable=variables[key], value=value, style="Theme.TButton",
+                            command=lambda k=key, v=value: select(k, v), **label).grid(row=0, column=i, sticky="ew")
+    ttk.Label(controls, textvariable=caption("next_launch")).grid(row=4, columnspan=2, sticky="w", pady=6)
+    ttk.Button(controls, textvariable=caption("done"), command=win.destroy).grid(row=5, columnspan=2, sticky="e", pady=(8, 0))
+    win.bind("<Escape>", lambda _: win.destroy())
+    refresh()
+    x = owner.window.winfo_rootx() + (owner.window.winfo_width()-win.winfo_reqwidth())//2
+    y = owner.window.winfo_rooty() + (owner.window.winfo_height()-win.winfo_reqheight())//2
+    win.geometry(f"+{max(0,x)}+{max(0,y)}")
+    win.grab_set()
+    win.wait_window()
+
+
+def _dialog(title, message, *, parent, question=False, default="no"):
+    # Application-owned buttons follow the selected language even on a different Windows locale.
+    win = tk.Toplevel(parent)
+    if parent.winfo_viewable():
+        win.transient(parent)
+    win.title(title)
+    body = ttk.Frame(win, padding=16)
+    body.pack(fill="both", expand=True)
+    bar = ttk.Frame(body)
+    bar.pack(side="bottom", fill="x", pady=(14, 0))
+    result = False
+
+    def accept():
+        nonlocal result
+        result = True
+        win.destroy()
+
+    if question:
+        ttk.Button(bar, text=tr("yes"), command=accept).pack(side="right")
+    safe = ttk.Button(bar, text=tr("no" if question else "ok"), command=win.destroy)
+    safe.pack(side="right", padx=6)
+    text = tk.Text(body, wrap="word", font="TkDefaultFont", relief="flat", padx=8, pady=8,
+                   width=56, height=2, highlightthickness=0)
+    scroll = ttk.Scrollbar(body, command=text.yview)
+    text.configure(yscrollcommand=scroll.set)
+    scroll.pack(side="right", fill="y")
+    text.pack(fill="both", expand=True)
+    text.insert("1.0", message)
+    text.configure(state="disabled")
+    win.update_idletasks()
+    lines = text.count("1.0", "end", "displaylines")
+    maxlines = max(3, (win.winfo_screenheight()-230)//font.nametofont("TkDefaultFont").metrics("linespace"))
+    text.configure(height=min(maxlines, max(3, (lines or (1,))[0]+1)))
+    win.bind("<Escape>", lambda _: win.destroy())
+    win.protocol("WM_DELETE_WINDOW", win.destroy)
+    previous = parent.grab_current()
+    win.grab_set()
+    safe.focus_set()
+    win.wait_window()
+    if previous and previous.winfo_exists():
+        previous.grab_set()
+    return result
+
+
+def askyesno(title, message, **kwargs):
+    return _dialog(title, message, question=True, **kwargs)
+
+
+showerror = showwarning = showinfo = _dialog

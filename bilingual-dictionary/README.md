@@ -35,4 +35,4 @@ The dictionary bundles everyday core vocabulary with EE/IC terminology: detailed
 
 ---
 
-**Contact · 联系方式:** Etherealnymph · [2115487769@qq.com](mailto:2115487769@qq.com)
+**Contact · 联系方式:** Etherealnymph

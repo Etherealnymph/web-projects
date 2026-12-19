@@ -21,7 +21,7 @@ header,footer{position:absolute;left:var(--edge);right:var(--edge);display:flex;
 header{top:4vh}
 .brand,.tools,.saved,.selector,.hero nav button{text-shadow:0 2px 9px #0009}
 .brand{font-size:clamp(14px,1.1vw,19px);letter-spacing:.22em;font-weight:600;color:#fffaee}
-.brand svg{width:2.6em;height:2.6em;color:var(--gold);filter:drop-shadow(0 1px 3px #0006)}
+.brand svg{width:2.6em;height:2.6em;color:var(--gold)}
 .tools,.playtools{display:flex;gap:8px;align-items:center}
 .tools button,.playtools button,#close{background:#10151a61;border:1px solid var(--border);width:43px;padding:0;backdrop-filter:blur(12px)}
 .tools button:hover,.playtools button:hover,#close:hover,.selector button:hover{background:#070b1166}

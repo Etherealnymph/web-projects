@@ -36,4 +36,4 @@ A two-way tool: feed it a Fourier parameter document and watch a pen trace the w
 
 ---
 
-**Contact · 联系方式:** Etherealnymph · [2115487769@qq.com](mailto:2115487769@qq.com)
+**Contact · 联系方式:** Etherealnymph

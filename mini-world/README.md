@@ -51,4 +51,4 @@ Mini World is a no-build Three.js sandbox. Walk through Beijing, Washington, Tok
 
 ---
 
-**Contact · 联系方式:** Etherealnymph · [2115487769@qq.com](mailto:2115487769@qq.com)
+**Contact · 联系方式:** Etherealnymph

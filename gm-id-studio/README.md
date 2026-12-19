@@ -36,4 +36,4 @@ GM/ID Studio 画出 CMOS 设计真正用来定尺寸的几条关系：VGS → gm
 
 ---
 
-**Contact · 联系方式:** Etherealnymph · [2115487769@qq.com](mailto:2115487769@qq.com)
+**Contact · 联系方式:** Etherealnymph

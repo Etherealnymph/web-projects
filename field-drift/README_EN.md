@@ -79,6 +79,6 @@ More single-page labs, games and tools are listed in the [repository README](../
 
 ## Author
 
-**Etherealnymph** — [2115487769@qq.com](mailto:2115487769@qq.com)
+**Etherealnymph**
 
 More projects: [web-projects](https://github.com/Etherealnymph/web-projects) · [portal](https://etherealnymph.github.io/web-projects/index.html#projects)

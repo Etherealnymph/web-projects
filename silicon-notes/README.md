@@ -36,4 +36,4 @@ Silicon Notes is built for chip-design study: read a paper, run an experiment, r
 
 ---
 
-**Contact · 联系方式:** Etherealnymph · [2115487769@qq.com](mailto:2115487769@qq.com)
+**Contact · 联系方式:** Etherealnymph

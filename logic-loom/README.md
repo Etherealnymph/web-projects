@@ -36,4 +36,4 @@ Twenty levels take you from your first wire to the LL-8 CPU, with a free-play be
 
 ---
 
-**Contact · 联系方式:** Etherealnymph · [2115487769@qq.com](mailto:2115487769@qq.com)
+**Contact · 联系方式:** Etherealnymph

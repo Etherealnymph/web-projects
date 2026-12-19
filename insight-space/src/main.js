@@ -90,7 +90,7 @@ function renderShell() {
     <header class="topbar">
       <div class="topbar__inner">
         <a class="brand" href="#/" style="color:inherit">
-          <span class="brand__mark">体</span>
+          <span class="brand__mark" aria-hidden="true"></span>
           <span>
             <span class="brand__text">${esc(tl(CONFIG.site.name.zh, CONFIG.site.name.en))}</span>
             <span class="brand__sub" style="display:block">Insight</span>

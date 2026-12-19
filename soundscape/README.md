@@ -35,4 +35,4 @@ Every sound here is generated live with the Web Audio API. Mix rain, wind, fire,
 
 ---
 
-**Contact · 联系方式:** Etherealnymph · [2115487769@qq.com](mailto:2115487769@qq.com)
+**Contact · 联系方式:** Etherealnymph

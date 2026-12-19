@@ -81,4 +81,4 @@ The **最近收录** filter lists 14 recent additions. The footer shows elapsed 
 - [门户维护 / Portal maintenance](portal/assets/README.md) · [原始说明 / Original notes](docs/README_ORIGINAL.md)
 - [手机预览 / Mobile preview](portal/docs/guanlan-mobile.jpg) · [游戏分区 / Games preview](portal/docs/guanlan-games.jpg)
 
-[Etherealnymph](https://github.com/Etherealnymph) · [2115487769@qq.com](mailto:2115487769@qq.com)
+[Etherealnymph](https://github.com/Etherealnymph)

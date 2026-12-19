@@ -1,6 +1,6 @@
 /* ============ Shared portal behavior: nav, theme, palette, message, search ============ */
 (function(){
-  const RECIPIENT_EMAIL = "2115487769@qq.com";
+  const FORM_ID = "7fd10ed1b226ce28de8b72ec224c1932";
   const {all, entryURL, norm} = window.PortalUI;
   const allCards = Array.from(all.values(), ({card, section, terms}) => ({
     ...card, section:section.id, sectionTitle:section.title, paletteText:terms
@@ -216,7 +216,7 @@
   function openMessage() {
     if (!msgModal) return;
     msgModal.classList.add("open");
-    setTimeout(() => msgForm && msgForm.querySelector("input[name=name]").focus(), 30);
+    setTimeout(() => msgForm?.elements.namedItem("name")?.focus(), 30);
   }
   function closeMessage() { msgModal && msgModal.classList.remove("open"); }
   if (msgFab) msgFab.addEventListener("click", openMessage);
@@ -227,11 +227,11 @@
     msgForm.addEventListener("submit", async e => {
       e.preventDefault();
       const fd = new FormData(msgForm);
-      const name = (fd.get("name") || "").toString().trim();
-      const email = (fd.get("email") || "").toString().trim();
+      const name = fd.get("name").trim();
+      const contact = fd.get("contact").trim();
       const message = (fd.get("message") || "").toString().trim();
-      if (!name || !message || message.length < 5) {
-        formStatus.textContent = "请填写称呼，并写至少 5 个字的留言。";
+      if (message.length < 5) {
+        formStatus.textContent = "请写至少 5 个字的留言。";
         formStatus.className = "form-status error";
         return;
       }
@@ -240,29 +240,28 @@
       formStatus.textContent = "正在发送…";
       formStatus.className = "form-status loading";
       try {
-        const resp = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(RECIPIENT_EMAIL), {
+        const resp = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(FORM_ID), {
           method: "POST",
           headers: { "Content-Type": "application/json", "Accept": "application/json" },
           body: JSON.stringify({
-            _subject: "[观澜·留言] 来自 " + name,
-            name: name,
-            email: email || "(未填写)",
-            message: message,
+            _subject: "[观澜·留言]",
+            ...(name && { name }),
+            ...(contact && { contact }),
+            message,
             _template: "table",
             _captcha: "false",
           }),
         });
         if (!resp.ok) throw new Error("HTTP " + resp.status);
         const json = await resp.json().catch(() => ({}));
-        if (json.success === "false" || json.success === false) throw new Error(json.message || "发送失败");
+        if (String(json.success) !== "true") throw new Error("发送失败");
         msgForm.reset();
         formStatus.textContent = "留言已发送，我会尽快查看。";
         formStatus.className = "form-status success";
-        showToast("留言已发送至邮箱", "success");
+        showToast("留言已发送", "success");
         setTimeout(closeMessage, 1800);
-      } catch (err) {
-        console.error(err);
-        formStatus.textContent = "发送失败：" + (err.message || "网络异常") + "。可换种网络再试，或直接邮件联系。";
+      } catch {
+        formStatus.textContent = "发送失败，请稍后重试。";
         formStatus.className = "form-status error";
         showToast("发送失败，请稍后重试", "error");
       } finally {

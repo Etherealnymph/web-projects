@@ -36,4 +36,4 @@ Circuit Lab packs a schematic editor, a netlist editor and a waveform viewer aro
 
 ---
 
-**Contact · 联系方式:** Etherealnymph · [2115487769@qq.com](mailto:2115487769@qq.com)
+**Contact · 联系方式:** Etherealnymph
