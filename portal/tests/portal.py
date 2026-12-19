@@ -1,5 +1,6 @@
 """Check the local portal with an isolated Chrome profile and a controlled clock."""
 from datetime import datetime, timedelta
+from hashlib import sha256
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
@@ -58,9 +59,26 @@ def check_portal(page):
     directory.route("https://**/*", lambda route: route.abort())
     directory.goto((ROOT / downloads.get_attribute("href")).as_uri())
     links = directory.locator("a[download]")
-    assert links.count() >= 9
+    assert links.count() >= 15
+    assert directory.locator('#android a[download][href$=".apk"]').count() == 4
+    assert directory.locator('#materials a[download][href$=".pdf"]').count() >= 4
+    digests = directory.locator("details dt").evaluate_all(
+        "rows => Object.fromEntries(rows.map(n => [n.textContent, n.nextElementSibling.textContent]))"
+    )
+    packages = set()
     for link in links.all():
-        check_local_link(link.get_attribute("href"), ROOT / "portal")
+        href = link.get_attribute("href")
+        check_local_link(href, ROOT / "portal")
+        file = ROOT / "portal" / unquote(urlsplit(href).path)
+        if file.suffix in {".apk", ".msi"} or file.name.startswith("DshPetHud-"):
+            assert sha256(file.read_bytes()).hexdigest() == digests[file.name], file
+            packages.add(file.name)
+    assert len(packages) == 6 and packages == set(digests)
+    for image in directory.locator(".packages img").all():
+        assert image.evaluate("img => img.naturalWidth > 0")
+    for width in (320, 768, 1440):
+        directory.set_viewport_size({"width": width, "height": 800})
+        assert directory.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
     directory.click("#messageFab")
     assert directory.locator("#messageForm input:required").count() == 0
     requests = []
@@ -77,6 +95,7 @@ def check_portal(page):
     directory.reload()
     directory.set_viewport_size({"width": 375, "height": 760})
     directory.click("#footerMessage")
+    directory.wait_for_selector("#messageName:focus")
     directory.fill("#messageName", "  小林  ")
     directory.fill("#messageContact", " visitor@example.com ")
     directory.fill("#messageBody", "希望收到回复")
