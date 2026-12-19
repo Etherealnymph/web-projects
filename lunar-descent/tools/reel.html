@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>近月点 · 危海救援</title>
+<style>
+@font-face{font-family:Space;src:url('../assets/space-grotesk.woff2') format('woff2');font-weight:300 700}
+*{box-sizing:border-box}
+html,body,canvas,#filter{width:100%;height:100%;margin:0;overflow:hidden}
+body{background:#04080e;color:#fff;font-family:Space,"Microsoft YaHei UI",sans-serif;font-weight:500;font-size:1.24vw;user-select:none;font-variant-numeric:tabular-nums}
+canvas,#filter{position:absolute;inset:0}
+#filter{background:linear-gradient(90deg,#020710f2 0%,#040813ad 18%,transparent 52%),linear-gradient(0deg,#01060ef5 0%,transparent 25% 78%,#02071175),radial-gradient(ellipse at center,transparent 36%,#01061256)}
+header,footer,#data,#text{position:absolute;left:5.1vw;right:5.1vw}
+header,footer,header div,#data,#clock{display:flex;align-items:center}
+header{top:5vh;justify-content:space-between}
+header img{width:3.25vw;margin-left:-.28vw;margin-right:.81vw}
+header div{letter-spacing:.16em;font-weight:700;font-size:1.65vw}
+header small{font-size:.9vw;color:#c5d1df;letter-spacing:.32em;margin-left:.86vw}
+#clock{font-size:1.72vw;letter-spacing:.05em;gap:.7vw;font-weight:600;text-shadow:0 2px 7px #000c}
+#clock span{color:var(--tone);font-size:1.28vw}
+#text{top:34%;letter-spacing:.025em;text-shadow:0 4px 22px #02050dba}
+#phase{font-size:1.04vw;color:var(--tone);letter-spacing:.24em;display:flex;align-items:center;font-weight:600}
+#phase:before{content:'';width:2.7vw;height:.17vw;display:block;margin-right:.84vw;background:var(--tone)}
+h1{font-size:4.07vw;margin:1.02vw 0 .7vw;font-weight:700;letter-spacing:.05em}
+p{margin:0;color:#e0e6f0;font-size:1.58vw;letter-spacing:.028em}
+#data{bottom:16vh;gap:3vw}
+#data div{display:grid;gap:.28vw}
+#data span{font-size:1.05vw;color:#c9d3e2;letter-spacing:.09em}
+#data strong{font-size:2.13vw;font-weight:500}
+#data small{font-size:1.01vw;color:#c9d3e2}
+footer{bottom:5.7vh;gap:1.58vw;letter-spacing:.11em;color:#d5dfea;font-size:.95vw;font-weight:600}
+#line{height:.15vw;background:#c2d2e553;flex:auto;position:relative}
+#elapsed{position:absolute;inset:0 auto 0 0;background:var(--tone)}
+#elapsed:after{content:'';position:absolute;top:50%;right:0;transform:translate(50%,-50%);width:.66vw;height:.66vw;border-radius:50%;background:var(--tone)}
+#event{position:absolute;top:50%;height:1.1vw;transform:translate(-50%,-50%);width:1px;background:#ff9074}
+#event:before{content:'22 s';position:absolute;top:-1.56vw;font-size:.79vw;transform:translateX(-50%);white-space:nowrap;color:#ffb398}
+#pass{color:var(--tone)}#story{position:fixed;inset:0}
+</style>
+</head>
+<body>
+<canvas id="camera"></canvas>
+<div id="filter"></div>
+<div id="story">
+<header><div><img src="../assets/mark.svg" alt="">近月点<small>PERILUNE</small></div><div id="clock"><span>T+</span><b id="sec"></b></div></header>
+<section id="text"><div id="phase"></div><h1 id="title"></h1><p id="explain"></p></section>
+<section id="data">
+<div><span id="aLabel">离地高度</span><strong id="alt"></strong></div>
+<div><span>垂直速度</span><strong id="vert"></strong></div>
+<div><span>水平速度</span><strong id="horiz"></strong></div>
+</section>
+<footer><span id="pass"></span><div id="line"><b id="elapsed"></b><i id="event"></i></div><span>3D 飞行模拟　/　04</span></footer>
+</div>
+<script src="../assets/three.min.js"></script>
+<script src="../assets/earth.js"></script>
+<script src="../src/terrain.js"></script>
+<script src="../src/flight.js"></script>
+<script src="../src/tape.js"></script>
+<script src="../src/lander.js"></script>
+<script src="../src/surface.js"></script>
+<script src="../src/world.js"></script>
+<script>
+'use strict';
+const F=Flight,site=F.sites[3],field=LunaTerrain.create(site),tape=new FlightTape(site,field);
+tape.seek(tape.last.tick);
+const search=tape.rescuePlans();let choice;
+do choice=search.next();while(!choice.done);
+const plan=choice.value;
+if(!plan)throw Error('Rescue unavailable');
+tape.applyRescue(plan);
+const cmp=tape.comparison;
+const world=new World(document.getElementById('camera'));
+world.setTerrain(field,site);
+const $=id=>document.getElementById(id);
+const shot=(phase,title,explain)=>{
+  $('phase').textContent=phase;
+  $('title').textContent=title;
+  $('explain').textContent=explain;
+};
+const show=(id,num,unit)=>$(id).innerHTML=num+' <small>'+unit+'</small>';
+const smooth=LunaTerrain.smooth;
+const final=cmp.frames.at(-1),safe=tape.last;
+const delta=(cmp.end-cmp.decision)/120;
+function renderAt(t){
+  const retry=t>=18.5;
+  const old=!retry;
+  const ref=old?cmp.frames:tape.frames;
+  const last=ref.at(-1);
+  let sim;
+  if(t<5)sim=t*1.4;
+  else if(t<8)sim=7+4*(t-5);
+  else if(t<16)sim=Math.min(final.t,t+11);
+  else if(old)sim=final.t-(final.t-18.583333)*smooth(16,18.5,t);
+  else sim=Math.min(safe.t,18.583333+t-18.5);
+  const s=ref[Math.round(sim*120)];
+  let tone='#ffc271';
+  world.pitch=.01;world.zoom=1;world.yaw=.02;
+  if(t<5){
+    world.zoom=.77+.25*smooth(0,6,t);
+    world.yaw=.014-.066*smooth(0,5,t);
+    world.pitch=.006-.025*smooth(0,5,t);
+    shot('LUNAR DESCENT　 /　04','危海救援','第 22 秒，主发动机将停推两秒。');
+  }else if(t<8){
+    world.yaw=-.56+.4*smooth(4.5,8.5,t);world.pitch=.66-.63*smooth(4,8.25,t);world.zoom=1.39-.24*smooth(5,8,t);
+    shot('01　 /　常规制导','接近着陆区','自动驾驶正在消除横向速度。');
+  }else if(t<16){
+    world.yaw=-.17+.6*smooth(7.5,15,t);world.pitch=.03;world.zoom=1.11;
+    if(s.end){
+      tone='#ff997c';
+      shot('01　 /　常规制导','硬着陆','水平速度超过 1.35 m/s 的着陆上限。');
+    }else if(s.t>=22&&s.t<24){
+      tone='#ff997c';
+      shot('01　 /　故障发生','主机停推','侧推器同时卡滞，航迹开始偏移。');
+    }else if(s.t>=24){
+      tone='#ff997c';
+      shot('01　 /　推力恢复','来不及了','剩余高度不足以修正横漂。');
+    }else shot('01　 /　常规制导','距故障 '+(22-s.t).toFixed(1)+' 秒','继续按原计划下降。');
+  }else if(t<18.5){
+    world.zoom=1.11;world.yaw=.43-.6*smooth(16,18.5,t);world.pitch=.03;
+    shot('02　 /　倒查飞行记录','试算 '+plan.count+' 条航迹','保留两项故障，寻找可行的接管时刻。');
+  }else{
+    tone='#7cead9';
+    world.yaw=-.17+.38*smooth(18.4,26,t)+.84*smooth(26,36,t);
+    world.pitch=.03-.29*smooth(26.6,35,t);world.zoom=1.11-.27*smooth(27,36,t);
+    if(s.t<=22)shot('03　 /　执行救援','提前 '+delta.toFixed(2)+' 秒接管','在停推前抬升，争取减速时间。');
+    else if(s.t<25.1)shot('03　 /　故障重现','相同的故障','橙色虚影显示原来的飞行轨迹。');
+    else if(s.t<28.5)shot('03　 /　避险制导','越过原触地时刻','利用刚才争取的高度，消除横漂。');
+    else if(!s.end)shot('03　 /　末段接近','对准目标','减速，回正机身。');
+    else shot('04　 /　软着陆','救援成功','落点偏差 '+(s.end.error*100).toFixed(1)+' 厘米，剩余推进剂 '+s.fuel.toFixed(1)+' kg。');
+  }
+  document.body.style.setProperty('--tone',tone);
+  const impactTime=old?final.t-11:safe.t-18.583333+18.5;
+  $('pass').textContent=retry?'救援航迹':t>=16?'时间回溯':'原始航迹';
+  $('aLabel').textContent=s.end?'落点偏差':'离地高度';
+  show('alt',s.end?s.end.error.toFixed(3):Math.max(0,F.altitude(s,field)).toFixed(1),'m');
+  show('vert',s.vy.toFixed(2),'m/s');show('horiz',F.horizontal(s).toFixed(2),'m/s');
+  $('sec').textContent=s.t.toFixed(2).padStart(5,'0')+' s';
+  $('event').style.left=100*22/safe.t+'%';
+  $('elapsed').style.width=100*s.t/safe.t+'%';
+  world.camera.setViewOffset(innerWidth,innerHeight,-.151*innerWidth,0,innerWidth,innerHeight);
+  world.draw(s,t,Math.max(0,t-impactTime),retry?cmp:null);
+  return [s.t,s.end?0:s.power,s.fault,s.outage];
+}
+window.renderAt=renderAt;
+window.addEventListener('resize',()=>world.resize());
+renderAt(0);
+if(!new URLSearchParams(location.search).has('capture')){
+  let start;
+  function play(now){
+    if(start==null)start=now;
+    renderAt(Math.min(36,(now-start)*.001));
+    if(now-start<36000)requestAnimationFrame(play);
+  }
+  requestAnimationFrame(play);
+  document.addEventListener('click',()=>{if(performance.now()-start>=36000){start=null;requestAnimationFrame(play);}});
+}
+</script>
+</body>
+</html>

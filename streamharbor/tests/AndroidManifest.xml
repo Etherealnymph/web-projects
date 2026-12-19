@@ -1,0 +1,5 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="app.streamharbor.tests">
+    <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="35" />
+    <instrumentation android:name="harbor.DeviceTest" android:targetPackage="app.streamharbor.client" />
+    <application android:label="StreamHarbor tests" android:allowBackup="false" />
+</manifest>

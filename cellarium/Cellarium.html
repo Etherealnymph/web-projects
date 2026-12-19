@@ -1,0 +1,2383 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10121b">
+  <title>Cellarium · 生命游戏</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4NCiAgPGRlZnM+DQogICAgPGxpbmVhckdyYWRpZW50IGlkPSJza3kiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4MT0iNiIgeTE9IjEyIiB4Mj0iOTQiIHkyPSI4OCI+DQogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjMDA5QUU0Ii8+PHN0b3Agb2Zmc2V0PSIuNSIgc3RvcC1jb2xvcj0iIzZDNzhEMiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzlGNTBBMyIvPg0KICAgIDwvbGluZWFyR3JhZGllbnQ+DQogIDwvZGVmcz4NCiAgPHBhdGggZmlsbD0idXJsKCNza3kpIiBkPSJNIDEyIDEyIEMgMzEgMTIgNDMgMjYgNDMgNDQgQyA0MyA0NyA0MSA0OSAzOCA0OSBDIDE2IDQ5IDYgMzYgNiAxOCBDIDYgMTQgOCAxMiAxMiAxMiBaIE0gMzcgNTQgQyA0MSA1NCA0MyA1NiA0MyA2MCBDIDQzIDc3IDMyIDg4IDE2IDg4IEMgMTIgODggMTAgODYgMTAgODIgQyAxMCA2NSAxOSA1NCAzNyA1NCBaIE0gNTAgMzkgQyA1NiAzOSA1NiA3MiA1MCA3MiBDIDQ0IDcyIDQ0IDM5IDUwIDM5IFogTSA1MCAyNiBDIDU2IDI2IDU2IDM1IDUwIDM1IEMgNDQgMzUgNDQgMjYgNTAgMjYgWg0KICBNIDg4IDEyIEMgNjkgMTIgNTcgMjYgNTcgNDQgQyA1NyA0NyA1OSA0OSA2MiA0OSBDIDg0IDQ5IDk0IDM2IDk0IDE4IEMgOTQgMTQgOTIgMTIgODggMTIgWiBNIDYzIDU0IEMgNTkgNTQgNTcgNTYgNTcgNjAgQyA1NyA3NyA2OCA4OCA4NCA4OCBDIDg4IDg4IDkwIDg2IDkwIDgyIEMgOTAgNjUgODEgNTQgNjMgNTQgWiIvPg0KPC9zdmc+">
+  <style>
+* { box-sizing: border-box }
+:root {
+  color-scheme: dark;
+  --bg: #090b13;
+  --panel: #11141e;
+  --bar: #11141d;
+  --elevated: #191d2a;
+  --border: #262a39;
+  --line: #313649;
+  --muted: #969eb5;
+  --faint: #79839e;
+  --text: #eff1f9;
+  --sub: #c6ccdd;
+  --accent: #a99bff;
+  --primary: #9786ff;
+  --primary-text: #130f30;
+  --mint: #55d9c7;
+  --mint-tint: #173a3b;
+  --selected: #2c2850;
+  --hover: #222738;
+  --tile: #171b28;
+  --float: #151926f2;
+  --danger: #ff8c9e;
+  --shade: #040611a3;
+  --shadow: 0 4px 18px #0002;
+  --side: clamp(328px, 24.2vw, 394px);
+  --gap: clamp(20px, 1.68vw, 30px);
+  --edge: clamp(20px, 1.8vw, 34px);
+  --font: "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+  --mono: "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+  font: 15px/1.5 var(--font);
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #eef1f8;
+  --panel: #fff;
+  --bar: #fdfdff;
+  --elevated: #f8f9fd;
+  --border: #dfe3f0;
+  --line: #d0d6e7;
+  --muted: #555e78;
+  --faint: #69728a;
+  --text: #171c32;
+  --sub: #404761;
+  --accent: #6145da;
+  --primary: #7155e0;
+  --primary-text: #fff;
+  --mint: #00766b;
+  --mint-tint: #d0f6ef;
+  --selected: #ece8ff;
+  --hover: #ebeff8;
+  --tile: #f6f7fc;
+  --float: #ffffffed;
+  --danger: #b92449;
+  --shade: #24274255;
+  --shadow: 0 4px 18px #2f467d0d;
+}
+body, h1, h2, h3, p { margin: 0 }
+body { display: grid; place-items: center; height: 100vh; height: 100dvh; overflow: hidden }
+#app {
+  width: 100%; height: 100%; position: relative;
+  display: grid; grid-template: 68px minmax(0, 1fr) / minmax(0, 1fr) var(--side);
+  overflow: hidden; overflow: clip; background: var(--panel);
+}
+[hidden] { display: none !important }
+button, input, select, textarea { font: inherit; color: inherit }
+button {
+  background: transparent; border: 1px solid transparent; cursor: pointer; border-radius: 8px;
+  padding: 0 12px; min-height: 38px; display: inline-flex; align-items: center; justify-content: center;
+  white-space: nowrap; gap: 8px; font-weight: 500; font-size: .95rem; color: var(--sub); touch-action: manipulation;
+  transition: background-color .16s, color .16s, border-color .16s, transform .12s;
+  -webkit-tap-highlight-color: transparent;
+}
+button:disabled { opacity: .34; cursor: default }
+@media (hover:hover) {
+  button:enabled:hover { background-color: var(--hover); color: var(--text) }
+  .primary:enabled:hover { background-color: var(--primary); color: var(--primary-text); filter: brightness(1.1) }
+  button.link:hover { color: var(--accent); background: var(--selected) }
+  #clear:hover, .danger:hover { color: var(--danger) }
+}
+button:enabled:active { transform: scale(.97) }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+button.square { min-height: 0; height: 38px; width: 38px; padding: 0; flex-shrink: 0 }
+button.bordered { border-color: var(--line); background-color: var(--elevated) }
+button.link { color: var(--accent); font-size: .9rem; min-height: 30px; padding: 0 5px; margin-right: -5px; gap: 3px }
+button.link.subtle { color: var(--muted) }
+button.primary { background-color: var(--primary); color: var(--primary-text); font-weight: 650; padding: 0 20px }
+.icon { width: 20px; height: 20px; flex-shrink: 0; pointer-events: none }
+.i-play, .i-pause, .i-prev, .i-next { fill: currentColor }
+.i-dice { transform: rotate(-13deg) }
+.i-play, .i-pause { stroke-width: 1.4 }
+.i-palette { stroke-width: 2 }
+.link .icon { width: 16px; height: 16px }
+.divider { display: inline-block; background: var(--line); width: 1px; height: 21px; flex: none }
+.top, nav, .brand, .upper, .lower, .view-actions, .controls, .transport, .field-actions,
+.section-heading, h2, .zoom, .stat, .status, .speed, .hint, #stamp-info,
+.dialog-head, .actions, .between, .row, .number-row, .tabs { display: flex; align-items: center }
+.top {
+  grid-column: 1/-1; justify-content: space-between; border-bottom: 1px solid var(--border);
+  padding: 0 var(--edge); background: var(--bar);
+}
+.brand { gap: 10px; user-select: none }
+.brand img { width: 39px; height: 39px }
+h1 { font: 700 1.54rem/1.2 "Segoe UI", system-ui, sans-serif; letter-spacing: -.75px }
+.brand span { padding-left: 17px; margin-left: 8px; border-left: 1px solid var(--line); color: var(--muted); letter-spacing: .08em; line-height: 20px }
+nav { gap: 7px }
+nav .divider { margin: 0 8px 0 11px }
+nav .icon:not(.i-help,.i-settings) { width: 18px; height: 18px }
+main { min-width: 0; min-height: 0; display: flex; flex-direction: column }
+#stage {
+  flex: 1; min-height: 0; background: var(--bg); position: relative; isolation: isolate;
+  overflow: hidden; user-select: none;
+}
+#world { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; outline-offset: -3px }
+#world[data-cursor="hand"] { cursor: grab }
+#world[data-cursor="grab"] { cursor: grabbing }
+#world[data-cursor="eraser"] { cursor: cell }
+#world[data-cursor="stamp"] { cursor: copy }
+.floating {
+  border: 1px solid var(--line); border-radius: 11px; background: var(--float);
+  box-shadow: var(--shadow); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+}
+.upper, .lower {
+  position: absolute; left: var(--edge); right: var(--edge); justify-content: space-between;
+  pointer-events: none; gap: 8px;
+}
+.upper { top: var(--edge) }
+.lower { bottom: calc(var(--edge) * .85) }
+.upper > *, .lower > :not(.hint) { pointer-events: auto }
+#stats { height: 42px; padding: 0 14px; gap: 18px; font-size: .89rem; color: var(--muted); border-radius: 10px }
+.status, .stat { gap: 8px }
+.status { color: var(--sub) }
+.status b { width: 7px; height: 7px; background: #f5bb73; border-radius: 50% }
+.running .status b { background: var(--mint); box-shadow: 0 0 8px #3edcb889 }
+.stat strong { font: 600 1.06rem var(--mono); color: var(--text); letter-spacing: -.03em }
+#stats .divider { height: 16px }
+#stats .icon { width: 19px; color: var(--mint); margin-left: -7px }
+.view-actions { gap: 10px }
+.view-actions .square { width: 42px; height: 42px; border-radius: 10px }
+#grid[aria-pressed="true"] { color: var(--accent) }
+#tools {
+  position: absolute; left: var(--edge); top: 50%; transform: translateY(-50%); padding: 6px;
+  display: flex; flex-direction: column; gap: 5px; align-items: center; border-radius: 13px;
+}
+#tools .divider { height: 1px; width: 29px; margin: 3px 0 }
+#tools .square { width: 38px; height: 38px }
+#tools button[aria-pressed="true"], .tabs button[aria-pressed="true"] { color: var(--accent); background: var(--selected) }
+#stamp-info {
+  position: absolute; right: var(--edge); top: calc(var(--edge) + 56px); padding: 3px 4px 3px 12px;
+  gap: 3px; font-size: .85rem;
+}
+#stamp-title { margin-right: 6px; color: var(--accent) }
+#stamp-info button { width: 31px; height: 31px }
+#stamp-info .icon { width: 17px }
+.hint { font-size: .85rem; color: var(--muted); gap: 8px; text-shadow: 0 0 4px var(--bg), 0 0 8px var(--bg) }
+.hint .icon { width: 16px; height: 16px }
+.zoom { padding: 2px; border-radius: 10px }
+.zoom .square { width: 34px; height: 34px }
+.zoom .icon { width: 17px; height: 17px }
+.zoom .divider { margin: 0 4px; height: 16px }
+#zoom { width: 56px; min-height: 34px; padding: 0; font: 600 .92rem var(--mono) }
+.controls {
+  border-top: 1px solid var(--border); background: var(--bar);
+  min-height: 82px; justify-content: center; padding: 14px 18px; gap: clamp(12px, 1.5vw, 32px);
+}
+.controls .divider { height: 26px }
+.transport, .field-actions { gap: clamp(3px, .38vw, 8px) }
+.transport button { width: 39px; height: 39px }
+.transport .icon { width: 21px; height: 21px }
+.i-prev, .i-next { stroke-width: 1.7 }
+#play { height: 44px; min-width: 110px; font-size: 1.03rem; border-radius: 10px; gap: 9px }
+#play .icon { width: 19px; height: 19px }
+.speed { gap: 13px; font-size: .92rem; color: var(--muted); white-space: nowrap }
+output { min-width: 59px; font-size: .92rem; color: var(--sub); font-variant-numeric: tabular-nums }
+input[type="range"] {
+  appearance: none; -webkit-appearance: none; margin: 0; width: clamp(98px, 10vw, 178px);
+  height: 24px; background: transparent; cursor: pointer; accent-color: var(--primary);
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  background: linear-gradient(to right,var(--primary) var(--fill,25%),var(--line) var(--fill,25%));
+  height: 5px; border-radius: 10px;
+}
+input[type="range"]::-moz-range-track { background: var(--line); height: 5px; border-radius: 10px }
+input[type="range"]::-moz-range-progress { background: var(--primary); height: 5px; border-radius: 10px }
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none; margin-top: -4.5px; width: 14px; height: 14px; border-radius: 50%;
+  background: var(--accent); box-shadow: 0 0 0 3px var(--bar);
+}
+.field-actions button { padding: 0 10px }
+.field-actions .icon { width: 18px; height: 18px }
+aside { border-left: 1px solid var(--border); display: flex; flex-direction: column; overflow-y: auto; background: var(--panel) }
+#side-inner { display: flex; flex-direction: column; flex: 1; overflow-y: auto; min-height: 0 }
+#side-inner, #content { scrollbar-width: thin; scrollbar-color: var(--line) transparent; overscroll-behavior: contain }
+aside section { padding: var(--gap); flex: none }
+aside section + section { border-top: 1px solid var(--border) }
+h2 { font-size: 1.06rem; font-weight: 650; gap: 9px; line-height: 1.4 }
+h2 .icon { color: var(--accent); width: 19px; height: 19px; stroke-width: 1.9 }
+.section-heading { justify-content: space-between; margin-bottom: 15px; min-height: 28px }
+#rules {
+  width: 100%; justify-content: space-between; min-height: 45px; border-radius: 9px;
+  border: 1px solid var(--line); background: var(--elevated); padding: 0 12px; color: var(--text); margin-bottom: 17px;
+}
+#rules:hover { border-color: var(--faint) }
+#rules .icon { color: var(--muted); width: 16px }
+#rule-name, #rule-code { text-overflow: ellipsis; overflow: hidden; white-space: nowrap }
+#rule-name { flex: 1 1 auto; min-width: 3em; text-align: left }
+#rule-code { max-width: 58% }
+code, kbd { font: .93rem var(--mono); color: var(--accent) }
+.numbers { display: grid; gap: 9px }
+.number-row { justify-content: space-between; gap: 4px }
+.number-row span { color: var(--muted); width: 2.5em; flex-shrink: 0; font-size: .87rem }
+.number-row button {
+  padding: 0; flex: 1; min-width: 0; min-height: 0; height: 27px; font: 500 .91rem var(--mono);
+  background: var(--elevated); color: var(--muted); border-radius: 6px;
+}
+.number-row button[aria-pressed="true"] { color: var(--accent); background: var(--selected); font-weight: 700; border-color: color-mix(in srgb, var(--accent) 35%, transparent) }
+.number-row.survive button[aria-pressed="true"] { color: var(--mint); background: var(--mint-tint); border-color: color-mix(in srgb, var(--mint) 35%, transparent) }
+.number-row button:enabled:hover { border-color: var(--muted) }
+.gallery-section { flex: 1 0 auto; display: flex; flex-direction: column }
+#favorites, .library { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 11px }
+#favorites { flex: 1; grid-template-rows: repeat(3,minmax(94px,1fr)) }
+.card {
+  position: relative; display: flex; flex-direction: column; gap: 5px; border: 1px solid var(--border);
+  padding: 10px 6px 9px; border-radius: 10px; background-color: var(--tile);
+  font-weight: 500; font-size: .92rem; color: var(--sub); overflow: hidden;
+}
+.card:hover { border-color: var(--faint) }
+.card[aria-pressed="true"] {
+  background: color-mix(in srgb,var(--primary) 10%,var(--tile)); color: var(--text);
+  border-color: var(--primary); box-shadow: inset 0 0 0 .5px var(--primary);
+}
+.card .i-check {
+  position: absolute; top: 7px; right: 7px; background: var(--primary); color: var(--primary-text);
+  width: 15px; height: 15px; border-radius: 50%; padding: 1px; stroke-width: 2.8;
+}
+.card:not([aria-pressed="true"]) .i-check { display: none }
+.card canvas { width: 100%; height: 0; flex: 1 1 auto; min-height: 40px; max-height: 100px }
+.card b { font-weight: 500 }
+.colors-section { padding-bottom: calc(var(--gap) + 4px) }
+#palette-name { color: var(--muted); font-size: .88rem }
+#palettes { display: flex; align-items: center; justify-content: space-between; padding: 2px 3px }
+#palettes button { width: 32px; height: 32px; min-height: 0; border-radius: 50%; border: none; padding: 0 }
+#palettes button[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--panel), 0 0 0 5px var(--accent) }
+#palettes button:hover { transform: translateY(-2px) }
+#palettes .icon { color: #fff; filter: drop-shadow(0 1px 2px #0005); stroke-width: 2.5 }
+#palettes button[aria-pressed="false"] .icon { display: none }
+.mobile-bar, .mobile-close, #shade { display: none }
+#app.focus { grid-template: minmax(0,1fr) / 1fr }
+#app.focus .top, #app.focus aside, #app.focus .mobile-bar { display: none }
+#toast {
+  background: var(--elevated); position: absolute; bottom: 100px; left: 50%; transform: translateX(-50%);
+  padding: 11px 18px; font-size: .92rem; color: var(--text); border-radius: 10px; border: 1px solid var(--line);
+  pointer-events: none; max-width: 90%; width: max-content; box-shadow: var(--shadow); z-index: 8;
+}
+
+/* Dialogs are native modal surfaces, including keyboard focus handling. */
+dialog {
+  width: min(476px,calc(100% - 28px)); max-width: none; color: var(--text); background: var(--panel);
+  max-height: min(88vh, 900px); max-height: min(90dvh, 900px); border: 1px solid var(--line);
+  box-shadow: 0 20px 90px #0005; border-radius: 18px; padding: 0; overflow: hidden;
+}
+dialog[open] { display: flex; flex-direction: column }
+dialog.wide { width: min(760px,calc(100% - 28px)) }
+dialog::backdrop, #shade { background: var(--shade); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px) }
+.dialog-head { padding: 16px 18px 16px 24px; justify-content: space-between; border-bottom: 1px solid var(--border) }
+.dialog-head h2 { font-size: 1.19rem }
+#content { padding: 21px 24px 24px; overflow-y: auto; min-height: 0 }
+.stack { display: grid; gap: 17px }
+.stack > * { min-width: 0 }
+.actions { gap: 9px; justify-content: flex-end; flex-wrap: wrap; margin-top: 4px }
+.between { justify-content: space-between; gap: 10px }
+.row { gap: 8px }
+h3 { font-size: .97rem; font-weight: 600 }
+p, small, .small { font-size: .9rem; line-height: 1.7; color: var(--muted); white-space: normal }
+small { font-size: .83rem }
+#content label:not(.between) { display: grid; gap: 8px; font-size: .92rem; color: var(--sub) }
+input:not([type="range"],[type="checkbox"]), textarea, select {
+  padding: 10px 12px; background: var(--elevated); border-radius: 8px; color: var(--text);
+  border: 1px solid var(--line); font-size: .94rem; min-width: 0;
+}
+select { padding-right: 20px; cursor: pointer }
+textarea, #input-code { font-family: var(--mono); font-size: 1rem }
+textarea { width: 100%; min-height: 134px; resize: vertical; overflow-wrap: anywhere }
+.danger, .error { color: var(--danger) }
+.error:empty { display: none }
+#content .number-row { gap: 6px }
+#content .number-row button { height: 34px }
+#content .number-row span { width: 3.6em }
+.section-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px }
+.rule-list { display: grid; gap: 5px }
+.rule-option, .scene { display: flex; align-items: center; gap: 8px }
+.rule-option > button:first-child, .scene > button:first-child {
+  flex: 1; flex-direction: column; align-items: stretch; border-radius: 10px;
+  padding: 10px 12px; gap: 4px; text-align: left; min-width: 0;
+}
+.rule-option button[aria-pressed="true"] { border-color: var(--primary); background: var(--selected) }
+.rule-option b, .scene b { font-weight: 600; white-space: normal; overflow-wrap: anywhere }
+.rule-option code { overflow-wrap: anywhere; white-space: normal }
+.rule-option .square, .scene .square { width: 30px }
+.rule-option .square .icon, .scene .square .icon { width: 16px }
+.tabs { flex-wrap: wrap; gap: 5px }
+.tabs button { flex: 1; border-color: var(--border); padding: 0 10px; font-size: .9rem }
+.tabs button[aria-pressed="true"] { border-color: var(--accent) }
+.tabs .icon { width: 17px; height: 17px }
+.library { grid-template-columns: repeat(3, minmax(0,1fr)); margin-top: 15px }
+.library .card { min-height: 162px; padding: 13px; gap: 8px; justify-content: flex-start; white-space: normal }
+.library .card canvas { flex: none; height: 64px }
+.library .card small { font-size: .8rem; line-height: 1.5 }
+.library .card span { font-size: .8rem; color: var(--accent) }
+.setting-row { font-size: .94rem; min-height: 32px }
+.setting-row input[type=checkbox] {
+  appearance: none; width: 39px; height: 23px; background: var(--line); border-radius: 14px;
+  margin: 0; position: relative; cursor: pointer; transition: background .15s;
+}
+.setting-row input[type=checkbox]::after {
+  position: absolute; top: 3px; left: 3px; content: ""; width: 17px; height: 17px;
+  background: #fff; border-radius: 50%; transition: transform .15s;
+}
+.setting-row input[type=checkbox]:checked { background: var(--primary) }
+.setting-row input[type=checkbox]:checked::after { transform: translateX(16px) }
+.split { border-top: 1px solid var(--border); padding-top: 16px }
+#content .history { width: 100% }
+#curve { width: 100%; height: 156px; border-radius: 10px; background: var(--bg); cursor: crosshair; touch-action: none }
+.metrics { display: grid; grid-template-columns: repeat(4,1fr); text-align: center; gap: 6px }
+.metrics strong { font: 600 1.2rem var(--mono); display: block; margin-top: 4px }
+kbd { background: var(--elevated); color: var(--sub); border: 1px solid var(--line); border-radius: 5px; padding: 2px 6px; font-size: .86rem }
+.shortcuts { display: grid; grid-template-columns: auto 1fr; gap: 9px 12px; align-items: center; font-size: .9rem; color: var(--sub) }
+.empty { text-align: center; padding: 20px 0 }
+.empty .icon { width: 38px; height: 38px; margin-bottom: 6px; color: var(--faint) }
+.scene { padding: 5px; background: var(--tile); border-radius: 10px }
+.scene-preview { width: 66px; height: 48px; flex-shrink: 0 }
+.scene > button:first-child { flex-direction: row; justify-content: flex-start; align-items: center; gap: 12px }
+.scene small { display: block }
+.scene .icon { flex-shrink: 0 }
+@media (max-height:820px) {
+  #app { grid-template-rows: 61px minmax(0,1fr) }
+  .controls { min-height: 72px; padding-block: 12px }
+  aside section { padding-block: 18px }
+  .colors-section { padding-bottom: 21px }
+  .section-heading { margin-bottom: 11px }
+  #rules { margin-bottom: 14px; min-height: 42px }
+  #favorites { gap: 9px; grid-template-rows: repeat(3,minmax(83px,1fr)) }
+  #palettes button { width: 29px; height: 29px }
+  .card { padding-block: 8px; gap: 3px }
+}
+@media (max-height:725px) and (min-width:961px) {
+  aside section { padding-block: 12px }
+  .section-heading { margin-bottom: 8px }
+  #favorites { gap: 8px; grid-template-rows: repeat(3,minmax(74px,1fr)) }
+  .card { padding-block: 5px; gap: 2px }
+  #rules { min-height: 36px; margin-bottom: 10px }
+  .numbers { gap: 6px }
+  #app { grid-template-rows: 55px minmax(0,1fr) }
+  .controls { min-height: 62px; padding-block: 9px }
+}
+@media (max-width:1180px) {
+  :root { --side: 313px; --gap: 18px; --edge: 18px }
+  .controls { gap: 12px; padding-inline: 12px }
+  #play { min-width: 92px; padding: 0 14px }
+  .transport, .field-actions { gap: 1px }
+  .speed { gap: 9px }
+  .field-actions button { padding: 0 6px }
+  input[type="range"] { width: 96px }
+  .number-row { gap: 3px }
+}
+@media (min-width:961px) and (max-width:1050px), (max-width:750px) {
+  .field-actions span { display: none }
+  .field-actions button { padding: 0; width: 37px }
+}
+@media (max-width:960px) {
+  #app { grid-template-columns: minmax(0,1fr) }
+  aside {
+    position: absolute; z-index: 5; right: 0; left: 0; bottom: 0; max-height: 96%; margin: 0 auto; width: min(460px,100%);
+    transform: translateY(100%); visibility: hidden; transition: transform .16s, visibility .16s;
+    border: 1px solid var(--line); border-bottom: 0; border-radius: 18px 18px 0 0;
+    box-shadow: 0 -10px 48px #0002; padding-bottom: env(safe-area-inset-bottom);
+  }
+  aside.open { transform: none; visibility: visible }
+  #shade { display: block; position: absolute; inset: 0; z-index: 4; background: #05071066; backdrop-filter: none; -webkit-backdrop-filter: none }
+  .mobile-close { display: flex; position: absolute; right: 8px; top: 14px; z-index: 1 }
+  #side-inner { flex: 0 1 auto }
+  #side-inner .section-heading { margin-right: 38px; margin-bottom: 14px }
+  #side-inner section { padding-block: 18px 24px; border-top: none }
+  #side-inner .gallery-section, aside[data-sheet="color"] .rule-section, aside[data-sheet="rule"] .colors-section { display: none }
+  #side-inner .number-row button { height: 32px }
+  .mobile-bar { padding: 3px 6px calc(4px + env(safe-area-inset-bottom)); display: flex; background: var(--panel); border-top: 1px solid var(--border) }
+  .mobile-bar button { flex: 1; gap: 7px; font-size: .88rem; padding-inline: 3px }
+  .mobile-bar .icon { width: 17px; height: 17px; color: var(--accent) }
+  #toast { bottom: 138px }
+  .controls { min-height: 70px; padding-block: 12px }
+  .brand span { display: none }
+}
+@media (max-width:680px) {
+  :root { --edge: 12px }
+  #app { grid-template-rows: 56px minmax(0,1fr) }
+  .brand { gap: 5px }
+  .brand img { width: 31px; height: 31px }
+  h1 { font-size: 1.31rem }
+  nav { gap: 1px }
+  nav .divider, nav span { display: none }
+  nav button, nav button.square { border: none; padding: 0; min-height: 0; width: 36px; height: 36px }
+  nav .bordered { background: transparent; color: var(--accent) }
+  .upper { gap: 4px }
+  #stats { font-size: .8rem; gap: 10px; height: 36px; padding: 0 9px; min-height: 0 }
+  #stats .icon, .hint { display: none }
+  .stat strong { font-size: .91rem }
+  .stat, .status { gap: 5px }
+  .status b { width: 6px; height: 6px }
+  .view-actions { gap: 6px }
+  .view-actions .square { width: 36px; height: 36px }
+  .icon { width: 18px; height: 18px }
+  #tools { top: auto; bottom: var(--edge); transform: none; padding: 3px; flex-direction: row; gap: 1px; border-radius: 9px }
+  #tools .square { width: 34px; height: 34px }
+  #tools .divider { width: 1px; height: 20px; margin: 0 2px }
+  .lower { bottom: var(--edge); left: auto }
+  .zoom { padding: 3px 1px }
+  #zoom { width: 40px; font-size: .8rem }
+  .zoom .square { width: 31px }
+  .zoom .divider { display: none }
+  .controls { flex-wrap: wrap; min-height: 0; padding: 11px 12px 6px; gap: 8px 15px; justify-content: space-between }
+  #play { min-width: 88px; height: 39px; font-size: .96rem }
+  .speed { order: 5; width: 100%; gap: 16px; padding: 0 5px; justify-content: space-between; font-size: .86rem }
+  .speed input { flex: 1; min-width: 50px }
+  .speed output { text-align: right; font-size: .86rem }
+  .controls .divider { display: none }
+  .transport { flex: 1; justify-content: space-evenly; gap: 0 }
+  .transport button { width: 36px; height: 38px }
+  .controls .icon { width: 19px; height: 19px }
+  .library { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px }
+  .library .card { padding: 9px; min-height: 145px }
+  .library .card canvas { height: 48px }
+  #content { padding: 15px }
+  .dialog-head { padding: 10px 10px 10px 15px }
+  #content .number-row { gap: 3px }
+  #content .number-row button { height: 29px }
+  #content .number-row span { width: 2.4em }
+  .tabs button { padding-inline: 7px; font-size: .83rem }
+  #stamp-info { top: 55px }
+  #toast { bottom: 190px }
+}
+@media (max-width:395px) {
+  #tools .square { width: 30px }
+  .zoom .square { width: 28px }
+  .controls { column-gap: 4px }
+  #stats { gap: 7px }
+  #stats .divider { display: none }
+  .mobile-bar button { font-size: .8rem; gap: 4px }
+}
+@media (max-width:355px) {
+  :root { --edge: 8px }
+  .zoom #zoom, .status span { display: none }
+  h1 { font-size: 1.18rem }
+  nav button, nav button.square { width: 32px }
+  .brand img { width: 27px }
+  #play { min-width: 70px; padding-inline: 8px }
+}
+@media (max-height:550px) {
+  #app { grid-template-rows: 44px minmax(0,1fr) }
+  :root { --edge: 9px }
+  .brand img { width: 32px; height: 32px }
+  .controls { min-height: 0; padding-block: 5px }
+  #play { height: 36px; min-height: 36px }
+  .mobile-bar { padding-block: 0 }
+  .mobile-bar button { min-height: 32px }
+  #tools { top: auto; bottom: var(--edge); transform: none; flex-direction: row; padding: 2px; gap: 2px }
+  #tools .divider, .hint { display: none }
+  #tools .square { width: 32px; height: 32px }
+  .lower { left: auto }
+  #stats { height: 36px; min-height: 0 }
+  .view-actions .square { width: 36px; height: 36px }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }
+
+.compare-panels { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px }
+.test-panel {
+  display: grid; grid-template-columns: minmax(0,1fr); gap: 8px; padding: 12px 12px 7px;
+  border-radius: 12px; background: var(--tile); border: 1px solid var(--border);
+}
+.test-panel select { width: 100%; max-width: 100%; text-overflow: ellipsis }
+.test-panel code { font-size: .88rem; text-align: center; overflow-wrap: anywhere }
+.test-panel canvas { width: 100%; height: clamp(132px,31vh,290px); border-radius: 7px }
+.test-panel b { color: var(--text); font-family: var(--mono) }
+.comparison-summary, .test-controls {
+  display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; font-size: .94rem;
+}
+.comparison-summary { color: var(--muted); gap: 22px }
+.comparison-summary strong { color: var(--mint); font: 600 1.08rem var(--mono) }
+.test-controls .icon { width: 17px; height: 17px }
+@media (min-width:961px) {
+  #app:not(.focus) #toast { left: calc(50% - var(--side)/2); bottom: 105px; max-width: min(480px,45%) }
+}
+@media (max-width:680px) {
+  .compare-panels { gap: 7px }
+  .test-panel { padding: 6px; gap: 6px }
+  .test-panel select { font-size: .88rem; padding: 8px 4px }
+  .test-panel .between { flex-direction: column; gap: 3px }
+  .test-panel .link { margin-right: 0 }
+  .test-panel canvas { height: clamp(136px,26vh,212px) }
+  .test-controls { gap: 8px }
+  .test-controls button { padding-inline: 6px; font-size: .87rem; gap: 4px }
+  .test-controls .primary { padding-inline: 11px }
+  .test-panel code { font-size: .75rem }
+  .comparison-summary { gap: 14px }
+}
+@media (max-width:390px) {
+  nav button, nav button.square { width: 32px }
+  .brand { gap: 3px }
+  h1 { font-size: 1.19rem }
+}
+@media (max-width:360px) {
+  nav button, nav button.square { width: 29px }
+  .brand img { width: 25px }
+  h1 { font-size: 1.04rem }
+}
+@media (min-width:681px) and (max-width:775px) {
+  .brand img { width: 31px }
+  h1 { font-size: 1.25rem }
+  nav, .brand { gap: 2px }
+  nav button { padding-inline: 6px }
+  nav .divider { margin-inline: 4px }
+}
+@media (max-width:680px) and (min-width:356px) {
+  #tools .square { width: clamp(29px,8vw,34px) }
+  .zoom .square { width: clamp(25px,7.3vw,31px) }
+  #zoom { width: 41px }
+}
+@media (min-width:961px) and (max-height:700px) {
+  #app:not(.focus) #toast { bottom: 72px }
+}
+@media (min-width:961px) {
+#app[data-window-width="1024"] {
+  --side: 310px; --edge: 17px; --gap: 16px;
+}
+#app[data-window-width="1024"] .controls { gap: 10px }
+#app[data-window-width="1024"] .speed input { width: 100px }
+#app[data-window-width="1024"] .field-actions span { display: none }
+#app[data-window-width="1024"] .field-actions button { padding-inline: 8px }
+}
+
+
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj4NCiAgPGRlZnM+DQogICAgPGxpbmVhckdyYWRpZW50IGlkPSJza3kiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4MT0iNiIgeTE9IjEyIiB4Mj0iOTQiIHkyPSI4OCI+DQogICAgICA8c3RvcCBzdG9wLWNvbG9yPSIjMDA5QUU0Ii8+PHN0b3Agb2Zmc2V0PSIuNSIgc3RvcC1jb2xvcj0iIzZDNzhEMiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzlGNTBBMyIvPg0KICAgIDwvbGluZWFyR3JhZGllbnQ+DQogIDwvZGVmcz4NCiAgPHBhdGggZmlsbD0idXJsKCNza3kpIiBkPSJNIDEyIDEyIEMgMzEgMTIgNDMgMjYgNDMgNDQgQyA0MyA0NyA0MSA0OSAzOCA0OSBDIDE2IDQ5IDYgMzYgNiAxOCBDIDYgMTQgOCAxMiAxMiAxMiBaIE0gMzcgNTQgQyA0MSA1NCA0MyA1NiA0MyA2MCBDIDQzIDc3IDMyIDg4IDE2IDg4IEMgMTIgODggMTAgODYgMTAgODIgQyAxMCA2NSAxOSA1NCAzNyA1NCBaIE0gNTAgMzkgQyA1NiAzOSA1NiA3MiA1MCA3MiBDIDQ0IDcyIDQ0IDM5IDUwIDM5IFogTSA1MCAyNiBDIDU2IDI2IDU2IDM1IDUwIDM1IEMgNDQgMzUgNDQgMjYgNTAgMjYgWg0KICBNIDg4IDEyIEMgNjkgMTIgNTcgMjYgNTcgNDQgQyA1NyA0NyA1OSA0OSA2MiA0OSBDIDg0IDQ5IDk0IDM2IDk0IDE4IEMgOTQgMTQgOTIgMTIgODggMTIgWiBNIDYzIDU0IEMgNTkgNTQgNTcgNTYgNTcgNjAgQyA1NyA3NyA2OCA4OCA4NCA4OCBDIDg4IDg4IDkwIDg2IDkwIDgyIEMgOTAgNjUgODEgNTQgNjMgNTQgWiIvPg0KPC9zdmc+" alt="" width="40" height="40"><h1>Cellarium</h1><span>生命游戏</span></div>
+    <nav aria-label="场景与设置">
+      <button id="compare" aria-label="规则对比" title="让同一图案按两种规则同步演化"><i data-icon="compare"></i><span>规则对比</span></button>
+      <button id="scenes" aria-label="我的场景"><i data-icon="folder"></i><span>我的场景</span></button>
+      <button id="save" class="bordered" aria-label="保存场景"><i data-icon="save"></i><span>保存场景</span></button>
+      <span class="divider"></span>
+      <button class="square" id="help" aria-label="玩法帮助" title="玩法帮助（?）"><i data-icon="help"></i></button>
+      <button class="square" id="settings" aria-label="设置" title="设置"><i data-icon="settings"></i></button>
+    </nav>
+  </header>
+  <main>
+    <div id="stage">
+      <canvas id="world" tabindex="0" aria-label="生命游戏画布。左键绘制，右键擦除，滚轮缩放。方向键移动光标，回车改变细胞状态。"></canvas>
+      <div class="upper">
+        <button id="stats" class="floating" title="查看种群变化与历史回放" aria-label="种群变化与历史回放">
+          <span class="status"><b></b><span id="state">已暂停</span></span>
+          <span class="divider"></span>
+          <span class="stat">代数 <strong id="gen">0</strong></span>
+          <span class="stat">存活 <strong id="population">0</strong></span>
+          <i data-icon="pulse"></i>
+        </button>
+        <div class="view-actions">
+          <button class="square floating" id="grid" aria-label="网格" aria-pressed="true" title="显示或隐藏网格（G）"><i data-icon="grid"></i></button>
+          <button class="square floating" id="expand" aria-label="专注模式" aria-pressed="false" title="专注模式（F）"><i data-icon="expand"></i></button>
+        </div>
+      </div>
+      <div id="tools" class="floating" role="toolbar" aria-label="画布工具">
+        <button class="square" aria-label="画笔" title="画笔（B）" data-tool="pencil" aria-pressed="true"><i data-icon="pencil"></i></button>
+        <button class="square" aria-label="橡皮擦" title="橡皮擦（E）" data-tool="eraser"><i data-icon="eraser"></i></button>
+        <button class="square" aria-label="平移" title="平移画布（H）" data-tool="hand"><i data-icon="hand"></i></button>
+        <button class="square" id="stamp" aria-label="图案印章" title="图案印章（T）"><i data-icon="stamp"></i></button>
+        <span class="divider"></span>
+        <button class="square" id="undo" aria-label="撤销" title="撤销编辑（Ctrl+Z）" disabled><i data-icon="undo"></i></button>
+        <button class="square" id="redo" aria-label="重做" title="重做编辑（Ctrl+Y）" disabled><i data-icon="redo"></i></button>
+      </div>
+      <div id="stamp-info" class="floating" hidden>
+        <b id="stamp-title"></b>
+        <button class="square" id="rotate" title="旋转（R）" aria-label="旋转印章"><i data-icon="reset"></i></button>
+        <button class="square" id="mirror" title="镜像（M）" aria-label="镜像印章"><i data-icon="mirror"></i></button>
+        <button class="square" id="stop-stamp" title="结束盖印" aria-label="结束盖印"><i data-icon="x"></i></button>
+      </div>
+      <div class="lower">
+        <div class="hint"><i data-icon="mouse"></i><span id="hint">左键绘制　右键擦除　滚轮缩放</span></div>
+        <div class="zoom floating">
+          <button class="square" id="zoom-out" title="缩小（−）" aria-label="缩小"><i data-icon="minus"></i></button>
+          <button id="zoom" title="恢复默认缩放">100%</button>
+          <button class="square" id="zoom-in" title="放大（+）" aria-label="放大"><i data-icon="plus"></i></button>
+          <span class="divider"></span>
+          <button class="square" id="fit" aria-label="适应图案" title="居中并适应图案（0）"><i data-icon="fit"></i></button>
+        </div>
+      </div>
+    </div>
+    <div class="controls" role="toolbar" aria-label="演化控制">
+      <button id="play" class="primary"><i data-icon="play"></i><span>开始</span></button>
+      <div class="transport">
+        <button class="square" id="prev" aria-label="上一代" title="上一代（←）" disabled><i data-icon="prev"></i></button>
+        <button class="square" id="next" aria-label="下一代" title="下一代（→）"><i data-icon="next"></i></button>
+        <button class="square" id="restart" aria-label="重置" title="回到起始图案（R）"><i data-icon="reset"></i></button>
+      </div>
+      <span class="divider"></span>
+      <label class="speed">速度<input id="speed" aria-label="演化速度" type="range" min="1" max="30" value="8"><output id="speed-value" for="speed">8 代/秒</output></label>
+      <span class="divider"></span>
+      <div class="field-actions">
+        <button id="random" aria-label="随机" title="随机填充"><i data-icon="dice"></i><span>随机</span></button>
+        <button id="clear" aria-label="清空" title="清空画布"><i data-icon="trash"></i><span>清空</span></button>
+      </div>
+    </div>
+    <div class="mobile-bar">
+      <button id="mobile-rule"><i data-icon="sliders"></i>演化规则</button>
+      <button id="mobile-gallery"><i data-icon="gallery"></i>演示图案</button>
+      <button id="mobile-color"><i data-icon="palette"></i>细胞配色</button>
+    </div>
+  </main>
+  <div id="shade" hidden></div>
+  <aside id="sidebar" aria-label="规则与图案">
+    <button class="square mobile-close" aria-label="关闭侧栏" id="hide-side"><i data-icon="x"></i></button>
+    <div id="side-inner">
+    <section class="rule-section">
+      <div class="section-heading">
+        <h2><i data-icon="sliders"></i>演化规则</h2>
+        <button id="custom" class="link"><i data-icon="plus"></i>自定义</button>
+      </div>
+      <button id="rules" aria-haspopup="dialog">
+        <span id="rule-name"></span><code id="rule-code"></code><i data-icon="down"></i>
+      </button>
+      <div class="numbers" id="quick-numbers"></div>
+    </section>
+    <section class="gallery-section">
+      <div class="section-heading">
+        <h2><i data-icon="gallery"></i>演示图案</h2>
+        <button class="link subtle" id="gallery">查看全部<i data-icon="right"></i></button>
+      </div>
+      <div id="favorites"></div>
+    </section>
+    <section class="colors-section">
+      <div class="section-heading"><h2><i data-icon="palette"></i>细胞配色</h2><span id="palette-name"></span></div>
+      <div id="palettes" aria-label="配色方案"></div>
+    </section>
+    </div>
+  </aside>
+  <div id="toast" role="status" hidden></div>
+</div>
+<dialog id="dialog" aria-labelledby="dialog-title">
+  <div class="dialog-head"><h2 id="dialog-title"></h2><button class="square" id="close" aria-label="关闭"><i data-icon="x"></i></button></div>
+  <div id="content"></div>
+</dialog>
+<noscript>请在启用 JavaScript 的浏览器中打开本页。</noscript>
+<script>
+/* Cellarium · independent two-state Moore-neighborhood simulator */
+(function (root) {
+  'use strict';
+  const WIDTH = 192, HEIGHT = 128;
+  const LIFE = 'B3/S23';
+
+  function parseRule(input) {
+    const compact = String(input).toUpperCase().replace(/\s/g, '');
+    let m = /^B([0-8]*)\/S([0-8]*)$/.exec(compact);
+    if (!m) {
+      const reversed = /^S([0-8]*)\/B([0-8]*)$/.exec(compact) || /^([0-8]*)\/([0-8]*)$/.exec(compact);
+      if (!reversed) throw new Error('请输入 B3/S23 这样的规则，邻居数只能是 0 到 8。');
+      m = ['', reversed[2], reversed[1]];
+    }
+    const digits = s => [...new Set(s)].sort().join('');
+    const birth = digits(m[1]), survive = digits(m[2]);
+    const table = new Uint8Array(18);
+    for (const n of birth) table[+n] = 1;
+    for (const n of survive) table[9 + +n] = 1;
+    return { birth, survive, code: 'B' + birth + '/S' + survive, table };
+  }
+
+  function capture(cells, generation = 0) {
+    let count = 0;
+    for (const c of cells) count += c;
+    return { cells, generation, count, born: 0, died: 0 };
+  }
+
+  // One padded row and column on each side keep the inner loop branch-free.
+  class Engine {
+    constructor(width = WIDTH, height = HEIGHT) {
+      if (![width, height].every(v => Number.isSafeInteger(v) && v >= 3 && v <= 4096))
+        throw new RangeError('网格宽高应在 3 到 4096 之间。');
+      this.width = width;
+      this.height = height;
+      this.buffer = new Uint8Array((width + 2) * (height + 2));
+    }
+    step(frame, rule, wrap = true) {
+      const { width: w, height: h, buffer: buf } = this;
+      const p = w + 2, src = frame.cells, dest = new Uint8Array(src.length);
+      if (src.length !== w * h) throw new Error('画布大小不一致。');
+      if (!wrap) buf.fill(0);
+      for (let y = 0, k = p; y < h; ++y, k += p) {
+        buf.set(src.subarray(w * y, w * (y + 1)), k + 1);
+        if (wrap) {
+          buf[k] = buf[k + w];
+          buf[k + w + 1] = buf[k + 1];
+        }
+      }
+      if (wrap) {
+        buf.copyWithin(0, p * h, p * (h + 1));
+        buf.copyWithin(p * (h + 1), p, 2 * p);
+      }
+      const table = rule.table;
+      let count = 0, born = 0, died = 0, i = 0;
+      for (let y = 0; y < h; ++y) {
+        for (let k = p * (y + 1) + 1, end = k + w; k < end; ++k) {
+          const n = buf[k-p-1] + buf[k-p] + buf[k-p+1] +
+            buf[k-1] + buf[k+1] + buf[k+p-1] + buf[k+p] + buf[k+p+1];
+          const prev = buf[k], v = table[prev * 9 + n];
+          dest[i++] = v;
+          count += v;
+          born += v & (1 - prev);
+          died += prev & (1 - v);
+        }
+      }
+      return { cells: dest, generation: frame.generation + 1, count, born, died };
+    }
+  }
+
+  // A timeline owns immutable snapshots. A user edit starts a separate timeline.
+  class Timeline {
+    constructor(engine, seed, rule = LIFE, wrap = true, generation = 0, capacity = 512) {
+      this.engine = engine;
+      this.rule = parseRule(rule);
+      this.wrap = wrap;
+      this.origin = capture(seed, generation);
+      this.frames = [this.origin];
+      this.cursor = 0;
+      this.capacity = Math.max(2, capacity);
+    }
+    get frame() { return this.frames[this.cursor]; }
+    step() {
+      if (this.cursor + 1 === this.frames.length) {
+        this.frames.push(this.engine.step(this.frame, this.rule, this.wrap));
+        if (this.frames.length > this.capacity) {
+          this.frames.shift();
+          --this.cursor;
+        }
+      }
+      return this.frames[++this.cursor];
+    }
+    seek(i) {
+      if (Number.isInteger(i)) this.cursor = Math.min(Math.max(i, 0), this.frames.length - 1);
+      return this.frame;
+    }
+    reset() {
+      if (this.frames[0] !== this.origin) this.frames = [this.origin];
+      return this.seek(0);
+    }
+  }
+
+  function bounds(cells, w = WIDTH) {
+    let x0 = w, y0 = cells.length, x1 = -1, y1 = -1;
+    for (let i = 0; i < cells.length; i++) if (cells[i]) {
+      const x = i % w, y = Math.floor(i / w);
+      x0 = Math.min(x0, x); x1 = Math.max(x1, x);
+      y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+    }
+    if (x1 < x0) return null;
+    return { x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1 };
+  }
+
+  function decodeRLE(input, maxW = WIDTH, maxH = HEIGHT) {
+    if (typeof input !== 'string' || input.length > 500000)
+      throw new Error('图案文本过长或格式错误。');
+    const lines = input.trim().split(/\r\n?|\n/).map(s => s.trim());
+    const title = (lines.find(s => /^#N\s/i.test(s)) || '').slice(3).trim().slice(0, 32);
+    const data = lines.filter(l => l && l[0] !== '#');
+    const header = /^x\s*=\s*(\d+)\s*,\s*y\s*=\s*(\d+)(?:\s*,\s*rule\s*=\s*(.+))?$/i.exec(data[0]);
+    if (!header) throw new Error('缺少 RLE 头，请先填写 x = 宽度, y = 高度。');
+    const w = Number(header[1]), h = Number(header[2]);
+    if (w < 1 || w > maxW || h < 1 || h > maxH)
+      throw new Error('图案宽高至少为 1，最大为 ' + maxW + ' × ' + maxH + '。');
+    const rule = parseRule(header[3] || LIFE).code;
+    const body = data.slice(1).join('').replace(/\s/g, '').toLowerCase();
+    let n = '', x = 0, y = 0;
+    const points = [];
+    for (const ch of body) {
+      if (ch === '!' && !n) return { w, h, points, title, rule };
+      if (ch >= '0' && ch <= '9') {
+        n += ch;
+        if (n.length > 6) throw new Error('RLE 重复次数过大。');
+        continue;
+      }
+      const k = n ? +n : 1;
+      n = '';
+      if (!k || !'bo$'.includes(ch)) throw new Error('仅支持由 b、o、$ 和 ! 组成的二态 RLE。');
+      if (ch === '$') {
+        x = 0; y += k;
+        if (y > h) throw new Error('行数超出声明的高度。');
+      } else {
+        if (y >= h || x + k > w) throw new Error('图案超出了声明的尺寸。');
+        if (ch === 'o') for (let j = 0; j < k; j++) points.push([x + j, y]);
+        x += k;
+      }
+    }
+    throw new Error('RLE 图案需要用 ! 结束。');
+  }
+
+  function encodeRLE(cells, code, width = WIDTH, crop = true) {
+    const box = crop ? bounds(cells, width) || { x: 0, y: 0, w: 1, h: 1 } :
+      { x: 0, y: 0, w: width, h: cells.length / width };
+    let output = 'x = ' + box.w + ', y = ' + box.h + ', rule = ' + parseRule(code).code + '\n';
+    let line = '', skip = 0;
+    const emit = (n, tag) => {
+      const run = (n > 1 ? n : '') + tag;
+      if (line.length + run.length > 70) { output += line + '\n'; line = ''; }
+      line += run;
+    };
+    for (let y = box.y; y < box.y + box.h; y++) {
+      let i = y * width + box.x, end = i + box.w;
+      while (end > i && !cells[end - 1]) --end;
+      if (end > i) {
+        if (skip) emit(skip, '$');
+        skip = 0;
+        while (i < end) {
+          let j = i + 1;
+          while (j < end && cells[j] === cells[i]) ++j;
+          emit(j - i, cells[i] ? 'o' : 'b');
+          i = j;
+        }
+      }
+      skip++;
+    }
+    emit(1, '!');
+    return output + line;
+  }
+
+  function place(pattern, width = WIDTH, height = HEIGHT) {
+    const cells = new Uint8Array(width * height);
+    const left = Math.floor((width - pattern.w) / 2), top = Math.floor((height - pattern.h) / 2);
+    if (left < 0 || top < 0) throw new Error('图案大于画布。');
+    for (const [x, y] of pattern.points) cells[(y + top) * width + left + x] = 1;
+    return cells;
+  }
+
+  function rotate(pattern) {
+    return { ...pattern, w: pattern.h, h: pattern.w,
+      points: pattern.points.map(([x, y]) => [pattern.h - 1 - y, x]) };
+  }
+
+  const api = { WIDTH, HEIGHT, LIFE, Engine, Timeline, parseRule, capture, bounds,
+    decodeRLE, encodeRLE, place, rotate };
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.Cellarium = api;
+})(globalThis);
+
+(function (root) {
+  'use strict';
+  const lib = typeof module === 'object' ? require('./engine.js') : root.Cellarium;
+  const { decodeRLE, LIFE } = lib;
+  const rules = [
+    ['康威生命游戏', LIFE, '经典规则，既能保持稳定结构，也会产生移动和振荡。'],
+    ['高等生命', 'B36/S23', '增加 6 邻居诞生条件，试试能一分为二的复制子。'],
+    ['种子', 'B2/S', '所有活细胞只活一代，成对的细胞会点燃新的波纹。'],
+    ['迷宫', 'B3/S12345', '细胞沿着细长的通道蔓延，逐步形成迷宫。'],
+    ['昼与夜', 'B3678/S34678', '将活细胞与空格对调，环绕画布上的演化也恰好反转。'],
+    ['不朽生命', 'B3/S012345678', '所有活细胞都将保留，适合观察不断延伸的生长路径。'],
+    ['奇偶复制', 'B1357/S1357', '周围有奇数个活细胞时点亮，形成重复的分形。'],
+    ['珊瑚', 'B3/S45678', '密集区域留存，新生细胞勾勒出珊瑚般的分枝。'],
+    ['钻石变形虫', 'B35678/S5678', '大片细胞会聚成菱形，边缘持续起伏。'],
+    ['二乘二', 'B36/S125', '成组的方块能组成特殊的振荡结构。'],
+    ['退火', 'B4678/S35678', '大小不一的团块逐渐连成平滑的区域。'],
+    ['莫利', 'B368/S245', '密集的细胞群会分裂为小岛，偶尔有飞船穿过。']
+  ].map(([name, code, description]) => ({ name, code, description }));
+
+  // Handmade half-wing, mirrored about the central column. Every mark is alive.
+  const half = [
+    '                         ####',
+    '                     ###### ##',
+    '     ##           ######  # ##',
+    '    #  #        #####   ##  ##',
+    '    #         ####   ####  ##',
+    '   #        ####  ###### # ##',
+    '   #       ###  ######  ## ###',
+    '  #      ###  ######   ### ##',
+    '  #     ###  #####  ##  #  ##',
+    ' #     ###  ###   #####   ###',
+    ' #    ###  ##  ######## ## #',
+    '###  ### ##  ########  ### #',
+    '### ### #  ########   ### ##',
+    ' # ### # ######    ##### ##',
+    '## ##  ####    ########  ##',
+    '##### ##   #########  # ##',
+    '## ###   #######    ## ##',
+    '## ##  #####    ##### ##',
+    '###  ###    ####### ##',
+    '## ####  ###########',
+    '##  #############',
+    '### ###    #########',
+    '## ##  ####    #######',
+    '##  ##  ######   ## ###',
+    '## # ##  ########  #  ##',
+    '## #  ##  ###  ###  # ##',
+    '#  ## ###  #    ## ## ##',
+    '#  ##  ##  #    ## ## ##',
+    '#   ##  ##  ####  ## ##',
+    '#   ##  ###     ###  ##',
+    '#    ##   ######## ###',
+    '     ###  ##  ##  ###',
+    '      ###   ##  ####',
+    '       ############',
+    '        ###  ####',
+    '              ##',
+    '               ##',
+    '                ##',
+    '                ##',
+  ];
+  function mirrored(rows) {
+    const mid = Math.max(...rows.map(s => s.length)) - 1;
+    const points = [];
+    rows.forEach((s, y) => [...s].forEach((c, x) => {
+      if (c !== '#') return;
+      points.push([mid + x, y]);
+      if (x) points.push([mid - x, y]);
+    }));
+    return { w: mid * 2 + 1, h: rows.length, points };
+  }
+  const butterfly = mirrored(half);
+  function fromRows(rows) {
+    const points = [];
+    rows.forEach((line, y) => [...line].forEach((c, x) => { if (c === '#') points.push([x, y]); }));
+    return { w: Math.max(...rows.map(s => s.length)), h: rows.length, points };
+  }
+  function rle(w, h, body) {
+    return decodeRLE('x = ' + w + ', y = ' + h + '\n' + body);
+  }
+  function rosette(rad, petals, width, phase) {
+    const points = [];
+    for (let y = -rad; y <= rad; y++) for (let x = -rad; x <= rad; x++) {
+      const r = Math.hypot(x, y), a = Math.atan2(y, x);
+      const f = Math.cos(a * petals + phase);
+      if (Math.abs(r - (rad - 1) * (0.63 + 0.34 * f)) < width ||
+          Math.abs(r - (rad - 1) * (0.36 - 0.19 * f)) < 0.65 || r < 1.1)
+        points.push([x + rad, y + rad]);
+    }
+    return { w: 2 * rad + 1, h: 2 * rad + 1, points };
+  }
+  function constellation() {
+    const points = [];
+    for (let i = 0; i < 4; i++) {
+      const pattern = rle(3, 3, 'bo$2bo$3o!');
+      for (let [x, y] of pattern.points) {
+        x -= 13; y -= 13;
+        for (let r = 0; r < i; r++) [x, y] = [-y, x];
+        points.push([x + 13, y + 13]);
+      }
+    }
+    return { w: 27, h: 27, points };
+  }
+  const patterns = [];
+  function add(id, title, category, description, data, hue, rule = LIFE) {
+    patterns.push({ ...data, id, title, category, description, hue, rule });
+  }
+  add('wings', '极光蝶', '创意', '对称的蝶翼会在第一代散开。试着擦去一侧的几个细胞，比较两翼的轨迹。', butterfly, 0);
+  add('glider', '滑翔机', '飞船', '5 个细胞构成的小飞船，每 4 代沿对角线移动一格。', rle(3, 3, 'bo$2bo$3o!'), 1);
+  add('pulsar', '脉冲星', '振荡', '四组对称的振荡结构，每 3 代回到初始形状。',
+    rle(13, 13, '2b3o3b3o2$o4bobo4bo$o4bobo4bo$o4bobo4bo$2b3o3b3o2$2b3o3b3o$o4bobo4bo$o4bobo4bo$o4bobo4bo2$2b3o3b3o!'), 2);
+  add('ship', '轻型飞船', '飞船', '向左飞行的轻型飞船，每 4 代水平前进两格。', rle(5, 4, 'bo2bo$o4b$o3bo$4o!'), 3);
+  add('heart', '心跳', '创意', '心形边缘会向内收缩，细胞散开后又在中心相遇。',
+    mirrored(['   ####','  ##  ##',' ##    ##','##   #  #','#   ### #','#  ##  ##','#     ##','     ##','    ##','   ##','  ##',' ##','##','#']), 4);
+  add('gun', '滑翔机枪', '发射器', '高斯帕滑翔机枪每 30 代发射一架滑翔机，向右下方飞行。',
+    rle(36, 9, '24bo$22bobo$12b2o6b2o12b2o$11bo3bo4b2o12b2o$2o8bo5bo3b2o$2o8bo3bob2o4bobo$10bo5bo7bo$11bo3bo$12b2o!'), 5);
+  add('replicator', '复制子', '异规则', '在高等生命中，每隔一段时间分裂复制。第 12 代能看到两个副本。',
+    rle(5, 5, '2b3o$bo2bo$o3bo$o2bo$3o!'), 1, 'B36/S23');
+  add('lace', '冰花', '异规则', '种子规则下的八瓣冰花，沿着四角不断迸发新枝。', rosette(14, 8, 0.8, 0), 5, 'B2/S');
+  add('labyrinth', '回廊', '异规则', '观察弯曲的细线如何从花心向外铺满画布。', rosette(9, 4, 1.1, Math.PI), 3, 'B3/S12345');
+  add('collision', '四向碰撞', '飞船', '四架滑翔机同时向中心靠拢，会留下什么？', constellation(), 0);
+  add('lotus', '星莲', '创意', '双层的八瓣花在康威规则下重新组合。', rosette(19, 8, 1.2, Math.PI), 4);
+  add('pentadecathlon', '五连钻', '振荡', '一排 10 个细胞在短暂变化后进入周期为 15 的循环。', rle(10, 1, '10o!'), 2);
+  add('r', 'R 五连块', '长寿', '5 个细胞引发长时间的变化。缩小视图追踪飞离中心的滑翔机。', rle(3, 3, 'b2o$2o$bo!'), 4);
+  add('acorn', '橡果', '长寿', '由 7 个细胞起步，逐渐散成复杂的细胞群。', rle(7, 3, 'bo$3bo$2o2b3o!'), 1);
+  add('beacon', '信标', '振荡', '两个斜对的方块交替失去和补回内角，每两代闪烁一次。', rle(4, 4, '2o$2o$2b2o$2b2o!'), 3);
+  add('toad', '蟾蜍', '振荡', '两排错开的短线，在两个形态间切换。', rle(4, 2, 'b3o$3o!'), 5);
+  add('blink', '闪烁器', '振荡', '三个相连的细胞，每一代旋转 90 度。', rle(3, 1, '3o!'), 2);
+  add('fractal', '万花筒', '异规则', '一个十字在奇偶复制规则下不断复制，形成对称的分形。', fromRows([' # ', '###', ' # ']), 0, 'B1357/S1357');
+
+  const api = { rules, patterns };
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else Object.assign(lib, api);
+})(globalThis);
+
+/* Local SVG line icons. All coordinates are in a 24-unit viewBox. */
+(function () {
+  const paths = {
+    compare: 'M12 3v18M8 5H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h4M16 5h4a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-4',
+    save: 'M5 3h12l4 4v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM7 3v6h9V3M7 21v-7h10v7',
+    folder: 'M3 8V6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v1H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9M3 8v5',
+    help: 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM9.2 9a2.9 2.9 0 0 1 5.7.65c0 2.2-2.9 2.45-2.9 4.35M12 17h.01',
+    settings: 'M9.5 3 10 2h4l.8 2.6 2 .9 2.6-.9 2 3.5-1.9 2 .1 3.4 1.9 2.3-2.2 3.5-2.6-.7-2.1 1.1L14 22h-4l-.8-2.5-2-.9-2.8.8-2-3.6 2-2.1v-3.4L2.5 8l2.1-3.4 2.6.9 1.9-1ZM15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z',
+    clock: 'M3 11a9 9 0 1 1 3 7M3 5v6h6M12 7v5l3 2',
+    chart: 'M3 3v17h18M7 14l4-5 4 3 6-7',
+    grid: 'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM9 3v18M15 3v18M3 9h18M3 15h18',
+    expand: 'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5',
+    shrink: 'M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5',
+    pencil: 'm4 15 12-12a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3L9 20l-6 1ZM14 5l5 5M4 15l5 5',
+    eraser: 'M4 16a2 2 0 0 1 0-3L14 3a2 2 0 0 1 3 0l4 4a2 2 0 0 1 0 3L11 20H8ZM8 9l7 7M9 20h12',
+    hand: 'M8 12V5a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-5a1.5 1.5 0 0 1 3 0v6-3a1.5 1.5 0 0 1 3 0v6a8 8 0 0 1-8 8c-3.8 0-5.2-2.3-7-5l-2.5-4a1.7 1.7 0 0 1 2.7-2L8 14Z',
+    stamp: 'M5 21h14M3 17v-2a3 3 0 0 1 3-3h3c1-2-1-4-1-6a4 4 0 1 1 8 0c0 2-2 4-1 6h3a3 3 0 0 1 3 3v2Z',
+    undo: 'M9 5 3 11l6 6M3 11h11a6 6 0 0 1 6 6v2',
+    redo: 'm15 5 6 6-6 6M21 11H10a6 6 0 0 0-6 6v2',
+    fit: 'M3 8V5a2 2 0 0 1 2-2h3m8 0h3a2 2 0 0 1 2 2v3m0 8v3a2 2 0 0 1-2 2h-3m-8 0H5a2 2 0 0 1-2-2v-3M8 8h8v8H8Z',
+    plus: 'M5 12h14M12 5v14',
+    minus: 'M5 12h14',
+    x: 'M6 6l12 12M18 6 6 18',
+    right: 'm9 6 6 6-6 6',
+    down: 'm6 9 6 6 6-6',
+    prev: 'M5 5v14M19 5 9 12l10 7Z',
+    next: 'M19 5v14M5 5l10 7-10 7Z',
+    play: 'M6 4.8Q6 3 7.7 3.9l12 7q1.9 1.1 0 2.2l-12 7Q6 21 6 19.2Z',
+    pause: 'M6 5h4v14H6ZM14 5h4v14h-4Z',
+    reset: 'M3 4v6h6M3.4 10a9 9 0 1 1 2 8',
+    dice: 'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM8 8h.1M16 8h.1M12 12h.1M8 16h.1M16 16h.1',
+    trash: 'M3 6h18M9 6V3h6v3M5.5 6l1 13a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2l1-13M10 10v7M14 10v7',
+    sliders: 'M3 6h4m4 0h10M3 12h11m4 0h3M3 18h5m4 0h9M11 6a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM18 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM12 18a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z',
+    gallery: 'M4 3h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM14 3h6a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM4 14h5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1ZM14 14h7v7h-7Z',
+    palette: 'M12 22A10 10 0 1 1 22 12c0 4-2.5 5-5 5h-2c-3 0 1 5-3 5ZM7 11h.1m2.8-4H10m5 .5h.1m2.4 4h.1',
+    check: 'm5 12 4 4L19 6',
+    mouse: 'M5 9a7 7 0 1 1 14 0v6a7 7 0 1 1-14 0ZM12 6v4',
+    export: 'M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4',
+    import: 'M12 15V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4',
+    sun: 'M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5',
+    moon: 'M21 14a9.2 9.2 0 1 1-11-11 9.2 9.2 0 0 0 11 11Z',
+    system: 'M4 3h16a2 2 0 0 1 2 2v11H2V5a2 2 0 0 1 2-2ZM12 16v5m-5 0h10',
+    layers: 'm12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5',
+    pulse: 'M2 12h5l3-8 4 16 3-8h5',
+    arrow: 'M5 19 19 5m-11 0h11v11',
+    info: 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 11v5M12 7h.1',
+    mirror: 'M12 2v20M3 17h5V7ZM21 17h-5V7Z'
+  };
+  function icon(id) {
+    return '<svg class="icon i-' + id + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + paths[id] + '"/></svg>';
+  }
+  document.querySelectorAll('[data-icon]').forEach(el => { el.outerHTML = icon(el.dataset.icon); });
+  window.Cellarium.icon = icon;
+})();
+
+(function (lib) {
+  'use strict';
+  const { WIDTH: W, HEIGHT: H, bounds } = lib;
+  const palettes = [
+    ['极光', '#75fff0', '#39ccff', '#638aff', '#9f76ff', '#e68cf6', '#ffb8d8'],
+    ['薄荷', '#baffda', '#52f5cc', '#2ccad5', '#499bec'],
+    ['琥珀', '#fff0a2', '#ffc660', '#ff8658', '#ff646c'],
+    ['青柠', '#f2ffb1', '#b9ed6b', '#61e992', '#30c99c'],
+    ['玫瑰', '#ffc4dd', '#fe8cbc', '#f868ac', '#ad68f7'],
+    ['星海', '#c5edff', '#67bbff', '#5e88ff', '#866cff']
+  ].map(([name, ...stops]) => ({ name, stops }));
+  const clamp = (n, a, b) => Math.min(b, Math.max(a,n));
+  const toRGB = s => [1,3,5].map(i => parseInt(s.slice(i, i+2),16));
+  function ramp(index, light) {
+    const rgb = palettes[index].stops.map(toRGB);
+    return Array.from({length: 256}, (_,i) => {
+      const n = i/255*(rgb.length-1), a = Math.floor(n), b = Math.ceil(n);
+      const v = rgb[a].map((c,k) => {
+        let mixed = c + (rgb[b][k]-c)*(n-a);
+        if (light) mixed = mixed * .81 - 24;
+        return Math.round(clamp(mixed,0,255));
+      });
+      return v;
+    });
+  }
+  const css = channels => 'rgb(' + channels.join(',') + ')';
+  const noise = (x,y) => {
+    const h = Math.sin(Math.abs(x)*122.421 + y*78.233)*43758.5453;
+    return h - Math.floor(h);
+  };
+  function cellColor(gradient, x, y, t) {
+    const a = noise(x,y), b = noise(x-2,y+5);
+    const color = gradient[clamp(Math.floor((t + .12*(a-.5))*256),0,255)];
+    const light = (b > .88 ? (b-.87)*2 : (b-.5)*.22);
+    return css(color.map(v => Math.round(clamp(v + (light > 0 ? 255-v : v)*light,0,255))));
+  }
+  function pixels(canvas, w, h, dpr) {
+    canvas.width = Math.max(1,Math.round(w*dpr));
+    canvas.height = Math.max(1,Math.round(h*dpr));
+    const ctx = canvas.getContext('2d');
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    return ctx;
+  }
+  function tile(c, x, y, step, gap) {
+    const size = step-gap;
+    if (step < 5 || !c.roundRect) {
+      c.fillRect(x+gap/2,y+gap/2,size,size);
+    } else {
+      c.beginPath();
+      c.roundRect(x+gap/2, y+gap/2, size, size, Math.min(3,size*.14));
+      c.fill();
+    }
+  }
+  function preview(canvas, pattern, palette, light) {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h) return;
+    const c = pixels(canvas,w,h,Math.min(3,Math.max(2,window.devicePixelRatio)));
+    const step = Math.min(w*(pattern.id==='wings' ? .82 : .93)/pattern.w, h*.94/pattern.h, 17);
+    const ox = (w-step*pattern.w)/2, oy = (h-step*pattern.h)/2;
+    const grad = ramp(palette, light);
+    for (const [x,y] of pattern.points) {
+      const t = (y+.5)/pattern.h*.7 + (x+.5)/pattern.w*.3;
+      c.fillStyle = cellColor(grad,x,y,t);
+      tile(c,ox+x*step,oy+y*step,step, Math.min(step*.14,1.6));
+    }
+  }
+  class BoardView {
+    constructor(canvas) {
+      this.canvas = canvas;
+      this.bg = document.createElement('canvas');
+      this.lightMap = document.createElement('canvas');
+      this.lightMap.width = W; this.lightMap.height = H;
+      this.halo = document.createElement('canvas');
+      this.halo.width = W; this.halo.height = H;
+      this.zoom = 1;
+      this.cx = (W-1)/2; this.cy = (H-1)/2;
+      this.hov = null;
+      this.showGrid = true;
+      this.trails = false;
+      this.glow = true;
+      this.setPalette(0,false);
+    }
+    setPalette(palette, light) {
+      this.palette = palette;
+      this.light = light;
+      const grad = ramp(palette,light);
+      this.colors = Array.from({length:W*H},(_,i) => {
+        const x = i % W - (W/2-1), y = Math.floor(i/W) - (H/2-1);
+        const offset = y*.022 + .005*(12-Math.abs(x));
+        const t = .5 + Math.asin(Math.sin(offset*2.8))/3.14;
+        return cellColor(grad,x,y,t);
+      });
+      this.bgDirty = true;
+    }
+    resize() {
+      const r = this.canvas.getBoundingClientRect();
+      this.w = r.width; this.h = r.height;
+      this.dpr = clamp(window.devicePixelRatio || 1,1,2.5);
+      this.base = Math.max(2,Math.min(this.w*(this.w < 680 ? .83 : .68)/59, this.h*.71/39));
+      this.c = pixels(this.canvas,this.w,this.h,this.dpr);
+      this.background = pixels(this.bg,this.w,this.h,this.dpr);
+      this.align();
+    }
+    get step() { return this.base*this.zoom; }
+    get minZoom() { return Math.min(1,Math.max(.25,Math.min(this.w*.91/W,this.h*.84/H))/this.base); }
+    get maxZoom() { return Math.max(2,Math.min(32,64/this.base)); }
+    align() {
+      this.zoom = clamp(this.zoom,this.minZoom,this.maxZoom);
+      this.cx = clamp(this.cx,0,W);
+      this.cy = clamp(this.cy,0,H);
+      this.ox = Math.round((this.w*.5 - this.cx*this.step)*this.dpr)/this.dpr;
+      this.oy = Math.round((this.h*.5 - this.cy*this.step)*this.dpr)/this.dpr;
+      this.bgDirty = true;
+    }
+    reset() {
+      this.cx = (W-1)/2; this.cy = (H-1)/2; this.zoom = 1;
+      this.align();
+    }
+    fit(cells, stageDemo = false) {
+      const box = bounds(cells);
+      if (!box) { this.reset(); return; }
+      this.cx = box.x + box.w/2; this.cy = box.y + box.h/2;
+      const margin = stageDemo ? 13 : 5;
+      this.zoom = Math.min(this.w*.83/(box.w+margin),this.h*.76/(box.h+margin),stageDemo ? 32 : 54)/this.base;
+      this.align();
+    }
+    zoomAt(factor, px = this.w/2, py = this.h/2) {
+      const before = this.step;
+      this.zoom = clamp(this.zoom*factor,this.minZoom,this.maxZoom);
+      this.cx += (px - this.w/2)*(1/before - 1/this.step);
+      this.cy += (py - this.h/2)*(1/before - 1/this.step);
+      this.align();
+    }
+    pan(dx,dy) {
+      this.cx -= dx/this.step; this.cy -= dy/this.step;
+      this.align();
+    }
+    position(px, py) {
+      return [Math.floor((px-this.ox)/this.step),Math.floor((py-this.oy)/this.step)];
+    }
+    drawGrid() {
+      const c = this.background, { w, h, light, ox, oy, step: s, dpr } = this;
+      const fullW = W*s, fullH = H*s;
+      c.fillStyle = light ? '#e1e6f1' : '#070910';
+      c.fillRect(0,0,w,h);
+      c.save();
+      c.beginPath(); c.rect(ox,oy,fullW,fullH); c.clip();
+      const g = c.createRadialGradient(w/2,h*.48,0,w/2,h*.48,Math.hypot(w,h)*.62);
+      g.addColorStop(0, light ? '#ffffff' : '#111529');
+      g.addColorStop(.74,light ? '#f8f9fe' : '#0c0f1c');
+      g.addColorStop(1,light ? '#f0f3fb' : '#0a0c16');
+      c.fillStyle = g; c.fillRect(0,0,w,h);
+      if (this.showGrid && s >= 3.7) {
+        const snap = a => (Math.round(a*dpr)+.5)/dpr;
+        c.lineWidth = 1/dpr;
+        for (let pass = 0; pass < 2; pass++) {
+          c.beginPath();
+          const channel = light ? '54,78,124' : '126,143,207';
+          const strength = light ? .095 : .112;
+          const alpha = strength*(pass ? 1.48 : 1)*Math.min(1,(s-2.5)/5)*Math.sqrt(dpr);
+          c.strokeStyle = 'rgba('+channel+','+alpha+')';
+          for (let i = 0; i <= W; ++i) {
+            if (+(i%8 === 0) !== pass) continue;
+            const x = snap(ox+i*s);
+            c.moveTo(x,0); c.lineTo(x,h);
+          }
+          for (let j = 0; j <= H; ++j) {
+            if (+(j%8 === 0) !== pass) continue;
+            const y = snap(oy+j*s);
+            c.moveTo(0,y); c.lineTo(w,y);
+          }
+          c.stroke();
+        }
+        if (s >= 7) {
+          c.fillStyle = light ? '#455d9430' : '#adbfff39';
+          for (let x=0;x<=W;x+=8) for (let y=0;y<=H;y+=8) {
+            const px = snap(ox+x*s), py = snap(oy+y*s);
+            c.fillRect(px-1,py-1,2,2);
+          }
+        }
+      }
+      c.restore();
+      c.strokeStyle = light ? '#b7c1de' : '#41496b';
+      c.lineWidth = 1;
+      c.strokeRect(ox,oy,fullW,fullH);
+      this.bgDirty = false;
+    }
+    draw(time, edit = null, stamp = null) {
+      if (!this.w || !this.h) return;
+      if (this.bgDirty) this.drawGrid();
+      const { c, ox, oy, step:s, colors } = this;
+      const cells = edit || time.frame.cells;
+      c.drawImage(this.bg,0,0,this.w,this.h);
+      const x0 = Math.max(0,Math.floor(-ox/s)), x1 = Math.min(W,Math.ceil((this.w-ox)/s));
+      const y0 = Math.max(0,Math.floor(-oy/s)), y1 = Math.min(H,Math.ceil((this.h-oy)/s));
+      const glow = this.glow && !this.light && s >= 3.5;
+      const a = this.lightMap.getContext('2d');
+      if (glow) a.clearRect(0,0,W,H);
+      const gap = s < 4 ? s*.06 : Math.min(2.4,s*.145);
+      const trails = !edit && this.trails && time.cursor > 0;
+      for (let y=y0; y<y1; y++) {
+        for (let x=x0; x<x1; x++) {
+          const i = y*W+x;
+          if (cells[i]) {
+            c.fillStyle = colors[i];
+            tile(c,ox+x*s,oy+y*s,s,gap);
+            if (glow) {
+              a.fillStyle = colors[i];
+              a.fillRect(x,y,1,1);
+            }
+          } else if (trails) {
+            for (let d=1;d<=Math.min(7,time.cursor);d++) {
+              if (!time.frames[time.cursor-d].cells[i]) continue;
+              c.fillStyle = colors[i]; c.globalAlpha = .36*Math.pow(.71,d-1);
+              tile(c,ox+x*s,oy+y*s,s,gap);
+              c.globalAlpha = 1;
+              break;
+            }
+          }
+        }
+      }
+      if (glow) {
+        const b = this.halo.getContext('2d');
+        b.clearRect(0,0,W,H);
+        b.filter = 'blur(1.4px)';
+        b.drawImage(this.lightMap,0,0);
+        c.save();
+        c.globalCompositeOperation = 'screen';
+        c.globalAlpha = .32;
+        c.drawImage(this.halo,ox,oy,W*s,H*s);
+        c.restore();
+      }
+      if (this.hov && !edit) {
+        const [hx,hy] = this.hov;
+        if (stamp) {
+          c.globalAlpha = .68;
+          for (const [dx,dy] of stamp.points) {
+            const x=hx-Math.floor(stamp.w/2)+dx, y=hy-Math.floor(stamp.h/2)+dy;
+            c.fillStyle = x<0 || y<0 || x>=W || y>=H ? '#ff758a' : colors[y*W+x];
+            tile(c,ox+x*s,oy+y*s,s,gap);
+          }
+          c.globalAlpha = 1;
+        } else if (hx>=0 && hy>=0 && hx<W && hy<H) {
+          c.fillStyle = this.light ? '#423fc62e' : '#b4afff44';
+          c.strokeStyle = this.light ? '#5348ce' : '#e2e2ff';
+          c.lineWidth = 1.3;
+          c.fillRect(ox+hx*s,oy+hy*s,s,s);
+          c.strokeRect(ox+hx*s,oy+hy*s,s,s);
+        }
+      }
+    }
+  }
+  Object.assign(lib, { BoardView, palettes, preview, clamp });
+})(window.Cellarium);
+
+(function (C) {
+  'use strict';
+  const { WIDTH: W, HEIGHT: H, patterns, rules, palettes, Engine, Timeline, BoardView, LIFE,
+    parseRule, capture, place, bounds, rotate, decodeRLE, encodeRLE, preview, icon, clamp } = C;
+  const $ = id => document.getElementById(id);
+  const all = (sel, parent = document) => Array.from(parent.querySelectorAll(sel));
+  const on = (id, fn) => { $(id).onclick = fn; };
+  const pressed = (el, active) => el.setAttribute('aria-pressed',String(!!active));
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const number = n => n.toLocaleString('zh-CN');
+  const storageKey = 'cellarium.v1.';
+  let unavailable = false, toastHandle;
+  function toast(msg, duration = 2300) {
+    clearTimeout(toastHandle);
+    $('toast').textContent = msg; $('toast').hidden = false;
+    toastHandle = setTimeout(() => { $('toast').hidden = true; }, duration);
+  }
+  function read(key, fallback) {
+    try {
+      const raw = localStorage.getItem(storageKey+key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch { unavailable = true; return fallback; }
+  }
+  function store(key, value) {
+    try {
+      localStorage.setItem(storageKey+key,JSON.stringify(value));
+      return true;
+    } catch { return false; }
+  }
+  const defaults = { theme: 'dark', font: 15, size: 'auto', palette: 0, speed: 8,
+    grid: true, glow: true, trails: false, follow: true, wrap: true, density: 28 };
+  const prefs = { ...defaults, ...read('settings',{}) };
+  if (!palettes[prefs.palette]) prefs.palette = 0;
+  const memoryWarning = '浏览器无法写入本地存储，当前修改只在本次打开时有效。';
+  function savePrefs() {
+    if (!store('settings',prefs)) toast(memoryWarning,4200);
+  }
+  const loadList = key => {
+    const data = read(key,[]);
+    return Array.isArray(data) ? data.filter(x => x && typeof x.name === 'string') : [];
+  };
+  let customRules = loadList('rules').filter(x => {
+    try { return parseRule(x.code).code === x.code; } catch { return false; }
+  });
+  let scenes = loadList('scenes');
+  const systemDark = matchMedia('(prefers-color-scheme: dark)');
+  const smallScreen = matchMedia('(max-width: 960px)');
+  const app = $('app'), modal = $('dialog'), content = $('content'), world = $('world');
+  const engine = new Engine(), view = new BoardView(world);
+  let time, label, demoId, ruleName, tool = 'pencil', stamp = null, edit = null;
+  let playing = false, lastTime = 0, credit = 0, raf = 0, persistHandle = 0;
+  let disposePanel = null, recolorPanel = null;
+  let modalResume = false, previousFocus = null, dirty = true;
+  const undoStack = [], redoStack = [];
+
+  function applySettings() {
+    const light = prefs.theme === 'light' || (prefs.theme === 'auto' && !systemDark.matches);
+    document.documentElement.dataset.theme = light ? 'light' : 'dark';
+    document.documentElement.style.fontSize = prefs.font + 'px';
+    document.querySelector('meta[name="theme-color"]').content = light ? '#ffffff' : '#11141d';
+    view.setPalette(prefs.palette,light);
+    view.showGrid = prefs.grid; view.trails = prefs.trails; view.glow = prefs.glow;
+    pressed($('grid'),prefs.grid);
+    renderColors(); refreshPreviews(); requestDraw();
+    if ($('curve')) chart();
+    recolorPanel?.();
+  }
+  function windowSize() {
+    const size = /^(\d{3,4})x(\d{3,4})$/.exec(prefs.size);
+    if (!size) return null;
+    return [Number(size[1]),Number(size[2])];
+  }
+  const startSize = windowSize();
+  if (startSize) {
+    app.dataset.windowWidth = String(startSize[0]);
+    app.style.maxWidth = startSize[0]+'px';
+    app.style.maxHeight = startSize[1]+'px';
+  }
+  systemDark.addEventListener('change', () => { if (prefs.theme === 'auto') applySettings(); });
+
+  // Only a packed current frame and its origin are needed for reload.
+  function snapshot() {
+    return {
+      time, label, demoId, ruleName, palette: prefs.palette,
+      viewport: [view.cx,view.cy,view.zoom]
+    };
+  }
+  function serialize(name = label, includeOrigin = false) {
+    const f = time.frame;
+    const data = {
+      name, demoId, ruleName, wrap: time.wrap, palette: prefs.palette,
+      rle: encodeRLE(f.cells,time.rule.code,W,false), generation: f.generation
+    };
+    if (includeOrigin && f !== time.origin) {
+      data.origin = encodeRLE(time.origin.cells,time.rule.code,W,false);
+      data.first = time.origin.generation;
+    }
+    return data;
+  }
+  function persist() {
+    clearTimeout(persistHandle);
+    if (!time) return;
+    const data = serialize(label,true);
+    data.viewport = [view.cx,view.cy,view.zoom];
+    if (!store('current',data) && !unavailable) {
+      unavailable = true; toast(memoryWarning,4200);
+    }
+  }
+  function scheduleSave() {
+    clearTimeout(persistHandle); persistHandle = setTimeout(persist,400);
+  }
+  function sceneState(data) {
+    const pat = decodeRLE(data.rle);
+    const frame = new Timeline(engine,place(pat),pat.rule,data.wrap !== false,
+      Number.isSafeInteger(data.generation) && data.generation>=0 ? data.generation : 0);
+    if (data.origin) frame.origin = capture(place(decodeRLE(data.origin)),data.first || 0);
+    return { time:frame, label:String(data.name || '未命名场景'),
+      demoId:data.demoId, ruleName:data.ruleName,
+      palette:palettes[data.palette] ? data.palette : prefs.palette, viewport:data.viewport };
+  }
+  function restore(s) {
+    time = s.time; label = s.label; demoId = s.demoId; ruleName = s.ruleName;
+    if (prefs.palette !== s.palette) {
+      prefs.palette = s.palette; applySettings();
+    }
+    prefs.wrap = time.wrap;
+    if (Array.isArray(s.viewport) && s.viewport.length === 3 && s.viewport.every(Number.isFinite)) {
+      [view.cx,view.cy,view.zoom] = s.viewport; view.align();
+    } else view.fit(time.frame.cells,true);
+    sync();
+  }
+  function remember(stack, item) {
+    stack.push(item);
+    let count = 0;
+    for (let i = stack.length-1; i>=0; --i) {
+      count += stack[i].time.frames.length;
+      if (count>1050 || stack.length-i > 60) { stack.splice(0,i+1); break; }
+    }
+  }
+  function beforeChange() {
+    pause(); modalResume = false;
+    if (time) remember(undoStack,snapshot());
+    redoStack.length = 0;
+  }
+  function history(back) {
+    const source = back ? undoStack : redoStack;
+    if (!source.length) return;
+    pause();
+    remember(back ? redoStack : undoStack,snapshot());
+    restore(source.pop()); savePrefs();
+  }
+  function newSeed(cells, title, id = null, code = time.rule.code, preferred = ruleName) {
+    beforeChange();
+    time = new Timeline(engine,cells,code,prefs.wrap);
+    label = title; demoId = id; ruleName = preferred;
+    sync();
+  }
+  function loadPattern(pattern, keepRule = false) {
+    const code = keepRule ? time.rule.code : pattern.rule;
+    const changed = time && code !== time.rule.code;
+    newSeed(place(pattern),pattern.title,pattern.id,code,keepRule ? ruleName : '');
+    if (pattern.id === 'wings') view.reset();
+    else view.fit(time.frame.cells,true);
+    setTool('pencil'); closeSide();
+    if (changed) toast('已切换到' + currentRule().name + ' · ' + time.rule.code);
+    else if (pattern.id !== 'wings') toast(pattern.description,3500);
+  }
+  function currentRule() {
+    const list = rules.concat(customRules);
+    const code = time.rule.code;
+    return list.find(r => r.code === code && r.name === ruleName) ||
+      list.find(r => r.code === code) || {name:'未保存规则',code,unsaved:true};
+  }
+  function changeRule(code,name = '') {
+    if (code === time.rule.code) { ruleName = name; sync(); return; }
+    newSeed(time.frame.cells,label,demoId,code,name);
+  }
+  function sync() {
+    $('undo').disabled = undoStack.length === 0;
+    $('redo').disabled = redoStack.length === 0;
+    const rule = currentRule();
+    adjustPlaybackRate();
+    $('rule-name').textContent = rule.name;
+    $('rule-code').textContent = rule.code;
+    $('rules').title = rule.name + ' · ' + rule.code + (rule.description ? '\n' + rule.description : '');
+    $('custom').innerHTML = rule.unsaved ? icon('save')+'保存规则' : icon('plus')+'自定义';
+    setNumbers($('quick-numbers'),time.rule);
+    all('#favorites button').forEach(b => pressed(b,b.dataset.id === demoId));
+    updateStats(); requestDraw(); scheduleSave();
+  }
+  function followDemo() {
+    if (!prefs.follow || !['ship','glider'].includes(demoId) || time.rule.code!==LIFE || stroke) return;
+    const box = bounds(time.frame.cells);
+    if (!box || box.w>8 || box.h>8) return;
+    const x = box.x+box.w/2, y = box.y+box.h/2;
+    const dx = x-view.cx, dy = y-view.cy;
+    const rx = Math.max(1,view.w/view.step*.32-box.w/2);
+    const ry = Math.max(1,view.h/view.step*.31-box.h/2);
+    if (Math.abs(dx)>rx || Math.abs(dy)>ry) {
+      view.cx += dx-clamp(dx,-rx,rx); view.cy += dy-clamp(dy,-ry,ry);
+      view.align();
+    }
+  }
+  function updateStats() {
+    const frame = time.frame;
+    $('gen').textContent = number(frame.generation);
+    $('population').textContent = number(edit ? capture(edit).count : frame.count);
+    $('prev').disabled = time.cursor === 0;
+    $('restart').title = '重置到「' + label + '」的起始状态（R）';
+  }
+  function requestDraw() {
+    dirty = true;
+    if (!raf) raf = requestAnimationFrame(tick);
+  }
+  function tick(now) {
+    raf = 0;
+    if (playing) {
+      credit += Math.max(0,Math.min(220,now-lastTime))*Number($('speed').value)/1000;
+      lastTime = now;
+      if (credit>=1) {
+        while (credit>=1) { time.step(); --credit; }
+        dirty = true; followDemo(); updateStats();
+      }
+      raf = requestAnimationFrame(tick);
+    }
+    if (dirty) {
+      view.draw(time,edit,stamp);
+      $('zoom').textContent = Math.round(view.zoom*100)+'%';
+      $('zoom-in').disabled = view.zoom >= view.maxZoom-.0001;
+      $('zoom-out').disabled = view.zoom <= view.minZoom+.0001;
+      dirty = false;
+    }
+  }
+  function playback(run) {
+    if (playing === run) return;
+    playing = run;
+    app.classList.toggle('running',playing);
+    $('play').innerHTML = icon(playing?'pause':'play')+'<span>'+(playing?'暂停':'开始')+'</span>';
+    $('state').textContent = playing ? '演化中' : '已暂停';
+    if (playing) {
+      lastTime = performance.now(); credit = 0; requestDraw();
+    } else scheduleSave();
+  }
+  function pause() { playback(false); }
+  function step(forward) {
+    pause();
+    if (forward) time.step(); else time.seek(time.cursor-1);
+    followDemo(); updateStats(); requestDraw(); scheduleSave();
+  }
+  function reset() {
+    pause(); time.reset(); updateStats(); requestDraw(); scheduleSave();
+    if (demoId === 'wings') view.reset();
+    else if (time.frame.count) view.fit(time.frame.cells,true);
+  }
+  function rangeStyle(input) {
+    input.style.setProperty('--fill',100*(input.value-input.min)/(input.max-input.min || 1)+'%');
+  }
+  // B0 without S8 flips the empty background on successive generations.
+  // Limit screen updates for this case without changing the user's normal speed.
+  const alternating = rule => rule.birth.includes('0') && !rule.survive.includes('8');
+  function adjustPlaybackRate() {
+    const slow = alternating(time.rule);
+    const slider = $('speed');
+    slider.max = slow ? 2 : 30;
+    slider.value = Math.min(Number(slider.max),prefs.speed);
+    slider.title = slow ? '当前规则会让大片背景明灭，播放速度上限为每秒 2 代。' : '每秒演化的代数';
+    updateSpeed();
+  }
+  function updateSpeed() {
+    $('speed-value').textContent = $('speed').value+' 代/秒';
+    rangeStyle($('speed'));
+  }
+  $('speed').oninput = () => {
+    prefs.speed = Number($('speed').value);
+    updateSpeed(); savePrefs();
+  };
+  on('play',() => playback(!playing));
+  on('prev',() => step(false));
+  on('next',() => step(true));
+  on('restart',reset);
+  on('undo',() => history(true));
+  on('redo',() => history(false));
+  on('clear',() => {
+    newSeed(new Uint8Array(W*H),'空白画布'); view.reset(); setTool('pencil');
+  });
+  on('random',() => {
+    const cells = new Uint8Array(W*H);
+    const w = Math.min(W,Math.floor(view.w/view.base*.74)), h = Math.min(H,Math.floor(view.h/view.base*.7));
+    const left = Math.floor((W-w)/2), top = Math.floor((H-h)/2);
+    for (let y=top; y<top+h; ++y) for (let x=left; x<left+w; ++x)
+      cells[y*W+x] = +(Math.random()*100 < prefs.density);
+    newSeed(cells,'随机细胞'); view.reset(); setTool('pencil');
+  });
+  on('grid',() => {
+    prefs.grid = !prefs.grid; view.showGrid = prefs.grid; view.bgDirty = true;
+    pressed($('grid'),prefs.grid); savePrefs(); requestDraw();
+  });
+  on('expand',() => {
+    closeSide();
+    const focus = app.classList.toggle('focus');
+    pressed($('expand'),focus); $('expand').innerHTML = icon(focus?'shrink':'expand');
+    $('expand').title = focus ? '退出专注模式（Esc）' : '专注模式（F）';
+  });
+  function changeView(fn) { fn(); view.hov = null; requestDraw(); scheduleSave(); }
+  on('zoom-in',() => changeView(() => view.zoomAt(1.25)));
+  on('zoom-out',() => changeView(() => view.zoomAt(.8)));
+  on('zoom',() => changeView(() => view.reset()));
+  on('fit',() => changeView(() => view.fit(time.frame.cells)));
+  window.addEventListener('pagehide',persist);
+  document.addEventListener('visibilitychange',() => {
+    if (document.hidden) { pause(); persist(); }
+  });
+
+  // A single pointer stroke is one undoable edit. A second touch cancels the
+  // uncommitted stroke and changes the gesture to a two-finger zoom.
+  const pointers = new Map();
+  let stroke = null, pinch = null, changed = false, keyboardCell = null;
+  const inside = (x,y) => x>=0 && y>=0 && x<W && y<H;
+  const local = e => {
+    const r = world.getBoundingClientRect();
+    return [e.clientX-r.left,e.clientY-r.top];
+  };
+  function setTool(name, pattern = null) {
+    tool = name; stamp = pattern; view.hov = null; keyboardCell = null;
+    world.dataset.cursor = name;
+    all('[data-tool]').forEach(b => pressed(b,b.dataset.tool === name));
+    pressed($('stamp'),!!stamp);
+    $('stamp-info').hidden = !stamp;
+    if (stamp) $('stamp-title').textContent = stamp.title;
+    $('hint').textContent = {
+      pencil:'左键绘制　右键擦除　滚轮缩放', eraser:'拖动擦除　滚轮缩放',
+      hand:'拖动画布　滚轮缩放', stamp:'点击盖印　R 旋转　M 镜像'
+    }[name];
+    requestDraw();
+  }
+  all('[data-tool]').forEach(b => b.onclick = () => setTool(b.dataset.tool));
+  on('stamp',() => library(true));
+  on('stop-stamp',() => setTool('pencil'));
+  on('rotate',() => {
+    if (!stamp) return;
+    for (let i=0; i<3; i++) stamp = rotate(stamp);
+    requestDraw();
+  });
+  on('mirror',() => {
+    if (!stamp) return;
+    stamp = { ...stamp, points:stamp.points.map(([x,y]) => [stamp.w-x-1,y]) };
+    requestDraw();
+  });
+  function drawPoint(x,y,v) {
+    if (!inside(x,y) || edit[y*W+x] === v) return;
+    edit[y*W+x] = v; changed = true;
+  }
+  function paintLine([x0,y0],[x,y],v) {
+    const n = Math.max(1,Math.abs(x-x0),Math.abs(y-y0));
+    for (let i=0; i<=n; ++i)
+      drawPoint(Math.round(x0+(x-x0)*i/n),Math.round(y0+(y-y0)*i/n),v);
+  }
+  function startEdit(p, erasing) {
+    pause();
+    const [x,y] = p;
+    edit = time.frame.cells.slice(); changed = false;
+    if (stamp && !erasing) {
+      for (const [dx,dy] of stamp.points)
+        drawPoint(x-Math.floor(stamp.w/2)+dx,y-Math.floor(stamp.h/2)+dy,1);
+    } else {
+      const value = erasing ? 0 : +(edit[y*W+x] !== 1);
+      stroke.value = value; drawPoint(x,y,value);
+    }
+    updateStats(); requestDraw();
+  }
+  function commit(cancel) {
+    const data = edit;
+    edit = null; stroke = null; pinch = null;
+    if (!cancel && data && changed) newSeed(data,'手绘图案');
+    else { updateStats(); requestDraw(); }
+    world.dataset.cursor = tool;
+    scheduleSave();
+  }
+  function gesture() {
+    const [[x1,y1],[x2,y2]] = [...pointers.values()];
+    return { x:(x1+x2)/2, y:(y1+y2)/2, gap:Math.max(1,Math.hypot(x1-x2,y1-y2)) };
+  }
+  world.oncontextmenu = e => e.preventDefault();
+  world.onpointerdown = e => {
+    if (e.button>2) return;
+    e.preventDefault(); world.setPointerCapture(e.pointerId);
+    keyboardCell = null;
+    const pos = local(e);
+    pointers.set(e.pointerId,pos);
+    view.hov = null;
+    if (pointers.size>1) {
+      commit(true); pinch = gesture(); return;
+    }
+    const cell = view.position(...pos);
+    const pan = e.button === 1 || e.shiftKey || (tool === 'hand' && e.button !== 2);
+    stroke = { pos, cell, pan };
+    if (pan) world.dataset.cursor = 'grab';
+    else if (inside(...cell)) startEdit(cell,tool==='eraser' || e.button===2);
+  };
+  world.onpointermove = e => {
+    const pos = local(e), cell = view.position(...pos);
+    if (pointers.has(e.pointerId)) pointers.set(e.pointerId,pos);
+    if (pinch && pointers.size>=2) {
+      const now = gesture();
+      view.zoomAt(now.gap/pinch.gap,pinch.x,pinch.y);
+      view.pan(now.x-pinch.x,now.y-pinch.y);
+      pinch = now;
+    } else if (stroke && pointers.has(e.pointerId)) {
+      if (stroke.pan) view.pan(pos[0]-stroke.pos[0],pos[1]-stroke.pos[1]);
+      else if (edit && stroke.value!==undefined) {
+        paintLine(stroke.cell,cell,stroke.value); updateStats();
+      }
+      stroke.cell = cell; stroke.pos = pos;
+    } else if (e.pointerType !== 'touch' && tool!=='hand' && !pinch) {
+      if (view.hov && view.hov[0]===cell[0] && view.hov[1]===cell[1]) return;
+      view.hov = cell;
+    } else return;
+    requestDraw();
+  };
+  world.onpointerup = world.onpointercancel = world.onlostpointercapture = e => {
+    if (!pointers.delete(e.pointerId)) return;
+    if (!pointers.size) commit(e.type === 'pointercancel');
+  };
+  world.onpointerleave = () => { view.hov = null; requestDraw(); };
+  world.addEventListener('wheel',e => {
+    e.preventDefault();
+    if (stroke) return;
+    const dy = e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?240:1);
+    changeView(() => view.zoomAt(Math.exp(-clamp(dy,-200,200)*.0017),...local(e)));
+  },{passive:false});
+
+  // Rule editor and live B/S buttons use the same parser and grid.
+  function numberGrid(element, action, detailed = false) {
+    element.innerHTML = ['birth','survive'].map((kind,row) =>
+      '<div class="number-row '+kind+'"><span>'+(row?'存活':'诞生')+(detailed && innerWidth>680?(row?' S':' B'):'')+
+      '</span>'+Array.from({length:9},(_,n) => '<button type="button" data-kind="'+kind+
+      '" data-n="'+n+'" aria-label="'+(row?'存活':'诞生')+'条件 '+n+' 个邻居" title="'+n+
+      ' 个活邻居时'+(row?'存活':'诞生')+'">'+n+'</button>').join('')+'</div>').join('');
+    all('button',element).forEach(b => b.onclick = () => {
+      pressed(b,b.getAttribute('aria-pressed')!=='true');
+      const active = kind => all('.'+kind+' button[aria-pressed="true"]',element).map(el => el.dataset.n).join('');
+      action('B'+active('birth')+'/S'+active('survive'));
+    });
+  }
+  function setNumbers(element, rule) {
+    all('button',element).forEach(b => pressed(b,rule[b.dataset.kind].includes(b.dataset.n)));
+  }
+  function show(title, html, wide = false) {
+    stopPreview();
+    if (!modal.open) {
+      previousFocus = document.activeElement;
+      modalResume = playing;
+      pause(); closeSide();
+    }
+    $('dialog-title').textContent = title;
+    modal.classList.toggle('wide',wide);
+    all('canvas',content).forEach(c => thumbs.unobserve(c));
+    content.innerHTML = html; content.scrollTop = 0;
+    if (!modal.open) modal.showModal();
+    else $('close').focus({preventScroll:true});
+    all('[data-cancel]',content).forEach(b => b.onclick = () => dismiss());
+  }
+  function dismiss(resume = true) {
+    if (!modal.open) return;
+    stopPreview();
+    if ($('curve')) {
+      time.seek(entryCursor); followDemo(); updateStats(); requestDraw(); scheduleSave();
+    }
+    all('canvas',content).forEach(c => thumbs.unobserve(c));
+    disposePanel?.(); disposePanel = null; recolorPanel = null;
+    modal.close(); content.replaceChildren();
+    if (previousFocus && previousFocus.isConnected) previousFocus.focus({preventScroll:true});
+    if (resume && modalResume) playback(true);
+    modalResume = false;
+  }
+  modal.oncancel = e => { e.preventDefault(); dismiss(); };
+  modal.onclick = e => {
+    if (e.target !== modal) return;
+    const r = modal.getBoundingClientRect();
+    if (e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom) dismiss();
+  };
+  on('close',() => dismiss());
+  function askDelete(title, name, done, cancel) {
+    show(title,'<div class="stack"><p>确认删除「'+esc(name)+'」？删除后无法恢复。</p>'+
+      '<div class="actions"><button id="abort">取消</button><button id="confirm" class="danger bordered">删除</button></div></div>');
+    on('abort',cancel); on('confirm',done);
+  }
+  function editor(existing = null) {
+    const initial = existing || {name:'',code:time.rule.code};
+    show(existing?'编辑规则':'自定义规则',
+      '<form id="edit-rule" class="stack">'+
+      '<label>规则名称<input id="input-name" maxlength="24" placeholder="为新规则取名" autocomplete="off" value="'+esc(initial.name)+'"></label>'+
+      '<label>规则代码<input spellcheck="false" autocomplete="off" id="input-code" maxlength="64" value="'+esc(initial.code)+'"></label>'+
+      '<div id="edit-numbers" class="numbers"></div>'+
+      '<p>每个细胞有 8 个邻居。B 决定空格何时诞生，S 决定活细胞何时存活。点选数字或直接编辑代码。</p>'+
+      '<div class="error" id="err" role="alert"></div>'+
+      '<div class="actions"><button type="button" id="use-rule">仅应用</button><button class="primary" type="submit">保存并应用</button></div></form>');
+    const input = $('input-code'), box = $('edit-numbers');
+    numberGrid(box,code => { input.value = code; $('err').textContent = ''; },true);
+    setNumbers(box,parseRule(initial.code));
+    input.oninput = () => {
+      try { setNumbers(box,parseRule(input.value)); $('err').textContent = ''; }
+      catch (err) { $('err').textContent = err.message; }
+    };
+    function apply(save) {
+      try {
+        const code = parseRule(input.value).code;
+        const name = $('input-name').value.trim();
+        if (save) {
+          if (!name) throw new Error('请填写规则名称。');
+          if (rules.concat(customRules).some(r => r.name === name && r !== existing))
+            throw new Error('这个名称已使用，请换一个名称。');
+          const list = customRules.slice();
+          if (existing) list[list.indexOf(existing)] = {name,code};
+          else list.unshift({name,code});
+          if (!store('rules',list)) throw new Error('规则未保存。请允许浏览器使用本地存储，或先仅应用规则。');
+          customRules = list;
+        }
+        changeRule(code,save?name:'');
+        dismiss(false); toast((save?'已保存并应用「'+name+'」':'已应用规则')+' · '+code);
+      } catch (err) { $('err').textContent = err.message; }
+    }
+    $('edit-rule').onsubmit = e => { e.preventDefault(); apply(true); };
+    on('use-rule',() => apply(false));
+    $('input-name').focus();
+  }
+  function ruleList() {
+    const active = currentRule();
+    const section = (list,custom) => '<div class="rule-list">'+list.map((r,i) =>
+      '<div class="rule-option"><button data-rule="'+i+'" data-source="'+(custom?'mine':'preset')+'" aria-pressed="'+(r===active)+'">'+
+      '<span class="between"><b>'+esc(r.name)+'</b><code>'+esc(r.code)+'</code></span>'+
+      (r.description?'<small>'+esc(r.description)+'</small>':'')+'</button>'+
+      (custom?'<button class="square" aria-label="编辑规则" data-edit="'+i+'">'+icon('pencil')+'</button>'+
+      '<button class="square danger" aria-label="删除规则" data-del="'+i+'">'+icon('trash')+'</button>':'')+'</div>').join('')+'</div>';
+    show('选择演化规则','<div class="stack"><div><div class="section-title"><h3>我的规则</h3>'+
+      '<button class="link" id="create-rule">'+icon('plus')+'自定义</button></div>'+
+      (customRules.length?section(customRules,true):'<p>保存的自定义规则会显示在这里。</p>')+
+      '</div><div><h3 class="section-title">内置规则</h3>'+section(rules,false)+'</div></div>');
+    on('create-rule',() => editor());
+    all('[data-rule]',content).forEach(b => b.onclick = () => {
+      const rule = (b.dataset.source==='mine'?customRules:rules)[+b.dataset.rule];
+      changeRule(rule.code,rule.name); dismiss(false);
+    });
+    all('[data-edit]',content).forEach(b => b.onclick = () => editor(customRules[+b.dataset.edit]));
+    all('[data-del]',content).forEach(b => b.onclick = () => {
+      const r = customRules[+b.dataset.del];
+      askDelete('删除规则',r.name,() => {
+        const list = customRules.filter(t => t!==r);
+        if (!store('rules',list)) { show('删除失败','<p>请检查本地存储权限。</p>'); return; }
+        customRules = list;
+        if (r.name === ruleName) ruleName = '';
+        sync(); ruleList();
+      },ruleList);
+    });
+  }
+  on('rules',ruleList); on('custom',() => editor());
+  numberGrid($('quick-numbers'),code => changeRule(code));
+
+  // The gallery renders actual coordinates, including the stamp previews.
+  const observed = new WeakMap();
+  function paintMini(el) {
+    const item = observed.get(el);
+    if (item) preview(el,item.pattern,item.hue,view.light);
+  }
+  const thumbs = new ResizeObserver(entries => entries.forEach(e => paintMini(e.target)));
+  function bindMini(el,pattern,hue) {
+    observed.set(el,{pattern,hue});
+    thumbs.observe(el);
+  }
+  function refreshPreviews() { all('.card canvas, .scene-preview').forEach(paintMini); }
+  // Hover previews are discarded when the pointer leaves. Never advance
+  // the user's timeline just to animate a gallery card.
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let miniTimer = 0, miniCanvas = null;
+  function stopPreview() {
+    clearTimeout(miniTimer);
+    if (miniCanvas?.isConnected) paintMini(miniCanvas);
+    miniCanvas = null;
+  }
+  function animateMini(canvas, pattern) {
+    stopPreview();
+    if (reduceMotion.matches) return;
+    miniCanvas = canvas;
+    const demo = new Timeline(engine,place(pattern),pattern.rule,false,0,2);
+    const limit = {blink:2,toad:2,beacon:2,pulsar:3,glider:4,ship:4,gun:30,replicator:12}[pattern.id] || 20;
+    const moving = pattern.id==='glider' || pattern.id==='ship';
+    const init = bounds(demo.frame.cells);
+    function advanceMini() {
+      if (!canvas.isConnected || document.hidden || reduceMotion.matches) { stopPreview(); return; }
+      if (demo.frame.generation>=limit || !demo.frame.count) {
+        demo.reset(); paintMini(canvas);
+        miniTimer = setTimeout(advanceMini,750); return;
+      }
+      const frame = demo.step(), box = bounds(frame.cells);
+      if (box) {
+        // Stationary oscillators keep the same center. Recenter on a moving ship.
+        const x = moving ? box.x : Math.min(init.x,box.x);
+        const y = moving ? box.y : Math.min(init.y,box.y);
+        const w = moving ? box.w : Math.max(init.x+init.w,box.x+box.w)-x;
+        const h = moving ? box.h : Math.max(init.y+init.h,box.y+box.h)-y;
+        const points = [];
+        for (let j=y;j<y+h;j++) for (let i=x;i<x+w;i++) if (frame.cells[j*W+i]) points.push([i-x,j-y]);
+        preview(canvas,{w,h,points},pattern.hue,view.light);
+      }
+      miniTimer = setTimeout(advanceMini,limit<=4?330:180);
+    }
+    miniTimer = setTimeout(advanceMini,580);
+  }
+  function renderCards(container, items, mode = 'favorite') {
+    all('canvas',container).forEach(c => thumbs.unobserve(c));
+    container.innerHTML = items.map(p =>
+      '<button class="card" data-id="'+p.id+'" aria-pressed="'+(mode!=='stamp' && demoId===p.id)+'" aria-label="'+p.title+'" title="'+p.description+'">'+
+      icon('check')+'<canvas aria-hidden="true"></canvas><b>'+p.title+'</b>'+
+      (mode!=='favorite'?'<small>'+p.description+'</small>':'')+
+      (mode==='library' && p.rule!==LIFE ? '<span>'+rules.find(r => r.code===p.rule).name+'</span>':'')+'</button>').join('');
+    all('button',container).forEach((b,i) => {
+      const pattern = items[i];
+      const canvas = b.querySelector('canvas');
+      bindMini(canvas,pattern,pattern.hue);
+      b.onpointerenter = e => { if (e.pointerType==='mouse') animateMini(canvas,pattern); };
+      b.onpointerleave = stopPreview;
+      b.onclick = () => {
+        stopPreview();
+        const keep = !!$('keep-rule')?.checked;
+        dismiss(false);
+        if (mode === 'stamp') { setTool('stamp',pattern); toast('点击画布放置「'+pattern.title+'」'); }
+        else loadPattern(pattern,keep);
+      };
+    });
+  }
+  function library(asStamp = false) {
+    const categories = ['全部','创意','飞船','振荡','异规则','其他'];
+    show(asStamp?'选择印章':'演示图案',
+      '<div class="stack"><p>'+(asStamp?'选择后点击画布叠加图案。印章保留当前的演化规则。':
+      '悬停预览演化，选择图案后点击开始或单步观察。载入图案后可撤销。')+'</p>'+
+      (!asStamp?'<label class="between setting-row">沿用当前规则 '+esc(time.rule.code)+'<input type="checkbox" id="keep-rule"></label>':'')+
+      '<div class="tabs">'+categories.map((name,i) => '<button data-filter="'+i+'">'+name+'</button>').join('')+
+      '</div></div><div id="library" class="library"></div>',true);
+    function filter(i) {
+      all('[data-filter]').forEach(b => pressed(b,+b.dataset.filter===i));
+      const list = patterns.filter(p => i===0 || categories[i]===p.category ||
+        (i===categories.length-1 && !categories.includes(p.category)));
+      renderCards($('library'),list,asStamp?'stamp':'library');
+    }
+    all('[data-filter]').forEach(b => b.onclick = () => filter(+b.dataset.filter));
+    filter(0);
+  }
+  function renderColors() {
+    $('palette-name').textContent = palettes[prefs.palette].name;
+    $('palettes').innerHTML = palettes.map((p,i) =>
+      '<button aria-label="'+p.name+'" title="'+p.name+'" aria-pressed="'+(i===prefs.palette)+
+      '" style="background:linear-gradient(140deg,'+p.stops.join(',')+')">'+icon('check')+'</button>').join('');
+    all('#palettes button').forEach((b,i) => b.onclick = () => {
+      prefs.palette = i; applySettings(); savePrefs(); scheduleSave();
+      if (smallScreen.matches) closeSide();
+    });
+  }
+  function openSide(section) {
+    $('toast').hidden = true;
+    $('sidebar').dataset.sheet = section;
+    $('sidebar').classList.add('open'); $('shade').hidden = false;
+    $('side-inner').scrollTop = 0;
+    document.querySelector('main').inert = true;
+    document.querySelector('header').inert = true;
+    $('hide-side').focus({preventScroll:true});
+  }
+  function closeSide() {
+    $('sidebar').classList.remove('open'); $('shade').hidden = true;
+    document.querySelector('main').inert = false;
+    document.querySelector('header').inert = false;
+  }
+  on('shade',closeSide); on('hide-side',closeSide);
+  smallScreen.addEventListener('change',closeSide);
+  on('mobile-rule',() => openSide('rule'));
+  on('mobile-gallery',() => library());
+  on('mobile-color',() => openSide('color'));
+  on('gallery',() => library());
+  function saveScene() {
+    let suggested = label;
+    let n = 2;
+    while (scenes.some(s => s.name === suggested)) suggested = label.slice(0,25)+' '+n++;
+    show('保存场景','<form id="save-form" class="stack">'+
+      '<label>场景名称<input id="scene-name" autocomplete="off" maxlength="32" value="'+esc(suggested)+'"></label>'+
+      '<p>保存第 '+number(time.frame.generation)+' 代的图案、规则、边界和配色。可在本浏览器的「我的场景」中打开。</p>'+
+      '<p id="err" class="error" role="alert"></p>'+
+      '<div class="actions"><button type="button" data-cancel>取消</button><button class="primary" type="submit">保存</button></div></form>');
+    $('scene-name').focus(); $('scene-name').select();
+    $('save-form').onsubmit = e => {
+      e.preventDefault();
+      const name = $('scene-name').value.trim();
+      if (!name) { $('err').textContent = '请填写场景名称。'; return; }
+      if (scenes.some(s => s.name === name)) { $('err').textContent = '这个名称已存在，请换一个名称。'; return; }
+      const data = [serialize(name),...scenes];
+      if (!store('scenes',data)) { $('err').textContent = '保存失败，请检查本地存储空间和权限。'; return; }
+      scenes = data;
+      dismiss(); toast('已保存「'+name+'」');
+    };
+  }
+  function sceneList() {
+    const blocks = scenes.map((s,i) =>
+      '<div class="scene"><button data-scene="'+i+'"><canvas class="scene-preview"></canvas><span><b>'+
+      esc(s.name)+'</b><small>第 '+number(s.generation || 0)+' 代</small></span></button>'+
+      '<button class="square danger" aria-label="删除场景" data-trash="'+i+'">'+icon('trash')+'</button></div>').join('');
+    show('我的场景','<div class="stack"><div class="tabs"><button id="import">'+icon('import')+'导入 RLE</button>'+
+      '<button id="export">'+icon('export')+'导出当前图案</button></div>'+
+      (blocks || '<div class="empty">'+icon('folder')+'<h3>还没有保存的场景</h3><p>试试画一个图案，或者保存当前这一代。</p></div>')+
+      '<button class="bordered" id="save-current">'+icon('save')+'保存当前场景</button></div>');
+    on('save-current',saveScene); on('import',importDialog); on('export',exportDialog);
+    all('[data-scene]',content).forEach(b => {
+      const scene = scenes[+b.dataset.scene];
+      try {
+        const pattern = decodeRLE(scene.rle);
+        const cropped = decodeRLE(encodeRLE(place(pattern),pattern.rule));
+        bindMini(b.querySelector('canvas'),cropped,scene.palette || 0);
+        b.onclick = () => {
+          const data = sceneState(scene);
+          beforeChange(); restore(data); savePrefs();
+          setTool('pencil'); dismiss(false); toast('已打开「'+scene.name+'」');
+        };
+      } catch {
+        b.disabled = true; b.querySelector('small').textContent = '无法读取此场景';
+      }
+    });
+    all('[data-trash]',content).forEach(b => b.onclick = () => {
+      const scene = scenes[+b.dataset.trash];
+      askDelete('删除场景',scene.name,() => {
+        const list = scenes.filter(s => s!==scene);
+        if (!store('scenes',list)) { show('删除失败','<p>请检查本地存储权限。</p>'); return; }
+        scenes = list; sceneList();
+      },sceneList);
+    });
+  }
+  function importDialog() {
+    show('导入图案','<form class="stack" id="import-form"><p>粘贴二态 RLE 文本，或选择文件。最大尺寸为 '+W+' × '+H+'，省略规则时使用康威规则。</p>'+
+      '<input type="file" id="file" accept=".rle,.txt" aria-label="选择图案文件">'+
+      '<textarea id="rle-input" aria-label="RLE 图案代码" spellcheck="false" maxlength="500000" placeholder="x = 3, y = 3, rule = B3/S23&#10;bo$2bo$3o!"></textarea>'+
+      '<div class="error" id="err" role="alert"></div><div class="actions"><button data-cancel type="button">取消</button>'+
+      '<button class="primary" type="submit">载入图案</button></div></form>');
+    const field = $('rle-input'), error = $('err');
+    $('file').onchange = async e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        if (file.size>500000) throw new Error('文件不能超过 500 KB。');
+        field.value = await file.text(); error.textContent = '';
+      } catch (err) { field.value = ''; error.textContent = err.message; }
+    };
+    $('import-form').onsubmit = e => {
+      e.preventDefault();
+      try {
+        const pattern = decodeRLE(field.value);
+        newSeed(place(pattern),pattern.title || '导入图案',null,pattern.rule,'');
+        view.fit(time.frame.cells,true); setTool('pencil'); dismiss(false); toast('已载入图案');
+      } catch (err) { error.textContent = err.message; }
+    };
+  }
+  function exportDialog() {
+    const name = label.replace(/[\r\n]/g,' ');
+    const text = '#N '+name+'\n'+encodeRLE(time.frame.cells,time.rule.code);
+    show('导出当前图案','<div class="stack"><p>导出当前图案及演化规则，可在其他支持二态 RLE 的工具中打开。</p>'+
+      '<textarea readonly aria-label="RLE 图案" id="rle-output" spellcheck="false"></textarea>'+
+      '<div class="actions"><button id="copy">复制文本</button><button id="download" class="primary">'+icon('export')+'下载 RLE</button></div></div>');
+    $('rle-output').value = text;
+    on('copy',async () => {
+      const output = $('rle-output'), btn = $('copy');
+      try { await navigator.clipboard.writeText(text); btn.textContent = '已复制'; }
+      catch { output.focus(); output.select(); btn.textContent = '请手动复制'; }
+    });
+    on('download',() => {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
+      a.download = 'Cellarium-'+time.frame.generation+'.rle';
+      a.click(); setTimeout(() => URL.revokeObjectURL(a.href),3000);
+    });
+  }
+  on('save',saveScene); on('scenes',sceneList);
+
+  // Population history. Scrubbing previews real frames, with an explicit
+  // restore point when the panel is closed without selecting a generation.
+  let entryCursor = 0;
+  function chart() {
+    const canvas = $('curve'), frame = time.frame;
+    $('at-gen').textContent = number(frame.generation);
+    $('at-count').textContent = number(frame.count);
+    $('at-born').textContent = time.cursor ? '+'+number(frame.born) : '—';
+    $('at-died').textContent = time.cursor ? '−'+number(frame.died) : '—';
+    const slider = $('scrub');
+    slider.value = time.cursor; rangeStyle(slider);
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    const dpr = clamp(devicePixelRatio,1,3);
+    canvas.width = Math.round(w*dpr); canvas.height = Math.round(h*dpr);
+    const c = canvas.getContext('2d'); c.scale(dpr,dpr);
+    const styles = getComputedStyle(document.documentElement);
+    const color = prop => styles.getPropertyValue(prop).trim();
+    const max = Math.max(1,...time.frames.map(f => f.count)), last = Math.max(1,time.frames.length-1);
+    const px = i => 12+i*(w-24)/last;
+    const py = i => h-12-time.frames[i].count*(h-24)/max;
+    c.strokeStyle = color('--border');
+    for (let i=0; i<5; i++) {
+      const y = 12+i*(h-24)/4;
+      c.beginPath(); c.moveTo(12,y); c.lineTo(w-12,y); c.stroke();
+    }
+    c.beginPath(); c.moveTo(px(0),py(0));
+    for (let i=1;i<time.frames.length;i++) c.lineTo(px(i),py(i));
+    c.lineWidth = 2; c.strokeStyle = color('--mint'); c.stroke();
+    c.lineTo(px(time.frames.length-1),h-12); c.lineTo(px(0),h-12); c.closePath();
+    const fill = c.createLinearGradient(0,0,0,h);
+    fill.addColorStop(0,color('--mint')+'52'); fill.addColorStop(1,color('--mint')+'00');
+    c.fillStyle = fill; c.fill();
+    const x = px(time.cursor), y = py(time.cursor);
+    c.lineWidth = 1; c.strokeStyle = color('--accent');
+    c.beginPath(); c.moveTo(x,6); c.lineTo(x,h-6); c.stroke();
+    c.fillStyle = color('--accent');
+    c.beginPath(); c.arc(x,y,4.5,0,Math.PI*2); c.fill();
+  }
+  function historyPanel() {
+    entryCursor = time.cursor;
+    const last = time.frames.length-1;
+    show('种群变化与回放','<div class="stack"><div class="between"><h3>'+esc(label)+'</h3><code>'+
+      esc(time.rule.code)+'</code></div><div class="metrics">'+
+      ['代数','存活','新生','消亡'].map((title,i) => '<div><small>'+title+'</small><strong id="at-'+
+        ['gen','count','born','died'][i]+'"></strong></div>').join('')+
+      '</div><canvas id="curve" aria-label="存活细胞数随代数变化"></canvas>'+
+      '<div><input type="range" class="history" id="scrub" min="0" max="'+last+'" aria-label="回看代数" '+(!last?'disabled':'')+'>'+
+      '<div class="between"><small>第 '+number(time.frames[0].generation)+' 代</small><small>第 '+
+      number(time.frames[last].generation)+' 代</small></div></div>'+
+      '<p>'+(last?'拖动滑块，或点击曲线选择某一代。可回看最近 512 代，修改图案或规则后会从第 0 代重新记录。':
+      '点击开始或下一代，演化后就能在这里回看。')+'</p>'+
+      '<div class="actions"><button data-cancel>返回</button><button id="choose-frame" class="primary" '+(!last?'disabled':'')+'>回到这一代</button></div></div>');
+    function scrub(i) { time.seek(i); chart(); updateStats(); requestDraw(); }
+    $('scrub').oninput = e => scrub(+e.target.value);
+    const curve = $('curve');
+    function point(e) {
+      const rect = curve.getBoundingClientRect();
+      scrub(Math.round((e.clientX-rect.left-12)/(rect.width-24)*last));
+    }
+    curve.onpointerdown = e => { curve.setPointerCapture(e.pointerId); point(e); };
+    curve.onpointermove = e => { if (curve.hasPointerCapture(e.pointerId)) point(e); };
+    on('choose-frame',() => { entryCursor = time.cursor; dismiss(false); scheduleSave(); });
+    chart();
+  }
+  on('stats',historyPanel);
+
+  function settings() {
+    const option = (value,title,current) => '<option value="'+value+'" '+(value===current?'selected':'')+'>'+title+'</option>';
+    const toggle = (key,title) => '<label class="between setting-row">'+title+
+      '<input type="checkbox" id="pref-'+key+'" '+(prefs[key]?'checked':'')+'></label>';
+    show('设置','<div class="stack">'+
+      '<div><h3 class="section-title">外观主题</h3><div class="tabs">'+
+      [['light','日间','sun'],['dark','夜间','moon'],['auto','跟随系统','system']].map(([key,title,img]) =>
+        '<button data-theme-choice="'+key+'" aria-pressed="'+(prefs.theme===key)+'">'+icon(img)+title+'</button>').join('')+
+      '</div></div>'+
+      '<label class="between setting-row">字体大小<select id="font">'+[[14,'小'],[15,'标准'],[17,'大'],[18,'特大']].map(([v,t]) =>
+        option(v,t+' · '+v+' px',prefs.font)).join('')+'</select></label>'+
+      '<div><label class="between setting-row">默认窗口大小<select id="size">'+
+        ['auto','1024x720','1280x800','1440x900','1600x1000','1920x1080'].map(s =>
+          option(s,s==='auto'?'自适应':s.replace('x',' × '),prefs.size)).join('')+'</select></label>'+
+      '<small>下次打开时生效。普通标签页会限制游戏区域大小。</small>'+
+      '<div><button id="pop" class="link">'+icon('arrow')+'在独立窗口打开</button></div><small id="pop-error" role="alert"></small></div>'+
+      '<div class="stack split">'+toggle('glow','夜间细胞辉光')+toggle('trails','显示消亡轨迹')+toggle('follow','跟随滑翔机和轻型飞船')+
+      '<label class="between setting-row">画布边界<select id="wrap">'+
+      option('wrap','环绕相连',prefs.wrap?'wrap':'fixed')+option('fixed','固定边界',prefs.wrap?'wrap':'fixed')+'</select></label>'+
+      '<label class="between setting-row">随机密度<span class="row"><input id="density" type="range" min="5" max="90" value="'+prefs.density+'">'+
+      '<output id="density-val">'+prefs.density+'%</output></span></label></div>'+
+      '<div class="actions"><button class="primary" data-cancel>完成</button></div></div>');
+    all('[data-theme-choice]').forEach(b => b.onclick = () => {
+      prefs.theme = b.dataset.themeChoice;
+      all('[data-theme-choice]').forEach(el => pressed(el,el===b));
+      applySettings(); savePrefs();
+    });
+    $('font').onchange = e => { prefs.font = Number(e.target.value); applySettings(); savePrefs(); };
+    $('size').onchange = e => { prefs.size = e.target.value; savePrefs(); };
+    on('pop',() => {
+      persist();
+      const [width,height] = windowSize() || [Math.min(1440,screen.availWidth),Math.min(900,screen.availHeight)];
+      const child = window.open(location.href,'_blank','popup,width='+width+',height='+height);
+      if (child) { child.opener = null; dismiss(false); }
+      else $('pop-error').textContent = '浏览器阻止了弹窗，请允许本页打开独立窗口。';
+    });
+    for (const key of ['glow','trails','follow']) $('pref-'+key).onchange = e => {
+      prefs[key] = e.target.checked; applySettings(); savePrefs();
+    };
+    $('wrap').onchange = e => {
+      prefs.wrap = e.target.value==='wrap';
+      newSeed(time.frame.cells,label,demoId); savePrefs();
+    };
+    rangeStyle($('density'));
+    $('density').oninput = e => {
+      prefs.density = Number(e.target.value); $('density-val').textContent = prefs.density+'%';
+      rangeStyle(e.target); savePrefs();
+    };
+  }
+  on('settings',settings);
+  on('help',() => {
+    const shortcuts = [['空格','开始或暂停'],['←  /  →','上一代或下一代'],['R','回到起始图案'],['B / E / H','画笔、橡皮擦、平移'],
+      ['T','选择印章，盖印时用 R 旋转、M 镜像'],['Ctrl + Z / Y','撤销或重做编辑'],['+ / − / 0','放大、缩小、适应图案'],
+      ['G / F','网格、专注模式'],['Ctrl + S','保存场景'],['Esc','关闭面板或退出当前工具']];
+    show('怎么玩','<div class="stack">'+
+      '<div><h3>从一次演化开始</h3><p>选择一个演示图案，点「开始」。用左右单步键观察相邻两代，点击左上角的代数和存活数可以回看历史。</p></div>'+
+      '<div><h3>画出自己的世界</h3><p>点击格子切换生死，拖动连续绘制，右键擦除。按住 Shift 拖动画布，滚轮缩放。触屏可双指缩放和平移。印章可以叠加多个图案。</p></div>'+
+      '<div><h3>规则如何生效</h3><p>每一代同时更新。每格查看周围 8 格，B 表示诞生，S 表示存活。例如 B3/S23 中，空格有 3 个活邻居时诞生，活细胞有 2 或 3 个活邻居时存活。其他情况都变为空格。</p></div>'+
+      '<p>直接点右侧数字可试改规则，再点「自定义」或「保存规则」为它命名。修改规则或绘图会以当前布局重新计代，撤销可恢复编辑前的世界。配色和轨迹只影响显示。</p>'+
+      '<p>画布为 '+W+' × '+H+' 格。默认相对的边缘彼此相连，可在设置中改为固定边界。图案离开视野时，点右下角的适应图案按钮。</p>'+
+      '<h3 class="split">快捷键</h3><div class="shortcuts">'+shortcuts.map(([k,v]) => '<kbd>'+k+'</kbd><span>'+v+'</span>').join('')+
+      '</div><small>规则、场景和设置保存在当前浏览器中。通过「我的场景」可以导入和导出 RLE 图案。</small></div>');
+  });
+
+  document.addEventListener('keydown', e => {
+    if (modal.open || e.isComposing || e.altKey || stroke) return;
+    const key = e.key.toLowerCase();
+    if (key==='escape') {
+      if ($('sidebar').classList.contains('open')) closeSide();
+      else if (app.classList.contains('focus')) $('expand').click();
+      else if (tool!=='pencil') setTool('pencil');
+      return;
+    }
+    if (e.target.tagName==='INPUT' && key.startsWith('arrow')) return;
+    if (e.metaKey || e.ctrlKey) {
+      if (key==='z') history(!e.shiftKey);
+      else if (key==='y') history(false);
+      else if (key==='s') saveScene();
+      else return;
+      e.preventDefault(); return;
+    }
+    if (e.target===world && (key.startsWith('arrow') || key==='enter')) {
+      e.preventDefault();
+      if (!keyboardCell) keyboardCell = [Math.floor(view.cx),Math.floor(view.cy)];
+      const delta = {arrowup:[0,-1],arrowdown:[0,1],arrowleft:[-1,0],arrowright:[1,0]}[key];
+      if (delta) {
+        keyboardCell = [clamp(keyboardCell[0]+delta[0],0,W-1),clamp(keyboardCell[1]+delta[1],0,H-1)];
+      } else {
+        stroke = {}; startEdit(keyboardCell,tool==='eraser'); commit(false);
+      }
+      const [x,y] = keyboardCell;
+      const sx = view.ox+(x+.5)*view.step, sy = view.oy+(y+.5)*view.step;
+      if (sx<0 || sx>=view.w || sy<0 || sy>=view.h) {
+        view.cx=x+.5; view.cy=y+.5; view.align();
+      }
+      view.hov = keyboardCell;
+      requestDraw(); return;
+    }
+    // Space always toggles playback, even just after clicking a pattern.
+    // Enter retains the native activation behavior of the focused button.
+    const actions = {
+      ' ':'play',arrowleft:'prev',arrowright:'next',r:stamp?'rotate':'restart',
+      m:stamp?'mirror':null,t:'stamp',g:'grid',f:'expand','+':'zoom-in','=':'zoom-in','-':'zoom-out',
+      '0':'fit','?':'help'
+    };
+    const selectTool = { b:'pencil', e:'eraser', h:'hand' }[key];
+    if (selectTool) setTool(selectTool);
+    else if (actions[key]) {
+      if (!e.repeat || ['arrowleft','arrowright','+','=','-'].includes(key)) $(actions[key]).click();
+    } else return;
+    e.preventDefault();
+  });
+  world.onblur = () => { view.hov = null; keyboardCell = null; requestDraw(); };
+  // Two isolated timelines run from the same seed. Their cameras always share
+  // one extent, so differing cells are compared at the same pixel coordinates.
+  function compareRules() {
+    const active = currentRule();
+    const list = rules.concat(customRules);
+    if (active.unsaved) list.unshift(active);
+    const initial = [list.indexOf(active),list.findIndex(r => r.code===(active.code===LIFE?'B36/S23':LIFE))];
+    const seed = time.frame.cells;
+    const panels = ['左侧','右侧'].map((side,i) =>
+      '<section class="test-panel"><select id="rule-'+i+'" aria-label="'+side+'规则">'+list.map((r,j) =>
+        '<option value="'+j+'" '+(initial[i]===j?'selected':'')+'>'+esc(r.name)+'</option>').join('')+
+      '</select><code id="code-'+i+'"></code><canvas id="test-'+i+'" aria-label="'+side+'演化画布"></canvas>'+
+      '<div class="between"><small>存活 <b id="pop-'+i+'"></b></small><button id="apply-'+i+'" class="link">载入画布'+icon('right')+'</button></div></section>').join('');
+    show('规则对比','<div class="stack">'+
+      '<p>以当前画布为起点，两侧同步演化。切换规则会重新开始，关闭窗口可保留原场景。</p>'+
+      '<div class="compare-panels">'+panels+'</div>'+
+      '<div class="comparison-summary"><span>第 <strong id="test-gen">0</strong> 代</span><span>状态不同 <strong id="test-diff">0</strong> 格</span></div>'+
+      '<div class="test-controls"><button id="test-play" class="primary">'+icon('play')+'开始对比</button>'+
+      '<button id="test-next">'+icon('next')+'下一代</button><button id="test-reset">'+icon('reset')+'重置</button></div></div>',true);
+    const views = [new BoardView($('test-0')),new BoardView($('test-1'))];
+    const simulations = [], union = new Uint8Array(seed.length);
+    let timer = 0, extent;
+    function render() {
+      const left = simulations[0].frame, right = simulations[1].frame;
+      let diff = 0;
+      for (let i=0; i<union.length; ++i) {
+        union[i] = left.cells[i] | right.cells[i];
+        diff += left.cells[i] ^ right.cells[i];
+      }
+      const box = bounds(union);
+      if (box) {
+        if (!extent) extent = {x:box.x,y:box.y,r:box.x+box.w,b:box.y+box.h};
+        extent.x = Math.min(extent.x,box.x); extent.y = Math.min(extent.y,box.y);
+        extent.r = Math.max(extent.r,box.x+box.w); extent.b = Math.max(extent.b,box.y+box.h);
+      }
+      $('test-gen').textContent = number(left.generation); $('test-diff').textContent = number(diff);
+      views.forEach((v,i) => {
+        if (v.light!==view.light || v.palette!==prefs.palette) v.setPalette(prefs.palette,view.light);
+        if (extent && v.w>0) {
+          const z = Math.min(22,v.w/(extent.r-extent.x+5),v.h/(extent.b-extent.y+5))/v.base;
+          const x = (extent.x+extent.r)/2, y = (extent.y+extent.b)/2;
+          if (z!==v.zoom || x!==v.cx || y!==v.cy) {
+            v.cx=x; v.cy=y; v.zoom=z; v.align();
+          }
+        }
+        v.draw(simulations[i]);
+        $('pop-'+i).textContent = number(simulations[i].frame.count);
+      });
+    }
+    function stop() {
+      clearInterval(timer); timer = 0;
+      $('test-play').innerHTML = icon('play')+'开始对比';
+    }
+    function advance() {
+      if (document.hidden) { stop(); return; }
+      for (const simulation of simulations) simulation.step();
+      render();
+    }
+    function resetBoth() {
+      stop(); extent = null;
+      views.forEach((v,i) => {
+        const choice = list[+$('rule-'+i).value];
+        simulations[i] = new Timeline(engine,seed,choice.code,time.wrap,0,64);
+        $('code-'+i).textContent = choice.code;
+        v.glow = prefs.glow; v.showGrid = prefs.grid; v.trails = prefs.trails;
+        v.resize();
+      });
+      render();
+    }
+    const observer = new ResizeObserver(() => {
+      if (!$('test-gen')) return;
+      for (const v of views) v.resize();
+      render();
+    });
+    views.forEach((v,i) => {
+      observer.observe(v.canvas);
+      $('rule-'+i).onchange = resetBoth;
+      on('apply-'+i,() => {
+        const sim = simulations[i], name = list[+$('rule-'+i).value].name;
+        beforeChange();
+        time = new Timeline(engine,seed,sim.rule.code,sim.wrap);
+        time.frames = sim.frames; time.cursor = sim.cursor;
+        if (time.frames[0].generation===0) time.origin = time.frames[0];
+        ruleName = name;
+        view.fit(time.frame.cells,true); setTool('pencil');
+        sync(); dismiss(false); toast('已载入「'+name+'」的第 '+time.frame.generation+' 代');
+      });
+    });
+    on('test-play',() => {
+      if (timer) { stop(); return; }
+      $('test-play').innerHTML = icon('pause')+'暂停对比';
+      const speed = simulations.some(sim => alternating(sim.rule)) ? Math.min(2,prefs.speed) : prefs.speed;
+      advance(); timer = setInterval(advance,1000/speed);
+    });
+    on('test-next',() => { stop(); advance(); });
+    on('test-reset',resetBoth);
+    disposePanel = () => { stop(); observer.disconnect(); };
+    recolorPanel = render;
+    resetBoth();
+  }
+  on('compare',compareRules);
+
+  renderCards($('favorites'),patterns.slice(0,6));
+  view.resize();
+  applySettings();
+  const current = read('current',null);
+  if (current) {
+    try { restore(sceneState(current)); }
+    catch { toast('上次的场景无法读取，已打开默认图案。'); }
+  }
+  if (!time) loadPattern(patterns[0]);
+  if (unavailable) toast(memoryWarning,4200);
+  new ResizeObserver(() => { view.resize(); requestDraw(); }).observe(world);
+  window.addEventListener('resize',() => { view.resize(); refreshPreviews(); requestDraw(); });
+})(window.Cellarium);
+
+</script>
+</body>
+</html>

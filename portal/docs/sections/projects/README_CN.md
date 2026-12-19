@@ -6,41 +6,46 @@
 
 [GitHub Pages](https://etherealnymph.github.io/web-projects/portal/projects.html) · [分区源码](../../../projects.html) · [本地打开](http://127.0.0.1:8123/portal/projects.html)
 
-## 项目清单 (38)
+## 项目清单 (43)
 
 部分项目含多个入口，每张卡片计数一次。知集、博客和行情服务需要单独启动，详见[本地启动指南](../../../local-services.html)。
 
 | 项目 | 用途 | 仓库文件 |
 | --- | --- | --- |
+| Cellarium · 生命游戏 | 并排比较两种细胞演化规则，沿种群曲线回到任意一代。 | [打开](../../../../cellarium/index.html) · [说明](../../../../cellarium/README.md) |
+| OrbitPix · 照片建模 | 导入不同角度的照片，生成可旋转、缩放的 3D 视图。 | [打开](../../../../OrbitPix/app/index.html) · [说明](../../../../OrbitPix/README.md) |
+| 下载中心 | 下载 17 款软件和 4 份数学竞赛练习卷，按平台选择安装包或源码。 | [打开](../../../../portal/downloads.html) · [说明](../../../../tools/README.md) |
+| InkRun · 文档与代码编辑器 | 在 Android 上编辑文档和代码，运行本地 Python 示例。 | [打开](../../../../portal/downloads.html#inkrun) · [说明](../../../../InkRun/README.md) |
+| StreamHarbor | 在 Windows 或 Android 上解析视频链接，下载到本机。 | [打开](../../../../portal/downloads.html#streamharbor) · [说明](../../../../streamharbor/README.md) |
 | 票匣 · 发票工作台 | 规范 PDF 发票名称、按限额凑票，用已报销金额查找可能遗漏的发票。 | [源码](../../../../invoice-studio/index.html) · [说明](../../../../invoice-studio/README.md) |
-| 数字滤波实验室 | 使用模拟信号或麦克风，实时对比 IIR、FIR 滤波前后的波形、频谱和幅频响应。 | [源码](../../../../digital-filter-lab/index.html) |
+| 数字滤波实验室 | 使用模拟信号或麦克风，实时对比 IIR、FIR 滤波前后的波形、频谱和幅频响应。 | [源码](../../../../digital-filter-lab/index.html) · [说明](../../../../digital-filter-lab/README.md) |
 | GM/ID Studio | 浏览晶体管参数曲线和工作点。 | [源码](../../../../gm-id-studio/dist/GM-ID-Studio.html) · [说明](../../../../gm-id-studio/README_CN.md) |
-| 霓虹疾驰 · NEON RUSH | 在霓虹赛道躲避障碍、收集能量核心。 | [源码](../../../../neon-rush-3d/index.html) |
+| 霓虹疾驰 · NEON RUSH | 在霓虹赛道躲避障碍、收集能量核心。 | [源码](../../../../neon-rush-3d/index.html) · [说明](../../../../neon-rush-3d/README.md) |
 | 迷你世界 · 像素宇宙 | 可探索、建造和战斗的浏览器 3D 方块世界，支持多个示例场景与载具。 | [源码](../../../../mini-world/index.html) · [说明](../../../../mini-world/README_CN.md) · [洛神世界](../../../../mini-world/luoshen.html) |
 | Git 仓库协作与上传 | Windows 桌面工具。指定远端和分支，查看协作提交，快进拉取，或按名单上传文件。 | [下载入口](../../../../index.html#git-tool) · [说明](../../../../deploy-to-github/README.md) |
 | 股市训练场 | 模拟股票投资终端，包含行情、自选股、模拟下单、持仓、交易记录和日常支出管理。 | [源码](../../../../stock-trading-simulator/stock-trading-simulator.html) · [说明](../../../../stock-trading-simulator/README_CN.md) |
 | 双语专业词典 | 面向电子、电气和计算机相关词汇的双语查询工具，适合学习和查阅专业术语。 | [源码](../../../../bilingual-dictionary/index.html) · [说明](../../../../bilingual-dictionary/README_CN.md) |
 | 傅里叶轮廓实验室 | 将图形轮廓分解为傅里叶旋转分量，支持示例图形、参数调整和动画演示。 | [源码](../../../../fourier-contour/index.html) · [说明](../../../../fourier-contour/README_CN.md) |
-| 词汇选择题刷题 | 180 题英语词汇选择题练习，适合快速刷题、检查词义和巩固记忆。 | [源码](../../../../vocabulary-quiz-180/index.html) |
+| 词汇选择题刷题 | 180 题英语词汇选择题练习，适合快速刷题、检查词义和巩固记忆。 | [源码](../../../../vocabulary-quiz-180/index.html) · [说明](../../../../vocabulary-quiz-180/README.md) |
 | 数感训练场 | 在 7 种模式中练习原式还原、24 点和心算，挑战 12 站山径与每日任务，重练错题。 | [源码](../../../../number-sense-trainer/index.html) · [说明](../../../../number-sense-trainer/README_CN.md) |
 | 潮汐声景 | 实时合成 18 种自然、空间、音乐与噪声，混合出你的专注、睡眠和放松背景。 | [源码](../../../../soundscape/index.html) · [说明](../../../../soundscape/README_CN.md) |
-| 宇宙历史 | 沿时间轴浏览宇宙与太阳系的演化。 | [源码](../../../../cosmic-history/index.html) |
-| 生态系统模拟器 | 观察生态系统中生物、资源和环境因素的动态变化。 | [源码](../../../../ecosystem-simulator/index.html) |
+| 宇宙历史 | 沿时间轴浏览宇宙与太阳系的演化。 | [源码](../../../../cosmic-history/index.html) · [说明](../../../../cosmic-history/README.md) |
+| 生态系统模拟器 | 观察生态系统中生物、资源和环境因素的动态变化。 | [源码](../../../../ecosystem-simulator/index.html) · [说明](../../../../ecosystem-simulator/README.md) |
 | 高性价比人生指南 | 按成本、收益和证据检索生活建议，覆盖健康、急救、理财、法律与人生选择。 | [源码](../../../../life-guide/index.html) · [说明](../../../../life-guide/README_CN.md) · [生活自查](../../../../life-guide/selfcheck.html) |
-| 控制算法可视化实验室 | 通过可视化方式观察 PID 控制参数与系统响应之间的关系。 | [源码](../../../../pid-control-lab/index.html) |
-| 半导体器件虚拟实验室 | 探索 PN 结器件的动力学过程、参数和特性曲线。 | [源码](../../../../pn-junction-lab/index.html) |
-| 光的散射实验室 | 演示瑞利散射、米氏散射与几何光学效果的可视化实验。 | [源码](../../../../light-scattering-lab/index.html) |
-| 数字存储示波器 | 调节时基、触发和量程，观察双通道信号。 | [ds-2000/index.html](../../../../ds-2000/index.html) |
-| WaveScope · 示波器 FFT 版 | 在波形视图和 FFT 频谱之间切换，对照信号的时域与频域特征。 | [源码](../../../../ds-2000/fft.html) |
-| EMC 滤波器实验室 | 深度解析共模、差模信号和 EMC 滤波器的工作特性。 | [源码](../../../../emc-filter-lab/index.html) |
+| 控制算法可视化实验室 | 通过可视化方式观察 PID 控制参数与系统响应之间的关系。 | [源码](../../../../pid-control-lab/index.html) · [说明](../../../../pid-control-lab/README.md) |
+| 半导体器件虚拟实验室 | 探索 PN 结器件的动力学过程、参数和特性曲线。 | [源码](../../../../pn-junction-lab/index.html) · [说明](../../../../pn-junction-lab/README.md) |
+| 光的散射实验室 | 演示瑞利散射、米氏散射与几何光学效果的可视化实验。 | [源码](../../../../light-scattering-lab/index.html) · [说明](../../../../light-scattering-lab/README.md) |
+| 数字存储示波器 | 调节时基、触发和量程，观察双通道信号。 | [ds-2000/index.html](../../../../ds-2000/index.html) · [说明](../../../../ds-2000/README.md) |
+| WaveScope · 示波器 FFT 版 | 在波形视图和 FFT 频谱之间切换，对照信号的时域与频域特征。 | [源码](../../../../ds-2000/fft.html) · [说明](../../../../ds-2000/README.md) |
+| EMC 滤波器实验室 | 深度解析共模、差模信号和 EMC 滤波器的工作特性。 | [源码](../../../../emc-filter-lab/index.html) · [说明](../../../../emc-filter-lab/README.md) |
 | TSMC RF 器件计算器 | 基于 0.18µm 工艺参数的 RF 器件和 BSIM3v3 计算工具。 | [源码](../../../../spice-rf-calculator/spice-rf-calculator.html) · [说明](../../../../spice-rf-calculator/README_CN.md) |
-| ESP32C3 控制面板 | 面向 ESP32C3 的交互式控制和硬件实验页面。 | [源码](../../../../esp32c3-panel/index.html) |
-| AI 工具大全 | 人工智能工具和相关资源的集合入口。 | [源码](../../../../ai-tools/index.html) |
+| ESP32C3 控制面板 | 面向 ESP32C3 的交互式控制和硬件实验页面。 | [源码](../../../../esp32c3-panel/index.html) · [说明](../../../../esp32c3-panel/README.md) |
+| AI 工具大全 | 点击品牌图标直达 9 款国内、4 款国际 AI，含 MiniMax 国内版和 GLM。 | [打开](../../../../ai-tools/index.html) · [说明](../../../../ai-tools/README.md) |
 | 场海 · Field Drift | 在 3D 游戏、物理实验与可编辑场景中观察电磁场。 | [源码](../../../../field-drift/index.html) · [说明](../../../../field-drift/README_CN.md) |
 | 怒海争锋 | 即时海域策略游戏，支持鼠标与触屏操作。 | [源码](../../../../seawar/index.html) · [说明](../../../../seawar/README.md) |
-| 铁血战线 | 战争模拟和策略对抗游戏，体验部队部署与战局推进。 | [源码](../../../../war-simulator/index.html) |
-| 幸运老虎机 | 轻量化老虎机小游戏，适合短时间休闲娱乐。 | [源码](../../../../lucky-slots/index.html) |
-| 咪 · 有猫在就不一样 | 以猫咪为主题的互动娱乐页面。 | [源码](../../../../cat-playground/index.html) |
+| 铁血战线 | 战争模拟和策略对抗游戏，体验部队部署与战局推进。 | [源码](../../../../war-simulator/index.html) · [说明](../../../../war-simulator/README.md) |
+| 幸运老虎机 | 轻量化老虎机小游戏，适合短时间休闲娱乐。 | [源码](../../../../lucky-slots/index.html) · [说明](../../../../lucky-slots/README.md) |
+| 咪 · 有猫在就不一样 | 以猫咪为主题的互动娱乐页面。 | [源码](../../../../cat-playground/index.html) · [说明](../../../../cat-playground/README.md) |
 | 作业页面集合 | 课程或实验作业页面入口，保留原文件名便于追踪。 | [ai-tools/homework-1.html](../../../../ai-tools/homework-1.html) · [ai-tools/homework-3.html](../../../../ai-tools/homework-3.html) |
 | 傅里叶实验页面 | 早期傅里叶相关实验页面，适合与新版轮廓实验室对照使用。 | [源码](../../../../fourier-contour/legacy.html) |
 | 体悟集 · 私人空间 | 推荐 / 日记 / 诗歌 / 文案 / 评论，邀请码注册、超管后台、图文音视频与 Markdown 书写。 | [源码](../../../../insight-space/index.html) · [说明](../../../../insight-space/README_CN.md) |

@@ -6,12 +6,13 @@ Choose a chat entry to ask a question. Search by provider name to find usage his
 
 [GitHub Pages](https://etherealnymph.github.io/web-projects/portal/ai.html) · [Section source](../../../ai.html) · [Local page](http://127.0.0.1:8123/portal/ai.html)
 
-## Directory (16)
+## Directory (17)
 
-The links open external services. Providers manage login, billing and API keys. Bookmarks store the entry address.
+The local AI directory links to external services. Providers manage login, billing and API keys. Bookmarks store the entry address.
 
 | Project | Purpose | Files or external site |
 | --- | --- | --- |
+| AI Tools Directory | Open 9 Chinese and 4 international AI services by logo, including MiniMax China and GLM. | [Open](../../../../ai-tools/index.html) · [Guide](../../../../ai-tools/README.md) |
 | Shuma AI | Model service dashboard and settings. | [hubcodex.fun](https://hubcodex.fun/dashboard) |
 | Z.ai | Online conversation and reasoning. | [chat.z.ai](https://chat.z.ai/) |
 | ClawsGo | Chat and writing with multiple models. | [app.clawsgo.cn](https://app.clawsgo.cn/chat) |

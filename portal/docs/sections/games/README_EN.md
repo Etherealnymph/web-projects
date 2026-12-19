@@ -8,7 +8,7 @@ Practice jumps in Tide Rush’s free ride, or place formations before starting t
 
 [![游戏分区 · Games](../../guanlan-games.jpg)](https://etherealnymph.github.io/web-projects/portal/games.html)
 
-## Directory (18)
+## Directory (20)
 
 Tide Rush and Island Command run offline with their folders intact. A click or key press enables sound. Settings provide separate levels for music, cues, ambience and movement. Online games require a connection.
 
@@ -16,6 +16,8 @@ See [local setup](../../../local-services.html) for Virworld and its painting ga
 
 | Project | Purpose | Files or external site |
 | --- | --- | --- |
+| Perilune | Land a lunar module and rewind to retry a rescue after a fault. | [Open](../../../../lunar-descent/index.html) · [Guide](../../../../lunar-descent/README.md) |
+| Riftwing | Pilot a fighter through planetary rings, intercept torpedoes and take on the flagship. | [Open](../../../../riftwing/index.html) · [Guide](../../../../riftwing/README.md) |
 | GTA Shenzhen | Drive through Shenzhen or fly above the city skyline. | [gtashenzhen.com](https://gtashenzhen.com/?utmsource=threejs.cc&utm_medium=referral&utm_campaign=case_directory) |
 | Wander Plan · Shanghai Lujiazui | Explore Lujiazui at full scale and visit Shanghai Tower’s observation deck at 546 metres. | [shanghai.kunkun1023.xyz](https://shanghai.kunkun1023.xyz/?utm_source=threejs.cc&utm_medium=referral&utm_campaign=case_directory) |
 | Modu City | Explore the Bund, Lujiazui and Nanjing Road in an open-world Shanghai. | [modu.city](https://modu.city/) |

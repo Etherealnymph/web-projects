@@ -6,12 +6,13 @@
 
 [GitHub Pages](https://etherealnymph.github.io/web-projects/portal/ai.html) · [分区源码](../../../ai.html) · [本地打开](http://127.0.0.1:8123/portal/ai.html)
 
-## 项目清单 (16)
+## 项目清单 (17)
 
-这里收录的是外部服务链接。登录、计费和密钥管理都在服务提供方完成。收藏项目只记录入口地址。
+AI 工具大全是站内导航页，点击工具后会打开外部服务。登录、计费和密钥管理都在服务提供方完成。收藏项目只记录入口地址。
 
 | 项目 | 用途 | 资料或外站 |
 | --- | --- | --- |
+| AI 工具大全 | 点击品牌图标直达 9 款国内、4 款国际 AI，含 MiniMax 国内版和 GLM。 | [打开](../../../../ai-tools/index.html) · [说明](../../../../ai-tools/README.md) |
 | 枢码 AI 模型中间站 | 枢码 AI 模型中间站仪表盘，登录后管理模型调用与服务配置。 | [hubcodex.fun](https://hubcodex.fun/dashboard) |
 | Z.ai 智谱对话 | 智谱 Z.ai 在线对话入口，直接使用大模型聊天、问答与推理。 | [chat.z.ai](https://chat.z.ai/) |
 | ClawsGo 对话 | ClawsGo 在线对话页面，可调用多种模型进行问答与写作。 | [app.clawsgo.cn](https://app.clawsgo.cn/chat) |

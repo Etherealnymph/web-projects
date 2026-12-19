@@ -26,10 +26,12 @@
     for (const {card} of items) tags.set(card.tag, card.tag);
   }
   const covers = new Map([
-    ["emberfall/index.html", "emberfall-760.jpg"],
-    ["island-command/index.html", "island-command-760.webp"],
-    ["tide-rush/index.html", "tide-rush-760.webp"],
-    ["neon-rush-3d/index.html", "neon-rush.jpg"]
+    ["lunar-descent/index.html", "../lunar-descent/media/preview.png"],
+    ["riftwing/index.html", "../riftwing/media/battle.jpg"],
+    ["emberfall/index.html", "assets/covers/emberfall-760.jpg"],
+    ["island-command/index.html", "assets/covers/island-command-760.webp"],
+    ["tide-rush/index.html", "assets/covers/tide-rush-760.webp"],
+    ["neon-rush-3d/index.html", "assets/covers/neon-rush.jpg"]
   ]);
   if (page === "games") {
     items.sort((a,b) => Number(covers.has(b.key)) - Number(covers.has(a.key)));
@@ -56,7 +58,7 @@
     if (page === "games" && covers.has(item.key)) {
       const photo = element("div","game-shot");
       const img = element("img");
-      img.src = "assets/covers/" + covers.get(item.key);
+      img.src = covers.get(item.key);
       img.alt = "";
       img.decoding = "async";
       photo.append(img);

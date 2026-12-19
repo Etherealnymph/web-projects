@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="OrbitTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:colorAccent">#6C78D2</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowBackground">#F6F7FB</item>
+    </style>
+</resources>

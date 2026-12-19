@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10121b">
+  <title>Cellarium · 生命游戏</title>
+  <link rel="icon" href="assets/app.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="engine.js"></script>
+  <script defer src="patterns.js"></script>
+  <script defer src="icons.js"></script>
+  <script defer src="render.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <div class="brand"><img src="assets/mark.svg" alt="" width="40" height="40"><h1>Cellarium</h1><span>生命游戏</span></div>
+    <nav aria-label="场景与设置">
+      <button id="compare" aria-label="规则对比" title="让同一图案按两种规则同步演化"><i data-icon="compare"></i><span>规则对比</span></button>
+      <button id="scenes" aria-label="我的场景"><i data-icon="folder"></i><span>我的场景</span></button>
+      <button id="save" class="bordered" aria-label="保存场景"><i data-icon="save"></i><span>保存场景</span></button>
+      <span class="divider"></span>
+      <button class="square" id="help" aria-label="玩法帮助" title="玩法帮助（?）"><i data-icon="help"></i></button>
+      <button class="square" id="settings" aria-label="设置" title="设置"><i data-icon="settings"></i></button>
+    </nav>
+  </header>
+  <main>
+    <div id="stage">
+      <canvas id="world" tabindex="0" aria-label="生命游戏画布。左键绘制，右键擦除，滚轮缩放。方向键移动光标，回车改变细胞状态。"></canvas>
+      <div class="upper">
+        <button id="stats" class="floating" title="查看种群变化与历史回放" aria-label="种群变化与历史回放">
+          <span class="status"><b></b><span id="state">已暂停</span></span>
+          <span class="divider"></span>
+          <span class="stat">代数 <strong id="gen">0</strong></span>
+          <span class="stat">存活 <strong id="population">0</strong></span>
+          <i data-icon="pulse"></i>
+        </button>
+        <div class="view-actions">
+          <button class="square floating" id="grid" aria-label="网格" aria-pressed="true" title="显示或隐藏网格（G）"><i data-icon="grid"></i></button>
+          <button class="square floating" id="expand" aria-label="专注模式" aria-pressed="false" title="专注模式（F）"><i data-icon="expand"></i></button>
+        </div>
+      </div>
+      <div id="tools" class="floating" role="toolbar" aria-label="画布工具">
+        <button class="square" aria-label="画笔" title="画笔（B）" data-tool="pencil" aria-pressed="true"><i data-icon="pencil"></i></button>
+        <button class="square" aria-label="橡皮擦" title="橡皮擦（E）" data-tool="eraser"><i data-icon="eraser"></i></button>
+        <button class="square" aria-label="平移" title="平移画布（H）" data-tool="hand"><i data-icon="hand"></i></button>
+        <button class="square" id="stamp" aria-label="图案印章" title="图案印章（T）"><i data-icon="stamp"></i></button>
+        <span class="divider"></span>
+        <button class="square" id="undo" aria-label="撤销" title="撤销编辑（Ctrl+Z）" disabled><i data-icon="undo"></i></button>
+        <button class="square" id="redo" aria-label="重做" title="重做编辑（Ctrl+Y）" disabled><i data-icon="redo"></i></button>
+      </div>
+      <div id="stamp-info" class="floating" hidden>
+        <b id="stamp-title"></b>
+        <button class="square" id="rotate" title="旋转（R）" aria-label="旋转印章"><i data-icon="reset"></i></button>
+        <button class="square" id="mirror" title="镜像（M）" aria-label="镜像印章"><i data-icon="mirror"></i></button>
+        <button class="square" id="stop-stamp" title="结束盖印" aria-label="结束盖印"><i data-icon="x"></i></button>
+      </div>
+      <div class="lower">
+        <div class="hint"><i data-icon="mouse"></i><span id="hint">左键绘制　右键擦除　滚轮缩放</span></div>
+        <div class="zoom floating">
+          <button class="square" id="zoom-out" title="缩小（−）" aria-label="缩小"><i data-icon="minus"></i></button>
+          <button id="zoom" title="恢复默认缩放">100%</button>
+          <button class="square" id="zoom-in" title="放大（+）" aria-label="放大"><i data-icon="plus"></i></button>
+          <span class="divider"></span>
+          <button class="square" id="fit" aria-label="适应图案" title="居中并适应图案（0）"><i data-icon="fit"></i></button>
+        </div>
+      </div>
+    </div>
+    <div class="controls" role="toolbar" aria-label="演化控制">
+      <button id="play" class="primary"><i data-icon="play"></i><span>开始</span></button>
+      <div class="transport">
+        <button class="square" id="prev" aria-label="上一代" title="上一代（←）" disabled><i data-icon="prev"></i></button>
+        <button class="square" id="next" aria-label="下一代" title="下一代（→）"><i data-icon="next"></i></button>
+        <button class="square" id="restart" aria-label="重置" title="回到起始图案（R）"><i data-icon="reset"></i></button>
+      </div>
+      <span class="divider"></span>
+      <label class="speed">速度<input id="speed" aria-label="演化速度" type="range" min="1" max="30" value="8"><output id="speed-value" for="speed">8 代/秒</output></label>
+      <span class="divider"></span>
+      <div class="field-actions">
+        <button id="random" aria-label="随机" title="随机填充"><i data-icon="dice"></i><span>随机</span></button>
+        <button id="clear" aria-label="清空" title="清空画布"><i data-icon="trash"></i><span>清空</span></button>
+      </div>
+    </div>
+    <div class="mobile-bar">
+      <button id="mobile-rule"><i data-icon="sliders"></i>演化规则</button>
+      <button id="mobile-gallery"><i data-icon="gallery"></i>演示图案</button>
+      <button id="mobile-color"><i data-icon="palette"></i>细胞配色</button>
+    </div>
+  </main>
+  <div id="shade" hidden></div>
+  <aside id="sidebar" aria-label="规则与图案">
+    <button class="square mobile-close" aria-label="关闭侧栏" id="hide-side"><i data-icon="x"></i></button>
+    <div id="side-inner">
+    <section class="rule-section">
+      <div class="section-heading">
+        <h2><i data-icon="sliders"></i>演化规则</h2>
+        <button id="custom" class="link"><i data-icon="plus"></i>自定义</button>
+      </div>
+      <button id="rules" aria-haspopup="dialog">
+        <span id="rule-name"></span><code id="rule-code"></code><i data-icon="down"></i>
+      </button>
+      <div class="numbers" id="quick-numbers"></div>
+    </section>
+    <section class="gallery-section">
+      <div class="section-heading">
+        <h2><i data-icon="gallery"></i>演示图案</h2>
+        <button class="link subtle" id="gallery">查看全部<i data-icon="right"></i></button>
+      </div>
+      <div id="favorites"></div>
+    </section>
+    <section class="colors-section">
+      <div class="section-heading"><h2><i data-icon="palette"></i>细胞配色</h2><span id="palette-name"></span></div>
+      <div id="palettes" aria-label="配色方案"></div>
+    </section>
+    </div>
+  </aside>
+  <div id="toast" role="status" hidden></div>
+</div>
+<dialog id="dialog" aria-labelledby="dialog-title">
+  <div class="dialog-head"><h2 id="dialog-title"></h2><button class="square" id="close" aria-label="关闭"><i data-icon="x"></i></button></div>
+  <div id="content"></div>
+</dialog>
+<noscript>请在启用 JavaScript 的浏览器中打开本页。</noscript>
+</body>
+</html>

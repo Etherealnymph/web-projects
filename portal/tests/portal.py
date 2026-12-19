@@ -3,6 +3,7 @@ from datetime import datetime, timedelta
 from hashlib import sha256
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+from zipfile import ZipFile
 
 from playwright.sync_api import sync_playwright
 
@@ -59,8 +60,21 @@ def check_portal(page):
     directory.route("https://**/*", lambda route: route.abort())
     directory.goto((ROOT / downloads.get_attribute("href")).as_uri())
     links = directory.locator("a[download]")
-    assert links.count() >= 15
-    assert directory.locator('#android a[download][href$=".apk"]').count() == 4
+    tools = ROOT / "tools"
+    archives = {p.name for p in tools.glob("*.zip")}
+    checksums = {name: digest for digest, name in (
+        line.split("  ", 1) for line in (tools / "SHA256SUMS").read_text().splitlines()
+    )}
+    assert set(checksums) == archives
+    listed = []
+    android_apps = directory.locator("#android .packages li, #cross .packages li")
+    assert android_apps.count() == 8
+    for app in android_apps.all():
+        apk = app.locator('a[download][href$=".apk"]').get_attribute("href")
+        bundle = app.locator('a[download][href$=".zip"]').get_attribute("href")
+        with ZipFile(ROOT / "portal" / bundle) as archive:
+            member, = [name for name in archive.namelist() if name.endswith(".apk")]
+            assert archive.read(member) == (ROOT / "portal" / apk).read_bytes(), apk
     assert directory.locator('#materials a[download][href$=".pdf"]').count() >= 4
     digests = directory.locator("details dt").evaluate_all(
         "rows => Object.fromEntries(rows.map(n => [n.textContent, n.nextElementSibling.textContent]))"
@@ -69,11 +83,20 @@ def check_portal(page):
     for link in links.all():
         href = link.get_attribute("href")
         check_local_link(href, ROOT / "portal")
-        file = ROOT / "portal" / unquote(urlsplit(href).path)
-        if file.suffix in {".apk", ".msi"} or file.name.startswith("DshPetHud-"):
-            assert sha256(file.read_bytes()).hexdigest() == digests[file.name], file
-            packages.add(file.name)
-    assert len(packages) == 6 and packages == set(digests)
+        file = (ROOT / "portal" / unquote(urlsplit(href).path)).resolve()
+        # The full and portable DSH archives share a filename, but have different contents.
+        if file.parent == tools and file.suffix == ".zip":
+            listed.append(file.name)
+            assert sha256(file.read_bytes()).hexdigest() == checksums[file.name], file
+        elif file.suffix in {".apk", ".msi"} or file.name.startswith("DshPetHud-"):
+            download_name = link.get_attribute("download") or file.name
+            assert sha256(file.read_bytes()).hexdigest() == digests[download_name], file
+            packages.add(download_name)
+    assert len(packages) == android_apps.count() + 2 and packages == set(digests)
+    assert sorted(listed) == sorted(archives)
+    for card in primary:
+        if card.startswith("portal/downloads.html#"):
+            assert directory.locator("#" + urlsplit(card).fragment).count() == 1, card
     for image in directory.locator(".packages img").all():
         assert image.evaluate("img => img.naturalWidth > 0")
     for width in (320, 768, 1440):
@@ -91,7 +114,9 @@ def check_portal(page):
     directory.fill("#messageBody", "这是一条测试留言")
     directory.click("#messageSubmit")
     directory.wait_for_selector("#formStatus.success")
-    assert [k for k in requests[0] if not k.startswith("_")] == ["message"]
+    assert requests[0]["_subject"] == "[留言] 观澜 / 下载中心"
+    assert requests[0]["留言来源"] == "观澜 / 下载中心"
+    assert not {"name", "contact"}.intersection(requests[0])
     directory.reload()
     directory.set_viewport_size({"width": 375, "height": 760})
     directory.click("#footerMessage")

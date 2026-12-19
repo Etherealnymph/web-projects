@@ -287,6 +287,7 @@ MESSAGES = {
     'commit_first': ('请先提交已跟踪文件的改动，再切换已有分支。', 'Commit tracked changes before switching to an existing branch.'),
 }
 MESSAGES.update({
+    'app_author': ('作者 · Etherealnymph ↗', 'Author · Etherealnymph ↗'),
     'preferences': ('设置', 'Settings'),
     'language': ('语言', 'Language'),
     'zh': ('简体中文', 'Simplified Chinese'),

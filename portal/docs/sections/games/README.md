@@ -2,11 +2,11 @@
 
 [简体中文](README_CN.md) · [English](README_EN.md) · [分区索引 / All sections](../README.md) · [观澜 / Guanlan](../../../../README.md)
 
-水上竞速、夺旗演习、沙盒和联机游戏。
+月球着陆、太空射击、水上竞速、夺旗演习和联机游戏。
 
-Jet-boat racing, capture the flag, sandboxes and online games.
+Lunar landings, space combat, jet-boat racing, capture the flag and online games.
 
-[GitHub Pages](https://etherealnymph.github.io/web-projects/portal/games.html) · [页面源码 / Source](../../../games.html) · **18** 个项目 / project cards
+[GitHub Pages](https://etherealnymph.github.io/web-projects/portal/games.html) · [页面源码 / Source](../../../games.html) · **20** 个项目 / project cards
 
 [![游戏分区 · Games](../../guanlan-games.jpg)](https://etherealnymph.github.io/web-projects/portal/games.html)
 

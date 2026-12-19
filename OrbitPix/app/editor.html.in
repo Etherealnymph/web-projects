@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta name="author" content="Etherealnymph">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OrbitPix · 照片立体化</title>
+<link rel="icon" href="assets/icon-256.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><img src="assets/icon-256.png" alt="">OrbitPix</div>
+  <span class="line"></span>
+  <button id="rename" title="修改作品名称"><span id="name">小狐狸</span><i data-icon="pencil"></i></button>
+  <span class="sample" id="example">示例</span>
+  <div class="spacer"></div>
+  <button class="icon" title="使用帮助" id="help"><i data-icon="help"></i></button>
+  <button class="icon" title="设置" id="settings"><i data-icon="settings"></i></button>
+  <span class="line right"></span>
+  <div class="pop">
+    <button class="primary" id="export"><i data-icon="download"></i>导出<i data-icon="down"></i></button>
+    <div id="exports" class="menu" hidden>
+      <button data-export="gif"><i data-icon="film"></i>GIF 表情包</button>
+      <button data-export="png"><i data-icon="image"></i>指定方向照片</button>
+      <button data-export="html"><i data-icon="code"></i>交互式 HTML</button>
+    </div>
+  </div>
+</header>
+<main data-tab="photos">
+  <nav id="tabs"><button data-tab="photos" class="active">素材照片</button><button data-tab="config">转换设置</button><button data-tab="results">生成结果</button></nav>
+  <aside id="photos">
+    <div class="heading"><h2>素材照片</h2><span id="photoCount" class="count">6</span><div class="spacer"></div><button id="clear" class="icon" title="清空照片"><i data-icon="trash"></i></button></div>
+    <input type="file" accept="image/png,image/jpeg,image/webp,image/avif,image/bmp" multiple hidden id="files">
+    <button id="upload">
+      <i data-icon="addImage"></i><b>添加照片</b>
+      <span>点击或拖入多角度照片</span>
+    </button>
+    <div class="heading gallery-heading"><span>拍摄角度</span><div class="spacer"></div><button class="link" id="even"><i data-icon="distribute"></i>均分角度</button></div>
+    <div id="gallery"></div>
+    <p class="note" id="angleHint">拖动照片排序，点击角度可修改</p>
+    <button class="empty" id="restore" hidden><i data-icon="box"></i>载入示例</button>
+  </aside>
+  <section id="preview">
+    <div id="surface">
+      <div id="dots"></div>
+      <div id="shadow"></div>
+      <div class="orbit" id="orbit">
+        <svg viewBox="0 0 540 108" preserveAspectRatio="none">
+          <ellipse cx="270" cy="54" rx="261" ry="48" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="5 6"/>
+          <path d="M34 34 Q9 43 9 54 Q9 64 39 76 M506 34 Q531 43 531 54 Q531 64 501 76" fill="none" stroke="var(--accent)" stroke-linecap="round" stroke-width="2.4"/>
+          <path d="M23 75 L42 77 L31 64 M517 75 L498 77 L509 64" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>360°</span>
+      </div>
+      <canvas id="model" aria-label="3D 预览，拖动旋转，滚轮或双指缩放" tabindex="0"></canvas>
+      <div id="placeholder" hidden><i data-icon="box"></i><strong>等待生成</strong><span>添加照片后，选择「生成 3D 视图」</span></div>
+    </div>
+    <div class="pop" id="styles">
+      <button class="glass" id="viewStyle"><i data-icon="box"></i><span>纹理视图</span><i data-icon="down"></i></button>
+      <div class="menu" id="styleMenu" hidden>
+        <button data-view="solid"><i data-icon="box"></i>纹理视图</button>
+        <button data-view="clay"><i data-icon="sphere"></i>白模视图</button>
+        <button data-view="wire"><i data-icon="mesh"></i>线框视图</button>
+      </div>
+    </div>
+    <button class="icon glass" id="expand" title="展开预览"><i data-icon="expand"></i></button>
+    <div id="toolbar" class="glass">
+      <button class="icon" id="play" title="自动旋转"><i data-icon="play"></i></button>
+      <span class="line"></span>
+      <button class="icon" id="left" title="向左旋转 45°"><i data-icon="rotateL"></i></button>
+      <button class="readout" id="angle" title="设置方向">25°</button>
+      <button class="icon" id="right" title="向右旋转 45°"><i data-icon="rotateR"></i></button>
+      <span class="line"></span>
+      <button class="icon" id="zoomOut" title="缩小"><i data-icon="minus"></i></button>
+      <button class="readout" id="zoom" title="恢复缩放">100%</button>
+      <button class="icon" id="zoomIn" title="放大"><i data-icon="plus"></i></button>
+      <span class="line"></span>
+      <button class="icon" id="reset" title="重置视图"><i data-icon="reset"></i></button>
+    </div>
+  </section>
+  <section id="results">
+    <div class="heading"><h2>生成结果</h2><span class="count" id="resultCount">3</span><div class="spacer"></div>
+      <button class="icon" id="prev" title="上一个案例"><i data-icon="prev"></i></button>
+      <button class="icon" id="next" title="下一个案例"><i data-icon="next"></i></button>
+    </div>
+    <div id="list"></div>
+  </section>
+  <aside id="config">
+    <div class="heading"><h2>转换设置</h2></div>
+    <div class="seg" id="mode">
+      <button data-mode="local" class="active"><i data-icon="chip"></i>轻量离线</button>
+      <button data-mode="api"><i data-icon="cloud"></i>云端 API</button>
+    </div>
+    <div id="localConfig">
+      <label class="label" for="method">建模方式</label>
+      <select id="method">
+        <option value="auto">智能识别</option>
+        <option value="hull">多角度轮廓重建</option>
+        <option value="relief">单图浮雕</option>
+      </select>
+      <div class="row depth-label"><label for="depth">立体深度</label><output id="depthValue">60%</output></div>
+      <input type="range" min="0" max="100" value="60" id="depth">
+    </div>
+    <div id="apiConfig" hidden>
+      <label class="label" for="url">API 地址</label>
+      <input id="url" type="url" autocomplete="off" placeholder="https://…">
+      <label class="label" for="key">访问密钥</label>
+      <input id="key" type="password" autocomplete="off" placeholder="可选，仅本次会话">
+      <button id="apiHelp" class="link">查看接口格式</button>
+    </div>
+    <div class="row count-line"><span>输出案例数</span>
+      <div class="step"><button id="less" title="减少案例"><i data-icon="minus"></i></button><output id="amount">3</output><button id="more" title="增加案例"><i data-icon="plus"></i></button></div>
+    </div>
+    <button class="primary" id="generate"><i data-icon="sparkles"></i>生成 3D 视图</button>
+    <div class="separator"></div>
+    <div class="heading"><h2>场景设置</h2></div>
+    <div class="label">背景颜色</div>
+    <div class="colors" id="colors"></div>
+    <div class="row"><label for="shadows">地面阴影</label><input class="switch" type="checkbox" id="shadows" checked></div>
+    <div class="row"><label for="guides">旋转辅助线</label><input class="switch" type="checkbox" id="guides" checked></div>
+  </aside>
+</main>
+<dialog id="modal">
+  <form id="form">
+    <div class="heading"><h2 id="modalTitle"></h2><div class="spacer"></div><button type="button" id="close" class="icon" title="关闭"><i data-icon="x"></i></button></div>
+    <div id="body"></div>
+    <div id="error" role="alert" hidden></div>
+    <div id="actions"><button type="button" class="secondary" id="cancel">取消</button><button type="submit" class="primary" id="submit">确定</button></div>
+  </form>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script src="icons.js"></script>
+<script id="engine" src="engine.js"></script>
+<script src="gif.js"></script>
+<script src="studio.js"></script>
+<script src="project.js"></script>
+<script src="export.js"></script>
+</body>
+</html>

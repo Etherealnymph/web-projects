@@ -1,0 +1,25 @@
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+import os
+os.chdir(Path(__file__).resolve().parent.parent)
+with sync_playwright() as p:
+ b=p.chromium.launch(channel="chrome")
+ page=b.new_page(accept_downloads=True)
+ page.on("console",lambda msg:print(msg.text[:500]) if msg.type=='error' else None)
+ page.on('pageerror',lambda msg:print(msg))
+ page.set_viewport_size({"width":1320,"height":860})
+ page.goto(Path('build/OrbitPix.html').resolve().as_uri())
+ page.wait_for_timeout(1300)
+ page.screenshot(path='build/studio.png')
+ page.set_viewport_size({"width":390,"height":844})
+ page.wait_for_timeout(200)
+ page.screenshot(path='build/mobile.png')
+ page.set_viewport_size({"width":1000,"height":660})
+ page.emulate_media(color_scheme='dark')
+ page.wait_for_timeout(200)
+ page.screenshot(path='build/small.png')
+ page.locator('#less').click()
+ page.locator('#generate').click()
+ page.wait_for_timeout(2200)
+ page.screenshot(path='build/generated.png')
+ b.close()

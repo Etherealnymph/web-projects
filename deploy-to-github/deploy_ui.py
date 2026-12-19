@@ -1,6 +1,7 @@
 """Tk controls shared by the main window and its modal dialogs."""
 import json
 import sys
+import webbrowser
 import tempfile
 from pathlib import Path
 import tkinter as tk
@@ -193,6 +194,9 @@ def settings(owner):
             ttk.Radiobutton(group, variable=variables[key], value=value, style="Theme.TButton",
                             command=lambda k=key, v=value: select(k, v), **label).grid(row=0, column=i, sticky="ew")
     ttk.Label(controls, textvariable=caption("next_launch")).grid(row=4, columnspan=2, sticky="w", pady=6)
+    ttk.Button(controls, textvariable=caption("app_author"),
+               command=lambda: webbrowser.open_new_tab("https://etherealnymph.github.io/web-projects/index.html")).grid(
+                   row=5, columnspan=2, sticky="w", pady=(8, 0))
     ttk.Button(controls, textvariable=caption("done"), command=win.destroy).grid(row=5, columnspan=2, sticky="e", pady=(8, 0))
     win.bind("<Escape>", lambda _: win.destroy())
     refresh()
@@ -203,9 +207,52 @@ def settings(owner):
     win.wait_window()
 
 
+def _work_area(parent):
+    """Use the owner's monitor, excluding the taskbar, including negative origins."""
+    if sys.platform == "win32":
+        import ctypes
+        from ctypes import wintypes
+
+        class MonitorInfo(ctypes.Structure):
+            _fields_ = [("size", wintypes.DWORD), ("monitor", wintypes.RECT),
+                        ("work", wintypes.RECT), ("flags", wintypes.DWORD)]
+
+        user = ctypes.windll.user32
+        nearest = user.MonitorFromWindow
+        nearest.argtypes = [wintypes.HWND, wintypes.DWORD]
+        nearest.restype = wintypes.HANDLE
+        monitor = nearest(parent.winfo_id(), 2)
+        info = MonitorInfo()
+        info.size = ctypes.sizeof(info)
+        if monitor and user.GetMonitorInfoW(wintypes.HANDLE(monitor), ctypes.byref(info)):
+            r = info.work
+            return r.left, r.top, r.right, r.bottom
+    return 0, 0, parent.winfo_screenwidth(), parent.winfo_screenheight()
+
+
+def _position(win, parent, width, height, area):
+    left, top, right, bottom = area
+    if parent.winfo_viewable():
+        cx = parent.winfo_rootx() + parent.winfo_width() // 2
+        cy = parent.winfo_rooty() + parent.winfo_height() // 2
+    else:
+        cx, cy = (left + right) // 2, (top + bottom) // 2
+    # Tk geometry takes client dimensions but positions the outer window.
+    border = max(0, win.winfo_rootx() - win.winfo_x())
+    caption = max(0, win.winfo_rooty() - win.winfo_y())
+    outer_width, outer_height = width + 2 * border, height + caption + border
+    x = max(left + 8, min(cx - outer_width // 2, right - outer_width - 8))
+    y = max(top + 8, min(cy - outer_height // 2, bottom - outer_height - 8))
+    win.geometry(f"{width}x{height}+{x}+{y}")
+
+
 def _dialog(title, message, *, parent, question=False, default="no"):
     # Application-owned buttons follow the selected language even on a different Windows locale.
+    parent = parent.winfo_toplevel()
     win = tk.Toplevel(parent)
+    win.withdraw()
+    win.attributes("-alpha", 0)
+    win.resizable(False, False)
     if parent.winfo_viewable():
         win.transient(parent)
     win.title(title)
@@ -221,21 +268,38 @@ def _dialog(title, message, *, parent, question=False, default="no"):
         win.destroy()
 
     if question:
-        ttk.Button(bar, text=tr("yes"), command=accept).pack(side="right")
-    safe = ttk.Button(bar, text=tr("no" if question else "ok"), command=win.destroy)
+        ttk.Button(bar, text=tr("yes"), width=9, command=accept).pack(side="right")
+    safe = ttk.Button(bar, text=tr("no" if question else "ok"), width=9, command=win.destroy)
     safe.pack(side="right", padx=6)
     text = tk.Text(body, wrap="word", font="TkDefaultFont", relief="flat", padx=8, pady=8,
-                   width=56, height=2, highlightthickness=0)
+                   width=1, height=2, borderwidth=0, highlightthickness=0)
     scroll = ttk.Scrollbar(body, command=text.yview)
     text.configure(yscrollcommand=scroll.set)
-    scroll.pack(side="right", fill="y")
     text.pack(fill="both", expand=True)
     text.insert("1.0", message)
     text.configure(state="disabled")
+    area = _work_area(parent)
+    face = font.nametofont("TkDefaultFont", root=win)
+    line = face.metrics("linespace")
+    width_limit = min(area[2] - area[0] - 48, max(460, min(600, line * 28)))
+    longest = max((face.measure(row) for row in str(message).splitlines()), default=0)
+    width = min(width_limit, max(320, longest + 54, bar.winfo_reqwidth() + 32))
+    # A withdrawn Text has no usable wrapping width. Lay it out invisibly first.
+    win.geometry(f"{width}x{line * 3 + 110}")
+    win.deiconify()
     win.update_idletasks()
-    lines = text.count("1.0", "end", "displaylines")
-    maxlines = max(3, (win.winfo_screenheight()-230)//font.nametofont("TkDefaultFont").metrics("linespace"))
-    text.configure(height=min(maxlines, max(3, (lines or (1,))[0]+1)))
+    if not text.winfo_viewable():
+        text.wait_visibility()
+    win.update_idletasks()
+    chrome = win.winfo_height() - text.winfo_height() + 16
+    limit = max(2, (int((area[3] - area[1]) * .6) - chrome) // line)
+    lines = (text.count("1.0", "end", "displaylines") or (1,))[0]
+    if lines > limit:
+        scroll.pack(side="right", fill="y", before=text)
+    height = chrome + min(limit, max(2, lines)) * line
+    _position(win, parent, width, height, area)
+    win.update_idletasks()
+    win.attributes("-alpha", 1)
     win.bind("<Escape>", lambda _: win.destroy())
     win.protocol("WM_DELETE_WINDOW", win.destroy)
     previous = parent.grab_current()

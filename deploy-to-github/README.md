@@ -1,5 +1,7 @@
 # Git 仓库协作与上传
 
+作者：[Etherealnymph](https://etherealnymph.github.io/web-projects/index.html)
+
 <img src="icon.png" width="72" height="72" alt="蓝紫渐变的上传箭头和分支">
 
 在 Windows 上管理 Git 分支、同步队友的提交，或只上传指定文件。

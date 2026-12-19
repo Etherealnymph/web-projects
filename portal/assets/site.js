@@ -213,6 +213,19 @@
   const formStatus = document.getElementById("formStatus");
   const msgSubmit = document.getElementById("messageSubmit");
 
+  function messageSource() {
+    const page = document.body.dataset.portal;
+    const title = document.title.replace(/\s*·\s*观澜$/, "").trim();
+    const section = page === "home" ? "首页" : page === "downloads" ? "下载中心"
+      : page === "courses" && title.endsWith(" · 课程中心")
+        ? "课程中心 / " + title.replace(/ · 课程中心$/, "") : title;
+    // Read the active filter at submission, excluding icons, counters and search text.
+    const active = document.querySelector('#filters [data-group][aria-pressed="true"], #tagFilters [data-tag][aria-pressed="true"]');
+    const category = active && (active.dataset.group || active.dataset.tag) !== "all"
+      ? Array.from(active.childNodes).find(node => node.nodeType === Node.TEXT_NODE)?.textContent.trim() : "";
+    return ["观澜", section, category].filter(Boolean).join(" / ");
+  }
+
   function openMessage() {
     if (!msgModal) return;
     msgModal.classList.add("open");
@@ -240,11 +253,14 @@
       formStatus.textContent = "正在发送…";
       formStatus.className = "form-status loading";
       try {
+        const source = messageSource();
         const resp = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(FORM_ID), {
           method: "POST",
+          referrerPolicy: "strict-origin",
           headers: { "Content-Type": "application/json", "Accept": "application/json" },
           body: JSON.stringify({
-            _subject: "[观澜·留言]",
+            _subject: "[留言] " + source,
+            "留言来源": source,
             ...(name && { name }),
             ...(contact && { contact }),
             message,

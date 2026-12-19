@@ -1,0 +1,10 @@
+/.work/
+/.signing/
+/node_modules/
+/dist/
+__pycache__/
+*.jks
+*.p12
+*.keystore
+*.idsig
+

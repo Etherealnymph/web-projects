@@ -26,6 +26,46 @@ def widgets(root):
 
 
 class InterfaceTests(unittest.TestCase):
+    def test_confirmation_geometry(self):
+        root = tk.Tk()
+        self.addCleanup(root.destroy)
+        root.attributes("-alpha", 0)
+        left, top, right, bottom = ui._work_area(root)
+        w, h = min(850, right-left-80), min(600, bottom-top-100)
+        root.geometry(f"{w}x{h}+{left+40}+{top+30}")
+        root.update()
+        ui.set_fonts(root, 10)
+        prompt = tr('upload_prompt', 5, 'https://github.com/example/demo.git/main',
+                    'D:/Project/AnalogIC', tr('keep_prefix'), '新增 1 · 修改 4 · 删除 0')
+        results = []
+
+        def inspect():
+            win = root.grab_current()
+            if not win:
+                root.after(30, inspect)
+                return
+            try:
+                text = next(w for w in widgets(win) if isinstance(w, tk.Text))
+                scroll = next(w for w in widgets(win) if isinstance(w, ui.ttk.Scrollbar))
+                dx = win.winfo_rootx() + win.winfo_width()/2 - root.winfo_rootx() - w/2
+                dy = win.winfo_rooty() + win.winfo_height()/2 - root.winfo_rooty() - h/2
+                results.append((win.winfo_height(), dx, dy, scroll.winfo_ismapped(), text.yview()))
+            finally:
+                win.destroy()
+
+        for message in (prompt, '示例内容\n' * 200):
+            root.after(180, inspect)
+            self.assertFalse(ui.askyesno(tr('confirm_upload'), message, parent=root))
+        short, long = results
+        self.assertLess(short[0], long[0])
+        self.assertLessEqual(long[0], (bottom-top)*.6)
+        self.assertLess(abs(short[1]), 20)
+        self.assertLess(abs(short[2]), 40)
+        self.assertFalse(short[3])
+        self.assertEqual(short[4], (0., 1.))
+        self.assertTrue(long[3])
+        self.assertLess(long[4][1], 1.)
+
     def test_catalog(self):
         def fields(text):
             return sorted((n, spec) for _, n, spec, _ in Formatter().parse(text) if n is not None)
@@ -99,13 +139,20 @@ class InterfaceTests(unittest.TestCase):
                 self.assertTrue(owner.settings_button.winfo_viewable())
                 self.assertEqual(ui.load_preferences(path),owner.preferences)
                 self.assertEqual(ui.font.nametofont('TkDefaultFont').cget('size'),12)
-                def check_modal():
+                def check_modal(settings=False):
                     dialog = win.grab_current()
                     try:
                         self.assert_english(dialog)
+                        if settings:
+                            self.assertEqual(tr("author"), "Author")
+                            author = next(b for b in widgets(dialog) if isinstance(b, ui.ttk.Button)
+                                          and "Etherealnymph" in str(b.cget("text")))
+                            with patch.object(ui.webbrowser, "open_new_tab") as open_tab:
+                                author.invoke()
+                                open_tab.assert_called_once_with("https://etherealnymph.github.io/web-projects/index.html")
                     finally:
                         dialog.destroy()
-                win.after(150,check_modal)
+                win.after(150,check_modal,True)
                 ui.settings(owner)
                 win.after(150,check_modal)
                 owner.add_rules(0, (' ',))

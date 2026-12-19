@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#060a10">
+  <title>近月点 · PERILUNE — 3D 登月模拟器</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="src/style.css">
+  <script defer src="assets/three.min.js"></script>
+  <script defer src="assets/earth.js"></script>
+  <script defer src="src/terrain.js"></script>
+  <script defer src="src/flight.js"></script>
+  <script defer src="src/tape.js"></script>
+  <script defer src="src/lander.js"></script>
+  <script defer src="src/surface.js"></script>
+  <script defer src="src/world.js"></script>
+  <script defer src="src/instruments.js"></script>
+  <script defer src="src/app.js"></script>
+</head>
+<body>
+  <main id="sim" aria-label="近月点登月模拟器">
+    <canvas id="space" aria-label="可拖动观察的三维月球着陆场景"></canvas>
+    <div class="shade"></div>
+    <div id="mark" hidden><span><i data-i="target"></i>着陆区 <b id="markValue"></b></span></div>
+    <header class="top">
+      <div class="brand"><img src="assets/mark.svg" width="45" height="45" alt=""><h1>近月点</h1><span>PERILUNE</span></div>
+      <button id="mission" title="选择着陆任务" aria-haspopup="dialog"><b id="siteId">01</b><span id="siteName">静海基地</span><i data-i="down"></i></button>
+      <div class="utilities">
+        <button id="audio" class="iconBtn" aria-label="开启音效" title="开启音效"><i data-i="mute"></i></button>
+        <button id="fullscreen" class="iconBtn" aria-label="全屏" title="全屏"><i data-i="expand"></i></button>
+        <button id="help" aria-label="飞行指南" title="飞行指南 (?)"><i data-i="help"></i><span>飞行指南</span></button>
+      </div>
+    </header>
+    <section class="telemetry" aria-label="飞行遥测">
+      <div class="metric mainMetric"><div><i data-i="height"></i>离地高度</div>
+        <strong id="height">—</strong><small>m</small></div>
+      <div class="metric"><div><i data-i="vertical"></i>垂直速度</div>
+        <strong id="vy">—</strong><small>m/s</small></div>
+      <div class="metric"><div><i data-i="horizontal"></i>水平速度</div>
+        <strong id="vh">—</strong><small>m/s</small></div>
+      <div class="metric attitude"><div><i data-i="tilt"></i>机身倾角</div>
+        <strong id="tilt">—</strong><small>°</small></div>
+    </section>
+    <aside class="navigation" aria-label="着陆导航">
+      <div id="radarBox">
+        <canvas id="radar" width="460" height="460" aria-label="北向朝上，箭头表示飞行器的水平运动方向"></canvas>
+        <div class="offset"><span>目标距离</span><strong id="range">—</strong><small>m</small></div>
+      </div>
+      <div class="resources">
+        <div class="gauge" id="fuelGauge">
+          <div><i data-i="fuel"></i><span>推进剂</span><strong id="fuel">—</strong><small>kg</small></div>
+          <div class="bar"><b id="fuelBar"></b></div>
+        </div>
+        <div class="gauge" id="thrustGauge">
+          <div><i data-i="engine"></i><span>主推力</span><strong id="throttle">—</strong><small>%</small></div>
+          <div class="bar"><b id="powerBar"></b><em id="hoverMark" title="悬停推力"></em></div>
+        </div>
+      </div>
+    </aside>
+    <div id="notice" role="status" hidden></div>
+    <div id="manualPanel" hidden>
+      <div class="keys direction">
+        <button data-key="KeyW" aria-label="向北">W</button>
+        <button data-key="KeyA" aria-label="向西">A</button>
+        <button data-key="KeyS" aria-label="向南">S</button>
+        <button data-key="KeyD" aria-label="向东">D</button>
+        <span>水平倾转</span>
+      </div>
+      <button data-key="KeyZ" class="hold">按住悬停 <kbd>Z</kbd></button>
+      <div class="keys throttle">
+        <button data-key="ArrowUp" aria-label="增加推力"><i data-i="up"></i></button>
+        <button data-key="ArrowDown" aria-label="减少推力"><i data-i="down"></i></button>
+        <span>调节推力</span>
+      </div>
+    </div>
+    <footer class="deck">
+      <div class="readout">
+        <div class="clock"><span>T+</span><strong id="timer">00:00.0</strong></div>
+        <div class="status"><b></b><span id="stage">准备就绪</span></div>
+        <div class="prediction" id="prediction"><span id="predTitle">预计接地</span><strong id="eta">—</strong><small id="etaUnit">s</small></div>
+      </div>
+      <div id="timeline" title="拖动查看已飞航迹或未来推演">
+        <div id="track"><b id="recorded"></b><b id="elapsed"></b><div id="events"></div><em id="cursor"></em></div>
+        <input id="time" type="range" min="0" max="1" value="0" step="1" aria-label="飞行时间轴">
+        <output id="timeTip" hidden></output>
+      </div>
+      <div class="controls">
+        <div class="modes">
+          <button id="pilot" aria-pressed="true" title="切换自动与手动驾驶 (F)"><i data-i="pilot"></i><span>自动驾驶</span><b class="switch"></b></button>
+          <button id="fault" title="侧推器卡滞 2.4 秒 (X)"><i data-i="bolt"></i><span>模拟故障</span></button>
+        </div>
+        <div class="transport">
+          <button id="reset" class="iconBtn" aria-label="重置任务" title="重置任务"><i data-i="restart"></i></button>
+          <button id="undo" class="iconBtn" aria-label="回退 5 秒并清除后续操作" title="回退 5 秒并清除后续操作 (R)"><i data-i="back"></i></button>
+          <button id="play" class="primary" title="开始或暂停 (空格)"><i data-i="play"></i><span>开始降落</span></button>
+          <button id="speed" title="切换模拟速度">1×</button>
+          <button id="report" class="iconBtn" title="飞行数据与导出" aria-label="飞行数据与导出"><i data-i="chart"></i></button>
+        </div>
+        <div class="views" aria-label="相机视角">
+          <i data-i="camera"></i>
+          <button data-view="0" aria-pressed="true" title="跟随视角，可拖动环绕">跟随</button>
+          <button data-view="1" aria-pressed="false" title="俯视视角">俯视</button>
+          <button data-view="2" aria-pressed="false" title="地面视角">地面</button>
+        </div>
+      </div>
+    </footer>
+    <div id="result" hidden role="region" aria-label="任务结果">
+      <button class="iconBtn closeResult" aria-label="收起任务结果"><i data-i="close"></i></button>
+      <div class="resultHead"><i data-i="landed"></i><h2 id="outcome"></h2></div>
+      <p id="reason"></p>
+      <div class="resultStats" id="resultStats"></div>
+      <section id="rescueRow" hidden aria-live="polite">
+        <div><h3 id="rescueTitle">正在试算补救方案</h3><p id="rescueInfo"></p></div>
+        <button id="rescue" class="primary">执行救援</button>
+      </section>
+      <div class="actions">
+        <button id="recover"><i data-i="back"></i>回退 5 秒</button>
+        <button id="analyse"><i data-i="chart"></i>飞行数据</button>
+        <button id="again" class="primary">再飞一次</button>
+      </div>
+    </div>
+  </main>
+  <dialog id="missions">
+    <div class="dialogHead"><h2>选择着陆任务</h2><button class="iconBtn close" aria-label="关闭"><i data-i="close"></i></button></div>
+    <div id="siteList"></div>
+    <p class="note">选择任务会从起点开始，清除本次飞行记录。</p>
+  </dialog>
+  <dialog id="guide">
+    <div class="dialogHead"><h2>飞行指南</h2><button class="iconBtn close" aria-label="关闭"><i data-i="close"></i></button></div>
+    <div class="guideText">
+      <h3>第一次飞行</h3>
+      <p>点「开始降落」观察自动驾驶。在第 12 秒试试「模拟故障」，横向侧推将持续 2.4 秒。按 <kbd>F</kbd> 可随时接管或交还控制。</p>
+      <h3>软着陆条件</h3>
+      <p>让机身中心落在目标圈内。触地时，垂直速率不超过 <b>2 m/s</b>，水平速度不超过 <b>1.35 m/s</b>，倾角不超过 <b>9°</b>。垂直速度为负表示下降。</p>
+      <h3>飞行控制</h3>
+      <div class="shortcuts">
+        <span><kbd>空格</kbd> 开始 / 暂停</span><span><kbd>F</kbd> 自动 / 手动</span>
+        <span><kbd>W A S D</kbd> 北 西 南 东</span><span><kbd>↑ ↓</kbd> 增减推力</span>
+        <span><kbd>Z</kbd> 按住刹停并悬停</span><span><kbd>X</kbd> 模拟故障</span>
+        <span><kbd>R</kbd> 回退 5 秒</span><span><kbd>C</kbd> 切换视角</span>
+        <span><kbd>← →</kbd> 按 5 秒跳转</span><span><kbd>?</kbd> 飞行指南</span>
+      </div>
+      <p>手动飞行时，松开方向键会回正机身，已有的速度会保留。主推力条上的白线是当前悬停推力。按方向键或推力键会自动接管并开始飞行。跟随视角支持拖动旋转、滚轮或双指缩放，双击画面复位。</p>
+      <h3>雷达与时间轴</h3>
+      <p>雷达上方为北，箭头表示水平速度方向，圆心是落区。实线是已飞航迹，虚线按当前控制模式松手推算。拖动时间轴可以回看或预演，改变控制会从当前时刻重新推算。回退 5 秒会清除之后的操作。</p>
+      <h3>危海救援</h3>
+      <p>任务 04 会发生主机停推和侧推故障。硬着陆后，计算机会在最后 12 秒内每隔 0.25 秒试验不同的接管和抬升方案，保留故障时刻。执行救援后，橙色虚影和曲线代表原飞行。</p>
+      <p class="note">这是简化物理模拟。场地为程序生成，天体视角和发动机光效做了艺术处理。地球影像来自 NASA / Apollo 17。</p>
+    </div>
+  </dialog>
+  <dialog id="analysis">
+    <div class="dialogHead"><h2>飞行数据</h2><button class="iconBtn close" aria-label="关闭"><i data-i="close"></i></button></div>
+    <p id="reportSummary"></p>
+    <div id="charts"></div>
+    <p id="chartNote" class="note">实线为飞行记录，虚线为松开控制后的推演。点选图表可跳转至对应时刻。</p>
+    <div class="actions"><button id="restartReplay"><i data-i="play"></i>从头回放</button><button id="export" class="primary"><i data-i="save"></i>导出记录 CSV</button></div>
+  </dialog>
+  <div id="loading"><img width="62" height="62" src="assets/mark.svg" alt=""><span>正在生成月面</span><em></em></div>
+  <noscript>请启用 JavaScript 后重新打开模拟器。</noscript>
+</body>
+</html>

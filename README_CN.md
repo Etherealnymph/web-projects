@@ -31,14 +31,26 @@ python -m http.server 8123 --bind 127.0.0.1
 
 主题、收藏和进度保存在当前浏览器。更换浏览器、设备或访问地址前，从 [课程中心](courses/README_CN.md) 导出进度。游戏记录和札记正文单独保存。
 
+## 下载中心
+
+[下载中心](https://etherealnymph.github.io/web-projects/portal/downloads.html)提供 5 款 Android 应用、3 款双端软件、9 款 Windows 程序及 4 份数学竞赛练习卷。可查看[软件清单](tools/README.md)及 [ZIP 校验值](tools/SHA256SUMS)。
+
 ## 最近收录
 
-在首页「项目目录」选择 **最近收录**，可翻页查看 14 个入口。页脚的「本站已运行」从北京时间 **2026 年 11 月 20 日零点** 起算，按当前时间显示累计天、时、分、秒。刷新或切换设备后继续使用同一起点。
+在首页「项目目录」选择 **最近收录**，可翻页查看 22 个入口。页脚的「本站已运行」从北京时间 **2026 年 11 月 20 日零点** 起算，按当前时间显示累计天、时、分、秒。刷新或切换设备后继续使用同一起点。
 
 直接双击首页时，需要 HTTP 的新增页面会先打开[本地启动指南](portal/local-services.html)。通过静态服务访问首页即可直接进入这些页面。知集、博客平台和 A 股行情后端各有单独的服务。
 
 | 项目 | 用途 | 入口 |
 | --- | --- | --- |
+| [AI 工具大全](ai-tools/index.html) | 点击品牌图标直达 9 款国内、4 款国际 AI，含 MiniMax 国内版和 GLM。 | [打开](https://etherealnymph.github.io/web-projects/ai-tools/index.html) · [说明](ai-tools/README.md) |
+| [近月点 · PERILUNE](lunar-descent/index.html) | 驾驶登月舱挑战危海救援，回到故障前调整推力再试。 | [打开](https://etherealnymph.github.io/web-projects/lunar-descent/index.html) · [说明](lunar-descent/README.md) |
+| [Riftwing](riftwing/index.html) | 在行星环中追击敌机、拦截鱼雷，挑战旗舰。 | [打开](https://etherealnymph.github.io/web-projects/riftwing/index.html) · [说明](riftwing/README.md) |
+| [Cellarium · 生命游戏](cellarium/index.html) | 并排比较两种细胞演化规则，沿种群曲线回到任意一代。 | [打开](https://etherealnymph.github.io/web-projects/cellarium/index.html) · [说明](cellarium/README.md) |
+| [OrbitPix · 照片建模](OrbitPix/app/index.html) | 导入不同角度的照片，生成可旋转、缩放的 3D 视图。 | [打开](https://etherealnymph.github.io/web-projects/OrbitPix/app/index.html) · [说明](OrbitPix/README.md) |
+| [下载中心](portal/downloads.html) | 下载 17 款软件和 4 份数学竞赛练习卷，按平台选择安装包或源码。 | [打开](https://etherealnymph.github.io/web-projects/portal/downloads.html) · [说明](tools/README.md) |
+| [InkRun · 文档与代码编辑器](portal/downloads.html#inkrun) | 在 Android 上编辑文档和代码，运行本地 Python 示例。 | [打开](https://etherealnymph.github.io/web-projects/portal/downloads.html#inkrun) · [说明](InkRun/README.md) |
+| [StreamHarbor](portal/downloads.html#streamharbor) | 在 Windows 或 Android 上解析视频链接，下载到本机。 | [打开](https://etherealnymph.github.io/web-projects/portal/downloads.html#streamharbor) · [说明](streamharbor/README.md) |
 | [票匣 · 发票工作台](invoice-studio/index.html) | 读取本机 PDF 发票，批量命名、按限额凑票，按已报销金额反查未报销组合。 | [打开](https://etherealnymph.github.io/web-projects/invoice-studio/) · [说明](invoice-studio/README.md) |
 | AnalogIC · 观澜模拟集成电路 | 在观澜子站浏览模拟 IC 工程和 Cadence 前仿真报告，检索电路图与论文，进入 CircuitJS 做实验。 | [进入子站](https://etherealnymph.github.io/analogic/index.html) |
 | GTA Shenzhen · 深圳自由探索 | 在深圳街头驾车，或飞到高处俯瞰城市天际线。 | [gtashenzhen.com](https://gtashenzhen.com/?utmsource=threejs.cc&utm_medium=referral&utm_campaign=case_directory) |
@@ -56,7 +68,7 @@ python -m http.server 8123 --bind 127.0.0.1
 
 ## 主题分区
 
-11 个分区合计 112 张卡片。按主链接去重后，[全站搜索](portal/search.html) 收录 98 个项目。同一项目在不同分区共用收藏状态。
+11 个分区合计 120 张卡片。按主链接去重后，[全站搜索](portal/search.html) 收录 105 个项目。同一项目在不同分区共用收藏状态。
 
 | 分区说明 | 卡片数 | 内容 | 网页与源码 |
 | --- | --- | --- | --- |
@@ -65,10 +77,10 @@ python -m http.server 8123 --bind 127.0.0.1
 | [学习题库](portal/docs/sections/learning-quiz/README_CN.md) | 5 | 课程、题库、竞赛、师资查询和大创招募 | [打开](https://etherealnymph.github.io/web-projects/portal/learning-quiz.html) · [`portal/learning-quiz.html`](portal/learning-quiz.html) |
 | [每日签到](portal/docs/sections/checkin/README_CN.md) | 5 | 常用服务的签到和个人中心入口 | [打开](https://etherealnymph.github.io/web-projects/portal/checkin.html) · [`portal/checkin.html`](portal/checkin.html) |
 | [论坛社区](portal/docs/sections/forum/README_CN.md) | 6 | 电子工程论坛、留言板与课程笔记 | [打开](https://etherealnymph.github.io/web-projects/portal/forum.html) · [`portal/forum.html`](portal/forum.html) |
-| [本地项目](portal/docs/sections/projects/README_CN.md) | 38 | 实验、工具、3D 漫游、模型库与本地服务 | [打开](https://etherealnymph.github.io/web-projects/portal/projects.html) · [`portal/projects.html`](portal/projects.html) |
-| [游戏分区](portal/docs/sections/games/README_CN.md) | 18 | 水上竞速、夺旗演习、沙盒、城市漫游与画境探索 | [打开](https://etherealnymph.github.io/web-projects/portal/games.html) · [`portal/games.html`](portal/games.html) |
+| [本地项目](portal/docs/sections/projects/README_CN.md) | 43 | 实验、应用、软件下载、3D 漫游与本地服务 | [打开](https://etherealnymph.github.io/web-projects/portal/projects.html) · [`portal/projects.html`](portal/projects.html) |
+| [游戏分区](portal/docs/sections/games/README_CN.md) | 20 | 月球着陆、太空空战、水上竞速、夺旗演习与漫游 | [打开](https://etherealnymph.github.io/web-projects/portal/games.html) · [`portal/games.html`](portal/games.html) |
 | [书籍分区](portal/docs/sections/books/README_CN.md) | 3 | 中文电子书检索与阅读入口 | [打开](https://etherealnymph.github.io/web-projects/portal/books.html) · [`portal/books.html`](portal/books.html) |
-| [AI 分区](portal/docs/sections/ai/README_CN.md) | 16 | 模型对话、创作工具与服务控制台 | [打开](https://etherealnymph.github.io/web-projects/portal/ai.html) · [`portal/ai.html`](portal/ai.html) |
+| [AI 分区](portal/docs/sections/ai/README_CN.md) | 17 | 模型对话、创作工具与服务控制台 | [打开](https://etherealnymph.github.io/web-projects/portal/ai.html) · [`portal/ai.html`](portal/ai.html) |
 | [电子设计](portal/docs/sections/eda/README_CN.md) | 11 | 器件手册、仿真模型与在线工具 | [打开](https://etherealnymph.github.io/web-projects/portal/eda.html) · [`portal/eda.html`](portal/eda.html) |
 | [模块资料](portal/docs/sections/modules/README_CN.md) | 3 | 语音模块 SDK、开发板文档与术语查询 | [打开](https://etherealnymph.github.io/web-projects/portal/modules.html) · [`portal/modules.html`](portal/modules.html) |
 
@@ -117,26 +129,26 @@ python -m http.server 8123 --bind 127.0.0.1
 
 | 页面 | 网页 | 说明 |
 | --- | --- | --- |
-| **项目总入口** | [index.html](https://etherealnymph.github.io/web-projects/index.html) | 浏览分区、搜索项目并管理收藏。 |
-| **AI 工具大全** | [ai-tools/index.html](https://etherealnymph.github.io/web-projects/ai-tools/index.html) | AI 工具与资源集合入口。 |
-| **霓虹疾驰** | [neon-rush-3d/index.html](https://etherealnymph.github.io/web-projects/neon-rush-3d/index.html) | 霓虹风格 3D 跑酷游戏，使用本地 Three.js。 |
-| **猫咪互动页** | [cat-playground/index.html](https://etherealnymph.github.io/web-projects/cat-playground/index.html) | 以猫咪为主题的互动娱乐页面。 |
-| **宇宙历史** | [cosmic-history/index.html](https://etherealnymph.github.io/web-projects/cosmic-history/index.html) | 太阳系起源与演化的互动科普。 |
-| **数字存储示波器** | [ds-2000/index.html](https://etherealnymph.github.io/web-projects/ds-2000/index.html) | 模拟数字存储示波器的波形观察页。 |
-| **WaveScope · 示波器 FFT 版** | [ds-2000/fft.html](https://etherealnymph.github.io/web-projects/ds-2000/fft.html) | 带 FFT 频谱分析的数字示波器。 |
-| **生态系统模拟器** | [ecosystem-simulator/index.html](https://etherealnymph.github.io/web-projects/ecosystem-simulator/index.html) | 观察生物、资源与环境动态变化的模拟器。 |
-| **EMC 滤波器实验室** | [emc-filter-lab/index.html](https://etherealnymph.github.io/web-projects/emc-filter-lab/index.html) | 共模、差模信号与 EMC 滤波器分析。 |
-| **ESP32C3 控制面板** | [esp32c3-panel/index.html](https://etherealnymph.github.io/web-projects/esp32c3-panel/index.html) | 面向 ESP32C3 的交互控制与硬件实验页。 |
+| **[项目总入口](portal/README.md)** | [index.html](https://etherealnymph.github.io/web-projects/index.html) | 浏览分区、搜索项目并管理收藏。 |
+| **[AI 工具大全](ai-tools/README.md)** | [ai-tools/index.html](https://etherealnymph.github.io/web-projects/ai-tools/index.html) | 点击品牌图标直达 9 款国内、4 款国际 AI，含 MiniMax 国内版和 GLM。 |
+| **[霓虹疾驰](neon-rush-3d/README.md)** | [neon-rush-3d/index.html](https://etherealnymph.github.io/web-projects/neon-rush-3d/index.html) | 霓虹风格 3D 跑酷游戏，使用本地 Three.js。 |
+| **[猫咪互动页](cat-playground/README.md)** | [cat-playground/index.html](https://etherealnymph.github.io/web-projects/cat-playground/index.html) | 以猫咪为主题的互动娱乐页面。 |
+| **[宇宙历史](cosmic-history/README.md)** | [cosmic-history/index.html](https://etherealnymph.github.io/web-projects/cosmic-history/index.html) | 太阳系起源与演化的互动科普。 |
+| **[数字存储示波器](ds-2000/README.md)** | [ds-2000/index.html](https://etherealnymph.github.io/web-projects/ds-2000/index.html) | 模拟数字存储示波器的波形观察页。 |
+| **[WaveScope · 示波器 FFT 版](ds-2000/README.md)** | [ds-2000/fft.html](https://etherealnymph.github.io/web-projects/ds-2000/fft.html) | 带 FFT 频谱分析的数字示波器。 |
+| **[生态系统模拟器](ecosystem-simulator/README.md)** | [ecosystem-simulator/index.html](https://etherealnymph.github.io/web-projects/ecosystem-simulator/index.html) | 观察生物、资源与环境动态变化的模拟器。 |
+| **[EMC 滤波器实验室](emc-filter-lab/README.md)** | [emc-filter-lab/index.html](https://etherealnymph.github.io/web-projects/emc-filter-lab/index.html) | 共模、差模信号与 EMC 滤波器分析。 |
+| **[ESP32C3 控制面板](esp32c3-panel/README.md)** | [esp32c3-panel/index.html](https://etherealnymph.github.io/web-projects/esp32c3-panel/index.html) | 演示 GPIO、灯光及设备状态，使用模拟数据。 |
 | **早期傅里叶实验** | [fourier-contour/legacy.html](https://etherealnymph.github.io/web-projects/fourier-contour/legacy.html) | 早期傅里叶实验页面，可与新版对照。 |
-| **光的散射实验室** | [light-scattering-lab/index.html](https://etherealnymph.github.io/web-projects/light-scattering-lab/index.html) | 瑞利散射、米氏散射与几何光学演示。 |
-| **控制算法可视化实验室** | [pid-control-lab/index.html](https://etherealnymph.github.io/web-projects/pid-control-lab/index.html) | 可视化 PID 参数与系统响应。 |
-| **半导体器件虚拟实验室** | [pn-junction-lab/index.html](https://etherealnymph.github.io/web-projects/pn-junction-lab/index.html) | PN 结动力学、参数与特性曲线。 |
-| **词汇选择题刷题** | [vocabulary-quiz-180/index.html](https://etherealnymph.github.io/web-projects/vocabulary-quiz-180/index.html) | 180 题英语词汇选择题练习。 |
+| **[光的散射实验室](light-scattering-lab/README.md)** | [light-scattering-lab/index.html](https://etherealnymph.github.io/web-projects/light-scattering-lab/index.html) | 瑞利散射、米氏散射与几何光学演示。 |
+| **[控制算法可视化实验室](pid-control-lab/README.md)** | [pid-control-lab/index.html](https://etherealnymph.github.io/web-projects/pid-control-lab/index.html) | 可视化 PID 参数与系统响应。 |
+| **[半导体器件虚拟实验室](pn-junction-lab/README.md)** | [pn-junction-lab/index.html](https://etherealnymph.github.io/web-projects/pn-junction-lab/index.html) | PN 结动力学、参数与特性曲线。 |
+| **[词汇选择题刷题](vocabulary-quiz-180/README.md)** | [vocabulary-quiz-180/index.html](https://etherealnymph.github.io/web-projects/vocabulary-quiz-180/index.html) | 180 题英语词汇选择题练习。 |
 | **怒海争锋** | [seawar/index.html](https://etherealnymph.github.io/web-projects/seawar/index.html) | Canvas 即时海域领地战，可选 Supabase 联网。 |
-| **铁血战线** | [war-simulator/index.html](https://etherealnymph.github.io/web-projects/war-simulator/index.html) | 战争模拟与策略对抗。 |
-| **幸运老虎机** | [lucky-slots/index.html](https://etherealnymph.github.io/web-projects/lucky-slots/index.html) | 轻量老虎机小游戏。 |
-| **作业 1** | [ai-tools/homework-1.html](https://etherealnymph.github.io/web-projects/ai-tools/homework-1.html) | 课程或实验作业页面。 |
-| **作业 3** | [ai-tools/homework-3.html](https://etherealnymph.github.io/web-projects/ai-tools/homework-3.html) | 课程或实验作业页面。 |
+| **[铁血战线](war-simulator/README.md)** | [war-simulator/index.html](https://etherealnymph.github.io/web-projects/war-simulator/index.html) | 战争模拟与策略对抗。 |
+| **[幸运老虎机](lucky-slots/README.md)** | [lucky-slots/index.html](https://etherealnymph.github.io/web-projects/lucky-slots/index.html) | 轻量老虎机小游戏。 |
+| **[作业 1](ai-tools/README.md)** | [ai-tools/homework-1.html](https://etherealnymph.github.io/web-projects/ai-tools/homework-1.html) | 课程或实验作业页面。 |
+| **[作业 3](ai-tools/README.md)** | [ai-tools/homework-3.html](https://etherealnymph.github.io/web-projects/ai-tools/homework-3.html) | 课程或实验作业页面。 |
 
 ## 维护与反馈
 

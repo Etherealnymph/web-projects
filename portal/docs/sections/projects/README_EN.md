@@ -6,41 +6,46 @@ Start with the digital oscilloscope to inspect a signal in time. Open its FFT ed
 
 [GitHub Pages](https://etherealnymph.github.io/web-projects/portal/projects.html) · [Section source](../../../projects.html) · [Local page](http://127.0.0.1:8123/portal/projects.html)
 
-## Directory (38)
+## Directory (43)
 
 Each card counts once even if it has multiple links. See [local setup](../../../local-services.html) for Campus Market, Blog Platform and Stock Quote API.
 
 | Project | Purpose | Repository files |
 | --- | --- | --- |
+| Cellarium | Compare cellular automata side by side and rewind their population history. | [Open](../../../../cellarium/index.html) · [Guide](../../../../cellarium/README.md) |
+| OrbitPix | Turn photos taken from multiple angles into a rotatable 3D view. | [Open](../../../../OrbitPix/app/index.html) · [Guide](../../../../OrbitPix/README.md) |
+| Download Center | Find 17 software packages and four math practice papers by platform and format. | [Open](../../../../portal/downloads.html) · [Guide](../../../../tools/README.md) |
+| InkRun | Edit documents and code on Android and run the local Python example. | [Open](../../../../portal/downloads.html#inkrun) · [Guide](../../../../InkRun/README.md) |
+| StreamHarbor | Download web videos on Windows and Android. | [Open](../../../../portal/downloads.html#streamharbor) · [Guide](../../../../streamharbor/README.md) |
 | Invoice Studio | Rename PDF invoices, split them by budget and find unreimbursed combinations. | [Source](../../../../invoice-studio/index.html) · [Guide](../../../../invoice-studio/README.md) |
-| Digital Filter Lab | Compare digital filters and inspect their responses. | [Source](../../../../digital-filter-lab/index.html) |
+| Digital Filter Lab | Compare digital filters and inspect their responses. | [Source](../../../../digital-filter-lab/index.html) · [Guide](../../../../digital-filter-lab/README.md) |
 | GM/ID Studio | Explore transistor design curves. | [Source](../../../../gm-id-studio/dist/GM-ID-Studio.html) · [Guide](../../../../gm-id-studio/README_EN.md) |
-| Neon Rush | Dodge obstacles and collect cores in a 3D runner. | [Source](../../../../neon-rush-3d/index.html) |
+| Neon Rush | Dodge obstacles and collect cores in a 3D runner. | [Source](../../../../neon-rush-3d/index.html) · [Guide](../../../../neon-rush-3d/README.md) |
 | Mini World | Explore a voxel sandbox. | [Source](../../../../mini-world/index.html) · [Guide](../../../../mini-world/README_EN.md) · [Luoshen world](../../../../mini-world/luoshen.html) |
 | Git collaboration and uploads | A Windows tool for reviewing branch changes, fast-forwarding and uploading selected files. | [Download section](../../../../index.html#git-tool) · [Guide](../../../../deploy-to-github/README.md) |
 | Stock Trading Simulator | Practice with simulated holdings and market data. | [Source](../../../../stock-trading-simulator/stock-trading-simulator.html) · [Guide](../../../../stock-trading-simulator/README_EN.md) |
 | Bilingual Dictionary | Look up technical terms in Chinese and English. | [Source](../../../../bilingual-dictionary/index.html) · [Guide](../../../../bilingual-dictionary/README_EN.md) |
 | Fourier Contour | Reconstruct an outline with rotating circles. | [Source](../../../../fourier-contour/index.html) · [Guide](../../../../fourier-contour/README_EN.md) |
-| Vocabulary Quiz | Practice 180 multiple-choice vocabulary questions. | [Source](../../../../vocabulary-quiz-180/index.html) |
+| Vocabulary Quiz | Practice 180 multiple-choice vocabulary questions. | [Source](../../../../vocabulary-quiz-180/index.html) · [Guide](../../../../vocabulary-quiz-180/README.md) |
 | Number Sense Trainer | Play seven modes including Make 24 and mental sprints. Collect stars across 12 stops, try a daily challenge and revisit missed problems. | [Source](../../../../number-sense-trainer/index.html) · [Guide](../../../../number-sense-trainer/README_EN.md) |
 | Tidal Soundscape | Mix layers of synthesized ambience. | [Source](../../../../soundscape/index.html) · [Guide](../../../../soundscape/README_EN.md) |
-| Cosmic History | Explore a timeline of the universe. | [Source](../../../../cosmic-history/index.html) |
-| Ecosystem Simulator | Watch populations respond to changing conditions. | [Source](../../../../ecosystem-simulator/index.html) |
+| Cosmic History | Explore a timeline of the universe. | [Source](../../../../cosmic-history/index.html) · [Guide](../../../../cosmic-history/README.md) |
+| Ecosystem Simulator | Watch populations respond to changing conditions. | [Source](../../../../ecosystem-simulator/index.html) · [Guide](../../../../ecosystem-simulator/README.md) |
 | Life Guide | Browse a collection of practical suggestions. | [Source](../../../../life-guide/index.html) · [Guide](../../../../life-guide/README_EN.md) · [Self-check](../../../../life-guide/selfcheck.html) |
-| PID Control Lab | Compare system responses as you adjust controller gains. | [Source](../../../../pid-control-lab/index.html) |
-| Semiconductor Device Lab | Explore PN junction behavior. | [Source](../../../../pn-junction-lab/index.html) |
-| Light Scattering Lab | Compare Rayleigh and Mie scattering. | [Source](../../../../light-scattering-lab/index.html) |
-| Digital Oscilloscope | Adjust triggering, voltage scale and time base for two channels. | [ds-2000/index.html](../../../../ds-2000/index.html) |
-| WaveScope · FFT | Inspect time-domain waveforms and FFT spectra. | [Source](../../../../ds-2000/fft.html) |
-| EMC Filter Lab | Explore common-mode and differential-mode filtering. | [Source](../../../../emc-filter-lab/index.html) |
+| PID Control Lab | Compare system responses as you adjust controller gains. | [Source](../../../../pid-control-lab/index.html) · [Guide](../../../../pid-control-lab/README.md) |
+| Semiconductor Device Lab | Explore PN junction behavior. | [Source](../../../../pn-junction-lab/index.html) · [Guide](../../../../pn-junction-lab/README.md) |
+| Light Scattering Lab | Compare Rayleigh and Mie scattering. | [Source](../../../../light-scattering-lab/index.html) · [Guide](../../../../light-scattering-lab/README.md) |
+| Digital Oscilloscope | Adjust triggering, voltage scale and time base for two channels. | [ds-2000/index.html](../../../../ds-2000/index.html) · [Guide](../../../../ds-2000/README.md) |
+| WaveScope · FFT | Inspect time-domain waveforms and FFT spectra. | [Source](../../../../ds-2000/fft.html) · [Guide](../../../../ds-2000/README.md) |
+| EMC Filter Lab | Explore common-mode and differential-mode filtering. | [Source](../../../../emc-filter-lab/index.html) · [Guide](../../../../emc-filter-lab/README.md) |
 | SPICE RF Calculator | Examine RF device parameters. | [Source](../../../../spice-rf-calculator/spice-rf-calculator.html) · [Guide](../../../../spice-rf-calculator/README_EN.md) |
-| ESP32C3 Panel | Explore the board control interface. | [Source](../../../../esp32c3-panel/index.html) |
-| AI Tools Directory | Find AI services by task. | [Source](../../../../ai-tools/index.html) |
+| ESP32C3 Panel | Explore the board control interface. | [Source](../../../../esp32c3-panel/index.html) · [Guide](../../../../esp32c3-panel/README.md) |
+| AI Tools Directory | Open 9 Chinese and 4 international AI services by logo, including MiniMax China and GLM. | [Open](../../../../ai-tools/index.html) · [Guide](../../../../ai-tools/README.md) |
 | Field Drift | Play with electromagnetic fields and interactive labs. | [Source](../../../../field-drift/index.html) · [Guide](../../../../field-drift/README_EN.md) |
 | Sea War | Real-time territory play with optional multiplayer. | [Source](../../../../seawar/index.html) · [Guide (中文)](../../../../seawar/README.md) |
-| War Simulator | A browser strategy simulation. | [Source](../../../../war-simulator/index.html) |
-| Lucky Slots | A lightweight reel game. | [Source](../../../../lucky-slots/index.html) |
-| Cat Playground | Interact with an animated cat. | [Source](../../../../cat-playground/index.html) |
+| War Simulator | A browser strategy simulation. | [Source](../../../../war-simulator/index.html) · [Guide](../../../../war-simulator/README.md) |
+| Lucky Slots | A lightweight reel game. | [Source](../../../../lucky-slots/index.html) · [Guide](../../../../lucky-slots/README.md) |
+| Cat Playground | Interact with an animated cat. | [Source](../../../../cat-playground/index.html) · [Guide](../../../../cat-playground/README.md) |
 | Homework Collection | Open the first or third assignment. | [ai-tools/homework-1.html](../../../../ai-tools/homework-1.html) · [ai-tools/homework-3.html](../../../../ai-tools/homework-3.html) |
 | Fourier Legacy Lab | Compare the earlier Fourier experiment with the contour tool. | [Source](../../../../fourier-contour/legacy.html) |
 | Insight Space | Write and organize private journal entries. | [Source](../../../../insight-space/index.html) · [Guide](../../../../insight-space/README_EN.md) |

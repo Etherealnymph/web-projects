@@ -647,7 +647,7 @@ window.PORTAL_DATA = [
     "desc": "本地部署的实验工具、游戏、训练场与外部资源。",
     "accent": "#ec4899",
     "icon": "◈",
-    "total": 38,
+    "total": 43,
     "sub_categories": [
       {
         "tag": "芯片设计",
@@ -681,8 +681,24 @@ window.PORTAL_DATA = [
       },
       {
         "tag": "应用工具",
-        "count": 6,
+        "count": 10,
         "preview": [
+          {
+            "title": "OrbitPix · 照片建模",
+            "icon": "像"
+          },
+          {
+            "title": "下载中心",
+            "icon": "↓"
+          },
+          {
+            "title": "InkRun · 文档与代码编辑器",
+            "icon": "墨"
+          },
+          {
+            "title": "StreamHarbor",
+            "icon": "港"
+          },
           {
             "title": "票匣 · 发票工作台",
             "icon": "票"
@@ -711,8 +727,12 @@ window.PORTAL_DATA = [
       },
       {
         "tag": "实验工具",
-        "count": 11,
+        "count": 12,
         "preview": [
+          {
+            "title": "Cellarium · 生命游戏",
+            "icon": "生"
+          },
           {
             "title": "数字滤波实验室",
             "icon": "∿"
@@ -732,6 +752,30 @@ window.PORTAL_DATA = [
           {
             "title": "光的散射实验室",
             "icon": "☼"
+          },
+          {
+            "title": "数字存储示波器",
+            "icon": "⌁"
+          },
+          {
+            "title": "WaveScope · 示波器 FFT 版",
+            "icon": "≈"
+          },
+          {
+            "title": "EMC 滤波器实验室",
+            "icon": "≋"
+          },
+          {
+            "title": "TSMC RF 器件计算器",
+            "icon": "⌬"
+          },
+          {
+            "title": "ESP32C3 控制面板",
+            "icon": "▣"
+          },
+          {
+            "title": "傅里叶实验页面",
+            "icon": "ƒ"
           }
         ]
       },
@@ -857,6 +901,96 @@ window.PORTAL_DATA = [
       }
     ],
     "cards": [
+      {
+        "title": "Cellarium · 生命游戏",
+        "icon": "生",
+        "tag": "实验工具",
+        "desc": "并排比较两种细胞演化规则，沿种群曲线回到任意一代。",
+        "entries": [
+          {
+            "href": "cellarium/index.html",
+            "target": "",
+            "rel": "",
+            "span": "cellarium/index.html",
+            "label": "打开 →"
+          }
+        ],
+        "search": "细胞 自动机 康威 模拟 Conway Game of Life",
+        "section": "projects",
+        "sectionTitle": "本地项目"
+      },
+      {
+        "title": "OrbitPix · 照片建模",
+        "icon": "像",
+        "tag": "应用工具",
+        "desc": "导入不同角度的照片，生成可旋转、缩放的 3D 视图。",
+        "entries": [
+          {
+            "href": "OrbitPix/app/index.html",
+            "target": "",
+            "rel": "",
+            "span": "OrbitPix/app/index.html",
+            "label": "打开 →"
+          }
+        ],
+        "search": "3D 图片 建模 Windows Android 离线",
+        "section": "projects",
+        "sectionTitle": "本地项目"
+      },
+      {
+        "title": "下载中心",
+        "icon": "↓",
+        "tag": "应用工具",
+        "desc": "下载 17 款软件和 4 份数学竞赛练习卷，按平台选择安装包或源码。",
+        "entries": [
+          {
+            "href": "portal/downloads.html",
+            "target": "",
+            "rel": "",
+            "span": "portal/downloads.html",
+            "label": "打开 →"
+          }
+        ],
+        "search": "tools APK ZIP MSI PDF Windows Android 时屿 息屏 体悟集 CourseFlow DimScreen DimTap GuanlanInsight DSH 桌宠 DshPetHud CodexSwitcher DeepSeekDSH Deploy GitHub LayerPin PermElevationTool Inkdeck PocketArcade SakuraRoute",
+        "section": "projects",
+        "sectionTitle": "本地项目"
+      },
+      {
+        "title": "InkRun · 文档与代码编辑器",
+        "icon": "墨",
+        "tag": "应用工具",
+        "desc": "在 Android 上编辑文档和代码，运行本地 Python 示例。",
+        "entries": [
+          {
+            "href": "portal/downloads.html#inkrun",
+            "target": "",
+            "rel": "",
+            "span": "portal/downloads.html#inkrun",
+            "label": "查看下载 →"
+          }
+        ],
+        "search": "Android 下载 APK Python",
+        "section": "projects",
+        "sectionTitle": "本地项目"
+      },
+      {
+        "title": "StreamHarbor",
+        "icon": "港",
+        "tag": "应用工具",
+        "desc": "在 Windows 或 Android 上解析视频链接，下载到本机。",
+        "entries": [
+          {
+            "href": "portal/downloads.html#streamharbor",
+            "target": "",
+            "rel": "",
+            "span": "portal/downloads.html#streamharbor",
+            "label": "查看下载 →"
+          }
+        ],
+        "search": "Android Windows 下载 视频 播放列表",
+        "section": "projects",
+        "sectionTitle": "本地项目"
+      },
       {
         "title": "票匣 · 发票工作台",
         "icon": "票",
@@ -1291,7 +1425,7 @@ window.PORTAL_DATA = [
         "title": "AI 工具大全",
         "icon": "AI",
         "tag": "应用工具",
-        "desc": "人工智能工具和相关资源的集合入口。",
+        "desc": "点击品牌图标直达 9 款国内、4 款国际 AI，含 MiniMax 国内版和 GLM。",
         "entries": [
           {
             "href": "ai-tools/index.html",
@@ -1301,7 +1435,7 @@ window.PORTAL_DATA = [
             "label": "打开 →"
           }
         ],
-        "search": "AI 工具 人工智能",
+        "search": "MiniMax GLM 智谱 DeepSeek Kimi 千问 元宝 文心 豆包 星火 ChatGPT Claude Gemini Grok AI",
         "section": "projects",
         "sectionTitle": "本地项目"
       },
@@ -1575,7 +1709,7 @@ window.PORTAL_DATA = [
     "desc": "多人在线 IO 游戏与本地游戏集合。",
     "accent": "#8b5cf6",
     "icon": "◆",
-    "total": 18,
+    "total": 20,
     "sub_categories": [
       {
         "tag": "在线游戏",
@@ -1615,8 +1749,16 @@ window.PORTAL_DATA = [
       },
       {
         "tag": "3D 游戏",
-        "count": 4,
+        "count": 6,
         "preview": [
+          {
+            "title": "近月点 · PERILUNE",
+            "icon": "月"
+          },
+          {
+            "title": "Riftwing",
+            "icon": "翼"
+          },
           {
             "title": "烽火山河 · EMBERFALL",
             "icon": "⛰"
@@ -1681,6 +1823,42 @@ window.PORTAL_DATA = [
       }
     ],
     "cards": [
+      {
+        "title": "近月点 · PERILUNE",
+        "icon": "月",
+        "tag": "3D 游戏",
+        "desc": "驾驶登月舱挑战危海救援，回到故障前调整推力再试。",
+        "entries": [
+          {
+            "href": "lunar-descent/index.html",
+            "target": "",
+            "rel": "",
+            "span": "lunar-descent/index.html",
+            "label": "打开 →"
+          }
+        ],
+        "search": "月球 着陆 航天 模拟器 lunar descent",
+        "section": "games",
+        "sectionTitle": "游戏分区"
+      },
+      {
+        "title": "Riftwing",
+        "icon": "翼",
+        "tag": "3D 游戏",
+        "desc": "在行星环中追击敌机、拦截鱼雷，挑战旗舰。",
+        "entries": [
+          {
+            "href": "riftwing/index.html",
+            "target": "",
+            "rel": "",
+            "span": "riftwing/index.html",
+            "label": "打开 →"
+          }
+        ],
+        "search": "太空 空战 射击 飞行 战机 Windows",
+        "section": "games",
+        "sectionTitle": "游戏分区"
+      },
       {
         "title": "GTA Shenzhen · 深圳自由探索",
         "icon": "深",
@@ -2108,7 +2286,7 @@ window.PORTAL_DATA = [
     "desc": "AI 对话、API 中转、AI 工具与模型管理入口。",
     "accent": "#3b82f6",
     "icon": "◇",
-    "total": 16,
+    "total": 17,
     "sub_categories": [
       {
         "tag": "AI 仪表盘",
@@ -2122,8 +2300,12 @@ window.PORTAL_DATA = [
       },
       {
         "tag": "AI 对话",
-        "count": 2,
+        "count": 3,
         "preview": [
+          {
+            "title": "AI 工具大全",
+            "icon": "AI"
+          },
           {
             "title": "Z.ai 智谱对话",
             "icon": "Z"
@@ -2192,6 +2374,24 @@ window.PORTAL_DATA = [
       }
     ],
     "cards": [
+      {
+        "title": "AI 工具大全",
+        "icon": "AI",
+        "tag": "AI 对话",
+        "desc": "点击品牌图标直达 9 款国内、4 款国际 AI，含 MiniMax 国内版和 GLM。",
+        "entries": [
+          {
+            "href": "ai-tools/index.html",
+            "target": "",
+            "rel": "",
+            "span": "ai-tools/index.html",
+            "label": "打开 →"
+          }
+        ],
+        "search": "MiniMax GLM 智谱 DeepSeek Kimi 千问 元宝 文心 豆包 星火 ChatGPT Claude Gemini Grok AI",
+        "section": "ai",
+        "sectionTitle": "AI 分区"
+      },
       {
         "title": "枢码 AI 模型中间站",
         "icon": "枢",

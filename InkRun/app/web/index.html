@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta name="author" content="Etherealnymph">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; worker-src 'self'; child-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>InkRun</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="inkrun.svg">
+  <script defer src="main.js"></script>
+</head>
+<body>
+<main id="workspace">
+  <header class="top">
+    <div class="brand"><img src="inkrun.svg" alt=""><strong>InkRun</strong></div>
+    <button data-do="find" data-icon="search" aria-label="查找替换"></button>
+    <button data-do="new" data-icon="plus" aria-label="新建文件"></button>
+    <button data-do="open" data-icon="folder" aria-label="打开文件"></button>
+    <button data-do="menu" data-icon="more" aria-label="更多操作"></button>
+  </header>
+  <div class="tabline">
+    <div id="tabs" role="tablist" aria-label="已打开的文件"></div>
+    <button id="count" data-do="tabs" aria-label="标签列表"></button>
+  </div>
+  <div id="format" hidden>
+    <button data-do="bold" data-icon="bold" aria-label="加粗"></button>
+    <button data-do="italic" data-icon="italic" aria-label="斜体"></button>
+    <button data-do="underline" data-icon="underline" aria-label="下划线"></button>
+    <button data-do="color" data-icon="palette">文字颜色</button>
+    <button data-do="clearStyle" data-icon="erase" aria-label="清除格式"></button>
+  </div>
+  <div id="editor"></div>
+  <section id="empty" hidden>
+    <img src="inkrun.svg" alt="">
+    <h2>开始编写</h2>
+    <p>新建文档，或从手机选择一个或多个文件。</p>
+    <div class="buttons"><button class="soft" data-do="open" data-icon="folder">打开文件</button><button class="primary" data-do="new" data-icon="plus">新建文件</button></div>
+    <button data-do="recent" data-icon="clock">最近打开</button>
+  </section>
+  <section id="result" hidden>
+    <div class="bar">
+      <button data-do="output" class="pick chosen">输出</button>
+      <button data-do="input" class="pick">输入</button>
+      <span id="progress" role="status"></span>
+      <button data-do="copy" data-icon="copy" aria-label="复制输出"></button>
+      <button data-do="expand" data-icon="expand" aria-label="展开或收起"></button>
+      <button data-do="dismissOutput" data-icon="close" aria-label="关闭运行面板"></button>
+    </div>
+    <div class="readout">
+      <pre id="output" tabindex="0"></pre>
+      <textarea id="stdin" hidden placeholder="每行一项。输入后点击运行，程序将从标准输入中读取。" aria-label="标准输入" spellcheck="false" maxlength="65536"></textarea>
+    </div>
+  </section>
+  <footer>
+    <div class="stats"><button id="type" data-do="info"></button><span id="cursor"></span><button id="state" data-do="info"></button></div>
+    <div class="actions">
+      <button data-do="undo" data-icon="undo" aria-label="撤销"></button>
+      <button data-do="redo" data-icon="redo" aria-label="重做"></button>
+      <button data-do="tools" data-icon="code" aria-label="编写工具"></button>
+      <button id="browse" data-do="browser" data-icon="globe" aria-label="在浏览器中打开" hidden></button>
+      <div class="spacer"></div>
+      <button id="save" class="soft" data-do="save" data-icon="save">保存</button>
+      <button id="run" class="primary" data-do="run"></button>
+    </div>
+    <div class="keys" hidden id="keys"></div>
+  </footer>
+</main>
+<div id="shade" hidden><section id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet-head"><h2 id="sheetTitle"></h2><button data-do="dismiss" data-icon="close" aria-label="关闭"></button></div>
+  <div id="sheetBody"></div>
+  <a class="author" href="https://etherealnymph.github.io/web-projects/index.html" rel="noopener noreferrer">作者 · Etherealnymph ↗</a>
+  <div class="buttons" id="sheetFooter" hidden></div>
+</section></div>
+<div id="toast" hidden role="status"></div>
+<div id="boot"><img alt="InkRun" src="inkrun.svg"><p>正在打开工作区。如果长时间没有响应，请检查 Android 系统 WebView 并更新后重试。</p></div>
+</body>
+</html>
