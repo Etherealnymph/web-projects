@@ -1,0 +1,45 @@
+:root {
+  --cv-text:var(--text); --cv-fill:#1c2531; --cv-surface:#121923;
+  --cv-accent:var(--cyan); --cv-line:var(--line-strong); --cv-danger:#ffaba1;
+}
+.conversation-bar .conversation-picker,.conversation-bar>button {
+  font-size:13px; min-height:36px; border-radius:8px;
+}
+.conversation-bar .conversation-new:hover {border-color:var(--cyan)}
+.conversation-bar .conversation-delete:hover {border-color:var(--red)}
+#panel-ai {overflow:auto;overscroll-behavior:contain;max-height:100dvh}
+#panel-ai>*:not(#ai-log) {flex-shrink:0}
+#architectThreads {margin:12px 0 0}
+#ai-log .msg,#modelThreadsLog .msg {font-size:12px;flex:none;overflow-wrap:anywhere;white-space:pre-wrap}
+#ai-log:empty::before {content:"新对话 · 描述你想建造的建筑，或选择下方示例。";font-size:12px;color:var(--muted);padding:12px 0}
+#ai-text {font-size:13px;min-width:0}
+#panel-workshop .modal-card {overscroll-behavior:contain}
+#panel-workshop .modal-card>* {flex-shrink:0}
+.model-discussion {width:100%;min-width:0;flex-basis:100%}
+#modelThreadsLog {margin:4px 0 8px;min-height:0;max-height:clamp(90px,18vh,160px);overscroll-behavior:contain;scrollbar-width:thin}
+#modelThreadsLog:empty {display:none}
+#modelWorkshopThreads {margin-bottom:3px}
+#panel-workshop .workshop-tools #model-ai-input {min-width:min(210px,100%);font-size:13px}
+#panel-workshop .workshop-tools .btn {min-height:36px;font-size:12px}
+@media (max-width:540px){
+  #panel-ai {width:100%;padding:14px}
+  #panel-workshop .workshop-tools {padding:0 12px 12px}
+  #panel-workshop .model-stage {min-width:0}
+  #panel-workshop .workshop-tools #model-ai-input {flex-basis:100%}
+  #panel-workshop .workshop-tools .btn {flex:1}
+}
+@media (max-height:480px){
+  #panel-ai {padding:8px 12px}
+  #panel-ai .drawer-head {margin-bottom:5px}
+  #panel-ai #ai-log {min-height:78px}
+  #panel-ai #ai-chips {flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
+  #panel-ai #ai-chips button {flex-shrink:0}
+  #panel-ai .ai-note {display:none}
+  #panel-workshop .modal-card {max-height:96dvh}
+  #panel-workshop .tabs {position:static}
+}
+#app:has(#panel-workshop:not(.hidden),#panel-ai:not(.hidden)) #toast-container {
+  top:6px;bottom:auto;max-height:43px;overflow:hidden;flex-direction:column-reverse;
+}
+#app:has(#panel-workshop:not(.hidden),#panel-ai:not(.hidden)) #toast-container .toast:not(:last-child) {display:none}
+#panel-workshop .workshop-tools {scroll-margin-bottom:10px}

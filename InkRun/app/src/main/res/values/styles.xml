@@ -9,6 +9,7 @@
     <item name="android:windowLightNavigationBar">true</item>
     <item name="android:windowActionModeOverlay">true</item>
     <item name="android:fontFamily">sans</item>
-    <item name="android:windowDisablePreview">false</item>
+    <item name="android:windowDisablePreview">true</item>
+    <item name="android:windowSplashScreenBackground">#172333</item>
   </style>
 </resources>

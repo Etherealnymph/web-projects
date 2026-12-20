@@ -8,7 +8,7 @@ Practice jumps in Tide Rush’s free ride, or place formations before starting t
 
 [![游戏分区 · Games](../../guanlan-games.jpg)](https://etherealnymph.github.io/web-projects/portal/games.html)
 
-## Directory (20)
+## Directory (24)
 
 Tide Rush and Island Command run offline with their folders intact. A click or key press enables sound. Settings provide separate levels for music, cues, ambience and movement. Online games require a connection.
 
@@ -17,6 +17,10 @@ See [local setup](../../../local-services.html) for Virworld and its painting ga
 | Project | Purpose | Files or external site |
 | --- | --- | --- |
 | Perilune | Land a lunar module and rewind to retry a rescue after a fault. | [Open](../../../../lunar-descent/index.html) · [Guide](../../../../lunar-descent/README.md) |
+| Starbloom | Fly through flowers in deep space, following whales and migrating birds. | [Open](../../../../starbloom/index.html) · [Guide](../../../../starbloom/README.md) |
+| Field Drift | Ride seven magnetic routes, fly in endless mode or explore nine physics labs. | [Open](../../../../field-drift/index.html) · [Guide](../../../../field-drift/README.md) |
+| Rune Relay | Switch rune rules to solve eight puzzles. | [Open](../../../../PocketArcade/web/extra/runes.html) · [Guide](../../../../PocketArcade/README.md) |
+| Hexbloom | Plant seeds on a hex grid and capture flower cores. | [Open](../../../../PocketArcade/web/extra/hex.html) · [Guide](../../../../PocketArcade/README.md) |
 | Riftwing | Pilot a fighter through planetary rings, intercept torpedoes and take on the flagship. | [Open](../../../../riftwing/index.html) · [Guide](../../../../riftwing/README.md) |
 | GTA Shenzhen | Drive through Shenzhen or fly above the city skyline. | [gtashenzhen.com](https://gtashenzhen.com/?utmsource=threejs.cc&utm_medium=referral&utm_campaign=case_directory) |
 | Wander Plan · Shanghai Lujiazui | Explore Lujiazui at full scale and visit Shanghai Tower’s observation deck at 546 metres. | [shanghai.kunkun1023.xyz](https://shanghai.kunkun1023.xyz/?utm_source=threejs.cc&utm_medium=referral&utm_campaign=case_directory) |

@@ -38,17 +38,19 @@ import java.util.Set;
 public final class MainActivity extends Activity {
     private static final int IMPORT = 1, EXPORT = 2;
     private static final String HOME = "https://orbitpix.invalid/index.html";
-    private static final String CSP = "default-src 'none'; script-src 'unsafe-inline' blob:; "
+    private static final String CSP = "default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; "
             + "style-src 'unsafe-inline'; img-src data: blob:; font-src data:; "
             + "worker-src blob:; connect-src https: blob: data:; frame-src 'none'; "
             + "object-src 'none'; base-uri 'none'; form-action 'none'";
     private FrameLayout root;
     private WebView editor;
+    private int systemNight;
     private ValueCallback<Uri[]> chooser;
     private final SaveBridge bridge = new SaveBridge();
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
+        systemNight = getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
         root = new FrameLayout(this);
         editor = new WebView(this);
         root.addView(editor, new FrameLayout.LayoutParams(-1, -1));
@@ -62,7 +64,9 @@ public final class MainActivity extends Activity {
             });
         }
         setContentView(root);
-        applyBars(bridge.isDark());
+        boolean night = getSharedPreferences("appearance", MODE_PRIVATE).getBoolean("night", bridge.isDark());
+        editor.setBackgroundColor(night ? 0xff1e2029 : 0xfff8f9fc);
+        applyBars(night);
         WebSettings settings = editor.getSettings();
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
@@ -171,6 +175,11 @@ public final class MainActivity extends Activity {
 
     @Override public void onConfigurationChanged(Configuration config) {
         super.onConfigurationChanged(config);
+        // Rotation and keyboard changes resize the WebView automatically.
+        // Only theme changes require a round trip through the JS bridge.
+        int next = config.uiMode & Configuration.UI_MODE_NIGHT_MASK;
+        if (systemNight == next) return;
+        systemNight = next;
         editor.evaluateJavascript("window.dispatchEvent(new Event('orbit-themechange'))", null);
     }
 
@@ -231,7 +240,12 @@ public final class MainActivity extends Activity {
         }
 
         @JavascriptInterface public void setDarkBars(boolean dark) {
-            runOnUiThread(() -> { if (!isDestroyed()) applyBars(dark); });
+            getSharedPreferences("appearance", MODE_PRIVATE).edit().putBoolean("night", dark).apply();
+            runOnUiThread(() -> {
+                if (isDestroyed()) return;
+                editor.setBackgroundColor(dark ? 0xff1e2029 : 0xffffffff);
+                applyBars(dark);
+            });
         }
 
         @JavascriptInterface public synchronized boolean beginSave(String filename, String mime) {
@@ -241,6 +255,7 @@ public final class MainActivity extends Activity {
             switch (type) {
                 case "image/png": ext = ".png"; break;
                 case "image/jpeg": ext = ".jpg"; break;
+                case "image/webp": ext = ".webp"; break;
                 case "image/gif": ext = ".gif"; break;
                 case "text/html": ext = ".html"; break;
                 default: return false;

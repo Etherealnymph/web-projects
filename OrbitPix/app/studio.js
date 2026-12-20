@@ -6,14 +6,17 @@ const tick=()=>new Promise(resolve=>setTimeout(resolve,0))
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const input=(id,label,value,min,max,step=1)=>`<div><label class="label" for="${id}">${label}</label><input type="number" required id="${id}" value="${value}" min="${min}" max="${max}" step="${step}"></div>`
 const select=(id,label,items,value)=>`<div><label class="label" for="${id}">${label}</label><select id="${id}">${Object.entries(items).map(([key,name])=>`<option value="${key}" ${value==key?'selected':''}>${name}</option>`).join('')}</select></div>`
-const apiFormat='<p>填写支持 OrbitPix 协议的 HTTPS 接口。按 JSON 发送 POST 请求，可选 Bearer 密钥。</p><p>输入为 images 数组，每项包含 angle（度）和 src（图片 Data URL），另有 count 和 strength。返回 results 数组，每项包含 glb（内嵌贴图的 GLB Base64）或 images（与输入同格式）。</p><p>服务须允许跨域请求。应用会等候最多 3 分钟。</p>'
-let prefs={theme:'system',size:14,window:'1320x860',count:3,remove:true}
+const apiFormat='<p>填写支持 OrbitPix 协议的 HTTPS 接口。按 JSON 发送 POST 请求，可选 Bearer 密钥。</p><p>输入为 images 数组，每项包含 angle（度）和 src（图片 Data URL），另有 count 和 strength。需要说明时另附 prompt 字段。返回 results 数组，每项包含 glb（内嵌贴图的 GLB Base64）或 images（与输入同格式）。</p><p>服务须允许跨域请求。应用会等候最多 3 分钟。</p>'
+let prefs={theme:'system',size:14,window:'1320x860',panel:'auto',count:3,remove:true}
 try{Object.assign(prefs,JSON.parse(localStorage.getItem('orbitpix')||'{}'))}catch{}
 const dark=matchMedia('(prefers-color-scheme: dark)')
 function applyPrefs(save=false){
   const isDark=prefs.theme==='dark'||(prefs.theme==='system'&&(window.OrbitAndroid?OrbitAndroid.isDark():dark.matches))
   document.documentElement.dataset.theme=isDark?'dark':'light'
-  window.OrbitAndroid?.setDarkBars(isDark)
+  if(window.OrbitAndroid){
+    document.documentElement.dataset.panel=prefs.panel||'auto'
+    window.OrbitAndroid.setDarkBars(isDark)
+  }
   document.documentElement.style.fontSize=prefs.size+'px'
   $('amount').textContent=prefs.count
   $('less').disabled=prefs.count<=1
@@ -25,6 +28,7 @@ dark.addEventListener('change',applyPrefs)
 window.addEventListener('orbit-themechange',applyPrefs)
 let timer
 function toast(message){
+  if($('photoLab')?.open){$('labStatus').textContent=message;return}
   $('toast').textContent=message
   $('toast').hidden=false
   clearTimeout(timer)
@@ -35,6 +39,7 @@ let closeTask=null
 function modal(title,body,action,fn){
   $('modalTitle').textContent=title
   $('body').innerHTML=body
+  dialog.classList.toggle('options',!!$('body').querySelector('#theme'))
   $('actions').hidden=false
   $('submit').hidden=!action
   $('submit').textContent=action||''
@@ -48,7 +53,7 @@ function modal(title,body,action,fn){
     done?.()
   }
   if(!dialog.open)dialog.showModal()
-  dialog.scrollTop=0
+  $('body').scrollTop=0
 }
 function dismiss(){if(closeTask)closeTask();else dialog.close()}
 dialog.oncancel=e=>{e.preventDefault();dismiss()}
@@ -67,7 +72,7 @@ async function run(title,fn){
   }
   try{
     await tick()
-    await fn(progress,abort.signal)
+    await fn(progress,abort.signal,abort)
     dialog.close()
   }catch(e){
     if(abort.signal.aborted||e.name==='AbortError')dialog.close()
@@ -76,7 +81,7 @@ async function run(title,fn){
 }
 function check(signal){if(signal.aborted)throw new DOMException('已取消','AbortError')}
 $('help').onclick=()=>modal('使用帮助',`<p><b>1　添加照片</b><br>围绕同一物体，保持高度与距离一致。从正面沿物体右侧依次拍摄。建议 4 至 12 张，最多 16 张。点照片可调整角度和顺序。</p>
- <p><b>2　生成视图</b><br>单图浮雕按明暗与轮廓估算厚度，背面共用原图。多角度重建通过轮廓相交估算形状，适合纯色背景或透明图。未拍到的纹理和凹面可能失真。示例是内置三维模型。</p>
+ <p><b>2　生成视图</b><br>单图会推测背面。人像按发色、衣物和外轮廓生成背影，物品按边缘颜色补全。结果只是假设。要保留真实细节，建议再拍背面。多角度重建通过轮廓相交估算形状，适合纯色背景或透明图。未拍到的纹理和凹面可能失真。示例是内置三维模型。</p>
  <p><b>3　旋转和导出</b><br>拖动旋转，双指或滚轮缩放。点击角度可精确定位。导出采用当前案例，辅助线不会写入作品。关闭应用会清除照片和结果。</p>
  <button type="button" class="link" id="demoBtn">重新载入小狐狸示例</button>`,'关闭')
 $('body').addEventListener('click',e=>{if(e.target.id==='demoBtn')confirmDemo()})
@@ -89,11 +94,13 @@ $('rename').onclick=()=>{
 $('settings').onclick=()=>{
   modal('设置',select('theme','主题',{system:'跟随系统',light:'日间',dark:'夜间'},prefs.theme)
     +select('font','字体大小',{13:'小 · 13 px',14:'标准 · 14 px',16:'大 · 16 px',18:'特大 · 18 px'},prefs.size)
-    +select('win','默认窗口大小 · Windows 下次启动生效',{'1024x680':'1024 × 680','1180x760':'1180 × 760','1320x860':'1320 × 860','1440x900':'1440 × 900','1600x1000':'1600 × 1000',maximized:'最大化'},prefs.window)
+    +(window.OrbitAndroid
+      ? select('panel','工具面板宽度',{compact:'紧凑',auto:'标准',wide:'宽大'},prefs.panel)
+      : select('win','Windows 默认窗口（下次启动生效）',{'1024x680':'1024 × 680','1180x760':'1180 × 760','1320x860':'1320 × 860','1440x900':'1440 × 900','1600x1000':'1600 × 1000',maximized:'最大化'},prefs.window))
     +input('cases','输出案例数（1–6）',prefs.count,1,6)
     +'<a class="author" href="https://etherealnymph.github.io/web-projects/index.html" target="_blank" rel="noopener noreferrer">作者 · Etherealnymph ↗</a>'
     +'<div class="row"><label for="removeBg">离线时自动去除纯色背景</label><input type="checkbox" class="switch" id="removeBg" '+(prefs.remove?'checked':'')+'></div>','保存',()=>{
-    prefs={size:+$('font').value,theme:$('theme').value,window:$('win').value,count:+$('cases').value,remove:$('removeBg').checked}
+    prefs={size:+$('font').value,theme:$('theme').value,window:$('win')?.value||prefs.window,panel:$('panel')?.value||prefs.panel,count:+$('cases').value,remove:$('removeBg').checked}
     applyPrefs(true)
     window.chrome?.webview?.postMessage('window-size:'+prefs.window)
     toast('设置已保存')
@@ -129,18 +136,32 @@ for(const [i,id] of ['viewStyle','export'].entries())$(id).onclick=e=>{
 document.addEventListener('click',hideMenus)
 let angle=25,tilt=9,zoom=1,style='solid',background='studio',animate=false
 let stage,photos=[],results=[],current=-1,demo=true,manual=false
-let bounds={w:0,h:0}
+let bounds={w:0,h:0},dirtyPreview=false
+const covered=()=>dialog.open||$('photoLab')?.open
+// Resizing a high-resolution 3D buffer can block an Android WebView during
+// rotation. Reuse the last frame while a sheet is open, then render once.
+for(const sheet of [dialog,$('photoLab')]){
+  sheet?.addEventListener('close',()=>{
+    if(dirtyPreview&&!covered())requestAnimationFrame(layout)
+  })
+}
 function draw(){
-  if(!stage?.model||!bounds.w)return
+  if(!stage?.model||!bounds.w||!bounds.h)return
+  if(covered()){dirtyPreview=true;return}
+  dirtyPreview=false
   stage.draw(bounds.w,bounds.h,angle,tilt,zoom*bounds.factor,style)
   $('angle').textContent=norm(Math.round(angle))+'°'
+  const start=results[current]?.data?.images?.[0]?.angle||0
+  $('reverse').textContent=Math.cos((angle-start)*Math.PI/180)<0?'看正面':'看背面'
   $('zoom').textContent=Math.round(zoom*100)+'%'
   const projected=stage.floor*Math.cos(tilt*Math.PI/180)*zoom
   $('surface').style.setProperty('--floor',bounds.center+bounds.s*projected+'px')
   $('surface').style.setProperty('--s',bounds.s*zoom+'px')
 }
 function layout(){
+  if(covered()){dirtyPreview=true;return}
   const w=$('preview').clientWidth,h=$('preview').clientHeight
+  if(w<=0||h<=0)return
   const dpr=Math.min(2,devicePixelRatio)
   const s=Math.min(w*.84,(h-(h<440?80:112))*.98)
   const center=h/2-(h<440?19:30)
@@ -158,6 +179,10 @@ function showModel(on){
   $('orbit').hidden=!on||!$('guides').checked
   $('shadow').hidden=!on||!$('shadows').checked
   $('export').disabled=!on
+  $('reverse').hidden=!on
+  const estimate=on&&results[current]?.data?.estimate
+  $('inference').hidden=!estimate
+  $('inference').textContent=estimate?estimate+' · 背面为推测，仅供参考。':''
   $('viewStyle').disabled=!on
   for(const btn of $('toolbar').querySelectorAll('button'))btn.disabled=!on
 }
@@ -193,7 +218,7 @@ function play(go){
 }
 let last=0
 function loop(t){
-  if(animate&&stage?.model&&!document.hidden){angle=norm(angle+Math.min(t-last,60)*.032);draw()}
+  if(animate&&stage?.model&&!document.hidden&&!covered()){angle=norm(angle+Math.min(t-last,60)*.032);draw()}
   last=t;requestAnimationFrame(loop)
 }
 requestAnimationFrame(loop)
@@ -225,12 +250,14 @@ $('expand').onclick=()=>{
   $('expand').setAttribute('aria-label',$('expand').title)
 }
 window.onOrbitBack=()=>{
+  if(ConversationList.cancelConfirmation())return true
   if(dialog.open){dismiss();return true}
+  if($('photoLab')?.open){$('labClose').click();return true}
   if(menus.some(m=>!m.hidden)){hideMenus();return true}
   if($('preview').classList.contains('full')){$('expand').click();return true}
   return false
 }
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dialog.open)window.onOrbitBack()})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dialog.open&&!$('photoLab')?.open)window.onOrbitBack()})
 for(const btn of $('styleMenu').children)btn.onclick=()=>{
   style=btn.dataset.view
   $('viewStyle').querySelector('span').textContent=btn.textContent;draw()

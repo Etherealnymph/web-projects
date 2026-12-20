@@ -15,14 +15,25 @@ with ZipFile(folder/'OrbitPix-Android.apk') as apk:
     assert apk.read('assets/index.html')==page,'Rebuild the APK'
 shutil.copyfile(source,folder/'OrbitPix.html')
 licenses=['Three.js',Path('build/vendor/node_modules/three/LICENSE').read_text(encoding='utf8'),
+          'MediaPipe Tasks Vision 0.10.22-rc.20250304 and Selfie Multiclass Image Segmenter (float32/1)\n'
+          'Copyright Google LLC and MediaPipe contributors. Packaged locally with gzip compression.\n'
+          'https://github.com/google-ai-edge/mediapipe\n'
+          'https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_multiclass_256x256/float32/1/selfie_multiclass_256x256.tflite',
+          Path('app/assets/Apache-2.0.txt').read_text(encoding='utf8'),
           'WebView2',Path('windows/WebView2-NOTICES.txt').read_text(encoding='utf-8-sig')]
 (folder/'ThirdPartyNotices.txt').write_text('\n\n'.join(licenses),encoding='utf-8-sig')
-manual=Path('使用说明.md').read_text(encoding='utf8').replace('](./release/','](./')
+manual=Path('使用说明.md').read_text(encoding='utf8')
+for target,source in [
+    ('../tools/OrbitPix-1.1-Windows-Android.zip','OrbitPix-Windows.exe'),
+    ('../portal/assets/downloads/OrbitPix-1.1.apk','OrbitPix-Android.apk'),
+    ('./app/index.html','OrbitPix.html')]:
+    assert ']('+target+')' in manual
+    manual=manual.replace(']('+target+')','](./'+source+')')
 (folder/'使用说明.md').write_text(manual,encoding='utf-8-sig')
 for filename in re.findall(r'\]\(\./([^)]*)\)',manual):
     assert (folder/filename).is_file(),filename
 files=['OrbitPix-Windows.exe','OrbitPix-Android.apk','OrbitPix.html','使用说明.md','ThirdPartyNotices.txt']
-archive=folder/'OrbitPix-1.0-Windows-Android.zip'
+archive=folder/'OrbitPix-1.1-Windows-Android.zip'
 with ZipFile(archive,'w',ZIP_DEFLATED,compresslevel=9) as z:
     for f in files:
         z.write(folder/f,arcname=f)

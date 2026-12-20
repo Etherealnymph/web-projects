@@ -51,13 +51,14 @@ function filtered(options = {}) {
 const api = {
   mode: 'synthetic-fixture',
   auth: {
-    current: async () => clone(user), listMembers: async () => clone([user, friend]),
+    current: async () => clone(user), refresh: async () => clone(user), listMembers: async () => clone([user, friend]),
     updateProfile: async (patch) => Object.assign(user, patch), changePassword: async () => { throw new Error('合成测试页没有真实密码'); },
     logout: async () => { throw new Error('合成测试页没有登录会话'); },
   },
   modules: { list: async () => clone(modules) },
   grants: { list: async () => [] },
   contents: {
+    exportAll: async () => clone({ contents, comments: comments.filter((c) => contents.some((item) => item.id === c.contentId)) }),
     list: async (options = {}) => {
       const rows = filtered(options); const offset = options.offset || 0; const limit = options.limit || 24;
       return clone({ items: rows.slice(offset, offset + limit), total: rows.length, hasMore: offset + limit < rows.length });

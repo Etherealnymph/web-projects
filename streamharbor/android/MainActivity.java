@@ -43,6 +43,7 @@ public final class MainActivity extends Activity {
         muted=color(0x60708a,0xb2bdd6);line=color(0xdce4f4,0x354056);tint=color(0xeef2ff,0x293456);
         primary=0xff4e64d9;accent=color(0x405aca,0xadbbff);
         Window win=getWindow();
+        win.setBackgroundDrawable(new ColorDrawable(base));
         win.setStatusBarColor(base); win.setNavigationBarColor(base);
         if (Build.VERSION.SDK_INT>=30) {
             win.setDecorFitsSystemWindows(false);
@@ -52,8 +53,11 @@ public final class MainActivity extends Activity {
         } else win.getDecorView().setSystemUiVisibility(dark?0:View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR|View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
     }
     @Override protected void onCreate(Bundle state) {
-        super.onCreate(state);
         prefs=Transfer.prefs(this);
+        int selected=prefs.getInt("theme",0);
+        boolean earlyNight=selected==2||(selected==0&&(getResources().getConfiguration().uiMode&Configuration.UI_MODE_NIGHT_MASK)==Configuration.UI_MODE_NIGHT_YES);
+        setTheme(earlyNight?android.R.style.Theme_Material_NoActionBar:android.R.style.Theme_Material_Light_NoActionBar);
+        super.onCreate(state);
         configuring=state!=null && state.getBoolean("config",false);
         if (state==null) readShare(getIntent());
         draw();

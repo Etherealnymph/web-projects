@@ -1,0 +1,8 @@
+/.work/
+/dist/
+/windows/__pycache__/
+*.p12
+*.keystore
+*.dpapi
+*.jks
+*.idsig

@@ -14,7 +14,7 @@ using Microsoft.Web.WebView2.WinForms;
 [assembly: AssemblyTitle("OrbitPix")]
 [assembly: AssemblyProduct("OrbitPix")]
 [assembly: AssemblyDescription("OrbitPix 照片立体化工具")]
-[assembly: AssemblyVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.1.0.1")]
 
 internal static class Program
 {
@@ -128,6 +128,13 @@ internal sealed partial class Studio : Form
         Opacity = 0;
         ShowInTaskbar = false;
 #endif
+        // Keep the WebView and the native host the same colour before first paint.
+        Color initial = Color.FromArgb(30, 32, 41);
+        try {
+            if (File.ReadAllText(Path.Combine(Program.DataFolder, "appearance.txt")) == "light")
+                initial = Color.White;
+        } catch (IOException) {} catch (UnauthorizedAccessException) {}
+        view.DefaultBackgroundColor = BackColor = initial;
         view.Dock = DockStyle.Fill;
         Controls.Add(view);
     }
@@ -235,6 +242,9 @@ internal sealed partial class Studio : Form
         if (msg == "window-theme:dark" || msg == "window-theme:light")
         {
             int mode = msg == "window-theme:dark" ? 1 : 0;
+            view.DefaultBackgroundColor = BackColor = mode == 1 ? Color.FromArgb(30,32,41) : Color.White;
+            try { File.WriteAllText(Path.Combine(Program.DataFolder,"appearance.txt"),mode == 1 ? "dark" : "light"); }
+            catch (IOException) {} catch (UnauthorizedAccessException) {}
             if (DwmSetWindowAttribute(Handle, 20, ref mode, sizeof(int)) != 0)
                 DwmSetWindowAttribute(Handle, 19, ref mode, sizeof(int));
         }
@@ -272,7 +282,7 @@ internal sealed partial class Studio : Form
         string ext = Path.GetExtension(filename).ToLowerInvariant();
         var op = e.DownloadOperation;
         if (op.Uri == null || !op.Uri.StartsWith("blob:" + Origin, StringComparison.Ordinal)
-            || (ext != ".gif" && ext != ".png" && ext != ".html"))
+            || (ext != ".gif" && ext != ".png" && ext != ".jpg" && ext != ".webp" && ext != ".html"))
         {
             e.Cancel = true;
             NotifyDownload("error");

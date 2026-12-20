@@ -31,7 +31,7 @@ Windows x64 和 Android 10+ 的本地网页视频下载工具。两个客户端�
 python tools/prepare.py
 python tools/build.py
 python tools/package.py
-python tools/package.py release/StreamHarbor-1.0.0-Windows-Android.zip
+python tools/package.py release/StreamHarbor-1.0.1-Windows-Android.zip
 ```
 
 - 只更新一个平台时可执行 `python tools/build.py windows` 或 `python tools/build.py android`。发布前仍需运行打包命令。

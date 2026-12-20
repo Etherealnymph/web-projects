@@ -1,10 +1,10 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="app.streamharbor.client" android:versionCode="1" android:versionName="1.0.0">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="app.streamharbor.client" android:versionCode="2" android:versionName="1.0.1">
     <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="35"/>
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC"/>
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
-    <application android:theme="@android:style/Theme.Material.Light.NoActionBar"
+    <application android:theme="@style/HarborStart"
         android:label="StreamHarbor" android:icon="@mipmap/harbor"
         android:allowBackup="false" android:usesCleartextTraffic="true" android:supportsRtl="true">
         <activity android:name="harbor.MainActivity" android:exported="true" android:launchMode="singleTop"

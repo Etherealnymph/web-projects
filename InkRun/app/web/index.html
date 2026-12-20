@@ -3,9 +3,11 @@
 <head>
   <meta name="author" content="Etherealnymph">
   <meta charset="utf-8">
+  <meta name="description" content="InkRun 支持离线编辑和运行代码、补全当前文件的变量和函数，自动配对括号与引号。">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; worker-src 'self'; child-src 'none'; form-action 'none'; base-uri 'none'">
   <title>InkRun</title>
+  <script src="first-paint.js"></script>
   <link rel="stylesheet" href="style.css">
   <link rel="icon" href="inkrun.svg">
   <script defer src="main.js"></script>
@@ -30,7 +32,8 @@
     <button data-do="color" data-icon="palette">文字颜色</button>
     <button data-do="clearStyle" data-icon="erase" aria-label="清除格式"></button>
   </div>
-  <div id="editor"></div>
+  <div id="seedBar" hidden><span id="seedTitle">示例</span><button data-do="keepExample">编辑示例</button><button data-do="blank">自己写</button></div>
+  <div id="editor"><pre id="hintCode" aria-label="示例代码，点击开始编写" hidden></pre></div>
   <section id="empty" hidden>
     <img src="inkrun.svg" alt="">
     <h2>开始编写</h2>
@@ -51,19 +54,23 @@
       <pre id="output" tabindex="0"></pre>
       <textarea id="stdin" hidden placeholder="每行一项。输入后点击运行，程序将从标准输入中读取。" aria-label="标准输入" spellcheck="false" maxlength="65536"></textarea>
     </div>
+    <div class="console-line" id="live" hidden>
+      <input id="liveText" placeholder="输入一行，回车发送" aria-label="交互输入" inputmode="text" autocomplete="off" spellcheck="false" maxlength="16384">
+      <button id="liveSend" class="primary">发送</button><button id="liveEnd">EOF</button>
+    </div>
   </section>
   <footer>
-    <div class="stats"><button id="type" data-do="info"></button><span id="cursor"></span><button id="state" data-do="info"></button></div>
+    <div class="stats"><button id="type" data-do="info"></button><span id="cursor"></span><span id="measure"></span><button id="state" data-do="info"></button></div>
     <div class="actions">
       <button data-do="undo" data-icon="undo" aria-label="撤销"></button>
       <button data-do="redo" data-icon="redo" aria-label="重做"></button>
       <button data-do="tools" data-icon="code" aria-label="编写工具"></button>
       <button id="browse" data-do="browser" data-icon="globe" aria-label="在浏览器中打开" hidden></button>
-      <div class="spacer"></div>
+      <div class="spacer key-slot"><button id="keyReveal" data-do="keys" data-icon="keyboard" aria-label="显示快捷字符栏" hidden></button></div>
       <button id="save" class="soft" data-do="save" data-icon="save">保存</button>
       <button id="run" class="primary" data-do="run"></button>
     </div>
-    <div class="keys" hidden id="keys"></div>
+    <div class="keys" hidden id="keys" role="group" aria-label="快捷字符栏"></div>
   </footer>
 </main>
 <div id="shade" hidden><section id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">

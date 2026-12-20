@@ -32,7 +32,7 @@ export async function renderAuth(ctx) {
     <div class="auth-wrap">
       <aside class="auth-side">
         <div class="brand">
-          <div class="brand__mark">体</div>
+          <div class="brand__mark" aria-hidden="true"></div>
           <div>
             <div class="brand__text">${esc(tl(CONFIG.site.name.zh, CONFIG.site.name.en))}</div>
             <div class="brand__sub">${esc(tl(CONFIG.site.tagline.zh, CONFIG.site.tagline.en))}</div>
@@ -190,7 +190,7 @@ function renderBootstrap(ctx) {
     <div class="auth-main" style="min-height:100vh">
       <div class="auth-card">
         <div class="brand mb-3">
-          <div class="brand__mark">体</div>
+          <div class="brand__mark" aria-hidden="true"></div>
           <div><div class="brand__text">${esc(t('app.name'))}</div><div class="brand__sub">${esc(t('auth.bootstrapTitle'))}</div></div>
         </div>
         <p class="muted">${esc(t('auth.bootstrapBody'))}</p>

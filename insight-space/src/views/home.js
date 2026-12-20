@@ -4,6 +4,7 @@ import { t, tl } from '../core/i18n.js';
 import { icon, emptyState, loadingState } from '../core/ui.js';
 import { esc, debounce } from '../core/util.js';
 import { createContentFeed } from '../components/content-feed.js';
+import { bindContentExport, exportButtonHtml } from '../components/content-export.js';
 import {
   rankedItemHtml, sortControl, moduleName, moduleDesc,
 } from '../components/widgets.js';
@@ -65,6 +66,7 @@ export async function renderHome(ctx) {
         <div class="row row--wrap mt-2">
           <a class="btn btn--primary" href="#/edit">${icon('plus', 16)} ${esc(t('content.new'))}</a>
           <a class="btn" href="#/rank">${icon('fire', 16)} ${esc(t('nav.ranking'))}</a>
+          ${exportButtonHtml(user)}
           ${user && (user.role === 'superadmin' || user.role === 'owner') ? `<a class="btn" href="#/admin">${icon('dashboard', 16)} ${esc(t('nav.admin'))}</a>` : ''}
         </div>
       </section>
@@ -116,6 +118,7 @@ export async function renderHome(ctx) {
       ` : emptyState(t('common.empty'), '空')}
     </div>
   `;
+  bindContentExport(ctx);
 }
 
 export async function renderModule(ctx) {

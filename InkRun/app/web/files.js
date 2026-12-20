@@ -6,10 +6,11 @@ export function ext(name) {
   const dot=name.lastIndexOf('.');
   return dot<0?'':name.slice(dot+1).toLowerCase();
 }
+export const scriptType=name=>({__proto__:null,sh:'sh',bash:'sh',bat:'bat',cmd:'bat'})[ext(name)];
 export const isWord=name=>['doc','docx'].includes(ext(name));
 export const isHTML=name=>['htm','html','xhtml'].includes(ext(name));
-export const runner=name=>({__proto__:null,py:'py',pyw:'py',c:'c',cpp:'cpp',cc:'cpp',cxx:'cpp',js:'js',mjs:'js'})[ext(name)] || null;
-export const lang=name=>({__proto__:null,py:'Python',pyw:'Python',c:'C',h:'C / C++',cpp:'C++',cc:'C++',cxx:'C++',hpp:'C++',htm:'HTML',html:'HTML',xhtml:'HTML',js:'JavaScript',mjs:'JavaScript',jsx:'JSX',ts:'TypeScript',tsx:'TSX',java:'Java',kt:'Kotlin',kts:'Kotlin',json:'JSON',css:'CSS',yaml:'YAML',yml:'YAML',xml:'XML',svg:'SVG',md:'Markdown',markdown:'Markdown',sh:'Shell',bash:'Shell',sql:'SQL',rs:'Rust',cs:'C#',txt:'纯文本',doc:'Word · DOC',docx:'Word · DOCX'})[ext(name)] || (ext(name).slice(0,10).toUpperCase() || '纯文本');
+export const runner=name=>({__proto__:null,py:'py',pyw:'py',c:'c',cpp:'cpp',cc:'cpp',cxx:'cpp',js:'js',mjs:'js',java:'java',ts:'ts',sql:'sql'})[ext(name)] || null;
+export const lang=name=>({__proto__:null,py:'Python',pyw:'Python',c:'C',h:'C / C++',cpp:'C++',cc:'C++',cxx:'C++',hpp:'C++',htm:'HTML',html:'HTML',xhtml:'HTML',js:'JavaScript',mjs:'JavaScript',jsx:'JSX',ts:'TypeScript',tsx:'TSX',java:'Java',kt:'Kotlin',kts:'Kotlin',json:'JSON',css:'CSS',yaml:'YAML',yml:'YAML',xml:'XML',svg:'SVG',md:'Markdown',markdown:'Markdown',sh:'Shell',bash:'Shell',bat:'Batch',cmd:'Batch',sql:'SQL',rs:'Rust',cs:'C#',txt:'纯文本',doc:'Word · DOC',docx:'Word · DOCX'})[ext(name)] || (ext(name).slice(0,10).toUpperCase() || '纯文本');
 
 export function fromBase64(data) {
   const str=atob(data), out=new Uint8Array(str.length);

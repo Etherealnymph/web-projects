@@ -6,7 +6,7 @@
 
 Lunar landings, space combat, jet-boat racing, capture the flag and online games.
 
-[GitHub Pages](https://etherealnymph.github.io/web-projects/portal/games.html) · [页面源码 / Source](../../../games.html) · **20** 个项目 / project cards
+[GitHub Pages](https://etherealnymph.github.io/web-projects/portal/games.html) · [页面源码 / Source](../../../games.html) · **24** 个项目 / project cards
 
 [![游戏分区 · Games](../../guanlan-games.jpg)](https://etherealnymph.github.io/web-projects/portal/games.html)
 

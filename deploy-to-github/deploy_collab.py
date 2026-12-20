@@ -27,11 +27,10 @@ class CollaborationWindow:
         self.view = None
         self.busy = False
         self.win = win = tk.Toplevel(owner.window)
+        win.withdraw()
         win.title(tr('collab_title', self.root.name))
         win.transient(owner.window)
-        ui.fit_window(win, "1120x750")
         win.protocol("WM_DELETE_WINDOW", self.close)
-        win.grab_set()
 
         self.tab = tk.StringVar(win, "work")
         self.query = tk.StringVar(win)
@@ -116,6 +115,8 @@ class CollaborationWindow:
             scroll.grid(row=row, column=column, sticky=sticky)
             self.table.configure(**{axis + "scrollcommand": scroll.set})
         self.table.bind("<<TreeviewSelect>>", self.selection)
+        ui.show_popup(win, owner.window, 1120, 750, (780, 530))
+        win.grab_set()
         self.refresh()
 
     def close(self):

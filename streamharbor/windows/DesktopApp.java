@@ -179,6 +179,7 @@ public final class DesktopApp {
         f.setForeground(ink);f.setBackground(surface);
     }
     private void build() {
+        window.setBackground(base);window.getRootPane().setBackground(base);
         JPanel page=new JPanel(new BorderLayout());page.setBackground(base);
         JPanel head=new JPanel(new BorderLayout());
         head.setBackground(surface);head.setBorder(new EmptyBorder(14,30,14,30));

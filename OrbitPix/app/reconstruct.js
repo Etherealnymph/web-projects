@@ -38,6 +38,14 @@ function cutout(rgba,n,remove) {
   if(end>mask.length*.975||end<mask.length*.05) mask.fill(1)
   return mask
 }
+export function plainMask(source){
+  const n=512,c=canvas(n),g=c.getContext('2d',{willReadFrequently:true})
+  g.drawImage(source,0,0,n,n)
+  const d=g.getImageData(0,0,n,n),mask=cutout(d.data,n,true)
+  for(let i=0;i<mask.length;i++)d.data[4*i+3]=mask[i]*255
+  g.putImageData(d,0,0)
+  return c
+}
 async function prepare(source,remove,n) {
   const img=await decode(source.src)
   let c=canvas(n),ctx=c.getContext('2d',{willReadFrequently:true})
@@ -54,7 +62,7 @@ async function prepare(source,remove,n) {
   ctx.putImageData(raw,0,0)
   const w=x1+1-x0,h=y1+1-y0
   const angle=source.angle*Math.PI/180
-  return {img,mask:c,x:x0/n,y:y0/n,w:w/n,h:h/n,aspect:w*img.width/(h*img.height),sin:Math.sin(angle),cos:Math.cos(angle)}
+  return {inferred:!!source.inferred,img,mask:c,x:x0/n,y:y0/n,w:w/n,h:h/n,aspect:w*img.width/(h*img.height),sin:Math.sin(angle),cos:Math.cos(angle)}
 }
 
 export async function prepareViews(photos,remove=true){
@@ -131,7 +139,7 @@ function extendBorder(pixels,mask,n){
 }
 
 // Distance to the silhouette boundary plus luminance provides single-view relief.
-function relief(view) {
+function relief(view,estimated=false) {
   const n=192,s=n*n,d=new Float32Array(s),a=view.px
   for(let j=0;j<s;j++)d[j]=a[4*j+3]>96?255:0
   for(let i=n;i<s;i++)d[i]=Math.min(d[i],1+Math.min(d[i-n],d[i-1]))
@@ -139,6 +147,22 @@ function relief(view) {
   for(let i=0;i<s;i++) if(d[i]){
     const lum=(a[4*i]*.3+a[4*i+1]*.6+a[4*i+2]*.1)/255
     d[i]=.035+.146*Math.sqrt(d[i]/86)+.057*lum
+  }
+  if(estimated){
+    // Round each horizontal cross-section to give the back a volume of its own.
+    for(let y=0;y<n;y++){
+      let l=0,r=n-1
+      while(l<n&&!d[y*n+l])l++
+      while(r>l&&!d[y*n+r])r--
+      const span=(r-l+1)/2
+      for(let x=l;x<=r;x++){
+        const k=y*n+x
+        if(!d[k])continue
+        const shape=Math.sqrt(Math.max(0,1-((x-(l+r)/2)/span)**2))
+        const radius=Math.min(.155,span/n*.92)
+        d[k]=.016+radius*shape*.84+.135*d[k]
+      }
+    }
   }
   return d
 }
@@ -155,7 +179,7 @@ function mesh(views,asRelief,smooth) {
   })
   const one=views[0]
   const parallel=views.every(v=>Math.abs(v.sin*one.cos-v.cos*one.sin)<.28)
-  const height=parallel?relief(one):null
+  const height=parallel?relief(one,views.some(v=>v.inferred)):null
   for(let y=1;y<n-1;y++){
     const sy=Math.round(191*(.5-coords[y]))
     if(sy<0||sy>=192)continue
@@ -198,7 +222,7 @@ function mesh(views,asRelief,smooth) {
       else triangles.push(a,e,d,a,d,c)
     }
   }
-  if(points.length<100)throw Error('轮廓重合太少，请核对照片角度或改用单图浮雕')
+  if(points.length<100)throw Error('轮廓重合太少，请核对照片角度或改用单图背面推测')
   const packed=new Float32Array(points), avg=new Float32Array(points.length), count=new Uint16Array(points.length/3)
   for(let pass=0;pass<smooth;pass++){
     avg.fill(0);count.fill(0)
@@ -269,6 +293,7 @@ export function buildObject(prepared,strength,variant){
           float alignment=dot(normal.xz,d.yx);
           float camera=dot(eye,d.yx);
           float weight=(.006+.994*pow(max(0.,alignment),3.))*exp(12.*(camera-1.))*c.a*visibility;
+          if(${views.some(v=>v.inferred)?'true':'false'} && camera < -.28) weight=0.;
           shade+=c.rgb*weight;
           total+=weight;
         }

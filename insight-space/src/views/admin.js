@@ -1,12 +1,13 @@
 /** 后台管理：数据概览 / 内容 / 评论（模块、邀请码、账号见 admin-manage.js） */
 
-import { t } from '../core/i18n.js';
+import { t, tl } from '../core/i18n.js';
 import { icon, emptyState, loadingState, toastOk, toastErr, confirmDialog, avatarHtml } from '../core/ui.js';
 import { esc, fromNow, formatDate, bytesText, downloadText } from '../core/util.js';
 import { errText } from '../data/index.js';
 import { statCard, rankedItemHtml, moduleName, authorName, roleBadge, countChips } from '../components/widgets.js';
 import { renderModulesTab, renderInvitesTab } from './admin-modules.js';
 import { renderUsersTab } from './admin-users.js';
+import { bindContentExport, exportButtonHtml } from '../components/content-export.js';
 
 const TABS = [
   { key: 'overview', icon: 'dashboard', label: 'admin.overview' },
@@ -31,7 +32,10 @@ export async function renderAdmin(ctx) {
     <div class="stack gap-2">
       <div class="row row--between row--wrap">
         <h1 style="font-size:22px" class="mb-0">${icon('shield', 18)} ${esc(t('admin.title'))}</h1>
-        <span class="badge ${isSuper ? 'badge--accent' : 'badge--jade'}">${esc(t(`role.${user.role}`))}</span>
+        <div class="row row--wrap">
+          ${exportButtonHtml(user, 'btn--sm')}
+          <span class="badge ${isSuper ? 'badge--accent' : 'badge--jade'}">${esc(t(`role.${user.role}`))}</span>
+        </div>
       </div>
       <div class="admin-shell">
         <nav class="admin-nav">
@@ -42,6 +46,7 @@ export async function renderAdmin(ctx) {
     </div>
   `;
 
+  bindContentExport(ctx);
   const panel = container.querySelector('[data-role="panel"]');
 
   container.querySelector('.admin-nav').addEventListener('click', (event) => {
@@ -96,7 +101,7 @@ async function renderOverview(ctx, panel) {
         <div class="panel__head">
           <span class="panel__title">${icon('clock', 15)} ${esc(t('admin.last7'))}</span>
           <span class="grow"></span>
-          <button class="btn btn--xs" data-export-content>${icon('download', 13)} 导出全部内容</button>
+          ${ctx.user.role === 'superadmin' ? `<button type="button" class="btn btn--xs" data-export-content>${icon('download', 13)} ${esc(t('common.export'))} JSON</button>` : ''}
         </div>
         <div class="panel__body">
           <div class="row" style="align-items:flex-end;gap:6px;height:120px">
@@ -205,15 +210,15 @@ async function renderOverview(ctx, panel) {
   panel.querySelector('[data-export-content]')?.addEventListener('click', async (event) => {
     const button = event.currentTarget;
     const ok = await confirmDialog({
-      message: '将导出所有文章、评论、模块和公开资料（不包含密码）。确定继续吗？',
-      okText: '导出',
+      message: tl('将导出所有文章、评论、模块和公开资料（不包含密码）。确定继续吗？', 'Export all posts, comments, modules and public profiles to JSON? Passwords are excluded.'),
+      okText: t('common.export'),
     });
     if (!ok) return;
     button.disabled = true;
     try {
       const archive = await api.admin.exportAll();
       downloadText(`insight-space-export-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(archive, null, 2));
-      toastOk('内容导出完成');
+      toastOk(tl('JSON 下载已开始', 'JSON download started'));
     } catch (error) {
       toastErr(errText(error));
     } finally {

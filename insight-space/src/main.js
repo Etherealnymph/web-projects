@@ -368,7 +368,7 @@ async function boot() {
   }
 
   const app = document.getElementById('app');
-  app.innerHTML = '<div class="boot-screen"><div class="boot-mark">体</div><div class="boot-text">正在载入体悟集…</div></div>';
+  app.innerHTML = '<div class="boot-screen"><div class="boot-mark" aria-hidden="true"></div><div class="boot-text">正在载入体悟集…</div></div>';
 
   try {
     api = await getApi();

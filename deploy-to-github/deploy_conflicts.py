@@ -4,6 +4,7 @@ from difflib import unified_diff
 import tkinter as tk
 from tkinter import ttk
 
+import deploy_ui as ui
 from deploy_i18n import tr, code, action_label
 from deploy_git import git, redact
 
@@ -96,12 +97,8 @@ def popup(parent, title, width, height):
     window.title(title)
     window.protocol("WM_DELETE_WINDOW", window.destroy)
     window.bind("<Escape>", lambda _event: window.destroy())
-    screen_w, screen_h = parent.winfo_screenwidth(), parent.winfo_screenheight()
-    width, height = min(width, screen_w - 28), min(height, screen_h - 85)
-    x = max(0, min(screen_w - width - 8, parent.winfo_rootx() + (parent.winfo_width() - width) // 2))
-    y = max(0, min(screen_h - height - 70, parent.winfo_rooty() + (parent.winfo_height() - height) // 2))
-    window.geometry(f"{width}x{height}+{x}+{y}")
-    window.minsize(min(width, 735), min(height, 430))
+    window.popup_size = width, height
+    ui._position(window, parent, width, height, ui._work_area(parent))
     return window
 
 
@@ -116,8 +113,7 @@ class ResolveDialog:
         migrating = bool(review.migration)
         title = tr('adopt_title') if migrating else tr('resolve')
         self.window = popup(parent, title, 910, 444 if migrating else 558)
-        body = ttk.Frame(self.window, padding=(18, 14))
-        body.pack(fill="both", expand=True)
+        body = ui.scroll_body(self.window)
         body.columnconfigure(0, weight=1)
         body.rowconfigure(3, weight=1)
         ttk.Label(body, text=title, font="TkHeadingFont").grid(sticky="w")
@@ -217,7 +213,7 @@ class ResolveDialog:
         for line in describe_diff(self.root, item).splitlines(keepends=True):
             text.insert("end", line, {"-": "minus", "+": "plus"}.get(line[0], "plain"))
         text.configure(state="disabled")
-        w.deiconify()
+        ui.show_popup(w, self.window, *w.popup_size, minimum=(480, 310))
         w.grab_set()
         self.window.wait_window(w)
         if self.window.winfo_exists():
@@ -231,7 +227,7 @@ class ResolveDialog:
         self.window.destroy()
 
     def ask(self):
-        self.window.deiconify()
+        ui.show_popup(self.window, self.parent, *self.window.popup_size, minimum=(620, 400))
         self.window.grab_set()
         self.tree.focus_set()
         self.parent.wait_window(self.window)

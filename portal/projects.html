@@ -13,10 +13,13 @@
 <link rel="manifest" href="../site.webmanifest">
 <script>
   // Pick the matching illustration before the first paint.
-  try {
-    document.documentElement.dataset.theme = localStorage.getItem("portal:theme") ||
-      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-  } catch {}
+  {
+    const root = document.documentElement, appMode = /\bGuanlanMode\/(light|dark)\b/.exec(navigator.userAgent);
+    if (appMode) root.dataset.guanlan = appMode[1];
+    let saved;
+    try { saved = localStorage.getItem("portal:theme"); } catch {}
+    root.dataset.theme = root.dataset.guanlan || saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  }
 </script>
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/home.css">
@@ -56,6 +59,10 @@
         <a href="../invoice-studio/index.html">票匣 · 发票工作台</a>
         <a href="../digital-filter-lab/index.html">数字滤波实验室</a>
         <a href="../gm-id-studio/dist/GM-ID-Studio.html">GM/ID Studio</a>
+        <a href="../starbloom/index.html">Starbloom</a>
+        <a href="../field-drift/index.html">Field Drift</a>
+        <a href="../PocketArcade/web/extra/runes.html">Rune Relay</a>
+        <a href="../PocketArcade/web/extra/hex.html">Hexbloom</a>
         <a href="../neon-rush-3d/index.html">霓虹疾驰 · NEON RUSH</a>
         <a href="../mini-world/index.html">迷你世界 · 像素宇宙</a>
         <a href="../stock-trading-simulator/stock-trading-simulator.html">股市训练场</a>
@@ -76,7 +83,6 @@
         <a href="../spice-rf-calculator/spice-rf-calculator.html">TSMC RF 器件计算器</a>
         <a href="../esp32c3-panel/index.html">ESP32C3 控制面板</a>
         <a href="../ai-tools/index.html">AI 工具大全</a>
-        <a href="../field-drift/index.html">场海 · Field Drift</a>
         <a href="../seawar/index.html">怒海争锋</a>
         <a href="../war-simulator/index.html">铁血战线</a>
         <a href="../lucky-slots/index.html">幸运老虎机</a>

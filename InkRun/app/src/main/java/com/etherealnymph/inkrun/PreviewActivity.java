@@ -62,6 +62,7 @@ public final class PreviewActivity extends Activity {
         frame.addView(web,new LinearLayout.LayoutParams(-1,0,1));
         setContentView(frame);theme();
         Appearance.webDefaults(web);
+        web.getSettings().setBlockNetworkLoads(true);
         web.getSettings().setBuiltInZoomControls(true);
         web.getSettings().setDisplayZoomControls(false);
         web.getSettings().setUseWideViewPort(true);

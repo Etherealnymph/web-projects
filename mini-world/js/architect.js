@@ -277,6 +277,26 @@
     { keys: ['园林', '庭院', '水景'], template: 'garden' }
   ];
 
+  // Cancellation covers the response body as well as the initial request.
+  async function requestJSON(url, options, signal, timeout = 45000) {
+    const controller = new AbortController();
+    const stop = () => controller.abort();
+    if (signal?.aborted) stop();
+    signal?.addEventListener('abort', stop, {once:true});
+    const timer = setTimeout(stop, timeout);
+    try {
+      const res = await fetch(url, {...options, signal:controller.signal, credentials:'omit',
+        cache:'no-store', redirect:'error', referrerPolicy:'no-referrer'});
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      if (controller.signal.aborted) throw new DOMException('已停止','AbortError');
+      return data;
+    } finally {
+      clearTimeout(timer);
+      signal?.removeEventListener('abort', stop);
+    }
+  }
+
   class Architect {
     constructor(game) {
       this.game = game;
@@ -316,88 +336,101 @@
         this.game.ui.aiLog('system', '先告诉我你想建什么，例如「建一座大雁塔」。');
         return;
       }
-      this.busy = true;
-      this.game.ui.setAiBusy(true);
-      this.game.ui.aiLog('user', request);
-      this.game.ui.aiLog('system', '正在理解需求并勘察地形……');
+      const discussions = this.game.ui.discussions;
+      const job = discussions?.begin('build');
+      try {
+        this.busy = true;
+        this.game.ui.setAiBusy(true);
+        this.game.ui.aiLog('user', request);
+        this.game.ui.aiLog('system', '正在理解需求并勘察地形……');
 
-      let webInfo = null;
-      const tpl = this.pickTemplate(request, '');
-      const keyword = tpl.match || this.extractSubject(request);
-      if (this.game.settings.webSearch && keyword) {
-        this.game.ui.aiLog('system', `联网检索「${keyword}」的参考资料……`);
-        webInfo = await this.lookup(keyword);
-        if (webInfo) {
-          this.game.ui.aiLog('source', `已检索到「${webInfo.title}」：${webInfo.extract.slice(0, 120)}…`);
-          this.game.ui.aiImage(webInfo.image);
-        } else {
-          this.game.ui.aiLog('system', '联网资料不可用，改用本地世界图谱。');
-        }
-      }
-
-      let plan = null;
-      let reply = '';
-      if (this.game.settings.apiKey) {
-        this.game.ui.aiLog('system', '调用大模型规划建筑结构……');
-        try {
-          const out = await this.callAPI(request, webInfo);
-          if (out && out.ops && out.ops.length) {
-            plan = out;
-            reply = out.reply || '';
-          } else if (out && out.reply) {
-            reply = out.reply;
+        let webInfo = null;
+        const tpl = this.pickTemplate(request, '');
+        const keyword = tpl.match || this.extractSubject(request);
+        if (this.game.settings.webSearch && keyword) {
+          this.game.ui.aiLog('system', `联网检索「${keyword}」的参考资料……`);
+          webInfo = await this.lookup(keyword, job?.signal);
+          if (job && !job.valid()) return;
+          if (webInfo) {
+            this.game.ui.aiLog('source', `已检索到「${webInfo.title}」：${webInfo.extract.slice(0, 120)}…`);
+            this.game.ui.aiImage(webInfo.image);
+          } else {
+            this.game.ui.aiLog('system', '联网资料不可用，改用本地世界图谱。');
           }
-        } catch (e) {
-          console.warn('AI API 失败', e);
-          this.game.ui.aiLog('system', `API 调用失败：${e.message}，改用本地建筑师。`);
         }
-      }
 
-      if (!plan) {
-        const selected = this.pickTemplate(request, webInfo ? webInfo.extract : '');
-        const style = this.styleFor(request, webInfo ? webInfo.extract : '');
-        const builder = TEMPLATES[selected.id] || TEMPLATES.house;
-        const built = builder(style);
-        plan = { ops: built.ops, reply: `本地建筑师采用了「${built.name}」方案。` };
-        if (!reply) reply = `${built.name}已就位。${webInfo ? '结合了联网检索到的资料。' : ''}`;
-      }
+        let plan = null;
+        let reply = '', online = false;
+        if (this.game.settings.apiKey) {
+          this.game.ui.aiLog('system', '调用大模型规划建筑结构……');
+          try {
+            const out = await this.callAPI(request, webInfo, job);
+            if (job && !job.valid()) return;
+            online = true;
+            if (out && out.ops && out.ops.length) {
+              plan = out;
+              reply = out.reply || '';
+            } else if (out && out.reply) {
+              reply = out.reply;
+            }
+          } catch (e) {
+            if (job && !job.valid()) return;
+            this.game.ui.aiLog('system', `API 调用失败：${e.message}，改用本地建筑师。`);
+          }
+        }
 
-      // 锚点：玩家前方 20 格（海面世界自动寻找最近的陆地）
-      const p = this.game.player;
-      let ax = Math.round(p.pos.x - Math.sin(p.yaw) * 20);
-      let az = Math.round(p.pos.z - Math.cos(p.yaw) * 20);
-      const wl = this.game.world.meta.waterLevel;
-      if (wl != null) {
-        let found = false;
-        for (let r = 0; r <= 26 && !found; r += 2) {
-          for (let a = 0; a < 12; a++) {
-            const ang = a / 12 * Math.PI * 2;
-            const tx = Math.round(ax + Math.cos(ang) * r);
-            const tz = Math.round(az + Math.sin(ang) * r);
-            if (this.game.world.surfaceAt(tx, tz) > wl + 0.6) {
-              ax = tx; az = tz; found = true; break;
+        if (!plan) {
+          const selected = this.pickTemplate(request, webInfo ? webInfo.extract : '');
+          const style = this.styleFor(request, webInfo ? webInfo.extract : '');
+          const builder = TEMPLATES[selected.id] || TEMPLATES.house;
+          const built = builder(style);
+          plan = { ops: built.ops, reply: `本地建筑师采用了「${built.name}」方案。` };
+          if (!reply) reply = `${built.name}已就位。${webInfo ? '结合了联网检索到的资料。' : ''}`;
+        }
+
+        // 锚点：玩家前方 20 格（海面世界自动寻找最近的陆地）
+        const p = this.game.player;
+        let ax = Math.round(p.pos.x - Math.sin(p.yaw) * 20);
+        let az = Math.round(p.pos.z - Math.cos(p.yaw) * 20);
+        const wl = this.game.world.meta.waterLevel;
+        if (wl != null) {
+          let found = false;
+          for (let r = 0; r <= 26 && !found; r += 2) {
+            for (let a = 0; a < 12; a++) {
+              const ang = a / 12 * Math.PI * 2;
+              const tx = Math.round(ax + Math.cos(ang) * r);
+              const tz = Math.round(az + Math.sin(ang) * r);
+              if (this.game.world.surfaceAt(tx, tz) > wl + 0.6) {
+                ax = tx; az = tz; found = true; break;
+              }
             }
           }
         }
-      }
-      let ay = this.game.world.surfaceAt(ax, az);
-      ay = Math.max(1, ay);
-      const ops = this.normalizeOps(plan.ops, ax, ay, az);
-      const clamped = ops.slice(0, 400);
-      this.game.ui.aiLog('assistant', reply || '开始建造。');
-      this.queue = [];
-      for (const op of clamped) this.queueOp(op);
-      this.total = this.queue.length;
-      this.done = 0;
-      this.game.ui.aiSetProgress(0, this.total);
-      this.lastOps = clamped;
-      this.busy = false;
-      this.game.ui.setAiBusy(false);
-      if (!this.total) {
-        this.game.ui.aiLog('system', '这个方案没有产生有效方块，换个描述试试。');
-      } else {
-        this.game.ui.toast(`AI 建造：${this.total} 个方块`, 'good');
-        MW.SFX.build();
+        let ay = this.game.world.surfaceAt(ax, az);
+        ay = Math.max(1, ay);
+        const ops = this.normalizeOps(plan.ops, ax, ay, az);
+        const clamped = ops.slice(0, 400);
+        this.game.ui.aiLog('assistant', reply || '开始建造。', online ? request : '');
+        this.queue = [];
+        for (const op of clamped) this.queueOp(op);
+        this.total = this.queue.length;
+        this.done = 0;
+        this.game.ui.aiSetProgress(0, this.total);
+        this.lastOps = clamped;
+        if (!this.total) {
+          this.game.ui.aiLog('system', '这个方案没有产生有效方块，换个描述试试。');
+        } else {
+          if (this.game.ui.panel !== 'ai') this.game.ui.toast(`AI 建造：${this.total} 个方块`, 'good');
+          MW.SFX.build();
+        }
+      } catch (_) {
+        if (!job || job.valid()) this.game.ui.aiLog('system', '没有生成有效方案，请修改描述后再试。');
+      } finally {
+        if (!job || job.valid()) {
+          this.busy = false;
+          this.game.ui.setAiBusy(false);
+          discussions?.finish('build', job);
+        }
       }
     }
 
@@ -489,14 +522,14 @@
       this.game.ui.aiSetProgress(pct, this.total - this.done);
       if (!this.queue.length) {
         this.game.ui.aiLog('system', `建造完成，共放置 ${this.total} 个方块。`);
-        this.game.ui.toast('建筑完成！', 'good');
+        if (this.game.ui.panel !== 'ai') this.game.ui.toast('建筑完成！', 'good');
         this.game.ui.aiSetProgress(1, 0);
         this.game.saveLater();
       }
     }
 
     /* ---------- 大模型 API ---------- */
-    async callAPI(userPrompt, webInfo) {
+    async callAPI(userPrompt, webInfo, job) {
       const apiBase = (this.game.settings.apiBase || '').replace(/\/+$/, '');
       if (!apiBase) throw new Error('未配置 API 地址');
       const system = this.game.skillPrompt || `你是《迷你世界·像素宇宙》的世界建筑师。
@@ -511,26 +544,16 @@
         max_tokens: 2600,
         messages: [
           { role: 'system', content: system },
+          ...(job?.history || []),
           { role: 'user', content: `需求：${userPrompt}\n${context}\n请生成建筑 JSON。` }
         ]
       };
       if (/deepseek|openai/i.test(apiBase)) body.response_format = { type: 'json_object' };
-      const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), 45000);
-      let res;
-      try {
-        res = await fetch(apiBase + '/chat/completions', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.game.settings.apiKey
-          },
-          body: JSON.stringify(body),
-          signal: ctrl.signal
-        });
-      } finally { clearTimeout(timer); }
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      const data = await res.json();
+      const data = await requestJSON(apiBase + '/chat/completions', {
+        method: 'POST',
+        headers: { 'Content-Type':'application/json', 'Authorization':'Bearer ' + this.game.settings.apiKey },
+        body: JSON.stringify(body)
+      }, job?.signal);
       const text = data.choices && data.choices[0] && data.choices[0].message
         ? data.choices[0].message.content : '';
       const parsed = this.extractJSON(text);
@@ -551,33 +574,23 @@
     }
 
     /* ---------- 通用 JSON 对话（供模型工坊使用） ---------- */
-    async askJSON(system, user) {
+    async askJSON(system, user, job) {
       const apiBase = (this.game.settings.apiBase || '').replace(/\/+$/, '');
       if (!apiBase || !this.game.settings.apiKey) throw new Error('未配置 API');
-      const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), 45000);
-      let res;
-      try {
-        res = await fetch(apiBase + '/chat/completions', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer ' + this.game.settings.apiKey
-          },
-          body: JSON.stringify({
-            model: this.game.settings.model || 'deepseek-chat',
-            temperature: 0.9,
-            max_tokens: 1400,
-            messages: [
-              { role: 'system', content: system },
-              { role: 'user', content: user }
-            ]
-          }),
-          signal: ctrl.signal
-        });
-      } finally { clearTimeout(timer); }
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      const data = await res.json();
+      const body = {
+        model: this.game.settings.model || 'deepseek-chat',
+        temperature: 0.9, max_tokens: 1400,
+        messages: [
+          {role:'system',content:system},
+          ...(job?.history || []),
+          {role:'user',content:user}
+        ]
+      };
+      const data = await requestJSON(apiBase + '/chat/completions', {
+        method: 'POST',
+        headers: { 'Content-Type':'application/json', 'Authorization':'Bearer ' + this.game.settings.apiKey },
+        body: JSON.stringify(body)
+      }, job?.signal);
       const text = data.choices && data.choices[0] && data.choices[0].message
         ? data.choices[0].message.content : '';
       const parsed = this.extractJSON(text);
@@ -586,17 +599,10 @@
     }
 
     /* ---------- 维基百科检索 ---------- */
-    async lookup(keyword) {
+    async lookup(keyword, signal) {
       try {
-        const ctrl = new AbortController();
-        const timer = setTimeout(() => ctrl.abort(), 3800);
         const url = 'https://zh.wikipedia.org/w/api.php?action=query&prop=extracts|pageimages&exintro=1&explaintext=1&piprop=thumbnail&pithumbsize=520&redirects=1&format=json&origin=*&titles=' + encodeURIComponent(keyword);
-        const req = fetch(url, { signal: ctrl.signal, mode: 'cors' }).catch(() => null);
-        const timeout = new Promise(resolve => setTimeout(() => resolve(null), 4000));
-        const res = await Promise.race([req, timeout]);
-        clearTimeout(timer);
-        if (!res || !res.ok) return null;
-        const data = await res.json();
+        const data = await requestJSON(url, {mode:'cors'}, signal, 4000);
         const pages = data.query && data.query.pages ? Object.values(data.query.pages) : [];
         const page = pages[0];
         if (!page || !page.extract) return null;
@@ -606,7 +612,7 @@
           image: page.thumbnail ? page.thumbnail.source : null
         };
       } catch (e) {
-        console.warn('联网检索失败', e);
+        if (signal?.aborted) return null;
         return null;
       }
     }

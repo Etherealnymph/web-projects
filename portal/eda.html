@@ -13,10 +13,13 @@
 <link rel="manifest" href="../site.webmanifest">
 <script>
   // Pick the matching illustration before the first paint.
-  try {
-    document.documentElement.dataset.theme = localStorage.getItem("portal:theme") ||
-      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-  } catch {}
+  {
+    const root = document.documentElement, appMode = /\bGuanlanMode\/(light|dark)\b/.exec(navigator.userAgent);
+    if (appMode) root.dataset.guanlan = appMode[1];
+    let saved;
+    try { saved = localStorage.getItem("portal:theme"); } catch {}
+    root.dataset.theme = root.dataset.guanlan || saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  }
 </script>
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/home.css">

@@ -1,6 +1,6 @@
 /** 我的：资料、密码、模块权限、我的内容 / 收藏 / 评论、外观设置 */
 
-import { t } from '../core/i18n.js';
+import { t, tl } from '../core/i18n.js';
 import { icon, avatarHtml, toastOk, toastErr, loadingState, emptyState } from '../core/ui.js';
 import { esc, formatDate, formatDay, fromNow, remainingText, squareImage, bytesToDataUrl } from '../core/util.js';
 import { CONFIG } from '../config.js';
@@ -8,6 +8,7 @@ import { errText } from '../data/index.js';
 import { emit } from '../core/store.js';
 import { moduleName, levelBadge } from '../components/widgets.js';
 import { createContentFeed } from '../components/content-feed.js';
+import { bindContentExport, exportButtonHtml } from '../components/content-export.js';
 
 export async function renderProfile(ctx) {
   const { api, user, container } = ctx;
@@ -44,7 +45,7 @@ export async function renderProfile(ctx) {
           </div>
           ${user.bio ? `<p class="muted mt-1 mb-0">${esc(user.bio)}</p>` : ''}
         </div>
-        <div class="grid grid--stats" style="min-width:280px;flex:1">
+        <div class="grid grid--stats">
           <div class="stat"><div class="stat__label">${esc(t('profile.statContent'))}</div><div class="stat__value">${mine.total}</div></div>
           <div class="stat"><div class="stat__label">${esc(t('profile.statComment'))}</div><div class="stat__value">${comments.length}</div></div>
           <div class="stat"><div class="stat__label">${esc(t('profile.statLike'))}</div><div class="stat__value">${totalLikes}</div></div>
@@ -53,6 +54,18 @@ export async function renderProfile(ctx) {
       </section>
 
       ${user.mustChangePassword ? `<div class="banner banner--warn">${icon('alert', 17)}<div>${esc(t('profile.mustChange'))}</div></div>` : ''}
+
+      <section class="panel">
+        <div class="panel__body row row--between row--wrap">
+          <div>
+            <strong>${esc(tl('保存为 Markdown', 'Save as Markdown'))}</strong>
+            <div class="small muted">${esc(user.role === 'superadmin'
+              ? tl('全站文章、草稿和评论合并为一个文件，附件保留引用。', 'One file with all posts, drafts, comments and attachment references.')
+              : tl('所有可见文章、自己的草稿和相关评论合并为一个文件，附件保留引用。', 'One file with all readable posts, your drafts, comments and attachment references.'))}</div>
+          </div>
+          ${exportButtonHtml(user)}
+        </div>
+      </section>
 
       <div class="grid grid--2">
         <section class="panel">
@@ -164,6 +177,7 @@ export async function renderProfile(ctx) {
     </div>
   `;
 
+  bindContentExport(ctx);
   const ownFeed = createContentFeed({
     ctx, list: container.querySelector('[data-profile-list="contents"]'), more: container.querySelector('[data-profile-more="contents"]'),
     options: () => ({ authorId: user.id, sort: 'new' }), initialResult: mine,

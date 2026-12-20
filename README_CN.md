@@ -33,23 +33,35 @@ python -m http.server 8123 --bind 127.0.0.1
 
 ## 下载中心
 
-[下载中心](https://etherealnymph.github.io/web-projects/portal/downloads.html)提供 5 款 Android 应用、3 款双端软件、9 款 Windows 程序及 4 份数学竞赛练习卷。可查看[软件清单](tools/README.md)及 [ZIP 校验值](tools/SHA256SUMS)。
+[下载中心](https://etherealnymph.github.io/web-projects/portal/downloads.html)提供 6 款 Android 应用、4 款双端软件、10 款 Windows 程序及 4 份数学竞赛练习卷。可查看[软件清单](tools/README.md)及 [ZIP 校验值](tools/SHA256SUMS)。
+
+### InkRun 1.2.0
+
+[下载 APK](portal/assets/downloads/InkRun-1.2.0.apk) · [下载完整包与源码](tools/InkRun-1.2.0.zip) · [操作指南](InkRun/README.md) · [中文函数补全](SuiteKit/previews/symbols-zh.png) · [脚本类型](SuiteKit/previews/scripts.png)
+
+1. 在当前文件定义 `areaWidth` 和 `areaOf`，输入 `area`，选择变量或函数。点 `areaOf()` 后光标停在括号之间。已有的参数会保留，中文名称也可以补全。
+2. 在键盘或快捷栏输入左括号、引号，右半边会自动出现。选中文字再输入，可将选区包住。代码补全与自动配对可以分别关闭。
+3. 点“＋”选择 SH 或 BAT。新建的 Shell 脚本使用 LF，Windows 批处理使用 CRLF。已有文件保留原换行。脚本可在手机上编辑、保存，再交给对应的系统运行。
 
 ## 最近收录
 
-在首页「项目目录」选择 **最近收录**，可翻页查看 22 个入口。页脚的「本站已运行」从北京时间 **2026 年 11 月 20 日零点** 起算，按当前时间显示累计天、时、分、秒。刷新或切换设备后继续使用同一起点。
+在首页「项目目录」选择 **最近收录**，可翻页查看 26 个入口。页脚的「本站已运行」从北京时间 **2026 年 11 月 20 日零点** 起算，按当前时间显示累计天、时、分、秒。刷新或切换设备后继续使用同一起点。
 
 直接双击首页时，需要 HTTP 的新增页面会先打开[本地启动指南](portal/local-services.html)。通过静态服务访问首页即可直接进入这些页面。知集、博客平台和 A 股行情后端各有单独的服务。
 
 | 项目 | 用途 | 入口 |
 | --- | --- | --- |
+| [InkRun · 文档与代码编辑器](portal/downloads.html#inkrun) | 离线补全变量、函数和参数，自动配对括号及引号。支持 SH 和 BAT 编辑、交互运行、转换和 AI 编程。 | [打开](https://etherealnymph.github.io/web-projects/portal/downloads.html#inkrun) · [说明](InkRun/README.md) |
+| [Starbloom](starbloom/index.html) | 在无边星海中飞行，穿过漂浮花群，追随鲸和候鸟。 | [打开](https://etherealnymph.github.io/web-projects/starbloom/index.html) · [说明](starbloom/README.md) |
+| [Field Drift](field-drift/index.html) | 穿越七条磁场航线或挑战无尽飞行，也可进入原版实验室。 | [打开](https://etherealnymph.github.io/web-projects/field-drift/index.html) · [说明](field-drift/README.md) |
 | [AI 工具大全](ai-tools/index.html) | 点击品牌图标直达 9 款国内、4 款国际 AI，含 MiniMax 国内版和 GLM。 | [打开](https://etherealnymph.github.io/web-projects/ai-tools/index.html) · [说明](ai-tools/README.md) |
 | [近月点 · PERILUNE](lunar-descent/index.html) | 驾驶登月舱挑战危海救援，回到故障前调整推力再试。 | [打开](https://etherealnymph.github.io/web-projects/lunar-descent/index.html) · [说明](lunar-descent/README.md) |
+| [Rune Relay](PocketArcade/web/extra/runes.html) | 切换符文规则，破解八道机关。 | [打开](https://etherealnymph.github.io/web-projects/PocketArcade/web/extra/runes.html) · [说明](PocketArcade/README.md) |
+| [Hexbloom](PocketArcade/web/extra/hex.html) | 在六角花园布置种子，争夺花心。 | [打开](https://etherealnymph.github.io/web-projects/PocketArcade/web/extra/hex.html) · [说明](PocketArcade/README.md) |
 | [Riftwing](riftwing/index.html) | 在行星环中追击敌机、拦截鱼雷，挑战旗舰。 | [打开](https://etherealnymph.github.io/web-projects/riftwing/index.html) · [说明](riftwing/README.md) |
 | [Cellarium · 生命游戏](cellarium/index.html) | 并排比较两种细胞演化规则，沿种群曲线回到任意一代。 | [打开](https://etherealnymph.github.io/web-projects/cellarium/index.html) · [说明](cellarium/README.md) |
-| [OrbitPix · 照片建模](OrbitPix/app/index.html) | 导入不同角度的照片，生成可旋转、缩放的 3D 视图。 | [打开](https://etherealnymph.github.io/web-projects/OrbitPix/app/index.html) · [说明](OrbitPix/README.md) |
-| [下载中心](portal/downloads.html) | 下载 17 款软件和 4 份数学竞赛练习卷，按平台选择安装包或源码。 | [打开](https://etherealnymph.github.io/web-projects/portal/downloads.html) · [说明](tools/README.md) |
-| [InkRun · 文档与代码编辑器](portal/downloads.html#inkrun) | 在 Android 上编辑文档和代码，运行本地 Python 示例。 | [打开](https://etherealnymph.github.io/web-projects/portal/downloads.html#inkrun) · [说明](InkRun/README.md) |
+| [OrbitPix · 图像处理](OrbitPix/app/index.html) | 估算照片背面或导入多个视角，支持压缩、抠图、修补和清晰放大。 | [打开](https://etherealnymph.github.io/web-projects/OrbitPix/app/index.html) · [说明](OrbitPix/README.md) |
+| [下载中心](portal/downloads.html) | 下载 20 款软件和 4 份数学竞赛练习卷，按平台选择安装包或源码。 | [打开](https://etherealnymph.github.io/web-projects/portal/downloads.html) · [说明](tools/README.md) |
 | [StreamHarbor](portal/downloads.html#streamharbor) | 在 Windows 或 Android 上解析视频链接，下载到本机。 | [打开](https://etherealnymph.github.io/web-projects/portal/downloads.html#streamharbor) · [说明](streamharbor/README.md) |
 | [票匣 · 发票工作台](invoice-studio/index.html) | 读取本机 PDF 发票，批量命名、按限额凑票，按已报销金额反查未报销组合。 | [打开](https://etherealnymph.github.io/web-projects/invoice-studio/) · [说明](invoice-studio/README.md) |
 | AnalogIC · 观澜模拟集成电路 | 在观澜子站浏览模拟 IC 工程和 Cadence 前仿真报告，检索电路图与论文，进入 CircuitJS 做实验。 | [进入子站](https://etherealnymph.github.io/analogic/index.html) |
@@ -68,7 +80,7 @@ python -m http.server 8123 --bind 127.0.0.1
 
 ## 主题分区
 
-11 个分区合计 120 张卡片。按主链接去重后，[全站搜索](portal/search.html) 收录 105 个项目。同一项目在不同分区共用收藏状态。
+11 个分区合计 127 张卡片。按主链接去重后，[全站搜索](portal/search.html) 收录 108 个项目。同一项目在不同分区共用收藏状态。
 
 | 分区说明 | 卡片数 | 内容 | 网页与源码 |
 | --- | --- | --- | --- |
@@ -77,8 +89,8 @@ python -m http.server 8123 --bind 127.0.0.1
 | [学习题库](portal/docs/sections/learning-quiz/README_CN.md) | 5 | 课程、题库、竞赛、师资查询和大创招募 | [打开](https://etherealnymph.github.io/web-projects/portal/learning-quiz.html) · [`portal/learning-quiz.html`](portal/learning-quiz.html) |
 | [每日签到](portal/docs/sections/checkin/README_CN.md) | 5 | 常用服务的签到和个人中心入口 | [打开](https://etherealnymph.github.io/web-projects/portal/checkin.html) · [`portal/checkin.html`](portal/checkin.html) |
 | [论坛社区](portal/docs/sections/forum/README_CN.md) | 6 | 电子工程论坛、留言板与课程笔记 | [打开](https://etherealnymph.github.io/web-projects/portal/forum.html) · [`portal/forum.html`](portal/forum.html) |
-| [本地项目](portal/docs/sections/projects/README_CN.md) | 43 | 实验、应用、软件下载、3D 漫游与本地服务 | [打开](https://etherealnymph.github.io/web-projects/portal/projects.html) · [`portal/projects.html`](portal/projects.html) |
-| [游戏分区](portal/docs/sections/games/README_CN.md) | 20 | 月球着陆、太空空战、水上竞速、夺旗演习与漫游 | [打开](https://etherealnymph.github.io/web-projects/portal/games.html) · [`portal/games.html`](portal/games.html) |
+| [本地项目](portal/docs/sections/projects/README_CN.md) | 46 | 实验、应用、软件下载、3D 漫游与本地服务 | [打开](https://etherealnymph.github.io/web-projects/portal/projects.html) · [`portal/projects.html`](portal/projects.html) |
+| [游戏分区](portal/docs/sections/games/README_CN.md) | 24 | 月球着陆、太空空战、水上竞速、夺旗演习与漫游 | [打开](https://etherealnymph.github.io/web-projects/portal/games.html) · [`portal/games.html`](portal/games.html) |
 | [书籍分区](portal/docs/sections/books/README_CN.md) | 3 | 中文电子书检索与阅读入口 | [打开](https://etherealnymph.github.io/web-projects/portal/books.html) · [`portal/books.html`](portal/books.html) |
 | [AI 分区](portal/docs/sections/ai/README_CN.md) | 17 | 模型对话、创作工具与服务控制台 | [打开](https://etherealnymph.github.io/web-projects/portal/ai.html) · [`portal/ai.html`](portal/ai.html) |
 | [电子设计](portal/docs/sections/eda/README_CN.md) | 11 | 器件手册、仿真模型与在线工具 | [打开](https://etherealnymph.github.io/web-projects/portal/eda.html) · [`portal/eda.html`](portal/eda.html) |
@@ -109,7 +121,7 @@ python -m http.server 8123 --bind 127.0.0.1
 | **中英双语词典** / Bilingual Dictionary | [EN](bilingual-dictionary/README_EN.md) · [中文](bilingual-dictionary/README_CN.md) | [打开](https://etherealnymph.github.io/web-projects/bilingual-dictionary/) | 1,684 词条的电子与计算机中英词典。 |
 | **博客平台** / Blog Platform | [EN](blog-platform/README_EN.md) · [中文](blog-platform/README_CN.md) | — | Express + MongoDB 博客，邀请码注册（需服务端）。 |
 | **观澜电路** / Circuit Lab | [EN](circuit-lab/README_EN.md) · [中文](circuit-lab/README_CN.md) | [打开](https://etherealnymph.github.io/web-projects/circuit-lab/) | 真实 ngspice WebAssembly 电路仿真工作台。 |
-| **场海** / Field Drift | [EN](field-drift/README_EN.md) · [中文](field-drift/README_CN.md) | [打开](https://etherealnymph.github.io/web-projects/field-drift/) | 电磁漂流游戏、九个物理实验与场实验室。 |
+| **场海** / Field Drift | [EN](field-drift/README_EN.md) · [中文](field-drift/README_CN.md) | [打开](https://etherealnymph.github.io/web-projects/field-drift/) | 穿越七条磁场航线或挑战无尽飞行，也可进入原版实验室。 |
 | **圆上之圆** / Fourier Contour | [EN](fourier-contour/README_EN.md) · [中文](fourier-contour/README_CN.md) | [打开](https://etherealnymph.github.io/web-projects/fourier-contour/) | 圆上之圆绘图与图片转傅里叶参数文档。 |
 | **GM/ID 设计工作台** / GM/ID Studio | [EN](gm-id-studio/README_EN.md) · [中文](gm-id-studio/README_CN.md) | [打开](https://etherealnymph.github.io/web-projects/gm-id-studio/dist/GM-ID-Studio.html) | 基于 TSMC 0.18 µm RF 模型卡的 gm/Id 设计工作台。 |
 | **体悟集** / Insight Space | [EN](insight-space/README_EN.md) · [中文](insight-space/README_CN.md) | [打开](https://etherealnymph.github.io/web-projects/insight-space/) | 私人邀请制体悟空间，可选 Supabase 后端。 |

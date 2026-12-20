@@ -4,44 +4,48 @@
 
 [下载中心](../portal/downloads.html) · [返回首页](../index.html) · [ZIP 校验清单](SHA256SUMS)
 
-下载中心收录本目录全部 17 份 ZIP 和 4 份数学竞赛练习卷。5 款 Android 应用和 3 款双端软件均可直接下载 APK，无需解压，DSH 桌宠气泡另有 MSI 和便携版。请先完整解压 ZIP，保留程序旁的运行库和资源文件。
+共 20 款软件，包括 6 款 Android 应用、4 款双端软件和 10 款 Windows 软件。下载中心另有 4 份数学竞赛练习卷。手机可直接安装 APK。Windows 请先完整解压 ZIP，保留程序旁的运行库和资源文件。
 
 | 平台 | 软件包 | 用途 |
 | --- | --- | --- |
-| Android | [InkRun 1.0.0](InkRun-1.0.0.zip) · [APK](../portal/assets/downloads/InkRun-1.0.0.apk) | 编辑文档与代码，运行 Python。 |
-| Android | [时屿 Next 1.3.0](CourseFlow-Next-1.3.0.zip) · [APK](../portal/assets/downloads/CourseFlow-Next-1.3.0.apk) | 查看课表，管理日程、笔记和待办。 |
-| Android | [息屏 Next 1.1.0](DimScreen-Next-1.1.0.zip) · [APK](../portal/assets/downloads/DimScreen-Next-1.1.0.apk) | 悬浮球、快捷开关和桌面图标锁屏。 |
-| Android | [一键熄屏 Next 1.1.0](DimTap-Next-1.1.0.zip) · [APK](../portal/assets/downloads/DimTap-Next-1.1.0.apk) | 轻触图标锁屏，长按调整显示设置。 |
-| Android | [观澜 · 体悟集 Next 1.4.0](GuanlanInsight-Next-1.4.0.zip) · [APK](../portal/assets/downloads/GuanlanInsight-Next-1.4.0.apk) | 阅读、整理心得，一键返回观澜。 |
-| Windows 与 Android | [OrbitPix 1.0](OrbitPix-1.0-Windows-Android.zip) · [APK](../portal/assets/downloads/OrbitPix-1.0.apk) | 用多角度照片生成 3D 视图。含 Windows、Android 及离线网页版。 |
-| Windows 与 Android | [StreamHarbor 1.0.0](StreamHarbor-1.0.0-Windows-Android.zip) · [APK](../portal/assets/downloads/StreamHarbor-1.0.0.apk) | 解析网页视频链接并保存到本机。支持 Windows x64 和 Android 10 及以上。 |
-| Windows 与 Android | [PocketArcade 2.1.0](PocketArcade-2.1.0.zip) · [APK](../portal/assets/downloads/PocketArcade-2.1.0.apk) | 101 款离线小游戏，适用于 Windows 10 / 11 x64 和 Android 8 及以上。 |
-| Windows | [Inkdeck](Inkdeck-Windows-x64.zip) | Windows x64 桌面画板，支持截屏、标注和导出。请保留随附的运行库。 |
+| Android | [InkRun 1.2.0](InkRun-1.2.0.zip) · [APK](../portal/assets/downloads/InkRun-1.2.0.apk) | 补全变量名与函数名，自动配对括号和引号。支持 SH、BAT 脚本编辑、快捷栏、交互运行和 AI 编程。 |
+| Android | [TaskHarbor 1.0.0](TaskHarbor-1.0.0.zip) · [APK](../portal/assets/downloads/TaskHarbor-1.0.0.apk) | 查看应用时长、流量与内存。授权 Shizuku 后可查看驻留进程并确认结束任务。 |
+| Android | [CourseFlow 1.3.1](CourseFlow-1.3.1.zip) · [APK](../portal/assets/downloads/CourseFlow-1.3.1.apk) | 查看课表，管理日程、笔记和待办。 |
+| Android | [GuanlanInsight 1.4.3](GuanlanInsight-1.4.3.zip) · [APK](../portal/assets/downloads/GuanlanInsight-1.4.3.apk) | 阅读体悟集、整理心得，按访问权限批量导出 Markdown，一键返回观澜。 |
+| Android | [DimScreen 1.1.1](DimScreen-1.1.1.zip) · [APK](../portal/assets/downloads/DimScreen-1.1.1.apk) | 通过悬浮球、快捷开关或桌面图标锁屏。 |
+| Android | [DimTap 1.1.1](DimTap-1.1.1.zip) · [APK](../portal/assets/downloads/DimTap-1.1.1.apk) | 轻触图标锁屏，长按调整显示设置。 |
+| Windows 与 Android | [PocketArcade 2.2.0](PocketArcade-2.2.0.zip) · [APK](../portal/assets/downloads/PocketArcade-2.2.0.apk) | 101 款离线游戏和 38 个在线入口。贪吃蛇支持滑杆转向，另有四款内置新作。 |
+| Windows 与 Android | [OrbitPix 1.1](OrbitPix-1.1-Windows-Android.zip) · [APK](../portal/assets/downloads/OrbitPix-1.1.apk) | 估算照片背面、合成多角度视图，支持压缩、透明抠图、修补、放大和格式转换。 |
+| Windows 与 Android | [SakuraRoute 1.0.0](SakuraRoute.zip) · [APK](../portal/assets/downloads/SakuraRoute-1.0.0.apk) | 管理网站分流规则，查询域名解析地址和 IP 属地。手机端可导入、合并、另存配置。 |
+| Windows 与 Android | [StreamHarbor 1.0.1](StreamHarbor-1.0.1-Windows-Android.zip) · [APK](../portal/assets/downloads/StreamHarbor-1.0.1.apk) | 解析网页中的视频链接并保存到本机。支持 Windows x64 和 Android 10 及以上。 |
+| Windows | [Starbloom 1.0.0](Starbloom-1.0.0.zip) · [在线体验](../starbloom/index.html) | 在无边星空中自由飞行，穿过悬浮花群，跟随鲸、飞鱼与候鸟。 |
+| Windows | [Field Drift 1.0.0](FieldDrift-1.0.0.zip) · [在线体验](../field-drift/index.html) | 在七条航线和无尽模式中穿越磁场。保留九个物理实验和场景编辑功能。 |
+| Windows | [Inkdeck](Inkdeck-Windows-x64.zip) | 桌面画板，支持截屏、标注和导出。适用于 Windows x64。 |
 | Windows | [Riftwing](Riftwing-Windows.zip) | 太空射击游戏，含 Windows x64 程序与离线网页。 |
-| Windows | [SakuraRoute](SakuraRoute.zip) | 为 Windows 上的 SakuraCat 管理网站分流规则。 |
-| Windows | [CodexSwitcher](CodexSwitcher_WinEXE_Builder.zip) | 桌面快切、IP 属地校验与余量查询。含可执行程序与构建文件。 |
-| Windows | [DSH 桌宠气泡 1.1.1](DshPetHud-1.1.1.zip) | 在桌宠旁查看任务、提问和审批。完整包包含安装版和便携版。 |
-| Windows | [DeepSeekDSH](DeepSeekDSH_WinEXE_Builder.zip) | 启动器源码与构建脚本，需自行构建。 |
-| Windows | [Deploy to GitHub](deploy-to-github.zip) | 核对协作提交并按文件上传。含 Windows 程序和源码。 |
+| Windows | [CodexSwitcher](CodexSwitcher_WinEXE_Builder.zip) | 桌面账号快切，切换前检查 IP 属地，查看余量与重置时间。设置中可选择默认首页。 |
+| Windows | [GitHub Deploy](deploy-to-github.zip) | 核对协作提交，按所选文件上传。含 Windows 程序和源码。 |
+| Windows | [DshPetHud 1.1.2](DshPetHud-1.1.2.zip) · [MSI](../portal/assets/downloads/DshPetHud-1.1.2.msi) · [便携版](../portal/assets/downloads/DshPetHud-1.1.2.zip) | 在桌宠旁查看任务、提问和审批。可选择当前用户安装版，或解压便携版运行 PetHud.exe。 |
+| Windows | [DeepSeekDSH](DeepSeekDSH_WinEXE_Builder.zip) | DeepSeek DSH 启动器，含源码与构建脚本，需自行构建。 |
 | Windows | [LayerPin](LayerPin.zip) | 将指定窗口保持在最前，解压后运行 LayerPin.exe。 |
-| Windows | [PermElevationTool](PermElevationTool_WinEXE_Builder.zip) | 权限提升工具源码与构建脚本，需自行构建。 |
+| Windows | [PermElevationTool](PermElevationTool_WinEXE_Builder.zip) | 管理 Windows 程序权限，含源码与构建脚本，需自行构建。 |
 
 ## 校验下载
 
-在下载目录打开 PowerShell，运行以下命令，把输出的哈希值与 [SHA256SUMS](SHA256SUMS) 中同名文件的一行比较。独立 APK 和 MSI 的校验值见下载中心页底。
+在下载目录打开 PowerShell，运行以下命令，将结果与 [SHA256SUMS](SHA256SUMS) 中同名文件的一行比较。独立 APK、MSI 和便携版 ZIP 的校验值见[下载中心](../portal/downloads.html)页底。
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath .\InkRun-1.0.0.zip
+Get-FileHash -Algorithm SHA256 -LiteralPath .\InkRun-1.2.0.zip
 ```
 
 ## 作者信息
 
-解压后可查看「作者.txt」或双击「Etherealnymph.url」打开主页。软件内点击作者姓名也可访问主页。
+解压后可查看「作者.txt」或双击「Etherealnymph.url」打开主页。应用内点击作者姓名也可访问主页。
 
 | 软件 | 作者入口 |
 | --- | --- |
-| 时屿 Next | 设置 → 关于 |
-| 息屏 Next、一键熄屏 Next、观澜 · 体悟集 Next | 显示设置 |
-| DSH 桌宠气泡 | 设置 → 外观 |
+| CourseFlow | 设置 → 关于 |
+| DimScreen、DimTap、GuanlanInsight | 显示设置 |
+| DshPetHud | 设置 → 外观 |
 | Inkdeck | 偏好设置、关于 |
 | PermElevationTool | 主窗口底部 |
+| TaskHarbor、SakuraRoute、CodexSwitcher | 设置 |

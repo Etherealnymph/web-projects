@@ -42,9 +42,13 @@ def run_tests(p):
     p.locator('button[name=replaceAll]').click()
     p.keyboard.press('Escape');p.wait_for_timeout(750)
     assert active(p)['text']=='var 1\nvar 2',active(p)
+    assert p.locator('#keys').is_visible()
     do(p,'tools');act(p,'keys')
-    p.locator('.keys button').nth(1).click()
-    p.locator('.keys button').nth(2).click()
+    assert p.locator('#keys').is_hidden()
+    do(p,'tools');act(p,'keys')
+    p.locator('[data-key-index="1"]').click()
+    p.locator('[data-key-index="2"]').click()
+    assert active(p)['text']=='var 1\nvar 2'
     new(p,'doc.docx')
     p.keyboard.insert_text('你好 ABC')
     p.keyboard.press('Control+a')
@@ -68,6 +72,7 @@ def run_tests(p):
     assert base64.b64decode(p.evaluate('window.lastSaved.data')).decode()=='你好 ABC'
     assert p.inner_text('#type')=='Markdown'
     new(p,'cycle.js')
+    p.locator('#hintCode').click()
     p.keyboard.insert_text('while(true) {}')
     do(p,'run');p.wait_for_timeout(400);do(p,'run')
     assert '已停止' in p.inner_text('#progress')

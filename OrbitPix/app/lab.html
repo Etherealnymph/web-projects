@@ -1,0 +1,91 @@
+<dialog id="photoLab" aria-labelledby="labTitle">
+  <div class="lab-grid">
+    <div class="lab-head">
+      <img src="assets/icon-256.png" width="26" height="26" alt="">
+      <strong id="labTitle">图片工具</strong>
+      <select id="labSource" aria-label="选择素材"></select>
+      <button class="link" id="labLoad">打开图片</button>
+      <input type="file" accept="image/png,image/jpeg,image/bmp,image/webp,image/avif" id="labFile" hidden>
+      <div class="spacer"></div>
+      <button id="labUndo" class="lab-btn" disabled>撤销</button>
+      <button id="labCompare" class="lab-btn" title="按住查看原图">按住对比</button>
+      <button id="labClose" class="icon" aria-label="关闭图片工具"><i data-icon="x"></i></button>
+    </div>
+    <div class="lab-desk">
+      <div id="labStage">
+        <canvas id="labPicture" aria-label="图片预览"></canvas>
+        <canvas id="labPaint" aria-label="涂抹选区"></canvas>
+      </div>
+      <div id="labInfo"></div>
+      <button id="labStart" class="primary" hidden>打开一张图片</button>
+    </div>
+    <div class="lab-controls">
+      <div class="lab-tabs">
+        <button data-lab="format">尺寸与压缩</button><button data-lab="clean">修复</button>
+        <button data-lab="cut">抠图</button><button data-lab="ai">AI</button>
+      </div>
+      <div id="labAdjust">
+        <section data-pane="format">
+          <div class="lab-caption">输出像素 <label><input id="labLock" type="checkbox" checked>锁定比例</label></div>
+          <div class="lab-pair">
+            <label>宽度<input type="number" id="labW" min="1" max="12000"></label>
+            <label>高度<input type="number" id="labH" min="1" max="12000"></label>
+          </div>
+          <div class="lab-actions"><button id="labResize">应用尺寸</button><button id="labScale">2× 超分辨率</button></div>
+          <p>超分根据局部纹理预测细节。小图可连续放大两次。</p>
+        </section>
+        <section data-pane="clean" hidden>
+          <div class="lab-caption">去水印与局部修复</div>
+          <p>在预览上涂抹要移除的内容，稍微覆盖边缘。仅处理有权编辑的图片。</p>
+          <div class="lab-actions"><button id="labRepair">修复选区</button><button data-ai-task="repair">用 AI 修复</button></div>
+        </section>
+        <section data-pane="cut" hidden>
+          <div class="lab-caption">透明背景</div>
+          <div class="lab-actions"><button id="labPerson">人像抠图</button><button id="labFlood">移除背景色</button></div>
+          <label class="lab-range">容差 <output id="labTolN">36</output></label>
+          <input aria-label="背景色容差" id="labTolerance" type="range" min="4" max="130" value="36">
+          <p id="labSample">默认从边缘取色。也可以直接点选预览中的背景色。</p>
+          <div class="lab-actions"><button id="labDrop" aria-pressed="true">点选背景</button><button id="labBrushCut">涂抹擦除</button></div>
+          <button id="labErase" class="lab-full" hidden>将选区变为透明</button>
+        </section>
+        <div id="labBrushBox" hidden>
+          <label class="lab-range">画笔 <output id="labBrushN">20 px</output></label>
+          <input aria-label="画笔直径" id="labBrush" type="range" min="3" max="120" value="20">
+          <div class="lab-actions"><button id="labRub" aria-pressed="false">橡皮擦</button><button id="labResetPaint">清空选区</button></div>
+        </div>
+        <section data-pane="ai" hidden>
+          <div class="lab-caption">图像编辑 API</div>
+          <div id="labThreads" class="narrow"></div>
+          <ol id="labThreadsLog" class="conversation-log" aria-label="本次编辑记录" hidden></ol>
+          <p class="note">每次发送当前图与本次要求。新对话从 AI 编辑前的图片开始，切换时清空选区。记录仅在本次打开期间保留。</p>
+          <label>任务<select id="labTask">
+            <option value="back">推测背面</option><option value="repair">去水印 / 局部修复</option>
+            <option value="cut">去除背景</option><option value="sr">超分辨率</option>
+            <option value="resize">调整像素尺寸</option><option value="convert">压缩与转格式</option><option value="custom">自定义编辑</option>
+          </select></label>
+          <label>补充说明<textarea id="labPrompt" autocomplete="off" placeholder="例如保留发色、衣领和肩线，背景透明" maxlength="2000"></textarea></label>
+          <details id="labDetails" open>
+            <summary>连接设置 · 仅限本次会话</summary>
+            <select id="labProtocol" aria-label="接口格式"><option value="form">图像编辑 · multipart</option><option value="json">OrbitPix · JSON</option></select>
+            <label>HTTPS 接口<input id="labUrl" type="url" autocomplete="off" placeholder="https://…/v1/images/edits"></label>
+            <label>模型<input id="labModel" type="text" autocomplete="off" placeholder="填写服务提供的模型名"></label>
+            <label>访问密钥<input id="labKey" type="password" autocomplete="off" placeholder="可选 · 不保存"></label>
+            <button class="link forget-api" id="labForget">清空图像连接与对话</button>
+          </details>
+          <button id="labAsk" class="lab-full">发送前核对</button>
+          <div id="labConsent" hidden><p id="labNotice"></p><div class="lab-actions"><button id="labSend">确认发送</button><button id="labDecline">取消</button></div></div>
+          <button id="labPair" class="lab-full" hidden>与正面配对建模</button>
+        </section>
+        <div class="lab-output">
+          <div class="lab-caption">导出设置</div>
+          <div class="lab-pair"><label>格式<select id="labType"><option value="png">PNG</option><option value="jpeg">JPEG</option><option value="webp">WebP</option></select></label>
+          <label>目标上限 KB<input type="number" placeholder="不限" id="labBudget" min="1" step="1"></label></div>
+          <label class="lab-range">质量 <output id="labQ">88%</output></label>
+          <input type="range" aria-label="压缩质量" id="labQuality" value="88" min="1" max="100">
+          <p id="labNote">PNG 保留透明背景。压缩质量适用于 JPEG 和 WebP。</p>
+        </div>
+      </div>
+    </div>
+    <div class="lab-footer"><div id="labStatus" role="status" aria-live="polite"></div><div class="spacer"></div><button class="lab-btn" id="labDeleteJob" hidden>删除对话</button><button class="lab-btn" id="labStop" hidden>停止</button><button id="labUse" class="lab-btn">用作素材</button><button id="labSave" class="primary">保存图片</button></div>
+  </div>
+</dialog>

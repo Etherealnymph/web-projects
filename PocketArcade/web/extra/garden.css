@@ -1,0 +1,42 @@
+*{box-sizing:border-box}
+:root{color-scheme:light;--bg:#f2f5f4;--panel:white;--text:#183a3f;--sub:#526c75;--accent:#087a74;--stone:#cbdadd;--edge:#d7e2e6;--sky:#4176e0;--sun:#e79520}
+[data-theme=dark]{color-scheme:dark;--bg:#0b1824;--panel:#172b37;--text:#eefbfa;--sub:#afc4cd;--accent:#5de4cc;--stone:#314452;--edge:#2f4859;--sky:#679afa;--sun:#ffc266}
+body{margin:0;background:radial-gradient(ellipse at 100% 0,#5db2a422,transparent 55%),var(--bg);color:var(--text);font:1rem/1.5 "Segoe UI","Microsoft YaHei",sans-serif;min-height:100vh}
+main{width:min(94%,var(--width,540px));margin:auto;padding:clamp(8px,3vh,26px) 0 20px}
+header,.info,.toolbar,.key,label,#arrows{display:flex;gap:8px;justify-content:space-between;align-items:center}
+h1,h2{line-height:1;margin:.18em 0;letter-spacing:-.055em;font-size:clamp(1.7rem,6vw,2.4rem)}
+.kicker{font-size:.77rem;color:var(--accent);letter-spacing:.16em}
+.info{margin:14px 0;font-size:.93rem}#meter{color:var(--accent);font-weight:700}
+button,select{background:var(--panel);color:inherit;cursor:pointer;border:1px solid var(--edge);border-radius:12px;padding:10px 14px;font-size:.9rem;font-weight:600;line-height:1.3;font-family:inherit;touch-action:manipulation}
+button:hover{border-color:var(--accent)}button:active{transform:scale(.96)}button:disabled{opacity:.46}
+.primary{background:#087e76;border-color:#087e76;color:white}
+.toolbar button{flex:1;white-space:nowrap;min-height:44px}
+.toolbar .primary{flex:1.5}
+dialog{background:var(--panel);color:var(--text);width:min(90%,355px);border:0;border-radius:20px;padding:24px}
+dialog::backdrop{background:#06142388;backdrop-filter:blur(4px)}
+dialog a,dialog button{display:block;text-align:center;width:100%;margin-top:18px}a{color:var(--accent)}label{margin-top:16px}
+details{cursor:pointer;color:var(--sub);margin-top:14px;font-size:.86rem}
+#message{font-size:.86rem;color:var(--sub);min-height:2.8em;margin:10px 0}
+#map,#puzzle{display:block;width:min(100%,max(230px,53vh));margin:auto;touch-action:none;user-select:none}
+#map g{cursor:pointer}#map polygon{fill:var(--stone);stroke:var(--bg);stroke-width:2}
+#map g:focus-visible{outline:none}
+#map g:hover polygon,#map g:focus-visible polygon{stroke:var(--accent);stroke-width:3}
+#map text{fill:#fff;pointer-events:none;text-anchor:middle;font-weight:700}
+#map .p1{fill:#078e85}#map .p2{fill:#d85760}
+#map .flower{fill:#ffcc55;stroke:#a85803;stroke-width:.8}
+#map g.new polygon{animation:pop .3s ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes pop{50%{transform:scale(.8)}}
+.key{justify-content:center;gap:22px;color:var(--accent);font-size:.83rem}
+.red{color:#e26469}.gold{color:#c98519}
+.runes{--accent:var(--sky)}.runes .primary{background:#3c64c4;border-color:#3c64c4}
+#puzzle{display:grid;gap:3px;background:#15223a;padding:9px;border-radius:18px;box-shadow:0 8px 25px #20375621;max-width:490px}
+.tile{display:grid;position:relative;place-items:center;aspect-ratio:1;background:#344763;border-radius:16%;font-weight:800;color:white;font-size:clamp(14px,3vh,28px);line-height:1}
+.wall{background:linear-gradient(#5f7396 76%,#4e6080 77%);box-shadow:inset 0 2px #8496b9}
+.pad{outline:2px dashed #c8edff;outline-offset:-6px}
+.gap{background:#15223a;border:2px dashed var(--ch);color:var(--ch)}
+.bridge{background:var(--ch);box-shadow:inset 0 -5px #15223a30}
+.tile i{font-style:normal}.tile .avatar{width:62%;height:65%;background:linear-gradient(150deg,#bdfff0,#44d8bc);border-radius:50% 50% 45% 45%;display:grid;place-items:center;color:#145452;box-shadow:0 4px #2c9d8b,0 0 12px #74ffe59c}
+.avatar:after{content:"••";font-size:.62em;letter-spacing:.06em}.ruby{color:#ffcd73}.azure{color:#79c4ff}
+#arrows{margin-top:16px;justify-content:center}#arrows button{flex:1;max-width:72px;font-weight:700;font-size:1.22rem}
+@media(max-height:690px){#map,#puzzle{width:min(100%,46vh)}main{padding-top:6px}.info{margin:8px 0}.kicker{display:none}#message{margin:4px 0}}
+@media(max-width:365px){.toolbar button{padding-inline:6px}.info{font-size:.8rem}}

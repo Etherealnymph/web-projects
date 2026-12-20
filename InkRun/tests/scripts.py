@@ -1,0 +1,106 @@
+"""Create, edit and round-trip Shell and Batch documents without a shell."""
+from pathlib import Path
+import os, base64
+from screen import local, sync_playwright, launch, act, do, image
+from playwright.sync_api import expect
+
+os.chdir(Path(__file__).resolve().parents[1])
+server,site=local()
+with sync_playwright() as pw:
+    p,browser,errors=launch(pw,site,width=390,height=710)
+    body=p.locator('.cm-content')
+    def text():
+        return '\n'.join(body.locator('.cm-line').all_text_contents())
+    def reset(before,after=''):
+        body.focus();p.keyboard.press('Escape');p.keyboard.press('Control+a')
+        p.keyboard.press('Backspace');p.keyboard.insert_text(before+after)
+        for _ in after:p.keyboard.press('ArrowLeft')
+    def option(prefix,choice,kind=None):
+        p.keyboard.type(prefix,delay=30)
+        item=p.locator('.cm-tooltip-autocomplete li').filter(has=p.get_by_text(choice,exact=True))
+        expect(item).to_have_count(1,timeout=2500)
+        if kind:expect(item.locator('.cm-completionDetail')).to_have_text(kind)
+        p.wait_for_timeout(130)
+        item.tap()
+    def saved(name,expected,via='save'):
+        p.evaluate('window.lastSaved=null')
+        if via=='save':do(p,'save')
+        else:
+            do(p,'run')
+            p.fill('#filename',name);act(p,'go')
+        p.wait_for_function('window.lastSaved!==null')
+        req=p.evaluate('window.lastSaved')
+        assert req['name']==name,req
+        result=base64.b64decode(req['data']).decode()
+        assert result==expected,(name,result,expected)
+        print('Saved',name,len(result.encode()),'bytes',repr('\r\n' if '\r\n' in result else '\n'),flush=True)
+    def create(key,language,example,breaks):
+        do(p,'new')
+        expect(p.locator('[data-a=ext-sh]')).to_be_visible()
+        expect(p.locator('[data-a=ext-bat]')).to_be_visible()
+        act(p,'ext-'+key)
+        expect(p.locator('#filename')).to_have_value('main.'+key)
+        expect(p.locator('#desc')).to_contain_text(language)
+        if key=='bat':image(p,'scripts')
+        act(p,'create')
+        expect(p.locator('#type')).to_have_text('Batch' if key=='bat' else 'Shell')
+        expect(p.locator('#run')).to_have_text('另存')
+        expect(p.locator('#hintCode')).to_contain_text(example)
+        do(p,'keepExample')
+        assert example in text()
+        expected=text().replace('\n',breaks)
+        saved('main.'+key,expected)
+        expect(p.locator('#measure')).to_contain_text(str(len(expected.encode()))+' B')
+    try:
+        create('bat','Windows','@echo off','\r\n')
+        reset('@echo off\nset "projectName=InkRun"\necho %')
+        option('pro','projectName','变量')
+        p.keyboard.insert_text('!')
+        assert text().endswith('echo %projectName%!'),text()
+        reset('setlocal enabledelayedexpansion\nset /a itemCount=2\necho !','!')
+        option('it','itemCount','变量')
+        p.keyboard.type('.')
+        assert text().endswith('echo !itemCount!.'),text()
+        reset('@echo off\ncall :','\nexit /b\n:printName\necho Hello\nexit /b')
+        option('pri','printName','标签')
+        assert 'call :printName\n' in text(),text()
+        reset('');option('@ec','echo off')
+        assert text()=='@echo off\n',text()
+        reset('');option('setl','setlocal')
+        assert text()=='setlocal',text()
+        reset('');option('se','set "变量=值"')
+        p.keyboard.insert_text('count')
+        p.keyboard.press('Tab');p.keyboard.insert_text('8')
+        assert text()=='set "count=8"',text()
+        create('sh','Shell','#!/bin/sh','\n')
+        reset('project_name="InkRun"\necho "$','"')
+        option('pro','project_name','变量')
+        assert text().endswith('echo "$project_name"'),text()
+        reset('greet_user() { echo "ok"; }\n')
+        option('gre','greet_user','函数')
+        assert text().endswith('\ngreet_user'),text()
+        saved('test.bat',text().replace('\n','\r\n'),'as')
+        expect(p.locator('#type')).to_have_text('Batch')
+        saved('test.sh',text(),'as')
+        expect(p.locator('#type')).to_have_text('Shell')
+        for name,script,language in [('old.BAT','echo first\necho next\n','Batch'),('old.SH','echo old\r\necho file\r\n','Shell')]:
+            doc=dict(name=name,uri='content://test/'+name,hash='hash',data=base64.b64encode(script.encode()).decode('ascii'))
+            p.evaluate('doc=>window.mockFiles=[doc]',doc)
+            do(p,'open')
+            expect(p.locator('#type')).to_have_text(language)
+            saved(name,script)
+        p.set_viewport_size(dict(width=320,height=485))
+        do(p,'new');act(p,'ext-bat');p.check('#seed');act(p,'create')
+        assert '@echo off' in text()
+        p.wait_for_timeout(760);p.reload();p.wait_for_selector('#keys')
+        expect(p.locator('#type')).to_have_text('Batch')
+        assert 'call :greet' in text()
+        assert not errors,errors
+        print('PASS SH/BAT creation, editable samples, variables, labels, snippets, save as, existing file line endings and restored tabs')
+    except:
+        image(p,'scripts-error')
+        print(repr(text()),p.locator('.cm-tooltip-autocomplete li').all_text_contents()[:5])
+        raise
+    finally:
+        browser.close()
+server.shutdown()

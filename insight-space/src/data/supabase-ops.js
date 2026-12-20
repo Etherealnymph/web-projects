@@ -3,6 +3,7 @@
 import { CONFIG, rewriteSupabaseUrls } from '../config.js';
 import { fail, mapInvite, mapUser, mapContent, mapComment, serializeInvitePerms } from './sb-core.js';
 import { randomCode, hotScore, formatDay } from '../core/util.js';
+import { queryError } from './query.js';
 
 /** 数据库还没执行最新 schema.sql（缺 module_perms 列）时，退回到旧的全局权限行为 */
 function isMissingPermColumn(error) {
@@ -271,17 +272,30 @@ export function createPermissionRequestsApi(sb) {
   };
 }
 
+// Use the primary key as a cursor. PostgREST can cap a page below the requested
+// size, so only an empty response means we have reached the end.
+export async function fetchExportRows(sb, table, columns = '*', signal) {
+  const user = sb.requireUser();
+  const rows = [];
+  for (;;) {
+    signal?.throwIfAborted();
+    const cursor = rows.at(-1)?.id;
+    let request = sb.client.from(table).select(columns).order('id').limit(500);
+    if (cursor) request = request.gt('id', cursor);
+    if (signal) request = request.abortSignal(signal);
+    const { data, error } = await request;
+    signal?.throwIfAborted();
+    if (error) throw queryError(error);
+    if (sb.requireUser().id !== user.id) throw fail('common.noPermission');
+    if (!Array.isArray(data)) throw fail('msg.error');
+    if (!data.length) return rows;
+    if (!data.at(-1).id || data.at(-1).id === cursor) throw fail('msg.error');
+    rows.push(...data);
+  }
+}
+
 export function createAdminApi(sb, modulesApi) {
   const { client } = sb;
-  const fetchAll = async (table, columns = '*') => {
-    const rows = [];
-    for (let from = 0; ; from += 1000) {
-      const { data, error } = await client.from(table).select(columns).range(from, from + 999);
-      if (error) throw fail('msg.error');
-      rows.push(...(data || []));
-      if (!data || data.length < 1000) return rows;
-    }
-  };
 
   return {
     async stats() {
@@ -418,10 +432,10 @@ export function createAdminApi(sb, modulesApi) {
     async exportAll() {
       sb.requireAdmin();
       const [profiles, modules, contents, comments] = await Promise.all([
-        fetchAll('profiles', 'id,username,nickname,bio,avatar,role,status,created_at'),
-        fetchAll('modules'),
-        fetchAll('contents'),
-        fetchAll('comments'),
+        fetchExportRows(sb, 'profiles', 'id,username,nickname,bio,avatar,role,status,created_at'),
+        fetchExportRows(sb, 'modules'),
+        fetchExportRows(sb, 'contents'),
+        fetchExportRows(sb, 'comments'),
       ]);
       return {
         exportedAt: new Date().toISOString(),

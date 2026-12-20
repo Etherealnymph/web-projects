@@ -1,8 +1,8 @@
-# InkRun
+# InkRun 1.2.0
 
 作者：[Etherealnymph](https://etherealnymph.github.io/web-projects/index.html)
 
-中文界面的 Android 文档与代码编辑器。安装包位于 [dist/InkRun-1.0.0.apk](dist/InkRun-1.0.0.apk)，图标源文件位于 [art/inkrun.svg](art/inkrun.svg)。
+中文界面的 Android 文档与代码编辑器。自定义名称补全和括号配对均可离线使用。[下载 APK](https://etherealnymph.github.io/web-projects/portal/assets/downloads/InkRun-1.2.0.apk) 或打开完整包中的 `dist/InkRun-1.2.0.apk`，图标源文件位于 [art/inkrun.svg](art/inkrun.svg)。
 
 ## 开始使用
 
@@ -12,7 +12,63 @@
 - 点“保存”选择手机中的目录。已关联的文件会写回原位置。需要改名、换目录或转换格式时，在“更多操作”里选择“另存为”。
 - 有蓝点的标签仍有未写回原文件的更改。应用在本地记住打开的标签、草稿、选择范围、光标、滚动位置和标准输入。关闭标签时可选择保存或丢弃。卸载或清除应用数据之前，请先保存重要文件。
 - 选中文字，打开底部的代码工具，再点“收藏所选代码”。在其他标签的“代码片段”里点片段即可复用。撤销和重做记录只保留在当前编辑会话中。
-- 在“更多操作 → 编辑器设置”中调整日间、夜间或跟随系统主题，编辑与界面字号、窗口宽度、缩进、换行、行号与折叠、代码补全和符号栏。窗口宽度指可用屏幕内的工作区最大宽度。
+- 在“更多操作 → 编辑器设置”中调整日间、夜间或跟随系统主题，编辑与界面字号、窗口宽度、缩进、换行、行号与折叠、代码补全、括号与引号自动配对、符号栏。窗口宽度指可用屏幕内的工作区最大宽度。
+
+## 快捷字符和本地补全
+
+- 新安装默认显示底部快捷栏。升级时保留原来的显示偏好。在编写工具中点“显示符号栏”，或用操作区的键盘图标打开。横滑快捷栏可使用缩进、左右移光标和更多字符。
+- 点左侧调节按钮，或打开“编辑器设置 → 自定义快捷栏”。单个字符按填写顺序排列，例如 `{}:+-*&/\`。组合键用空格分隔，例如 `== != ++ -> &&`，每组最多 12 个字符，会排在单键前。预览最多 64 个去重后的键，点“保存”后在所有标签生效。“恢复默认”也需要保存后才生效。
+- 在 C 或 C++ 中输入 `prin` 后点 `printf("");`，光标会停在引号内。Python 提示 `print("")`，Java 提示 `System.out.println("");`。外接键盘可用上下键选择，Tab 或 Enter 确认，Esc 收起。自动提示使用本地模板和编辑器词库，不需要 API。可以在“编辑器设置”里单独关闭代码补全。
+- 输入 ret、imp、pub 等前缀可补全当前语言的关键字。输入 fo、whi、def 等可以选择代码块。模板跟随缩进设置，先填写高亮的位置，点快捷栏临时出现的“下一处 ⇥”，或用外接键盘的 Tab 跳到下一处。输入 #inc 可以直接选择标准头文件。输入 items.ap、document.que 等会提示常见方法。提示依据语言和输入的前缀生成，不会检查对象的实际类型。
+
+### 补全自己写的名字
+
+在同一个文件中试试下面的 C 代码。先写好函数和变量，再在 `main` 中输入 `area`。
+
+```c
+int areaOf(int width, int height) {
+    return width * height;
+}
+
+int main(void) {
+    int areaWidth = 8;
+    int areaHeight = 6;
+    int result = areaOf(areaWidth, areaHeight);
+    return result == 48 ? 0 : 1;
+}
+```
+
+- 候选项旁会标出变量、函数、参数或成员。点 `areaOf()` 会把光标放在括号中间，输入 `areaW` 可以接着补全 `areaWidth`。如果光标右边已经有 `(8, 6)`，只会替换名字，已有参数会保留。
+- Python 中定义 `def 计算总价(单价, 件数):` 后，输入 `计算` 也能找到函数。C/C++、Python、Java、JavaScript、TypeScript 等按当前文件的语法和所在位置匹配。语法不完整的代码和部分脚本会使用简化规则。补全不读取其他标签，也不做跨文件类型分析。
+- 用键盘或快捷栏输入 `(`、`[`、`{`、单双引号、反引号或中文引号，光标会停在两端之间。选中文字再输入可以包住选区。输入已有的右半边会跳过它，在空配对中按退格会一起删掉两端。`#include <` 可补右尖括号，比较式 `a < b` 不触发。
+- 在“更多操作 → 编辑器设置”里，分别控制“代码补全”和“自动配对括号和引号”。两项默认开启。
+
+### Shell 和 Windows 批处理
+
+点顶部“＋”，在“文件类型”中选择 **SH** 或 **BAT**。点淡色示例开始自己编写，或点“编辑示例”保留内容。可以高亮、补全、查找、保存，也能从 AI 对话中另开脚本标签。
+
+| 类型 | 默认文件与格式 | 输入示例 |
+| --- | --- | --- |
+| SH | `main.sh`，UTF-8、LF | 定义 `project_name` 后输入 `$pro`。调用 Shell 函数时只插入函数名。 |
+| BAT | `main.bat`，UTF-8、CRLF | 写下 `set "projectName=InkRun"` 后输入 `%pro` 可补成 `%projectName%`。输入 `call :pri` 可选择已有的 `:printName` 标签。 |
+
+已有脚本打开后保留原换行。另存为另一种脚本格式时使用上表的换行规则。`.bash` 和 `.cmd` 分别沿用 Shell 和 Batch 编辑方式。脚本请在相应的 Shell 或 Windows 环境中执行，Android 端只提供编辑与保存。
+
+## 新建、输入与转换
+
+窄屏时菜单从下方打开，宽屏时居中。新建文件、转换、设置和 AI 对话的操作按钮固定在弹窗底部。键盘打开后可在中间区域上下滑动。
+
+- 新建代码文件时，淡色的内容可直接运行。点示例或“自己写”留空编辑，点“编辑示例”将示例真正写进文件。状态栏按 Unicode 码点统计实际字符，大小参照保存时的换行与编码。Word 文件显示正文估计值。
+- 程序调用 input、scanf、cin、Scanner 或 readline 时，可在运行面板输入一行，按回车或发送。可以使用 EOF 结束输入。等待输入不占用运行时间。预填内容会先按行提供。
+- 在“更多操作 → 代码转换”里可将常见单文件 C 教学代码转成 Python，也可以去掉 TypeScript 类型注解生成 JavaScript。结果单独打开。涉及指针、平台调用或复杂库时需人工检查或改用 AI 服务。
+- 在「更多操作 → AI 编程」中填写 Chat Completions 兼容的 HTTPS 地址、模型和可选密钥。发送前按需勾选当前文件。返回代码可另开标签，运行前先核对代码。
+
+### 对话管理
+
+- 顶部可新建、切换、删除对话。对话、密钥和草稿只在本次打开期间保留。可同时创建 24 条。每次发送仅附上该对话最近 6 轮，内容过长时会减少轮数。AI 转换会另开对话。
+- 新建、切换或关闭对话会停止正在生成的回复。再次选择之前的对话可继续编辑原草稿。选择其他文件后需要重新勾选附件。
+- 「删除对话 → 彻底删除」会移除所选对话的本地消息、附加代码、草稿和上下文。最后一条删除后会出现空白对话。不会删除原文件或已另存为文档的代码。
+- 如需一并清空接口地址、密钥和所有对话，点连接地址，选择「清空连接与对话」。更换服务、密钥或模型前会提示清空已有内容。外部服务已收到的数据和费用由服务商管理。
 
 ## 编辑与运行
 
@@ -25,7 +81,11 @@
 | C、C++ | 本地 Clang，使用 GNU C17 或 GNU C++20 编译到 wasm32-wasi |
 | JS、MJS | 本地 JavaScript 片段，支持 console.log、print、stdin、readline() 和顶层 await |
 | HTML、HTM、XHTML | 预览当前单页的 HTML、内联 CSS 与脚本。可交给系统支持本地 HTML 的应用打开，点击网页链接可跳转外部浏览器 |
-| Java、Kotlin、Rust、SQL、CSS、JSON、Markdown、Shell 等 | 文本编辑与语法高亮。代码中的十六进制颜色值旁会显示色块 |
+| Java | 教学子集，通过语法树在隔离的工作线程运行，支持 main、方法、常见数组、集合和 Scanner 等。无完整 JDK、类型检查和外部库，数值、重载、异常等语义可能有差异 |
+| TS | 本地转为 JavaScript 执行，不做类型检查 |
+| SQL | 本地 SQLite 内存数据库，每次运行从空库开始 |
+| SH、BASH、BAT、CMD | Shell 和 Windows 批处理脚本编辑、语法高亮、变量和函数或标签补全 |
+| Kotlin、Rust、CSS、JSON、Markdown、Shell 等 | 文本编辑与语法高亮。代码中的十六进制颜色值旁会显示色块 |
 
 从手机打开 Word 文档后，首次保存默认另存副本。图片、表格布局、页眉页脚、批注、宏、修订、复杂样式等不会保留。请保留原件。加密文件和任意二进制文件无法作为文本直接编辑。
 
@@ -33,7 +93,7 @@
 
 ## 兼容性与数据
 
-最低安装版本为 Android 8.0。需要可用且较新的 Android System WebView，建议使用 113 或更新版本。应用未申请网络和全盘文件读写权限。应用内网页预览不联网，打开外部网页后由浏览器负责联网。交给外部应用的是临时只读 HTML 副本。
+最低安装版本为 Android 8.0。需要可用且较新的 Android System WebView，建议使用 113 或更新版本。应用声明网络权限以供主动使用 AI 服务，无需全盘文件读写权限。编辑、转换示例与本地执行可离线使用。应用内网页预览不联网，打开外部网页后由浏览器负责联网。交给外部应用的是临时只读 HTML 副本。
 
 同时最多保留 24 个标签，一次从选择器读取的文件合计最多 16 MiB。单个文件上限为 8 MiB，正文上限为 2,097,152 个字符。一次运行代码上限为 524,288 个字符，超时 90 秒，显示输出约 128 Ki 字符。正文特别长或格式非常复杂时建议分文件编辑。
 
@@ -46,10 +106,20 @@
 首次构建会创建应用专用签名，使用当前 Windows 用户的 DPAPI 保护，保存在本机 .signing 文件夹中。保留该文件夹和对应的 Windows 用户环境才能继续签发可覆盖安装的更新。签名材料不会打入源代码压缩包。使用 -Unsigned 可只生成未签名安装包，便于接入其他签名流程。
 
     node tests/formats.mjs
+    node tests/symbols.mjs
     python tests/worker.py
     python tests/screen.py
     python tests/interactions.py
     python tests/repeat.py
+    python tests/live.py
+    python tests/studio.py
+    python tests/popups.py
+    python tests/conversations.py
+    python tests/shortcuts.py
+    python tests/keywords.py
+    python tests/identifiers.py
+    python tests/pairs.py
+    python tests/scripts.py
 
 浏览器测试需安装本机 Chrome、Python 的 playwright 与 python-docx。测试页只在本机回环地址临时提供。图标已预生成，需要重新栅格化时另安装 Pillow 和 NumPy，再运行 python scripts/icon.py。
 

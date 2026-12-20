@@ -2,9 +2,9 @@
 
 [简体中文](README_CN.md) · [English](README_EN.md) · [GitHub Pages](https://etherealnymph.github.io/web-projects/) · [AnalogIC · 模拟集成电路](https://etherealnymph.github.io/analogic/index.html) · [分区索引 / Sections](portal/docs/sections/README.md)
 
-**实验与造物** · 在浏览器里搭电路、做实验、复习课程，也可以驾驶登月舱、体验太空空战或查找常用 AI 工具。
+**实验与造物** · 在观澜搭电路、做实验、复习课程，或用 InkRun 写代码。想换个节奏，可以到 Starbloom 漫游星海、在 Field Drift 挑战磁场航线。
 
-**Web Projects** · Build circuits, run experiments, review coursework, try a lunar landing or explore the AI directory.
+**Web Projects** · Build circuits, review coursework and write code with InkRun. Follow whales through Starbloom’s floating gardens or glide through magnetic fields in Field Drift.
 
 [![观澜首页 · Guanlan portal in light mode](portal/docs/guanlan-day.jpg)](https://etherealnymph.github.io/web-projects/)
 
@@ -34,14 +34,25 @@ Each project keeps its entry page, assets, source and tests together. The shared
 
 [打开下载中心 / Download Center](https://etherealnymph.github.io/web-projects/portal/downloads.html) · [本地页面 / Local page](portal/downloads.html) · [软件清单 / Packages](tools/README.md) · [SHA-256](tools/SHA256SUMS)
 
-17 款软件中，5 款为 Android 版，9 款为 Windows 版，3 款同时支持两个平台。另有 4 份数学竞赛练习卷。
+20 款软件中，6 款为 Android 版，10 款为 Windows 版，4 款同时支持两个平台。另有 4 份数学竞赛练习卷。
 
-Choose from 5 Android apps, 9 Windows programs, 3 cross-platform packages and 4 math practice papers.
+Choose from 6 Android apps, 10 Windows programs, 4 cross-platform packages and 4 math practice papers.
+
+### InkRun 1.2.0 · Android
+
+[安装包 / APK](portal/assets/downloads/InkRun-1.2.0.apk) · [完整包与源码 / ZIP](tools/InkRun-1.2.0.zip) · [使用说明 / Guide](InkRun/README.md) · [补全预览 / Preview](SuiteKit/previews/symbols.png) · [新建脚本 / Script types](SuiteKit/previews/scripts.png)
+
+定义 `areaWidth` 和 `areaOf` 后输入 `area`，即可选择变量或函数。选中函数会补上括号，光标停在中间。括号和引号也支持自动配对。点“＋”可新建 **SH** 与 **BAT** 脚本，分别使用 LF 和 CRLF 换行。
+
+Type a prefix to complete variable names, parameters or functions in the current file. Brackets and quotes pair automatically. Create and save Shell and Windows batch scripts on Android, then run them in their target environment.
 
 ## 重点项目 · Featured projects
 
 | 项目 · Project | 说明 · Guides | 预览 · Preview |
 | --- | --- | --- |
+| [InkRun 1.2.0](InkRun/README.md) | 离线代码补全与脚本编辑 / Offline code completion and script editing | [下载 / Download](portal/downloads.html#inkrun) |
+| [Starbloom](starbloom/README.md) | 无界星空花园 / A 3D garden in space | [漫游 / Explore](starbloom/index.html) |
+| [Field Drift](field-drift/README.md) | 七条磁场航线与无尽飞行 / Seven routes and endless flight | [起飞 / Fly](field-drift/index.html) |
 | [近月点 · Perilune](lunar-descent/README.md) | 月球着陆与故障回溯 / Lunar landing and rewind | [试飞 / Fly](lunar-descent/index.html) |
 | [Riftwing](riftwing/README.md) | 太空空战 / Space combat | [出击 / Play](riftwing/index.html) |
 | [AI 工具大全 · AI Directory](ai-tools/README.md) | 点击 Logo 直达 13 款 AI / 13 services by logo | [打开 / Visit](ai-tools/index.html) |
@@ -53,13 +64,15 @@ Choose from 5 Android apps, 9 Windows programs, 3 cross-platform packages and 4 
 
 ## 最近收录 · Recent additions
 
-首页「项目目录」的 **最近收录** 汇集 22 个入口。页脚从北京时间 **2026-11-20 00:00** 起按秒显示本站运行时长。
+首页「项目目录」的 **最近收录** 汇集 26 个入口。页脚从北京时间 **2026-11-20 00:00** 起按秒显示本站运行时长。
 
-The **最近收录** filter lists 22 recent additions. The footer shows elapsed time since **2026-11-20 00:00 UTC+8** and updates every second.
+The **最近收录** filter lists 26 recent additions. The footer shows elapsed time since **2026-11-20 00:00 UTC+8** and updates every second.
 
+- [InkRun 1.2.0](portal/downloads.html#inkrun) · [Starbloom](starbloom/index.html) · [Field Drift](field-drift/index.html)
 - [AI 工具大全 / AI Directory](ai-tools/README.md) · [近月点 / Perilune](lunar-descent/README.md) · [Riftwing](riftwing/README.md)
-- [Cellarium · 生命游戏](cellarium/README.md) · [OrbitPix · 照片建模](OrbitPix/README.md)
-- [下载中心 / Downloads](portal/downloads.html) · [InkRun](InkRun/README.md) · [StreamHarbor](streamharbor/README.md)
+- [Rune Relay](PocketArcade/web/extra/runes.html) · [Hexbloom](PocketArcade/web/extra/hex.html)
+- [Cellarium · 生命游戏](cellarium/README.md) · [OrbitPix · 图像处理](OrbitPix/README.md)
+- [下载中心 / Downloads](portal/downloads.html) · [StreamHarbor](streamharbor/README.md)
 - [票匣 · Invoice Studio](https://etherealnymph.github.io/web-projects/invoice-studio/) · [发票整理、凑票与寻宝 / Guide](invoice-studio/README.md)
 - [AnalogIC · 观澜模拟集成电路](https://etherealnymph.github.io/analogic/index.html)
 - [GTA Shenzhen · 深圳自由探索](https://gtashenzhen.com/?utmsource=threejs.cc&utm_medium=referral&utm_campaign=case_directory) · [漫游计划 · 上海陆家嘴](https://shanghai.kunkun1023.xyz/?utm_source=threejs.cc&utm_medium=referral&utm_campaign=case_directory) · [魔都 City · Modu City](https://modu.city/) · [tibo.dog · 小狗生存战](https://tibo.dog/)
@@ -71,9 +84,9 @@ The **最近收录** filter lists 22 recent additions. The footer shows elapsed 
 
 ## 主题分区 · Sections
 
-11 个分区，120 张卡片，按主链接去重后共 105 个项目。
+11 个分区，127 张卡片，按主链接去重后共 108 个项目。
 
-11 sections with 120 cards and 105 distinct projects. Some projects appear in more than one section.
+11 sections with 127 cards and 108 distinct projects. Some projects appear in more than one section.
 
 | 分区 · Section | 卡片数 · Cards | 说明 · Guides | 网页与源码 · Page and source |
 | --- | --- | --- | --- |
@@ -82,8 +95,8 @@ The **最近收录** filter lists 22 recent additions. The footer shows elapsed 
 | [学习题库 · Study & Competitions](portal/docs/sections/learning-quiz/README.md) | 5 | [中文](portal/docs/sections/learning-quiz/README_CN.md) · [EN](portal/docs/sections/learning-quiz/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/portal/learning-quiz.html) · [`portal/learning-quiz.html`](portal/learning-quiz.html) |
 | [每日签到 · Daily Check-ins](portal/docs/sections/checkin/README.md) | 5 | [中文](portal/docs/sections/checkin/README_CN.md) · [EN](portal/docs/sections/checkin/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/portal/checkin.html) · [`portal/checkin.html`](portal/checkin.html) |
 | [论坛社区 · Engineering Community](portal/docs/sections/forum/README.md) | 6 | [中文](portal/docs/sections/forum/README_CN.md) · [EN](portal/docs/sections/forum/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/portal/forum.html) · [`portal/forum.html`](portal/forum.html) |
-| [本地项目 · Local Projects](portal/docs/sections/projects/README.md) | 43 | [中文](portal/docs/sections/projects/README_CN.md) · [EN](portal/docs/sections/projects/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/portal/projects.html) · [`portal/projects.html`](portal/projects.html) |
-| [游戏分区 · Games](portal/docs/sections/games/README.md) | 20 | [中文](portal/docs/sections/games/README_CN.md) · [EN](portal/docs/sections/games/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/portal/games.html) · [`portal/games.html`](portal/games.html) |
+| [本地项目 · Local Projects](portal/docs/sections/projects/README.md) | 46 | [中文](portal/docs/sections/projects/README_CN.md) · [EN](portal/docs/sections/projects/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/portal/projects.html) · [`portal/projects.html`](portal/projects.html) |
+| [游戏分区 · Games](portal/docs/sections/games/README.md) | 24 | [中文](portal/docs/sections/games/README_CN.md) · [EN](portal/docs/sections/games/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/portal/games.html) · [`portal/games.html`](portal/games.html) |
 | [书籍分区 · Books](portal/docs/sections/books/README.md) | 3 | [中文](portal/docs/sections/books/README_CN.md) · [EN](portal/docs/sections/books/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/portal/books.html) · [`portal/books.html`](portal/books.html) |
 | [AI 分区 · AI Tools & Services](portal/docs/sections/ai/README.md) | 17 | [中文](portal/docs/sections/ai/README_CN.md) · [EN](portal/docs/sections/ai/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/portal/ai.html) · [`portal/ai.html`](portal/ai.html) |
 | [电子设计 · Electronic Design](portal/docs/sections/eda/README.md) | 11 | [中文](portal/docs/sections/eda/README_CN.md) · [EN](portal/docs/sections/eda/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/portal/eda.html) · [`portal/eda.html`](portal/eda.html) |

@@ -68,7 +68,9 @@ def check_portal(page):
     assert set(checksums) == archives
     listed = []
     android_apps = directory.locator("#android .packages li, #cross .packages li")
-    assert android_apps.count() == 8
+    assert android_apps.count() == 10
+    assert directory.locator("#inkrun a[download][href$='.apk']").get_attribute("href").endswith("InkRun-1.2.0.apk")
+    assert directory.locator("#inkrun a[download][href$='.zip']").get_attribute("href").endswith("InkRun-1.2.0.zip")
     for app in android_apps.all():
         apk = app.locator('a[download][href$=".apk"]').get_attribute("href")
         bundle = app.locator('a[download][href$=".zip"]').get_attribute("href")
@@ -136,6 +138,18 @@ def check_portal(page):
         key = promo.get_attribute("data-key")
         assert key in primary and promo.locator("a.entry").get_attribute("href") == key, key
         check_local_link(promo.locator("img").get_attribute("src"))
+    for width in (320, 360, 390, 680, 681, 710, 984, 1080, 1200, 1440):
+        page.set_viewport_size({"width": width, "height": 812})
+        assert page.evaluate("""() => {
+            const rect = node => node.getBoundingClientRect();
+            if (document.body.scrollWidth > innerWidth) return false;
+            return [...document.querySelectorAll(".promos .promo")].every(card => {
+                const box = rect(card), title = rect(card.querySelector("h3"));
+                const detail = rect(card.querySelector("p")), pin = rect(card.querySelector(".pin-btn"));
+                return card.querySelector("img").naturalWidth && box.left >= 0 && box.right <= innerWidth + 1 &&
+                    detail.bottom <= box.bottom && title.top > pin.bottom;
+            });
+        }"""), width
     offline = page.context.browser.new_page(java_script_enabled=False)
     for name in ["index", "portal/search", "portal/local-services", *("portal/" + g["id"] for g in groups)]:
         offline.goto((ROOT / (name + ".html")).as_uri())
@@ -148,6 +162,8 @@ def check_portal(page):
         check_local_link(new)
     latest = page.locator("#recentAdditions a").evaluate_all(
         "links => links.map(link => link.getAttribute('href'))")
+    assert latest[:3] == page.locator(".promos .promo").evaluate_all("rows => rows.map(n => n.dataset.key)")
+    assert len(latest) == len(set(latest)) == 26
     page.locator('#filters [data-group="latest"]').click()
     visible = []
     next_page = page.locator('#paging [aria-label="下一页"]')
@@ -162,6 +178,9 @@ def check_portal(page):
             break
         next_page.click()
     assert visible == latest
+    for word in ("变量名", "函数名", "自动配对", ".bat", "Shell"):
+        page.fill("#filter", word)
+        assert page.locator('#entries [data-key="portal/downloads.html#inkrun"]').count() == 1, word
     page.fill("#filter", "AnalogIC")
     assert page.locator("#entries a.entry").get_attribute("href") == ANALOGIC
     pages = ["index.html", "courses/index.html", "portal/search.html", "portal/local-services.html", "portal/downloads.html"]

@@ -11,10 +11,13 @@
 <link rel="apple-touch-icon" sizes="180x180" href="../portal/assets/guanlan-d153b250-180.png">
 <link rel="manifest" href="../site.webmanifest">
 <script>
-  try {
-    document.documentElement.dataset.theme = localStorage.getItem("portal:theme") ||
-      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-  } catch {}
+  {
+    const root = document.documentElement, appMode = /\bGuanlanMode\/(light|dark)\b/.exec(navigator.userAgent);
+    if (appMode) root.dataset.guanlan = appMode[1];
+    let saved;
+    try { saved = localStorage.getItem("portal:theme"); } catch {}
+    root.dataset.theme = root.dataset.guanlan || saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  }
 </script>
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/home.css">

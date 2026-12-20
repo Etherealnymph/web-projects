@@ -1,7 +1,7 @@
 /* ============ Shared portal behavior: nav, theme, palette, message, search ============ */
 (function(){
   const FORM_ID = "7fd10ed1b226ce28de8b72ec224c1932";
-  const {all, entryURL, norm} = window.PortalUI;
+  const {all, entryURL, projectMark = () => null, norm} = window.PortalUI;
   const allCards = Array.from(all.values(), ({card, section, terms}) => ({
     ...card, section:section.id, sectionTitle:section.title, paletteText:terms
   }));
@@ -11,7 +11,7 @@
     let saved;
     try { saved = localStorage.getItem("portal:theme"); } catch {}
     const sysDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const theme = saved || (sysDark ? "dark" : "light");
+    const theme = document.documentElement.dataset.guanlan || saved || (sysDark ? "dark" : "light");
     document.documentElement.setAttribute("data-theme", theme);
   })();
   const themeToggle = document.getElementById("themeToggle");
@@ -20,7 +20,7 @@
       const cur = document.documentElement.getAttribute("data-theme");
       const next = cur === "dark" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", next);
-      try { localStorage.setItem("portal:theme", next); } catch {}
+      if (!document.documentElement.dataset.guanlan) try { localStorage.setItem("portal:theme", next); } catch {}
     });
   }
 
@@ -144,7 +144,7 @@
     }
     paletteList.innerHTML = paletteItems.map((c, i) => `
       <div class="palette-item${i === 0 ? " active" : ""}" data-idx="${i}">
-        <div class="pi-icon">${escapeHtml(c.icon || "•")}</div>
+        ${projectMark(c, 28)?.outerHTML || `<div class="pi-icon">${escapeHtml(c.icon || "•")}</div>`}
         <div class="pi-text">
           <div class="pi-title">${escapeHtml(c.title)}</div>
           <div class="pi-meta">${escapeHtml(c.sectionTitle)} · ${escapeHtml(c.tag)}</div>
@@ -310,7 +310,8 @@
       const entry = card?.entries?.[0];
       if (!entry) return "";
       const target = entry.target === "_blank" ? ' target="_blank" rel="noopener noreferrer"' : "";
-      return `<a class="chip" href="${escapeHtml(entryURL(entry))}"${target}><span class="chip-icon">${escapeHtml(card.icon || "•")}</span>${escapeHtml(card.title)}</a>`;
+      const mark = projectMark(card, 16)?.outerHTML || `<span class="chip-icon">${escapeHtml(card.icon || "•")}</span>`;
+      return `<a class="chip" href="${escapeHtml(entryURL(entry))}"${target}>${mark}${escapeHtml(card.title)}</a>`;
     }).join("");
     el.innerHTML = links || `<span class="shelf-empty">${emptyMessage}</span>`;
   }

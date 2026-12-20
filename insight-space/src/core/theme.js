@@ -16,7 +16,7 @@ export const theme = {
     this.current = mode;
     this.resolved = next;
     document.documentElement.dataset.theme = next;
-    try { localStorage.setItem(THEME_KEY, mode); } catch { /* ignore */ }
+    if (!document.documentElement.dataset.guanlan) try { localStorage.setItem(THEME_KEY, mode); } catch { /* ignore */ }
     document.dispatchEvent(new CustomEvent('theme:change', { detail: { mode, resolved: next } }));
   },
   toggle() {
@@ -25,9 +25,9 @@ export const theme = {
     return resolved;
   },
   init() {
-    let saved = 'light';
-    try { saved = localStorage.getItem(THEME_KEY) || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch { /* ignore */ }
-    this.apply(saved);
+    let saved = 'auto';
+    try { saved = localStorage.getItem(THEME_KEY) || 'auto'; } catch { /* ignore */ }
+    this.apply(document.documentElement.dataset.guanlan || saved);
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
       if (this.current === 'auto') this.apply('auto');
     });

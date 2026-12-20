@@ -6,16 +6,19 @@
 
 [GitHub Pages](https://etherealnymph.github.io/web-projects/portal/projects.html) · [分区源码](../../../projects.html) · [本地打开](http://127.0.0.1:8123/portal/projects.html)
 
-## 项目清单 (43)
+## 项目清单 (46)
 
 部分项目含多个入口，每张卡片计数一次。知集、博客和行情服务需要单独启动，详见[本地启动指南](../../../local-services.html)。
 
 | 项目 | 用途 | 仓库文件 |
 | --- | --- | --- |
+| Starbloom | 在无边星海中飞行，穿过漂浮花群，追随鲸和候鸟。 | [打开](../../../../starbloom/index.html) · [说明](../../../../starbloom/README.md) |
+| Rune Relay | 切换符文规则，破解八道机关。 | [打开](../../../../PocketArcade/web/extra/runes.html) · [说明](../../../../PocketArcade/README.md) |
+| Hexbloom | 在六角花园布置种子，争夺花心。 | [打开](../../../../PocketArcade/web/extra/hex.html) · [说明](../../../../PocketArcade/README.md) |
 | Cellarium · 生命游戏 | 并排比较两种细胞演化规则，沿种群曲线回到任意一代。 | [打开](../../../../cellarium/index.html) · [说明](../../../../cellarium/README.md) |
-| OrbitPix · 照片建模 | 导入不同角度的照片，生成可旋转、缩放的 3D 视图。 | [打开](../../../../OrbitPix/app/index.html) · [说明](../../../../OrbitPix/README.md) |
-| 下载中心 | 下载 17 款软件和 4 份数学竞赛练习卷，按平台选择安装包或源码。 | [打开](../../../../portal/downloads.html) · [说明](../../../../tools/README.md) |
-| InkRun · 文档与代码编辑器 | 在 Android 上编辑文档和代码，运行本地 Python 示例。 | [打开](../../../../portal/downloads.html#inkrun) · [说明](../../../../InkRun/README.md) |
+| OrbitPix · 图像处理 | 估算照片背面或导入多个视角，支持压缩、抠图、修补和清晰放大。 | [打开](../../../../OrbitPix/app/index.html) · [说明](../../../../OrbitPix/README.md) |
+| 下载中心 | 下载 20 款软件和 4 份数学竞赛练习卷，按平台选择安装包或源码。 | [打开](../../../../portal/downloads.html) · [说明](../../../../tools/README.md) |
+| InkRun · 文档与代码编辑器 | 离线补全变量、函数和参数，自动配对括号及引号。支持 SH 和 BAT 编辑、交互运行、转换和 AI 编程。 | [打开](../../../../portal/downloads.html#inkrun) · [说明](../../../../InkRun/README.md) |
 | StreamHarbor | 在 Windows 或 Android 上解析视频链接，下载到本机。 | [打开](../../../../portal/downloads.html#streamharbor) · [说明](../../../../streamharbor/README.md) |
 | 票匣 · 发票工作台 | 规范 PDF 发票名称、按限额凑票，用已报销金额查找可能遗漏的发票。 | [源码](../../../../invoice-studio/index.html) · [说明](../../../../invoice-studio/README.md) |
 | 数字滤波实验室 | 使用模拟信号或麦克风，实时对比 IIR、FIR 滤波前后的波形、频谱和幅频响应。 | [源码](../../../../digital-filter-lab/index.html) · [说明](../../../../digital-filter-lab/README.md) |
@@ -41,7 +44,7 @@
 | TSMC RF 器件计算器 | 基于 0.18µm 工艺参数的 RF 器件和 BSIM3v3 计算工具。 | [源码](../../../../spice-rf-calculator/spice-rf-calculator.html) · [说明](../../../../spice-rf-calculator/README_CN.md) |
 | ESP32C3 控制面板 | 面向 ESP32C3 的交互式控制和硬件实验页面。 | [源码](../../../../esp32c3-panel/index.html) · [说明](../../../../esp32c3-panel/README.md) |
 | AI 工具大全 | 点击品牌图标直达 9 款国内、4 款国际 AI，含 MiniMax 国内版和 GLM。 | [打开](../../../../ai-tools/index.html) · [说明](../../../../ai-tools/README.md) |
-| 场海 · Field Drift | 在 3D 游戏、物理实验与可编辑场景中观察电磁场。 | [源码](../../../../field-drift/index.html) · [说明](../../../../field-drift/README_CN.md) |
+| Field Drift | 穿越七条磁场航线或挑战无尽飞行，也可进入原版实验室。 | [源码](../../../../field-drift/index.html) · [说明](../../../../field-drift/README_CN.md) |
 | 怒海争锋 | 即时海域策略游戏，支持鼠标与触屏操作。 | [源码](../../../../seawar/index.html) · [说明](../../../../seawar/README.md) |
 | 铁血战线 | 战争模拟和策略对抗游戏，体验部队部署与战局推进。 | [源码](../../../../war-simulator/index.html) · [说明](../../../../war-simulator/README.md) |
 | 幸运老虎机 | 轻量化老虎机小游戏，适合短时间休闲娱乐。 | [源码](../../../../lucky-slots/index.html) · [说明](../../../../lucky-slots/README.md) |

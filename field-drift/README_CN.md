@@ -4,6 +4,13 @@
 
 # 场海
 
+**[开始飞行](index.html)** · 七条航线、无尽飞行和辅助飞行。按住或按空格上升，松开下滑。Shift 换极，E 开脉冲，Esc 暂停。[原版实验室](lab.html) 继续保留。
+
+![新版飞行画面](docs/flight.png)
+
+## 物理实验室
+
+
 **电磁场沙盒：在 q(E+v×B) 场中漂流，做九个物理直觉实验，并搭建自己的场源。**
 
 [![English](https://img.shields.io/badge/English-README__EN-2f6feb?style=flat-square)](README_EN.md) [![中文](https://img.shields.io/badge/%E4%B8%AD%E6%96%87-README__CN-d1492f?style=flat-square)](README_CN.md) [![README](https://img.shields.io/badge/README-index-6e7781?style=flat-square)](README.md)

@@ -1,4 +1,5 @@
 """Tk controls shared by the main window and its modal dialogs."""
+import _tkinter
 import json
 import sys
 import webbrowser
@@ -83,11 +84,11 @@ def scroll_body(win):
     y = ttk.Scrollbar(outer, orient="vertical", command=canvas.yview)
     canvas.configure(xscrollcommand=x.set, yscrollcommand=y.set)
 
-    pending = False
+    pending = None
 
     def layout():
         nonlocal pending
-        pending = False
+        pending = None
         w, h = canvas.winfo_width(), canvas.winfo_height()
         if w <= 1 or h <= 1:
             return
@@ -112,10 +113,14 @@ def scroll_body(win):
     def schedule(_event=None):
         # Defer scrollbar changes until Tk has mapped the canvas and finished its grid pass.
         nonlocal pending
-        if not pending:
-            pending = True
-            canvas.after_idle(layout)
+        if pending is None:
+            pending = canvas.after_idle(layout)
 
+    def cancel_layout(_event):
+        if pending is not None:
+            canvas.after_cancel(pending)
+
+    canvas.bind("<Destroy>", cancel_layout, add="+")
     win.bind("<MouseWheel>", wheel, add="+")
     canvas.bind("<Configure>", schedule)
     body.bind("<Configure>", schedule)
@@ -155,10 +160,11 @@ def paint(widget, dark, surface, field, text, border, selected):
 
 def settings(owner):
     win = tk.Toplevel(owner.window)
+    win.withdraw()
+    win.attributes("-alpha", 0)
     win.transient(owner.window)
     win.resizable(False, False)
-    controls = ttk.Frame(win, padding=20)
-    controls.pack(fill="both", expand=True)
+    controls = scroll_body(win)
     captions = []
 
     def caption(key):
@@ -171,10 +177,16 @@ def settings(owner):
         for var in captions:
             var.refresh()
         win.update_idletasks()
-        if win.winfo_reqwidth() > win.winfo_screenwidth()-40:
+        left, _, right, _ = _work_area(owner.window)
+        for columns in (5, 3, 2, 1):
             for row in groups:
                 for i, button in enumerate(row.winfo_children()):
-                    button.grid_configure(row=i//2, column=i%2)
+                    button.grid_configure(row=i//columns, column=i%columns)
+            win.update_idletasks()
+            if controls.winfo_reqwidth() <= right-left-72:
+                break
+        # Keep the complete row visible at the current language and font size.
+        show_popup(win, owner.window, controls.winfo_reqwidth()+20, controls.winfo_reqheight()+8)
 
     def select(key, value):
         owner.change_preference(key, value)
@@ -200,9 +212,6 @@ def settings(owner):
     ttk.Button(controls, textvariable=caption("done"), command=win.destroy).grid(row=5, columnspan=2, sticky="e", pady=(8, 0))
     win.bind("<Escape>", lambda _: win.destroy())
     refresh()
-    x = owner.window.winfo_rootx() + (owner.window.winfo_width()-win.winfo_reqwidth())//2
-    y = owner.window.winfo_rooty() + (owner.window.winfo_height()-win.winfo_reqheight())//2
-    win.geometry(f"+{max(0,x)}+{max(0,y)}")
     win.grab_set()
     win.wait_window()
 
@@ -230,20 +239,84 @@ def _work_area(parent):
     return 0, 0, parent.winfo_screenwidth(), parent.winfo_screenheight()
 
 
-def _position(win, parent, width, height, area):
+def _popup_bounds(area, anchor, desired, frame=(0, 0), margin=12):
+    """Clamp the outer frame, including on monitors left of or above the primary."""
     left, top, right, bottom = area
+    extra_w, extra_h = frame
+    width = max(1, min(desired[0], right - left - extra_w - 2 * margin))
+    height = max(1, min(desired[1], bottom - top - extra_h - 2 * margin))
+    ow, oh = width + extra_w, height + extra_h
+    x = max(left + margin, min(anchor[0] - ow // 2, right - margin - ow))
+    y = max(top + margin, min(anchor[1] - oh // 2, bottom - margin - oh))
+    return width, height, int(x), int(y)
+
+
+def _native_info(win):
+    if sys.platform == "win32" and win.winfo_viewable():
+        import ctypes
+        from ctypes import wintypes
+        user = ctypes.windll.user32
+        ancestor = user.GetAncestor
+        ancestor.argtypes, ancestor.restype = [wintypes.HWND, wintypes.UINT], wintypes.HWND
+        hwnd = ancestor(win.winfo_id(), 2)
+        rect = wintypes.RECT()
+        if hwnd and user.GetWindowRect(wintypes.HWND(hwnd), ctypes.byref(rect)):
+            return hwnd, (max(0, rect.right-rect.left-win.winfo_width()),
+                          max(0, rect.bottom-rect.top-win.winfo_height()))
+    return None, (16, 42)
+
+
+def _position(win, parent, width, height, area):
     if parent.winfo_viewable():
-        cx = parent.winfo_rootx() + parent.winfo_width() // 2
-        cy = parent.winfo_rooty() + parent.winfo_height() // 2
+        anchor = (parent.winfo_rootx() + parent.winfo_width() // 2,
+                  parent.winfo_rooty() + parent.winfo_height() // 2)
     else:
-        cx, cy = (left + right) // 2, (top + bottom) // 2
-    # Tk geometry takes client dimensions but positions the outer window.
-    border = max(0, win.winfo_rootx() - win.winfo_x())
-    caption = max(0, win.winfo_rooty() - win.winfo_y())
-    outer_width, outer_height = width + 2 * border, height + caption + border
-    x = max(left + 8, min(cx - outer_width // 2, right - outer_width - 8))
-    y = max(top + 8, min(cy - outer_height // 2, bottom - outer_height - 8))
+        anchor = ((area[0]+area[2])//2, (area[1]+area[3])//2)
+    handle, frame = _native_info(win)
+    width, height, x, y = _popup_bounds(area, anchor, (width, height), frame)
+    if handle:
+        # Windows uses virtual screen coordinates. Tk's "-" geometry syntax
+        # otherwise denotes distance from the right or bottom screen edge.
+        import ctypes
+        win.geometry(f"{width}x{height}")
+        win.update_idletasks()
+        flags = 0x0001 | 0x0004 | 0x0010 | 0x0200  # preserve size, z-order and focus
+        if ctypes.windll.user32.SetWindowPos(ctypes.c_void_p(handle), None, x, y, 0, 0, flags):
+            win.update_idletasks()
+            return
     win.geometry(f"{width}x{height}+{x}+{y}")
+
+
+def _finish_layout(win):
+    """Finish pending window size notifications before revealing the modal."""
+    win.update_idletasks()
+    packed = win.pack_slaves()
+    if sys.platform != "win32" or len(packed) != 1:
+        return
+    # All our modals pack a single fill=both, expand=True frame. On Windows
+    # the outer frame can change before Tk receives the new client size.
+    # Drain only window events, without running unrelated application timers.
+    body = packed[0]
+    while (body.winfo_width(), body.winfo_height()) != (win.winfo_width(), win.winfo_height()):
+        if not win.tk.dooneevent(_tkinter.WINDOW_EVENTS | _tkinter.DONT_WAIT):
+            break
+        win.update_idletasks()
+
+
+def show_popup(win, parent, width, height, minimum=(1, 1)):
+    """Map once without flashing, then use the actual frame size before reveal."""
+    area = _work_area(parent)
+    if not win.winfo_viewable():
+        win.attributes("-alpha", 0)
+        _position(win, parent, width, height, area)
+        win.deiconify()
+        win.update_idletasks()
+        if not win.winfo_viewable():
+            win.wait_visibility()
+    _position(win, parent, width, height, area)
+    _finish_layout(win)
+    win.minsize(min(minimum[0], win.winfo_width()), min(minimum[1], win.winfo_height()))
+    win.attributes("-alpha", 1)
 
 
 def _dialog(title, message, *, parent, question=False, default="no"):
@@ -283,22 +356,28 @@ def _dialog(title, message, *, parent, question=False, default="no"):
     line = face.metrics("linespace")
     width_limit = min(area[2] - area[0] - 48, max(460, min(600, line * 28)))
     longest = max((face.measure(row) for row in str(message).splitlines()), default=0)
+    win.update_idletasks()
     width = min(width_limit, max(320, longest + 54, bar.winfo_reqwidth() + 32))
     # A withdrawn Text has no usable wrapping width. Lay it out invisibly first.
-    win.geometry(f"{width}x{line * 3 + 110}")
+    _position(win, parent, width, line * 3 + 110, area)
     win.deiconify()
     win.update_idletasks()
     if not text.winfo_viewable():
         text.wait_visibility()
-    win.update_idletasks()
+    _finish_layout(win)
     chrome = win.winfo_height() - text.winfo_height() + 16
-    limit = max(2, (int((area[3] - area[1]) * .6) - chrome) // line)
-    lines = (text.count("1.0", "end", "displaylines") or (1,))[0]
-    if lines > limit:
+    # Include fallback fonts and recompute wrapped heights before showing the
+    # dialog. Tk can otherwise report stale line counts during the first map.
+    available = max(2 * line, int((area[3] - area[1]) * .6) - chrome)
+    pixels = text.count("1.0", "end", "update", "ypixels")
+    if isinstance(pixels, tuple):
+        pixels = pixels[0]
+    measured = max(int(pixels or 0), (str(message).count("\n") + 1) * line, 2 * line)
+    if measured > available:
         scroll.pack(side="right", fill="y", before=text)
-    height = chrome + min(limit, max(2, lines)) * line
+    height = chrome + min(available, measured)
     _position(win, parent, width, height, area)
-    win.update_idletasks()
+    _finish_layout(win)
     win.attributes("-alpha", 1)
     win.bind("<Escape>", lambda _: win.destroy())
     win.protocol("WM_DELETE_WINDOW", win.destroy)

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f7fc">
+<title>PocketArcade</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<script src="boot.js"></script>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="games/classics.css">
+<link rel="stylesheet" href="games/table.css">
+<link rel="stylesheet" href="games/arcade.css">
+<link rel="stylesheet" href="games/puzzles.css">
+<link rel="stylesheet" href="games/strategy.css">
+<link rel="stylesheet" href="games/action.css">
+<link rel="stylesheet" href="games/more.css">
+<link rel="stylesheet" href="games/phase.css">
+<link rel="stylesheet" href="online.css">
+</head>
+<body>
+<div id="page">
+<header id="top">
+  <div class="wrap bar">
+    <button class="brand" data-action="home" title="回到大厅"><img src="logo.png" alt="">PocketArcade</button>
+    <nav id="tabs">
+      <button data-tab="home"><i data-icon="game"></i>游戏大厅</button>
+      <button data-tab="online"><i data-icon="monitor"></i>在线游戏</button>
+      <button data-tab="favorites"><i data-icon="heart"></i>我的收藏</button>
+      <button data-tab="history"><i data-icon="clock"></i>最近玩过</button>
+    </nav>
+    <div class="util">
+      <label id="finder"><i data-icon="search"></i><input id="search" placeholder="搜索游戏" type="search" autocomplete="off" aria-label="搜索游戏" maxlength="32"><kbd>/</kbd></label>
+      <button class="ib compact-search" data-action="search" title="搜索游戏"><i data-icon="search"></i></button>
+      <button class="ib" data-action="audio" title="音效"></button>
+      <button class="ib" data-action="settings" title="设置"><i data-icon="settings"></i></button>
+    </div>
+  </div>
+</header>
+<main id="lobby" class="wrap">
+  <section id="online" hidden></section>
+  <section id="banner" aria-label="精选游戏">
+    <img id="scene" src="covers/hero-gomoku.svg" alt="">
+    <div class="copy">
+      <div class="tag"><i data-icon="star"></i>精选推荐</div>
+      <h1 id="feature-title">五子棋</h1>
+      <p id="tagline"></p>
+      <button class="launch" id="play"><i data-icon="play"></i>开始游戏</button>
+    </div>
+    <div id="indicators"></div>
+    <div class="arrows">
+      <button class="ib" data-action="prev" title="上一个精选"><i data-icon="left"></i></button>
+      <button class="ib" data-action="next" title="下一个精选"><i data-icon="right"></i></button>
+    </div>
+  </section>
+  <div id="shelf">
+    <div id="filters">
+      <button data-group="0"><i data-icon="grid"></i>全部<span id="total">101</span></button>
+      <button data-group="1"><i data-icon="puzzle"></i>益智</button>
+      <button data-group="2"><i data-icon="cards"></i>棋牌</button>
+      <button data-group="3"><i data-icon="stick"></i>街机</button>
+    </div>
+    <div class="extras"><button class="shuffle tune" data-action="filters" title="筛选游戏" aria-label="筛选游戏"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"><path d="M3 6h3m4 0h11M3 18h12m4 0h2M3 12h8m4 0h6"/><circle cx="8" cy="6" r="2"/><circle cx="13" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></button><button id="daily" class="shuffle" data-action="daily" title="每日挑战"><i data-icon="cup"></i><span>每日挑战</span></button>
+    <button class="shuffle" data-action="random" title="随机来一局"><i data-icon="dice"></i><span>随机来一局</span></button></div>
+  </div>
+  <div id="results" aria-live="polite" hidden></div>
+  <div id="catalog"></div><button class="ib go-top" data-action="toTop" title="回到顶部" hidden><i data-icon="back"></i></button>
+  <div id="empty" hidden><i data-icon="game"></i><h2></h2><p></p><button class="gbtn primary" data-action="home">浏览全部游戏</button></div>
+</main>
+<main id="room" hidden>
+  <div id="room-head">
+    <button class="ib" data-action="back" title="返回游戏列表"><i data-icon="back"></i></button>
+    <img id="room-art" alt=""><h2 id="game-title"></h2>
+    <button class="ib" data-action="audio" title="音效"></button>
+    <button class="ib" data-action="favorite" title="收藏"></button>
+    <button class="ib" data-action="help" title="玩法说明"><i data-icon="help"></i></button>
+    <button class="ib" data-action="restart" title="重新开始"><i data-icon="restart"></i></button>
+    <button class="ib" data-action="pause" title="暂停"><i data-icon="pause"></i></button>
+  </div>
+  <div id="stage">
+    <div id="stats">
+      <span><i data-icon="star"></i>得分<b id="score">0</b></span>
+      <span><i data-icon="cup"></i>最佳<b id="best">0</b></span>
+      <span><i data-icon="clock"></i><b id="time">00:00</b></span>
+    </div>
+    <div id="hint" role="status"></div>
+    <div id="board"></div>
+  </div>
+</main>
+</div>
+<div id="extra" hidden><button type="button">‹ 返回游戏库</button><iframe title="本机游戏" allow="fullscreen"></iframe></div>
+<div id="overlay" hidden>
+  <section id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1"></section>
+</div>
+<div id="toast" role="status" hidden></div>
+<script src="icons.js"></script>
+<script src="session.js"></script>
+<script src="games/classics.js"></script>
+<script src="games/table.js"></script>
+<script src="games/arcade.js"></script>
+<script src="games/puzzles.js"></script>
+<script src="games/strategy.js"></script>
+<script src="games/action.js"></script>
+<script src="games/more.js"></script>
+<script src="games/phase.js"></script>
+<script src="catalog.js"></script>
+<script src="online.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
+

@@ -154,6 +154,27 @@ test('Supabase migration and data contracts', async (t) => {
     await assert.rejects(asUser(disabled, () => rpc('insight_content_page')), (error) => error.code === '42501');
     await assert.rejects(asUser(null, () => rpc('insight_content_page'), 'anon'), (error) => error.code === '42501');
   });
+  await t.test('export reads on contents and comments respect RLS for both members and superadmins', async () => {
+    await db.exec('begin');
+    try {
+      await db.exec(fixture(`
+        select set_config('app.internal', 'on', true);
+        update public.profiles set role = 'superadmin' where id = '@alice';
+        select set_config('app.internal', 'off', true);
+        update public.grants set read_days = 1 where user_id = '@bob';
+        update public.contents set created_at = now() - interval '2 days' where id = '${contentId(620)}';
+        insert into public.comments (content_id, author_id, body_md) values
+          ('${contentId(650)}', '@bob', 'comment on private post'),
+          ('${contentId(652)}', '@alice', 'comment on draft');
+      `));
+      const readable = () => db.query(`select
+        (select count(*)::integer from public.contents) posts,
+        (select count(*)::integer from public.comments) comments`).then(({ rows }) => rows[0]);
+      assert.deepEqual(await asUser(bob, readable), { posts: 621, comments: 1105 });
+      assert.deepEqual(await asUser(alice, readable), { posts: 624, comments: 1107 });
+      assert.deepEqual(await asUser(outsider, readable), { posts: 0, comments: 0 });
+    } finally { await db.exec('rollback'); }
+  });
   await t.test('atomic reactions keep votes mutually exclusive and reject inaccessible targets', async () => {
     await asUser(bob, async () => {
       const toggle = (id, kind) => db.query('select public.insight_toggle_reaction($1, $2::uuid, $3)', ['content', id, kind]);

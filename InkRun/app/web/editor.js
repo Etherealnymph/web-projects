@@ -1,8 +1,12 @@
-import {EditorState,StateEffect,StateField,Compartment,Transaction} from '@codemirror/state';
-import {EditorView,Decoration,ViewPlugin,MatchDecorator,WidgetType,keymap,lineNumbers,highlightActiveLine,highlightActiveLineGutter,highlightSpecialChars,drawSelection,dropCursor} from '@codemirror/view';
+import {batch} from './batch.js';
+import {pairSupport} from './pairs.js';
+import {documentSymbols} from './document-symbols.js';
+import {quickSource} from './quick-source.js';
+import {Prec,EditorState,StateEffect,StateField,Compartment,Transaction} from '@codemirror/state';
+import {EditorView,tooltips,Decoration,ViewPlugin,MatchDecorator,WidgetType,keymap,lineNumbers,highlightActiveLine,highlightActiveLineGutter,highlightSpecialChars,drawSelection,dropCursor} from '@codemirror/view';
 import {defaultKeymap,history,historyKeymap,indentWithTab,invertedEffects,undo,redo,undoDepth,redoDepth,indentMore,indentLess,toggleComment} from '@codemirror/commands';
 import {StreamLanguage,HighlightStyle,syntaxHighlighting,bracketMatching,indentOnInput,indentUnit,foldKeymap,foldGutter} from '@codemirror/language';
-import {autocompletion,completionKeymap,completeAnyWord,closeBrackets,closeBracketsKeymap,startCompletion,closeCompletion} from '@codemirror/autocomplete';
+import {autocompletion,acceptCompletion,nextSnippetField,hasNextSnippetField,completeAnyWord,startCompletion,closeCompletion} from '@codemirror/autocomplete';
 import {search,searchKeymap,openSearchPanel,closeSearchPanel,highlightSelectionMatches} from '@codemirror/search';
 import {tags as t} from '@lezer/highlight';
 import {python} from '@codemirror/lang-python';
@@ -26,7 +30,8 @@ const languages={
   'JavaScript':javascript,'JSX':()=>javascript({jsx:true}),
   'TypeScript':()=>javascript({typescript:true}),'TSX':()=>javascript({jsx:true,typescript:true}),
   'Java':java,'JSON':json,'CSS':css,'XML':xml,'SVG':xml,'Markdown':markdown,'Rust':rust,
-  'SQL':sql,'YAML':yaml,'Shell':()=>StreamLanguage.define(shell),'Kotlin':()=>StreamLanguage.define(kotlin),
+  'SQL':sql,'YAML':yaml,'Shell':()=>StreamLanguage.define(shell),
+  'Batch':()=>StreamLanguage.define(batch),'Kotlin':()=>StreamLanguage.define(kotlin),
   'C#':()=>StreamLanguage.define(csharp)
 };
 const palette=HighlightStyle.define([
@@ -123,18 +128,32 @@ export function format(view,key,color){
   return true;
 }
 
+// Avoid floating over the status line and touch controls when the IME
+// shrinks the view. In a short landscape split, borrow space above the code.
+const editorTooltips=tooltips({tooltipSpace(view){
+  const box=view.scrollDOM.getBoundingClientRect();
+  return {left:box.left+4,right:box.right-4,top:Math.max(0,Math.min(box.top,box.bottom-114)),bottom:box.bottom};
+}});
 const prefs=new Compartment();
 function appearance(name,p){
   const code=!!languages[lang(name)]&&!isWord(name);
+  const quick=quickSource(lang(name));
+  const embedded=lang(name)==='HTML'?documentSymbols('HTML'):null;
   return [
     code&&p.numbers?[lineNumbers(),highlightActiveLineGutter(),foldGutter()]:[],
     p.wrap||!code?EditorView.lineWrapping:[],
     EditorState.tabSize.of(p.tab),indentUnit.of(' '.repeat(p.tab)),
     p.suggest && code ? [
-      autocompletion({maxRenderedOptions:10,activateOnTyping:true,icons:false}),
-      EditorState.languageData.of(()=>[{autocomplete:completeAnyWord}])
+      autocompletion({maxRenderedOptions:10,activateOnTyping:true,activateOnTypingDelay:65,icons:false,
+        interactionDelay:55,filterStrict:!!quick,override:quick?[quick]:null,
+        compareCompletions:(a,b)=>a.label.length-b.label.length||a.label.localeCompare(b.label),
+        optionClass:c=>c.localKind&&c.localKind!=='reference'?'cm-own-symbol cm-symbol-'+c.localKind:
+          c.displayLabel&&c.type==='function'?'cm-completion-quick':c.displayLabel&&c.type==='snippet'?'cm-completion-block':''}),
+      Prec.high(keymap.of([{key:'Tab',run:acceptCompletion}])),
+      quick?[]:EditorState.languageData.of(()=>[{autocomplete:embedded?(context=>embedded(context)||completeAnyWord(context)):completeAnyWord}])
     ]:[],
-    code?[bracketMatching(),indentOnInput(),closeBrackets(),highlightActiveLine(),colorPreview,highlightSelectionMatches()]:[]
+    p.autoPair?pairSupport(lang(name)):[],
+    code?[bracketMatching(),indentOnInput(),highlightActiveLine(),colorPreview,highlightSelectionMatches()]:[]
   ];
 }
 export const updatePrefs=(state,name,p)=>state.update({effects:prefs.reconfigure(appearance(name,p))}).state;
@@ -144,16 +163,17 @@ export function editorState(tab,p,listener,action){
   const bind=(key,op)=>({key,run:()=>{action(op);return true;}});
   return EditorState.create({doc:text,selection:{anchor,head},extensions:[
     EditorView.contentAttributes.of({spellcheck:'false',autocapitalize:'off',autocomplete:'off',autocorrect:'off','aria-label':'文件正文'}),
-    phrases,history(),drawSelection({cursorBlinkRate:900}),dropCursor(),highlightSpecialChars(),
+    phrases,editorTooltips,history(),drawSelection({cursorBlinkRate:900}),dropCursor(),highlightSpecialChars(),
     support?support():[],syntaxHighlighting(palette),search({top:true}),
     ext(tab.name)==='docx'?[styles.init(()=>decorated(tab.marks||[])),invert]:[],
     prefs.of(appearance(tab.name,p)),EditorView.updateListener.of(listener),
     keymap.of([bind('Mod-s','save'),bind('Mod-Shift-s','saveAs'),bind('Mod-o','open'),bind('Mod-n','new'),
-      bind('Mod-Enter','run'),bind('Mod-w','close'),...closeBracketsKeymap,...defaultKeymap,
-      ...searchKeymap,...historyKeymap,...foldKeymap,...completionKeymap,indentWithTab])
+      bind('Mod-Enter','run'),bind('Mod-w','close'),...defaultKeymap,
+      ...searchKeymap,...historyKeymap,...foldKeymap,indentWithTab])
   ]});
 }
 export function createView(parent,state){return new EditorView({parent,state});}
+export {nextSnippetField,hasNextSnippetField};
 export const commands={undo,redo,indentMore,indentLess,toggleComment,startCompletion,find:openSearchPanel};
 export const hasUndo=s=>undoDepth(s)>0;
 export const hasRedo=s=>redoDepth(s)>0;

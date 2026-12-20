@@ -1,6 +1,6 @@
 /** Supabase：内容 / 评论 / 互动 */
 
-import { purgeMedia, mediaPathOf } from './supabase-ops.js';
+import { fetchExportRows, purgeMedia, mediaPathOf } from './supabase-ops.js';
 import { fail, mapContent, mapComment, mapUser } from './sb-core.js';
 import { feedOptions, queryError } from './query.js';
 
@@ -123,6 +123,31 @@ export function createContentsApi(sb, modulesApi) {
     async view(id) {
       try { await client.rpc('increment_view', { p_content_id: id }); } catch { /* 计数失败不影响阅读 */ }
       return true;
+    },
+
+    async exportAll({ signal } = {}) {
+      const user = sb.requireUser();
+      const modules = await modulesApi.list();
+      signal?.throwIfAborted();
+      const visible = new Map(modules.filter((m) => m.access.visible).map((m) => [m.id, m]));
+      if (!visible.size) return { contents: [], comments: [] };
+
+      // RLS checks visibility, selected readers and read_days. Match the feed's
+      // module and draft filters too, except for the superadmin's full archive.
+      const rows = await fetchExportRows(sb, 'contents',
+        'id,module_id,author_id,title,body_md,tags,media,status,visibility,created_at,updated_at,author:profiles(nickname,username)', signal);
+      const contents = rows
+        .filter((row) => visible.has(row.module_id)
+          && (user.role === 'superadmin' || row.status !== 'draft' || row.author_id === user.id))
+        .map((row) => ({ ...mapContent(row), author: row.author, module: visible.get(row.module_id) }));
+      if (!contents.length) return { contents, comments: [] };
+      const ids = new Set(contents.map((item) => item.id));
+      const commentRows = await fetchExportRows(sb, 'comments',
+        'id,content_id,parent_id,body_md,media,created_at,author:profiles(nickname,username)', signal);
+      const comments = commentRows.filter((row) => ids.has(row.content_id))
+        .map((row) => ({ ...mapComment(row), author: row.author }));
+      if (sb.requireUser().id !== user.id) throw fail('common.noPermission');
+      return { contents, comments };
     },
 
     async listAll() {

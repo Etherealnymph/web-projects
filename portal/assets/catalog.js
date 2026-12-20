@@ -647,7 +647,7 @@ window.PORTAL_DATA = [
     "desc": "本地部署的实验工具、游戏、训练场与外部资源。",
     "accent": "#ec4899",
     "icon": "◈",
-    "total": 43,
+    "total": 46,
     "sub_categories": [
       {
         "tag": "芯片设计",
@@ -684,7 +684,7 @@ window.PORTAL_DATA = [
         "count": 10,
         "preview": [
           {
-            "title": "OrbitPix · 照片建模",
+            "title": "OrbitPix · 图像处理",
             "icon": "像"
           },
           {
@@ -823,11 +823,19 @@ window.PORTAL_DATA = [
       },
       {
         "tag": "游戏娱乐",
-        "count": 5,
+        "count": 7,
         "preview": [
           {
-            "title": "场海 · Field Drift",
-            "icon": "⚡"
+            "title": "Field Drift",
+            "icon": "航"
+          },
+          {
+            "title": "Rune Relay",
+            "icon": "符"
+          },
+          {
+            "title": "Hexbloom",
+            "icon": "花"
           },
           {
             "title": "怒海争锋",
@@ -859,8 +867,12 @@ window.PORTAL_DATA = [
       },
       {
         "tag": "3D 漫游",
-        "count": 2,
+        "count": 3,
         "preview": [
+          {
+            "title": "Starbloom",
+            "icon": "星"
+          },
           {
             "title": "澜港 · Virworld",
             "icon": "澜"
@@ -902,6 +914,78 @@ window.PORTAL_DATA = [
     ],
     "cards": [
       {
+        "title": "Starbloom",
+        "icon": "星",
+        "tag": "3D 漫游",
+        "desc": "在无边星海自由飞行，穿过悬浮花簇，追随鲸、鱼和候鸟。",
+        "entries": [
+          {
+            "href": "starbloom/index.html",
+            "target": "",
+            "rel": "",
+            "span": "starbloom/index.html",
+            "label": "打开 →"
+          }
+        ],
+        "search": "宇宙 星空 花园 星辰 3D 鲸鱼 太空 探索 Etherealnymph 星云花潮",
+        "section": "projects",
+        "sectionTitle": "本地项目"
+      },
+      {
+        "title": "Field Drift",
+        "icon": "航",
+        "tag": "游戏娱乐",
+        "desc": "穿越七条磁场航线，切换极性、收集光点并挑战无尽飞行。保留原版物理实验室。",
+        "entries": [
+          {
+            "href": "field-drift/index.html",
+            "target": "",
+            "rel": "",
+            "span": "field-drift/index.html",
+            "label": "打开 →"
+          }
+        ],
+        "search": "场海 电磁场 飞行 物理 实验室 漂移 过关",
+        "section": "projects",
+        "sectionTitle": "本地项目"
+      },
+      {
+        "title": "Rune Relay",
+        "icon": "符",
+        "tag": "游戏娱乐",
+        "desc": "移动彩色符文，点亮桥梁。八张星图支持撤销和逐步提示。",
+        "entries": [
+          {
+            "href": "PocketArcade/web/extra/runes.html",
+            "target": "",
+            "rel": "",
+            "span": "PocketArcade/web/extra/runes.html",
+            "label": "打开 →"
+          }
+        ],
+        "search": "规则 推箱子 解谜",
+        "section": "projects",
+        "sectionTitle": "本地项目"
+      },
+      {
+        "title": "Hexbloom",
+        "icon": "花",
+        "tag": "游戏娱乐",
+        "desc": "在六角花园播种与争夺花心，借助花潮筑起防线。",
+        "entries": [
+          {
+            "href": "PocketArcade/web/extra/hex.html",
+            "target": "",
+            "rel": "",
+            "span": "PocketArcade/web/extra/hex.html",
+            "label": "打开 →"
+          }
+        ],
+        "search": "六角格 策略 领地 回合",
+        "section": "projects",
+        "sectionTitle": "本地项目"
+      },
+      {
         "title": "Cellarium · 生命游戏",
         "icon": "生",
         "tag": "实验工具",
@@ -920,10 +1004,10 @@ window.PORTAL_DATA = [
         "sectionTitle": "本地项目"
       },
       {
-        "title": "OrbitPix · 照片建模",
+        "title": "OrbitPix · 图像处理",
         "icon": "像",
         "tag": "应用工具",
-        "desc": "导入不同角度的照片，生成可旋转、缩放的 3D 视图。",
+        "desc": "估算照片背面或导入多个视角，支持压缩、抠图、修补和清晰放大。",
         "entries": [
           {
             "href": "OrbitPix/app/index.html",
@@ -933,7 +1017,7 @@ window.PORTAL_DATA = [
             "label": "打开 →"
           }
         ],
-        "search": "3D 图片 建模 Windows Android 离线",
+        "search": "3D 图片 建模 Windows Android 离线 透明 去水印 超分辨率 压缩 背面 API AI 对话 图像编辑",
         "section": "projects",
         "sectionTitle": "本地项目"
       },
@@ -941,7 +1025,7 @@ window.PORTAL_DATA = [
         "title": "下载中心",
         "icon": "↓",
         "tag": "应用工具",
-        "desc": "下载 17 款软件和 4 份数学竞赛练习卷，按平台选择安装包或源码。",
+        "desc": "下载 20 款软件和 4 份数学竞赛练习卷，按平台选择安装包或源码。",
         "entries": [
           {
             "href": "portal/downloads.html",
@@ -951,7 +1035,7 @@ window.PORTAL_DATA = [
             "label": "打开 →"
           }
         ],
-        "search": "tools APK ZIP MSI PDF Windows Android 时屿 息屏 体悟集 CourseFlow DimScreen DimTap GuanlanInsight DSH 桌宠 DshPetHud CodexSwitcher DeepSeekDSH Deploy GitHub LayerPin PermElevationTool Inkdeck PocketArcade SakuraRoute",
+        "search": "tools APK ZIP MSI PDF Windows Android 时屿 息屏 体悟集 CourseFlow DimScreen DimTap GuanlanInsight DSH 桌宠 DshPetHud CodexSwitcher DeepSeekDSH Deploy GitHub LayerPin PermElevationTool Inkdeck PocketArcade SakuraRoute IP 属地 分流 后台 进程 管家 TaskHarbor InkRun OrbitPix StreamHarbor Starbloom Field Drift",
         "section": "projects",
         "sectionTitle": "本地项目"
       },
@@ -959,7 +1043,7 @@ window.PORTAL_DATA = [
         "title": "InkRun · 文档与代码编辑器",
         "icon": "墨",
         "tag": "应用工具",
-        "desc": "在 Android 上编辑文档和代码，运行本地 Python 示例。",
+        "desc": "InkRun 1.2.0 在 Android 上补全变量名和函数名，自动配对括号与引号。支持 SH、BAT 编辑、交互运行和 AI 编程。",
         "entries": [
           {
             "href": "portal/downloads.html#inkrun",
@@ -969,7 +1053,7 @@ window.PORTAL_DATA = [
             "label": "查看下载 →"
           }
         ],
-        "search": "Android 下载 APK Python",
+        "search": "Android 下载 APK Python 输入输出 Java JavaScript C++ 编译 转换 编程 AI 对话 代码补全 自动补全 快捷字符 快捷栏 关键字 关键词 自定义变量名 函数名 参数 中文标识符 括号配对 自动配对 引号 脚本 .sh Shell Bash .bat Batch CMD 批处理 Windows",
         "section": "projects",
         "sectionTitle": "本地项目"
       },
@@ -1440,24 +1524,6 @@ window.PORTAL_DATA = [
         "sectionTitle": "本地项目"
       },
       {
-        "title": "场海 · Field Drift",
-        "icon": "⚡",
-        "tag": "游戏娱乐",
-        "desc": "电磁场 3D 漂移游戏：唯一的运动方程 q(E+v×B)−kv，沿电场线冲浪、被磁场拧开霍耳角，用洛伦兹变换匹配\"无受力速度\"解锁静默门。七关覆盖电场、磁场、E×B 漂移、不变量与动生电动势；另含可编辑场实验室：放置电荷/偶极子/线面柱电流/螺线管，实时查看 φ 电势与 A 磁矢势切面。",
-        "entries": [
-          {
-            "href": "field-drift/index.html",
-            "target": "",
-            "rel": "",
-            "span": "field-drift/index.html",
-            "label": "开始漂流 →"
-          }
-        ],
-        "search": "场海 field drift 电磁场 物理 3d 洛伦兹力 相对论 电场 磁场 漂移 电荷 游戏",
-        "section": "projects",
-        "sectionTitle": "本地项目"
-      },
-      {
         "title": "怒海争锋",
         "icon": "⚓",
         "tag": "游戏娱乐",
@@ -1709,7 +1775,7 @@ window.PORTAL_DATA = [
     "desc": "多人在线 IO 游戏与本地游戏集合。",
     "accent": "#8b5cf6",
     "icon": "◆",
-    "total": 20,
+    "total": 24,
     "sub_categories": [
       {
         "tag": "在线游戏",
@@ -1779,8 +1845,20 @@ window.PORTAL_DATA = [
       },
       {
         "tag": "游戏娱乐",
-        "count": 3,
+        "count": 6,
         "preview": [
+          {
+            "title": "Field Drift",
+            "icon": "航"
+          },
+          {
+            "title": "Rune Relay",
+            "icon": "符"
+          },
+          {
+            "title": "Hexbloom",
+            "icon": "花"
+          },
           {
             "title": "怒海争锋",
             "icon": "⚓"
@@ -1797,8 +1875,12 @@ window.PORTAL_DATA = [
       },
       {
         "tag": "3D 漫游",
-        "count": 5,
+        "count": 6,
         "preview": [
+          {
+            "title": "Starbloom",
+            "icon": "星"
+          },
           {
             "title": "GTA Shenzhen · 深圳自由探索",
             "icon": "深"
@@ -1823,6 +1905,78 @@ window.PORTAL_DATA = [
       }
     ],
     "cards": [
+      {
+        "title": "Starbloom",
+        "icon": "星",
+        "tag": "3D 漫游",
+        "desc": "在无边星海自由飞行，穿过悬浮花簇，追随鲸、鱼和候鸟。",
+        "entries": [
+          {
+            "href": "starbloom/index.html",
+            "target": "",
+            "rel": "",
+            "span": "starbloom/index.html",
+            "label": "打开 →"
+          }
+        ],
+        "search": "宇宙 星空 花园 星辰 3D 鲸鱼 太空 探索 Etherealnymph 星云花潮",
+        "section": "games",
+        "sectionTitle": "游戏分区"
+      },
+      {
+        "title": "Field Drift",
+        "icon": "航",
+        "tag": "游戏娱乐",
+        "desc": "穿越七条磁场航线，切换极性、收集光点并挑战无尽飞行。保留原版物理实验室。",
+        "entries": [
+          {
+            "href": "field-drift/index.html",
+            "target": "",
+            "rel": "",
+            "span": "field-drift/index.html",
+            "label": "打开 →"
+          }
+        ],
+        "search": "场海 电磁场 飞行 物理 实验室 漂移 过关",
+        "section": "games",
+        "sectionTitle": "游戏分区"
+      },
+      {
+        "title": "Rune Relay",
+        "icon": "符",
+        "tag": "游戏娱乐",
+        "desc": "移动彩色符文，点亮桥梁。八张星图支持撤销和逐步提示。",
+        "entries": [
+          {
+            "href": "PocketArcade/web/extra/runes.html",
+            "target": "",
+            "rel": "",
+            "span": "PocketArcade/web/extra/runes.html",
+            "label": "打开 →"
+          }
+        ],
+        "search": "规则 推箱子 解谜",
+        "section": "games",
+        "sectionTitle": "游戏分区"
+      },
+      {
+        "title": "Hexbloom",
+        "icon": "花",
+        "tag": "游戏娱乐",
+        "desc": "在六角花园播种与争夺花心，借助花潮筑起防线。",
+        "entries": [
+          {
+            "href": "PocketArcade/web/extra/hex.html",
+            "target": "",
+            "rel": "",
+            "span": "PocketArcade/web/extra/hex.html",
+            "label": "打开 →"
+          }
+        ],
+        "search": "六角格 策略 领地 回合",
+        "section": "games",
+        "sectionTitle": "游戏分区"
+      },
       {
         "title": "近月点 · PERILUNE",
         "icon": "月",

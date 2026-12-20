@@ -12,10 +12,13 @@
 <link rel="apple-touch-icon" sizes="180x180" href="../portal/assets/guanlan-d153b250-180.png">
 <link rel="manifest" href="../site.webmanifest">
 <script>
-  try {
-    document.documentElement.dataset.theme = localStorage.getItem("portal:theme") ||
-      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-  } catch {}
+  {
+    const root = document.documentElement, appMode = /\bGuanlanMode\/(light|dark)\b/.exec(navigator.userAgent);
+    if (appMode) root.dataset.guanlan = appMode[1];
+    let saved;
+    try { saved = localStorage.getItem("portal:theme"); } catch {}
+    root.dataset.theme = root.dataset.guanlan || saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  }
 </script>
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/home.css">
@@ -100,90 +103,122 @@
       <a href="#materials">学习资料</a>
     </nav>
   </header>
-  <p>17 款软件 · 4 份练习卷　<a href="../tools/SHA256SUMS" download>下载 ZIP 校验清单（SHA-256）</a></p>
+  <p>20 款软件 · 4 份练习卷　<a href="../tools/SHA256SUMS" download>下载 ZIP 校验清单（SHA-256）</a></p>
   <section id="android" aria-labelledby="android-title">
-    <h2 id="android-title">Android 软件 <span>5 款</span></h2>
-    <p>四款 Next 应用支持 Android 10 及以上，可与旧版并存。新旧版的数据和权限独立，请按需导入数据并重新授权。</p>
+    <h2 id="android-title">Android 软件 <span>6 款</span></h2>
+    <p>手机上可直接安装 APK。已有同包名版本时可直接覆盖升级，建议先备份本地数据。</p>
     <ul class="packages">
       <li id="inkrun">
         <img src="../InkRun/art/inkrun.svg" width="52" height="52" alt="">
-        <span><strong>InkRun</strong><small class="release">v1.0.0</small><small>编辑文档与代码，运行 Python。</small></span>
+        <span><strong>InkRun</strong><small class="release">v1.2.0</small><small>补全变量名与函数名，自动配对括号和引号。支持 SH、BAT 脚本编辑、快捷栏、交互运行和 AI 编程。</small></span>
         <div class="files">
-          <a href="assets/downloads/InkRun-1.0.0.apk" download aria-label="下载 InkRun，APK，40.4 MB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>APK <span class="size">40.4&nbsp;MB</span></a>
-          <a href="../tools/InkRun-1.0.0.zip" download aria-label="下载 InkRun，完整包 ZIP，34.3 MB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>完整包 ZIP <span class="size">34.3&nbsp;MB</span></a>
+          <a href="assets/downloads/InkRun-1.2.0.apk" download aria-label="下载 InkRun，APK，41.2 MB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>APK <span class="size">41.2&nbsp;MB</span></a>
+          <a href="../tools/InkRun-1.2.0.zip" download aria-label="下载 InkRun，完整包 ZIP，35 MB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>完整包 ZIP <span class="size">35&nbsp;MB</span></a>
+        </div>
+      </li>
+      <li id="taskharbor">
+        <img src="../TaskHarbor/art/icon.svg" width="52" height="52" alt="">
+        <span><strong>TaskHarbor</strong><small class="release">v1.0.0</small><small>查看应用时长、流量与内存。授权 Shizuku 后可查看驻留进程并确认结束任务。</small></span>
+        <div class="files">
+          <a href="assets/downloads/TaskHarbor-1.0.0.apk" download aria-label="下载 TaskHarbor，APK，108.7 KB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>APK <span class="size">108.7&nbsp;KB</span></a>
+          <a href="../tools/TaskHarbor-1.0.0.zip" download aria-label="下载 TaskHarbor，完整包 ZIP，276.2 KB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>完整包 ZIP <span class="size">276.2&nbsp;KB</span></a>
         </div>
       </li>
       <li id="courseflow">
         <img src="assets/downloads/courseflow.png" width="52" height="52" alt="">
-        <span><strong>时屿 Next</strong><small class="release">v1.3.0</small><small>查看课表，管理日程、笔记和待办。</small></span>
+        <span><strong>CourseFlow</strong><small class="release">v1.3.1</small><small>查看课表，管理日程、笔记和待办。</small></span>
         <div class="files">
-          <a href="assets/downloads/CourseFlow-Next-1.3.0.apk" download aria-label="下载 时屿 Next，APK，183.2 KB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>APK <span class="size">183.2&nbsp;KB</span></a>
-          <a href="../tools/CourseFlow-Next-1.3.0.zip" download aria-label="下载 时屿 Next，完整包 ZIP，173.8 KB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>完整包 ZIP <span class="size">173.8&nbsp;KB</span></a>
+          <a href="assets/downloads/CourseFlow-1.3.1.apk" download aria-label="下载 CourseFlow，APK，183 KB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>APK <span class="size">183&nbsp;KB</span></a>
+          <a href="../tools/CourseFlow-1.3.1.zip" download aria-label="下载 CourseFlow，完整包 ZIP，173.9 KB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>完整包 ZIP <span class="size">173.9&nbsp;KB</span></a>
+        </div>
+      </li>
+      <li id="insight">
+        <img src="assets/downloads/guanlaninsight.png?v=book1" width="52" height="52" alt="">
+        <span><strong>GuanlanInsight</strong><small class="release">v1.4.3</small><small>阅读体悟集、整理心得，按访问权限批量导出 Markdown，一键返回观澜。</small></span>
+        <div class="files">
+          <a href="assets/downloads/GuanlanInsight-1.4.3.apk" download aria-label="下载 GuanlanInsight，APK，61.9 KB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>APK <span class="size">61.9&nbsp;KB</span></a>
+          <a href="../tools/GuanlanInsight-1.4.3.zip" download aria-label="下载 GuanlanInsight，完整包 ZIP，93.9 KB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>完整包 ZIP <span class="size">93.9&nbsp;KB</span></a>
         </div>
       </li>
       <li id="dimscreen">
         <img src="assets/downloads/dimscreen.png" width="52" height="52" alt="">
-        <span><strong>息屏 Next</strong><small class="release">v1.1.0</small><small>悬浮球、快捷开关和桌面图标锁屏。</small></span>
+        <span><strong>DimScreen</strong><small class="release">v1.1.1</small><small>通过悬浮球、快捷开关或桌面图标锁屏。</small></span>
         <div class="files">
-          <a href="assets/downloads/DimScreen-Next-1.1.0.apk" download aria-label="下载 息屏 Next，APK，66.5 KB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>APK <span class="size">66.5&nbsp;KB</span></a>
-          <a href="../tools/DimScreen-Next-1.1.0.zip" download aria-label="下载 息屏 Next，完整包 ZIP，49.1 KB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>完整包 ZIP <span class="size">49.1&nbsp;KB</span></a>
+          <a href="assets/downloads/DimScreen-1.1.1.apk" download aria-label="下载 DimScreen，APK，62.3 KB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>APK <span class="size">62.3&nbsp;KB</span></a>
+          <a href="../tools/DimScreen-1.1.1.zip" download aria-label="下载 DimScreen，完整包 ZIP，45.1 KB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>完整包 ZIP <span class="size">45.1&nbsp;KB</span></a>
         </div>
       </li>
       <li id="dimtap">
         <img src="assets/downloads/dimtap.png" width="52" height="52" alt="">
-        <span><strong>一键熄屏 Next</strong><small class="release">v1.1.0</small><small>轻触图标锁屏，长按调整显示设置。</small></span>
+        <span><strong>DimTap</strong><small class="release">v1.1.1</small><small>轻触图标锁屏，长按调整显示设置。</small></span>
         <div class="files">
-          <a href="assets/downloads/DimTap-Next-1.1.0.apk" download aria-label="下载 一键熄屏 Next，APK，24.7 KB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>APK <span class="size">24.7&nbsp;KB</span></a>
-          <a href="../tools/DimTap-Next-1.1.0.zip" download aria-label="下载 一键熄屏 Next，完整包 ZIP，18.2 KB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>完整包 ZIP <span class="size">18.2&nbsp;KB</span></a>
-        </div>
-      </li>
-      <li id="insight">
-        <img src="assets/downloads/guanlaninsight.png" width="52" height="52" alt="">
-        <span><strong>观澜 · 体悟集 Next</strong><small class="release">v1.4.0</small><small>阅读、整理心得，一键返回观澜。</small></span>
-        <div class="files">
-          <a href="assets/downloads/GuanlanInsight-Next-1.4.0.apk" download aria-label="下载 观澜 · 体悟集 Next，APK，61.9 KB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>APK <span class="size">61.9&nbsp;KB</span></a>
-          <a href="../tools/GuanlanInsight-Next-1.4.0.zip" download aria-label="下载 观澜 · 体悟集 Next，完整包 ZIP，48 KB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>完整包 ZIP <span class="size">48&nbsp;KB</span></a>
+          <a href="assets/downloads/DimTap-1.1.1.apk" download aria-label="下载 DimTap，APK，24.5 KB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>APK <span class="size">24.5&nbsp;KB</span></a>
+          <a href="../tools/DimTap-1.1.1.zip" download aria-label="下载 DimTap，完整包 ZIP，16.1 KB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>完整包 ZIP <span class="size">16.1&nbsp;KB</span></a>
         </div>
       </li>
     </ul>
   </section>
   <section id="cross" aria-labelledby="cross-title">
-    <h2 id="cross-title">Windows 与 Android <span>3 款</span></h2>
-    <p>安卓手机直接下载 APK，无需解压。Windows 用户请下载完整包 ZIP，解压后运行 EXE。</p>
+    <h2 id="cross-title">Windows 与 Android <span>4 款</span></h2>
+    <p>Android 可直接下载 APK。Windows 请先完整解压 ZIP，再运行其中的程序。</p>
     <ul class="packages">
+      <li id="pocketarcade">
+        <img src="assets/downloads/pocketarcade.png" width="52" height="52" alt="">
+        <span><strong>PocketArcade</strong><small class="release">v2.2.0</small><small>101 款离线游戏和 38 个在线入口。贪吃蛇支持滑杆转向，另有四款内置新作。</small></span>
+        <div class="files">
+          <a href="assets/downloads/PocketArcade-2.2.0.apk" download aria-label="下载 PocketArcade，APK，799.2 KB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>APK <span class="size">799.2&nbsp;KB</span></a>
+          <a href="../tools/PocketArcade-2.2.0.zip" download aria-label="下载 PocketArcade，完整包 ZIP，1.8 MB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>完整包 ZIP <span class="size">1.8&nbsp;MB</span></a>
+        </div>
+      </li>
       <li id="orbitpix">
         <img src="../OrbitPix/app/assets/icon-256.png" width="52" height="52" alt="">
-        <span><strong>OrbitPix</strong><small class="release">v1.0</small><small>用多角度照片生成 3D 视图。含 Windows、Android 及离线网页版。</small></span>
+        <span><strong>OrbitPix</strong><small class="release">v1.1</small><small>估算照片背面、合成多角度视图，支持压缩、透明抠图、修补、放大和格式转换。</small></span>
         <div class="files">
-          <a href="assets/downloads/OrbitPix-1.0.apk" download aria-label="下载 OrbitPix，APK，284.5 KB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>APK <span class="size">284.5&nbsp;KB</span></a>
-          <a href="../tools/OrbitPix-1.0-Windows-Android.zip" download aria-label="下载 OrbitPix，完整包 ZIP，1.2 MB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>完整包 ZIP <span class="size">1.2&nbsp;MB</span></a>
+          <a href="assets/downloads/OrbitPix-1.1.apk" download aria-label="下载 OrbitPix，APK，18 MB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>APK <span class="size">18&nbsp;MB</span></a>
+          <a href="../tools/OrbitPix-1.1-Windows-Android.zip" download aria-label="下载 OrbitPix，完整包 ZIP，54.3 MB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>完整包 ZIP <span class="size">54.3&nbsp;MB</span></a>
+        </div>
+      </li>
+      <li id="sakura">
+        <img src="assets/downloads/sakuraroute.svg?v=2" width="52" height="52" alt="">
+        <span><strong>SakuraRoute</strong><small class="release">v1.0.0</small><small>管理网站分流规则，查询域名解析地址和 IP 属地。手机端可导入、合并、另存配置。</small></span>
+        <div class="files">
+          <a href="assets/downloads/SakuraRoute-1.0.0.apk" download aria-label="下载 SakuraRoute，APK，88.6 KB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>APK <span class="size">88.6&nbsp;KB</span></a>
+          <a href="../tools/SakuraRoute.zip" download aria-label="下载 SakuraRoute，完整包 ZIP，46.2 MB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>完整包 ZIP <span class="size">46.2&nbsp;MB</span></a>
         </div>
       </li>
       <li id="streamharbor">
         <img src="../streamharbor/assets/mark.svg" width="52" height="52" alt="">
-        <span><strong>StreamHarbor</strong><small class="release">v1.0.0</small><small>解析网页视频链接并保存到本机。支持 Windows x64 和 Android 10 及以上。</small></span>
+        <span><strong>StreamHarbor</strong><small class="release">v1.0.1</small><small>解析网页中的视频链接并保存到本机。支持 Windows x64 和 Android 10 及以上。</small></span>
         <div class="files">
-          <a href="assets/downloads/StreamHarbor-1.0.0.apk" download aria-label="下载 StreamHarbor，APK，488.6 KB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>APK <span class="size">488.6&nbsp;KB</span></a>
-          <a href="../tools/StreamHarbor-1.0.0-Windows-Android.zip" download aria-label="下载 StreamHarbor，完整包 ZIP，34 MB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>完整包 ZIP <span class="size">34&nbsp;MB</span></a>
-        </div>
-      </li>
-      <li id="pocketarcade">
-        <img src="assets/downloads/pocketarcade.png" width="52" height="52" alt="">
-        <span><strong>PocketArcade</strong><small class="release">v2.1.0</small><small>101 款离线小游戏，适用于 Windows 10 / 11 x64 和 Android 8 及以上。</small></span>
-        <div class="files">
-          <a href="assets/downloads/PocketArcade-2.1.0.apk" download aria-label="下载 PocketArcade，APK，357.3 KB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>APK <span class="size">357.3&nbsp;KB</span></a>
-          <a href="../tools/PocketArcade-2.1.0.zip" download aria-label="下载 PocketArcade，完整包 ZIP，937 KB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>完整包 ZIP <span class="size">937&nbsp;KB</span></a>
+          <a href="assets/downloads/StreamHarbor-1.0.1.apk" download aria-label="下载 StreamHarbor，APK，488.6 KB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>APK <span class="size">488.6&nbsp;KB</span></a>
+          <a href="../tools/StreamHarbor-1.0.1-Windows-Android.zip" download aria-label="下载 StreamHarbor，完整包 ZIP，34 MB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>完整包 ZIP <span class="size">34&nbsp;MB</span></a>
         </div>
       </li>
     </ul>
   </section>
   <section id="windows" aria-labelledby="windows-title">
-    <h2 id="windows-title">Windows 软件 <span>9 款</span></h2>
-    <p>DSH 桌宠气泡需配合 DSH 和桌宠使用，依赖 .NET Framework 4.8 与 Node.js 24 及以上版本。安装版仅供当前用户使用，便携版解压后运行 PetHud.exe。</p>
+    <h2 id="windows-title">Windows 软件 <span>10 款</span></h2>
+    <p>便携程序解压后使用，保留同目录的运行库和资源。DshPetHud 需配合桌宠、DSH、.NET Framework 4.8 和 Node.js 24 或更高版本使用。</p>
     <ul class="packages">
+      <li id="starbloom">
+        <img src="../starbloom/art/icon.svg" width="52" height="52" alt="">
+        <span><strong>Starbloom</strong><small class="release">v1.0.0</small><small>在无边星空中自由飞行，穿过悬浮花群，跟随鲸、飞鱼与候鸟。</small></span>
+        <div class="files">
+          <a href="../starbloom/index.html" aria-label="在线体验 Starbloom">在线体验 ↗</a>
+          <a href="../tools/Starbloom-1.0.0.zip" download aria-label="下载 Starbloom，完整包 ZIP，812.5 KB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>完整包 ZIP <span class="size">812.5&nbsp;KB</span></a>
+        </div>
+      </li>
+      <li id="field-drift">
+        <img src="../field-drift/art/icon.svg" width="52" height="52" alt="">
+        <span><strong>Field Drift</strong><small class="release">v1.0.0</small><small>在七条航线和无尽模式中穿越磁场。保留九个物理实验和场景编辑功能。</small></span>
+        <div class="files">
+          <a href="../field-drift/index.html" aria-label="在线体验 Field Drift">在线体验 ↗</a>
+          <a href="../tools/FieldDrift-1.0.0.zip" download aria-label="下载 Field Drift，完整包 ZIP，621.1 KB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>完整包 ZIP <span class="size">621.1&nbsp;KB</span></a>
+        </div>
+      </li>
       <li id="inkdeck">
         <img src="assets/downloads/inkdeck.png" width="52" height="52" alt="">
-        <span><strong>Inkdeck</strong><small>Windows x64 桌面画板，支持截屏、标注和导出。请保留随附的运行库。</small></span>
+        <span><strong>Inkdeck</strong><small>桌面画板，支持截屏、标注和导出。适用于 Windows x64。</small></span>
         <div class="files">
           <a href="../tools/Inkdeck-Windows-x64.zip" download aria-label="下载 Inkdeck，ZIP，42.6 MB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>ZIP <span class="size">42.6&nbsp;MB</span></a>
         </div>
@@ -195,55 +230,48 @@
           <a href="../tools/Riftwing-Windows.zip" download aria-label="下载 Riftwing，ZIP，818.9 KB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>ZIP <span class="size">818.9&nbsp;KB</span></a>
         </div>
       </li>
-      <li id="sakura">
-        <img src="assets/downloads/sakuraroute.svg" width="52" height="52" alt="">
-        <span><strong>SakuraRoute</strong><small>为 Windows 上的 SakuraCat 管理网站分流规则。</small></span>
-        <div class="files">
-          <a href="../tools/SakuraRoute.zip" download aria-label="下载 SakuraRoute，ZIP，45.5 MB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>ZIP <span class="size">45.5&nbsp;MB</span></a>
-        </div>
-      </li>
       <li id="codex">
         <img src="assets/downloads/switch.png" width="52" height="52" alt="">
-        <span><strong>CodexSwitcher</strong><small>桌面快切、IP 属地校验与余量查询。含可执行程序与构建文件。</small></span>
+        <span><strong>CodexSwitcher</strong><small>桌面账号快切，切换前检查 IP 属地，查看余量与重置时间。设置中可选择默认首页。</small></span>
         <div class="files">
-          <a href="../tools/CodexSwitcher_WinEXE_Builder.zip" download aria-label="下载 CodexSwitcher，ZIP，871.4 KB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>ZIP <span class="size">871.4&nbsp;KB</span></a>
-        </div>
-      </li>
-      <li id="dshpet">
-        <img src="assets/downloads/dshpethud.png" width="52" height="52" alt="">
-        <span><strong>DSH 桌宠气泡</strong><small class="release">v1.1.1</small><small>在桌宠旁查看任务、提问和审批。完整包包含安装版和便携版。</small></span>
-        <div class="files">
-          <a href="assets/downloads/DshPetHud-1.1.1.msi" download aria-label="下载 DSH 桌宠气泡，安装版 MSI，176 KB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>安装版 MSI <span class="size">176&nbsp;KB</span></a>
-          <a href="assets/downloads/DshPetHud-1.1.1.zip" download="DshPetHud-1.1.1-portable.zip" aria-label="下载 DSH 桌宠气泡，便携版 ZIP，107.3 KB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>便携版 ZIP <span class="size">107.3&nbsp;KB</span></a>
-          <a href="../tools/DshPetHud-1.1.1.zip" download aria-label="下载 DSH 桌宠气泡，完整包 ZIP，257.5 KB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>完整包 ZIP <span class="size">257.5&nbsp;KB</span></a>
-        </div>
-      </li>
-      <li id="deepseek">
-        <img src="assets/downloads/deepseek.png" width="52" height="52" alt="">
-        <span><strong>DeepSeekDSH</strong><small>启动器源码与构建脚本，需自行构建。</small></span>
-        <div class="files">
-          <a href="../tools/DeepSeekDSH_WinEXE_Builder.zip" download aria-label="下载 DeepSeekDSH，ZIP，53.7 KB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>ZIP <span class="size">53.7&nbsp;KB</span></a>
+          <a href="../tools/CodexSwitcher_WinEXE_Builder.zip" download aria-label="下载 CodexSwitcher，ZIP，249.5 KB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>ZIP <span class="size">249.5&nbsp;KB</span></a>
         </div>
       </li>
       <li id="deploy">
         <img src="assets/downloads/deploy.png" width="52" height="52" alt="">
-        <span><strong>Deploy to GitHub</strong><small>核对协作提交并按文件上传。含 Windows 程序和源码。</small></span>
+        <span><strong>GitHub Deploy</strong><small>核对协作提交，按所选文件上传。含 Windows 程序和源码。</small></span>
         <div class="files">
-          <a href="../tools/deploy-to-github.zip" download aria-label="下载 Deploy to GitHub，ZIP，22.4 MB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>ZIP <span class="size">22.4&nbsp;MB</span></a>
+          <a href="../tools/deploy-to-github.zip" download aria-label="下载 GitHub Deploy，ZIP，22.2 MB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>ZIP <span class="size">22.2&nbsp;MB</span></a>
+        </div>
+      </li>
+      <li id="dshpet">
+        <img src="assets/downloads/dshpethud.png" width="52" height="52" alt="">
+        <span><strong>DshPetHud</strong><small class="release">v1.1.2</small><small>在桌宠旁查看任务、提问和审批。可选择当前用户安装版，或解压便携版运行 PetHud.exe。</small></span>
+        <div class="files">
+          <a href="assets/downloads/DshPetHud-1.1.2.msi" download aria-label="下载 DshPetHud，安装版 MSI，176 KB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>安装版 MSI <span class="size">176&nbsp;KB</span></a>
+          <a href="assets/downloads/DshPetHud-1.1.2.zip" download="DshPetHud-1.1.2-portable.zip" aria-label="下载 DshPetHud，便携版 ZIP，107.9 KB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>便携版 ZIP <span class="size">107.9&nbsp;KB</span></a>
+          <a href="../tools/DshPetHud-1.1.2.zip" download aria-label="下载 DshPetHud，完整包 ZIP，253.5 KB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>完整包 ZIP <span class="size">253.5&nbsp;KB</span></a>
+        </div>
+      </li>
+      <li id="deepseek">
+        <img src="assets/downloads/deepseek.png" width="52" height="52" alt="">
+        <span><strong>DeepSeekDSH</strong><small>DeepSeek DSH 启动器，含源码与构建脚本，需自行构建。</small></span>
+        <div class="files">
+          <a href="../tools/DeepSeekDSH_WinEXE_Builder.zip" download aria-label="下载 DeepSeekDSH，ZIP，53.5 KB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>ZIP <span class="size">53.5&nbsp;KB</span></a>
         </div>
       </li>
       <li id="layerpin">
         <img src="assets/downloads/layers.png" width="52" height="52" alt="">
         <span><strong>LayerPin</strong><small>将指定窗口保持在最前，解压后运行 LayerPin.exe。</small></span>
         <div class="files">
-          <a href="../tools/LayerPin.zip" download aria-label="下载 LayerPin，ZIP，914.5 KB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>ZIP <span class="size">914.5&nbsp;KB</span></a>
+          <a href="../tools/LayerPin.zip" download aria-label="下载 LayerPin，ZIP，186.7 KB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>ZIP <span class="size">186.7&nbsp;KB</span></a>
         </div>
       </li>
       <li id="perm">
         <img src="assets/downloads/perm.png" width="52" height="52" alt="">
-        <span><strong>PermElevationTool</strong><small>权限提升工具源码与构建脚本，需自行构建。</small></span>
+        <span><strong>PermElevationTool</strong><small>管理 Windows 程序权限，含源码与构建脚本，需自行构建。</small></span>
         <div class="files">
-          <a href="../tools/PermElevationTool_WinEXE_Builder.zip" download aria-label="下载 PermElevationTool，ZIP，62 KB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>ZIP <span class="size">62&nbsp;KB</span></a>
+          <a href="../tools/PermElevationTool_WinEXE_Builder.zip" download aria-label="下载 PermElevationTool，ZIP，61.9 KB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>ZIP <span class="size">61.9&nbsp;KB</span></a>
         </div>
       </li>
     </ul>
@@ -282,19 +310,21 @@
     </ul>
   </section>
   <details>
-    <summary>查看 8 款独立 APK 和 DSH 安装版、便携版的 SHA-256 校验值</summary>
-    <p>DSH 桌宠气泡的安装包与程序未做 Windows 代码签名。下载后可核对以下校验值。</p>
+    <summary>查看 10 个 APK、DshPetHud 安装版和便携版的 SHA-256 校验值</summary>
+    <p>DshPetHud 安装包与程序未做 Windows 代码签名，请在使用前核对下载文件。</p>
     <dl>
-      <dt>PocketArcade-2.1.0.apk</dt><dd><code>62b322b59892af41cdf81dde5bb0c02d6d8aae7d1e55f3acb5e2d0cc29853c58</code></dd>
-      <dt>StreamHarbor-1.0.0.apk</dt><dd><code>ded0d231b8d09e0abd65974faabf74157c73eb8a01096b84f6d6230ba4bd9ce1</code></dd>
-      <dt>OrbitPix-1.0.apk</dt><dd><code>5e064565a6437b211924428a5d3b09b5b4866cb39f01de1db9ac68462f48f2ff</code></dd>
-      <dt>InkRun-1.0.0.apk</dt><dd><code>378f747638b203b27d8c0006796827d077faf23ad55251c4980420675361d341</code></dd>
-      <dt>CourseFlow-Next-1.3.0.apk</dt><dd><code>fe3a2f817b892ec5117c86658fa40c4d71baaccb7fc99b60ee1441a56182fc02</code></dd>
-      <dt>DimScreen-Next-1.1.0.apk</dt><dd><code>f9e466949920b09f9a6924690246694baca8b8602b17e98f8880659ecab3422e</code></dd>
-      <dt>DimTap-Next-1.1.0.apk</dt><dd><code>e4548f49575315608656f5efbad5d3c37ed81c5020758b4275c733b189281b80</code></dd>
-      <dt>GuanlanInsight-Next-1.4.0.apk</dt><dd><code>598b61d6ba415ff10fc39634469c31a4a5d642e020f82c3dd512c8c44550fd2e</code></dd>
-      <dt>DshPetHud-1.1.1.msi</dt><dd><code>fd3084d3d1dd4039955e5c4613a78ff642716cb70cb8e4d94db4303cc580a0f0</code></dd>
-      <dt>DshPetHud-1.1.1-portable.zip</dt><dd><code>38642c9d22f7f5a638cd5549166cb239dc339717153425d6ebb8803a7854ecb2</code></dd>
+      <dt>InkRun-1.2.0.apk</dt><dd><code>7ff316f800504868ef3018ac3e1f31a4c53f719cd0f0541f797f158a678113a5</code></dd>
+      <dt>TaskHarbor-1.0.0.apk</dt><dd><code>2723d6b1ce4219139726c7fe84e3313afb62f92cfb088c461b03223a2be06f45</code></dd>
+      <dt>CourseFlow-1.3.1.apk</dt><dd><code>3fe026b479492270db4d6dd3bedc9020dacb436377c644f6b688d284bad2ecab</code></dd>
+      <dt>GuanlanInsight-1.4.3.apk</dt><dd><code>e91bd33053cdc922dfca17319be8e7f618ed35fe88b0a0a1e5779f9c774c3403</code></dd>
+      <dt>DimScreen-1.1.1.apk</dt><dd><code>cf5c10c1332e2df8ea24f6028baa266635b3909774ccfa2a1c237bd6d94d9998</code></dd>
+      <dt>DimTap-1.1.1.apk</dt><dd><code>6bbd134d454cdab1db41d9ffe9b7f336cf774714f9a68ce42d2e4d18658d0323</code></dd>
+      <dt>PocketArcade-2.2.0.apk</dt><dd><code>d185f8a8fee416edcdaf7f43d943ac23abe474d02df3fd3bf7d087fcec9d4bf6</code></dd>
+      <dt>OrbitPix-1.1.apk</dt><dd><code>abb83b3ad439fb592521ef18ff385550da250acf63bc0ca44ad74d71a0b7f7f1</code></dd>
+      <dt>SakuraRoute-1.0.0.apk</dt><dd><code>13410e5cdf2c74c3481a6ed8a437acaa66654c4b6e60a10bd7e44f17b67d3cc9</code></dd>
+      <dt>StreamHarbor-1.0.1.apk</dt><dd><code>e62d16271942a5d82bc31107a95558721cbed0770e25e66424077c87a58465ae</code></dd>
+      <dt>DshPetHud-1.1.2.msi</dt><dd><code>fc24c952aa4db6af2cb8f423d06ab69b88682d861978b80dad211489fd75b242</code></dd>
+      <dt>DshPetHud-1.1.2-portable.zip</dt><dd><code>b26202150f42b8ec5e4c4545ff9f2cc94047c4a1f6c5d562d17d4371be5ea417</code></dd>
     </dl>
   </details>
 </main>

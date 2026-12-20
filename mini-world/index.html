@@ -10,6 +10,8 @@
 <link rel="stylesheet" href="css/expedition.css" />
 <link rel="stylesheet" href="css/coast.css" />
 <link rel="stylesheet" href="css/luo.css" />
+<link rel="stylesheet" href="css/conversation-list.css" />
+<link rel="stylesheet" href="css/discussions.css" />
 </head>
 <body>
 <div id="app">
@@ -307,9 +309,10 @@
       <span id="ai-status-text">本地模式 · 内置世界图谱</span>
       <label class="switch"><input type="checkbox" id="ai-web-toggle" checked /><i></i><span>联网资料</span></label>
     </div>
-    <div class="ai-log" id="ai-log"></div>
+    <div id="architectThreads" aria-label="建筑师对话"></div>
+    <div class="ai-log" id="ai-log" role="log" aria-label="建筑师消息"></div>
     <div class="ai-image hidden" id="ai-image-wrap">
-      <img id="ai-image" alt="联网检索参考图" />
+      <img referrerpolicy="no-referrer" id="ai-image" alt="联网检索参考图" />
       <span id="ai-image-caption">联网参考</span>
     </div>
     <div class="ai-progress hidden" id="ai-progress-wrap">
@@ -325,10 +328,10 @@
       <button>做一座赛博朋克大厦</button>
     </div>
     <form class="ai-input" id="ai-form">
-      <textarea id="ai-text" rows="2" placeholder="描述你想建的东西，例如：在广场中央建一座有灯的中式宫殿……"></textarea>
+      <textarea id="ai-text" autocomplete="off" spellcheck="false" maxlength="4000" rows="2" placeholder="描述你想建的东西，例如：在广场中央建一座有灯的中式宫殿……"></textarea>
       <button type="submit" id="ai-send">建造 <span>↵</span></button>
     </form>
-    <p class="ai-note">建筑会出现在你前方 15 格处。配置 API Key 后可调用大模型自由设计；否则使用本地结构图谱。</p>
+    <p class="ai-note">建筑会出现在你前方约 20 格。切换对话会停止剩余建造。对话仅本页保留。</p>
   </aside>
 
   <!-- ============ 背包 ============ -->
@@ -461,7 +464,11 @@
         </div>
       </div>
       <div class="workshop-tools">
-        <input id="model-ai-input" placeholder="AI 生成武器模型，例如：一把会发光的电磁狙击枪" />
+        <div class="model-discussion">
+          <div id="modelWorkshopThreads" aria-label="工坊对话"></div>
+          <div class="ai-log" id="modelThreadsLog" role="log" aria-label="工坊消息"></div>
+        </div>
+        <input id="model-ai-input" autocomplete="off" spellcheck="false" maxlength="2000" placeholder="AI 生成武器模型，例如：一把会发光的电磁狙击枪" />
         <button class="btn primary" id="btn-ai-weapon">✦ AI 生成武器</button>
         <button class="btn ghost" id="btn-import-weapon">⇪ 导入武器 JSON</button>
         <button class="btn ghost" id="btn-import-character">⇪ 导入人物 JSON</button>
@@ -503,6 +510,10 @@
         <div class="inline-row">
           <button class="btn ghost" id="btn-test-api">测试连接</button>
           <span class="api-test" id="api-test-result">未测试</span>
+        </div>
+        <p class="field-note">建筑师与模型工坊各用独立对话。在线请求可引用同一对话、同一连接最近三轮的需求和结果摘要。聊天内容只保留在当前页面。</p>
+        <div class="inline-row">
+          <button type="button" class="btn ghost danger" id="btn-erase-api">清空 API 连接与全部对话</button>
         </div>
         <h3>世界文件</h3>
         <div class="inline-row wrap">
@@ -736,6 +747,8 @@
 <script src="js/combat.js"></script>
 <script src="js/player.js"></script>
 <script src="js/architect.js"></script>
+<script src="js/conversation-list.js"></script>
+<script src="js/ai-discussions.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/expedition-ui.js"></script>
 <script src="js/luo-river.js"></script>

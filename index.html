@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="观澜的实验与造物。探索芯片设计、互动实验、课程题库、AI 工具和原创 3D 游戏，下载 Windows 与 Android 软件。">
+<meta name="description" content="观澜的实验与造物。用 InkRun 编写代码和脚本，在 Starbloom 漫游星海，挑战 Field Drift。探索芯片设计、课程题库和 AI 工具，下载 Windows 与 Android 软件。">
 <title>观澜 · 实验与造物</title>
 <link rel="icon" href="favicon.ico?v=sail" type="image/x-icon">
 <link rel="icon" type="image/png" sizes="192x192" href="portal/assets/guanlan-d153b250-192.png">
@@ -13,10 +13,13 @@
 <link rel="manifest" href="site.webmanifest">
 <script>
   // Pick the matching illustration before the first paint.
-  try {
-    document.documentElement.dataset.theme = localStorage.getItem("portal:theme") ||
-      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-  } catch {}
+  {
+    const root = document.documentElement, appMode = /\bGuanlanMode\/(light|dark)\b/.exec(navigator.userAgent);
+    if (appMode) root.dataset.guanlan = appMode[1];
+    let saved;
+    try { saved = localStorage.getItem("portal:theme"); } catch {}
+    root.dataset.theme = root.dataset.guanlan || saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  }
 </script>
 <link rel="stylesheet" href="portal/assets/site.css">
 <link rel="stylesheet" href="portal/assets/home.css">
@@ -40,7 +43,7 @@
       <div class="actions">
         <a class="primary" href="#projects">探索项目 <svg class="ico arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <a href="portal/workbench.html"><svg class="ico workbench" aria-hidden="true"><use href="#i-workbench"/></svg> 芯片工作台</a>
-        <a href="portal/downloads.html" aria-label="下载中心，17 款软件与 4 份数学竞赛练习卷"><svg class="ico download" aria-hidden="true"><use href="#i-download"/></svg> 下载中心</a>
+        <a href="portal/downloads.html" aria-label="下载中心，20 款软件与 4 份数学竞赛练习卷"><svg class="ico download" aria-hidden="true"><use href="#i-download"/></svg> 下载中心</a>
       </div>
     </div>
   </section>
@@ -51,32 +54,32 @@
       <a href="#projects">全部项目 <svg class="ico arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
     <div class="promos">
-      <article class="card promo" data-key="lunar-descent/index.html">
-        <a class="entry" href="lunar-descent/index.html">
-          <img src="lunar-descent/media/preview.png" alt="" decoding="async">
-          <span class="cover-tag"><svg class="ico games" aria-hidden="true"><use href="#i-games"/></svg> 着陆模拟</span>
-          <div><h3>近月点</h3><p>驾驶登月舱，回溯危海救援现场</p></div>
+      <article class="card promo promo-inkrun" data-key="portal/downloads.html#inkrun">
+        <a class="entry" href="portal/downloads.html#inkrun">
+          <img src="SuiteKit/previews/symbols.png" alt="" decoding="async">
+          <span class="cover-tag"><svg class="ico download" aria-hidden="true"><use href="#i-download"/></svg> Android · 1.2.0</span>
+          <div><h3>InkRun</h3><p>变量与函数补全，支持 SH / BAT</p></div>
           <svg class="ico open" aria-hidden="true"><use href="#i-open"/></svg>
         </a>
-        <button type="button" class="pin-btn" title="收藏或取消收藏" aria-label="收藏近月点"><svg class="ico save" aria-hidden="true"><use href="#i-save"/></svg></button>
+        <button type="button" class="pin-btn" title="收藏或取消收藏" aria-label="收藏 InkRun"><svg class="ico save" aria-hidden="true"><use href="#i-save"/></svg></button>
       </article>
-      <article class="card promo" data-key="riftwing/index.html">
-        <a class="entry" href="riftwing/index.html">
-          <img src="riftwing/media/battle.jpg" alt="" decoding="async">
-          <span class="cover-tag"><svg class="ico games" aria-hidden="true"><use href="#i-games"/></svg> 太空射击</span>
-          <div><h3>Riftwing</h3><p>穿越行星环，拦截鱼雷与敌机</p></div>
+      <article class="card promo promo-starbloom" data-key="starbloom/index.html">
+        <a class="entry" href="starbloom/index.html">
+          <img src="portal/assets/covers/starbloom-864.jpg" alt="" decoding="async">
+          <span class="cover-tag"><svg class="ico games" aria-hidden="true"><use href="#i-games"/></svg> 3D 漫游</span>
+          <div><h3>Starbloom</h3><p>跟随鲸群，穿过星空花海</p></div>
           <svg class="ico open" aria-hidden="true"><use href="#i-open"/></svg>
         </a>
-        <button type="button" class="pin-btn" title="收藏或取消收藏" aria-label="收藏Riftwing"><svg class="ico save" aria-hidden="true"><use href="#i-save"/></svg></button>
+        <button type="button" class="pin-btn" title="收藏或取消收藏" aria-label="收藏 Starbloom"><svg class="ico save" aria-hidden="true"><use href="#i-save"/></svg></button>
       </article>
-      <article class="card promo" data-key="ai-tools/index.html">
-        <a class="entry" href="ai-tools/index.html">
-          <img src="portal/assets/covers/ai.webp" alt="" decoding="async">
-          <span class="cover-tag"><svg class="ico ai" aria-hidden="true"><use href="#i-ai"/></svg> 效率工具</span>
-          <div><h3>AI 工具大全</h3><p>点击图标，直达 MiniMax、GLM 等 13 款 AI</p></div>
+      <article class="card promo promo-field-drift" data-key="field-drift/index.html">
+        <a class="entry" href="field-drift/index.html">
+          <img src="portal/assets/covers/field-drift-864.jpg" alt="" decoding="async">
+          <span class="cover-tag"><svg class="ico games" aria-hidden="true"><use href="#i-games"/></svg> 磁场飞行</span>
+          <div><h3>Field Drift</h3><p>挑战七条磁场航线与无尽模式</p></div>
           <svg class="ico open" aria-hidden="true"><use href="#i-open"/></svg>
         </a>
-        <button type="button" class="pin-btn" title="收藏或取消收藏" aria-label="收藏AI 工具大全"><svg class="ico save" aria-hidden="true"><use href="#i-save"/></svg></button>
+        <button type="button" class="pin-btn" title="收藏或取消收藏" aria-label="收藏 Field Drift"><svg class="ico save" aria-hidden="true"><use href="#i-save"/></svg></button>
       </article>
     </div>
     <article class="git-tool" id="git-tool" aria-labelledby="git-title">
@@ -113,13 +116,17 @@
         <div id="entries" class="project-grid"></div>
         <div id="paging"></div>
         <nav id="recentAdditions" class="offline-nav" aria-label="最近收录">
+          <a href="portal/downloads.html#inkrun">InkRun · 文档与代码编辑器</a>
+          <a href="starbloom/index.html">Starbloom</a>
+          <a href="field-drift/index.html">Field Drift</a>
           <a href="ai-tools/index.html">AI 工具大全</a>
           <a href="lunar-descent/index.html">近月点 · PERILUNE</a>
+          <a href="PocketArcade/web/extra/runes.html">Rune Relay</a>
+          <a href="PocketArcade/web/extra/hex.html">Hexbloom</a>
           <a href="riftwing/index.html">Riftwing</a>
           <a href="cellarium/index.html">Cellarium · 生命游戏</a>
-          <a href="OrbitPix/app/index.html">OrbitPix · 照片建模</a>
+          <a href="OrbitPix/app/index.html">OrbitPix · 图像处理</a>
           <a href="portal/downloads.html">下载中心</a>
-          <a href="portal/downloads.html#inkrun">InkRun · 文档与代码编辑器</a>
           <a href="portal/downloads.html#streamharbor">StreamHarbor</a>
           <a href="invoice-studio/index.html">票匣 · 发票工作台</a>
           <a href="https://etherealnymph.github.io/analogic/index.html" target="_blank" rel="noopener noreferrer">AnalogIC · 观澜模拟集成电路</a>

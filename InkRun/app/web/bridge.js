@@ -2,13 +2,22 @@
 // share a JavaScript context with this page and receive only the active source.
 let next=0;
 const requests=new Map();
-export function call(op,params={}) {
+export function call(op,params={},abort) {
   return new Promise((resolve,reject)=>{
     const id=++next;
     if(!window.Ink) return reject(new Error('无法连接 Android 文件服务。'));
-    requests.set(id,{resolve,reject});
+    // Remove cancelled records now. A delayed reply must never resolve
+    // a deleted conversation or block the next request.
+    const cancel=()=>{
+      if(requests.delete(id)&&op==='chat')signal('cancelChat',{request:id});
+      reject(new DOMException('已停止','AbortError'));
+    };
+    if(abort?.aborted)return cancel();
+    const release=()=>abort?.removeEventListener('abort',cancel);
+    requests.set(id,{resolve,reject,release});
+    abort?.addEventListener('abort',cancel,{once:true});
     try{ window.Ink.post(JSON.stringify({...params,op,id})); }
-    catch(e){requests.delete(id);reject(e);}
+    catch(e){requests.delete(id);release();reject(e);}
   });
 }
 export function signal(op,params={}){
@@ -18,7 +27,7 @@ window.inkReceive=value=>{
   if(value.event){window.dispatchEvent(new CustomEvent('native',{detail:value}));return;}
   const req=requests.get(value.id);
   if(!req)return;
-  requests.delete(value.id);
+  requests.delete(value.id);req.release();
   if(value.error)req.reject(new Error(value.error));
   else req.resolve(value);
 };

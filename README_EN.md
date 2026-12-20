@@ -33,23 +33,35 @@ The browser stores theme preferences, bookmarks and progress. Before changing de
 
 ## Downloads
 
-The [Download Center](https://etherealnymph.github.io/web-projects/portal/downloads.html) lists 5 Android apps, 3 cross-platform packages, 9 Windows programs and 4 math practice papers. See the [software list](tools/README.md) and [ZIP checksums](tools/SHA256SUMS).
+The [Download Center](https://etherealnymph.github.io/web-projects/portal/downloads.html) lists 6 Android apps, 4 cross-platform packages, 10 Windows programs and 4 math practice papers. See the [software list](tools/README.md) and [ZIP checksums](tools/SHA256SUMS).
+
+### InkRun 1.2.0 for Android
+
+[APK](portal/assets/downloads/InkRun-1.2.0.apk) · [Full ZIP with source](tools/InkRun-1.2.0.zip) · [Guide](InkRun/README.md) · [Completion preview](SuiteKit/previews/symbols.png) · [Script types](SuiteKit/previews/scripts.png)
+
+1. Define `areaWidth` and `areaOf` in one file, then type `area`. Select the variable or choose `areaOf()` to put the cursor between the parentheses. Existing arguments stay intact. The editor also recognizes Chinese names.
+2. Type an opening bracket or quote to insert its partner, or select text to wrap it. Completion and automatic pairing have separate switches in editor settings. Both work offline.
+3. Tap **+** and choose **SH** or **BAT**. New Shell scripts use LF and Windows batch files use CRLF. Opening a script preserves its line endings. Edit and save scripts on Android and run them in the appropriate shell.
 
 ## Recent additions
 
-Choose **最近收录** in the homepage directory for the 22 recent additions. The footer counts days, hours, minutes and seconds from **20 November 2026 at 00:00 Beijing time (UTC+8)**. It uses the same start time after a reload or device change.
+Choose **最近收录** in the homepage directory for the 26 recent additions. The footer counts days, hours, minutes and seconds from **20 November 2026 at 00:00 Beijing time (UTC+8)**. It uses the same start time after a reload or device change.
 
 When opened from a local file, pages that need HTTP point to the [setup guide](portal/local-services.html). With the static server running, the portal opens them directly. Campus Market, Blog Platform and Stock Quote API each require a separate service.
 
 | Project | What it does | Entry |
 | --- | --- | --- |
+| [InkRun](portal/downloads.html#inkrun) | Complete names, pair brackets and quotes, edit SH and BAT scripts, run interactive examples or connect an AI assistant. | [Visit](https://etherealnymph.github.io/web-projects/portal/downloads.html#inkrun) · [Guide](InkRun/README.md) |
+| [Starbloom](starbloom/index.html) | Fly through flowers in deep space, following whales and migrating birds. | [Visit](https://etherealnymph.github.io/web-projects/starbloom/index.html) · [Guide](starbloom/README.md) |
+| [Field Drift](field-drift/index.html) | Ride seven magnetic routes, fly in endless mode or explore nine physics labs. | [Visit](https://etherealnymph.github.io/web-projects/field-drift/index.html) · [Guide](field-drift/README.md) |
 | [AI Tools Directory](ai-tools/index.html) | Open 9 Chinese and 4 international AI services by logo, including MiniMax China and GLM. | [Visit](https://etherealnymph.github.io/web-projects/ai-tools/index.html) · [Guide](ai-tools/README.md) |
 | [Perilune](lunar-descent/index.html) | Land a lunar module and rewind to retry a rescue after a fault. | [Visit](https://etherealnymph.github.io/web-projects/lunar-descent/index.html) · [Guide](lunar-descent/README.md) |
+| [Rune Relay](PocketArcade/web/extra/runes.html) | Switch rune rules to solve eight puzzles. | [Visit](https://etherealnymph.github.io/web-projects/PocketArcade/web/extra/runes.html) · [Guide](PocketArcade/README.md) |
+| [Hexbloom](PocketArcade/web/extra/hex.html) | Plant seeds on a hex grid and capture flower cores. | [Visit](https://etherealnymph.github.io/web-projects/PocketArcade/web/extra/hex.html) · [Guide](PocketArcade/README.md) |
 | [Riftwing](riftwing/index.html) | Pilot a fighter through planetary rings, intercept torpedoes and take on the flagship. | [Visit](https://etherealnymph.github.io/web-projects/riftwing/index.html) · [Guide](riftwing/README.md) |
 | [Cellarium](cellarium/index.html) | Compare cellular automata side by side and rewind their population history. | [Visit](https://etherealnymph.github.io/web-projects/cellarium/index.html) · [Guide](cellarium/README.md) |
-| [OrbitPix](OrbitPix/app/index.html) | Turn photos taken from multiple angles into a rotatable 3D view. | [Visit](https://etherealnymph.github.io/web-projects/OrbitPix/app/index.html) · [Guide](OrbitPix/README.md) |
-| [Download Center](portal/downloads.html) | Find 17 software packages and four math practice papers by platform and format. | [Visit](https://etherealnymph.github.io/web-projects/portal/downloads.html) · [Guide](tools/README.md) |
-| [InkRun](portal/downloads.html#inkrun) | Edit documents and code on Android and run the local Python example. | [Visit](https://etherealnymph.github.io/web-projects/portal/downloads.html#inkrun) · [Guide](InkRun/README.md) |
+| [OrbitPix](OrbitPix/app/index.html) | Estimate a rear view, combine multiple angles, remove backgrounds, retouch and resize photos. | [Visit](https://etherealnymph.github.io/web-projects/OrbitPix/app/index.html) · [Guide](OrbitPix/README.md) |
+| [Download Center](portal/downloads.html) | Find 20 software packages and four math practice papers by platform and format. | [Visit](https://etherealnymph.github.io/web-projects/portal/downloads.html) · [Guide](tools/README.md) |
 | [StreamHarbor](portal/downloads.html#streamharbor) | Download web videos on Windows and Android. | [Visit](https://etherealnymph.github.io/web-projects/portal/downloads.html#streamharbor) · [Guide](streamharbor/README.md) |
 | [Invoice Studio](invoice-studio/index.html) | Rename PDF invoices locally, split them by budget and find possible unreimbursed invoices from the paid amount. | [Open](https://etherealnymph.github.io/web-projects/invoice-studio/) · [Guide](invoice-studio/README.md) |
 | AnalogIC · Analog integrated circuits | Browse analog IC projects and Cadence pre-simulation reports, search for schematics and papers, and run CircuitJS experiments. | [Visit AnalogIC](https://etherealnymph.github.io/analogic/index.html) |
@@ -68,7 +80,7 @@ When opened from a local file, pages that need HTTP point to the [setup guide](p
 
 ## Sections
 
-The 11 sections contain 120 cards. [Site search](portal/search.html) groups them by primary URL into 105 projects. A bookmark follows the same project across sections.
+The 11 sections contain 127 cards. [Site search](portal/search.html) groups them by primary URL into 108 projects. A bookmark follows the same project across sections.
 
 | Section | Cards | What you can do | Page and source |
 | --- | --- | --- | --- |
@@ -77,8 +89,8 @@ The 11 sections contain 120 cards. [Site search](portal/search.html) groups them
 | [Study & Competitions](portal/docs/sections/learning-quiz/README_EN.md) | 5 | Courses, quizzes, competitions, faculty profiles and student projects | [Visit](https://etherealnymph.github.io/web-projects/portal/learning-quiz.html) · [`portal/learning-quiz.html`](portal/learning-quiz.html) |
 | [Daily Check-ins](portal/docs/sections/checkin/README_EN.md) | 5 | Check-in pages and service dashboards | [Visit](https://etherealnymph.github.io/web-projects/portal/checkin.html) · [`portal/checkin.html`](portal/checkin.html) |
 | [Engineering Community](portal/docs/sections/forum/README_EN.md) | 6 | Electronics forums, discussion boards and course notes | [Visit](https://etherealnymph.github.io/web-projects/portal/forum.html) · [`portal/forum.html`](portal/forum.html) |
-| [Local Projects](portal/docs/sections/projects/README_EN.md) | 43 | Labs, tools, downloads, virtual worlds and local services | [Visit](https://etherealnymph.github.io/web-projects/portal/projects.html) · [`portal/projects.html`](portal/projects.html) |
-| [Games](portal/docs/sections/games/README_EN.md) | 20 | Lunar landing, space combat, racing, capture the flag and city tours | [Visit](https://etherealnymph.github.io/web-projects/portal/games.html) · [`portal/games.html`](portal/games.html) |
+| [Local Projects](portal/docs/sections/projects/README_EN.md) | 46 | Labs, tools, downloads, virtual worlds and local services | [Visit](https://etherealnymph.github.io/web-projects/portal/projects.html) · [`portal/projects.html`](portal/projects.html) |
+| [Games](portal/docs/sections/games/README_EN.md) | 24 | Lunar landing, space combat, racing, capture the flag and city tours | [Visit](https://etherealnymph.github.io/web-projects/portal/games.html) · [`portal/games.html`](portal/games.html) |
 | [Books](portal/docs/sections/books/README_EN.md) | 3 | Chinese book search and reading portals | [Visit](https://etherealnymph.github.io/web-projects/portal/books.html) · [`portal/books.html`](portal/books.html) |
 | [AI Tools & Services](portal/docs/sections/ai/README_EN.md) | 17 | Chat, creative tools and service dashboards | [Visit](https://etherealnymph.github.io/web-projects/portal/ai.html) · [`portal/ai.html`](portal/ai.html) |
 | [Electronic Design](portal/docs/sections/eda/README_EN.md) | 11 | Datasheets, simulation models and online tools | [Visit](https://etherealnymph.github.io/web-projects/portal/eda.html) · [`portal/eda.html`](portal/eda.html) |
@@ -109,7 +121,7 @@ The page column uses the repository’s GitHub Pages URLs. Run your local checko
 | **Bilingual Dictionary** / 中英双语词典 | [EN](bilingual-dictionary/README_EN.md) · [中文](bilingual-dictionary/README_CN.md) | [Open](https://etherealnymph.github.io/web-projects/bilingual-dictionary/) | 1,684-entry EN⇄ZH dictionary for electronics and CS. |
 | **Blog Platform** / 博客平台 | [EN](blog-platform/README_EN.md) · [中文](blog-platform/README_CN.md) | — | Express + MongoDB blog with invite-only accounts (server-side). |
 | **Circuit Lab** / 观澜电路 | [EN](circuit-lab/README_EN.md) · [中文](circuit-lab/README_CN.md) | [Open](https://etherealnymph.github.io/web-projects/circuit-lab/) | Real ngspice WebAssembly circuit simulation workbench. |
-| **Field Drift** / 场海 | [EN](field-drift/README_EN.md) · [中文](field-drift/README_CN.md) | [Open](https://etherealnymph.github.io/web-projects/field-drift/) | Electromagnetic drifting game, nine physics labs and a field studio. |
+| **Field Drift** / 场海 | [EN](field-drift/README_EN.md) · [中文](field-drift/README_CN.md) | [Open](https://etherealnymph.github.io/web-projects/field-drift/) | Ride seven magnetic routes, fly in endless mode or explore nine physics labs. |
 | **Fourier Contour** / 圆上之圆 | [EN](fourier-contour/README_EN.md) · [中文](fourier-contour/README_CN.md) | [Open](https://etherealnymph.github.io/web-projects/fourier-contour/) | Epicycle drawing and image → Fourier parameter documents. |
 | **GM/ID Studio** / GM/ID 设计工作台 | [EN](gm-id-studio/README_EN.md) · [中文](gm-id-studio/README_CN.md) | [Open](https://etherealnymph.github.io/web-projects/gm-id-studio/dist/GM-ID-Studio.html) | gm/Id transistor sizing workbench on a TSMC 0.18 µm RF model card. |
 | **Insight Space** / 体悟集 | [EN](insight-space/README_EN.md) · [中文](insight-space/README_CN.md) | [Open](https://etherealnymph.github.io/web-projects/insight-space/) | Private invite-only journal with optional Supabase backend. |

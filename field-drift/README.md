@@ -4,6 +4,13 @@
 
 # Field Drift · 场海
 
+**[开始飞行](index.html)** · 七条航线、无尽飞行和辅助飞行。按住或按空格上升，松开下滑。Shift 换极，E 开脉冲，Esc 暂停。[原版实验室](lab.html) 继续保留。
+
+![新版飞行画面](docs/flight.png)
+
+## 物理实验室
+
+
 **An electromagnetic sandbox: drift through q(E+v×B) fields, run nine intuition labs, and build your own field sources.**
 
 电磁场沙盒：在 q(E+v×B) 场中漂流，做九个物理直觉实验，并搭建自己的场源。

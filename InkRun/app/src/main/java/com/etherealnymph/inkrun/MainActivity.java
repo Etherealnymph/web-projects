@@ -37,6 +37,8 @@ public final class MainActivity extends Activity {
     private JSONObject pending;
     private Intent initialFile;
     private boolean ready;
+    private final Terminal terminal=new Terminal();
+    private final java.util.concurrent.atomic.AtomicReference<ChatService> chat = new java.util.concurrent.atomic.AtomicReference<>();
 
     @Override public void onCreate(Bundle saved) {
         super.onCreate(saved);
@@ -66,6 +68,8 @@ public final class MainActivity extends Activity {
             Uri url=r.getUrl();
             if ("https".equals(url.getScheme()) && "inkrun.invalid".equals(url.getAuthority()) && "GET".equals(r.getMethod())) {
                 String path=url.getPath();
+                if(!r.isForMainFrame() && path!=null && path.startsWith("/terminal/"))
+                    return terminal.read(path.substring(10));
                 if(path!=null && path.matches("/[a-zA-Z0-9._/-]+") && !path.contains("..") &&
                         (!r.isForMainFrame()||HOME.equals(url.toString()))) {
                     path=path.substring(1);
@@ -130,6 +134,7 @@ public final class MainActivity extends Activity {
     }
 
     private final class Bridge {
+        @JavascriptInterface public boolean dark(){return Appearance.dark(MainActivity.this);}
         @JavascriptInterface public void post(String raw) {
             IO.execute(()->{
                 int id=0;
@@ -153,6 +158,31 @@ public final class MainActivity extends Activity {
 
     private void handle(int id,String op,JSONObject r)throws Exception {
         switch(op){
+            case "gbSize":reply(id,new JSONObject().put("size",r.getString("text").getBytes("GB18030").length));break;
+            case "startInput": terminal.begin(r.getString("run"));reply(id,new JSONObject());break;
+            case "input": terminal.line(r.getString("run"),r.optString("line"),r.optBoolean("eof"));break;
+            case "endInput": terminal.close();break;
+            case "cancelChat": {
+                ChatService c=chat.get();
+                if(c!=null&&c.id==r.optInt("request")&&chat.compareAndSet(c,null))c.cancel();
+                break;
+            }
+            case "chat": {
+                ChatService task=new ChatService(id);
+                if(!chat.compareAndSet(null,task)){error(id,"正在等待上次请求完成。");break;}
+                new Thread(()->{
+                    try{
+                        String result=task.ask(r);
+                        if(chat.compareAndSet(task,null))reply(id,new JSONObject().put("content",result));
+                    }catch(Exception e){
+                        String msg=e.getMessage();
+                        if(msg==null||!msg.matches("^(请|服务|密钥|答复|对话|已取消).{0,55}$"))
+                            msg="无法读取答复，请检查网络、HTTPS 接口和模型名称。";
+                        if(chat.compareAndSet(task,null))error(id,msg);
+                    }finally{chat.compareAndSet(task,null);}
+                },"InkRun-AI").start();
+                break;
+            }
             case "init":
                 reply(id,drafts.load().put("night",Appearance.night(this)));
                 break;
@@ -262,6 +292,9 @@ public final class MainActivity extends Activity {
         if(web!=null){
             web.removeJavascriptInterface("Ink");web.stopLoading();web.destroy();web=null;
         }
+        terminal.close();
+        ChatService task=chat.getAndSet(null);
+        if(task!=null)new Thread(task::cancel).start();
         super.onDestroy();
     }
 }

@@ -2,7 +2,7 @@ import * as T from 'three'
 import {makeFox} from './fox'
 import {buildObject,prepareViews} from './reconstruct'
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js'
-export {decode} from './reconstruct'
+export {decode,plainMask} from './reconstruct'
 const cache=new WeakMap()
 async function glb(data){
   if(typeof data!=='string'||data.length>45000000)throw Error('GLB 数据无效或超过 32 MB')

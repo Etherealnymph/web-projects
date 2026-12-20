@@ -1,4 +1,4 @@
-StreamHarbor   1.0.0
+StreamHarbor   1.0.1
 作者：Etherealnymph  https://etherealnymph.github.io/web-projects/index.html
 网页视频下载工具  ·  Windows x64 / Android 10 及以上
 

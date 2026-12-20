@@ -27,6 +27,16 @@ Insight Space is a small private community site: recommendations, diaries, poetr
 - Two modes: local IndexedDB (open and go) or Supabase (real accounts, permissions, cross-device sync).
 - No build step: native ES modules with a pinned local Supabase SDK.
 
+## Export a Markdown archive
+
+After signing in, select **Export all visible posts (.md)** on Home or your profile. The browser downloads a single Markdown file grouped by module. Members get readable posts, their saved drafts in accessible modules, and the associated comments and replies. Module access, reading windows and audience restrictions apply across all pages, regardless of active searches or filters.
+
+Superadmins can also use **Export all posts (.md)** in Admin to include private posts and saved drafts from every author. The existing admin JSON export and single-post Markdown download remain available.
+
+On Android, [GuanlanInsight Next 1.4.3](../portal/downloads.html#insight) saves bulk Markdown exports directly to Downloads. Filenames include `all` for a site-wide archive or `visible` for the current member’s archive. Repeating an export on the same day keeps earlier copies.
+
+The file includes titles, authors, timestamps, tags, links to the original posts and attachment references. Open private attachments while signed in to the site. Local attachments require the original browser and device. The archive excludes attachment binaries, private messages, passwords, invite codes and unsaved editor drafts.
+
 ## Live entry
 
 | Entry | Link |

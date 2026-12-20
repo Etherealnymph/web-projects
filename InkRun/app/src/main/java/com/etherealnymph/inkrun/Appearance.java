@@ -21,6 +21,7 @@ final class Appearance {
     static void bars(Activity a){
         boolean dark=dark(a);
         Window w=a.getWindow();
+        w.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(paper(dark)));
         w.setStatusBarColor(paper(dark));
         w.setNavigationBarColor(paper(dark));
         int flags=View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR|View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;

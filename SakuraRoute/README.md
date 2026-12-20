@@ -1,0 +1,19 @@
+# SakuraRoute
+
+[作者 Etherealnymph](https://etherealnymph.github.io/web-projects/index.html)
+
+Windows 版沿用已有 SakuraCat 的本地分流和同步功能。Android 版提供本机规则管理、匹配预览、文件导入和配置副本导出。两端都能查询网址指向的公网 IP 属地。
+
+## 使用
+
+- Windows 运行 `SakuraRoute.exe`。可设置代理、直连、子域名范围和启用状态。在顶栏打开「IP 属地」。未安装对应客户端时仍可进行独立查询。
+- Android 8.0 及以上安装 `SakuraRoute-1.0.0.apk`。选择「分流规则」添加、停用或编辑条目。输入域名时可查看当前匹配。精确域名优先，子域名范围按更具体的后缀优先。
+- 两端互通使用 `sites.json`。手机通过「文件工具 → 导入 JSON」合并或明确确认替换。Windows 的规则文件位于本地应用数据目录的 SakuraCat-Rules 文件夹。需要手动恢复时请先备份原文件并关闭软件。
+- 安卓端在「文件工具」内填写目标客户端配置使用的代理组名。可以复制规则，导出 YAML 片段，或选择 UTF-8、4 MiB 内、含独立 `rules:` 列表的 Clash / Mihomo 配置。合并只更新带 SakuraRoute 标记的规则区块，经系统选择器另存副本。请在客户端打开副本后核对代理组和规则。移动版不会直接写其他应用的私有数据，也不提供 VPN 连接。导出的完整配置可能包含敏感信息，请留在自己的设备上。
+- 「IP 属地」支持域名、完整 HTTP(S) 网址和公网 IP。主动查询时仅提取主机名，公网 DNS 使用阿里 DNS 的 HTTPS 接口，也可选系统 DNS。代理可能改变解析结果。属地查询只把目标 IP 发往 [ipwho.is](https://ipwhois.io/) 或备用 [IP.SB](https://ip.sb/api/)。多个地址可以切换。归属地反映服务器或 CDN 节点的估计位置。
+- 设置里可选跟随系统、日间、夜间，调整字号和默认窗口尺寸。查属地不会自动新增规则。
+
+## 从源码构建
+
+Windows 需 Python 3、PySide6、PyYAML、PyInstaller。运行 `./build-windows.ps1`，产物在 `dist`。运行 `python tests/geo_test.py` 验证解析和隐私规则。加 `--live` 或运行 `python tests/ui.py` 将查询公共测试域名。
+Android 需 JDK 17、Python 3、Android SDK 34、Build Tools 34.0.0。设置 JAVA_HOME 和 ANDROID_HOME，运行 `./android/scripts/build.ps1`。另可运行 `./android/tests/unit.ps1` 检验解析、优先级与合并。私有签名材料只保存在本机，源码包不携带签名。

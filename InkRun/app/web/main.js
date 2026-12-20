@@ -1,20 +1,23 @@
+import {typeShortcut} from './pairs.js';
+import {assistant} from './assistant.js';
 import {call,signal} from './bridge.js';
 import {icon,decorate} from './icons.js';
 import {templates,samples} from './samples.js';
-import {decodeFile,encodeFile,ext,lang,runner,isWord,isHTML,fromBase64,limit} from './files.js';
-import {editorState,createView,updatePrefs,commands,changed,closeAux,format,getMarks,hasUndo,hasRedo} from './editor.js';
+import {decodeFile,encodeFile,ext,lang,runner,scriptType,isWord,isHTML,fromBase64,limit} from './files.js';
+import {nextSnippetField,hasNextSnippetField,editorState,createView,updatePrefs,commands,changed,closeAux,format,getMarks,hasUndo,hasRedo} from './editor.js';
 
 const $=s=>document.querySelector(s);
 const all=s=>[...document.querySelectorAll(s)];
 const root=document.documentElement;
 const tabs=[],dirtySessions=new Set();
-const defaults={theme:'system',font:15,ui:15,width:0,tab:4,wrap:true,numbers:true,suggest:true,keys:false};
+const defaults={theme:'system',font:15,ui:15,width:0,tab:4,wrap:true,numbers:true,suggest:true,autoPair:true,keys:true,
+  symbols:"{}:+-*&/\\()[];\"'=<>_#!|$%@\x60~^,?.",combos:''};
 let prefs={...defaults},night=false,view=null,active=null,ready=false,saving=false;
 let recent=[],snippets=[],running=null,warm=null,toastTimer,flushTimer,deadlineTimer,scrollTimer,dialogAction=null;
 const current=()=>tabs.find(t=>t.id===active);
 const identity=()=>Array.from(crypto.getRandomValues(new Uint32Array(3)),i=>i.toString(16).padStart(8,'0')).join('');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-const fileIcon=name=>isWord(name)?'doc':isHTML(name)?'globe':runner(name)||['json','java','css','kt','rs','xml','ts','sql','sh'].includes(ext(name))?'code':'text';
+const fileIcon=name=>isWord(name)?'doc':isHTML(name)?'globe':runner(name)||['json','java','css','kt','rs','xml','ts','sql','sh','bash','bat','cmd'].includes(ext(name))?'code':'text';
 function toast(message,long=false){
   clearTimeout(toastTimer);
   const out=$('#toast');out.textContent=message;out.hidden=false;
@@ -44,7 +47,7 @@ function syncCurrent(){
 function snapshot(tab){
   const {id,name,uri,hash,dirty,encoding,newline,protect,sample,scroll,left,stdin}=tab;
   const {head,anchor}=tab.state.selection.main;
-  return {id,name,uri,hash,dirty,encoding,newline,protect,sample,scroll,left,stdin,
+  return {id,name,uri,hash,dirty,encoding,newline,protect,sample,hint:!!tab.hint,scroll,left,stdin,
     text:tab.state.doc.toString(),marks:getMarks(tab.state),head,anchor};
 }
 function schedule(tab,immediate=false){
@@ -72,9 +75,10 @@ function update(u){
   const tab=current();
   if(!tab||u.view!==view)return;
   tab.state=u.state;
+  if(hasNextSnippetField(u.startState)!==hasNextSnippetField(u.state))syncFieldButton();
   if(changed(u)){
     tab.dirty=true;
-    tab.sample=false;
+    tab.sample=false;tab.hint=false;
     if(tab.output)tab.output.stale=true;
     $('#tabs .active')?.classList.add('dirty');
     updateStatus();
@@ -96,10 +100,10 @@ function create(data){
   tabs.push(t);
   return t;
 }
-function newFile(name,text='',sample=false){
+function newFile(name,text='',sample=false,hint=false){
   if(tabs.length>=24)return toast('最多可同时打开 24 个文件，请先关闭部分标签。');
-  const t=create({name,text,sample,dirty:!sample});
-  dirtySessions.add(t.id);select(t.id,!sample && !text);
+  const t=create({name,text,sample,hint,dirty:!sample,newline:scriptType(name)==='bat'?'CRLF':'LF'});
+  dirtySessions.add(t.id);select(t.id,!sample && !text && !hint);
 }
 function chooseName(name){
   const sep=name.lastIndexOf('.'),base=sep>0?name.slice(0,sep):name,tail=sep>0?name.slice(sep):'';
@@ -107,13 +111,22 @@ function chooseName(name){
   while(tabs.some(t=>t.name===result))result=base+' ('+(++count)+')'+tail;
   return result;
 }
+function revealTab(){
+  // Scroll only the file bar. Scrolling its ancestors can move an open
+  // dialog or an editor with an active on-screen keyboard.
+  const strip=$('#tabs'),selected=strip.querySelector('.active');
+  if(!selected||!strip.clientWidth)return;
+  const box=strip.getBoundingClientRect(),item=selected.getBoundingClientRect();
+  if(item.left<box.left||item.width>box.width)strip.scrollLeft+=item.left-box.left;
+  else if(item.right>box.right)strip.scrollLeft+=item.right-box.right;
+}
 function renderTabs(){
   $('#tabs').innerHTML=tabs.map(t=>'<div class="tab'+(t.id===active?' active':'')+(t.dirty?' dirty':'')+'">'+
     '<button role="tab" aria-selected="'+(t.id===active)+'" data-do="select" data-id="'+t.id+'">'+
     icon(fileIcon(t.name))+'<span class="label">'+esc(t.name)+'</span></button>'+
     '<button class="closeTab" data-do="close" data-id="'+t.id+'" aria-label="关闭 '+esc(t.name)+'">'+icon('close')+'</button></div>').join('');
   $('#count').textContent=tabs.length;
-  $('#tabs .active')?.scrollIntoView({inline:'nearest',block:'nearest'});
+  revealTab();
 }
 function select(id,newly=false){
   if(warm&&warm.id!==id)releaseCompiler();
@@ -132,6 +145,7 @@ function select(id,newly=false){
   $('#format').hidden=ext(t?.name||'')!=='docx';
   renderTabs();
   if(!t){
+    $('#seedBar').hidden=$('#hintCode').hidden=true;
     view?.destroy();view=null;
     hideOutput();schedule(null,true);return;
   }
@@ -167,10 +181,50 @@ function close(id=active,force=false){
   if(active===id){active=null;select(tabs[Math.min(index,tabs.length-1)]?.id||null);}
   else {renderTabs();schedule(null,true);}
 }
+function hintFor(t){
+  const key=runner(t.name)||scriptType(t.name)||ext(t.name);
+  return t.hint&&!t.uri&&!t.state.doc.length&&Object.hasOwn(samples,key)?samples[key]:'';
+}
+function sourceFor(t){return hintFor(t)||t.state.doc.toString();}
+function startWriting(keep){
+  const t=current(),example=t&&hintFor(t);
+  if(!example)return;
+  t.hint=false;
+  if(keep)view.dispatch({changes:{from:0,to:0,insert:example}});
+  updateStatus();schedule(t);view.focus();
+}
+const sizes=new WeakMap();
+function measure(t){
+  const doc=t.state.doc;
+  const style=t.encoding+'-'+t.newline;
+  let stat=sizes.get(doc);
+  if(!stat||stat.style!==style){
+    const text=doc.toString(),extra=t.newline==='CRLF'?doc.lines-1:0;
+    let units=0;
+    for(const ignored of text)units++;
+    const length=t.encoding.startsWith('UTF-16')?2+2*(text.length+extra):
+      new TextEncoder().encode(text).length+extra+(t.encoding==='UTF-8 BOM'?3:0);
+    stat={style,units,length,approx:t.encoding==='GB18030'||isWord(t.name)};
+    sizes.set(doc,stat);
+    if(t.encoding==='GB18030')call('gbSize',{text}).then(({size})=>{
+      if(!Number.isFinite(size))return;
+      stat.length=size+extra;stat.approx=false;
+      if(current()===t&&view.state.doc===doc)updateStatus();
+    }).catch(()=>{});
+  }
+  return stat;
+}
 function updateStatus(){
   const t=current();if(!t)return;
   const state=t.state;
   const {head,from,to}=state.selection.main,line=state.doc.lineAt(head);
+  const hint=hintFor(t);
+  $('#seedBar').hidden=$('#hintCode').hidden=!hint;
+  if(hint)$('#seedTitle').textContent=runner(t.name)?'示例 · 可直接运行':isHTML(t.name)?'示例 · 可预览':'示例';
+  if(hint&&$('#hintCode').textContent!==hint)$('#hintCode').textContent=hint;
+  const {units,length,approx}=measure(t);
+  $('#measure').textContent=units+' 字符 · '+(approx?'≈':'')+(length<1024?length+' B':(length/1024).toFixed(1)+' KiB');
+  $('#measure').title=(isWord(t.name)?'正文 UTF-8 估算':'编码后大小')+' · '+length+' 字节';
   $('#type').textContent=lang(t.name);
   $('#cursor').textContent=from!==to?'已选 '+(to-from)+' 字符':'行 '+line.number+'　列 '+(head-line.from+1);
   $('#state').textContent=t.dirty?'草稿 · '+t.encoding:t.sample?'示例 · '+t.encoding:t.encoding;
@@ -185,6 +239,8 @@ function updateActions(){
   run.className=running?'warn':'primary';
   run.innerHTML=running?icon('stop')+'停止':isHTML(t.name)?icon('eye')+'预览':runner(t.name)?icon('play')+'运行':icon('saveAs')+'另存';
   $('#keys').hidden=!prefs.keys;
+  syncFieldButton();
+  $('#keyReveal').hidden=prefs.keys;
 }
 
 function remember(t){
@@ -225,7 +281,9 @@ async function save(t,as=false,chosen){
   const snap=t.state,marks=getMarks(snap),text=snap.doc.toString();
   if(t.protect&&chosen===t.name&&!as)throw new Error('请选择副本名称。');
   const encoding=as&&ext(name)!==ext(t.name)?'UTF-8':t.encoding;
-  const payload=encodeFile(name,text,marks,encoding,t.newline);
+  const targetScript=scriptType(name);
+  const newline=as&&targetScript&&targetScript!==scriptType(t.name)?(targetScript==='bat'?'CRLF':'LF'):t.newline;
+  const payload=encodeFile(name,text,marks,encoding,newline);
   saving=true;updateActions();
   try{
     const dest=as||t.protect?'':t.uri;
@@ -239,7 +297,7 @@ async function save(t,as=false,chosen){
     if(!tabs.includes(t))return false;
     const untouched=t.state.doc.eq(snap.doc)&&JSON.stringify(getMarks(t.state))===JSON.stringify(marks);
     const newName=result.name||name, switchType=ext(newName)!==ext(t.name);
-    Object.assign(t,{name:newName,hash:result.hash,uri:result.uri,encoding:payload.encoding,dirty:!untouched,protect:false,sample:false});
+    Object.assign(t,{name:newName,hash:result.hash,uri:result.uri,encoding:payload.encoding,newline,dirty:!untouched,protect:false,sample:false});
     if(switchType){
       t.state=editorState({...snapshot(t),marks:ext(newName)==='docx'?getMarks(t.state):[]},prefs,update,act);
       t.output=null;
@@ -283,9 +341,19 @@ function sheet(title,html,action,done){
   view?.contentDOM.blur();
   $('#workspace').setAttribute('inert','');
   $('#sheetTitle').textContent=title;$('#sheetBody').innerHTML=html;
-  $('#sheetBody').scrollTop=0;$('#shade').hidden=false;
+  const body=$('#sheetBody'),footer=$('#sheetFooter');
+  decorate(body);
+  // Only the final action row belongs in the fixed footer. Rows next to
+  // editable fields and previous chat replies stay in their own context.
+  const actions=body.lastElementChild;
+  if(actions?.classList.contains('buttons')){
+    footer.replaceChildren(...actions.childNodes);
+    actions.remove();
+    footer.hidden=false;
+    footer.scrollTop=0;
+  }
+  $('#shade').hidden=false;body.scrollTop=0;
   dialogAction=action;sheetClosed=done;
-  decorate($('#sheetBody'));
 }
 const row=(key,symbol,title,detail='',cls='')=>'<button class="item '+cls+'" data-a="'+esc(key)+'">'+icon(symbol)+
     '<span class="trim">'+esc(title)+(detail?'<small>'+esc(detail)+'</small>':'')+'</span>'+icon('right')+'</button>';
@@ -296,7 +364,7 @@ function newDialog(){
   const items=Object.keys(templates).map(s=>[s,s==='other'?'自定义':s.toUpperCase()]);
   sheet('新建文件','<label>文件名和扩展名<input class="name" id="filename" value="'+esc(chooseName('笔记.txt'))+'" autocomplete="off" spellcheck="false"></label><h3>文件类型</h3>'+
     chips('ext',items,'txt')+'<p id="desc" class="note"></p>'+
-    '<label class="row" id="addSample" hidden><input id="seed" type="checkbox">填入可运行的示例</label>'+
+    '<label class="row" id="addSample" hidden><input id="seed" type="checkbox">直接把示例填入文件</label>'+
     '<div class="buttons"><button data-do="dismiss">取消</button><button class="primary" data-a="create">创建</button></div>',a=>{
       const input=$('#filename');
       if(a.startsWith('ext-')){
@@ -308,24 +376,30 @@ function newDialog(){
         if(key==='other'){input.focus();input.select();}
       }else if(a==='create'){
         const name=validate(input.value);
-        const body=$('#seed').checked?samples[ext(name)]||'':'';
-        dismiss();newFile(name,body);
+        const k=runner(name)||scriptType(name)||ext(name),example=Object.hasOwn(samples,k)?samples[k]:'';
+        const body=$('#seed').checked?example:'';
+        dismiss();newFile(name,body,false,!!example&&!body);
       }
     });
   function refresh(){
-    const name=$('#filename').value,k=ext(name),type=Object.hasOwn(templates,k)?k:'other';
+    const name=$('#filename').value,k=scriptType(name)||ext(name),type=Object.hasOwn(templates,k)?k:'other';
     all('[data-key=ext] button').forEach(b=>b.classList.toggle('on',b.dataset.a==='ext-'+type));
     $('#addSample').hidden=!Object.hasOwn(samples,k);
     $('#desc').textContent=k==='doc'?'Word 97–2003 文档，保存正文和段落。':k==='docx'?'Word 文档，支持基础文字格式与颜色。':
-      type==='other'?'可以输入任意文本文件名和扩展名，也可以不加扩展名。':runner(name)?'可以直接在手机上离线运行。':isHTML(name)?'支持本地预览和浏览器打开。':'以 UTF-8 编码创建，保存时选择手机目录。';
+      k==='sh'?'Shell 脚本 · UTF-8 / LF。可编辑、补全和保存，请在 Shell 环境运行。':
+      k==='bat'?'Windows 批处理 · UTF-8 / CRLF。可编辑、补全和保存，请在 Windows 运行。':
+      type==='other'?'可以输入任意文本文件名和扩展名，也可以不加扩展名。':runner(name)?'淡色示例可直接运行。点击示例开始自己写。':isHTML(name)?'支持本地预览和浏览器打开。':'以 UTF-8 编码创建，保存时选择手机目录。';
   }
   $('#filename').oninput=refresh;refresh();
 }
+const ai=assistant({sheet,dismiss,esc,toast,current,newFile,chooseName,sourceFor});
 function menu(){
   const t=current();
   sheet('更多操作','<div class="tiles">'+tile('new','plus','新建')+tile('open','folder','打开')+tile('recent','clock','最近打开')+
     (t?tile('saveAs','saveAs','另存为')+tile('snippets','snippet','代码片段')+tile('info','info','文件信息'):'')+'</div>'+
-    (t&&runner(t.name)?row('input','keyboard','运行输入','在运行前填写标准输入'):'')+
+    row('chat','code','AI 编程','提问、写代码、配置 API')+
+    (t?row('convert','snippet','代码转换','C 转 Python、TypeScript 转 JavaScript 与 AI 转换'):'')+
+    (t&&runner(t.name)?row('input','keyboard','运行输入','预先填写，或在程序运行中按提示逐行发送'):'')+
     (t&&isHTML(t.name)?row('browser','globe','在浏览器中打开'):'')+
     row('templates','code','示例文件')+row('settings','settings','编辑器设置')+row('help','info','使用说明与许可'),a=>{dismiss();act(a);});
 }
@@ -355,7 +429,7 @@ function sampleDialog(){
 }
 function info(){
   const t=current();if(!t)return;
-  const data=[['文件名',t.name],['类型',lang(t.name)],['字符与行数',t.state.doc.length+' 字符 · '+t.state.doc.lines+' 行'],
+  const data=[['文件名',t.name],['类型',lang(t.name)],['字符与行数',measure(t).units+' 字符 · '+t.state.doc.lines+' 行'],['文本大小',(measure(t).approx?'约 ':'')+measure(t).length+' 字节'],
     ['编码与换行',isWord(t.name)?t.encoding:t.encoding+' · '+t.newline],['保存状态',t.dirty?'已编辑，请保存到手机':t.uri?'已保存':t.sample?'示例文件':'待保存'],
     ['文件位置',t.uri?uriDisplay(t.uri):'应用内草稿']];
   sheet('文件信息',data.map(([k,v])=>'<h3>'+k+'</h3><div class="detail">'+esc(v)+'</div>').join('')+divider+
@@ -382,8 +456,9 @@ async function reload(t,force=false){
 
 function toolMenu(){
   sheet('编写工具','<div class="tiles">'+tile('find','search','查找替换')+tile('snippets','snippet','代码片段')+tile('keys','keyboard',prefs.keys?'隐藏符号栏':'显示符号栏')+'</div>'+
+    row('convert','code','代码转换')+row('chat','code','AI 编程')+
     row('store','snippet','收藏所选代码','未选中文字时，收藏当前文件内容')+
-    row('startCompletion','code','补全建议')+row('toggleComment','text','切换行注释')+
+    row('customKeys','keyboard','自定义快捷栏')+row('startCompletion','code','补全建议')+row('toggleComment','text','切换行注释')+
     '<div class="buttons"><button data-a="indentLess" class="soft">减少缩进</button><button data-a="indentMore" class="soft">增加缩进</button></div>',
     a=>{dismiss();act(a);});
 }
@@ -427,6 +502,67 @@ function editSnippet(index=-1,full=false){
     });
   $('#snippetBody').value=body;
 }
+const controlKeys=['⇥','←','→'];
+let keys=[];
+function parseKeys(chars,groups){
+  const combos=groups.trim().split(/\s+/u).filter(Boolean);
+  const single=[...chars.replace(/\s/gu,'')];
+  const symbols=[...new Set([...combos,...single])];
+  let error='';
+  if(!symbols.length)error='请至少填写一个快捷字符。';
+  else if(symbols.length>64)error='最多可设置 64 个快捷键。';
+  else if(combos.some(x=>[...x].length>12))error='每个组合键最多 12 个字符。';
+  else if(symbols.some(x=>/[\p{Cc}\p{Cf}]/u.test(x)))error='请移除不可见的控制字符。';
+  return {symbols,error};
+}
+function renderKeys(){
+  const bar=$('#keys');
+  const inputs=parseKeys(prefs.symbols,prefs.combos);
+  if(inputs.error){prefs.symbols=defaults.symbols;prefs.combos=defaults.combos;return renderKeys();}
+  const list=inputs.symbols;
+  keys=[...controlKeys,...list];
+  const key=(v,i)=>'<button type="button" data-key-index="'+i+'">'+esc(v)+'</button>';
+  const controls=controlKeys.map((v,i)=>'<button class="motion" data-key-index="'+i+'" aria-label="'+
+    ['插入缩进','光标左移','光标右移'][i]+'">'+v+'</button>').join('');
+  const symbols=list.map((v,i)=>key(v,i+3));
+  bar.innerHTML='<button data-do="customKeys" aria-label="自定义快捷栏" title="自定义快捷栏">'+icon('settings')+'</button>'+
+    '<button class="field-next" data-do="nextField" hidden>下一处 ⇥</button>'+
+    '<div class="key-scroll">'+symbols.slice(0,9).join('')+controls+symbols.slice(9).join('')+'</div>';
+}
+function syncFieldButton(){
+  const field=$('#keys .field-next');
+  if(field)field.hidden=!current()||!hasNextSnippetField(current().state);
+}
+function customKeys(returnToSettings=false){
+  const close=()=>{dismiss();if(returnToSettings)settings();};
+  sheet('自定义快捷栏',
+    '<label>单个字符<textarea id="keyChars" rows="2" maxlength="256" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea></label>'+
+    '<p class="note">按使用顺序输入，每个字符一个键。横滑快捷栏可以看到更多。</p>'+
+    '<label>组合键（选填）<input id="keyCombos" maxlength="832" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="例如  ==  !=  ++  ->  &amp;&amp;"></label>'+
+    '<p class="note">用空格分隔，组合键排在前面。相同的键只显示一次。</p>'+
+    '<h3 id="keyCount" aria-live="polite"></h3><div id="keyPreview"></div>'+
+    '<p class="note">另保留缩进和左右移动键。保存后自动显示快捷栏。</p>'+
+    '<div class="buttons"><button data-a="defaultKeys">恢复默认</button><button data-a="cancelKeys">取消</button>'+
+    '<button data-a="saveKeys" class="primary">保存</button></div>',a=>{
+      if(a==='cancelKeys')return close();
+      if(a==='defaultKeys'){chars.value=defaults.symbols;groups.value=defaults.combos;preview();return;}
+      if(a!=='saveKeys'||preview().error)return;
+      prefs.symbols=chars.value;prefs.combos=groups.value.trim();prefs.keys=true;
+      renderKeys();updateActions();schedule(null,true);close();
+    });
+  const chars=$('#keyChars'),groups=$('#keyCombos');
+  const preview=()=>{
+    const result=parseKeys(chars.value,groups.value);
+    const count=$('#keyCount');
+    count.textContent=result.error||('预览 · '+result.symbols.length+' / 64');
+    count.classList.toggle('invalid',!!result.error);
+    $('#keyPreview').innerHTML=result.symbols.slice(0,64).map(k=>'<span>'+esc(k)+'</span>').join('');
+    $('[data-a=saveKeys]').disabled=!!result.error;
+    return result;
+  };
+  chars.value=prefs.symbols;groups.value=prefs.combos;
+  chars.oninput=groups.oninput=preview;preview();
+}
 function settings(){
   const check=(key,label)=>'<label class="setting">'+label+'<input type="checkbox" data-option="'+key+'" '+(prefs[key]?'checked':'')+'></label>';
   const range=(key,label,min,max)=>'<label class="setting">'+label+' <span id="size-'+key+'">'+prefs[key]+' px</span><input type="range" min="'+min+'" max="'+max+'" value="'+prefs[key]+'" data-option="'+key+'"></label>';
@@ -435,8 +571,11 @@ function settings(){
     '<p class="note">工作区居中显示，宽度不会超过当前手机或分屏可用空间。</p>'+divider+
     range('font','编辑字号',11,28)+range('ui','界面字号',13,18)+
     '<h3>缩进空格数</h3>'+chips('tab',[[2,'2 格'],[4,'4 格'],[8,'8 格']],prefs.tab)+
-    check('wrap','代码自动换行')+check('numbers','显示行号与折叠')+check('suggest','代码补全')+check('keys','常用符号栏'),a=>{
-      if(a==='reset'){prefs={...defaults};applySettings();settings();return;}
+    check('wrap','代码自动换行')+check('numbers','显示行号与折叠')+check('suggest','代码补全')+
+    check('autoPair','自动配对括号和引号')+check('keys','显示快捷字符栏')+
+    row('customKeys','keyboard','自定义快捷栏','调整字符顺序，添加组合键'),a=>{
+      if(a==='customKeys')return customKeys(true);
+      if(a==='reset'){prefs={...defaults};renderKeys();applySettings();settings();return;}
       const [k,val]=a.split('-');
       prefs[k]=k==='theme'?val:Number(val);
       all('[data-key='+k+'] button').forEach(b=>b.classList.toggle('on',b.dataset.a===a));
@@ -470,8 +609,11 @@ function color(){
     });
 }
 function help(){
-  sheet('关于 InkRun','<p>版本 1.0.0 · 本地文档与代码编辑器</p><h3>文件与草稿</h3><p>打开文件时可以长按多选。保存和另存为通过系统文件选择器指定位置。草稿、光标、片段和最近记录存储在本应用内。卸载或清除数据会移除这些记录，请先保存重要内容。</p>'+
-    '<h3>离线运行</h3><p>可运行单文件 Python 3.12、C、C++ 和 JavaScript。输入面板支持一次性提供标准输入。Python 只含内置标准库子集。C 与 C++ 使用 WebAssembly，无法调用手机本机接口。JavaScript 提供 console、readline() 和 stdin。只运行可信代码。</p>'+
+  sheet('关于 InkRun','<p>版本 1.2.0 · 本地文档与代码编辑器</p><h3>文件与草稿</h3><p>打开文件时可以长按多选。保存和另存为通过系统文件选择器指定位置。草稿、光标、片段和最近记录存储在本应用内。卸载或清除数据会移除这些记录，请先保存重要内容。</p>'+
+    '<h3>快捷输入</h3><p>横滑底部快捷栏选字符。点左侧调节按钮，或在编写工具里点“自定义快捷栏”。输入 prin 后点候选项即可插入对应语言的输出语句，光标会停在引号内。也可输入 ret 补全 return，输入 fo 选择循环模板。模板内按 ⇥ 或 Tab 跳到下一个位置。外接键盘可按 Tab 或回车确认，Esc 收起。</p>'+
+    '<h3>变量和函数</h3><p>写下变量 areaWidth 或函数 areaOf 后，再输入 area 即可看到带类别的候选项。选中函数会补上括号，光标放在中间。原来已有的参数会保留。补全只读取当前文件，可离线使用。</p>'+
+    '<h3>括号和引号</h3><p>键盘和快捷栏都支持自动配对。选中文字后输入左括号或引号即可包住选区。输入已有的右半边会跳过它，空配对中按退格会同时删除两边。可在编辑器设置中分别开关代码补全与自动配对。</p>'+
+    '<h3>脚本文件</h3><p>点＋，选择 SH 或 BAT。新建 Shell 脚本使用 LF，Windows 批处理使用 CRLF。原有文件保留原来的换行。脚本可编辑、补全和保存，请在对应的系统环境运行。</p><h3>离线运行</h3><p>可运行单文件 Python 3.12、C、C++、Java 基础子集、JavaScript、TypeScript 和 SQLite。输入可预先填写，也能按提示逐行发送，EOF 表示输入结束。Java 面向基础练习，并非完整 JDK。TypeScript 仅去除类型注解。SQLite 每次从空数据库开始。Python 只含内置标准库子集。C 与 C++ 使用 WebAssembly，无法调用手机本机接口。JavaScript 提供 console、readline() 和 stdin。只运行可信代码。</p>'+
     '<h3>网页预览</h3><p>本地预览允许脚本执行，禁止联网。浏览器按钮把当前 HTML 的副本交给手机上可打开 HTML 的应用。联网内容由该应用处理。</p>'+
     '<h3>文件限制</h3><p>单个文件最多 8 MiB、正文最多 2,097,152 个字符。支持 UTF-8、带标记的 UTF-16 和 GB18030 文本。每次最多保留 24 个标签。</p>'+
     row('word','doc','Word 格式说明')+row('licenses','info','开源许可与来源'),async a=>{
@@ -530,11 +672,23 @@ function stopRun(reason='已停止',success=false){
     worker.onerror=releaseCompiler;
     warm={worker,type,id:tab.id,timer:setTimeout(releaseCompiler,45000)};
   } else worker.terminate();
+  if(running.session)signal('endInput');
   running=null;
+  $('#live').hidden=true;$('#liveText').value='';
   const o=outputFor(tab);o.kind=success?'ok':'fail';o.label=reason;
   updateActions();renderOutput();
 }
-function run(){
+function submitInput(eof){
+  if(!running?.waiting)return;
+  const line=$('#liveText').value,o=outputFor(running.tab);
+  signal('input',{run:running.session,eof,line:eof?'':line});
+  o.text+=eof?'[EOF]\n':line+'\n';o.label='运行中';
+  running.waiting=false;
+  $('#liveText').value='';$('#live').hidden=true;
+  running.timer=setTimeout(()=>stopRun('超时停止'),running.remaining);
+  running.lastStart=performance.now();renderOutput();
+}
+async function run(){
   const t=current();if(!t)return;
   if(running){stopRun();return;}
   if(isHTML(t.name))return htmlAction('preview');
@@ -549,10 +703,22 @@ function run(){
     o.text+='\n运行超过 90 秒，程序已停止。';
     stopRun('已超时');
   },90000);
-  running={worker,timer,tab:t,type};displayOutput('output');updateActions();
+  const session=window.Ink?.dark?identity():null;
+  running={worker,timer,tab:t,type,session,lastStart:start,remaining:90000};
+  displayOutput('output');updateActions();
   worker.onmessage=({data})=>{
     if(running?.worker!==worker||!data)return;
     switch(data.kind){
+      case 'need':
+        if(!running.session||running.waiting)break;
+        clearTimeout(running.timer);
+        running.remaining=Math.max(50,running.remaining-(performance.now()-running.lastStart));
+        running.waiting=true;o.label='等待输入';
+        displayOutput('output');
+        $('#live').hidden=false;
+        $('#liveText').focus({preventScroll:true});
+        $('#output').scrollTop=$('#output').scrollHeight;
+        break;
       case 'phase':o.label=String(data.label).slice(0,24);break;
       case 'out':
         o.text+=String(data.text).slice(0,132000-o.text.length);
@@ -569,12 +735,16 @@ function run(){
     if(running?.worker!==worker)return;
     o.text=(e.message||'运行环境加载失败。')+'\n请检查 Android 系统 WebView 是否为较新版本。';stopRun('出错');
   };
-  worker.postMessage({type,name:t.name,code:t.state.doc.toString(),stdin:t.stdin||''});
+  if(session){
+    try{await call('startInput',{run:session})}
+    catch(e){if(running?.worker===worker)stopRun('输入连接失败');throw e;}
+  }
+  if(running?.worker===worker)worker.postMessage({type,name:t.name,code:sourceFor(t),stdin:t.stdin||'',session});
 }
 async function htmlAction(action){
   const t=current();if(!t||!isHTML(t.name))return;
   flush();
-  const result=await call(action,{name:t.name,html:t.state.doc.toString()});
+  const result=await call(action,{name:t.name,html:sourceFor(t)});
   if(result.message)toast(result.message,true);
 }
 async function act(a,id=active){
@@ -588,8 +758,12 @@ async function act(a,id=active){
     return;
   }
   switch(a){
+    case 'blank':startWriting(false);break;
+    case 'keepExample':startWriting(true);break;
     case 'dismiss':dismiss();break;
     case 'menu':menu();break;
+    case 'convert':ai.convert();break;
+    case 'chat':ai.openChat();break;
     case 'new':newDialog();break;
     case 'open':flush();openFiles(await call('open'));break;
     case 'recent':listRecent();break;
@@ -607,6 +781,8 @@ async function act(a,id=active){
     case 'templates':sampleDialog();break;
     case 'snippets':snippetsDialog();break;
     case 'store':editSnippet(-1,true);break;
+    case 'customKeys':customKeys();break;
+    case 'nextField':if(view){nextSnippetField(view);view.focus();}break;
     case 'keys':prefs.keys=!prefs.keys;updateActions();schedule(null,true);break;
     case 'bold':case 'italic':case 'underline':case 'clearStyle':
       if(!format(view,{bold:'b',italic:'i',underline:'u',clearStyle:'clear'}[a]))toast('请先选中要设置格式的文字');break;
@@ -629,6 +805,7 @@ async function act(a,id=active){
     }
     case 'dismissOutput':if(running)stopRun();hideOutput();break;
     case 'back':
+      if(globalThis.ConversationList.cancelConfirmation())return;
       if(!$('#shade').hidden){dismiss();return;}
       if(view&&closeAux(view))return;
       if(!$('#result').hidden){if(running)stopRun();hideOutput();return;}
@@ -636,9 +813,15 @@ async function act(a,id=active){
   }
 }
 function events(){
+  if(window.ResizeObserver){
+    let width=0;
+    new ResizeObserver(([entry])=>{
+      const next=entry.contentRect.width;
+      if(next!==width){width=next;revealTab();}
+    }).observe($('#tabs'));
+  }else window.addEventListener('resize',revealTab);
   decorate();
-  const keys=['⇥','←','→','(',')','[',']','{','}','<','>',':',';','"',"'",'/','\\','=','_','-','+','*','#','!','&','|','$','%','@','\x60'];
-  $('#keys').innerHTML=keys.map((v,i)=>'<button data-key-index="'+i+'">'+esc(v)+'</button>').join('');
+  $('#hintCode').onclick=()=>startWriting(false);
   document.addEventListener('click',e=>{
     if(e.target===$('#shade'))return dismiss();
     const el=e.target.closest('button');if(!el||el.disabled)return;
@@ -647,12 +830,14 @@ function events(){
     else if(d.do)safely(()=>act(d.do,d.id));
     else if(d.keyIndex!=null&&view){
       const k=Number(d.keyIndex);
-      if(k===0)insert(' '.repeat(prefs.tab));
+      if(!current())return;
+      startWriting(false);
+      if(k===0){if(!nextSnippetField(view))insert(' '.repeat(prefs.tab));view.focus();}
       else if(k<=2){
         const next=view.moveByChar(view.state.selection.main,k===2).head;
         view.dispatch({selection:{anchor:Math.max(0,Math.min(view.state.doc.length,next))},scrollIntoView:true});
         view.focus();
-      }else insert(keys[k]);
+      }else typeShortcut(view,keys[k],prefs.autoPair);
     }
   });
   document.addEventListener('mousedown',e=>{
@@ -660,8 +845,11 @@ function events(){
   });
   document.addEventListener('keydown',e=>{
     if(e.key==='Escape'&&!$('#shade').hidden){e.preventDefault();dismiss();}
-    if(e.key==='Enter'&&e.target.id==='filename'&&!e.isComposing){e.preventDefault();$('#sheetBody .primary')?.click();}
+    if(e.key==='Enter'&&e.target.id==='filename'&&!e.isComposing){e.preventDefault();$('#sheetFooter .primary')?.click();}
   });
+  $('#liveSend').onclick=()=>submitInput(false);
+  $('#liveEnd').onclick=()=>submitInput(true);
+  $('#liveText').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();submitInput(false)}};
   $('#stdin').oninput=e=>{if(current()){current().stdin=e.target.value;schedule(current());}};
   document.addEventListener('visibilitychange',()=>{if(document.hidden){releaseCompiler();if(current())dirtySessions.add(active);flush();}});
   window.addEventListener('native',({detail:d})=>safely(()=>{
@@ -680,7 +868,10 @@ async function start(){
   if(meta){
     prefs={...defaults,...meta.prefs};recent=meta.recent||[];snippets=meta.snippets||[];
   }
-  applyTheme();
+  if(typeof prefs.symbols!=='string'||typeof prefs.combos!=='string'){
+    prefs.symbols=defaults.symbols;prefs.combos=defaults.combos;
+  }
+  renderKeys();applyTheme();
   if(meta) {
     for(const data of seed.docs||[]){
       try{create(data);}catch(e){throw new Error('草稿读取失败，已保留原数据。'+e.message);}

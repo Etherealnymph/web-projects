@@ -26,6 +26,8 @@
     for (const {card} of items) tags.set(card.tag, card.tag);
   }
   const covers = new Map([
+    ["starbloom/index.html", "../starbloom/preview.png"],
+    ["field-drift/index.html", "../field-drift/docs/flight.png"],
     ["lunar-descent/index.html", "../lunar-descent/media/preview.png"],
     ["riftwing/index.html", "../riftwing/media/battle.jpg"],
     ["emberfall/index.html", "assets/covers/emberfall-760.jpg"],

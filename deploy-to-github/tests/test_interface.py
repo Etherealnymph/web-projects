@@ -36,7 +36,7 @@ class InterfaceTests(unittest.TestCase):
         root.update()
         ui.set_fonts(root, 10)
         prompt = tr('upload_prompt', 5, 'https://github.com/example/demo.git/main',
-                    'D:/Project/AnalogIC', tr('keep_prefix'), '新增 1 · 修改 4 · 删除 0')
+                    'projects/AnalogIC', tr('keep_prefix'), '新增 1 · 修改 4 · 删除 0')
         results = []
 
         def inspect():
@@ -176,7 +176,7 @@ class InterfaceTests(unittest.TestCase):
                     self.assert_english(dialog.window)
                     dialog.window.destroy()
                 owner.change_preference('language','zh')
-                self.assertEqual(win.title(),'GitHub 上传')
+                self.assertEqual(win.title(),'GitHub Deploy')
                 self.assertEqual(owner.message.get(),'用户输入')
                 self.assertEqual(owner.preview,preview)
                 self.assertFalse(callbacks,callbacks)

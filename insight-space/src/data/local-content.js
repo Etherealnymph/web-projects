@@ -4,7 +4,7 @@ import { uid, nowIso, SORTS, EXP } from '../core/util.js';
 import { pageOptions, facetsOf } from './query.js';
 import {
   buildIndex, countsOf, decorateContent, decorateComment, authorMapOf,
-  visibleModules, accessFor, canEditContent, canWriteModule, myReactions, resolveText,
+  isAdmin, accessFor, canEditContent, canWriteModule, myReactions, resolveText,
   awardExp,
 } from './local-core.js';
 
@@ -216,6 +216,23 @@ export function createContentsApi(ctx) {
       content.views = (content.views || 0) + 1;
       await ctx.save();
       return true;
+    },
+
+    /** 导出不受当前列表分页和筛选影响，只有超管可以包含其他人的草稿。 */
+    async exportAll({ signal } = {}) {
+      const db = await ctx.db();
+      signal?.throwIfAborted();
+      const user = ctx.user();
+      if (!user) throw fail('common.loginRequired');
+      if (user.status === 'disabled') throw fail('common.noPermission');
+      const items = isAdmin(user) ? db.contents : filterContents(db, user).items;
+      const ids = new Set(items.map((item) => item.id));
+      const modules = new Map(db.modules.map((m) => [m.id, m]));
+      const authors = new Map(db.users.map(({ id, nickname, username }) => [id, { nickname, username }]));
+      return {
+        contents: items.map((item) => ({ ...item, module: modules.get(item.moduleId), author: authors.get(item.authorId) })),
+        comments: db.comments.filter((c) => ids.has(c.contentId)).map((c) => ({ ...c, author: authors.get(c.authorId) })),
+      };
     },
 
     /** 后台：所有内容（含草稿） */

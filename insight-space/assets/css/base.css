@@ -109,11 +109,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
   background: var(--bg);
 }
-.boot-mark {
-  width: 74px; height: 74px; border-radius: 22px;
+.boot-mark, .brand__mark {
   display: grid; place-items: center;
-  font-family: var(--font-serif); font-size: 40px; color: var(--accent-ink);
-  background: url(../icon.svg) center/contain no-repeat;
+  font-size: 0; color: transparent;
+  background: url(../icon.svg?v=book1) center/contain no-repeat;
+}
+.boot-mark {
+  width: 74px; height: 74px;
   transform-origin: center bottom;
   animation: bootBounce 1.5s linear infinite;
 }
@@ -193,9 +195,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .topbar__inner { width: 100%; max-width: var(--content-w); margin: 0 auto; display: flex; align-items: center; gap: 12px; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .04em; }
 .brand__mark {
-  width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center;
-  font-family: var(--font-serif); font-size: 19px; color: var(--accent-ink);
-  background: url(../icon.svg) center/contain no-repeat;
+  width: 34px; height: 34px;
 }
 .brand__text { font-size: 16px; }
 .brand__sub { font-size: 11px; color: var(--muted); letter-spacing: .22em; text-transform: uppercase; }

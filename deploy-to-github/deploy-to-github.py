@@ -508,6 +508,7 @@ class DeployWindow:
         self.push_button = ttk.Button(footer, text=tr('upload'), command=self.upload, state="disabled")
         self.push_button.pack(side="left")
         ttk.Label(body, textvariable=self.status, wraplength=710).grid(row=9, columnspan=2, sticky="w", pady=(8, 0))
+        window.bind("<Destroy>", self._cancel_updates, add="+")
         self.watch_theme()
         self.load()
         self.update_mapping()
@@ -515,7 +516,7 @@ class DeployWindow:
         self.highlight_changed()
         for field in (self.remote, self.branch):
             field.trace_add("write", self.target_changed)
-        window.after(100, self.poll)
+        self._poll_id = window.after(100, self.poll)
 
     def setup_checkbutton(self):
         # Keep the native checkbutton bindings, replacing only clam's X indicator.
@@ -544,9 +545,16 @@ class DeployWindow:
             y = 10.5 * scale - abs(x + 0.5 - 6.5 * scale)
             self.checked.put("#ffffff", to=(x, round(y - 1.5 * scale), x + 1, round(y + 1.5 * scale)))
 
+    def _cancel_updates(self, event):
+        if event.widget is self.window:
+            for key in ("_theme_id", "_poll_id"):
+                timer = getattr(self, key, None)
+                if timer is not None:
+                    self.window.after_cancel(timer)
+
     def watch_theme(self):
         self.apply_theme()
-        self.window.after(1500, self.watch_theme)
+        self._theme_id = self.window.after(1500, self.watch_theme)
 
     def message_edited(self, *_):
         self.default_message = False
@@ -567,7 +575,7 @@ class DeployWindow:
             ui.set_fonts(self.window, value)
         elif key == "theme":
             self.apply_theme()
-        self.window.after_idle(lambda: self.window.event_generate("<<LayoutChanged>>"))
+        self.window.event_generate("<<LayoutChanged>>", when="tail")
         try:
             ui.save_preferences(PREFERENCES, self.preferences)
         except OSError:
@@ -1036,7 +1044,7 @@ class DeployWindow:
                 handler(result)
             if self.preview and self.preview.changes:
                 self.push_button.configure(state="normal")
-        self.window.after(100, self.poll)
+        self._poll_id = self.window.after(100, self.poll)
 
     def close(self):
         if self.busy:
@@ -1048,7 +1056,11 @@ class DeployWindow:
 
 if __name__ == "__main__":
     window = tk.Tk()
-    set_language(ui.load_preferences(PREFERENCES)["language"])
+    window.withdraw()
+    startup = ui.load_preferences(PREFERENCES)
+    dark_start = system_dark() if startup["theme"] == "system" else startup["theme"] == "dark"
+    window.configure(background="#1b222b" if dark_start else "#f2f5f9")
+    set_language(startup["language"])
     try:
         args = sys.argv[1:]
         collaboration = len(args) >= 2 and args[0] == "--collab"
@@ -1057,6 +1069,9 @@ if __name__ == "__main__":
             raise RuntimeError(tr('repo_required', source))
         message = " ".join(args[2:] if collaboration else args)
         app = DeployWindow(window, source, message)
+        window.update_idletasks()
+        ui.title_bar(window, app.dark)
+        window.deiconify()
         if collaboration:
             window.after_idle(app.collaborate)
     except (OSError, RuntimeError) as error:

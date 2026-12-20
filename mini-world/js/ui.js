@@ -47,6 +47,7 @@
       this.renderMessages();
       this.renderNotes();
       this.initWorkshop();
+      this.discussions = new MW.GameChats(this);
       this.aiLog('system', '你好，我是世界建筑师。告诉我你想建什么——比如「建一座大雁塔」「盖一栋玻璃幕墙图书馆」。建筑会出现在你前方 20 格。');
 
       document.addEventListener('pointerdown', () => MW.SFX.init(), { once: true });
@@ -442,13 +443,13 @@
       if (aiForm) aiForm.addEventListener('submit', e => {
         e.preventDefault();
         const text = this.$('ai-text').value.trim();
-        if (!text) return;
-        this.$('ai-text').value = '';
-        this.g.architect?.generate(text);
+        if (!text || !this.g.architect || this.g.architect.busy) return;
+        this.discussions.build.current.draft = this.$('ai-text').value = '';
+        this.g.architect.generate(text);
       });
       const aiText = this.$('ai-text');
       if (aiText) aiText.addEventListener('keydown', e => {
-        if (e.key === 'Enter' && !e.shiftKey) {
+        if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
           e.preventDefault();
           this.$('ai-form').dispatchEvent(new Event('submit', { cancelable: true }));
         }
@@ -577,21 +578,7 @@
           this.g.importWeaponData(data);
         } catch (err) { this.toast('导入失败：' + err.message, 'bad'); }
       });
-      this.$('btn-ai-weapon')?.addEventListener('click', async () => {
-        const input = this.$('model-ai-input');
-        const v = input.value.trim();
-        if (!v) { this.toast('先描述一下武器', 'bad'); return; }
-        const btn = this.$('btn-ai-weapon');
-        btn.disabled = true;
-        btn.textContent = '生成中……';
-        try {
-          const def = await this.g.generateWeaponAI(v);
-          if (def) { this.selectedWeapon = def.id; this.refreshWorkshop(); }
-        } finally {
-          btn.disabled = false;
-          btn.textContent = '✦ AI 生成武器';
-        }
-      });
+      this.$('btn-ai-weapon')?.addEventListener('click', () => this.discussions.generateModel());
       this.$('btn-apply-character')?.addEventListener('click', () => {
         this.g.applyPlayerSkin(Object.assign({}, this.selectedCharacter.spec));
       });
@@ -1088,15 +1075,8 @@
     /* =======================================================
        AI 建筑师
        ======================================================= */
-    aiLog(role, text) {
-      const log = this.$('ai-log');
-      if (!log) return;
-      const el = document.createElement('div');
-      el.className = 'msg ' + role;
-      el.textContent = text;
-      log.appendChild(el);
-      while (log.children.length > 60) log.removeChild(log.firstChild);
-      log.scrollTop = log.scrollHeight;
+    aiLog(role, text, prompt = '') {
+      this.discussions.log('build', role, text, prompt);
     }
 
     setAiBusy(busy) {
@@ -1132,20 +1112,41 @@
       if (result && !hasKey) { result.textContent = '未配置 · 本地模式'; result.className = 'api-test'; }
     }
 
-    aiImage(url) {
+    async aiImage(url) {
       const wrap = this.$('ai-image-wrap');
       if (!wrap) return;
-      if (!url) { wrap.classList.add('hidden'); return; }
-      this.$('ai-image').src = url;
-      wrap.classList.remove('hidden');
       clearTimeout(this.aiImageTimer);
-      this.aiImageTimer = setTimeout(() => wrap.classList.add('hidden'), 15000);
+      this.imageLoad?.abort();
+      this.imageLoad = null;
+      wrap.classList.add('hidden');
+      this.$('ai-image').removeAttribute('src');
+      if (this.referenceURL) URL.revokeObjectURL(this.referenceURL);
+      this.referenceURL = null;
+      if (!url) return;
+      const task = this.imageLoad = new AbortController();
+      const timer = setTimeout(() => task.abort(), 9000);
+      try {
+        const reply = await fetch(url, {cache:'no-store', credentials:'omit', referrerPolicy:'no-referrer', signal:task.signal});
+        if (!reply.ok || task.signal.aborted) return;
+        const file = await reply.blob();
+        if (task.signal.aborted || this.imageLoad !== task || !file.type.startsWith('image/')) return;
+        this.referenceURL = URL.createObjectURL(file);
+        this.$('ai-image').src = this.referenceURL;
+        wrap.classList.remove('hidden');
+        this.aiImageTimer = setTimeout(() => this.aiImage(null), 15000);
+      } catch (_) {
+        // A missing, blocked or discarded thumbnail must not interrupt the build.
+      } finally {
+        clearTimeout(timer);
+        if (this.imageLoad === task) this.imageLoad = null;
+      }
     }
 
     aiSetProgress(pct, remain) {
       const wrap = this.$('ai-progress-wrap');
       if (!wrap) return;
       wrap.classList.remove('hidden');
+      clearTimeout(this._aiProgTimer);
       this.$('ai-progress-fill').style.width = Math.round(pct * 100) + '%';
       this.$('ai-progress-text').textContent = remain > 0 ? `剩余 ${remain} 块` : '完成';
       if (pct >= 1) {

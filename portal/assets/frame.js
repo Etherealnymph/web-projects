@@ -38,13 +38,29 @@
     }
     return a;
   }
+  // Match the entry URL so the same project keeps its mark in every section.
+  const marks = new Map([
+    ["insight-space/index.html", "insight-space/assets/icon.svg?v=book1"],
+    ["portal/downloads.html#inkrun", "InkRun/art/inkrun.svg"],
+    ["starbloom/index.html", "starbloom/art/icon.svg"],
+    ["field-drift/index.html", "field-drift/art/icon.svg"]
+  ]);
+  function projectMark(card, size) {
+    const mark = marks.get(card.entries[0]?.href);
+    if (!mark) return null;
+    const image = element("img", "project-mark");
+    image.src = prefix + mark;
+    image.alt = "";
+    image.width = image.height = size;
+    return image;
+  }
   function buildCard({card, section, key}) {
     const node = element("article", "card");
     node.dataset.key = key;
     node.dataset.tag = card.tag;
     node.dataset.section = section.id;
     const meta = element("div", "tile-meta", card.tag);
-    meta.prepend(icon(section.id));
+    meta.prepend(projectMark(card, 19) || icon(section.id));
     const pin = element("button", "pin-btn");
     pin.type = "button";
     pin.setAttribute("aria-label", "收藏" + card.title);
@@ -236,7 +252,7 @@
     }
     groups.set(section.id, {title:section.title, items});
   }
-  window.PortalUI = {element, icon, buildCard, entryURL, norm, groups, all};
+  window.PortalUI = {element, icon, projectMark, buildCard, entryURL, norm, groups, all};
   const nav = $("mainNav");
   const menu = nav.querySelector("details");
   const toggle = $("openNav");

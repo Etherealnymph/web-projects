@@ -6,7 +6,7 @@ using System.Windows.Forms;
 [assembly:AssemblyTitle("StreamHarbor")]
 [assembly:AssemblyDescription("网页视频下载工具")]
 [assembly:AssemblyProduct("StreamHarbor")]
-[assembly:AssemblyVersion("1.0.0.0")]
+[assembly:AssemblyVersion("1.0.1.0")]
 
 internal static class Launcher {
     [STAThread]

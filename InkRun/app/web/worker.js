@@ -1,4 +1,6 @@
 // A new, short-lived worker for each run. Nothing in this file calls the Android bridge.
+import {transform} from 'sucrase';
+import {runJava} from './java.js';
 import {createCompiler} from '@live-codes/clang-wasm';
 const send=self.postMessage.bind(self);
 const maxOutput=128*1024;
@@ -15,7 +17,27 @@ const write=s=>{
 };
 function phase(label){send({kind:'phase',label});}
 
-async function python({code,name,stdin}) {
+// Only the worker blocks for terminal I/O. Terminate or EOF releases it
+// immediately. A prefilled stdin can still be used without interactive mode.
+function terminal({stdin='',session}){
+  const preset=stdin.replace(/\r\n?/g,'\n').split('\n');
+  if(preset.at(-1)==='')preset.pop();
+  let at=0,ended=false;
+  return ()=>{
+    if(at<preset.length)return preset[at++];
+    if(!session||ended)return null;
+    flush();send({kind:'need'});
+    for(;;){
+      const req=new XMLHttpRequest();
+      req.open('GET','/terminal/'+session,false);req.send(null);
+      if(req.status!==200)throw Error('交互输入通道已关闭。');
+      if(req.responseText==='wait')continue;
+      if(req.responseText.startsWith('line'))return req.responseText.slice(4);
+      ended=true;return null;
+    }
+  };
+}
+async function python({code,name,stdin,session}) {
   phase('加载 Python 3.12');
   importScripts('/py/pyodide.js');
   const vm=await self.loadPyodide({indexURL:location.origin+'/py/',fullStdLib:false});
@@ -26,11 +48,13 @@ async function python({code,name,stdin}) {
   vm.setStdout(pipe());vm.setStderr(pipe());
   vm.globals.set('_ink_source',code);
   vm.globals.set('_ink_filename',name);
-  vm.globals.set('_ink_input',stdin);
+  const next=terminal({stdin,session});
+  vm.setStdin({stdin:()=>{const s=next();return s==null?undefined:s+'\n';},autoEOF:true});
+  if(!session)vm.globals.set('_ink_input',stdin);
   phase('正在运行');
   return vm.runPython([
     'import sys, io, traceback, linecache',
-    'sys.stdin = io.StringIO(_ink_input)',
+    session?'# terminal input':'sys.stdin = io.StringIO(_ink_input)',
     'sys.argv = [_ink_filename]',
     'linecache.cache[_ink_filename] = (len(_ink_source), None, _ink_source.splitlines(True), _ink_filename)',
     '_ns = {"__name__":"__main__", "__file__":_ink_filename}',
@@ -50,7 +74,7 @@ async function python({code,name,stdin}) {
   ].join('\n'));
 }
 let compiler;
-async function clang({code,type,stdin}) {
+async function clang({code,type,stdin,session}) {
   if(!compiler){
     phase('加载 Clang');
     compiler=await createCompiler(type,{baseUrl:location.origin+'/clang/',std:type==='cpp'?'gnu++20':'gnu17'});
@@ -58,15 +82,16 @@ async function clang({code,type,stdin}) {
   phase('正在编译并运行');
   // The toolchain can reuse parsed headers and compiled objects. Each program
   // still gets its own WASI instance with fresh input and output streams.
-  const result=await compiler.run(code,stdin);
+  const next=terminal({stdin,session});
+  const io={read(){const line=next();return line==null?null:line+'\n';},write};
+  const result=await compiler.run(code,session?io:stdin);
   if(result.errors?.length) write(result.errors.join('\n')+'\n');
   if(result.output && !result.errors?.length) write(result.output);
   return result.exitCode??1;
 }
-async function javascript({code,stdin}) {
+async function javascript({code,stdin,session}) {
   phase('正在运行');
-  const lines=stdin.split(/\r?\n/);
-  let pos=0;
+  const next=terminal({stdin,session});
   function format(value){
     if(typeof value==='string') return value;
     try{return JSON.stringify(value,null,2)??String(value);}catch{return String(value);}
@@ -75,8 +100,24 @@ async function javascript({code,stdin}) {
   const console={log,info:log,warn:log,error:log,debug:log,table:log,dir:log};
   const AsyncFunction=Object.getPrototypeOf(async function(){}).constructor;
   const f=new AsyncFunction('stdin','readline','print','console','"use strict";\n'+code);
-  const result=await f(stdin,()=>lines[pos++],log,console);
+  const result=await f(stdin,()=>next()??undefined,log,console);
   if(result!==undefined) log(result);
+  return 0;
+}
+async function sql({code}){
+  phase('加载 SQLite');
+  importScripts('/sql/sql-wasm.js');
+  const SQL=await self.initSqlJs({locateFile:path=>location.origin+'/sql/'+path});
+  const db=new SQL.Database();
+  try{
+    const results=db.exec(code);
+    for(const table of results){
+      write(table.columns.join('  │  ')+'\n');
+      for(const row of table.values)write(row.map(x=>x==null?'NULL':String(x)).join('  │  ')+'\n');
+      write('共 '+table.values.length+' 行\n');
+    }
+    if(!results.length)write('已执行 · 影响 '+db.getRowsModified()+' 行\n');
+  }finally{db.close();}
   return 0;
 }
 self.onmessage=async({data})=>{
@@ -84,7 +125,7 @@ self.onmessage=async({data})=>{
   if(data.type!=='c'&&data.type!=='cpp')self.onmessage=null;
   let exit=1;
   try{
-    exit=await ({py:python,c:clang,cpp:clang,js:javascript})[data.type](data);
+    exit=await ({py:python,c:clang,cpp:clang,js:javascript,sql,ts:d=>javascript({...d,code:transform(d.code,{transforms:['typescript']}).code}),java:d=>{phase('正在执行 Java');return runJava(d.code,terminal(d),write)}})[data.type](data);
   }catch(e) {
     pending+='\n'+String(e?.message||e).slice(0,4096);
   }

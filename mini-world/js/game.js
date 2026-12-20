@@ -938,6 +938,7 @@
         this.world.dispose();
         this.world = null;
       }
+      this.ui?.discussions?.interrupt();
       this.combat = null;
       this.architect = null;
     }
@@ -2553,9 +2554,13 @@
     applySettingsFromUI() {
       const g = id => this.$(id);
       this.settings.playerName = (g('set-name').value || '旅行者').trim().slice(0, 12) || '旅行者';
+      const {apiBase, apiKey, model} = this.settings;
       this.settings.apiBase = (g('set-api-base').value || '').trim();
       this.settings.apiKey = (g('set-api-key').value || '').trim();
       this.settings.model = (g('set-model').value || 'deepseek-chat').trim();
+      if (apiBase !== this.settings.apiBase || apiKey !== this.settings.apiKey || model !== this.settings.model) {
+        this.ui.discussions?.connectionChanged();
+      }
       this.settings.webSearch = g('set-web').checked;
       this.settings.audio = g('set-audio').checked;
       this.settings.graphics = g('set-graphics').value;
@@ -2581,13 +2586,14 @@
         out.className = 'api-test bad';
         return;
       }
+      this.apiProbe?.abort();
+      const ctrl = this.apiProbe = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 12000);
       out.textContent = '测试中……';
       out.className = 'api-test';
       try {
-        const ctrl = new AbortController();
-        const timer = setTimeout(() => ctrl.abort(), 12000);
         const res = await fetch(base + '/chat/completions', {
-          method: 'POST',
+          method:'POST', cache:'no-store', credentials:'omit', referrerPolicy:'no-referrer', redirect:'error',
           headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
           body: JSON.stringify({
             model: model || 'deepseek-chat',
@@ -2596,16 +2602,20 @@
           }),
           signal: ctrl.signal
         });
-        clearTimeout(timer);
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
+        if (this.apiProbe !== ctrl || ctrl.signal.aborted) return;
         const text = data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
         out.textContent = text ? '连接成功 · ' + String(text).trim().slice(0, 16) : '连接成功';
         out.className = 'api-test ok';
         this.ui.toast('API 连接成功', 'good');
       } catch (e) {
-        out.textContent = '失败：' + e.message;
+        if (this.apiProbe !== ctrl) return;
+        out.textContent = ctrl.signal.aborted ? '测试已停止' : '失败：' + e.message;
         out.className = 'api-test bad';
+      } finally {
+        clearTimeout(timer);
+        if (this.apiProbe === ctrl) this.apiProbe = null;
       }
     }
 
@@ -2621,18 +2631,22 @@
       }
     }
 
-    async generateWeaponAI(prompt) {
+    async generateWeaponAI(prompt, job) {
       if (!prompt || !prompt.trim()) { this.ui.toast('先描述一下想要的武器', 'bad'); return; }
-      this.ui.toast('正在设计武器模型……', 'info');
+      if (!job) this.ui.toast('正在设计武器模型……', 'info');
       let data = null;
       if (this.settings.apiKey && this.architect) {
         try {
           data = await this.architect.askJSON(
             `你是像素武器设计师。只输出 JSON：{"name":"武器名","desc":"简述","dmg":30,"rpm":400,"mag":30,"spread":0.02,"range":100,"ammo":"light","color":"#39b8c9","parts":[{"p":[x,y,z],"s":[w,h,d],"c":"#hex"}]}。枪口朝 -Z，原点在握把，零件尺寸单位米，总长 0.6-1.2，颜色不超过 4 种，可加 "glow":true 的发光件。`,
-            prompt
+            prompt, job
           );
+          if (job && !job.valid()) return;
+          if (job) job.remote = !!data && Array.isArray(data.parts);
         } catch (e) {
-          this.ui.toast('API 生成失败，使用本地生成器', 'info');
+          if (job && !job.valid()) return;
+          if (job) this.ui.discussions.log('model','system','接口不可用，已切换到本地模式。');
+          else this.ui.toast('API 生成失败，使用本地生成器', 'info');
         }
       }
       if (!data || !Array.isArray(data.parts)) data = this.localWeaponModel(prompt);
@@ -2665,7 +2679,7 @@
       this.customWeapons.push(def);
       MW.store.set('customWeapons', this.customWeapons);
       this.ui.refreshWorkshop();
-      this.ui.toast(`新武器「${def.name}」已加入工坊`, 'good');
+      if (!job || this.ui.panel !== 'workshop') this.ui.toast('新模型已加入工坊', 'good');
       return def;
     }
 

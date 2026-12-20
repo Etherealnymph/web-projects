@@ -1,0 +1,24 @@
+# TaskHarbor 1.0.0
+
+[作者 Etherealnymph](https://etherealnymph.github.io/web-projects/index.html)
+
+在 Android 8.0 及以上版本查看设备内存、今日活动和驻留进程。应用本身没有联网权限。它读取当前用户安装包以显示图标并核对身份，统计和进程快照只在本机处理。
+
+## 使用
+
+1. 安装 `dist/TaskHarbor-1.0.0.apk`。首页显示设备已用及可用内存。
+2. 点「开启使用统计」，允许使用情况访问权，再返回。今日活动记录从本地零点起算。前台时间按系统活动事件估算，跨日、分屏和系统记录缺失可能有偏差。网络流量来自系统对 UID 的汇总，可能延迟，相同 UID 的应用共享流量。
+3. 如需实际进程，按 [Shizuku 官方指南](https://shizuku.rikka.app/zh-hans/guide/setup/) 安装并启动 Shizuku。回到 TaskHarbor，点「连接 Shizuku」并在系统弹窗选择是否授权。重启设备后可能需要重新启动该服务。
+4. 在「驻留进程」点应用查看进程号、内存、存活时间和流量。缓存进程可能被冻结。内存为匹配到的同用户应用进程 RSS 合计，包含共享页。存活时长取最早启动的匹配进程。隔离进程、特殊名称进程和厂商私有进程可能不在列表中。
+5. 需要结束时先保存工作。点「结束任务」并确认才会强行停止该应用。操作会核对包名、进程号和 UID。系统应用、前台应用、默认桌面、输入法、服务自身和共享身份应用仅提供系统详情入口。系统可能阻止部分操作或随后重启服务。
+6. 在设置中可以断开进程服务，在 Shizuku 内撤销授权。可选日间、夜间或跟随系统，调整字号、窗口宽度、刷新周期和系统应用显示。默认手动刷新。
+
+[Android 14 的进程限制](https://developer.android.com/about/versions/14/behavior-changes-all#kill-background-processes)使普通应用无法直接结束其他应用的进程。没有 Shizuku 时仍可查看今日活动和流量，前往系统应用详情手动操作。短横线表示当前不可用。
+
+## 构建
+
+在 Windows 上配置 JDK 17、Python 3、Android SDK 平台 34、Build Tools 34.0.0，设置 JAVA_HOME 和 ANDROID_HOME，运行 `./scripts/build.ps1`。首次构建从 Maven Central 下载并校验固定版本的 [Shizuku API 13.1.5](https://github.com/RikkaApps/Shizuku-API)。许可见应用内「数据说明与开源许可」。签名材料由当前 Windows 账户保护，保留 `.signing` 以签发可覆盖更新的 APK。源码包不含签名。可传入 `-Unsigned` 自行签名。
+
+## 验证
+
+在独立的 Android 14 测试设备上分别检查无授权、单项授权、两项授权。确认今日记录与驻留进程分开，断开连接后不再展示旧进程。仅用已保存数据的测试应用检查取消及确认按钮，观察选中进程与其他进程是否相应保持、结束。重启后检查主题和授权状态。

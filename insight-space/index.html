@@ -10,19 +10,23 @@
   <meta name="theme-color" content="#14131a" media="(prefers-color-scheme: dark)" />
   <script>
     // Apply the saved appearance before CSS paints; no light flash on a dark visit.
+    const appMode = /\bGuanlanMode\/(light|dark)\b/.exec(navigator.userAgent);
+    if (appMode) document.documentElement.dataset.guanlan = appMode[1];
+    document.documentElement.dataset.theme = appMode?.[1] || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     try {
-      const saved = localStorage.getItem('tiwu.theme');
+      const saved = appMode?.[1] || localStorage.getItem('tiwu.theme');
       const dark = matchMedia('(prefers-color-scheme: dark)').matches;
       document.documentElement.dataset.theme = saved === 'dark' || ((!saved || saved === 'auto') && dark) ? 'dark' : 'light';
       const scale = localStorage.getItem('tiwu.fontScale');
       if (['0.9', '1', '1.125', '1.25'].includes(scale)) document.documentElement.style.setProperty('--font-scale', scale);
     } catch { /* Browsing with storage disabled still works. */ }
   </script>
-  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="./assets/icon.svg" />
-  <link rel="stylesheet" href="./assets/css/base.css?v=20261104" />
+  <link rel="icon" href="./favicon.ico?v=book1" sizes="16x16 32x32 48x48 64x64 128x128 256x256" />
+  <link rel="icon" href="./assets/icon.svg?v=book1" type="image/svg+xml" sizes="any" />
+  <link rel="apple-touch-icon" href="./assets/insight-book-180.png" sizes="180x180" />
+  <link rel="stylesheet" href="./assets/css/base.css?v=20261220d" />
   <link rel="stylesheet" href="./assets/css/components.css?v=20261104" />
-  <link rel="stylesheet" href="./assets/css/views.css?v=20261104" />
+  <link rel="stylesheet" href="./assets/css/views.css?v=20261220c" />
 </head>
 <body>
   <div id="app" class="app-root">
@@ -39,6 +43,6 @@
     <p style="padding:24px;font-family:sans-serif">本网站需要启用 JavaScript 才能运行。</p>
   </noscript>
 
-  <script type="module" src="./src/main.js"></script>
+  <script type="module" src="./src/main.js?v=20261220c"></script>
 </body>
 </html>

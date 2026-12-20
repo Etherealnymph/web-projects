@@ -4,6 +4,13 @@
 
 # Field Drift
 
+**[Flight](index.html)** · Seven routes, polarity switching, pulse shields, endless flight and assisted controls. [The original physics lab](lab.html) remains available.
+
+![Flight preview](docs/flight.png)
+
+## Physics lab
+
+
 **An electromagnetic sandbox: drift through q(E+v×B) fields, run nine intuition labs, and build your own field sources.**
 
 [![English](https://img.shields.io/badge/English-README__EN-2f6feb?style=flat-square)](README_EN.md) [![中文](https://img.shields.io/badge/%E4%B8%AD%E6%96%87-README__CN-d1492f?style=flat-square)](README_CN.md) [![README](https://img.shields.io/badge/README-index-6e7781?style=flat-square)](README.md)

@@ -37,7 +37,10 @@ save(icon(256),'art/inkrun.ico',sizes=[(s,s) for s in sizes],append_images=[icon
 base='app/src/main/res/'
 save(icon(432),base+'drawable-nodpi/inkrun_foreground.png')
 for density,size in zip(['mdpi','hdpi','xhdpi','xxhdpi','xxxhdpi'],[48,72,96,144,192]):
-    save(icon(size),base+'mipmap-'+density+'/ic_launcher.png')
+    # Legacy launchers ignore the adaptive background layer.
+    badge=Image.new('RGBA',(size,size),'white')
+    badge.alpha_composite(icon(size))
+    save(badge,base+'mipmap-'+density+'/ic_launcher.png')
 if Path('.work/reference.png').exists():
     ref=Image.open('.work/reference.png').convert('RGBA')
     compare=Image.new('RGBA',(ref.width+150,ref.height),'#72F0DE')

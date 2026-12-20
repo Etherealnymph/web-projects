@@ -8,7 +8,7 @@
 
 [![游戏分区 · Games](../../guanlan-games.jpg)](https://etherealnymph.github.io/web-projects/portal/games.html)
 
-## 项目清单 (20)
+## 项目清单 (24)
 
 《逐潮》和《群岛前线》都能从完整目录离线启动。点击或按键后启用声音，可在设置里分别调整配乐、事件音效、环境和移动声。联机站点需联网。
 
@@ -17,6 +17,10 @@
 | 项目 | 用途 | 资料或外站 |
 | --- | --- | --- |
 | 近月点 · PERILUNE | 驾驶登月舱挑战危海救援，回到故障前调整推力再试。 | [打开](../../../../lunar-descent/index.html) · [说明](../../../../lunar-descent/README.md) |
+| Starbloom | 在无边星海中飞行，穿过漂浮花群，追随鲸和候鸟。 | [打开](../../../../starbloom/index.html) · [说明](../../../../starbloom/README.md) |
+| Field Drift | 穿越七条磁场航线或挑战无尽飞行，也可进入原版实验室。 | [打开](../../../../field-drift/index.html) · [说明](../../../../field-drift/README.md) |
+| Rune Relay | 切换符文规则，破解八道机关。 | [打开](../../../../PocketArcade/web/extra/runes.html) · [说明](../../../../PocketArcade/README.md) |
+| Hexbloom | 在六角花园布置种子，争夺花心。 | [打开](../../../../PocketArcade/web/extra/hex.html) · [说明](../../../../PocketArcade/README.md) |
 | Riftwing | 在行星环中追击敌机、拦截鱼雷，挑战旗舰。 | [打开](../../../../riftwing/index.html) · [说明](../../../../riftwing/README.md) |
 | GTA Shenzhen · 深圳自由探索 | 在深圳街头驾车，或飞到高处俯瞰城市天际线。 | [gtashenzhen.com](https://gtashenzhen.com/?utmsource=threejs.cc&utm_medium=referral&utm_campaign=case_directory) |
 | 漫游计划 · 上海陆家嘴 | 漫游按真实比例还原的陆家嘴，登上 546 米高的上海中心观光厅。 | [shanghai.kunkun1023.xyz](https://shanghai.kunkun1023.xyz/?utm_source=threejs.cc&utm_medium=referral&utm_campaign=case_directory) |
