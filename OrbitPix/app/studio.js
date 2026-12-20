@@ -28,6 +28,7 @@ dark.addEventListener('change',applyPrefs)
 window.addEventListener('orbit-themechange',applyPrefs)
 let timer
 function toast(message){
+  if(window.OrbitVideo?.isOpen()){window.OrbitVideo.notify(message);return}
   if($('photoLab')?.open){$('labStatus').textContent=message;return}
   $('toast').textContent=message
   $('toast').hidden=false
@@ -252,6 +253,7 @@ $('expand').onclick=()=>{
 window.onOrbitBack=()=>{
   if(ConversationList.cancelConfirmation())return true
   if(dialog.open){dismiss();return true}
+  if(window.OrbitVideo?.isOpen())return window.OrbitVideo.back()
   if($('photoLab')?.open){$('labClose').click();return true}
   if(menus.some(m=>!m.hidden)){hideMenus();return true}
   if($('preview').classList.contains('full')){$('expand').click();return true}

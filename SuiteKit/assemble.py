@@ -116,15 +116,19 @@ if run('deploy'):
         if f.is_file() and (rel.parts[0]=='deploy-to-github-runtime' or rel.as_posix() in ['deploy-to-github-windows.zip','deploy-to-github.exe']):
             entries[product+'/'+rel.as_posix()]=f
     writez(tools/'deploy-to-github.zip',entries,product)
+if run('orbitpix') or run('bundles'):
+    zipname='OrbitPix-2.0-Windows-Android.zip'
+    writez(tools/zipname,fromzip(Path('OrbitPix/release')/zipname))
+    publication('OrbitPix-2.0','OrbitPix/release/OrbitPix-Android.apk')
+if run('arcade') or run('bundles'):
+    shutil.copy2(games/'Starbloom-2.1.0.zip',tools)
+    shutil.copy2('PocketArcade/release/PocketArcade-2.3.1.zip',tools)
+    publication('PocketArcade-2.3.1','PocketArcade/release/PocketArcade.apk')
 if run('bundles'):
-    for name in ['FieldDrift-1.0.0','Starbloom-1.0.0']:
-        shutil.copy2(games/(name+'.zip'),tools)
-    shutil.copy2('PocketArcade/release/PocketArcade-2.2.0.zip',tools)
-    publication('PocketArcade-2.2.0','PocketArcade/release/PocketArcade.apk')
-    for zipname,folder in [('OrbitPix-1.1-Windows-Android.zip','OrbitPix'),('StreamHarbor-1.0.1-Windows-Android.zip','streamharbor')]:
+    shutil.copy2(games/'FieldDrift-1.0.0.zip',tools)
+    for zipname,folder in [('StreamHarbor-1.0.1-Windows-Android.zip','streamharbor')]:
         entries=fromzip(Path(folder)/'release'/zipname)
         writez(tools/zipname,entries)
-    publication('OrbitPix-1.1','OrbitPix/release/OrbitPix-Android.apk')
     publication('StreamHarbor-1.0.1','streamharbor/release/StreamHarbor.apk')
     shutil.copy2('portal/assets/downloads/LayerPin.zip',tools)
     for p in ['Inkdeck-Windows-x64.zip','Riftwing-Windows.zip']:

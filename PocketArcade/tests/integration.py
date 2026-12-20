@@ -26,7 +26,7 @@ errors=[]
 def intercept(route):
     key=route.request.url[len(origin):]
     if key in data:
-        mime={'.js':'application/javascript','.css':'text/css','.html':'text/html','.png':'image/png','.svg':'image/svg+xml'}[Path(key).suffix]
+        mime={'.js':'application/javascript','.css':'text/css','.html':'text/html','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml'}[Path(key).suffix]
         route.fulfill(status=200, body=data[key], content_type=mime)
     else:
         errors.append('Missing resource '+key)

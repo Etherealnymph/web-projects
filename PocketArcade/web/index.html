@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6f7fc">
 <title>PocketArcade</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-src 'self' https://1v1.suroi.io https://etherealnymph.github.io https://gtashenzhen.com https://hempuli.itch.io https://kiomet.com https://krunker.io https://lichess.org https://mk48.io https://modu.city https://online-go.com https://shanghai.kunkun1023.xyz https://tibo.dog https://www.chess.com https://www.nytimes.com https://www.windowsgames.co.uk https://yorg.io; connect-src 'none'; object-src 'none'; base-uri 'none'">
 <script src="boot.js"></script>
 <link rel="icon" href="logo.png">
 <link rel="stylesheet" href="style.css">
@@ -90,6 +90,23 @@
 </main>
 </div>
 <div id="extra" hidden><button type="button">‹ 返回游戏库</button><iframe title="本机游戏" allow="fullscreen"></iframe></div>
+<section id="netRoom" aria-label="在线游戏窗口" hidden>
+  <div id="netBar">
+    <button id="netExit" title="退出游戏，返回游戏库" aria-label="返回游戏库"><i data-icon="back"></i><span>游戏库</span></button>
+    <div class="net-identity"><b id="netTitle"></b><small id="netDomain"></small></div>
+    <button id="netPrevious" disabled title="网页后退" aria-label="网页后退"><i data-icon="left"></i></button>
+    <button id="netReload" title="刷新网页" aria-label="刷新网页"><i data-icon="refreshWeb"></i></button>
+    <button id="netBrowser" title="用默认浏览器打开" aria-label="用默认浏览器打开"><i data-icon="globe"></i>浏览器</button>
+  </div>
+  <div id="netHint" hidden><span>部分网站限制内嵌。若画面空白，可改用浏览器打开。</span><button id="netDismiss" aria-label="收起提示">×</button></div>
+  <div id="netHost">
+    <div id="netBusy" role="status"><i></i><span id="netWait"></span></div>
+    <div id="netProblem" role="alert" hidden>
+      <i data-icon="globe"></i><strong id="netMessage"></strong>
+      <div><button id="netRetry">重试</button><button id="netGoBrowser">用浏览器打开</button></div>
+    </div>
+  </div>
+</section>
 <div id="overlay" hidden>
   <section id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1"></section>
 </div>

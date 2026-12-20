@@ -1,0 +1,28 @@
+const shapes={
+  back:'M20 12H4m7-7-7 7 7 7',
+  plus:'M12 5v14M5 12h14',minus:'M5 12h14',upload:'M5 14v5h14v-5M12 15V3M7 8l5-5 5 5',
+  download:'M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5',
+  file:'M3 6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM3 10h18',
+  edit:'M4 7h16M4 17h16M7 3v18m10-18v18M10.5 10.5l3 1.5-3 1.5z',
+  film:'M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM7 3v18M17 3v18M3 8h4m10 0h4M3 16h4m10 0h4M3 12h18',
+  card:'M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM8 10V8h8v2M12 8v8m-2 0h4',
+  cc:'M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm5 6a2 2 0 0 0-3.5 1.3v1.5A2 2 0 0 0 10 14m7.5-4a2 2 0 0 0-3.5 1.3v1.5a2 2 0 0 0 3.5 1.2',
+  image:'M3 5h18v14H3ZM3 17l5-5 3 3 5-6 5 6M8 8h.1',
+  mic:'M9 6a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0ZM5 11v1a7 7 0 0 0 14 0v-1m-7 8v3m-3 0h6',
+  settings:'M9.7 2.7h4.6l.7 2.7 2 .9 2.5-.9 2.2 4-2 1.9v2l2 1.7-2.3 3.9-2.6-.8-1.9 1.1-.6 2.3H9.7L9 19l-1.9-1-2.5.9L2.3 15l2-1.9v-2l-2-1.8 2.3-4 2.6.9 1.9-1zM15.3 12a3.3 3.3 0 1 1-6.6 0 3.3 3.3 0 1 1 6.6 0',
+  sliders:'M4 7h3m5 0h8M4 17h8m5 0h3M7 7a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0m5 10a2.5 2.5 0 1 0 5 0 2.5 2.5 0 1 0-5 0',
+  wide:'M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5',close:'M6 6l12 12M18 6 6 18',
+  play:'M7 4.7 19 12 7 19.3Z',pause:'M7 5h3v14H7ZM14 5h3v14h-3Z',
+  prev:'M5 5v14m14-14L9 12l10 7z',next:'M19 5v14M5 5l10 7-10 7z',
+  undo:'M9 5 4 10l5 5M4 10h10a6 6 0 0 1 6 6v2',redo:'M15 5l5 5-5 5m5-5H10a6 6 0 0 0-6 6v2',
+  split:'M9 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM9 17a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm-.6-7 11.1 9M8.3 15.1 19.6 5',
+  left:'M14 6l-6 6 6 6',right:'M10 6l6 6-6 6',nextSmall:'M10 6l6 6-6 6',
+  copy:'M9 9h12v12H9ZM15 6V3H3v12h3',
+  trash:'M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',
+  sound:'M3 9h4l5-4v14l-5-4H3ZM16 9q3 3 0 6m3-9q6 6 0 12',
+  muted:'M3 9h4l5-4v14l-5-4H3ZM16 9l6 6m0-6-6 6',
+  live:'M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4',
+  lock:'M5 10h14v11H5ZM8 10V7a4 4 0 1 1 8 0v3m-4 4v3',
+  unlock:'M5 10h14v11H5ZM8 10V7a4 4 0 1 1 8 0m-4 7v3'
+}
+export const icon=name=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="'+(['play','pause'].includes(name)?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+shapes[name]+'"/></svg>'

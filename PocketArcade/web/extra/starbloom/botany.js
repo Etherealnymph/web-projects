@@ -202,18 +202,27 @@ Object.assign(SB,(()=>{
      }
      return makeCluster('start',origin.clone(),points,true);
    }
+   function ribbons(origin,biome){
+     const points=[],rng=R(7441+biome),count=low?13:27;
+     for(let i=0;i<8;i++){
+       const a=(i+.25)*.7854,r=12+7*rng();
+       const center=new V(r*cos(a),i%2?6+rng()*3:-6-rng()*2.6,r*sin(a)-3.05);
+       points.push(...tendril(rng,center,(biome+i)%5,count,1.73+1.11*rng()));
+     }
+     return makeCluster('start',origin.clone(),points,true);
+   }
    let lastHome='',home,high=0;
-   function tick(pos,base,time,biome,origin){
+   function tick(pos,base,time,biome,origin,zone='home'){
      flower.uniforms.clock.value=time;
      flower.uniforms.breeze.value=config.motion?1:.1;
      const cx=Math.floor(pos.x/edge),cy=Math.floor(pos.y/edge),cz=Math.floor(pos.z/edge);
      const needed=new Set();
      const portrait=innerWidth<innerHeight*.96;
-     const id=[origin.x,origin.y,origin.z,biome,portrait].join('/');
-     if(pos.distanceTo(origin)<85){
+     const id=[origin.x,origin.y,origin.z,biome,portrait,zone].join('/');
+     if(['home','wild','myth'].includes(zone)&&pos.distanceTo(origin)<85){
        if(!atlas.has('start')||lastHome!==id){
          if(atlas.has('start'))clear('start');
-         lastHome=id;home=garden(origin,biome,portrait);
+         lastHome=id;home=zone==='home'?garden(origin,biome,portrait):ribbons(origin,biome);
        }
        home.node.position.copy(origin).sub(base);needed.add('start');
      }
@@ -224,7 +233,8 @@ Object.assign(SB,(()=>{
        if(rnd()<.44)continue;
        const center=new V((ix+.22+rnd()*.56)*edge,(iy+.22+rnd()*.56)*edge,(iz+.22+rnd()*.56)*edge);
        const dist=pos.distanceTo(center);
-       if(dist>radius||origin.distanceTo(center)<21)continue;
+       if(dist>radius||origin.distanceTo(center)<(zone==='home'?21:zone==='solar'?48:32))continue;
+       if(zone==='moon'&&Math.hypot(center.x-origin.x,center.z-origin.z,center.y-origin.y+SB.moonRadius)<SB.moonRadius+11)continue;
        const key=ix+'/'+iy+'/'+iz;
        let group=atlas.get(key);
        const near=dist<(group?.near?24:21);

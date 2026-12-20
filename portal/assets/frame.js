@@ -41,6 +41,7 @@
   // Match the entry URL so the same project keeps its mark in every section.
   const marks = new Map([
     ["insight-space/index.html", "insight-space/assets/icon.svg?v=book1"],
+    ["OrbitPix/app/index.html", "OrbitPix/app/assets/icon-256.png"],
     ["portal/downloads.html#inkrun", "InkRun/art/inkrun.svg"],
     ["starbloom/index.html", "starbloom/art/icon.svg"],
     ["field-drift/index.html", "field-drift/art/icon.svg"]

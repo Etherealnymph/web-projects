@@ -17,7 +17,7 @@
 | 项目 | 用途 | 资料或外站 |
 | --- | --- | --- |
 | 近月点 · PERILUNE | 驾驶登月舱挑战危海救援，回到故障前调整推力再试。 | [打开](../../../../lunar-descent/index.html) · [说明](../../../../lunar-descent/README.md) |
-| Starbloom | 在无边星海中飞行，穿过漂浮花群，追随鲸和候鸟。 | [打开](../../../../starbloom/index.html) · [说明](../../../../starbloom/README.md) |
+| Starbloom | 骑乘青龙、凤凰等十二种坐骑，可跟随动物或用双滑杆自由飞行，探访星环、月宫与六段神话。 | [打开](../../../../starbloom/index.html) · [说明](../../../../starbloom/README.md) |
 | Field Drift | 穿越七条磁场航线或挑战无尽飞行，也可进入原版实验室。 | [打开](../../../../field-drift/index.html) · [说明](../../../../field-drift/README.md) |
 | Rune Relay | 切换符文规则，破解八道机关。 | [打开](../../../../PocketArcade/web/extra/runes.html) · [说明](../../../../PocketArcade/README.md) |
 | Hexbloom | 在六角花园布置种子，争夺花心。 | [打开](../../../../PocketArcade/web/extra/hex.html) · [说明](../../../../PocketArcade/README.md) |

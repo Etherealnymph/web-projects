@@ -684,7 +684,7 @@ window.PORTAL_DATA = [
         "count": 10,
         "preview": [
           {
-            "title": "OrbitPix · 图像处理",
+            "title": "OrbitPix · 影像工作室",
             "icon": "像"
           },
           {
@@ -917,7 +917,7 @@ window.PORTAL_DATA = [
         "title": "Starbloom",
         "icon": "星",
         "tag": "3D 漫游",
-        "desc": "在无边星海自由飞行，穿过悬浮花簇，追随鲸、鱼和候鸟。",
+        "desc": "骑上青龙或凤凰，跟随动物或自由操控。用双滑杆飞越花海与星环，登月读嫦娥、吴刚和玉兔的故事。",
         "entries": [
           {
             "href": "starbloom/index.html",
@@ -927,7 +927,7 @@ window.PORTAL_DATA = [
             "label": "打开 →"
           }
         ],
-        "search": "宇宙 星空 花园 星辰 3D 鲸鱼 太空 探索 Etherealnymph 星云花潮",
+        "search": "宇宙 星空 花园 星辰 3D 鲸鱼 太空 探索 Etherealnymph 星云花潮 恒星 行星 卫星 月宫 嫦娥 吴刚 玉兔 坐骑 骑乘 跟随动物 自由操控 双滑杆 调速 悬停 应龙 玄武 青龙 独角兽 熊猫 鲲鹏 朱雀 凤凰 麒麟 后羿 夸父 女娲",
         "section": "projects",
         "sectionTitle": "本地项目"
       },
@@ -1004,20 +1004,34 @@ window.PORTAL_DATA = [
         "sectionTitle": "本地项目"
       },
       {
-        "title": "OrbitPix · 图像处理",
+        "title": "OrbitPix · 影像工作室",
         "icon": "像",
         "tag": "应用工具",
-        "desc": "估算照片背面或导入多个视角，支持压缩、抠图、修补和清晰放大。",
+        "desc": "剪辑、拼接视频，插入封面，生成双语字幕和离线配音。支持照片建模、抠图、修补和放大。",
         "entries": [
           {
             "href": "OrbitPix/app/index.html",
             "target": "",
             "rel": "",
             "span": "OrbitPix/app/index.html",
-            "label": "打开 →"
+            "label": "图片工作室"
+          },
+          {
+            "href": "OrbitPix/app/index.html#video",
+            "target": "",
+            "rel": "",
+            "span": "OrbitPix/app/index.html#video",
+            "label": "视频剪辑"
+          },
+          {
+            "href": "portal/downloads.html#orbitpix",
+            "target": "",
+            "rel": "",
+            "span": "portal/downloads.html#orbitpix",
+            "label": "下载"
           }
         ],
-        "search": "3D 图片 建模 Windows Android 离线 透明 去水印 超分辨率 压缩 背面 API AI 对话 图像编辑",
+        "search": "OrbitPix 2.0 影像工作室 图像处理 3D 图片 建模 Windows Android 离线 透明 去水印 超分辨率 压缩 背面 API AI 对话 图像编辑 视频 剪辑 拼接 变速 拆分 插页 中英 双语字幕 实时翻译 译制 配音 音色 多格式 MP4 WebM SRT VTT ZIP",
         "section": "projects",
         "sectionTitle": "本地项目"
       },
@@ -1033,9 +1047,16 @@ window.PORTAL_DATA = [
             "rel": "",
             "span": "portal/downloads.html",
             "label": "打开 →"
+          },
+          {
+            "href": "portal/downloads.html#pocketarcade",
+            "target": "",
+            "rel": "",
+            "span": "portal/downloads.html#pocketarcade",
+            "label": "PocketArcade 2.3 →"
           }
         ],
-        "search": "tools APK ZIP MSI PDF Windows Android 时屿 息屏 体悟集 CourseFlow DimScreen DimTap GuanlanInsight DSH 桌宠 DshPetHud CodexSwitcher DeepSeekDSH Deploy GitHub LayerPin PermElevationTool Inkdeck PocketArcade SakuraRoute IP 属地 分流 后台 进程 管家 TaskHarbor InkRun OrbitPix StreamHarbor Starbloom Field Drift",
+        "search": "tools APK ZIP MSI PDF Windows Android 时屿 息屏 体悟集 CourseFlow DimScreen DimTap GuanlanInsight DSH 桌宠 DshPetHud CodexSwitcher DeepSeekDSH Deploy GitHub LayerPin PermElevationTool Inkdeck PocketArcade 在线游戏 应用内 默认浏览器 SakuraRoute IP 属地 分流 后台 进程 管家 TaskHarbor InkRun OrbitPix StreamHarbor Starbloom Field Drift",
         "section": "projects",
         "sectionTitle": "本地项目"
       },
@@ -1909,7 +1930,7 @@ window.PORTAL_DATA = [
         "title": "Starbloom",
         "icon": "星",
         "tag": "3D 漫游",
-        "desc": "在无边星海自由飞行，穿过悬浮花簇，追随鲸、鱼和候鸟。",
+        "desc": "骑上青龙或凤凰，跟随动物或自由操控。用双滑杆飞越花海与星环，登月读嫦娥、吴刚和玉兔的故事。",
         "entries": [
           {
             "href": "starbloom/index.html",
@@ -1919,7 +1940,7 @@ window.PORTAL_DATA = [
             "label": "打开 →"
           }
         ],
-        "search": "宇宙 星空 花园 星辰 3D 鲸鱼 太空 探索 Etherealnymph 星云花潮",
+        "search": "宇宙 星空 花园 星辰 3D 鲸鱼 太空 探索 Etherealnymph 星云花潮 恒星 行星 卫星 月宫 嫦娥 吴刚 玉兔 坐骑 骑乘 跟随动物 自由操控 双滑杆 调速 悬停 应龙 玄武 青龙 独角兽 熊猫 鲲鹏 朱雀 凤凰 麒麟 后羿 夸父 女娲",
         "section": "games",
         "sectionTitle": "游戏分区"
       },

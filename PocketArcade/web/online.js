@@ -1,5 +1,5 @@
 'use strict';
-// All external pages stay in the system browser. No remote content runs inside the game room.
+// The order also defines the native allowlist. The online view has no lobby bridge.
 const onlineLibrary = (() => {
   const sections=['全部','本站','棋类','解谜','竞技','漫游'];
   const entries=[
@@ -11,7 +11,7 @@ const onlineLibrary = (() => {
     ['Rune Relay','PocketArcade/web/extra/runes.html','解谜','移动符文，改写路径规则','Baba Is You 推箱子','runes'],
     ['Hexbloom','PocketArcade/web/extra/hex.html','棋类','六角领地 · 季节与花潮','Slay 策略','hex'],
     ['Field Drift','field-drift','竞技','磁场穿梭 · 收集星核','电磁场','field-drift/index'],
-    ['Starbloom','starbloom','漫游','深空花园 · 无界飞行','Etherealnymph 鲸鱼','starbloom/index'],
+    ['Starbloom','starbloom','漫游','自由骑乘 · 月宫传说','Etherealnymph 鲸鱼 青龙 凤凰 嫦娥 跟随动物 自由操控 飞行 滑杆 悬停','starbloom/index'],
     ['Perilune','lunar-descent','竞技','近月点 · 驾驶登月舱'],
     ['Riftwing','riftwing','竞技','太空飞行射击'],
     ['Emberfall','emberfall','竞技','烽火山河 · 战场策略'],
@@ -46,30 +46,124 @@ const onlineLibrary = (() => {
     return {name,type,note,local,site,product,search:[name,note,type,keys].join(' ').toLowerCase(),
       href:'https://'+(site?'etherealnymph.github.io/web-projects/'+(path.endsWith('.html')?path:path+'/index.html'):path)};
   });
-  let group=0;
-  const root=document.querySelector('#online');
+  let group=0,preferred='inside',last,sequence=0,active,timer,frame;
+  const $=id=>document.getElementById(id);
+  const root=$('online'),panel=$('extra'),room=$('netRoom'),host=$('netHost');
+  const android=typeof window.ArcadeStyle?.online==='function';
+  const native=android||!!window.chrome?.webview;
+  function setMode(value){
+    preferred=value==='outside'?'outside':'inside';
+    root.dataset.mode=preferred;
+    if($('netMode'))$('netMode').textContent='点击封面默认'+(preferred==='outside'?'用浏览器':'在应用内')+'打开，可在设置里更改。';
+  }
   function draw(query){
     const list=entries.filter(g=>(!group||(group===1?g.site:g.type===sections[group]))&&g.search.includes(query));
-    root.innerHTML='<div class="net-heading"><div><h1>在线游戏</h1><p>网页在系统浏览器中打开。带「本机玩」的游戏可离线运行。</p></div><b>'+list.length+' 项</b></div><div class="net-tabs">'+sections.map((s,i)=>'<button data-net="'+i+'" aria-pressed="'+(group===i)+'">'+s+'</button>').join('')+'</div><div class="net-grid">'+list.map(g=>{
-      const i=entries.indexOf(g);
-      return '<article class="net-tile"><a href="'+g.href+'" rel="noopener noreferrer" target="_blank"><img class="net-art" loading="lazy" decoding="async" alt="" src="covers/web/'+i+'.svg"><div><strong>'+g.name+' ↗</strong><small>'+g.note+'</small><span>'+(g.product?'获取原作':g.site?'本站 · github.io':new URL(g.href).hostname)+'</span></div></a>'+(g.local?'<button class="net-launch" data-extra="'+g.local+'">本机玩</button>':'')+'</article>';
-    }).join('')+'</div>'+(!list.length?'<p class="net-none">未找到匹配的游戏，试试其他名称或分类。</p>':'');
+    root.innerHTML='<div class="net-heading"><div><h1>在线游戏</h1><p id="netMode"></p></div><b>'+list.length+' 项</b></div>'+
+      '<div class="net-tabs">'+sections.map((s,i)=>'<button data-net="'+i+'" aria-pressed="'+(group===i)+'">'+s+'</button>').join('')+'</div>'+
+      '<div class="net-grid">'+list.map((g,offset)=>{
+        const i=entries.indexOf(g),url=new URL(g.href);
+        return '<article class="net-tile" data-id="'+i+'">'+
+          '<a href="'+g.href+'" rel="noopener noreferrer" target="_blank"><img class="net-art" loading="'+(offset<12?'eager':'lazy')+'" decoding="async" alt="" src="covers/web/'+i+'.svg"><div><strong>'+g.name+'</strong><small>'+g.note+'</small><span>'+(g.product?'官方页面':g.site?'本站 · github.io':url.hostname)+'</span></div></a>'+
+          '<div class="net-buttons"><button data-via="inside" aria-label="在应用内打开 '+g.name+'">'+icon('monitor')+'应用内</button>'+
+          '<button data-via="outside" aria-label="用浏览器打开 '+g.name+'">'+icon('globe')+'浏览器</button>'+
+          (g.local?'<button data-extra="'+g.local+'" aria-label="本机玩 '+g.name+'">'+icon('play')+'本机玩</button>':'')+'</div></article>';
+      }).join('')+'</div>'+(!list.length?'<p class="net-none">未找到匹配的游戏，试试其他名称或分类。</p>':'');
+    setMode(preferred);
   }
-  root.addEventListener('click',e=>{
-    const b=e.target.closest('button');
-    if(!b)return;
-    if(b.dataset.net){group=+b.dataset.net;draw(document.querySelector('#search').value.trim().toLowerCase());}
-    if(b.dataset.extra&&['runes','hex','field-drift/index','starbloom/index'].includes(b.dataset.extra)){
-      const panel=document.getElementById('extra');
-      panel.hidden=false;panel.querySelector('iframe').src='extra/'+b.dataset.extra+'.html';
-      document.body.style.overflow='hidden';panel.querySelector('button').focus();
+  function send(verb,ticket=active?.ticket,index=active?.id){
+    const top=Math.round(host.getBoundingClientRect().top/Math.max(1,innerHeight)*10000);
+    if(android)window.ArcadeStyle.online(verb,ticket,index,top);
+    else window.chrome.webview.postMessage(['online',verb,ticket,index,top].join('|'));
+  }
+  function outside(i){
+    const entry=entries[i];
+    if(!entry)return;
+    if(native)send('outside',active?.ticket||0,i);
+    else window.open(entry.href,'_blank','noopener,noreferrer');
+  }
+  function lock(element,button){
+    last=element;document.body.style.overflow='hidden';$('page').inert=true;
+    button.focus({preventScroll:true});
+  }
+  function state(ticket,code,domain='',canBack=false){
+    if(!active||active.ticket!==ticket)return;
+    const error=['failed','blocked','lost'].includes(code);
+    clearTimeout(timer);
+    $('netRoom').dataset.status=code;
+    $('netPrevious').disabled=!canBack;
+    $('netDomain').textContent=domain||new URL(entries[active.id].href).hostname;
+    $('netDomain').title=$('netDomain').textContent;
+    $('netProblem').hidden=!error;
+    $('netMessage').textContent=code==='blocked'?'此网站需要使用浏览器继续。':code==='lost'?'网页进程已停止，可以重新打开。':'没有连接到游戏，请检查网络后重试。';
+    $('netBusy').hidden=error||code==='ready';
+    if(code==='loading'){
+      $('netWait').textContent='正在打开游戏…';
+      timer=setTimeout(()=>{
+        if(active?.ticket===ticket)$('netWait').textContent='等待网站响应，可点右上角用浏览器打开';
+      },9000);
     }
-  });
-  function exit(){
-    const panel=document.getElementById('extra');
-    if(panel.hidden)return false;
-    panel.hidden=true;panel.querySelector('iframe').removeAttribute('src');document.body.style.overflow='';return true;
   }
-  document.querySelector('#extra button').onclick=exit;
-  return {draw,exit,entries,reset:()=>group=0};
+  window.arcadeOnlineState=state;
+  function removeFrame(){
+    if(frame){frame.remove();frame=null;}
+  }
+  function open(i,button){
+    const g=entries[i];
+    if(!g)return;
+    removeFrame();
+    active={ticket:++sequence,id:i};
+    const {ticket}=active;
+    room.hidden=false;$('netTitle').textContent=g.name;
+    $('netPrevious').hidden=!native;
+    $('netHint').hidden=!!(native||g.site);
+    lock(button,$('netExit'));state(ticket,'loading');
+    if(native){send('inside');return;}
+    // The standalone web page must respect each site's frame policy.
+    const f=frame=document.createElement('iframe');
+    f.title=g.name;f.referrerPolicy='no-referrer';
+    if(!g.site)f.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-orientation-lock allow-presentation');
+    f.allow='fullscreen; gamepad; autoplay';f.allowFullscreen=true;
+    f.onload=()=>{if(f===frame){state(ticket,'ready');f.focus();}};
+    f.onerror=()=>{if(f===frame){state(ticket,'failed');removeFrame();}};
+    f.src=g.href;host.append(f);
+  }
+  function exit(){
+    if(active){
+      if(native)send('close');
+      active=null;clearTimeout(timer);removeFrame();room.hidden=true;
+    }else if(!panel.hidden){
+      panel.hidden=true;panel.querySelector('iframe').removeAttribute('src');
+    }else return false;
+    $('page').inert=false;document.body.style.overflow='';
+    if(last?.isConnected)last.focus({preventScroll:true});
+    last=null;return true;
+  }
+  $('netExit').onclick=panel.querySelector('button').onclick=exit;
+  $('netPrevious').onclick=()=>{if(active&&native)send('back');};
+  $('netReload').onclick=$('netRetry').onclick=()=>{
+    if(!active)return;
+    if(native&&room.dataset.status==='ready')send('reload');
+    else open(active.id,last);
+  };
+  $('netBrowser').onclick=$('netGoBrowser').onclick=()=>{if(active)outside(active.id);};
+  $('netDismiss').onclick=()=>{$('netHint').hidden=true;};
+  function resize(){if(active&&native)send('bounds');}
+  window.addEventListener('resize',resize);
+  if(window.ResizeObserver)new ResizeObserver(resize).observe(host);
+  root.addEventListener('click',e=>{
+    const b=e.target.closest('a,button');
+    if(!b)return;
+    if(b.dataset.net){group=+b.dataset.net;draw($('search').value.trim().toLowerCase());return;}
+    const i=Number(b.closest('article')?.dataset.id),g=entries[i];
+    if(!g)return;
+    if(b.dataset.extra&&g.local===b.dataset.extra){
+      panel.hidden=false;panel.querySelector('iframe').src='extra/'+g.local+'.html';
+      lock(b,panel.querySelector('button'));return;
+    }
+    if(!native&&(e.ctrlKey||e.metaKey||e.shiftKey)&&b.matches('a'))return;
+    e.preventDefault();
+    if((b.dataset.via||preferred)==='outside')outside(i);
+    else open(i,b);
+  });
+  return {draw,exit,entries,setMode,get playing(){return !!active||!panel.hidden;},reset:()=>group=0};
 })();

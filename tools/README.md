@@ -14,11 +14,11 @@
 | Android | [GuanlanInsight 1.4.3](GuanlanInsight-1.4.3.zip) · [APK](../portal/assets/downloads/GuanlanInsight-1.4.3.apk) | 阅读体悟集、整理心得，按访问权限批量导出 Markdown，一键返回观澜。 |
 | Android | [DimScreen 1.1.1](DimScreen-1.1.1.zip) · [APK](../portal/assets/downloads/DimScreen-1.1.1.apk) | 通过悬浮球、快捷开关或桌面图标锁屏。 |
 | Android | [DimTap 1.1.1](DimTap-1.1.1.zip) · [APK](../portal/assets/downloads/DimTap-1.1.1.apk) | 轻触图标锁屏，长按调整显示设置。 |
-| Windows 与 Android | [PocketArcade 2.2.0](PocketArcade-2.2.0.zip) · [APK](../portal/assets/downloads/PocketArcade-2.2.0.apk) | 101 款离线游戏和 38 个在线入口。贪吃蛇支持滑杆转向，另有四款内置新作。 |
-| Windows 与 Android | [OrbitPix 1.1](OrbitPix-1.1-Windows-Android.zip) · [APK](../portal/assets/downloads/OrbitPix-1.1.apk) | 估算照片背面、合成多角度视图，支持压缩、透明抠图、修补、放大和格式转换。 |
+| Windows 与 Android | [PocketArcade 2.3.1](PocketArcade-2.3.1.zip) · [APK](../portal/assets/downloads/PocketArcade-2.3.1.apk) | 101 款离线游戏和 38 个在线入口，可在应用内或默认浏览器打开。内置 Starbloom 等四款游戏，支持离线自由骑乘。 |
+| Windows 与 Android | [OrbitPix 2.0](OrbitPix-2.0-Windows-Android.zip) · [APK](../portal/assets/downloads/OrbitPix-2.0.apk) · [视频剪辑](../OrbitPix/app/index.html#video) | 视频拆分拼接、章节页、变速、双语字幕与离线配音。可接入翻译服务，保留图片处理和多角度建模。 |
 | Windows 与 Android | [SakuraRoute 1.0.0](SakuraRoute.zip) · [APK](../portal/assets/downloads/SakuraRoute-1.0.0.apk) | 管理网站分流规则，查询域名解析地址和 IP 属地。手机端可导入、合并、另存配置。 |
 | Windows 与 Android | [StreamHarbor 1.0.1](StreamHarbor-1.0.1-Windows-Android.zip) · [APK](../portal/assets/downloads/StreamHarbor-1.0.1.apk) | 解析网页中的视频链接并保存到本机。支持 Windows x64 和 Android 10 及以上。 |
-| Windows | [Starbloom 1.0.0](Starbloom-1.0.0.zip) · [在线体验](../starbloom/index.html) | 在无边星空中自由飞行，穿过悬浮花群，跟随鲸、飞鱼与候鸟。 |
+| Windows | [Starbloom 2.1.0](Starbloom-2.1.0.zip) · [在线体验](../starbloom/index.html) | 骑上青龙或凤凰，跟随动物或自由操控。双滑杆控制方向和速度，随时悬停，探访月宫与星环。 |
 | Windows | [Field Drift 1.0.0](FieldDrift-1.0.0.zip) · [在线体验](../field-drift/index.html) | 在七条航线和无尽模式中穿越磁场。保留九个物理实验和场景编辑功能。 |
 | Windows | [Inkdeck](Inkdeck-Windows-x64.zip) | 桌面画板，支持截屏、标注和导出。适用于 Windows x64。 |
 | Windows | [Riftwing](Riftwing-Windows.zip) | 太空射击游戏，含 Windows x64 程序与离线网页。 |

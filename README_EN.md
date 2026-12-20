@@ -35,6 +35,18 @@ The browser stores theme preferences, bookmarks and progress. Before changing de
 
 The [Download Center](https://etherealnymph.github.io/web-projects/portal/downloads.html) lists 6 Android apps, 4 cross-platform packages, 10 Windows programs and 4 math practice papers. See the [software list](tools/README.md) and [ZIP checksums](tools/SHA256SUMS).
 
+### PocketArcade 2.3.1 and Starbloom 2.1
+
+[Library](PocketArcade/web/index.html) · [Windows and Android](tools/PocketArcade-2.3.1.zip) · [APK](portal/assets/downloads/PocketArcade-2.3.1.apk) · [Starbloom web](starbloom/index.html) · [Windows](tools/Starbloom-2.1.0.zip)
+
+Open any of PocketArcade’s 38 online entries in the app or the default browser. Choose the default in Settings. Starbloom also runs offline. Press M for the atlas, F to ride or read a story, V to change the camera and R to switch between following and steering. On a phone, steer and climb with the left stick and set your speed on the right. Tap the pause button to hover.
+
+### OrbitPix 2.0
+
+[Video editor](OrbitPix/app/index.html#video) · [Guide](OrbitPix/使用说明.md) · [Downloads](portal/downloads.html#orbitpix)
+
+Reorder clips, adjust playback speed, insert title cards and export individual cuts as a ZIP. The editor includes Chinese and English captions and five offline voice presets. Connect a compatible service for speech recognition and live subtitle translation.
+
 ### InkRun 1.2.0 for Android
 
 [APK](portal/assets/downloads/InkRun-1.2.0.apk) · [Full ZIP with source](tools/InkRun-1.2.0.zip) · [Guide](InkRun/README.md) · [Completion preview](SuiteKit/previews/symbols.png) · [Script types](SuiteKit/previews/scripts.png)
@@ -52,7 +64,7 @@ When opened from a local file, pages that need HTTP point to the [setup guide](p
 | Project | What it does | Entry |
 | --- | --- | --- |
 | [InkRun](portal/downloads.html#inkrun) | Complete names, pair brackets and quotes, edit SH and BAT scripts, run interactive examples or connect an AI assistant. | [Visit](https://etherealnymph.github.io/web-projects/portal/downloads.html#inkrun) · [Guide](InkRun/README.md) |
-| [Starbloom](starbloom/index.html) | Fly through flowers in deep space, following whales and migrating birds. | [Visit](https://etherealnymph.github.io/web-projects/starbloom/index.html) · [Guide](starbloom/README.md) |
+| [Starbloom](starbloom/index.html) | Ride any of twelve companions through planetary rings, follow their lead or steer with two touch controls. Discover six myths, including three at the Moon Palace. | [Visit](https://etherealnymph.github.io/web-projects/starbloom/index.html) · [Guide](starbloom/README.md) |
 | [Field Drift](field-drift/index.html) | Ride seven magnetic routes, fly in endless mode or explore nine physics labs. | [Visit](https://etherealnymph.github.io/web-projects/field-drift/index.html) · [Guide](field-drift/README.md) |
 | [AI Tools Directory](ai-tools/index.html) | Open 9 Chinese and 4 international AI services by logo, including MiniMax China and GLM. | [Visit](https://etherealnymph.github.io/web-projects/ai-tools/index.html) · [Guide](ai-tools/README.md) |
 | [Perilune](lunar-descent/index.html) | Land a lunar module and rewind to retry a rescue after a fault. | [Visit](https://etherealnymph.github.io/web-projects/lunar-descent/index.html) · [Guide](lunar-descent/README.md) |
@@ -60,7 +72,7 @@ When opened from a local file, pages that need HTTP point to the [setup guide](p
 | [Hexbloom](PocketArcade/web/extra/hex.html) | Plant seeds on a hex grid and capture flower cores. | [Visit](https://etherealnymph.github.io/web-projects/PocketArcade/web/extra/hex.html) · [Guide](PocketArcade/README.md) |
 | [Riftwing](riftwing/index.html) | Pilot a fighter through planetary rings, intercept torpedoes and take on the flagship. | [Visit](https://etherealnymph.github.io/web-projects/riftwing/index.html) · [Guide](riftwing/README.md) |
 | [Cellarium](cellarium/index.html) | Compare cellular automata side by side and rewind their population history. | [Visit](https://etherealnymph.github.io/web-projects/cellarium/index.html) · [Guide](cellarium/README.md) |
-| [OrbitPix](OrbitPix/app/index.html) | Estimate a rear view, combine multiple angles, remove backgrounds, retouch and resize photos. | [Visit](https://etherealnymph.github.io/web-projects/OrbitPix/app/index.html) · [Guide](OrbitPix/README.md) |
+| [OrbitPix](OrbitPix/app/index.html) | Split and join videos, add title cards, bilingual subtitles and offline voiceovers. Edit images and build multi-angle views. | [Visit](https://etherealnymph.github.io/web-projects/OrbitPix/app/index.html) · [Guide](OrbitPix/README.md) |
 | [Download Center](portal/downloads.html) | Find 20 software packages and four math practice papers by platform and format. | [Visit](https://etherealnymph.github.io/web-projects/portal/downloads.html) · [Guide](tools/README.md) |
 | [StreamHarbor](portal/downloads.html#streamharbor) | Download web videos on Windows and Android. | [Visit](https://etherealnymph.github.io/web-projects/portal/downloads.html#streamharbor) · [Guide](streamharbor/README.md) |
 | [Invoice Studio](invoice-studio/index.html) | Rename PDF invoices locally, split them by budget and find possible unreimbursed invoices from the paid amount. | [Open](https://etherealnymph.github.io/web-projects/invoice-studio/) · [Guide](invoice-studio/README.md) |

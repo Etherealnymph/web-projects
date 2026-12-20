@@ -42,8 +42,10 @@ def targets():
       index.html portal/downloads.html portal/games.html portal/assets/catalog.js
       portal/assets/frame.js portal/assets/home.css
       portal/assets/covers/field-drift-864.jpg portal/assets/covers/starbloom-864.jpg
+      OrbitPix/app/index.html OrbitPix/app/assets/icon-256.png portal/projects.html
       InkRun/art/inkrun.svg SuiteKit/previews/symbols.png
-      PocketArcade/web/index.html PocketArcade/web/links.txt
+      PocketArcade/web/index.html PocketArcade/web/links.txt PocketArcade/web/online.js
+      PocketArcade/web/online.css PocketArcade/web/app.js PocketArcade/web/icons.js
       PocketArcade/web/extra/runes.html PocketArcade/web/extra/hex.html
       field-drift/index.html starbloom/index.html
       mini-world/index.html mini-world/js/ai-discussions.js mini-world/js/architect.js
@@ -53,6 +55,9 @@ def targets():
       insight-space/src/components/content-export.js insight-space/src/core/markdown-export.js
       tools/SHA256SUMS
     '''.split())
+    for file in ('index.html','bloom.css','art/atlas.webp','art/icon.svg','vendor/three.min.js',
+                 *(p.name for p in (ROOT/'starbloom').glob('*.js'))):
+        changed.update(('starbloom/'+file,'PocketArcade/web/extra/starbloom/'+file))
     return downloads.paths, landings, changed
 
 def available(path):

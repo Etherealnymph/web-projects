@@ -24,7 +24,7 @@ checks=[hashlib.sha256((release/f).read_bytes()).hexdigest()+'  '+f for f in art
 print(*checks,sep=chr(10))
 
 # The shareable player bundle contains just the two programs, a user guide and file hashes.
-package=release/'PocketArcade-2.2.0.zip'
+package=release/'PocketArcade-2.3.1.zip'
 guide=Path('tools/玩家说明.txt').read_text(encoding='utf-8').replace(chr(10),chr(13)+chr(10)).encode('utf-8-sig')
 with ZipFile(package,'w',compression=ZIP_DEFLATED,compresslevel=9) as z:
     for name in artifacts[:2]:

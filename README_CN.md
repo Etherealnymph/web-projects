@@ -35,6 +35,18 @@ python -m http.server 8123 --bind 127.0.0.1
 
 [下载中心](https://etherealnymph.github.io/web-projects/portal/downloads.html)提供 6 款 Android 应用、4 款双端软件、10 款 Windows 程序及 4 份数学竞赛练习卷。可查看[软件清单](tools/README.md)及 [ZIP 校验值](tools/SHA256SUMS)。
 
+### PocketArcade 2.3.1 与 Starbloom 2.1
+
+[游戏库](PocketArcade/web/index.html) · [双端完整包](tools/PocketArcade-2.3.1.zip) · [Android APK](portal/assets/downloads/PocketArcade-2.3.1.apk) · [Starbloom 网页](starbloom/index.html) · [Windows 版](tools/Starbloom-2.1.0.zip)
+
+PocketArcade 的 38 个在线入口支持应用内和默认浏览器两种方式，封面点击偏好可在设置中保存。点「本机玩」也能离线进入 Starbloom。按 M 打开星图，F 骑乘或读故事，V 切换视角，R 切换跟随动物与自由操控。手机用左滑杆转向和升降，右滑杆调速，可以悬停。飞行、动物与人物速度可分别调整。
+
+### OrbitPix 2.0
+
+[视频剪辑](OrbitPix/app/index.html#video) · [使用说明](OrbitPix/使用说明.md) · [下载中心](portal/downloads.html#orbitpix)
+
+导入多个视频，按播放头拆分、重排和变速，插入封面、章节页与片尾。支持双语字幕、五种离线配音、原声替换和按片段导出 ZIP。语音识别和在线翻译可接入兼容接口。
+
 ### InkRun 1.2.0
 
 [下载 APK](portal/assets/downloads/InkRun-1.2.0.apk) · [下载完整包与源码](tools/InkRun-1.2.0.zip) · [操作指南](InkRun/README.md) · [中文函数补全](SuiteKit/previews/symbols-zh.png) · [脚本类型](SuiteKit/previews/scripts.png)
@@ -52,7 +64,7 @@ python -m http.server 8123 --bind 127.0.0.1
 | 项目 | 用途 | 入口 |
 | --- | --- | --- |
 | [InkRun · 文档与代码编辑器](portal/downloads.html#inkrun) | 离线补全变量、函数和参数，自动配对括号及引号。支持 SH 和 BAT 编辑、交互运行、转换和 AI 编程。 | [打开](https://etherealnymph.github.io/web-projects/portal/downloads.html#inkrun) · [说明](InkRun/README.md) |
-| [Starbloom](starbloom/index.html) | 在无边星海中飞行，穿过漂浮花群，追随鲸和候鸟。 | [打开](https://etherealnymph.github.io/web-projects/starbloom/index.html) · [说明](starbloom/README.md) |
+| [Starbloom](starbloom/index.html) | 骑乘青龙、凤凰等十二种坐骑，可跟随动物或用双滑杆自由飞行，探访星环、月宫与六段神话。 | [打开](https://etherealnymph.github.io/web-projects/starbloom/index.html) · [说明](starbloom/README.md) |
 | [Field Drift](field-drift/index.html) | 穿越七条磁场航线或挑战无尽飞行，也可进入原版实验室。 | [打开](https://etherealnymph.github.io/web-projects/field-drift/index.html) · [说明](field-drift/README.md) |
 | [AI 工具大全](ai-tools/index.html) | 点击品牌图标直达 9 款国内、4 款国际 AI，含 MiniMax 国内版和 GLM。 | [打开](https://etherealnymph.github.io/web-projects/ai-tools/index.html) · [说明](ai-tools/README.md) |
 | [近月点 · PERILUNE](lunar-descent/index.html) | 驾驶登月舱挑战危海救援，回到故障前调整推力再试。 | [打开](https://etherealnymph.github.io/web-projects/lunar-descent/index.html) · [说明](lunar-descent/README.md) |
@@ -60,7 +72,7 @@ python -m http.server 8123 --bind 127.0.0.1
 | [Hexbloom](PocketArcade/web/extra/hex.html) | 在六角花园布置种子，争夺花心。 | [打开](https://etherealnymph.github.io/web-projects/PocketArcade/web/extra/hex.html) · [说明](PocketArcade/README.md) |
 | [Riftwing](riftwing/index.html) | 在行星环中追击敌机、拦截鱼雷，挑战旗舰。 | [打开](https://etherealnymph.github.io/web-projects/riftwing/index.html) · [说明](riftwing/README.md) |
 | [Cellarium · 生命游戏](cellarium/index.html) | 并排比较两种细胞演化规则，沿种群曲线回到任意一代。 | [打开](https://etherealnymph.github.io/web-projects/cellarium/index.html) · [说明](cellarium/README.md) |
-| [OrbitPix · 图像处理](OrbitPix/app/index.html) | 估算照片背面或导入多个视角，支持压缩、抠图、修补和清晰放大。 | [打开](https://etherealnymph.github.io/web-projects/OrbitPix/app/index.html) · [说明](OrbitPix/README.md) |
+| [OrbitPix · 影像工作室](OrbitPix/app/index.html) | 剪辑、拼接视频，插入封面，生成双语字幕和离线配音。支持照片建模、抠图、修补和放大。 | [打开](https://etherealnymph.github.io/web-projects/OrbitPix/app/index.html) · [说明](OrbitPix/README.md) |
 | [下载中心](portal/downloads.html) | 下载 20 款软件和 4 份数学竞赛练习卷，按平台选择安装包或源码。 | [打开](https://etherealnymph.github.io/web-projects/portal/downloads.html) · [说明](tools/README.md) |
 | [StreamHarbor](portal/downloads.html#streamharbor) | 在 Windows 或 Android 上解析视频链接，下载到本机。 | [打开](https://etherealnymph.github.io/web-projects/portal/downloads.html#streamharbor) · [说明](streamharbor/README.md) |
 | [票匣 · 发票工作台](invoice-studio/index.html) | 读取本机 PDF 发票，批量命名、按限额凑票，按已报销金额反查未报销组合。 | [打开](https://etherealnymph.github.io/web-projects/invoice-studio/) · [说明](invoice-studio/README.md) |

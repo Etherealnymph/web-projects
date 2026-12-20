@@ -1,0 +1,257 @@
+<div id="movie">
+  <header>
+    <button id="back" class="ghost" title="返回图片工作室" aria-label="返回图片工作室"><i data-i="back"></i></button>
+    <div class="identity"><img id="brand" alt=""><b>OrbitPix</b></div>
+    <span class="divider"></span>
+    <input type="text" id="filmName" maxlength="60" aria-label="影片名称" title="点击修改影片名称" placeholder="我的影片">
+    <div class="grow"></div>
+    <button id="filesMenu" class="ghost" title="工程文件" aria-label="工程文件"><i data-i="file"></i><span>工程</span></button>
+    <button id="settings" class="ghost" title="外观与设置" aria-label="外观与设置"><i data-i="settings"></i></button>
+    <button id="import" class="soft"><i data-i="plus"></i>导入</button>
+    <button id="export" class="primary"><i data-i="upload"></i>导出</button>
+  </header>
+  <div id="monitor">
+    <div id="viewport">
+      <canvas id="screen" aria-label="影片预览"></canvas>
+      <canvas id="cardPreview" aria-label="插页草稿预览" hidden></canvas>
+      <button id="endPreview" class="glass" title="关闭预览，返回时间线画面" hidden>草稿预览<i data-i="close"></i></button>
+      <div id="welcome">
+        <div class="kicker"><i data-i="film"></i>视频剪辑</div>
+        <h1>从一段画面开始</h1>
+        <p>选择视频或图片，也可将多个文件拖到这里</p>
+        <div class="flex"><button id="firstImport" class="light"><i data-i="plus"></i>导入素材</button>
+        <button id="demo" class="glass"><i data-i="play"></i>体验样片</button></div>
+      </div>
+      <div id="drop" hidden>松开以追加素材</div>
+      <div id="badges" hidden><span id="resolution"></span><span id="liveBadge" hidden>实时翻译</span></div>
+    </div>
+    <div id="transport">
+      <input id="scrub" type="range" min="0" step=".001" max="1" value="0" aria-label="播放位置">
+      <div class="flex">
+        <span id="time">00:00.0</span><span id="total">/ 00:00.0</span>
+        <div class="grow"></div>
+        <div class="transport-center">
+          <button class="ghost" id="prev" title="上一片段" aria-label="上一片段"><i data-i="prev"></i></button>
+          <button id="play" title="播放或暂停（空格）" aria-label="播放或暂停"><i data-i="play"></i></button>
+          <button class="ghost" id="next" title="下一片段" aria-label="下一片段"><i data-i="next"></i></button>
+        </div>
+        <button class="ghost" id="mute" title="关闭全部原声，保留配音" aria-label="切换原声"><i data-i="sound"></i></button>
+        <button class="ghost" id="wide" title="放大预览" aria-label="放大预览"><i data-i="wide"></i></button>
+      </div>
+    </div>
+  </div>
+  <div id="timeline">
+    <div class="tools">
+      <button id="undo" aria-label="撤销" class="ghost" title="撤销 Ctrl+Z"><i data-i="undo"></i></button>
+      <button id="redo" aria-label="重做" class="ghost" title="重做 Ctrl+Y"><i data-i="redo"></i></button>
+      <span class="divider"></span>
+      <button id="split" class="ghost" title="在播放头处拆分 (S)"><i data-i="split"></i>拆分</button>
+      <button id="left" class="ghost" aria-label="片段左移" title="片段左移"><i data-i="left"></i></button>
+      <button id="right" class="ghost" aria-label="片段右移" title="片段右移"><i data-i="right"></i></button>
+      <button id="duplicate" class="ghost" aria-label="复制片段" title="复制片段"><i data-i="copy"></i></button>
+      <button id="del" class="ghost" aria-label="删除片段" title="删除片段 (Delete)"><i data-i="trash"></i></button>
+      <div class="grow"></div>
+      <small id="counter"></small>
+      <button id="zoomOut" class="ghost" aria-label="缩小时间线" title="缩小时间线"><i data-i="minus"></i></button>
+      <button id="zoomIn" class="ghost" aria-label="放大时间线" title="放大时间线"><i data-i="plus"></i></button>
+    </div>
+    <div id="rail">
+      <div id="track"><div id="ruler"></div><div id="segments"></div><div id="words"></div><div id="dubs"></div><div id="needle" hidden></div></div>
+      <button id="empty"><i data-i="film"></i>添加视频或图片，开始剪辑</button>
+    </div>
+  </div>
+  <aside>
+    <nav>
+      <button data-tab="edit"><i data-i="edit"></i>剪辑</button>
+      <button data-tab="title"><i data-i="card"></i>插页</button>
+      <button data-tab="subs"><i data-i="cc"></i>字幕</button>
+      <button data-tab="voice"><i data-i="mic"></i>配音</button>
+      <button data-tab="output"><i data-i="sliders"></i>导出</button>
+    </nav>
+    <div class="scroll" id="inspector">
+      <section id="edit">
+        <div id="cut" hidden>
+          <h2><span id="clipName"></span><small id="clipInfo"></small></h2>
+          <div class="two">
+            <label>入点（秒）<input id="cin" type="number" min="0" step=".01"></label>
+            <label>出点（秒）<input id="cout" type="number" min=".01" step=".01"></label>
+          </div>
+          <div class="flex">
+            <button id="markIn" class="soft fill">设为入点</button>
+            <button id="markOut" class="soft fill">设为出点</button>
+            <button id="resetTrim" class="ghost">还原</button>
+          </div>
+          <label class="range">片段倍速 <output id="speedValue"></output><input id="speed" type="range" min=".25" max="8" step=".05" value="1"></label>
+          <div class="presets" id="speeds">
+            <button>0.5×</button><button>1×</button><button>1.5×</button><button>2×</button><button>4×</button><button>8×</button>
+          </div>
+          <div id="soundBox">
+            <label class="range">片段音量 <output id="volumeValue"></output><input id="volume" type="range" min="0" max="2" step=".01"></label>
+            <small id="audioInfo"></small>
+          </div>
+          <button id="editCard" class="soft fill">修改页面文字和外观</button>
+          <label id="fitBox" class="inline">片段画面<select id="fit"><option value="auto">跟随全片</option><option value="contain">完整保留</option><option value="cover">铺满裁切</option></select></label>
+          <hr>
+        </div>
+        <h2>影片画幅</h2>
+        <div class="aspects" id="ratios">
+          <button data-size="16:9"><i></i>16:9</button><button data-size="9:16"><i></i>9:16</button>
+          <button data-size="1:1"><i></i>1:1</button><button data-size="4:3"><i></i>4:3</button>
+        </div>
+        <label class="inline">全片画面<select id="fitAll"><option value="contain">完整保留</option><option value="cover">铺满裁切</option></select></label>
+        <div class="flex"><small id="sizeNote"></small><div class="grow"></div><button class="link" id="customSize">自定义尺寸</button></div>
+        <div id="startPanel">
+          <hr><h2>快速开始</h2>
+          <button id="introLink" class="rowLink"><i data-i="card"></i><span>设计片头<small>用标题或照片作为封面</small></span><i data-i="nextSmall"></i></button>
+          <button id="openLink" class="rowLink"><i data-i="file"></i><span>打开工程<small>继续编辑之前保存的影片</small></span><i data-i="nextSmall"></i></button>
+        </div>
+      </section>
+      <section id="title" hidden>
+        <h2>插入页面<span class="flex"><button id="previewCard" class="link">预览</button><button id="newCard" class="link">新建页面</button></span></h2>
+        <div id="designs" class="designs"></div>
+        <button class="soft fill" id="imageCard"><i data-i="image"></i><span>使用自己的照片</span></button>
+        <label>主标题<input id="cardTitle" type="text" maxlength="100" placeholder="输入标题，可留空"></label>
+        <label>副标题<input id="cardCaption" type="text" maxlength="180" placeholder="补充一句话"></label>
+        <div class="two">
+          <label class="inline">文字<input id="ink" type="color" value="#ffffff"></label>
+          <label class="inline" id="bgLabel">背景<input id="background" type="color" value="#152d59"></label>
+        </div>
+        <div class="two">
+          <label>时长（秒）<input id="cardDuration" type="number" min=".1" max="3600" step=".1" value="3"></label>
+          <label>位置<select id="where"><option value="first">封面</option><option value="here">播放头处</option><option value="after">当前片段后</option><option value="last">尾页</option></select></label>
+        </div>
+        <button id="applyCard" class="primary fill" hidden>保存页面修改</button>
+        <button id="insertCard" class="soft fill"><i data-i="plus"></i>插入新页面</button>
+        <p>选择“播放头处”会自动切开当前片段，在中间插入此页。</p>
+      </section>
+      <section id="subs" hidden>
+        <h2>字幕轨道<button id="importSub" class="link">导入 SRT / VTT</button></h2>
+        <div class="two">
+          <label>字幕显示<select id="mode"><option value="both">中英双语</option><option value="zh">仅中文</option><option value="en">仅英文</option><option value="target">仅译文</option><option value="pair">原文和译文</option></select></label>
+          <label>目标语言<select id="language"></select></label>
+        </div>
+        <div class="flex">
+          <button class="soft fill" id="autoSub">识别原声</button>
+          <button class="soft fill" id="translate">翻译字幕</button>
+          <button class="ghost" id="api" title="接口设置" aria-label="接口设置"><i data-i="settings"></i></button>
+        </div>
+        <label class="inline">实时来源<select id="liveSource">
+          <option value="auto">自动判断</option><option value="captions">仅已有字幕</option><option value="fill">字幕和空白处原声</option>
+        </select></label>
+        <button class="live fill" id="live"><i data-i="live"></i><span>开启实时字幕翻译</span></button>
+        <small id="liveStatus">可在播放时生成译文并保留到时间线。需配置接口或本地翻译。</small>
+        <hr>
+        <h2><span id="cueTitle">新建字幕</span><button class="link" id="newCue">从播放头添加</button></h2>
+        <div class="two">
+          <label>开始（秒）<input type="number" min="0" step=".01" id="subIn"></label>
+          <label>结束（秒）<input type="number" step=".01" min=".01" id="subOut"></label>
+        </div>
+        <textarea id="zh" rows="2" maxlength="1200" placeholder="中文字幕" aria-label="中文字幕"></textarea>
+        <textarea id="en" rows="2" maxlength="1200" placeholder="English subtitles" aria-label="英文字幕"></textarea>
+        <textarea id="extra" rows="2" maxlength="1200" hidden aria-label="其他语言字幕"></textarea>
+        <div class="flex">
+          <button id="applySub" class="primary fill">添加字幕</button>
+          <button id="delSub" class="soft" hidden>删除此条</button>
+        </div>
+        <details><summary>字幕样式与位置</summary>
+          <label class="range">字号 <output id="subSizeValue"></output><input id="subSize" type="range" min="2" max="11" step=".25"></label>
+          <label class="range">垂直位置 <output id="subYValue"></output><input id="subY" type="range" min="9" max="92" step="1"></label>
+          <div class="two"><label>样式<select id="subStyle"><option value="shade">深色衬底</option><option value="outline">描边</option><option value="shadow">阴影</option></select></label><label class="inline">字色<input id="subColor" type="color"></label></div>
+          <label class="check"><input id="showSubs" type="checkbox">在预览和视频中显示字幕</label>
+        </details>
+        <div class="flex">
+          <button id="srt" class="soft fill">导出 SRT</button>
+          <button id="vtt" class="soft fill">导出 VTT</button>
+        </div>
+        <h2>字幕列表<small id="cueCount"></small></h2><div id="cueList"></div>
+      </section>
+      <section id="voice" hidden>
+        <h2>声音与翻译<button id="voiceApi" class="link">接口设置</button></h2>
+        <label class="check"><input id="removeOriginal" type="checkbox">去掉全片原声，保留配音</label>
+        <label class="range">原声音量 <output id="originalValue"></output><input id="original" type="range" min="0" max="2" step=".01"></label>
+        <label class="range">配音音量 <output id="voicesValue"></output><input id="voices" type="range" min="0" max="2" step=".01"></label>
+        <button class="soft fill" id="voiceFile"><i data-i="plus"></i>在播放头处添加音频</button>
+        <hr>
+        <div class="two">
+          <label>原声语言<select id="sourceLang"></select></label>
+          <label>目标语言<select id="targetLang"></select></label>
+        </div>
+        <label>配音来源<select id="provider"><option value="builtin">内置中英文音色</option><option value="local">设备离线音色</option><option value="api">语音接口</option></select></label>
+        <label>音色<select id="voiceName"></select></label>
+        <input type="text" id="customVoice" hidden maxlength="90" aria-label="自定义音色" placeholder="填写服务商的音色 ID">
+        <small id="voiceHint"></small>
+        <label class="range">朗读语速 <output id="speechRateValue">1×</output><input id="speechRate" type="range" min=".6" max="1.8" step=".05" value="1"></label>
+        <button class="primary fill" id="redub"><i data-i="mic"></i>翻译并替换原声</button>
+        <small>优先使用已有字幕，没有字幕时先识别原声。生成目标语言的字幕和配音，完成后关闭原声。</small>
+        <button class="soft fill" id="dubSubs">用现有字幕配音</button>
+        <hr>
+        <h2>单独配音</h2>
+        <textarea id="narration" rows="3" maxlength="1500" placeholder="输入旁白，从播放头开始…" aria-label="旁白"></textarea>
+        <div class="flex"><button id="listen" class="soft fill">试听音色</button><button id="narrate" class="primary fill">生成旁白</button></div>
+        <h2>配音列表<small id="soundCount"></small></h2><div id="soundList"></div>
+      </section>
+      <section id="output" hidden>
+        <h2>导出影片<small id="duration"></small></h2>
+        <div class="two">
+          <label>文件格式<select id="fmt"><option value="mp4">MP4</option><option value="webm">WebM</option><option value="mov">MOV</option><option value="mkv">MKV</option><option value="mp3">MP3 音频</option><option value="wav">WAV 音频</option></select></label>
+          <label>导出范围<select id="scope"><option value="all">合为一部影片</option><option value="one">当前片段</option><option value="clips">每段独立 · ZIP</option><option value="interval">等时长拆分 · ZIP</option></select></label>
+        </div>
+        <label hidden id="intervalBox">每段时长（秒）<input type="number" min=".1" step=".1" id="interval" value="30"></label>
+        <div id="videoOptions">
+          <div class="two">
+            <label>像素尺寸<select id="preset"><option value="source">原素材</option><option value="360">360p</option><option value="480">480p</option><option value="720">720p</option><option value="1080">1080p</option><option value="1440">1440p</option><option value="2160">2160p</option><option value="custom">自定义</option></select></label>
+            <label>帧率<select id="fps"><option>12</option><option>15</option><option>24</option><option>25</option><option selected>30</option><option>50</option><option>60</option></select></label>
+          </div>
+          <div class="flex">
+            <label class="fill">宽像素<input id="width" type="number" min="64" max="4096" step="2"></label>
+            <button id="lock" class="ghost" aria-label="锁定宽高比" title="锁定宽高比"><i data-i="lock"></i></button>
+            <label class="fill">高像素<input id="height" type="number" min="64" max="4096" step="2"></label>
+          </div>
+          <label>压缩方式<select id="compression"><option value="quality">按画质</option><option value="size">按目标文件大小</option><option value="rate">自定义比特率</option></select></label>
+          <label id="qualityBox">画质<select id="quality"><option value="0">省空间</option><option value="1" selected>均衡</option><option value="2">高清</option></select></label>
+          <label id="sizeBox" hidden>目标总大小（MB）<input id="targetMB" type="number" value="20" min=".01" max="50000" step=".1"></label>
+          <label id="rateBox" hidden>视频比特率（kbps）<input id="rate" type="number" min="64" max="80000" value="2500"></label>
+        </div>
+        <div id="estimation"><strong id="estimate"></strong><small id="estimateDetail"></small></div>
+        <button id="save" class="primary fill"><i data-i="download"></i><span>开始导出</span></button>
+        <button id="still" class="soft fill"><i data-i="image"></i>当前画面另存为 PNG</button>
+        <small id="codecInfo">实际大小随画面复杂度变化。编码格式取决于当前设备。</small>
+      </section>
+    </div>
+  </aside>
+  <input type="file" hidden multiple id="mediaPick" accept="video/*,image/jpeg,image/png,image/webp,image/avif,.mp4,.mkv,.mov,.webm,.m4v">
+  <input type="file" hidden id="photoPick" accept="image/png,image/webp,image/jpeg,image/avif">
+  <input type="file" hidden id="soundPick" accept="audio/*,.mp3,.wav,.m4a,.ogg">
+  <input type="file" hidden id="subPick" accept=".srt,.vtt,text/vtt,application/x-subrip,text/plain">
+  <input type="file" hidden id="projectPick" accept=".zip,application/zip">
+  <dialog id="projectDialog">
+    <h2>工程文件<button class="ghost" data-close title="关闭"><i data-i="close"></i></button></h2>
+    <p>保存可继续编辑的工程，包含用到的原始素材、字幕和音轨。工程包不包含密钥。关闭软件后，未保存的编辑会丢失。</p>
+    <button id="saveProject" class="primary fill"><i data-i="download"></i>保存工程 ZIP</button>
+    <button id="loadProject" class="soft fill">打开工程 ZIP</button>
+    <button id="resetProject" class="ghost fill">新建空白工程</button>
+    <details><summary>OrbitPix 2.0 · 视频与语音组件许可</summary><pre id="credits"></pre></details>
+  </dialog>
+  <dialog id="connection">
+    <h2>语音和翻译接口<button class="ghost" data-close title="关闭"><i data-i="close"></i></button></h2>
+    <p>使用兼容接口。密钥仅在本次窗口中使用。识别会发送截取的原声音频，翻译和语音合成只发送相关文字。服务商可能计费。</p>
+    <label>翻译方式<select id="engine"><option value="api">翻译接口</option><option value="browser">浏览器已安装的本地模型</option></select></label>
+    <label>服务根地址<input type="url" id="endpoint" spellcheck="false" autocomplete="off" placeholder="https://example.com/v1"></label>
+    <label>API 密钥（可选）<input type="password" id="secret" autocomplete="new-password"></label>
+    <label>翻译模型 · chat/completions<input type="text" id="chatModel" value="gpt-4o-mini"></label>
+    <label>识别模型 · audio/transcriptions<input type="text" id="asrModel" value="whisper-1"></label>
+    <label class="check"><input type="checkbox" id="verbose" checked>使用带时间戳的 verbose_json</label>
+    <label>语音模型 · audio/speech<input type="text" id="ttsModel" value="tts-1"></label>
+    <div class="flex"><button id="forget" class="soft fill">清除连接信息</button><button class="primary fill" data-close>完成</button></div>
+  </dialog>
+  <dialog id="confirm">
+    <h2 id="confirmTitle"></h2><p id="confirmText"></p>
+    <div class="flex"><button class="soft fill" id="no">取消</button><button class="primary fill" id="yes">继续</button></div>
+  </dialog>
+  <dialog id="task">
+    <div class="flex"><strong id="taskText"></strong><div class="grow"></div><button class="link" id="cancel">取消</button></div>
+    <progress id="bar" max="1"></progress>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+  <button id="stopLive" hidden><i data-i="live"></i>停止实时翻译</button>
+</div>

@@ -32,6 +32,30 @@ internal sealed class ArcadeWindow : Form {
         if(Entry.Test){ ShowInTaskbar=false;Opacity=0;}
         Shown+=Launch;
     }
+    async Task WaitForScript(CoreWebView2 core,string condition,string description) {
+        for(int i=0;i<120;i++){
+            if(await core.ExecuteScriptAsync("Boolean("+condition+")")=="true")return;
+            await Task.Delay(100);
+        }
+        throw new TimeoutException(description);
+    }
+    async Task TestStarbloom(CoreWebView2 core){
+        await core.ExecuteScriptAsync("document.querySelector('[data-act=places]').click();document.querySelector('[data-act=tab-wild]').click()");
+        await WaitForScript(core,"document.querySelectorAll('.postcard').length===12","Mount atlas");
+        await core.ExecuteScriptAsync("document.querySelector('[data-act=visit-azure]').click();document.querySelector('[data-act=meet]').click()");
+        await WaitForScript(core,"document.querySelector('#ui').dataset.travel==='riding'&&document.querySelector('#who').textContent==='青龙'","Mount");
+        await core.ExecuteScriptAsync("document.querySelector('[data-act=pilot]').click();const power=document.getElementById('throttle');power.value=14;power.dispatchEvent(new Event('input'))");
+        await WaitForScript(core,"document.querySelector('#ui').dataset.ride==='free'&&+document.getElementById('velocity').textContent>9","Pilot speed");
+        await core.ExecuteScriptAsync("document.querySelector('[data-act=brake]').click()");
+        await WaitForScript(core,"+document.getElementById('velocity').textContent===0","Hover");
+        await core.ExecuteScriptAsync("document.querySelector('[data-act=brake]').click();document.querySelector('[data-act=follow]').click()");
+        await WaitForScript(core,"document.querySelector('#ui').dataset.ride==='follow'&&document.getElementById('power').hidden","Return to follow");
+        await core.ExecuteScriptAsync("document.querySelector('[data-act=view]').click()");
+        await WaitForScript(core,"document.querySelector('#range').textContent==='第一人称'","Riding camera");
+        await core.ExecuteScriptAsync("document.querySelector('[data-act=meet]').click();document.querySelector('[data-act=places]').click();document.querySelector('[data-act=tab-myth]').click();document.querySelector('[data-act=visit-rabbit]').click();document.querySelector('[data-act=meet]').click()");
+        await WaitForScript(core,"document.querySelector('#ui').dataset.travel==='reading'&&document.querySelector('#chapter').textContent==='玉兔捣药'","Moon story");
+        File.WriteAllText(Path.Combine(Entry.Home,"journey.txt"),"PASS atlas, Azure Dragon, free steering, throttle, hover, follow, first person, dismount and Moon story");
+    }
     async void Launch(object sender,EventArgs args){
         try{
             int dark=1;DwmSetWindowAttribute(Handle,20,ref dark,4);
@@ -72,12 +96,14 @@ internal sealed class ArcadeWindow : Form {
                   new MutationObserver(send).observe(r,{attributes:true,attributeFilter:['data-width','data-size']});send()})()");
                 if(!Entry.Test)return;
                 try{
-                    await Task.Delay(1750);
+                    await WaitForScript(core,"document.querySelector('canvas')?.width>0&&(document.querySelector('#loading')?.hidden??true)","Canvas");
+                    await Task.Delay(220);
                     string output=await core.ExecuteScriptAsync("document.title+' '+document.querySelector('canvas').width+' '+(document.querySelector('#loading')?.hidden??true)");
                     if(output=="null"||!output.Contains("true"))throw new Exception("Scene did not load: "+output);
                     File.WriteAllText(Path.Combine(Entry.Home,"smoke.txt"),output);
                     using(var stream=File.Create(Path.Combine(Entry.Home,"preview.png")))
                         await core.CapturePreviewAsync(CoreWebView2CapturePreviewImageFormat.Png,stream);
+                    if(output.Contains("Starbloom"))await TestStarbloom(core);
                 }catch(Exception error){Entry.Fail(error);}
                 Close();
             };

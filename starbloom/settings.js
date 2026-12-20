@@ -1,6 +1,10 @@
 'use strict';
-const config={mode:'auto',font:'16',width:'regular',quality:'auto',speed:'1',sound:false,sign:true,motion:true};
+const config={mode:'auto',font:'16',width:'regular',quality:'auto',speed:'1',rideMode:'follow',rideSpeed:'8',animal:'1',people:'1',sound:false,sign:true,motion:true};
 try{Object.assign(config,JSON.parse(localStorage.getItem('Starbloom.v1')));}catch{}
+if(config.rideMode!=='free')config.rideMode='follow';
+for(const [key,min,max] of [['speed',.25,8],['rideSpeed',0,30],['animal',0,4],['people',0,4]]){
+  const n=Number(config[key]);config[key]=String(Number.isFinite(n)?Math.max(min,Math.min(max,n)):1);
+}
 const system=matchMedia('(prefers-color-scheme: dark)');
 function appearance(){
   const r=document.documentElement;

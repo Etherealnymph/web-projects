@@ -12,11 +12,11 @@
 
 | 项目 | 用途 | 仓库文件 |
 | --- | --- | --- |
-| Starbloom | 在无边星海中飞行，穿过漂浮花群，追随鲸和候鸟。 | [打开](../../../../starbloom/index.html) · [说明](../../../../starbloom/README.md) |
+| Starbloom | 骑乘青龙、凤凰等十二种坐骑，可跟随动物或用双滑杆自由飞行，探访星环、月宫与六段神话。 | [打开](../../../../starbloom/index.html) · [说明](../../../../starbloom/README.md) |
 | Rune Relay | 切换符文规则，破解八道机关。 | [打开](../../../../PocketArcade/web/extra/runes.html) · [说明](../../../../PocketArcade/README.md) |
 | Hexbloom | 在六角花园布置种子，争夺花心。 | [打开](../../../../PocketArcade/web/extra/hex.html) · [说明](../../../../PocketArcade/README.md) |
 | Cellarium · 生命游戏 | 并排比较两种细胞演化规则，沿种群曲线回到任意一代。 | [打开](../../../../cellarium/index.html) · [说明](../../../../cellarium/README.md) |
-| OrbitPix · 图像处理 | 估算照片背面或导入多个视角，支持压缩、抠图、修补和清晰放大。 | [打开](../../../../OrbitPix/app/index.html) · [说明](../../../../OrbitPix/README.md) |
+| OrbitPix · 影像工作室 | 剪辑、拼接视频，插入封面，生成双语字幕和离线配音。支持照片建模、抠图、修补和放大。 | [打开](../../../../OrbitPix/app/index.html) · [说明](../../../../OrbitPix/README.md) |
 | 下载中心 | 下载 20 款软件和 4 份数学竞赛练习卷，按平台选择安装包或源码。 | [打开](../../../../portal/downloads.html) · [说明](../../../../tools/README.md) |
 | InkRun · 文档与代码编辑器 | 离线补全变量、函数和参数，自动配对括号及引号。支持 SH 和 BAT 编辑、交互运行、转换和 AI 编程。 | [打开](../../../../portal/downloads.html#inkrun) · [说明](../../../../InkRun/README.md) |
 | StreamHarbor | 在 Windows 或 Android 上解析视频链接，下载到本机。 | [打开](../../../../portal/downloads.html#streamharbor) · [说明](../../../../streamharbor/README.md) |

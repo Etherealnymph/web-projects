@@ -77,6 +77,66 @@ internal sealed partial class Studio
         }
     }
 
+    private async Task CheckVideo(CoreWebView2 core, string marker)
+    {
+        // Isolated profile. The sample movie and its optional installed voice
+        // never leave the smoke-test directory.
+        await core.ExecuteScriptAsync(@"(() => {
+          let result = window.videoCheck = { status:'running',downloads:[] };
+          chrome.webview.addEventListener('message',e=>{
+            if(typeof e.data === 'string' && e.data.startsWith('download:'))result.downloads.push(e.data)
+          });
+          (async()=>{
+            const wait=async(fn,ttl=10000)=>{
+              const deadline=Date.now()+ttl;
+              while(!fn()){if(Date.now()>deadline)throw Error('time limit: '+fn);await new Promise(r=>setTimeout(r,60))}
+            };
+            window.OrbitVideo.open();
+            const dom=document.querySelector('#videoRoot').shadowRoot;
+            const id=k=>dom.getElementById(k);
+            const set=(k,v)=>{id(k).value=v;id(k).dispatchEvent(new Event('change'))};
+            const tab=k=>dom.querySelector('[data-tab='+k+']').click();
+            id('demo').click();
+            set('filmName','video-" + marker + @"');
+            set('cout','1.5');
+            tab('voice');
+            await wait(()=>id('voiceName').options.length>0);
+            result.voices=id('voiceName').options.length;
+            if(id('voiceName').value){
+              set('targetLang','zh');
+              const local=[...id('voiceName').options].find(x=>x.value==='zh-clear');
+              if(local)id('voiceName').value=local.value;
+              id('narration').value=local?'你好世界':'Hello world';
+              id('narrate').click();
+              await new Promise(r=>setTimeout(r,180));
+              await wait(()=>id('soundList').querySelector('.cue') || !id('task').open);
+              if(!id('soundList').querySelector('.cue'))throw Error(id('toast').textContent);
+              result.voice=id('voiceName').value;
+            }
+            tab('output');
+            set('width','384');set('fps','15');set('scope','one');
+            id('save').click();
+            await wait(()=>result.downloads.length || !id('task').open);
+            await wait(()=>result.downloads.length,5000);
+            if(result.downloads[0]!=='download:complete')throw Error('save failure');
+            result.status='done';
+          })().catch(e=>{result.status='error';result.reason=String(e);
+            result.message=document.querySelector('#videoRoot').shadowRoot?.getElementById('toast')?.textContent});
+        })()");
+        for (int i=0; i<200; ++i)
+        {
+            await Task.Delay(100);
+            string status=await core.ExecuteScriptAsync("window.videoCheck.status");
+            if (status != "\"running\"") break;
+        }
+        var payload = await core.ExecuteScriptAsync("window.videoCheck");
+        File.WriteAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "video.log"), payload);
+        if (await core.ExecuteScriptAsync("window.videoCheck.status==='done'") != "true")
+            throw new Exception("Native video check failed: " + payload);
+        string file = Directory.GetFiles(Program.DataFolder, "video-" + marker + "*.mp4").Single();
+        if (new FileInfo(file).Length < 512) throw new Exception("Empty MP4");
+    }
+
     private async void CheckPage(object sender, CoreWebView2NavigationCompletedEventArgs args)
     {
         try
@@ -182,6 +242,7 @@ internal sealed partial class Studio
                 }
                 using (var output = File.Create(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "preview.png")))
                     await core.CapturePreviewAsync(CoreWebView2CapturePreviewImageFormat.Png, output);
+                if (app) await CheckVideo(core, marker);
             }
             string details = await core.ExecuteScriptAsync(
                 "[document.title, document.documentElement.dataset.theme, innerWidth, innerHeight, devicePixelRatio]");

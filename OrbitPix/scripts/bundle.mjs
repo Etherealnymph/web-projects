@@ -1,5 +1,6 @@
 import {buildSync} from '../build/vendor/node_modules/esbuild/lib/main.js'
 import fs from 'node:fs'
+import {videoNotices} from './video-notices.mjs'
 import {gzipSync} from 'node:zlib'
 import {createHash} from 'node:crypto'
 import {fileURLToPath} from 'node:url'
@@ -9,6 +10,10 @@ const pack=buildSync({
   absWorkingDir:process.cwd(),entryPoints:['app/engine.js'],nodePaths:['build/vendor/node_modules'],bundle:true,write:false,
   format:'iife',globalName:'Orbit',minify:true,target:'es2020',legalComments:'none'
 })
+const film=buildSync({
+  absWorkingDir:process.cwd(),entryPoints:['app/video/main.js'],nodePaths:['build/vendor/node_modules'],bundle:true,write:false,
+  format:'iife',minify:true,target:'es2020',legalComments:'inline',loader:{'.html':'text','.css':'text'}
+}).outputFiles[0].text
 const engine='/*\n'+read('build/vendor/node_modules/three/LICENSE')+'\n*/\n'+pack.outputFiles[0].text
 fs.writeFileSync('build/engine.js',engine)
 {
@@ -23,7 +28,10 @@ fs.writeFileSync('build/engine.js',engine)
     return '<script type="application/octet-stream" id="'+id+'">'+gzipSync(data,{level:6}).toString('base64')+'</script>'
   }
   const prefix='build/vendor/node_modules/@mediapipe/tasks-vision/wasm/vision_wasm_internal.'
-  const assets=packAsset('vision-js',prefix+'js')+packAsset('vision-wasm',prefix+'wasm')+
+  fs.writeFileSync('build/Video-Notices.txt',videoNotices())
+  const notices='<script type="text/plain" id="orbit-credits">'+videoNotices().replace(/<\/script/gi,'<\\/script')+'</script>'
+  const voices=notices+packAsset('orbit-zh','build/voice/mandarin.bin')+packAsset('orbit-en','build/voice/english.wasm')
+  const assets=voices+packAsset('vision-js',prefix+'js')+packAsset('vision-wasm',prefix+'wasm')+
     packAsset('portrait-model','build/models/selfie_multiclass_256x256.tflite')
   const gallery=read('app/assets/demo.json').trim()
   const galleryData=JSON.parse(gallery)
@@ -33,7 +41,7 @@ fs.writeFileSync('build/engine.js',engine)
   html=html.replaceAll('assets/icon-256.png','data:image/png;base64,'+icon)
   html=html.replace(/<link rel="stylesheet" href="(.*?)">/g,(_,src)=>'<style>'+read('app/'+src)+'</style>')
   html=html.replace(/<script([^>]*) src="(.*?)"><\/script>/g,(_,attrs,src)=>{
-    const data=src==='engine.js'?engine:src==='vision.js'?net:src==='pixels.js'?worker:src==='project.js'?read('app/project.js').replace('/*DEMO_VIEWS*/null',()=>gallery):read('app/'+src)
+    const data=src==='video/main.js'?film:src==='engine.js'?engine:src==='vision.js'?net:src==='pixels.js'?worker:src==='project.js'?read('app/project.js').replace('/*DEMO_VIEWS*/null',()=>gallery):read('app/'+src)
     return '<script'+attrs+'>'+data.replace(/<\/script/gi,'<\\/script')+'</script>'
   })
   if(!html.includes('<script id="engine">'+engine.slice(0,64)) || !engine.includes('var Orbit=')){

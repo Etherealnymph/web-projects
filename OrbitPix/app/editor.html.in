@@ -4,7 +4,7 @@
   <meta name="author" content="Etherealnymph">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>OrbitPix · 图片工作室</title>
+<title>OrbitPix · 影像工作室</title>
 <meta name="color-scheme" content="dark light">
 <script>
 {
@@ -26,6 +26,7 @@
   <button id="rename" title="修改作品名称"><span id="name">小狐狸</span><i data-icon="pencil"></i></button>
   <span class="sample" id="example">示例</span>
   <div class="spacer"></div>
+  <button id="openVideo" title="视频剪辑" aria-label="视频剪辑"><i data-icon="film"></i><span>视频剪辑</span></button>
   <button class="icon" title="使用帮助" id="help"><i data-icon="help"></i></button>
   <button class="icon" title="设置" id="settings"><i data-icon="settings"></i></button>
   <span class="line right"></span>
@@ -47,7 +48,7 @@
       <i data-icon="addImage"></i><b>添加照片</b>
       <span>点击或拖入多角度照片</span>
     </button>
-    <button id="openLab" class="lab-entry"><i data-icon="image"></i>图片工具</button>
+    <div class="media-entries"><button id="openLab" class="lab-entry"><i data-icon="image"></i>图片工具</button><button id="filmLab" class="lab-entry"><i data-icon="film"></i>视频剪辑</button></div>
     <p class="lab-sub">压缩 · 超分 · 抠图 · 去水印</p>
     <div class="heading gallery-heading"><span>拍摄角度</span><div class="spacer"></div><button class="link" id="even"><i data-icon="distribute"></i>均分角度</button></div>
     <div id="gallery"></div>
@@ -164,6 +165,8 @@
 <script src="export.js"></script>
 <script type="text/plain" id="pixel-worker" src="pixels.js"></script>
 <script src="photo-tools.js"></script>
+<div id="videoRoot" hidden></div>
+<script src="video/main.js"></script>
 <!-- vision-assets -->
 </body>
 </html>

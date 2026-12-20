@@ -1,11 +1,14 @@
-# PocketArcade 2.2 验证记录
+# PocketArcade 2.3.1 验证记录
 
-Windows 和 Android 包的 212 项网页资源与工程源码逐字节一致。Android 沿用 `app.pocketarcade.offline`，版本号 2.2.0，versionCode 为 4。测试使用 Windows 和 Android 14 模拟器，尚未覆盖实体手机。
+Windows 和 Android 包的 221 项网页资源与工程源码逐字节一致。Android 沿用 `app.pocketarcade.offline`，版本号 2.3.1，versionCode 为 6。测试使用 Windows 和 Android 14 模拟器，尚未覆盖实体手机。
 
 ## 本版回归
 
+- PocketArcade 内置 Starbloom 2.1。Windows 自检进入本机游戏，骑乘凤凰、调速、悬停、切回跟随、切换视角并返回游戏库。浏览器嵌入测试覆盖电脑和触屏横竖屏。
 - 逐一打开 101 款离线游戏，检查 320×670 大字号触屏和 1280×815 桌面布局、说明、暂停、继续、返回及横向溢出。检查收藏、存档恢复与每日挑战。
-- 38 个在线入口分别使用独立插图，核对本机入口及外部链接。外部网页由各站维护，新网页需随主站部署到 GitHub Pages。
+- 核对 38 个封面和网址、76 个打开方式按钮、4 个本机入口。网页测试用本地响应模拟外站，检查应用内打开、刷新、返回、浏览器跳转、保存偏好与临时覆盖。包含 320、390、768、930 和 1384 像素宽度。
+- Windows 自检通过本地响应验证独立 WebView2、返回大厅与浏览器分发。2.3.0 在 Android 14 模拟器实测 OGS 的内部加载、系统浏览器交接与返回。外站维护、登录和页面嵌入限制可能影响可用性。
+- Android 使用 INTERNET 权限。在 Android 14 模拟器上从 2.3.0 覆盖安装，检查 Starbloom 本机星图、青龙骑乘、双滑杆、悬停、跟随、切换视角、嫦娥故事和返回游戏库。再次安装后复查速度设置。
 - 检查贪吃蛇滑杆方向和回中。用求解器验证 Rune Relay 全部 8 关。
 - 大字号下检查横屏及竖屏设置窗口、滚动区、固定按钮、关闭动作和主题切换。
 
@@ -15,8 +18,8 @@ Windows 和 Android 包的 212 项网页资源与工程源码逐字节一致。A
 
 | 视口 | 样本 | 中位数 | 第 95 百分位 |
 | --- | --- | --- | --- |
-| 桌面 1280 × 815 | 101 | 15.1 毫秒 | 33.7 毫秒 |
-| 触屏模拟 320 × 670 | 101 | 15.7 毫秒 | 29 毫秒 |
+| 桌面 1280 × 815 | 101 | 14.1 毫秒 | 30.3 毫秒 |
+| 触屏模拟 320 × 670 | 101 | 15.9 毫秒 | 37.0 毫秒 |
 
 [原始计时](docs/metrics.json) 按游戏记录标识、同步初始化毫秒数和第二次画面刷新回调毫秒数。星空射击另记录浏览器动画回调频率。硬件和负载不同会影响结果。
 
@@ -54,6 +57,7 @@ APK 资源、Windows 嵌入资源和工程源码共 130 项，逐字节一致。
 ```powershell
 Get-ChildItem -LiteralPath tests -Filter '*.cjs' | ForEach-Object { node $_.FullName }
 python tests/integration.py
+python tests/online.py
 python tests/phase-ui.py
 python tests/playthrough.py
 python tests/action-ui.py

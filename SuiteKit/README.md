@@ -45,9 +45,10 @@
 
 ## 其他更新
 
-- [PocketArcade](../PocketArcade/README.md) 有 101 款离线游戏和 38 个在线入口。[在线封面](../PocketArcade/docs/online-icons.png) 已逐项更换。贪吃蛇可拖动滑杆转向。围棋、Wordle、Chess.com、Lichess 和 Krunker 使用外部服务入口。Baba Is You 与 Sean O’Connor 的 Slay 提供作者或发行方入口。另有可直接游玩的原创游戏 [Rune Relay](../PocketArcade/web/extra/runes.html) 与 [Hexbloom](../PocketArcade/web/extra/hex.html)。
-- [Field Drift](../field-drift/index.html) 有七条航线与无尽模式，并保留[物理实验室](../field-drift/lab.html)。[Starbloom](../starbloom/index.html) 用 WebGL 实时生成没有地面的三维星海。拖动环视，WASD 移动，Q 和 E 升降。两者都可离线打开。[航线预览](../field-drift/docs/flight.png) · [星海预览](../starbloom/preview.png)
-- [OrbitPix](../OrbitPix/app/index.html) 支持多角度照片、单图背面估算、尺寸和格式转换、压缩、透明背景、选区修复和放大。单张照片无法恢复被遮挡的真实细节。
+- [PocketArcade](../PocketArcade/README.md) 2.3.1 有 101 款离线游戏和 38 个在线入口。每张卡片可选择应用内或默认浏览器打开，设置会记住封面的默认操作。[在线封面](../PocketArcade/docs/online-icons.png) 已逐项更换。贪吃蛇可拖动滑杆转向。围棋、Wordle、Chess.com、Lichess 和 Krunker 使用外部服务入口。Baba Is You 与 Sean O’Connor 的 Slay 提供作者或发行方入口。另有可直接游玩的原创游戏 [Rune Relay](../PocketArcade/web/extra/runes.html) 与 [Hexbloom](../PocketArcade/web/extra/hex.html)。
+- [Field Drift](../field-drift/index.html) 有七条航线与无尽模式，并保留[物理实验室](../field-drift/lab.html)。[Starbloom](../starbloom/index.html) 2.1 用 WebGL 实时生成无界星海和悬浮花群。按 M 打开星图，F 骑乘或读故事，V 切换骑乘视角，R 切换跟随与自由操控。自由操控时用左滑杆转向和升降，右滑杆调速。PocketArcade 已内置同版。悬浮花园、恒星行星、环绕卫星与月球神话均可在游戏内找到。两者都可离线打开。[航线预览](../field-drift/docs/flight.png) · [星海预览](../starbloom/preview.png)
+- [OrbitPix 2.0](../OrbitPix/app/index.html) 支持多角度照片、单图背面估算、尺寸和格式转换、压缩、透明背景、选区修复和放大。单张照片无法恢复被遮挡的真实细节。
+- [视频剪辑](../OrbitPix/app/index.html#video) 支持拼接、插页、变速、字幕、离线配音和分段导出。识别和翻译接口的配置见[使用说明](../OrbitPix/使用说明.md)。
 - [TaskHarbor](../TaskHarbor/README.md) 可看时长、流量和内存。使用记录需系统授权，驻留进程与确认结束任务需要 [Shizuku](https://shizuku.rikka.app/zh-hans/guide/setup/) 支持。[SakuraRoute](../SakuraRoute/README.md) 提供 Windows、Android 两个版本和按网址查询 IP 属地的入口。
 - [GuanlanInsight 1.4.3](../portal/assets/downloads/GuanlanInsight-1.4.3.apk) 修复了加载时文字与图标重叠，增加 Markdown 批量导出通道。网页上的导出按钮依赖同时发布本地 `insight-space` 的更新。[加载画面](previews/book.png)
 - [CodexSwitcher](../tools/CodexSwitcher_WinEXE_Builder.zip) 首页支持 main 与 GPT-Plus 桌面快切。首次导入跳过 Junction，此后使用同盘真实目录交换。原始账号目录保留。首页按设置检查 IP，显示余量快照和重置时间。实时查询针对当前账号。可在设置中改回原版首页。切换会关闭相关应用，请先保存工作。测试使用临时目录和模拟进程，没有切换个人账号。

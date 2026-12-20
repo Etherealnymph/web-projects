@@ -17,7 +17,7 @@ See [local setup](../../../local-services.html) for Virworld and its painting ga
 | Project | Purpose | Files or external site |
 | --- | --- | --- |
 | Perilune | Land a lunar module and rewind to retry a rescue after a fault. | [Open](../../../../lunar-descent/index.html) · [Guide](../../../../lunar-descent/README.md) |
-| Starbloom | Fly through flowers in deep space, following whales and migrating birds. | [Open](../../../../starbloom/index.html) · [Guide](../../../../starbloom/README.md) |
+| Starbloom | Ride any of twelve companions through planetary rings, follow their lead or steer with two touch controls. Discover six myths, including three at the Moon Palace. | [Open](../../../../starbloom/index.html) · [Guide](../../../../starbloom/README.md) |
 | Field Drift | Ride seven magnetic routes, fly in endless mode or explore nine physics labs. | [Open](../../../../field-drift/index.html) · [Guide](../../../../field-drift/README.md) |
 | Rune Relay | Switch rune rules to solve eight puzzles. | [Open](../../../../PocketArcade/web/extra/runes.html) · [Guide](../../../../PocketArcade/README.md) |
 | Hexbloom | Plant seeds on a hex grid and capture flower cores. | [Open](../../../../PocketArcade/web/extra/hex.html) · [Guide](../../../../PocketArcade/README.md) |

@@ -181,6 +181,16 @@ def check_portal(page):
     for word in ("变量名", "函数名", "自动配对", ".bat", "Shell"):
         page.fill("#filter", word)
         assert page.locator('#entries [data-key="portal/downloads.html#inkrun"]').count() == 1, word
+    for word, key in (("青龙", "starbloom/index.html"), ("月宫", "starbloom/index.html"),
+                      ("默认浏览器", "portal/downloads.html"), ("PocketArcade", "portal/downloads.html")):
+        page.fill("#filter", word)
+        assert page.locator(f'#entries [data-key="{key}"]').count() == 1, word
+    assert page.locator('#entries a[href="portal/downloads.html#pocketarcade"]').count() == 1
+    for word in ("视频剪辑", "配音", "双语字幕", "OrbitPix"):
+        page.fill("#filter", word)
+        movie = page.locator('#entries [data-key="OrbitPix/app/index.html"]')
+        assert movie.count() == 1, word
+        assert movie.locator('a[href="OrbitPix/app/index.html#video"]').count() == 1, word
     page.fill("#filter", "AnalogIC")
     assert page.locator("#entries a.entry").get_attribute("href") == ANALOGIC
     pages = ["index.html", "courses/index.html", "portal/search.html", "portal/local-services.html", "portal/downloads.html"]

@@ -12,11 +12,11 @@ Each card counts once even if it has multiple links. See [local setup](../../../
 
 | Project | Purpose | Repository files |
 | --- | --- | --- |
-| Starbloom | Fly through flowers in deep space, following whales and migrating birds. | [Open](../../../../starbloom/index.html) · [Guide](../../../../starbloom/README.md) |
+| Starbloom | Ride any of twelve companions through planetary rings, follow their lead or steer with two touch controls. Discover six myths, including three at the Moon Palace. | [Open](../../../../starbloom/index.html) · [Guide](../../../../starbloom/README.md) |
 | Rune Relay | Switch rune rules to solve eight puzzles. | [Open](../../../../PocketArcade/web/extra/runes.html) · [Guide](../../../../PocketArcade/README.md) |
 | Hexbloom | Plant seeds on a hex grid and capture flower cores. | [Open](../../../../PocketArcade/web/extra/hex.html) · [Guide](../../../../PocketArcade/README.md) |
 | Cellarium | Compare cellular automata side by side and rewind their population history. | [Open](../../../../cellarium/index.html) · [Guide](../../../../cellarium/README.md) |
-| OrbitPix | Estimate a rear view, combine multiple angles, remove backgrounds, retouch and resize photos. | [Open](../../../../OrbitPix/app/index.html) · [Guide](../../../../OrbitPix/README.md) |
+| OrbitPix | Split and join videos, add title cards, bilingual subtitles and offline voiceovers. Edit images and build multi-angle views. | [Open](../../../../OrbitPix/app/index.html) · [Guide](../../../../OrbitPix/README.md) |
 | Download Center | Find 20 software packages and four math practice papers by platform and format. | [Open](../../../../portal/downloads.html) · [Guide](../../../../tools/README.md) |
 | InkRun | Complete names, pair brackets and quotes, edit SH and BAT scripts, run interactive examples or connect an AI assistant. | [Open](../../../../portal/downloads.html#inkrun) · [Guide](../../../../InkRun/README.md) |
 | StreamHarbor | Download web videos on Windows and Android. | [Open](../../../../portal/downloads.html#streamharbor) · [Guide](../../../../streamharbor/README.md) |

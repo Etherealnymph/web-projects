@@ -86,3 +86,28 @@ button.forget-api,#labDeleteJob{color:var(--cv-danger);white-space:normal;min-he
 button.forget-api{display:block;font-size:.9rem;text-align:left}
 #photoLab.awaiting-image :is(#labSave,#labUse){display:none}
 @media(max-width:350px){#apiConfig .conversation-bar button,#photoLab .conversation-bar button{white-space:normal}}
+
+/* Keep video editing reachable from both the compact header and the photo panel. */
+#openVideo,#filmLab{min-height:37px;padding:0 13px;gap:7px;background:var(--tint);color:var(--accent);font-size:.95rem;font-weight:600}
+#openVideo{margin-right:5px}
+.media-entries{display:flex;gap:8px}
+#filmLab{display:none}
+@media(max-width:880px){
+  #openVideo{padding:0 9px}
+  #openLab,#filmLab{display:flex;flex:1;width:auto;padding:0 4px;min-width:0}
+}
+@media(max-width:600px){
+  #openVideo{width:31px;min-height:32px;padding:0;margin:0}
+  #openVideo span{display:none}
+}
+@media(max-width:480px){
+  header .line{display:none}
+  header #rename{flex:0 1 auto;min-width:0;max-width:20vw;overflow:hidden}
+  #name{min-width:0}
+}
+@media(max-width:370px){
+  header{padding:0 6px}
+  .brand img{width:26px;height:26px}
+  .brand{font-size:1.21rem}
+  #export{padding:0 7px}
+}

@@ -80,12 +80,20 @@ const SB=(()=>{
       vertexShader:`varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
       fragmentShader:atmos+`
         varying vec3 p;uniform float season;
+        vec2 nebula(vec2 angles){
+          vec2 uv=angles*vec2(.82,1.)*3.5;
+          float n=cloud(uv+vec2(32.,131.));
+          return vec2(n,cloud(uv*3.+vec2(n*2.6,n*1.7)));
+        }
         void main(){
           vec3 v=normalize(p);
-          vec2 q=vec2(atan(v.x,-v.z),asin(v.y));
-          vec2 uv=vec2(q.x*.82,q.y)*3.5;
-          float n=cloud(uv+vec2(32.,131.));
-          float m=cloud(uv*3.+vec2(n*2.6,n*1.7));
+          // Overlap two spherical projections away from their poles and
+          // longitude cuts. A full turn has no visible edge behind the rider.
+          float back=smoothstep(.51,.69,max(v.z,abs(v.y)));
+          vec2 mist=vec2(0.);
+          if(back<1.)mist=nebula(vec2(atan(v.x,-v.z),asin(v.y)));
+          if(back>0.)mist=mix(mist,nebula(vec2(asin(v.x),atan(v.y,v.z))+.83),back);
+          float n=mist.x,m=mist.y;
           float lane=abs(v.y-.46-.3*v.x-.16*sin(v.z*3.)+.22*(n-.5));
           float dust=exp(-lane*6.2)*pow(max(.0,m*.82+n*.4),3.4);
           float wisps=exp(-lane*2.8)*max(0.,n-.24);
@@ -103,41 +111,6 @@ const SB=(()=>{
         }`}));
     dome.renderOrder=-12;sky.add(dome);
     const stars=starfield(sky,R(428),37000);
-    const planet=new T.Group();sky.add(planet);
-    const sphere=new T.Mesh(new T.SphereGeometry(1,64,40),new T.ShaderMaterial({
-      uniforms:{noiseMap:{value:noise}},
-      vertexShader:`varying vec3 n,v;void main(){n=normal;v=normalMatrix*normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-      fragmentShader:atmos+`
-        varying vec3 n,v;
-        void main(){
-          vec3 N=normalize(n);
-          float d=clamp(dot(N,normalize(vec3(1.,-.42,-.1)))+.13,0.,1.);
-          float rim=pow(1.-abs(normalize(v).z),2.);
-          float w=cloud(N.xy*6.);
-          float y=N.y+w*.056;
-          float stripe=cloud(vec2(N.z*4.,y*31.))-.45;
-          vec3 col=mix(vec3(.12,.133,.325),vec3(.98,.73,.85),pow(d,.73));
-          col+=stripe*vec3(.38,.31,.31)*(.25+d)+vec3(.022)*sin(y*160.);
-          col+=vec3(.36,.49,.65)*rim;
-          gl_FragColor=vec4(col,1.);
-        }`}));
-    planet.add(sphere);
-    const rings=new T.Mesh(new T.RingGeometry(1.18,2.05,170),new T.ShaderMaterial({
-      transparent:true,side:T.DoubleSide,depthWrite:false,blending:T.AdditiveBlending,
-      vertexShader:`varying vec2 loc;void main(){loc=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-      fragmentShader:`varying vec2 loc;void main(){
-        float r=length(loc);
-        float d=smoothstep(1.18,1.4,r)*(1.-smoothstep(1.61,2.05,r));
-        float s=.72+.14*sin(320.*r)+.08*sin(719.*r);
-        if(r>1.63&&r<1.69||r>1.43&&r<1.46) s*=.05;
-        gl_FragColor=vec4(.99,.82,.9,s*d*.43);
-      }`
-    }));
-    rings.rotation.x=1.53;planet.add(rings);planet.rotation.z=.36;
-    planet.add(glow(0x878dff,0,0,-.4,4.6,.74));
-    sky.add(glow(0xffd78a,-110,18,-180,55,.65));
-    const moon=new T.Mesh(new T.SphereGeometry(2.7,24,16),new T.MeshBasicMaterial({color:0xffe6c8,fog:false}));
-    sky.add(moon);moon.position.set(-110,18,-180);
     const sun=new T.DirectionalLight(0xffdfcd,2.5);sun.position.set(-17,34,-40);
     const blue=new T.DirectionalLight(0x79aaff,1.04);blue.position.set(10,10,24);
     scene.add(new T.HemisphereLight(0xdfecff,0x5a458b,1.18),sun,blue);
@@ -148,9 +121,6 @@ const SB=(()=>{
     }
     return function(cam,time,pixel,biome){
       sky.position.copy(cam.position);
-      const portrait=cam.aspect<1;
-      planet.position.set(portrait?-27:-67,portrait?64:57,-129);
-      planet.scale.setScalar(portrait?10.6:15.6);
       uniforms.season.value=biome;
       stars.time.value=time;stars.density.value=pixel;
       motes.forEach((s,i)=>s.material.opacity=.48+Math.sin(time*.75+i)*.36);

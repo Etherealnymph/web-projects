@@ -1,10 +1,11 @@
 # Build the two Windows game packages after PocketArcade's WebView2 NuGet package has been restored.
 [CmdletBinding()]
-param([string]$Compiler="$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe")
+param([string]$Compiler="$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe",[switch]$StarbloomOnly)
 $ErrorActionPreference='Stop'
 Push-Location (Join-Path $PSScriptRoot '..')
 try{
-    python SuiteKit/gamepack.py
+    $selection=if($StarbloomOnly){'--starbloom'}else{'--all'}
+    python SuiteKit/gamepack.py $selection
     if($LASTEXITCODE){throw 'Failed to stage games'}
     $out='SuiteKit/.work/games'
     $core="PocketArcade/build/packages/webview/lib/net462/Microsoft.Web.WebView2.Core.dll"
@@ -14,10 +15,14 @@ try{
     $manifest=Get-Content 'PocketArcade/platform/windows/app.manifest' -Raw
     $utf=[Text.UTF8Encoding]::new($false)
     foreach($app in @('Starbloom','FieldDrift')){
+        if($StarbloomOnly -and $app -ne 'Starbloom'){continue}
+        $version=if($app -eq 'Starbloom'){'2.1.0.0'}else{'1.0.0.0'}
+        $sourceVer=[regex]::Match($entry,'AssemblyVersion\("([0-9.]+)"\)').Groups[1].Value
+        if(!$sourceVer){throw 'Cannot read bootstrap version'}
         $dir=if($app -eq 'Starbloom'){'starbloom'}else{'field-drift'}
-        $code=$entry.Replace('PocketArcade',$app).Replace('2.2.0.0','1.0.0.0').Replace('离线与在线游戏合集',$app).Replace('"windows-test"',('"test-'+$app+'"'))
+        $code=$entry.Replace('PocketArcade',$app).Replace($sourceVer,$version).Replace('离线与在线游戏合集',$app).Replace('"windows-test"',('"test-'+$app+'"'))
         [IO.File]::WriteAllText((Join-Path $PWD "$out/$app.cs"),$code,$utf)
-        [IO.File]::WriteAllText((Join-Path $PWD "$out/$app.manifest"),$manifest.Replace('PocketArcade',$app).Replace('2.2.0.0','1.0.0.0'),$utf)
+        [IO.File]::WriteAllText((Join-Path $PWD "$out/$app.manifest"),$manifest.Replace('PocketArcade',$app).Replace($sourceVer,$version),$utf)
         $zip="$out/$app-res.zip"
         $stream=[IO.File]::Create((Join-Path $PWD $zip))
         try {
@@ -39,6 +44,6 @@ try{
         & $Compiler @cli
         if($LASTEXITCODE){throw "Could not compile $app"}
     }
-    python SuiteKit/gamepack.py --package
+    python SuiteKit/gamepack.py --package $selection
     if($LASTEXITCODE){throw 'Package failed'}
 }finally{Pop-Location}

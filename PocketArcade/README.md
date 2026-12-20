@@ -1,19 +1,38 @@
-# PocketArcade 2.2
+# PocketArcade 2.3.1
 
 作者 [Etherealnymph](https://etherealnymph.github.io/web-projects/index.html)
 
-Windows 与 Android 共享 101 款离线游戏及 38 个在线入口。贪吃蛇可拖动滑杆转向，松手回中。网页仅在点击后由系统浏览器打开。本机可直接玩 Rune Relay、Hexbloom、Field Drift 和 Starbloom。原作下载页与原创游戏分开标注。
+Windows 与 Android 共享 101 款离线游戏及 38 个在线入口。贪吃蛇可拖动滑杆转向，松手回中。可按游戏选择应用内打开或默认浏览器打开。本机可直接玩 Rune Relay、Hexbloom、Field Drift 和 Starbloom。原作下载页与原创游戏分开标注。
 
 ![在线游戏图标](docs/online-icons.png)
 
-[Windows 与 Android 完整包](https://etherealnymph.github.io/web-projects/tools/PocketArcade-2.2.0.zip) · [Android APK](https://etherealnymph.github.io/web-projects/portal/assets/downloads/PocketArcade-2.2.0.apk) · [网页大厅](web/index.html) · [测试记录](TESTING.md)
+[Windows 与 Android 完整包](https://etherealnymph.github.io/web-projects/tools/PocketArcade-2.3.1.zip) · [Android APK](https://etherealnymph.github.io/web-projects/portal/assets/downloads/PocketArcade-2.3.1.apk) · [网页大厅](web/index.html) · [测试记录](TESTING.md)
 
 ![游戏大厅](docs/desktop.png)
+
+## 在线游戏
+
+在「在线游戏」里选一张卡片。首次点击封面会在应用内打开。要更改默认操作，请打开「设置 → 点击在线游戏封面时」。每张卡片的两个按钮都可以临时覆盖这项偏好。
+
+- **应用内** 在独立窗口区域载入游戏。可刷新、返回游戏库或用浏览器重新打开该入口。Windows 版还可用 `Alt + ←` 后退，`Ctrl + W` 回到游戏库。Android 的返回键优先后退。
+- **浏览器** 交给系统打开游戏网址。网页大厅会打开新标签页。不同浏览器的登录状态和游戏进度可能不同。
+- **本机玩** 直接载入包里的四款游戏，适合离线使用。选择「漫游 → Starbloom → 本机玩」，打开星图即可骑乘青龙、探访月宫。
+
+### Starbloom 2.1
+
+在「星图 → 坐骑」选一只动物，点「靠近骑乘」。首次骑乘默认跟随动物。点顶部「自由操控」自己飞，切回跟随时，动物会从当前位置继续。
+
+- 手机左滑杆转向和升降，右滑杆控制速度。可双指一起拖动，点「悬停」或「继续」切换飞行状态。
+- 电脑按 R 切换骑乘模式，A / D 转向，Q / E 下降或爬升，W / S 调速，Shift 加速，空格悬停或继续。
+- 拖动环视，点准星或按 C 回正。V 切换视角，F 下骑。模式和速度保存在本机。[Android 模拟器双滑杆截图](docs/starbloom-controls.png)
+
+在线入口需要网络。部分站点会限制嵌入、登录或下载，遇到空白页时可使用「浏览器」。Baba Is You 和 Slay 指向原作的官方页面。本站入口使用 GitHub Pages 的 `/web-projects/` 路径，部署时需保留应用和游戏目录。
 
 ## 安装与更新
 
 - Windows 10 或 11 的 64 位系统可直接双击 EXE。需要 .NET Framework 4.8 和较新的 Microsoft Edge WebView2 运行时。程序没有 Authenticode 签名，系统可能会显示未知发布者。已有用户使用同一 Windows 账户打开新版，即可读取原有数据。
 - Android 在手机上点开 APK，按系统提示安装。支持 Android 8.0 起的系统，需较新的 Android System WebView。包名和签名沿用 1.0，直接覆盖安装可保留本地数据。若想保留记录，请避免先卸载旧版或清除应用数据。
+- Android 新增联网权限。在线游戏使用单独的 WebView，大厅和内置游戏仍从包内读取文件。Windows 在线视图使用独立的 WebView2 数据目录。
 - 两个平台的收藏和游戏进度保存在各自设备，没有云同步。APK 已检查签名、对齐与资源一致性，尚未在实体 Android 手机上安装测试。
 
 ## 快速上手

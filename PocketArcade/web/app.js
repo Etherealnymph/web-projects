@@ -17,7 +17,7 @@ const features=[
   ['mines','跟着数字找出地雷，让每一步都有把握。']
 ];
 const storeName='PocketArcade.v1';
-let data={theme:'auto',font:'normal',size:'standard',audio:true,favorites:[],history:[],scores:{},wins:{},day:0,today:[]};
+let data={webMode:'inside',theme:'auto',font:'normal',size:'standard',audio:true,favorites:[],history:[],scores:{},wins:{},day:0,today:[]};
 try{Object.assign(data,JSON.parse(localStorage.getItem(storeName)||'{}'));}catch{}
 const desktop=!!window.chrome?.webview;
 let tab='home',category=0,slide=0,session=null,dialog='',audio=null,toastTimer,savedY=0,lastFocus,shown=ids;
@@ -30,6 +30,7 @@ const theme=()=>{
   document.querySelector('meta[name="theme-color"]').content=night?'#121422':'#f5f6fb';
   document.documentElement.dataset.size=data.size;
   document.documentElement.style.colorScheme=night?'dark':'light';
+  onlineLibrary.setMode(data.webMode);
   if(desktop)window.chrome.webview.postMessage('preferences|'+data.size+'|'+(night?'dark':'light')+'|'+data.theme);
   window.ArcadeStyle?.applyMode(data.theme);
 };
@@ -278,6 +279,7 @@ function settings(){
     opts('外观','theme',[['light','日间','sun'],['dark','夜间','moon'],['auto','跟随系统','monitor']])+
     opts('字体大小','font',[['small','小'],['normal','标准'],['large','大']])+
     opts(desktop?'默认窗口大小（下次启动生效）':'内容宽度','size',[['compact','紧凑'],['standard','标准'],['wide','宽大'],['max','铺满']])+
+    opts('点击在线游戏封面时','webMode',[['inside','应用内打开','monitor'],['outside','默认浏览器','globe']])+
     '<a class="author" href="https://etherealnymph.github.io/web-projects/index.html" target="_blank" rel="noopener noreferrer">作者 · Etherealnymph ↗</a>'+
     row(null,null,'close','完成'));
 }
@@ -370,6 +372,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){e.preventDefault();back();}
+  if(onlineLibrary.playing)return;
   if(e.key==='/'&&!dialog&&!session&&e.target!==$('search')){e.preventDefault();search();}
   if(!dialog&&session&&e.key.toLowerCase()==='p')pause();
   if(dialog&&e.key==='Tab'){

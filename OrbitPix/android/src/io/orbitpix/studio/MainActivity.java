@@ -39,11 +39,13 @@ public final class MainActivity extends Activity {
     private static final int IMPORT = 1, EXPORT = 2;
     private static final String HOME = "https://orbitpix.invalid/index.html";
     private static final String CSP = "default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; "
-            + "style-src 'unsafe-inline'; img-src data: blob:; font-src data:; "
+            + "style-src 'unsafe-inline'; img-src data: blob:; media-src blob: data:; font-src data:; "
             + "worker-src blob:; connect-src https: blob: data:; frame-src 'none'; "
             + "object-src 'none'; base-uri 'none'; form-action 'none'";
     private FrameLayout root;
     private WebView editor;
+    private OfflineVoice voice;
+    private final FrameEncoder frames = new FrameEncoder();
     private int systemNight;
     private ValueCallback<Uri[]> chooser;
     private final SaveBridge bridge = new SaveBridge();
@@ -53,6 +55,7 @@ public final class MainActivity extends Activity {
         systemNight = getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
         root = new FrameLayout(this);
         editor = new WebView(this);
+        voice = new OfflineVoice(editor);
         root.addView(editor, new FrameLayout.LayoutParams(-1, -1));
         if (Build.VERSION.SDK_INT >= 30) {
             getWindow().setDecorFitsSystemWindows(false);
@@ -113,13 +116,23 @@ public final class MainActivity extends Activity {
                 chooser = callback;
                 Intent picker = new Intent(Intent.ACTION_OPEN_DOCUMENT)
                         .addCategory(Intent.CATEGORY_OPENABLE)
-                        .setType("image/*")
+                        .setType("*/*")
                         .putExtra(Intent.EXTRA_ALLOW_MULTIPLE,
                                 params.getMode() == FileChooserParams.MODE_OPEN_MULTIPLE);
                 Set<String> accepted = new LinkedHashSet<>();
                 for (String group : params.getAcceptTypes()) {
                     for (String type : group.split(",")) {
-                        if (type.trim().startsWith("image/")) accepted.add(type.trim());
+                        String mime = type.trim().toLowerCase(Locale.ROOT);
+                        if (mime.startsWith("image/") || mime.startsWith("audio/") ||
+                                mime.startsWith("video/") || mime.equals("text/vtt") ||
+                                mime.equals("application/x-subrip") || mime.equals("text/plain") ||
+                                mime.equals("application/zip")) accepted.add(mime);
+                        if (mime.equals(".vtt") || mime.equals(".srt") || mime.equals(".zip")) {
+                            accepted.add("application/octet-stream");
+                        }
+                        if (mime.equals(".srt")) accepted.add("text/srt");
+                        if (mime.equals(".mkv")) accepted.add("video/x-matroska");
+                        if (mime.equals(".mov")) accepted.add("video/quicktime");
                     }
                 }
                 if (!accepted.isEmpty()) {
@@ -219,6 +232,8 @@ public final class MainActivity extends Activity {
     @Override protected void onDestroy() {
         if (chooser != null) chooser.onReceiveValue(null);
         editor.removeJavascriptInterface("OrbitAndroid");
+        frames.close();
+        voice.close();
         bridge.dispose();
         root.removeView(editor);
         editor.destroy();
@@ -233,6 +248,14 @@ public final class MainActivity extends Activity {
         private long bytes;
         private String name, type;
         private boolean choosing, disposed;
+
+        @JavascriptInterface public boolean avcStart(int width, int height, int fps, int bitrate) {
+            return frames.start(width,height,fps,bitrate);
+        }
+        @JavascriptInterface public String avcFrame(String data, double ts) { return frames.frame(data,ts); }
+        @JavascriptInterface public void avcEnd() { frames.close(); }
+
+        @JavascriptInterface public void speech(String body) { voice.request(body); }
 
         @JavascriptInterface public boolean isDark() {
             return (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK)
@@ -258,6 +281,15 @@ public final class MainActivity extends Activity {
                 case "image/webp": ext = ".webp"; break;
                 case "image/gif": ext = ".gif"; break;
                 case "text/html": ext = ".html"; break;
+                case "video/mp4": ext = ".mp4"; break;
+                case "video/quicktime": ext = ".mov"; break;
+                case "video/x-matroska": ext = ".mkv"; break;
+                case "video/webm": ext = ".webm"; break;
+                case "audio/mpeg": ext = ".mp3"; break;
+                case "audio/wav": ext = ".wav"; break;
+                case "application/x-subrip": ext = ".srt"; break;
+                case "text/vtt": ext = ".vtt"; break;
+                case "application/zip": ext = ".zip"; break;
                 default: return false;
             }
             name = filename.replaceAll("[\\p{Cntrl}\\\\/:*?\"<>|]", "_").trim();

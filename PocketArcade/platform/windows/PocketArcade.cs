@@ -15,8 +15,8 @@ using Microsoft.Web.WebView2.WinForms;
 [assembly: AssemblyTitle("PocketArcade")]
 [assembly: AssemblyProduct("PocketArcade")]
 [assembly: AssemblyDescription("离线与在线游戏合集")]
-[assembly: AssemblyVersion("2.2.0.0")]
-[assembly: AssemblyFileVersion("2.2.0.0")]
+[assembly: AssemblyVersion("2.3.1.0")]
+[assembly: AssemblyFileVersion("2.3.1.0")]
 
 internal static class Entry {
     internal static string Home, Bundle;
@@ -144,14 +144,14 @@ internal sealed class ArcadeWindow: Form {
             core.Settings.IsSwipeNavigationEnabled=false;
             core.SetVirtualHostNameToFolderMapping("pocketarcade.local",Path.Combine(Entry.Bundle,"web"),CoreWebView2HostResourceAccessKind.Deny);
             core.NavigationStarting+=(s,a)=>{ if(!a.Uri.StartsWith(Origin,StringComparison.Ordinal))a.Cancel=true; };
-            var links=File.ReadAllLines(Path.Combine(Entry.Bundle,"web","links.txt"));
+            links=File.ReadAllLines(Path.Combine(Entry.Bundle,"web","links.txt"));
+            core.FrameNavigationStarting+=(s,a)=>{if(a.Uri!="about:blank"&&!a.Uri.StartsWith(Origin,StringComparison.Ordinal))a.Cancel=true;};
             core.NewWindowRequested+=(s,a)=>{
                 a.Handled=true;
-                if(a.IsUserInitiated && links.Contains(a.Uri,StringComparer.Ordinal)){
-                    try { System.Diagnostics.Process.Start(a.Uri); }
-                    catch { MessageBox.Show("无法打开浏览器，请访问 "+a.Uri); }
-                }
+                if(a.IsUserInitiated)Browser(a.Uri);
             };
+            ClientSizeChanged+=(s,a)=>LayoutOnline();
+            FormClosing+=(s,a)=>CloseOnline();
             core.DocumentTitleChanged+=(s,a)=>{Text=core.DocumentTitle;};
             core.WebMessageReceived+=Preferences;
             await core.AddScriptToExecuteOnDocumentCreatedAsync(AppearanceScript());
@@ -160,9 +160,181 @@ internal sealed class ArcadeWindow: Form {
             core.Navigate(Origin+"index.html");
         }catch(Exception ex){Entry.Fail(ex);Close();}
     }
+    // Only the local top-level page has a bridge. Games use a different
+    // WebView2 data folder with neither a resource mapping nor host messages.
+    string[] links;
+    WebView2 online;
+    CoreWebView2Environment netEnvironment;
+    int token, entry, fraction;
+    string testExternal;
+    bool Allowed(int index){return index>=0 && index+1<links.Length;}
+    void Browser(string url){
+        if(!links.Contains(url,StringComparer.Ordinal))return;
+        if(Entry.Test){ testExternal=url;return; }
+        try{System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(url){UseShellExecute=true});}
+        catch{MessageBox.Show(this,"无法打开浏览器，请访问 "+url,"PocketArcade");}
+    }
+    void LayoutOnline(){
+        if(online==null||online.IsDisposed)return;
+        var height=Math.Max(1,ClientSize.Height);
+        var y=(int)Math.Round(height*fraction/10000.0);
+        online.Bounds=new Rectangle(0,y,Math.Max(1,ClientSize.Width),Math.Max(1,height-y));
+    }
+    void CloseOnline(){
+        var game=online;online=null;token=0;
+        if(game==null)return;
+        Controls.Remove(game);game.Dispose();
+        if(!IsDisposed&&view!=null&&!view.IsDisposed)view.Focus();
+    }
+    void OnlineMessage(string[] fields){
+        int n,i,h;
+        if(fields.Length!=5||!int.TryParse(fields[2],out n)||!int.TryParse(fields[3],out i)
+           ||!int.TryParse(fields[4],out h)||!Allowed(i))return;
+        string verb=fields[1];
+        if(verb=="outside"){Browser(links[i+1]);return;}
+        if(n<=0)return;
+        if(verb=="inside"){
+            if(h>=100&&h<=8500)BeginOnline(i,n,h);
+            return;
+        }
+        if(n!=token||i!=entry||online==null)return;
+        if(verb=="close"){CloseOnline();return;}
+        if(verb=="bounds"){
+            if(h>=100&&h<=8500){fraction=h;LayoutOnline();}
+            return;
+        }
+        var core=online.CoreWebView2;
+        if(core==null)return;
+        if(verb=="back"&&core.CanGoBack)core.GoBack();
+        else if(verb=="reload")core.Reload();
+    }
+    static bool WebAddress(string text){
+        Uri u;
+        return Uri.TryCreate(text,UriKind.Absolute,out u)&&u.Scheme==Uri.UriSchemeHttps
+            &&u.UserInfo.Length==0&&u.Host.Length>0;
+    }
+    async void Status(WebView2 game,string code){
+        if(online!=game||game.IsDisposed||view==null||view.IsDisposed)return;
+        try{
+            var net=game.CoreWebView2;
+            string url=net!=null ? net.Source : "";
+            var domain=new Uri(WebAddress(url)?url:links[entry+1]).IdnHost;
+            domain=System.Text.RegularExpressions.Regex.Replace(domain,@"[^A-Za-z0-9.:-]","");
+            string canBack=net!=null&&net.CanGoBack?"true":"false";
+            if(code=="failed"||code=="blocked"||code=="lost")game.Visible=false;
+            if(code=="ready"){
+                LayoutOnline();game.Visible=true;game.BringToFront();
+                if(!Entry.Test)game.Focus();
+            }
+            await view.CoreWebView2.ExecuteScriptAsync("window.arcadeOnlineState("+token+",'"+code+"','"+domain+"',"+canBack+")");
+        }catch(InvalidOperationException){}catch(COMException){}
+    }
+    async void BeginOnline(int i,int ticket,int height){
+        CloseOnline();
+        token=ticket;entry=i;fraction=height;
+        var game=online=new WebView2{DefaultBackgroundColor=BackColor,Visible=false};
+        Controls.Add(game);LayoutOnline();game.BringToFront();
+        try{
+            if(netEnvironment==null)netEnvironment=await CoreWebView2Environment.CreateAsync(null,Path.Combine(Entry.Home,"games-profile"));
+            if(online!=game)return;
+            await game.EnsureCoreWebView2Async(netEnvironment);
+            if(online!=game)return;
+            var net=game.CoreWebView2;
+            net.Settings.AreHostObjectsAllowed=false;
+            net.Settings.IsWebMessageEnabled=false;
+            net.Settings.AreDevToolsEnabled=false;
+            net.Settings.AreDefaultContextMenusEnabled=false;
+            net.Settings.IsStatusBarEnabled=false;
+            net.Settings.IsZoomControlEnabled=false;
+            net.Settings.AreDefaultScriptDialogsEnabled=false;
+            net.PermissionRequested+=(s,e)=>e.State=CoreWebView2PermissionState.Deny;
+            net.DownloadStarting+=(s,e)=>{e.Cancel=true;Status(game,"blocked");};
+            net.NewWindowRequested+=(s,e)=>{
+                e.Handled=true;
+                if(online==game&&e.IsUserInitiated&&WebAddress(e.Uri))net.Navigate(e.Uri);
+            };
+            ulong latest=0;
+            net.NavigationStarting+=(s,e)=>{
+                if(!WebAddress(e.Uri)){e.Cancel=true;Status(game,"blocked");return;}
+                latest=e.NavigationId;Status(game,"loading");
+            };
+            net.NavigationCompleted+=(s,e)=>{
+                if(e.NavigationId!=latest)return;
+                if(e.WebErrorStatus==CoreWebView2WebErrorStatus.OperationCanceled)return;
+                Status(game,e.IsSuccess&&e.HttpStatusCode<400?"ready":"failed");
+            };
+            net.ProcessFailed+=(s,e)=>{if(online==game)Status(game,"lost");};
+            if(Entry.Test){
+                net.AddWebResourceRequestedFilter("*",CoreWebView2WebResourceContext.All);
+                net.WebResourceRequested+=(s,e)=>{
+                    byte[] bytes=System.Text.Encoding.UTF8.GetBytes("<!doctype html><title>Game fixture</title><h1>Online view</h1>");
+                    e.Response=netEnvironment.CreateWebResourceResponse(new MemoryStream(bytes),200,"OK","Content-Type: text/html");
+                };
+            }
+            net.Navigate(links[i+1]);
+        }catch(Exception ex){
+            if(online==game){
+                if(Entry.Test)File.WriteAllText(Path.Combine(Entry.Home,"online-error.log"),ex.ToString());
+                Status(game,"failed");
+            }
+        }
+    }
+    protected override bool ProcessCmdKey(ref Message msg, Keys keyData){
+        if(online!=null&&keyData==(Keys.Control|Keys.W)){
+            view.CoreWebView2.ExecuteScriptAsync("window.arcadeBack()");return true;
+        }
+        if(online!=null&&keyData==(Keys.Alt|Keys.Left)){
+            if(online.CoreWebView2!=null&&online.CoreWebView2.CanGoBack)online.CoreWebView2.GoBack();
+            else view.CoreWebView2.ExecuteScriptAsync("window.arcadeBack()");
+            return true;
+        }
+        return base.ProcessCmdKey(ref msg,keyData);
+    }
+    async Task AwaitRide(CoreWebView2 core,string condition){
+        for(int i=0;i<150;i++){
+            string js="(()=>{const d=document.querySelector('#extra iframe').contentDocument;return !!(d&&("+condition+"))})()";
+            if(await core.ExecuteScriptAsync(js)=="true")return;
+            await Task.Delay(100);
+        }
+        throw new TimeoutException("Local Starbloom: "+condition);
+    }
+    async Task RideTest(CoreWebView2 core){
+        await core.ExecuteScriptAsync("document.querySelector('[data-extra^=starbloom]').click()");
+        await AwaitRide(core,"d.querySelector('#loading')?.hidden");
+        const string head="(()=>{const click=act=>document.querySelector('#extra iframe').contentDocument.querySelector('[data-act='+act+']').click();";
+        await core.ExecuteScriptAsync(head+"click('places');click('tab-wild');click('visit-phoenix');click('meet')})()");
+        await AwaitRide(core,"d.querySelector('#ui').dataset.travel==='riding'");
+        await core.ExecuteScriptAsync(head+"click('pilot');const el=document.querySelector('#extra iframe').contentDocument.getElementById('throttle');el.value=12;el.dispatchEvent(new Event('input'))})()");
+        await AwaitRide(core,"d.querySelector('#ui').dataset.ride==='free'&&+d.querySelector('#velocity').textContent>8");
+        await core.ExecuteScriptAsync(head+"click('brake')})()");
+        await AwaitRide(core,"+d.querySelector('#velocity').textContent===0");
+        await core.ExecuteScriptAsync(head+"click('brake');click('follow');click('view')})()");
+        await AwaitRide(core,"d.querySelector('#ui').dataset.ride==='follow'&&d.querySelector('#range').textContent==='第一人称'");
+        await core.ExecuteScriptAsync(head+"click('meet');document.querySelector('#extra button').click()})()");
+        if(await core.ExecuteScriptAsync("document.getElementById('extra').hidden")!="true")
+            throw new Exception("Could not leave local game");
+        File.WriteAllText(Path.Combine(Entry.Home,"ride.txt"),"PASS local Starbloom, Phoenix, throttle, hover, follow, first person, exit");
+    }
+    async Task OnlineTest(CoreWebView2 core){
+        await core.ExecuteScriptAsync("document.querySelector('[data-tab=online]').click();document.querySelector('[data-via=inside]').click()");
+        for(int j=0;j<180;j++){
+            await Task.Delay(100);
+            if(online!=null&&online.Visible)break;
+        }
+        if(online==null||!online.Visible||online.Top<29||online.CoreWebView2.Settings.IsWebMessageEnabled
+            ||online.CoreWebView2.Settings.AreHostObjectsAllowed||online.CoreWebView2.DocumentTitle!="Game fixture")
+            throw new Exception("Online view did not open or was not isolated");
+        await core.ExecuteScriptAsync("document.getElementById('netBrowser').click();document.getElementById('netExit').click()");
+        await Task.Delay(180);
+        if(online!=null||testExternal!=links[1])throw new Exception("Online toolbar");
+        await RideTest(core);
+        await core.ExecuteScriptAsync("document.querySelector('[data-tab=home]').click()");
+        File.WriteAllText(Path.Combine(Entry.Home,"online.txt"),"PASS in-app, trusted controls, browser routing, lobby return");
+    }
     void Preferences(object sender, CoreWebView2WebMessageReceivedEventArgs e){
         if(!e.Source.StartsWith(Origin,StringComparison.Ordinal))return;
         string[] parts=e.TryGetWebMessageAsString().Split('|');
+        if(parts[0]=="online"&&e.Source==Origin+"index.html"){OnlineMessage(parts);return;}
         if(parts.Length!=4 || parts[0]!="preferences")return;
         if(!Entry.Test&&new[]{"auto","light","dark"}.Contains(parts[3])){
             try{File.WriteAllText(themeFile,parts[3]);}catch(IOException){}
@@ -180,6 +352,7 @@ internal sealed class ArcadeWindow: Form {
         try{
             await Task.Delay(350);
             var core=view.CoreWebView2;
+            await OnlineTest(core);
             string start=sizeMode;
             string js=@"(()=>{
                 const q=s=>document.querySelector(s), click=s=>q(s).click();

@@ -168,10 +168,10 @@ Object.assign(SB,(()=>{
     const rng=R(seed);
     const mat=new T.ShaderMaterial({
       uniforms:{clock:{value:0},bird:{value:birds?1:0}},side:T.DoubleSide,
-      vertexShader:`uniform float clock,bird;attribute float shade;varying vec3 rgb;varying float haze;
+      vertexShader:`uniform float clock,bird;attribute float shade,phase;varying vec3 rgb;varying float haze;
       void main(){
         vec3 p=position;
-        float t=clock+instanceMatrix[3].x*.18;
+        float t=clock+phase*.18;
         if(bird>.5){
           float d=abs(p.z);
           p.y+=d*(.24+.64*sin(t*4.9-d*1.65));
@@ -179,7 +179,7 @@ Object.assign(SB,(()=>{
           rgb=mix(vec3(.15,.18,.32),vec3(1.,.94,.79),shade);
         }else{
           p.z+=.21*sin(t*7.+p.x*6.)*pow(.46-p.x,2.);
-          float hue=fract(instanceMatrix[3].x*.32);
+          float hue=fract(phase*.32);
           rgb=mix(vec3(.97,.48,.31),vec3(.32,.95,1.),hue)*(.78+shade*.39)+.17*shade;
         }
         vec4 mv=modelViewMatrix*instanceMatrix*vec4(p,1.);
@@ -189,6 +189,9 @@ Object.assign(SB,(()=>{
       fragmentShader:`varying vec3 rgb;varying float haze;void main(){gl_FragColor=vec4(mix(rgb,vec3(.64,.54,.78),haze),1.);}`
     });
     const flock=new T.InstancedMesh(swarmGeometry(birds),mat,count);flock.frustumCulled=false;
+    // Animation and markings belong to a member, even off its original path.
+    const phase=new T.InstancedBufferAttribute(new Float32Array(count),1);
+    flock.geometry.setAttribute('phase',phase);
     const obj=new T.Object3D(),info=Array.from({length:count},()=>[rng()-.5,rng()-.5,rng()-.5,rng()]);
     flock.userData.animate=t=>{
       mat.uniforms.clock.value=t;
@@ -199,34 +202,82 @@ Object.assign(SB,(()=>{
         obj.position.set(12*sin(b)+x*4,3.2*y+sin(b*3.8)*.78+cos(t*.88+k*3)*.48,4.3*cos(b)+z*5);
         obj.rotation.set(.11*sin(b*4),Math.atan2(4.3*sin(b),12*cos(b)),.18*cos(t*.65+k));
         obj.scale.setScalar((birds?.45:.23)+.47*k);
+        phase.setX(i,obj.position.x);
         obj.updateMatrix();flock.setMatrixAt(i,obj.matrix);
       }
-      flock.instanceMatrix.needsUpdate=true;
+      phase.needsUpdate=flock.instanceMatrix.needsUpdate=true;
     };
     return flock;
   }
-  function creatures(scene){
-    const cetacean=whale(),calf=whale(),birds=swarm(true,11,422),fish=swarm(false,32,33),shoal=swarm(false,25,200);
-    scene.add(cetacean,calf,birds,fish,shoal);
-    let center=new V(),seedTime=0,previous=0;
-    return (pos,base,time,portrait,reset)=>{
-      if(reset){center.copy(pos);seedTime=time;}
-      const dt=Math.min(.12,time-previous);previous=time;
+  function creatures(scene,compact){
+    const ocean=SB.group(scene),matrix=new T.Matrix4(),local=new V(),turn=new T.Quaternion(),scale=new V();
+    const cetacean=whale(),calf=whale(),birds=swarm(true,compact?19:33,422),swifts=swarm(true,compact?11:22,954);
+    const fish=swarm(false,compact?47:74,33),shoal=swarm(false,compact?36:63,200);
+    ocean.add(cetacean,calf,birds,fish,shoal,swifts);
+    const center=new V(),p=new V(),q=new T.Quaternion(),inverse=new T.Quaternion();
+    const schools=[birds,swifts,fish,shoal];
+    const pods=[SB.encounter('whale','星鲸'),SB.encounter('calf','幼鲸')];
+    const shoals=schools.map((mesh,k)=>Array.from({length:mesh.count},(_,i)=>{
+      const a=SB.encounter('flock'+k+'-'+i,k<2?'银翼飞鸟':'流光鱼');a.tiny=true;
+      return a;
+    }));
+    const targets=pods.concat(shoals.flat());
+    let seedTime=0,previous=0,framing=1;
+    function update(pos,time,portrait,reset,zone,locked){
+      if(reset){
+        center.copy(pos);seedTime=previous=time;
+        // A screen rotation changes the lens, never a whale's size or route.
+        framing=portrait?.49:1;
+        for(const a of targets)delete a.course;
+      }
+      const dt=Math.min(.44,Math.max(0,time-previous));previous=time;
       const d=pos.distanceTo(center);
-      if(d>19)center.lerp(pos,(1-Math.exp(-dt*.82))*(1-19/d));
+      if(!locked&&d>19)center.lerp(pos,(1-Math.exp(-dt*.82))*(1-19/d));
       const t=time-seedTime,b=t*.063;
-      const origin=center.clone().sub(base);
+      const home=zone==='home',quiet=zone==='moon'||zone==='solar';
+      if(quiet){
+        ocean.visible=false;return [];
+      }
+      ocean.visible=true;
       function pose(object,x,y,z,size,angle,roll,tilt,phase){
-        object.position.set(x,y,z).add(origin);object.rotation.set(roll,angle,tilt,'YXZ');
+        object.position.set(x,y,z);object.rotation.set(roll,angle,tilt,'YXZ');
         object.scale.setScalar(size);object.userData.animate(t+phase);
       }
-      const k=portrait?.49:1;
-      pose(cetacean,k*8.45-14*sin(b),9.33+1.06*sin(t*.39),-26+6*(1-cos(b)),k*14.5,PI+.27+Math.atan2(.45*sin(b),cos(b)),-.34+.08*sin(t*.53),-.06+.14*sin(t*.37),0);
-      pose(calf,k*17-12*sin(b+.13),7.12+.41*sin(t*.39),-25+4*(1-cos(b)),k*6.6,PI+.1+Math.atan2(.41*sin(b+.13),cos(b+.13)),-.42,-.15+.16*sin(t*.41),2);
-      pose(birds,-8.5*k,5.4,-20,1,0,0,0,0);
-      pose(fish,-10.4*k,.06,-12,.54,.23,0,0,0);
-      pose(shoal,10.85*k,.10,-15,.65,-.34,0,0,1.7);
-    };
+      const k=framing,extra=home?0:19;
+      pose(cetacean,k*8.45-14*sin(b)+extra,9.33+1.06*sin(t*.39),-26+6*(1-cos(b))-extra,k*14.5,PI+.27+Math.atan2(.45*sin(b),cos(b)),-.34+.08*sin(t*.53),-.06+.14*sin(t*.37),0);
+      pose(calf,k*17-12*sin(b+.13)+extra,7.12+.41*sin(t*.39),-25+4*(1-cos(b))-extra,k*6.6,PI+.1+Math.atan2(.41*sin(b+.13),cos(b+.13)),-.42,-.15+.16*sin(t*.41),2);
+      pose(birds,-8.5*k,5.4,-20-extra*.41,1,0,0,0,0);
+      pose(swifts,9.6*k,-3.6,-24-extra*.41,.887,.37,.25,.13,16);
+      pose(fish,-10.4*k,.06,-12-extra*.69,.54,.23,0,0,0);
+      pose(shoal,10.85*k,.10,-15-extra*.82,.65,-.34,0,0,1.7);
+      for(const [i,obj] of [cetacean,calf].entries()){
+        const s=obj.scale.x,u=.325,a=t+i*2;
+        const saddle=[.095,.213+.095*sin(a*1.47-5.2*u)*u*u,.022*sin(a*.82-4*u)*u];
+        pods[i].set(p.copy(obj.position).add(center),obj.quaternion,s,saddle,[.015,.082,0],.123,.348,.477,1.053,center,time);
+        if(pods[i].course)obj.position.copy(p).sub(center);
+      }
+      for(let k=0;k<schools.length;k++){
+        const obj=schools[k];
+        inverse.copy(obj.quaternion).invert();
+        for(let i=0;i<obj.count;i++){
+          obj.getMatrixAt(i,matrix);matrix.decompose(local,turn,scale);
+          p.copy(local).multiplyScalar(obj.scale.x).applyQuaternion(obj.quaternion).add(obj.position).add(center);
+          q.copy(obj.quaternion).multiply(turn);
+          // Keep a stable identity even when the flock crosses the floating origin.
+          const s=scale.x*obj.scale.x,tick=t+[0,16,0,1.7][k]+.18*local.x;
+          const perch=k<2?[.064,.067,0]:[.094,.157,.028*sin(tick*7+.564)];
+          const a=shoals[k][i];
+          a.set(p,q,s,perch,[0,0,0],k<2?.249:.294,.354,1.02,k<2?2.46:2.13,center,time);
+          if(a.course){
+            local.copy(p).sub(center).sub(obj.position).applyQuaternion(inverse).divideScalar(obj.scale.x);
+            turn.copy(inverse).multiply(q);
+            obj.setMatrixAt(i,matrix.compose(local,turn,scale));
+          }
+        }
+      }
+      return targets;
+    }
+    return {update,render(base){ocean.position.copy(center).sub(base);},targets};
   }
-  return {creatures};
+  return {creatures,whale};
 })());

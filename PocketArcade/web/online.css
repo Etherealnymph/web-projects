@@ -19,7 +19,7 @@ html[data-size=max] .wrap{width:98%}
 .net-launch{margin-right:10px;white-space:nowrap;background:var(--soft);color:var(--accent);padding:8px 10px;font-size:.78rem}
 .net-art{width:68px;height:68px;flex:none;border-radius:15px;object-fit:cover}
 #extra{position:fixed;inset:0;background:var(--bg);z-index:200;display:flex;flex-direction:column}
-#extra iframe{border:0;flex:1;width:100%}
+#extra iframe{border:0;flex:1;min-height:0;width:100%}
 #extra button{padding:10px 18px;text-align:left;color:var(--accent);font-weight:700}
 #extra[hidden]{display:none}
 @media(min-width:821px) and (max-width:1210px){#tabs{gap:13px}#tabs button i,#tabs button svg{display:none}.bar{gap:14px}}
@@ -33,3 +33,52 @@ html[data-size=max] .wrap{width:98%}
 .arc-stick[data-to=U] i:first-child,.arc-stick[data-to=R] i:nth-child(2),.arc-stick[data-to=D] i:nth-child(3),.arc-stick[data-to=L] i:nth-child(4){opacity:1;color:var(--pink)}
 #board:has(.arc-stick) .arc-board{width:min(100%,max(155px,calc(100dvh - 354px)),500px)}
 @media(orientation:landscape) and (max-height:550px){#board:has(.arc-stick){flex-direction:row}#board:has(.arc-stick) .arc-board{width:min(50vw,max(150px,calc(100dvh - 166px)))}}
+.net-tile{display:flex;flex-direction:column;align-items:stretch;gap:11px;min-width:0;padding:15px;box-shadow:var(--glow)}
+.net-tile a{display:flex;padding:0;min-width:0;gap:13px;outline-offset:3px;border-radius:10px}
+.net-tile a div{min-width:0;line-height:1.35;overflow-wrap:anywhere}
+.net-tile strong{font-size:1rem}
+.net-tile small,.net-tile span{margin-top:4px}
+.net-tile .net-art{width:68px;height:68px;aspect-ratio:1;object-fit:contain}
+.net-buttons{display:flex;gap:6px}
+.net-buttons button,#netBar button,#netProblem button{display:inline-flex;gap:6px;align-items:center;justify-content:center;color:var(--muted);background:var(--bg);font-weight:600;border-radius:11px;min-height:37px;white-space:nowrap;font-size:.84rem}
+.net-buttons button{flex:1 1 0;padding:0 4px}
+.net-buttons button svg{width:1.18em;height:1.18em}
+#online[data-mode=inside] [data-via=inside],#online[data-mode=outside] [data-via=outside],#netBar #netBrowser{background:var(--soft);color:var(--accent)}
+.net-buttons button[data-extra]{color:var(--accent);background:none}
+.net-buttons button:hover,#netRoom button:not(:disabled):hover{background:var(--line);color:var(--text)}
+#netRoom{display:flex;position:fixed;inset:0;flex-direction:column;z-index:210;background:var(--bg);padding-top:env(safe-area-inset-top)}
+#netRoom button svg{width:19px;height:19px}
+#netBar{display:flex;align-items:center;gap:8px;padding:7px 13px;background:var(--panel);border-bottom:1px solid var(--line);flex:none;position:relative}
+#netBar button,#netProblem button{padding:0 12px;min-width:38px}
+#netBar #netExit{color:var(--text);background:transparent}
+#netBar #netPrevious,#netBar #netReload{padding:0 7px}
+#netRoom[data-status=loading] #netBar:after{position:absolute;bottom:-1px;left:0;width:100%;content:'';height:2px;background:linear-gradient(90deg,#219fe5,#6559e2,#a755b7);animation:net-load 1.6s ease-in-out infinite;transform-origin:left}
+@keyframes net-load{0%{transform:scaleX(.02)}80%,100%{transform:scaleX(1)}100%{opacity:0}}
+.net-identity{flex:1;min-width:0;padding-left:10px;border-left:1px solid var(--line)}
+.net-identity>*{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.35}
+.net-identity b{font-size:.94rem}
+.net-identity small{color:var(--muted);font-size:.71rem}
+#netHint{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:3px 16px;color:var(--muted);font-size:.82rem;line-height:1.45}
+#netHint button{font-size:21px;min-width:30px}
+#netHost{flex:1;min-height:0;position:relative}
+#netHost iframe{position:absolute;inset:0;border:0;width:100%;height:100%;background:var(--bg)}
+#netProblem,#netBusy{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;gap:16px;padding:18px;overflow:auto}
+#netProblem>svg{color:var(--accent);width:2.7rem;height:2.7rem}
+#netProblem div{display:flex;gap:10px}
+#netProblem button{background:var(--panel);border:1px solid var(--line)}
+#netProblem #netGoBrowser{background:var(--solid);color:#fff}
+#netBusy{color:var(--muted);font-size:.9rem}
+#netBusy i{border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;width:32px;height:32px;animation:net-spin 1s linear infinite}
+@keyframes net-spin{to{transform:rotate(360deg)}}
+@media(max-width:580px){
+  .net-tile{padding:12px;gap:10px}
+  .net-buttons button{min-height:38px;gap:5px;font-size:.81rem}
+  #netBar{gap:5px;padding:5px 7px}
+  #netBar button{min-width:34px;padding:0 8px;gap:5px}
+  #netBar #netExit span{display:none}
+  #netBar #netExit{padding:0 4px}
+  .net-identity{padding-left:8px}
+}
+@media(max-width:355px){.net-buttons button svg,#netBar #netBrowser svg{display:none}.net-tile .net-art{width:56px;height:56px}}
+@media(max-height:480px){#netBar{padding-block:3px}#netBar button{min-height:32px}}
+@media(prefers-reduced-motion:reduce){#netBusy i,#netRoom[data-status=loading] #netBar:after{animation:none}}

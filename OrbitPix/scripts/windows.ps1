@@ -34,6 +34,7 @@ try {
     }
     Expand-Archive $archive -DestinationPath "$work/sdk" -Force
     $flags = @(
+        '/reference:Microsoft.CSharp.dll', '/reference:System.Web.Extensions.dll',
         '/nologo', '/target:winexe', '/optimize+', '/platform:anycpu', '/codepage:65001',
         '/win32manifest:windows\app.manifest', '/win32icon:app\assets\icon.ico',
         '/reference:System.Windows.Forms.dll', '/reference:System.Drawing.dll',
@@ -50,7 +51,7 @@ try {
 
     if ($Check -or $Fixture) {
         $smoke = "$work\check.exe"
-        & $compiler @flags /define:WINDOWS_TEST "/out:$smoke" windows\Program.cs windows\Check.cs
+        & $compiler @flags /define:WINDOWS_TEST "/out:$smoke" windows\Program.cs windows\Voice.cs windows\Check.cs
         if ($LASTEXITCODE -ne 0) { throw 'Windows smoke test compilation failed' }
         $marker = [Guid]::NewGuid().ToString('N')
         foreach ($step in 'write', 'read') {
@@ -69,7 +70,7 @@ try {
     if (-not $Fixture) {
         $null = New-Item -ItemType Directory -Force './release'
         $output = '.\release\OrbitPix-Windows.exe'
-        & $compiler @flags "/out:$output" windows\Program.cs
+        & $compiler @flags "/out:$output" windows\Program.cs windows\Voice.cs
         if ($LASTEXITCODE -ne 0) { throw 'Windows compilation failed' }
         Get-FileHash $output
     }
