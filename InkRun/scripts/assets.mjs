@@ -33,7 +33,7 @@ for(const name of ['worker','main']) {
   const input='app/web/'+name+'.js';
   if(!existsSync(input)) continue;
   const result=await build({entryPoints:[input],bundle:true,minify:true,metafile:true,
-    plugins:[stdio],outfile:dest+name+'.js',platform:'browser',format:'iife',target:'chrome93',legalComments:'inline'});
+    plugins:[stdio],loader:{'.html':'text'},outfile:dest+name+'.js',platform:'browser',format:'iife',target:'chrome93',legalComments:'inline'});
   for(const path of Object.keys(result.metafile.inputs)){
     const match=path.match(/^(.*node_modules\/(?:@[^/]+\/)?[^/]+)\//);
     if(match)used.add(match[1]);

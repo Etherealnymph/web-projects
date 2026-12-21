@@ -15,7 +15,7 @@ with sync_playwright() as pw:
         def new(k,blank=True):
             do(p,'new');act(p,'ext-'+k);act(p,'create')
             p.wait_for_selector('#hintCode')
-            if blank:p.click('#hintCode')
+            if blank:do(p,'blank')
         def text():
             return '\n'.join(p.locator('.cm-content .cm-line').all_text_contents())
         def replace(s):

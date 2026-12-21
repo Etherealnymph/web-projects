@@ -256,7 +256,8 @@ label>input,label>textarea {margin-top:6px}
 #seedBar{display:flex;align-items:center;gap:7px;flex:none;background:var(--glow);color:var(--faint);padding:3px 10px;font-size:.81rem}
 #seedBar button{min-height:32px;padding:3px 7px;color:var(--accent);font-weight:600}
 #seedBar button:first-of-type{margin-left:auto}
-#hintCode{display:block;position:absolute;inset:0;z-index:2;overflow:auto;margin:0;padding:16px 14px;background:var(--paper);color:var(--faint);font:var(--editor-size)/1.65 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;cursor:text}
+#hintCode{display:block;position:absolute;inset:0;z-index:2;overflow:auto;margin:0;padding:16px 14px;background:var(--paper);color:#767b83;font:var(--editor-size)/1.68 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;cursor:text}
+:root[data-theme=dark] #hintCode{color:#9299a3}
 #workspace.expanded #seedBar{display:none}
 .console-line{display:flex;align-items:center;gap:6px;padding:5px 9px;border-top:1px solid var(--line)}
 .console-line input{min-width:0;flex:1;padding:6px 10px;user-select:text;font:1rem var(--mono);color:var(--ink);background:var(--paper);border-radius:7px;border:1px solid var(--line)}

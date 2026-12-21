@@ -75,7 +75,7 @@ if run('apps'):
 if run('ink'):
     ink=Path('InkRun')
     entries=files(ink,[],['README.md','art/inkrun.svg','dist/SHA256SUMS','dist/InkRun-1.2.0.apk','dist/InkRun-1.2.0-source.zip'])
-    for suffix in ['first','night','sample','chat','settings','threads','thread-confirm','completion','shortcuts','keywords','headers','next-field','symbols','symbols-zh','paired','scripts']:
+    for suffix in ['first','night','postcard','sample','chat','settings','threads','thread-confirm','completion','shortcuts','keywords','headers','next-field','symbols','symbols-zh','paired','scripts']:
         f=ink/'.work'/(suffix+'.png')
         if f.is_file():entries['InkRun/dist/InkRun-'+suffix+'.png']=f
     writez(tools/'InkRun-1.2.0.zip',entries,'InkRun')

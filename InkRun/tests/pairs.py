@@ -20,7 +20,7 @@ with sync_playwright() as pw:
         p.locator('.key-scroll').get_by_text(val,exact=True).tap()
     def new(lang):
         do(p,'new');act(p,'ext-'+lang);act(p,'create')
-        if p.locator('#hintCode').is_visible():p.click('#hintCode')
+        if p.locator('#hintCode').is_visible():do(p,'blank')
         body.focus()
     def toggle(on):
         do(p,'menu');act(p,'settings')

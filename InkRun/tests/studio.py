@@ -26,7 +26,7 @@ with sync_playwright() as pw:
         p.locator('#progress.ok').wait_for(timeout=10000)
         assert '你好，InkRun' in p.inner_text('#output')
         do(p,'dismissOutput')
-        p.click('#hintCode')
+        do(p,'blank')
         p.keyboard.insert_text('你好😀')
         expect(p.locator('#measure')).to_have_text('3 字符 · 10 B')
         image(p,'size')

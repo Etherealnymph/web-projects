@@ -34,25 +34,101 @@ def launch(pw,site,width=390,height=830):
     return page,browser,errors
 def do(page,a): page.locator('[data-do="'+a+'"]').first.click()
 def act(page,a):page.locator('[data-a="'+a+'"]').first.click()
+def check_upgrade(page):
+    do(page,'menu')
+    act(page,'templates')
+    act(page,'py')
+    old=page.locator('#hintCode').text_content()
+    def restore(text,dirty):
+        page.evaluate("""([text,dirty])=>{
+          const data=JSON.parse(localStorage.test);
+          const tab=data.docs.find(t=>t.id===data.meta.active);
+          Object.assign(tab,{name:'hello.py',text,dirty,sample:!dirty,hint:false});
+          data.docs=[tab];data.meta.order=[tab.id];
+          // Prevent the outgoing page's visibilitychange flush replacing the fixture.
+          Ink.post=()=>{};
+          localStorage.test=JSON.stringify(data);
+        }""",[text,dirty])
+        page.reload()
+        page.locator('.cm-editor').wait_for()
+    restore(old+'print(123)',True)
+    assert page.inner_text('.tab.active .label')=='hello.py'
+    assert 'print(123)' in page.inner_text('.cm-content')
+    restore(old,False)
+    assert page.inner_text('.tab.active .label')=='index.html'
+    hint=page.locator('#hintCode')
+    assert hint.is_visible()
+    image(page,'night')
+    sample=hint.text_content()
+    do(page,'save')
+    page.locator('#toast').wait_for()
+    assert base64.b64decode(page.evaluate('lastSaved.data')).decode()==sample
+    assert hint.is_hidden()
+    do(page,'new')
+    act(page,'ext-html')
+    act(page,'create')
+    assert hint.is_visible()
+    do(page,'blank')
+    assert hint.is_hidden() and page.inner_text('#measure')=='0 字符 · 0 B'
+    do(page,'run')
+    assert page.evaluate('lastPreview.html')==''
+
 def test(page):
     image(page,'first')
-    assert page.locator('.cm-line').count()
+    assert page.inner_text('.tab.active .label')=='index.html'
+    assert page.inner_text('#run')=='运行'
+    assert page.inner_text('#measure')=='0 字符 · 0 B'
+    hint=page.locator('#hintCode')
+    sample=hint.text_content()
+    do(page,'run')
+    assert page.evaluate('lastPreview.html')==sample
+    assert hint.is_visible() and not page.locator('.tab.dirty').count()
+    doc=page.evaluate("JSON.parse(localStorage.test).docs[0]")
+    assert doc['hint'] and not doc['text']
+    preview=page.context.browser.new_page(viewport=page.viewport_size,is_mobile=True,has_touch=True)
+    preview.set_content(sample)
+    assert preview.inner_text('h1')=='你好，世界！'
+    image(preview,'postcard')
+    for width,height in [(320,568),(760,320),(390,780)]:
+        preview.set_viewport_size(dict(width=width,height=height))
+        for button,mode in [('月夜','night'),('晨光','dawn'),('落日','')]:
+            preview.get_by_role('button',name=button).tap()
+            assert preview.evaluate('document.body.className')==mode
+            assert preview.inner_text('[aria-pressed=true]')==button
+            assert preview.evaluate('document.documentElement.scrollHeight<=innerHeight && document.documentElement.scrollWidth<=innerWidth')
+    preview.close()
+    # Tap deep in the scrolled example, then type at that exact offset.
+    x,y=hint.evaluate("""e=>{
+      const i=e.textContent.indexOf('日落时');
+      const r=document.createRange();
+      r.setStart(e.firstChild,i);r.setEnd(e.firstChild,i+1);
+      e.scrollTop=r.getBoundingClientRect().top-innerHeight/2;
+      const b=r.getBoundingClientRect();
+      return [b.x+2,b.y+b.height/2];
+    }""")
+    page.touchscreen.tap(x,y)
+    assert hint.is_hidden()
+    page.keyboard.insert_text('测试')
+    do(page,'run')
+    edited=sample.replace('日落时','测试日落时',1)
+    assert page.evaluate('lastPreview.html')==edited
+    page.reload()
+    page.locator('.cm-editor').wait_for()
+    assert hint.is_hidden()
+    do(page,'save')
+    page.locator('#toast').wait_for()
+    assert page.evaluate('window.lastSaved.name')=='index.html'
+    assert base64.b64decode(page.evaluate('lastSaved.data')).decode()==edited
+    image(page,'html')
+    do(page,'new')
+    act(page,'ext-py')
+    image(page,'new')
+    act(page,'create')
     do(page,'run')
     page.locator('#progress.ok').wait_for(timeout=35000)
     assert '总和 33' in page.inner_text('#output')
     image(page,'output')
     do(page,'dismissOutput')
-    do(page,'new')
-    act(page,'ext-html')
-    page.check('#seed')
-    image(page,'new')
-    act(page,'create')
-    do(page,'save')
-    page.locator('#toast').wait_for()
-    assert page.evaluate('window.lastSaved.name')=='index.html'
-    do(page,'run')
-    assert '<h1>' in page.evaluate('lastPreview.html')
-    image(page,'html')
     do(page,'new')
     page.fill('#filename','草稿.custom')
     act(page,'create')
@@ -69,7 +145,6 @@ def test(page):
     do(page,'dismiss')
     do(page,'select')
     page.wait_for_timeout(300)
-    image(page,'night')
     do(page,'find')
     page.wait_for_timeout(300)
     image(page,'search')
@@ -91,6 +166,7 @@ def test(page):
         do(page,'save')
         act(page,'go')
         Path('.work/copy.doc').write_bytes(base64.b64decode(page.evaluate('lastSaved.data')))
+    check_upgrade(page)
     print('UI tests passed',flush=True)
 if __name__=='__main__':
     subprocess.run(['node','tests/documents.mjs'],check=True)

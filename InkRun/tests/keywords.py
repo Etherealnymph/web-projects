@@ -13,7 +13,7 @@ with sync_playwright() as pw:
         def new(k):
             do(p,'new');act(p,'ext-'+k);act(p,'create')
             p.wait_for_selector('#shade',state='hidden')
-            if p.locator('#hintCode').is_visible():p.click('#hintCode')
+            if p.locator('#hintCode').is_visible():do(p,'blank')
         def text():
             return '\n'.join(p.locator('.cm-content .cm-line').all_text_contents())
         def expand(prefix,choice,result=None,shot=None):

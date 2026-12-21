@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1">
+  <!-- 改改标题，再点运行 -->
+  <title>你好，世界！</title>
+  <style>
+    /* 天空、湖面、山影 */
+    body {
+      --sky: #384478;
+      --light: #ff9278;
+      --haze: #ffda94;
+      --ridge: #c67e76;
+      --ink: #151935;
+    }
+    .night {
+      --sky: #101332;
+      --light: #5368b1;
+      --haze: #9cd9ee;
+      --ridge: #526fa4;
+      --ink: #080e2a;
+    }
+    .dawn {
+      --sky: #16536a;
+      --light: #8bcdc8;
+      --haze: #ffedbd;
+      --ridge: #69a4a0;
+      --ink: #073341;
+    }
+    body {
+      margin: 0;
+      color: #fffaf0;
+      background: var(--ink);
+      font: 16px system-ui, sans-serif;
+      text-align: center;
+    }
+    main {
+      position: relative;
+      overflow: hidden;
+      height: 100vh;
+      height: 100dvh;
+      min-height: 480px;
+      max-width: 760px;
+      margin: auto;
+      background: linear-gradient(
+        var(--sky), var(--light) 43%,
+        var(--haze) 58%, var(--light) 62%,
+        var(--sky) 76%, var(--ink) 91%);
+    }
+    header {
+      position: relative;
+      top: 10%;
+      text-shadow: 0 2px 16px #17152955;
+    }
+    small {
+      font: bold 12px monospace;
+      letter-spacing: .45em;
+      padding-left: .45em;
+    }
+    h1 {
+      margin: 12px 0;
+      font: bold clamp(32px, 10vw, 56px) serif;
+      letter-spacing: .06em;
+      text-indent: .6em;
+    }
+    p { margin: 0; letter-spacing: .14em }
+    .sun {
+      position: absolute;
+      top: 47%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: min(25vw, 15vh, 140px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: #fff9d9;
+      box-shadow: 0 0 60px #fff4b8ad;
+    }
+    .night .sun { background: #e8fdff; top: 43% }
+    .dawn .sun { top: 51% }
+    svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      fill: var(--ink);
+    }
+    #stars { opacity: .25 }
+    .night #stars { opacity: 1 }
+    nav {
+      position: absolute;
+      bottom: 6%;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      padding: 5px;
+      border: 1px solid #ffffff38;
+      border-radius: 32px;
+      background: #ffffff0d;
+    }
+    button {
+      width: min(27vw, 110px);
+      height: 44px;
+      border: none;
+      border-radius: 26px;
+      color: inherit;
+      background: none;
+      font: inherit;
+      cursor: pointer;
+    }
+    [aria-pressed="true"] {
+      background: #fffaf0;
+      color: var(--ink);
+      font-weight: bold;
+    }
+    @media (max-height: 560px) {
+      main { min-height: 300px }
+      header { top: 4% }
+      h1 { font-size: 28px; margin: 3px 0 }
+      p { font-size: 14px }
+      nav { bottom: 2% }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <div class="sun"></div>
+  <!-- 用折线画远山，用细线画水纹 -->
+  <svg viewBox="0 0 400 700"
+       preserveAspectRatio="none" aria-hidden="true">
+    <g id="stars" fill="white"></g>
+    <path fill="var(--ridge)" d="M0 380L70 332 95 344
+      138 314 160 338 172 335 208 362 221 354
+      246 326 266 332 321 293 351 321 366 318 400 346V407H0Z"/>
+    <path opacity=".52" d="M0 311L41 344 72 339
+      102 356 130 354 173 378 231 397 0 408Z
+      M400 300L346 354 315 349 282 370
+      242 377 182 406H400Z"/>
+    <path opacity=".82" d="M0 338L65 375 89 372
+      154 399 187 407 0 416Z
+      M400 357L310 397 235 408 400 416Z"/>
+    <path opacity=".32" d="M0 416L187 407
+      87 428 0 458Z M400 416L235 408 400 460Z"/>
+    <g id="water" stroke="#fffbdc" stroke-linecap="round"></g>
+    <g transform="translate(255 436)">
+      <path fill="#fff3d9" d="M0 0V-52L-21 0Z"/>
+      <path fill="#ffbb8c" d="M3 0V-36L17 0Z"/>
+      <path d="M-26 3H22L14 10H-19Z"/>
+      <path opacity=".36" d="M-19 13H16L-11 17Z"/>
+    </g>
+    <path d="M0 470Q48 477 92 506L149 539
+      0 553Z M400 470L265 539 400 553Z"/>
+    <g id="pines"></g>
+    <path d="M0 498Q110 537 210 541T400 496V700H0Z"/>
+  </svg>
+  <header>
+    <small>INKRUN</small>
+    <h1></h1>
+    <p aria-live="polite">日落时，把晚霞装进小船。</p>
+  </header>
+  <nav aria-label="切换风景">
+    <button value="" aria-pressed="true">落日</button>
+    <button value="night">月夜</button>
+    <button value="dawn">晨光</button>
+  </nav>
+</main>
+<script>
+  const find = id => document.querySelector(id);
+  find("h1").textContent = document.title;
+  const lines = [
+    "日落时，把晚霞装进小船。",
+    "星光落在湖面，摇成一首诗。",
+    "早安，第一缕光已经靠岸。"
+  ];
+  const buttons = document.querySelectorAll("button");
+  buttons.forEach((button, i) => {
+    button.onclick = () => {
+      document.body.className = button.value;
+      find("p").textContent = lines[i];
+      for (const b of buttons) {
+        b.setAttribute("aria-pressed", b === button);
+      }
+    };
+  });
+
+  // 用循环给画面添上细节
+  for (let i = 1; i <= 100; i++) {
+    const x = i * 137 % 400;
+    const y = i * i * 13 % 310;
+    find("#stars").insertAdjacentHTML("beforeend",
+      `<circle cx="${x}" cy="${y}" r="${i % 4 / 3}"/>`);
+    const offset = Math.sin(i * 9) * i * .53;
+    find("#water").insertAdjacentHTML("beforeend",
+      `<path opacity="${1 - i / 100}"
+        d="M${190 + offset} ${408 + i}h${i % 28}"/>`);
+    const side = i % 2 ? 0 : 400;
+    const scale = (1 - i / 105) * (1 + Math.sin(i * 2) / 3);
+    find("#pines").insertAdjacentHTML("beforeend",
+      `<path transform="translate(${Math.abs(side - i * 1.4)}
+        ${502 + i * .34}) scale(${scale})"
+        d="M0 -90L-9 -57H-5L-14 -32H-8L-19 0
+           H19L8 -32H14L5 -57H9Z"/>`);
+  }
+</script>
+</body>
+</html>

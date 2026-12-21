@@ -181,16 +181,20 @@ function close(id=active,force=false){
   if(active===id){active=null;select(tabs[Math.min(index,tabs.length-1)]?.id||null);}
   else {renderTabs();schedule(null,true);}
 }
+function sampleKey(name){
+  return isHTML(name)?'html':runner(name)||scriptType(name)||ext(name);
+}
 function hintFor(t){
-  const key=runner(t.name)||scriptType(t.name)||ext(t.name);
+  const key=sampleKey(t.name);
   return t.hint&&!t.uri&&!t.state.doc.length&&Object.hasOwn(samples,key)?samples[key]:'';
 }
 function sourceFor(t){return hintFor(t)||t.state.doc.toString();}
-function startWriting(keep){
+function startWriting(keep,anchor=0){
   const t=current(),example=t&&hintFor(t);
   if(!example)return;
   t.hint=false;
-  if(keep)view.dispatch({changes:{from:0,to:0,insert:example}});
+  if(keep)view.dispatch({changes:{from:0,to:0,insert:example},selection:{anchor},scrollIntoView:true});
+  else t.sample=false;
   updateStatus();schedule(t);view.focus();
 }
 const sizes=new WeakMap();
@@ -220,8 +224,11 @@ function updateStatus(){
   const {head,from,to}=state.selection.main,line=state.doc.lineAt(head);
   const hint=hintFor(t);
   $('#seedBar').hidden=$('#hintCode').hidden=!hint;
-  if(hint)$('#seedTitle').textContent=runner(t.name)?'示例 · 可直接运行':isHTML(t.name)?'示例 · 可预览':'示例';
-  if(hint&&$('#hintCode').textContent!==hint)$('#hintCode').textContent=hint;
+  if(hint)$('#seedTitle').textContent=runner(t.name)||isHTML(t.name)?'示例 · 可直接运行':'示例 · 点击可编辑';
+  if(hint&&$('#hintCode').textContent!==hint){
+    $('#hintCode').textContent=hint;
+    $('#hintCode').scrollTop=0;
+  }
   const {units,length,approx}=measure(t);
   $('#measure').textContent=units+' 字符 · '+(approx?'≈':'')+(length<1024?length+' B':(length/1024).toFixed(1)+' KiB');
   $('#measure').title=(isWord(t.name)?'正文 UTF-8 估算':'编码后大小')+' · '+length+' 字节';
@@ -237,7 +244,7 @@ function updateActions(){
   $('#browse').hidden=!isHTML(t.name);
   const run=$('#run');
   run.className=running?'warn':'primary';
-  run.innerHTML=running?icon('stop')+'停止':isHTML(t.name)?icon('eye')+'预览':runner(t.name)?icon('play')+'运行':icon('saveAs')+'另存';
+  run.innerHTML=running?icon('stop')+'停止':isHTML(t.name)||runner(t.name)?icon('play')+'运行':icon('saveAs')+'另存';
   $('#keys').hidden=!prefs.keys;
   syncFieldButton();
   $('#keyReveal').hidden=prefs.keys;
@@ -278,7 +285,9 @@ async function save(t,as=false,chosen){
   if(!t||saving)return false;
   if((as || t.protect)&&!chosen)return saveAs(t);
   const name=validate(chosen||t.name);
-  const snap=t.state,marks=getMarks(snap),text=snap.doc.toString();
+  const snap=t.state,marks=getMarks(snap);
+  const example=t.sample&&hintFor(t);
+  const text=example||snap.doc.toString();
   if(t.protect&&chosen===t.name&&!as)throw new Error('请选择副本名称。');
   const encoding=as&&ext(name)!==ext(t.name)?'UTF-8':t.encoding;
   const targetScript=scriptType(name);
@@ -295,11 +304,12 @@ async function save(t,as=false,chosen){
       });return false;
     }
     if(!tabs.includes(t))return false;
-    const untouched=t.state.doc.eq(snap.doc)&&JSON.stringify(getMarks(t.state))===JSON.stringify(marks);
+    const untouched=t.state.doc.eq(snap.doc)&&JSON.stringify(getMarks(t.state))===JSON.stringify(marks)&&
+      (!example||t.hint);
     const newName=result.name||name, switchType=ext(newName)!==ext(t.name);
-    Object.assign(t,{name:newName,hash:result.hash,uri:result.uri,encoding:payload.encoding,newline,dirty:!untouched,protect:false,sample:false});
-    if(switchType){
-      t.state=editorState({...snapshot(t),marks:ext(newName)==='docx'?getMarks(t.state):[]},prefs,update,act);
+    Object.assign(t,{name:newName,hash:result.hash,uri:result.uri,encoding:payload.encoding,newline,dirty:!untouched,protect:false,sample:false,hint:false});
+    if(switchType||(example&&untouched)){
+      t.state=editorState({...snapshot(t),text:untouched?text:t.state.doc.toString(),marks:ext(newName)==='docx'?getMarks(t.state):[]},prefs,update,act);
       t.output=null;
       if(t.id===active){view.setState(t.state);select(t.id);}
     }
@@ -376,19 +386,19 @@ function newDialog(){
         if(key==='other'){input.focus();input.select();}
       }else if(a==='create'){
         const name=validate(input.value);
-        const k=runner(name)||scriptType(name)||ext(name),example=Object.hasOwn(samples,k)?samples[k]:'';
+        const k=sampleKey(name),example=Object.hasOwn(samples,k)?samples[k]:'';
         const body=$('#seed').checked?example:'';
         dismiss();newFile(name,body,false,!!example&&!body);
       }
     });
   function refresh(){
-    const name=$('#filename').value,k=scriptType(name)||ext(name),type=Object.hasOwn(templates,k)?k:'other';
+    const name=$('#filename').value,k=sampleKey(name),type=Object.hasOwn(templates,k)?k:'other';
     all('[data-key=ext] button').forEach(b=>b.classList.toggle('on',b.dataset.a==='ext-'+type));
     $('#addSample').hidden=!Object.hasOwn(samples,k);
     $('#desc').textContent=k==='doc'?'Word 97–2003 文档，保存正文和段落。':k==='docx'?'Word 文档，支持基础文字格式与颜色。':
       k==='sh'?'Shell 脚本 · UTF-8 / LF。可编辑、补全和保存，请在 Shell 环境运行。':
       k==='bat'?'Windows 批处理 · UTF-8 / CRLF。可编辑、补全和保存，请在 Windows 运行。':
-      type==='other'?'可以输入任意文本文件名和扩展名，也可以不加扩展名。':runner(name)?'淡色示例可直接运行。点击示例开始自己写。':isHTML(name)?'支持本地预览和浏览器打开。':'以 UTF-8 编码创建，保存时选择手机目录。';
+      type==='other'?'可以输入任意文本文件名和扩展名，也可以不加扩展名。':runner(name)||isHTML(name)?'灰色示例可直接运行，点代码即可修改。':'以 UTF-8 编码创建，保存时选择手机目录。';
   }
   $('#filename').oninput=refresh;refresh();
 }
@@ -424,7 +434,7 @@ function listRecent(){
 function sampleDialog(){
   sheet('示例文件','<p>新建一个独立标签，修改后可以保存到手机。</p>'+
     Object.keys(samples).map(k=>row(k,fileIcon(templates[k]),lang(templates[k]),templates[k])).join(''),k=>{
-      dismiss();newFile(chooseName(templates[k]),samples[k],true);
+      dismiss();newFile(chooseName(templates[k]),'',true,true);
     });
 }
 function info(){
@@ -821,7 +831,11 @@ function events(){
     }).observe($('#tabs'));
   }else window.addEventListener('resize',revealTab);
   decorate();
-  $('#hintCode').onclick=()=>startWriting(false);
+  $('#hintCode').onclick=e=>{
+    // The hint is a single plain text node, so its offset maps directly to CodeMirror.
+    const caret=document.caretRangeFromPoint?.(e.clientX,e.clientY);
+    startWriting(true,caret?.startContainer===e.currentTarget.firstChild?caret.startOffset:0);
+  };
   document.addEventListener('click',e=>{
     if(e.target===$('#shade'))return dismiss();
     const el=e.target.closest('button');if(!el||el.disabled)return;
@@ -874,9 +888,13 @@ async function start(){
   renderKeys();applyTheme();
   if(meta) {
     for(const data of seed.docs||[]){
+      // Only replace the previous untouched welcome tab, never a user's Python file.
+      if(seed.docs.length===1&&data.name==='hello.py'&&data.sample&&!data.dirty&&
+         !data.uri&&!data.stdin&&data.text===samples.py)continue;
       try{create(data);}catch(e){throw new Error('草稿读取失败，已保留原数据。'+e.message);}
     }
-  } else create({name:'hello.py',sample:true,text:samples.py});
+  }
+  if(!tabs.length)create({name:templates.html,sample:true,hint:true});
   ready=true;
   select(tabs.find(t=>t.id===meta?.active)?.id||tabs[0]?.id||null);
   $('#boot').hidden=true;

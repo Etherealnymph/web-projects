@@ -19,7 +19,7 @@ with sync_playwright() as pw:
     def new(ext):
         do(p,'new');act(p,'ext-'+ext);act(p,'create')
         p.wait_for_selector('#shade',state='hidden')
-        if p.locator('#hintCode').is_visible():p.click('#hintCode')
+        if p.locator('#hintCode').is_visible():do(p,'blank')
         body.focus()
     def setup(s):
         body.focus()

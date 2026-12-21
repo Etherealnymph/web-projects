@@ -72,7 +72,7 @@ def run_tests(p):
     assert base64.b64decode(p.evaluate('window.lastSaved.data')).decode()=='你好 ABC'
     assert p.inner_text('#type')=='Markdown'
     new(p,'cycle.js')
-    p.locator('#hintCode').click()
+    do(p,'blank')
     p.keyboard.insert_text('while(true) {}')
     do(p,'run');p.wait_for_timeout(400);do(p,'run')
     assert '已停止' in p.inner_text('#progress')

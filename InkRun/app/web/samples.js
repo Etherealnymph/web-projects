@@ -1,3 +1,5 @@
+import postcard from './postcard.html';
+
 export const samples={
   py:[
     '# 即刻运行 · 斐波那契数列',
@@ -62,34 +64,7 @@ export const samples={
   rs:'fn main() {\n    println!("Hello, InkRun!");\n}\n',
   sh:'#!/bin/sh\nname="InkRun"\ngreet() {\n    echo "Hello, $name!"\n}\ngreet\n',
   bat:'@echo off\nsetlocal\nset "name=InkRun"\ncall :greet\nexit /b\n\n:greet\necho Hello, %name%!\nexit /b\n',
-  html:[
-    '<!doctype html>',
-    '<html lang="zh-CN">',
-    '<meta charset="utf-8">',
-    '<meta name="viewport" content="width=device-width, initial-scale=1">',
-    '<title>我的网页</title>',
-    '<style>',
-    '  body { margin: 12%; color: #143450;',
-    '    font: 18px/1.65 sans-serif; }',
-    '  h1 { color: #165DD4; }',
-    '  @media (prefers-color-scheme: dark) {',
-    '    body { color: #DEE7F4; background: #131A23; }',
-    '    h1 { color: #83BBFF; }',
-    '  }',
-    '  button { padding: 10px 19px;',
-    '    color: white; border: 0;',
-    '    background: #165DD4;',
-    '    border-radius: 12px; }',
-    '</style>',
-    '<h1>你好，世界！</h1>',
-    '<p>可以返回编辑器修改这段文字。</p>',
-    '<button>点我试试</button>',
-    '<script>',
-    '  const b = document.querySelector("button");',
-    '  b.onclick = () => b.textContent = "运行成功";',
-    '</script>',
-    '</html>',''
-  ].join('\n'),
+  html:postcard.replace(/\r\n/g,'\n'),
   js:[
     'const data = [2, 4, 6, 8];',
     'const squares = data.map(n => n ** 2);',
