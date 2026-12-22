@@ -219,7 +219,7 @@
           b.box(x,y+3.55,z,w,.99,d,wall);
           b.box(x,y+4.08,z,w+.46,.24,d+.46,tile);
           if(gabled&&i===floors-1)E.gable(b,x,y+4.17,z,w+1.5,d+1.5,arch==='stone'?3.5:2.63,arch);
-        }else roof(x,y+3.12,z,w+3.7,d+3.7,i===floors-1?2.35:1.72,fancy);
+        }else roof(x,y+3.12,z,w+(residential?2.15:3.7),d+(residential?2.15:3.7),i===floors-1?2.35:1.72,fancy);
         y+=4.15;
       }
     }
@@ -250,10 +250,9 @@
     }else{
     for(const wall of map.walls) {
       const s=Math.sign(wall.x);
-      stone.box(wall.x,2.7,0,wall.w,11.4,5,0x918475);
-      b.box(wall.x,8.17,0,wall.w+.1,.42,5.56,0x574e47);
-      for(let i=0;i<32;i++)stone.box(s*(6.3+i*2),8.9,2.04,1.15,1.29,.84,0x84786b);
-      for(const x of [24,47,64])building(s*x,8.38,0,6,5,x===24&&id%3===1?2:1);
+      stone.box(wall.x,3.3,0,wall.w,12.6,5,0x918475);
+      b.box(wall.x,9.52,0,wall.w+.1,.46,5.56,0x574e47);
+      for(const x of [24,47,64])building(s*x,E.fort.cap,0,6,5,x===24&&id%3===1?2:1);
       for(const x of [6.4,10.5,19,29,42,54]) {
         b.cyl(s*x,7.4,3,.08,.1,7,wood,6);
         b.box(s*x,7.47,3.1,1.5,5.68,.08,red);

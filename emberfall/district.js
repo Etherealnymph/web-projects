@@ -33,6 +33,66 @@
     return coast(q.id)&&abs(x)<1180&&z>0?max(abs(x)-1080,z-850):edge(x,z);
   };
   const gateAt=(x,z,r=7)=>gates.findIndex(q=>abs(x-q.x)<r&&abs(z-q.z)<r);
+  // Gate-local axes are right and forward when looking in from the countryside.
+  const gatePoint=(i,u,v)=>{
+    const q=gates[i];
+    return {x:q.x+[u,-v,-u,v][i],z:q.z+[-v,-u,v,u][i]};
+  };
+  const fort={cap:9.75,walk:10.3,ladder:12.8,raiseAt:3,readyAt:4.8,foot:9,run:19,steps:56,landing:3.5};
+  function ladderTime(army,i){
+    const f=army.fronts[i];
+    return f.assault+(f.moving?army.clock:0);
+  }
+  function ladderPath(i,u,t){
+    const height=E.clamp(t/4,0,1);
+    const v=-5.7+height*2.68+E.clamp((t-4)/2.1,0,1)*6.07;
+    const y=height*fort.cap+E.clamp((v-1.7)/.55,0,1)*(fort.walk-fort.cap);
+    return {...gatePoint(i,u,v),y};
+  }
+  function ladderAt(g){
+    const p=g.p,i=gateAt(p.x,p.z,16);
+    if(g.field||!g.army||i<0||ladderTime(g.army,i)<fort.readyAt)return;
+    for(const side of [-1,1]){
+      const u=side*(fort.ladder+.39),base=gatePoint(i,u,-5.7);
+      if(hypot(p.x-base.x,p.z-base.z)<1.65)return {i,u,t:0,x:p.x,z:p.z,y:p.y-p.eye};
+    }
+  }
+  function climbWall(g,dt){
+    const p=g.p,c=p.wall.climb;
+    c.t+=dt;
+    // Ease onto the free half of the ladder, then step onto the inner walk.
+    const k=min(1,c.t/.45),t=c.t-.45;
+    const a=ladderPath(c.i,c.u,t);
+    // Keep the first-person camera clear of the rungs. Let manual
+    // look input take over from the initial tilt at any point.
+    const back=E.clamp((4.65-t)/.65,0,1),q=gatePoint(c.i,0,-.48*back);
+    a.x+=q.x-gates[c.i].x;a.z+=q.z-gates[c.i].z;
+    if(c.pitch===p.pitch){
+      const tilt=E.clamp((4.6-t)/1.6,0,1);
+      p.pitch=c.pitch=c.startPitch+(tilt*1.02-.15-c.startPitch)*k;
+    }
+    if(t>6.1)Object.assign(a,gatePoint(c.i,c.u,3.05+min(2.85,(t-6.1)*3)));
+    p.x=c.x+(a.x-c.x)*k;p.z=c.z+(a.z-c.z)*k;
+    c.height=c.y+(a.y-c.y)*k;
+    if(t>=7.05)p.wall={x:0,y:0,z:0};
+    g.updateHeight();
+  }
+  function stair(x,z,approach=false){
+    const i=gateAt(x,z,33);
+    if(i<0)return null;
+    const a=x-gates[i].x,b=z-gates[i].z;
+    const u=-[a,-b,-a,b][i],v=[-b,-a,b,a][i];
+    if(u<fort.foot||u>fort.foot+fort.run+fort.landing||v>11.2||v<(approach?5.89:7))return null;
+    const top=u>=fort.foot+fort.run;
+    if(!top&&v<7.45)return null;
+    const n=top?fort.steps:floor((u-fort.foot)*fort.steps/fort.run)+1;
+    return {i,u,v,top,y:n*fort.walk/fort.steps};
+  }
+  const stairAt=(g,x,z)=>g.field?(g.rest?stair(x-g.rest.x,z-g.rest.z):null):stair(x,z);
+  function footHeight(g,x,z){
+    const s=stairAt(g,x,z);
+    return s?s.y+(g.field?g.rest.y:0):g.map.height(x,z);
+  }
   function lane(t){return abs(t-round(t/80)*80);}
   function lot(id,x,z){
     const a=floor(x/20),b=floor(z/20),cx=a*20+10,cz=b*20+10;
@@ -42,6 +102,14 @@
     if((seed%17)===0||(abs(a%16)===7&&abs(b%16)<4))return;
     const type=(seed>>>8)%4;
     return {x:cx,z:cz,w:10,d:10,type,top:6+type*3.2,seed};
+  }
+  // Use the same lot centres in streamed meshes and in the movement checks.
+  function streetFixtures(id,x,z,home){
+    if(max(abs(x),abs(z))<80||edge(x,z)>=-16||
+      E.campaigns[id].style==='river'&&abs(x-40)<20)return 0;
+    const park=!home&&hypot(x,z+half)>56;
+    const lantern=(x-10)%40===0&&(z-10)%40===0;
+    return (park?1:0)|(lantern?2:0);
   }
   // The centre is a civic square. Adjacent blocks share an uninterrupted street grid.
   function slope(id,x,z){
@@ -61,6 +129,8 @@
   }
   // The same dimensions are used for the rendered walls and the collision shell.
   const door=1.14,lintel=2.53;
+  const pillars=[-1,-.46,.46,1];
+  const colonnade=style=>style==='arcade'||style==='terrace';
   function homeParts(w,d,part){
     const piece=w/4-door/2;
     for(const s of [-1,1]){
@@ -80,15 +150,35 @@
     return true;
   }
   function openGround(state,x,z,lo,hi,r){
-    const d=edge(x,z);
-    if(abs(d)<2.55+r&&lo<9.3){
+    const d=edge(x,z),city=E.campaigns[state.id];
+    if(city.style==='river'&&abs(x-40)<23.5+r&&z>-span+80&&z<80){
+      const dz=min(abs(z-36),abs(z-crossing(z)));
+      const pier=abs(abs(x-40)-15)<.53+r;
+      if(abs(dz-4.3)<r+(pier?.39:.11)&&lo<(pier?12:1.2)&&hi>.12)return false;
+      if(pier&&dz<4.5+r&&hi>9.7&&lo<10.3&&['terrace','glass'].includes(city.architecture))return false;
+    }
+    if(d<=-7&&d>=-11.2){
+      const s=stair(x,z);
+      if(s&&lo<s.y-.001)return false;
+    }
+    if(abs(d)<3+r&&lo<16.6&&hi>6.4&&gateAt(x,z,6+r)>=0)return false;
+    if(abs(d)<2.55+r&&lo<fort.cap){
       const i=gateAt(x,z);
       if(i<0||!state.open[i]||abs((i%2?z+half:x))>5.3-r)return false;
     }
     if(d>0||max(abs(x),abs(z))<=80)return true;
     const o=lot(state.id,x,z);
+    const cx=floor(x/20)*20+10,cz=floor(z/20)*20+10;
+    const fixtures=streetFixtures(state.id,cx,cz,o);
+    if(fixtures&1&&abs(x-cx)<3.5+r&&abs(z-cz)<3.5+r){
+      const base=districtHeight(state.id,cx,cz);
+      if(lo<base+.46||lo<base+4.5&&hypot(x-cx,z-cz)<.34+r)return false;
+    }
+    if(fixtures&2&&hypot(x-cx+6,z-cz+6)<.15+r&&lo<districtHeight(state.id,cx-6,cz-6)+4.18)return false;
     if(!o)return true;
     const y=slope(state.id,o.x,o.z);
+    if(colonnade(city.architecture)&&lo<y+3.1&&abs(abs(z-o.z)-o.d*.5-1.57)<r+.2&&
+       pillars.some(k=>abs(x-o.x-k*o.w*.45)<r+.2))return false;
     return clearHome(o,x,z,lo,hi,r,y,y+o.top);
   }
   function roomAt(g,margin=0){
@@ -133,8 +223,10 @@
   function interaction(g){
     const p=g.p;
     if(g.room)return '';
+    if(p.wall?.climb&&g.phase!=='done')return '';
     if(p.wall)return '下城墙';
-    if(p.mode||p.respawn||p.lift>0)return '';
+    if(p.mode||p.respawn||p.lift>0||stairAt(g,p.x,p.z))return '';
+    if(ladderAt(g))return '攀登云梯';
     const q=g.field?g.rest:g.origin;
     if(!g.field||q){
       const x=p.x-(g.field?q.x:0),z=p.z-(g.field?q.z:0);
@@ -146,6 +238,14 @@
   function use(g){
     const text=interaction(g),p=g.p;
     if(!text)return false;
+    if(text==='攀登云梯'){
+      const climb=ladderAt(g);
+      climb.startPitch=climb.pitch=p.pitch;
+      Object.assign(p,{wall:{x:0,y:0,z:0,climb},vx:0,vz:0,vy:0,sprinting:false,
+        pose:0,eye:1.72,yaw:-climb.i*Math.PI/2});
+      climbWall(g,0);
+      return true;
+    }
     {
       const q=g.field?g.rest:{x:0,y:0,z:0};
       let x=p.x-q.x,z=p.z-q.z;
@@ -175,12 +275,18 @@
     g.updateHeight();return true;
   }
   function walkWall(g,dt,input){
-    const p=g.p,v=input.run?8:4.2;
-    const f=input.forward||0,r=input.right||0;
+    if(g.p.wall.climb)return climbWall(g,dt);
+    const p=g.p,f=input.forward||0,r=input.right||0;
+    const v=E.walkLimit?E.walkLimit/max(1,hypot(f,r)):input.run?8:4.2;
     p.vx=(sin(p.yaw)*f+cos(p.yaw)*r)*v;p.vz=(-cos(p.yaw)*f+sin(p.yaw)*r)*v;
     const x=p.x+p.vx*dt,z=p.z+p.vz*dt;
     {
       const q=p.wall,a=half-5.9,dx=x-q.x,dz=z-q.z+half;
+      const landing=stair(dx,dz-half,true);
+      if(landing?.top){
+        if(landing.v>=7.35)p.wall=null;
+        p.x=x;p.z=z;g.updateHeight();return;
+      }
       p.x=q.x+E.clamp(dx,-a,a);p.z=q.z-half+E.clamp(dz,-a,a);
       if(max(abs(dx),abs(dz))<a){
         if(abs(dx)>abs(dz))p.x=q.x+Math.sign(dx)*a;
@@ -191,6 +297,6 @@
   }
   const cityState=id=>({id,open:[false,false,false,false]});
   const isAir=m=>[3,6,7,8].includes(m);
-  Object.assign(E,{half,span,gates,edge,extent,coast,dunes,riverBed,deck,scenic,gateAt,lot,lane,districtHeight,openGround,
+  Object.assign(E,{fort,gatePoint,ladderTime,ladderPath,stair,stairAt,footHeight,streetFixtures,pillars,colonnade,half,span,gates,edge,extent,coast,dunes,riverBed,deck,scenic,gateAt,lot,lane,districtHeight,openGround,
     cityState,isAir,interaction,use,walkWall,districtLife,roomAt,homeParts,clearHome,door,lintel});
 })(typeof module==='object'?require('./campaign.js'):Ember);

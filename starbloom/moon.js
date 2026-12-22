@@ -177,5 +177,5 @@ Object.assign(SB,(()=>{
       }
     }};
   }
-  return {moonCourt,moonRadius:radius};
+  return {palace,moonCourt,moonRadius:radius};
 })());

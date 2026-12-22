@@ -295,6 +295,7 @@ export function buildScroll(config,notes){
   }
 
   function tree(x,z,scale,style=config.id) {
+    solids.push({x,z,w:.44*scale,d:.44*scale,h:3*scale});
     const bearing=rng()*Math.PI*2, willow=style==='luoshen'||style==='qingming'&&rng()<.48;
     const endpoint=(angle,reach,h)=>[x+Math.cos(angle)*reach*scale,h*scale,z+Math.sin(angle)*reach*scale];
     const crown=endpoint(bearing,.39,3.28);
@@ -328,6 +329,7 @@ export function buildScroll(config,notes){
     part(path,box,x,.16,z,w+1,.27,d+1,yaw);
     for(const a of [-1,1]) for(const b of [-1,1]) {
       const [xx,zz]=at(a*w*.43,b*d*.43);
+      solids.push({x:xx,z:zz,w:.23,d:.23,h});
       part(beam,box,xx,h*.5+.30,zz,.23,h,.23,yaw);
     }
     if(!open) {
@@ -337,7 +339,8 @@ export function buildScroll(config,notes){
         part(beam,box,xx,h*.62+.3,zz,w*.21,h*.45,.10,yaw);
         part(cloth,box,xx,h*.62+.3,zz,w*.17,h*.37,.115,yaw);
       }
-      solids.push({x,z,w:w*.81,d:d*.81,h});
+      const c=Math.abs(Math.cos(yaw)),s=Math.abs(Math.sin(yaw));
+      solids.push({x,z,w:c*w*.87+s*d*.9,d:s*w*.87+c*d*.9,h:h+.3});
     }
     part(roofMat,roof,x,h+.24,z,w*1.07,h*1.06,d*1.18,yaw);
     part(beam,box,x,h*1.39+.25,z,w*.90,.13,.19,yaw);
@@ -404,7 +407,8 @@ export function buildScroll(config,notes){
   const piers=bian||config.id==='luoshen'?[]:[-.63,0,.63];
   for(const offset of piers) for(const z of [-2.8,2.8]){
     const x=center+width*offset;
-    part(beam,box,x,.5,config.crossing+z,.62,2,.60);
+    const top=bridgeY(config,x,config.crossing)-.16;
+    part(beam,box,x,(top-1)/2,config.crossing+z,.62,top+1,.60);
   }
 
   if(config.id==='qingming'){
@@ -460,6 +464,7 @@ export function buildScroll(config,notes){
     const portrait=mat('#c4ae90');
     for(let i=0;i<7;i++){
       const x=group.x-2.4-(i%3)*.71,z=group.z-2.1+i*.64,h=1+(i%4)*.045;
+      solids.push({x,z,w:.45,d:.45,h:2});
       part(silk[i%4],gown,x,.15,z,h,h,h,0);
       part(portrait,face,x,1.59*h+.15,z,.114*h,.16*h,.102*h,0);
       part(beam,face,x,1.74*h+.15,z,.12*h,.145*h,.11*h);
@@ -489,11 +494,13 @@ export function buildScroll(config,notes){
     const x=bankX+side*2;
     part(plank,box,bankX-side*1.6,.11,z,6.9,.28,4.5);
     for(const a of [-1,1]) for(const b of [-1,1]) part(beam,box,bankX-side*1.6+a*3.1,.18,z+b*2.07,.17,1.55,.17);
-    return { x,z,side,boatX:bankX-side*5.7 };
+    return { x,z,side,bankX,boatX:bankX-side*8.6 };
   });
   if(!bian) for(const spot of spots) {
-    const pedestalY=spot.y+(spot.id==='bridge'?.33:0);
-    if(spot.id!=='bridge') part(beam,box,spot.x,pedestalY+.69,spot.z,.18,1.36,.18);
+    if(spot.id==='bridge')continue;
+    const pedestalY=spot.y;
+    solids.push({x:spot.x,z:spot.z,w:.18,d:.18,h:2.1});
+    part(beam,box,spot.x,pedestalY+.69,spot.z,.18,1.36,.18);
     part(gold,foliage,spot.x,pedestalY+1.55,spot.z,.40,.55,.40);
   }
 
@@ -522,9 +529,10 @@ export function buildScroll(config,notes){
   local(beam,foliage,0,-.02,0,1.0,.53,3.0);
   local(plank,box,0,.35,0,1.43,.17,4.40);
   for(const side of [-1,1]) local(beam,box,side*.73,.5,0,.11,.20,4.45);
+  let rig=null;
   if(config.id==='qingming'||config.id==='luoshen'){
-    local(beam,box,0,1.62,.14,.09,2.6,.09);
-    local(cloth,box,.45,2.0,.15,1.06,1.34,.035);
+    rig=new T.Group();rig.position.y=.42;boat.add(rig);
+    rig.add(local(beam,box,0,1.30,.14,.09,2.6,.09),local(cloth,box,.45,1.58,.15,1.06,1.34,.035));
   }
   scene.add(boat);
   const life=vendors.length?createMarketLife({
@@ -566,7 +574,7 @@ export function buildScroll(config,notes){
     waterUniforms.density.value=scene.fog.density;
     life?.update(time,playerBoat,reduced,viewer,playerFoot,frustum);
   }
-  return {scene,spots,guide,docks,boat,marker,hills,solids,vendors,light,dispose,animate,census:life?.counts??null,
+  return {scene,spots,guide,docks,boat,rig,marker,hills,solids,vendors,light,dispose,animate,census:life?.counts??null,
     buildingCount:architecture?.buildingCount??null,
     treeCount:architecture?.trees.length,shops:architecture?.lots.filter(b=>['open','inn','pharmacy','shopfront'].includes(b.mode)).length,
     toggleCrowd:life?.toggleCrowd,
@@ -574,6 +582,10 @@ export function buildScroll(config,notes){
       const within=p=> (i===0||p.z<(guide[i-1].z+g.z)/2)&&(i===guide.length-1||p.z>=(g.z+guide[i+1].z)/2);
       return {people:life.locations().filter(within).length,buildings:architecture.lots.filter(within).length,trees:architecture.trees.filter(within).length};
     }),
-    boatBlocked:(x,z)=>life?.occupied(x,z)??false,
+    boatBlocked:(x,z)=>{
+      if(docks.some(d=>Math.abs(z-d.z)<3.3&&Math.abs(x-d.bankX+d.side*1.6)<4.48))return true;
+      if(Math.abs(Math.abs(z-config.crossing)-2.8)<1.35&&piers.some(k=>Math.abs(x-center-width*k)<1.34))return true;
+      return life?.occupied(x,z)??false;
+    },
     pedestrianBlocked:(x,y,z,radius)=>life?.pedestrianBlocked(x,y,z,radius)??false};
 }

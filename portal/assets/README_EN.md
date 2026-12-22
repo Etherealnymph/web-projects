@@ -30,7 +30,7 @@ The portal loads `catalog.js`, `frame.js` and `site.js` in order. Home then load
 1. Find the section in `window.PORTAL_DATA`. Follow an adjacent card for its title, tag, description, search terms and `entries`. Match the page’s `data-section` attribute to the section `id`.
 2. The portal uses `entries[0].href` to merge duplicate projects and store bookmarks. Use exactly the same case, trailing slash and filename wherever a project appears. Local paths start at the repository root. Under `file://`, the portal appends `index.html` to local directory links ending with a slash.
 3. Keep `target="_blank"` and `rel="noopener noreferrer"` on external links. For homepage picks, check the `curated` list in `home.js` and any links written directly in the homepage HTML.
-4. Update the section’s `<noscript>` links and both guides in `portal/docs/sections/<id>/`. Recount cards and unique primary URLs. The current 11 sections have 120 cards representing 105 projects.
+4. Update the section’s `<noscript>` links and both guides in `portal/docs/sections/<id>/`. Recount cards and unique primary URLs. The current 11 sections have 128 cards representing 109 projects.
 
 ## Footer and recent projects
 

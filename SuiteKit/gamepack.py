@@ -10,7 +10,7 @@ def files(folder):
     if folder=='field-drift':
         names=['index.html','lab.html']+[f.relative_to(here).as_posix() for sub in ['flight','js','css'] for f in (here/sub).glob('*') if f.is_file()]
     elif folder=='starbloom':
-        names=['index.html','bloom.css','art/atlas.webp','vendor/three.min.js','vendor/LICENSE.txt']+[f.name for f in here.glob('*.js')]
+        names=['index.html','siege.html','bloom.css','art/atlas.webp','vendor/three.min.js','vendor/LICENSE.txt']+[f.name for f in here.glob('*.js')]
     return ['art/icon.svg','art/icon.png']+names
 author='https://etherealnymph.github.io/web-projects/index.html'
 def stage():

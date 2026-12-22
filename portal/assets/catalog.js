@@ -647,7 +647,7 @@ window.PORTAL_DATA = [
     "desc": "本地部署的实验工具、游戏、训练场与外部资源。",
     "accent": "#ec4899",
     "icon": "◈",
-    "total": 46,
+    "total": 47,
     "sub_categories": [
       {
         "tag": "芯片设计",
@@ -781,8 +781,12 @@ window.PORTAL_DATA = [
       },
       {
         "tag": "学习训练",
-        "count": 4,
+        "count": 5,
         "preview": [
+          {
+            "title": "HumanBench · 人脑算力测试",
+            "icon": "HB"
+          },
           {
             "title": "词汇选择题刷题",
             "icon": "Aa"
@@ -1263,6 +1267,24 @@ window.PORTAL_DATA = [
           }
         ],
         "search": "傅里叶 Fourier 轮廓 动画 SVG",
+        "section": "projects",
+        "sectionTitle": "本地项目"
+      },
+      {
+        "title": "HumanBench · 人脑算力测试",
+        "icon": "HB",
+        "tag": "学习训练",
+        "desc": "挑战 27 道逻辑、数学、语言、空间、记忆和观察题，查看六维雷达图、趣味参数量和逐题解析。",
+        "entries": [
+          {
+            "href": "humanbench/index.html",
+            "target": "",
+            "rel": "",
+            "span": "humanbench/index.html",
+            "label": "开始评测 →"
+          }
+        ],
+        "search": "HumanBench Human Benchmark 人类基准测试 人脑算力测试 能工智人 智力测试 大模型 参数量 脑力 记忆力 六维报告 认知能力",
         "section": "projects",
         "sectionTitle": "本地项目"
       },

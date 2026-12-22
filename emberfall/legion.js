@@ -2,12 +2,33 @@
 // are deducted from their parent companies, so the roster never counts them twice.
 (function(E){
   'use strict';
-  const {min,max,abs,round,ceil,floor,sin,cos,PI}=Math;
-  const point=(gate,across,inward)=>{
-    const p=E.gates[gate];
-    return {x:p.x+[across,-inward,-across,inward][gate],
-      z:p.z+[-inward,-across,inward,across][gate]};
-  };
+  const {min,max,abs,ceil,floor,sin,cos,PI}=Math;
+  const point=E.gatePoint;
+  const blend=(a,b,t)=>a+(b-a)*E.clamp(t,0,1);
+  // Two sentry ranks on the coping, two on the higher inner walk.
+  // Leave the gatehouse, turrets, ladder openings and side buildings clear.
+  const sentries=[11.45,14,18.8,20,28.6,30,31.4,32.8,34.2,35.6,37,38.4,39.8,41.2,
+    51.6,53,54.4,55.8,57.2,58.6,69,70.5,72,73.5,75];
+  // Keep column centres on the uninterrupted avenue. Coastal queues bend
+  // along the shore instead of marching out onto the water.
+  function avenue(i,u,v,coast){
+    if(coast&&i===0&&v<-60){
+      const arc=min(PI/2,(-60-v)/10),r=10+u;
+      return {x:r*cos(arc)-10+min(0,v+60+5*PI),z:60+r*sin(arc),yaw:-arc};
+    }
+    return {...point(i,u,v),yaw:i*PI/2};
+  }
+  function climb(i,j,time){
+    const side=j%2?1:-1,k=floor(j/2),t=time-E.fort.readyAt-k*.89;
+    const u=(E.fort.ladder-.39)*side;
+    if(t<0){
+      const start=side*(.43+k*.44);
+      const v=blend(-25-floor(j/8),-5.7,min(1,time/3.15));
+      return {...point(i,blend(start,u-side*min(k*1.18,max(0,-t*1.5)),(time-E.fort.raiseAt)/(E.fort.readyAt-E.fort.raiseAt)),v),action:'approach'};
+    }
+    const across=u+side*blend(0,(5-k)*1.42,(t-6.1)/2);
+    return {...E.ladderPath(i,across,t),action:t<4?'climb':t<8.1?'cross':'hold'};
+  }
   class Fleet{
     constructor(){
       this.carriers=[-1,1].map((s,i)=>({name:i?'沧溟号':'扶摇号',x:156*s,z:245+i*75,
@@ -60,9 +81,9 @@
   class Legion{
     constructor(g){
       this.city=g.id;this.center={x:0,z:-E.half,name:'中心广场'};
-      this.companies=[];this.fronts=E.gates.map(q=>({...q,progress:0,depth:0}));
+      this.companies=[];this.fronts=E.gates.map(q=>({...q,progress:0,depth:0,assault:0,moving:false}));
       this.brigades=Array.from({length:6},(_,i)=>({name:'第'+(i+1)+'合成旅',gate:[0,1,2,3,0,2][i],order:'待命'}));
-      this.loss=0;this.taken=0;this.elapsed=0;this.clock=0;this.nextEffect=0;
+      this.loss=0;this.taken=0;this.elapsed=0;this.clock=0;
       this.fleet=E.coast(g.id)?new Fleet():null;
       this.initial=[g.friends*1000,(g.units.length-g.friends)*1000];
       for(const side of [1,-1]){
@@ -77,7 +98,7 @@
       // Four existing companies can be detached. They remain part of the roster.
       this.artillery=this.fronts.map((f,i)=>({
         unit:this.companies.find(c=>c.side>0&&c.gate===i&&c.offset===9),
-        active:false,rounds:0,wait:0,base:point(i,8,-43)
+        active:false,rounds:0,wait:0,base:point(i,-8,-47)
       }));
       this.layout();
     }
@@ -86,7 +107,6 @@
       if(!a||g.phase==='done'||g.map.state.open[i]||!a.unit.n||a.active===active)return false;
       a.active=a.unit.detached=active;
       a.wait=.36;
-      if(active)Object.assign(a.unit,{x:a.base.x,z:a.base.z});
       this.layout();
       return true;
     }
@@ -98,8 +118,8 @@
       g.map.state.open[i]=true;
       const a=this.artillery[i];
       a.active=a.unit.detached=false;
-      g.emit('burst',{x:f.x,z:f.z,y:3});
-      g.emit('notice',{text:f.name+'已突破 · 靠近城墙按 E 攀登'});
+      for(const u of [-3,0,3])g.emit('burst',{...point(i,u,-.55),y:3});
+      g.emit('notice',{text:f.name+'已破门 · 入城左转可走石阶上城墙'});
     }
     support(g,dt){
       for(let i=0;i<4;i++){
@@ -129,50 +149,114 @@
       this.layout();return true;
     }
     layout(){
+      for(const [i,f] of this.fronts.entries()){
+        const leader=this.brigades.findIndex(b=>b.gate===i&&b.order!=='待命');
+        f.moving=leader>=0;
+        if(f.moving)f.leader??=leader;
+      }
       for(const c of this.companies){
         const f=this.fronts[c.gate],n=c.offset,sign=n%2?1:-1;
-        let offset=sign*(14+floor(n/2)%5*21),dist;
+        c.onWall=c.side<0&&(n===2||n===3);
+        let v,u=0;
         if(c.side>0){
-          const order=this.brigades[c.brigade].order;
-          const home=-(28+floor(n/4)*25+(c.brigade>3?86:0));
-          if(order==='待命')dist=home;
-          else if(f.progress<100)dist=home+min(1,this.elapsed/10)*(-13-floor(n/4)*21-home);
-          else dist=max(-11,f.depth-floor(n/2)*44-(c.brigade>3?132:0));
-        }else{
-          dist=n<2?18:floor(n/2)*158+26;
-          if(n<2)offset=sign*35;
-          if(f.depth>dist)dist=min(E.half-10,f.depth+28);
-          if(n===2||n===3){dist=0;offset=sign*82;}
+          // Assign the front ranks to the brigade ordered out first. All
+          // equivalent ranks start on the same road, including the reserves.
+          const index=n+(c.brigade===(f.leader??c.gate)?0:10);
+          if(c.index!==index){c.v=undefined;c.index=index;}
+          const moving=this.brigades[c.brigade].order!=='待命';
+          if(moving)c.advance=f.depth+min(16,f.assault*3);
+          v=-25-index*24+(c.advance||0);
+          c.climbers=c.brigade===f.leader&&n===0;
+        }else if(c.onWall){v=0;u=sign*40;}
+        else{
+          // Street defenders fall back along the same clear axis, keeping
+          // their ranks ahead of the incoming column.
+          v=n<2?max(24,min(E.half-54,f.depth+10))+n*24:min(E.half-18,(floor(n/2)-1)*158+26);
+          if(n>=4)u=sign*80*min(12,1+floor(n/6));
         }
-        c.onWall=c.side<0&&(n===2||n===3)&&f.progress<100;
-        if(dist>78&&!c.onWall){
-          const spread=c.side<0?min(16,floor(dist/115)):1;
-          offset=sign*80*min(spread,(n%13)+1);
-        }
-        const target=c.detached?this.artillery[c.gate].base:point(c.gate,offset,dist);
-        if(c.x===undefined){c.x=target.x;c.z=target.z;}
-        c.fromX=c.x;c.fromZ=c.z;c.toX=target.x;c.toZ=target.z;
+        c.from=c.v??v;c.to=v;c.v=c.from;c.u=u;
+        const a=avenue(c.gate,u,c.from,this.fleet);
+        c.x=a.x;c.z=a.z;
       }
     }
-    // Deterministic local slots for the nearby members of each formation.
+    position(c,j){
+      const f=this.fronts[c.gate];
+      if(c.onWall){
+        const row=floor(j/25),side=c.offset===2?-1:1;
+        return {...point(c.gate,side*sentries[j%25],[-1.13,.43,4.28,5.8][row]),
+          y:row<2?E.fort.cap:E.fort.walk,action:'guard'};
+      }
+      if(c.climbers&&j<12&&f.assault>0)
+        return climb(c.gate,j,E.ladderTime(this,c.gate));
+      const u=(j%8-3.5)*.79,v=floor(j/8)*1.19;
+      return avenue(c.gate,c.u+u,c.v-c.side*v,this.fleet);
+    }
+    // Vehicles have a dedicated gap behind the file. Check the whole hull,
+    // including the leading and trailing ends, before placing a model.
+    vehicle(c,map){
+      if(!c.n||c.onWall||c.detached||!c.kind)return;
+      const a=avenue(c.gate,c.u,c.v-c.side*19.35,this.fleet);
+      const {x,z,yaw}=a;
+      const y=map.height(x,z);
+      for(const d of [-1.28,1.28]){
+        const X=x+d*sin(yaw),Z=z+d*cos(yaw);
+        if(!map.clear(X,Z,y,y+4.3,2.03))return;
+      }
+      return {...a,y,yaw:yaw+(c.side<0?PI:0)};
+    }
     members(p,range,fn){
-      const biome=E.campaigns[this.city].style;
       for(const c of this.companies){
-        if(!c.n||abs(c.x-p.x)>range+108||abs(c.z-p.z)>range+108)continue;
-        for(let j=0;j<c.slots.length;j++){
+        if(!c.n)continue;
+        const far=abs(c.x-p.x)>range+80||abs(c.z-p.z)>range+80;
+        if(far&&(!c.climbers||E.distance(p,this.fronts[c.gate])>range+35))continue;
+        for(let j=0;j<(far?12:c.slots.length);j++){
           if(!c.slots[j])continue;
-          const across=c.onWall?(j%50-24.5)*1.55:((j%10)-4.5)*1.62;
-          const along=c.onWall?floor(j/50)*1.45-.8:(floor(j/10)-4.5)*1.7;
-          let x=c.x+[across,-along,-across,along][c.gate],z=c.z+[-along,-across,along,across][c.gate];
-          if(biome==='river'&&x>13&&x<66&&!c.onWall)x+=58;
-          if(biome==='desert'&&z>26&&x<-16&&x>-74)x-=68;
-          if(this.fleet&&z>68){x+=(x<0?-1:1)*82;z=21+z%46;}
-          if(abs(x-p.x)>range||abs(z-p.z)>range)continue;
-          if(!c.onWall&&E.edge(x,z)<-70&&E.lot(this.city,x,z)&&E.lane(x)>4&&E.lane(z)>4){
-            if(c.gate%2)z=round(z/20)*20+sin(j)*2;
-            else x=round(x/20)*20+sin(j)*2;
-          }
-          fn(c,j,x,z);
+          const a=this.position(c,j);
+          if(abs(a.x-p.x)>range||abs(a.z-p.z)>range)continue;
+          fn(c,j,a.x,a.z,a);
+        }
+      }
+    }
+    // Use the same living slots and elevations as the renderer. A volley
+    // visualizes the existing company attrition without doubling damage.
+    exchange(g,i){
+      const f=this.fronts[i],near=E.distance(g.p,f)<220||E.distance(g.p,point(i,0,f.depth))<170;
+      if(!near||g.time<(f.nextVolley||0))return;
+      f.nextVolley=g.time+.25;
+      const allies=[],guards=[];
+      for(const c of this.companies){
+        if(!c.n||c.gate!==i||c.detached||E.distance(c,g.p)>210||!c.onWall&&c.side<0&&c.offset>=4)continue;
+        if(c.side>0&&this.brigades[c.brigade].order==='待命')continue;
+        (c.side>0?allies:guards).push(c);
+      }
+      const at=(c,j)=>{
+        const a=this.position(c,j);
+        a.y=(a.y??g.map.height(a.x,a.z))+1.36;
+        return a;
+      };
+      const fire=(c,j,a,b)=>{
+        const angle=Math.atan2(a.x-b.x,a.z-b.z),pitch=Math.atan2(b.y-a.y,E.distance(a,b));
+        (c.aim??=new Map()).set(j,{angle,pitch,until:g.time+.43});
+        g.emit('beam',{a,b,side:c.side,volley:true});
+      };
+      const turn=floor(g.time*4);
+      // Each side selects its own visible opponent. Returning along the
+      // very same segment would hide one of the two tracers.
+      for(const enemy of guards)for(const defending of [true,false]){
+        if(!allies.length||!enemy.onWall&&f.progress<100)continue;
+        for(let k=0;k<8;k++){
+          const shift=defending?0:1;
+          const friend=allies[k<4?0:(turn+k+shift)%allies.length];
+          const j=(turn*7+11*k+enemy.id+shift*37)%friend.slots.length;
+          const m=(turn+3*k+shift)%(enemy.onWall?(k<4?4:14):80);
+          if(!friend.slots[j]||!enemy.slots[m]||friend.climbers&&j<12)continue;
+          const a=at(enemy,m),b=at(friend,j);
+          if(b.action==='climb'||E.distance(a,b)>80||g.map.ray(a,b)<.999)continue;
+          // Most shots miss. Reserve occasional direct hits for the next
+          // loss update so the entire visible front rank is not erased.
+          if(defending){fire(enemy,m,a,b);if((turn+friend.id)%7===0)friend.hitSlot??=j;}
+          else{fire(friend,j,b,a);if((turn+enemy.id)%11===0)enemy.hitSlot??=m;}
+          break;
         }
       }
     }
@@ -185,16 +269,25 @@
       return lost;
     }
     drain(side,gate,n){
-      for(const c of this.companies)if(c.side===side&&c.gate===gate&&c.n){
-        n-=this.remove(c,n);if(!n)break;
+      // Spread the losses over engaged units so that the entire garrison
+      // does not disappear as soon as the first gate opens.
+      const units=this.companies.filter(c=>c.side===side&&c.gate===gate&&c.n&&
+        (side<0||this.brigades[c.brigade].order!=='待命'));
+      if(!units.length)return;
+      const start=floor(this.elapsed*4)%units.length;
+      for(let k=0;k<units.length&&n;k++){
+        const c=units[(k+start)%units.length];
+        n-=this.remove(c,min(n,ceil(n/(units.length-k))),c.hitSlot??-1);
+        c.hitSlot=undefined;
       }
     }
     tick(g,dt){
       this.clock+=dt;
       const t=min(1,this.clock*4);
       for(const c of this.companies){
-        c.x=c.fromX+(c.toX-c.fromX)*t;
-        c.z=c.fromZ+(c.toZ-c.fromZ)*t;
+        c.v=blend(c.from,c.to,t);
+        const a=avenue(c.gate,c.u,c.v,this.fleet);
+        c.x=a.x;c.z=a.z;
       }
       if(this.clock<.25)return;
       const step=this.clock;this.clock=0;this.elapsed+=step;
@@ -213,30 +306,22 @@
           }
         }
         if(!attack)continue;
+        f.assault+=step;
         const power=E.clamp(attack/1050,.12,1.65)*support;
         if(f.progress<100){
           this.pushGate(g,i,step*(4.1+power*5.3)/(1+guard/9500));
         }else{
-          f.depth=min(E.half,f.depth+step*(29+power*19));
+          f.depth=min(E.half,f.depth+step*(f.depth<95?6.7:29+power*19));
           if(f.depth>=E.half)occupied++;
         }
         if(guard){
           this.drain(-1,i,ceil(step*power*(f.progress<100?16:40)));
           this.drain(1,i,ceil(step*(1.2+guard*.0011)*(mode===9?.55:1)));
+          this.exchange(g,i);
         }
       }
       if(occupied)g.capture=min(100,g.capture+step*occupied*2.2);
       this.layout();
-      if(g.time>=this.nextEffect){
-        this.nextEffect=g.time+1.55;
-        const i=this.fronts.findIndex((f,k)=>!g.map.state.open[k]&&E.distance(f,g.p)<190);
-        if(i>=0){
-          const a=point(i,Math.sin(g.time)>0?16:-16,0);
-          const b=point(i,Math.sin(g.time*2)*25,-34);
-          g.launch({...a,y:10},{...b,y:g.map.height(b.x,b.z)+.6},-1);
-          g.emit('burst',{...a,y:10});
-        }
-      }
     }
   }
   Object.assign(E,{Legion,Fleet});

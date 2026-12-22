@@ -161,7 +161,7 @@
 
   // Bake the closest formation poses once. Medium and distant silhouettes have
   // fewer rings, but preserve the helmet, curved shoulders and team markings.
-  function marcher(side,step,level){
+  function marcher(side,step,level,action){
     const b=new I.Batch(),c=uniform(side);
     if(level===0){
       const actor=figure(side,0);
@@ -192,7 +192,18 @@
     b.box(0,1.626,-.141,.19,.042,.021,c.mark);
     for(const s of [-1,1]){
       const stride=step*s;
-      form(b,c.plate,[[.045,.077,.143,-stride*.152-.035],[.157,.076,.081,-stride*.151],
+      if(action){
+        const aim=action==='aim',high=(action==='left'?-1:1)===s;
+        const lift=!aim&&high?.32:0,reach=aim?1.33:high?1.99:1.53;
+        b.line(s*.11,.9,0,s*.11,.48+lift*.55,-lift,.093,c.suit);
+        b.line(s*.11,.48+lift*.55,-lift,s*.11,.11+lift,-.06,.078,c.plate);
+        b.ell(s*.11,.092+lift,-.09,.094,.092,.15,charcoal,8);
+        b.line(s*.23,1.33,0,s*.25,aim?1.1:1.46,-.21,.096,c.suit);
+        b.line(s*.25,aim?1.1:1.46,-.21,aim?s*.05:s*.25,reach,-.42,.076,c.plate);
+        b.ell(aim?s*.05:s*.25,reach,-.42,.071,.074,.084,charcoal,8);
+        continue;
+      }
+      form(b,c.plate,[[0,.077,.143,-stride*.152-.035],[.157,.076,.081,-stride*.151],
         [.483,.087,.092,-stride*.07],[.89,.107,.116],[.949,.087,.094]],n,s*.11);
       form(b,c.suit,[[.775,.048,.062,stride*.105-.061],[1.082,.067,.091,stride*.067],
         [1.324,.102,.116],[1.415,.068,.068]],n,s*.235);

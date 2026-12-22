@@ -69,3 +69,16 @@ test('risks change the result when staying in one lane',()=>{
   assert.ok(r.done && r.rank>1 && r.hitCount>0);
   assert.ok(r.passed<r.path.gates.length);
 });
+
+test('a rock at the river margin cannot push a boat through the bank',()=>{
+  const path=T.course(1),r=T.start(path),s=90;
+  const edge=path.width(s)-2.3;
+  path.rocks=[{x:edge-.7,s,r:5}];
+  Object.assign(r.player,{x:edge-.2,s});
+  Object.assign(r.rivals[0],{x:edge-.3,s});
+  T.step(r,{},dt);
+  for(const hull of [r.player,r.rivals[0]]){
+    assert.ok(Math.abs(hull.x)<=path.width(hull.s)-2.3);
+    assert.ok(hull.x<edge-7);
+  }
+});

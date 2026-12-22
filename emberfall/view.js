@@ -207,7 +207,7 @@
       if(e.type==='beam'||e.type==='burst'||e.type==='spark'){
         if(e.own)this.kick=.12;
         if(e.type==='burst'&&E.distance(e,this.game.p)<16)this.shake=.18;
-        this.effects.push({...e,start:null,duration:e.type==='burst'?2:e.type==='beam'?.15:.24});
+        this.effects.push({...e,start:null,duration:e.type==='burst'?2:e.volley?.25:e.type==='beam'?.15:.24});
       }
     }
     actorsStep() {
@@ -298,7 +298,7 @@
         const f=(t-e.start)/e.duration;
         if(e.type==='beam'){
           const color=e.side===1?blue:orange,a=e.own?new V(.27,-.18,-.9).applyQuaternion(this.camera.quaternion).add(this.camera.position):e.a;
-          this.line(a,e.b,color,.032,(1-f)*.94);
+          this.line(a,e.b,color,e.volley?.054:.032,(1-f)*.94);
           this.sprite(a.x,a.y,a.z,e.own?.3:1.78,color,1-f,true);
           this.sprite(e.b.x,e.b.y,e.b.z,1.24,color,1-f,true);
         }else{

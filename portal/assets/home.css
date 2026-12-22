@@ -160,7 +160,9 @@ summary::-webkit-details-marker{display:none}
 .promo-inkrun .entry::after{content:"";position:absolute;left:8%;top:43%;width:17%;aspect-ratio:1;transform:translateY(-50%) rotate(-7deg);border-radius:24%;background:#fff url("../../InkRun/art/inkrun.svg") center/77% no-repeat;box-shadow:0 9px 22px #07162e54;z-index:-1}
 .promo-inkrun img{width:68%;left:auto;object-position:center 58%;border-left:1px solid #ffffff40}
 .promo-starbloom img{object-position:50% 43%}
-.promo-field-drift img{object-position:78% center}
+.promo-humanbench .entry{isolation:isolate;background:radial-gradient(ellipse at 70% 48%,#162f75,#081328 74%)}
+.promo-humanbench img{width:75%;left:auto;right:2%;object-fit:contain;object-position:70% center;mix-blend-mode:screen}
+.promo-humanbench .entry::before{background:linear-gradient(0deg,#05102a 0%,#081431c9 24%,transparent 65%)}
 .promo img{transition:scale .5s}
 .promo:hover img{scale:1.035}
 .cover-tag{display:flex;align-items:center;gap:7px;position:absolute;top:17px;left:18px;padding:4px 10px;border-radius:6px;background:#071629a8;backdrop-filter:blur(10px);font-weight:500;font-size:12px;letter-spacing:.025em}

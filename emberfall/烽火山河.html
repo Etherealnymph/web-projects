@@ -330,6 +330,17 @@ dialog.wide.atlas,dialog.wide.campaignMap{position:fixed;inset:0;margin:0;width:
  .playtools{gap:2px}
  #nation{padding:0 5px}#nation svg{margin-right:4px}
 }
+
+#backToEarth{width:auto;padding:0 11px;color:#adffeb;background:#0a2834de;border-color:#92dfcc85;font-size:14px}
+@media(max-width:700px){
+  .playtools:has(#backToEarth){gap:4px}
+  .playtools:has(#backToEarth) #skyInfo{display:none}
+  #backToEarth{padding:0 6px;font-size:12px}
+}
+@media(max-width:480px){
+  #backToEarth{position:absolute;right:0;top:39px;white-space:nowrap;min-height:29px}
+  #play:has(#backToEarth) .loadout{top:95px}
+}
 </style>
 </head>
 <body>
@@ -1076,7 +1087,7 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
     const road=z=>z>=0?0:c.goal*clamp((-z-6)/21,0,1);
     for(const side of [-1,1]) {
       trenches.push({x:side*18,z:23+c.gate,w:11});
-      walls.push({x:side*37.5,z:0,w:64,d:5,y:-3,top:8.6});
+      walls.push({x:side*37.5,z:0,w:64,d:5,y:-3,top:E.fort.cap});
       if(id===1)trenches.push({x:side*35,z:39,w:8});
     }
     function height(x,z) {
@@ -1103,19 +1114,36 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
         const d=max(abs(x-o.x)-o.w/2,abs(z-o.z)-o.d/2);
         if(d<1.6){h+=(o.y-h)*clamp(1-d/1.6,0,1);break;}
       }
-      return h;
+      // Flat foundations for the inner stairs and the ladder feet.
+      const pad=min(max(abs(x+20)-12,abs(z+9)-3),max(abs(x)-14,abs(z-5)-1));
+      return h*clamp(pad/1.5,0,1);
     }
     const block=(x,z,w,d,top,y=-4)=>blocks.push({x,z,w,d,y,top});
     blocks.push(...walls);
     block(0,0,11,5,23,6.4);
     const gate={x:0,z:0,w:11,d:5,y:-4,top:6.4};
     blocks.push(gate);
-    const rng=random(c.seed);
+    block(0,0,17,7.3,22,9);
+    for(const side of [-1,1]){
+      block(side*16,.12,3.8,3,12.57,E.fort.cap);
+      for(const x of [24,47,64])block(side*x,0,6,5,x===24&&id%3===1?19:14.5,E.fort.cap);
+    }
+    const rng=random(c.seed),profile=c.template??id;
+    // Reserve the main hall and a full passage under both eaves before laying out homes.
+    const hall={x:abs(c.goal)<13?-14:c.goal,z:-49,w:12,d:11};
     function house(x,z,w,d,floors,special=false) {
+      // Leave the gate avenue continuous through the landmark tile.
+      if(abs(x)<w/2+5.6||z===-10&&x<0&&x>-40)return;
+      if(!special&&[hall,...houses].some(o=>abs(x-o.x)<(w+o.w)/2+2.5&&abs(z-o.z)<(d+o.d)/2+3.8))return;
       const y=height(x,z);
       houses.push({x,z,w,d,floors,y,special});
       E.homeParts(w,d,(a,b,width,depth,h)=>block(x+a,z+b,width,depth,y+(h||E.lintel),y-1.2));
-      block(x,z,w,d,y+floors*3.65+1.3,y+E.lintel);
+      const top=y+floors*4.15;
+      block(x,z,w,d,top,y+E.lintel);
+      if(!['glass','sand','tibet','arcade'].includes(c.architecture))
+        block(x,z,w*.8,d*.62,top+(['stone','north','palm','redroof'].includes(c.architecture)?3.4:1.45),top);
+      if(E.colonnade(c.architecture))for(const s of [-1,1])for(const k of E.pillars)
+        block(x+k*w*.45,z+s*(d*.5+1.57),.4,.4,y+3.1,y);
     }
     for(let row=0;row<5;row++){
       const z=-10-row*12;
@@ -1126,20 +1154,34 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
         house(x,z,7+rng()*2,7,1+Math.floor(rng()*2));
       }
     }
-    house(c.goal,-49,12,11,3+c.level,true);
+    house(hall.x,hall.z,hall.w,hall.d,3+c.level,true);
     const towers=[];
     if(['glass','north','terrace'].includes(c.architecture)||[25,26,29,37].includes(c.template??id)){
       const rnd=random(c.seed);
       for(let j=-5;j<=5;j++){
         const x=j*13,z=-73+sin(j*13)*1.9;
-        if(c.style==='river'&&x>13)continue;
+        if(!j||c.style==='river'&&x>13||c.architecture==='terrace'&&abs(x)>26)continue;
         const h=12+rnd()*(c.architecture==='glass'?64:c.architecture==='terrace'?48:23);
         towers.push({x,z,h,j});
         block(x,z,9,7,h+2.3);
       }
     }
     const landmark={x:(id%2&&c.style!=='river'?1:-1)*13,z:11};
-    if((c.template??id)!==1&&(c.template??id)!==10)block(landmark.x,landmark.z,6,5,7);
+    if(profile===1||profile===10){
+      for(const s of [-1,1]){
+        block(landmark.x,11+s*1.78,12.1,.24,3.67,-.4);
+        if(profile===10)for(const k of [-2,2])block(landmark.x+k,11+s*1.78,.22,.22,5.36,2);
+      }
+      if(profile===10)block(landmark.x,11,6.3,5,7.1,5.3);
+    }else{
+      const y=height(landmark.x,landmark.z);
+      block(landmark.x,landmark.z,6,5,y+7,y-1);
+      if(profile===19||profile===32)block(landmark.x,11,5.6,5.6,y+41,y);
+      if(profile===18||profile===21||profile===29){
+        const r=profile===18?7:3;
+        block(landmark.x,11.45,2*r+.64,1.05,y+2*r+1.4,y+.65);
+      }
+    }
     for(const s of [-1,1]) {
       if(s===1&&c.style==='river')continue;
       if(s*landmark.x<0)house(s*(19+c.level*2),10,8,6,1);
@@ -1148,14 +1190,16 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
     }
     for(let i=0;i<600;i++){
       const x=(rng()-.5)*185,z=(rng()-.5)*164;
-      if(c.style==='desert'||abs(x-road(z))<9||abs(z)<5||height(x,z)<-1.2||
+      if(c.style==='desert'||abs(x-road(z))<9||abs(x)<6||abs(z)<6.5||z<0&&z>-14&&x<0&&x>-35||height(x,z)<-1.2||
         (c.style==='river'&&abs(x-40)<24)||
         (abs(x-landmark.x)<6&&z>landmark.z&&z<35)||
         trenches.some(t=>abs(x-t.x)<t.w+1&&abs(z-t.z)<3)||
         blocks.some(b=>abs(x-b.x)<b.w*.5+2&&abs(z-b.z)<b.d*.5+2))continue;
       const h=2.5+rng()*7;
+      if(abs(x)>=79||abs(z)>=79||abs(z+66)<13||abs(z-11)<6&&abs(x-landmark.x)<10)continue;
+      const y=height(x,z),w=max(.32,h*.08);
       trees.push({x,z,h});
-      if(abs(x)<60&&abs(z)<65&&h>5)block(x,z,.45,.45,height(x,z)+h*.6);
+      block(x,z,w,w,y+h*.68,y-.25);
     }
     const clear=(x,z,low,high,r)=>!blocks.some(b=>(b!==gate||!state.open[0])&&b.top>low&&b.y<high&&abs(b.x-x)<b.w/2+r&&abs(b.z-z)<b.d/2+r);
     // Segment vs finite boxes, including the upper storey over the open gate.
@@ -1174,7 +1218,8 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
       const steps=Math.ceil(hypot(dx,dz)*.55);
       for(let i=1;i<steps*end;i++) {
         const t=i/steps;
-        if(a.y+t*dy<height(a.x+t*dx,a.z+t*dz)){end=t;break;}
+        const x=a.x+t*dx,z=a.z+t*dz;
+        if(a.y+t*dy<(E.stair(x,z)?.y??height(x,z))){end=t;break;}
       }
       return end;
     }
@@ -1280,10 +1325,19 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
       const reset=!dt||d>26||behind(u.x,u.z)<1;
       u.angle=Math.atan2(-dir.x,-dir.z);u.walk=false;
       if(!reset&&d<.045)return;
+      if(!fly&&dt&&(p.wall||E.stairAt(this,p.x,p.z)))return;
       const place=(x,z,snap)=>{
         const y=this.map.height(x,z);
-        if(!fly&&!this.map.clear(x,z,y,y+1.84,.25))return false;
+        if(!fly&&!this.map.clear(x,z,y,y+1.84,.37))return false;
         const step=hypot(x-u.x,z-u.z);
+        // A sudden reversal can put the requested rear slot across a
+        // house or closed wall even when the destination itself is free.
+        if(!fly&&dt&&step>.4&&step<30){
+          for(let i=.3;i<step;i+=.3){
+            const X=u.x+(x-u.x)*i/step,Z=u.z+(z-u.z)*i/step,Y=this.map.height(X,Z);
+            if(!this.map.clear(X,Z,Y,Y+1.84,.37))return false;
+          }
+        }
         if(!snap&&step>.001){
           u.stride=(u.stride||0)+step;u.walk=true;
           u.angle=Math.atan2(u.x-x,u.z-z);
@@ -1323,7 +1377,7 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
       this.emit('order');return true;
     }
     changeMode(m) {
-      if(this.p.respawn||this.room||this.p.wall||m<0||m>=modes.length)return false;
+      if(this.p.respawn||this.room||this.p.wall||E.stairAt(this,this.p.x,this.p.z)||m<0||m>=modes.length)return false;
       if(m===10&&!this.army?.fleet)return false;
       const p=this.p,base=this.map.height(p.x,p.z);
       const h=E.isAir(m)?max(modes[m].height,p.lift):0;
@@ -1335,15 +1389,15 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
     }
     stance(k) {
       const p=this.p;
-      if(p.mode||p.respawn||p.lift>0||!poses[k])return;
+      if(p.mode||p.respawn||p.wall?.climb||p.lift>0||!poses[k])return;
       p.pose=p.pose===k?0:k;p.sprinting=false;
     }
     updateHeight() {
       const p=this.p;
       this.room=E.roomAt(this);
-      if(p.wall){p.y=(p.wall.y||0)+10.3+p.eye;return;}
+      if(p.wall){p.y=(p.wall.y||0)+(p.wall.climb?.height??E.fort.walk)+p.eye;return;}
       if(p.mode===10){p.y=21-(this.origin?.y||0);return;}
-      p.y=this.map.height(p.x,p.z)+p.lift+(E.isAir(p.mode)?0:p.mode?modes[p.mode].height:p.eye);
+      p.y=(p.mode?this.map.height(p.x,p.z):E.footHeight(this,p.x,p.z))+p.lift+(E.isAir(p.mode)?0:p.mode?modes[p.mode].height:p.eye);
     }
     move(dt,input) {
       E.crew(this,dt);
@@ -1362,12 +1416,12 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
       if(p.wall)E.walkWall(this,dt,input);
       else{
       let f=input.forward||0,r=input.right||0;
-      p.sprinting=Boolean(input.run&&!input.scope&&!p.mode&&(f||r));
+      p.sprinting=Boolean(!E.walkLimit&&input.run&&!input.scope&&!p.mode&&(f||r));
       if(p.sprinting)p.pose=0;
       const pose=poses[p.pose];
       p.eye+=(pose.eye-p.eye)*(1-Math.exp(-dt*13));
       const m=modes[p.mode],pace=p.sprinting?1.72:p.mode&&input.run?1.35:pose.pace;
-      const v=m.speed*pace*(input.scope?.6:1)/max(1,hypot(f,r));
+      const v=(p.mode?m.speed:E.walkLimit??m.speed)*pace*(input.scope?.6:1)/max(1,hypot(f,r));
       const ease=1-Math.exp(-dt*(p.mode===5?2.25:p.mode?4:14));
       p.vx+=((sin(p.yaw)*f+cos(p.yaw)*r)*v-p.vx)*ease;
       p.vz+=((-cos(p.yaw)*f+sin(p.yaw)*r)*v-p.vz)*ease;
@@ -1384,9 +1438,14 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
         if(!p.lift)p.vy=0;
       }
       for(const [key,speed] of [['x','vx'],['z','vz']]){
-        const old=p[key]; p[key]=old+p[speed]*dt;
-        const floor=this.map.height(p.x,p.z)+p.lift;
-        if(!this.map.clear(p.x,p.z,floor-(E.isAir(p.mode)?1:0),floor+(E.isAir(p.mode)?1:m.height),p.mode?1.18:.28)){
+        const old=p[key],prev=!p.mode&&E.stairAt(this,p.x,p.z);
+        p[key]=old+p[speed]*dt;
+        const step=!p.mode&&E.stairAt(this,p.x,p.z);
+        if(prev?.top&&!step&&E.edge(p.x-(this.field?this.rest.x:0),p.z-(this.field?this.rest.z:0))>-7){
+          p.wall=this.field?{...this.rest}:{x:0,y:0,z:0};p.lift=p.vy=0;break;
+        }
+        const floor=(step?E.footHeight(this,p.x,p.z):this.map.height(p.x,p.z))+p.lift;
+        if(abs((step?.y||0)-(prev?.y||0))>.61||!this.map.clear(p.x,p.z,floor-(E.isAir(p.mode)?1:0),floor+(E.isAir(p.mode)?1:m.height),p.mode?1.18:.28)){
           p[key]=old;p[speed]=0;
         }
       }
@@ -1423,9 +1482,9 @@ console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated 
         if((x-d*dx)**2+((y-d*dy)*.64)**2+(z-d*dz)**2<radius*radius){victim=u;length=d;}
       }
       let company=null,slot=-1;
-      if(this.army&&!special)this.army.members(p,125,(c,j,x,z)=>{
+      if(this.army&&!special)this.army.members(p,125,(c,j,x,z,a)=>{
         if(c.side>0)return;
-        const y=c.onWall?10.8:this.map.height(x,z)+1.04;
+        const y=(a.y??this.map.height(x,z))+1.04;
         const d=(x-p.x)*dx+(z-p.z)*dz+(y-p.y)*dy;
         if(d>0&&d<length&&(x-p.x-d*dx)**2+((y-p.y-d*dy)*.6)**2+(z-p.z-d*dz)**2<.5){
           company=c;slot=j;victim=null;length=d;
@@ -1735,7 +1794,7 @@ if(typeof module==='object'){require('./district.js');require('./legion.js');req
 
   // Bake the closest formation poses once. Medium and distant silhouettes have
   // fewer rings, but preserve the helmet, curved shoulders and team markings.
-  function marcher(side,step,level){
+  function marcher(side,step,level,action){
     const b=new I.Batch(),c=uniform(side);
     if(level===0){
       const actor=figure(side,0);
@@ -1766,7 +1825,18 @@ if(typeof module==='object'){require('./district.js');require('./legion.js');req
     b.box(0,1.626,-.141,.19,.042,.021,c.mark);
     for(const s of [-1,1]){
       const stride=step*s;
-      form(b,c.plate,[[.045,.077,.143,-stride*.152-.035],[.157,.076,.081,-stride*.151],
+      if(action){
+        const aim=action==='aim',high=(action==='left'?-1:1)===s;
+        const lift=!aim&&high?.32:0,reach=aim?1.33:high?1.99:1.53;
+        b.line(s*.11,.9,0,s*.11,.48+lift*.55,-lift,.093,c.suit);
+        b.line(s*.11,.48+lift*.55,-lift,s*.11,.11+lift,-.06,.078,c.plate);
+        b.ell(s*.11,.092+lift,-.09,.094,.092,.15,charcoal,8);
+        b.line(s*.23,1.33,0,s*.25,aim?1.1:1.46,-.21,.096,c.suit);
+        b.line(s*.25,aim?1.1:1.46,-.21,aim?s*.05:s*.25,reach,-.42,.076,c.plate);
+        b.ell(aim?s*.05:s*.25,reach,-.42,.071,.074,.084,charcoal,8);
+        continue;
+      }
+      form(b,c.plate,[[0,.077,.143,-stride*.152-.035],[.157,.076,.081,-stride*.151],
         [.483,.087,.092,-stride*.07],[.89,.107,.116],[.949,.087,.094]],n,s*.11);
       form(b,c.suit,[[.775,.048,.062,stride*.105-.061],[1.082,.067,.091,stride*.067],
         [1.324,.102,.116],[1.415,.068,.068]],n,s*.235);
@@ -1819,6 +1889,66 @@ if(typeof module==='object'){require('./district.js');require('./legion.js');req
     return coast(q.id)&&abs(x)<1180&&z>0?max(abs(x)-1080,z-850):edge(x,z);
   };
   const gateAt=(x,z,r=7)=>gates.findIndex(q=>abs(x-q.x)<r&&abs(z-q.z)<r);
+  // Gate-local axes are right and forward when looking in from the countryside.
+  const gatePoint=(i,u,v)=>{
+    const q=gates[i];
+    return {x:q.x+[u,-v,-u,v][i],z:q.z+[-v,-u,v,u][i]};
+  };
+  const fort={cap:9.75,walk:10.3,ladder:12.8,raiseAt:3,readyAt:4.8,foot:9,run:19,steps:56,landing:3.5};
+  function ladderTime(army,i){
+    const f=army.fronts[i];
+    return f.assault+(f.moving?army.clock:0);
+  }
+  function ladderPath(i,u,t){
+    const height=E.clamp(t/4,0,1);
+    const v=-5.7+height*2.68+E.clamp((t-4)/2.1,0,1)*6.07;
+    const y=height*fort.cap+E.clamp((v-1.7)/.55,0,1)*(fort.walk-fort.cap);
+    return {...gatePoint(i,u,v),y};
+  }
+  function ladderAt(g){
+    const p=g.p,i=gateAt(p.x,p.z,16);
+    if(g.field||!g.army||i<0||ladderTime(g.army,i)<fort.readyAt)return;
+    for(const side of [-1,1]){
+      const u=side*(fort.ladder+.39),base=gatePoint(i,u,-5.7);
+      if(hypot(p.x-base.x,p.z-base.z)<1.65)return {i,u,t:0,x:p.x,z:p.z,y:p.y-p.eye};
+    }
+  }
+  function climbWall(g,dt){
+    const p=g.p,c=p.wall.climb;
+    c.t+=dt;
+    // Ease onto the free half of the ladder, then step onto the inner walk.
+    const k=min(1,c.t/.45),t=c.t-.45;
+    const a=ladderPath(c.i,c.u,t);
+    // Keep the first-person camera clear of the rungs. Let manual
+    // look input take over from the initial tilt at any point.
+    const back=E.clamp((4.65-t)/.65,0,1),q=gatePoint(c.i,0,-.48*back);
+    a.x+=q.x-gates[c.i].x;a.z+=q.z-gates[c.i].z;
+    if(c.pitch===p.pitch){
+      const tilt=E.clamp((4.6-t)/1.6,0,1);
+      p.pitch=c.pitch=c.startPitch+(tilt*1.02-.15-c.startPitch)*k;
+    }
+    if(t>6.1)Object.assign(a,gatePoint(c.i,c.u,3.05+min(2.85,(t-6.1)*3)));
+    p.x=c.x+(a.x-c.x)*k;p.z=c.z+(a.z-c.z)*k;
+    c.height=c.y+(a.y-c.y)*k;
+    if(t>=7.05)p.wall={x:0,y:0,z:0};
+    g.updateHeight();
+  }
+  function stair(x,z,approach=false){
+    const i=gateAt(x,z,33);
+    if(i<0)return null;
+    const a=x-gates[i].x,b=z-gates[i].z;
+    const u=-[a,-b,-a,b][i],v=[-b,-a,b,a][i];
+    if(u<fort.foot||u>fort.foot+fort.run+fort.landing||v>11.2||v<(approach?5.89:7))return null;
+    const top=u>=fort.foot+fort.run;
+    if(!top&&v<7.45)return null;
+    const n=top?fort.steps:floor((u-fort.foot)*fort.steps/fort.run)+1;
+    return {i,u,v,top,y:n*fort.walk/fort.steps};
+  }
+  const stairAt=(g,x,z)=>g.field?(g.rest?stair(x-g.rest.x,z-g.rest.z):null):stair(x,z);
+  function footHeight(g,x,z){
+    const s=stairAt(g,x,z);
+    return s?s.y+(g.field?g.rest.y:0):g.map.height(x,z);
+  }
   function lane(t){return abs(t-round(t/80)*80);}
   function lot(id,x,z){
     const a=floor(x/20),b=floor(z/20),cx=a*20+10,cz=b*20+10;
@@ -1828,6 +1958,14 @@ if(typeof module==='object'){require('./district.js');require('./legion.js');req
     if((seed%17)===0||(abs(a%16)===7&&abs(b%16)<4))return;
     const type=(seed>>>8)%4;
     return {x:cx,z:cz,w:10,d:10,type,top:6+type*3.2,seed};
+  }
+  // Use the same lot centres in streamed meshes and in the movement checks.
+  function streetFixtures(id,x,z,home){
+    if(max(abs(x),abs(z))<80||edge(x,z)>=-16||
+      E.campaigns[id].style==='river'&&abs(x-40)<20)return 0;
+    const park=!home&&hypot(x,z+half)>56;
+    const lantern=(x-10)%40===0&&(z-10)%40===0;
+    return (park?1:0)|(lantern?2:0);
   }
   // The centre is a civic square. Adjacent blocks share an uninterrupted street grid.
   function slope(id,x,z){
@@ -1847,6 +1985,8 @@ if(typeof module==='object'){require('./district.js');require('./legion.js');req
   }
   // The same dimensions are used for the rendered walls and the collision shell.
   const door=1.14,lintel=2.53;
+  const pillars=[-1,-.46,.46,1];
+  const colonnade=style=>style==='arcade'||style==='terrace';
   function homeParts(w,d,part){
     const piece=w/4-door/2;
     for(const s of [-1,1]){
@@ -1866,15 +2006,35 @@ if(typeof module==='object'){require('./district.js');require('./legion.js');req
     return true;
   }
   function openGround(state,x,z,lo,hi,r){
-    const d=edge(x,z);
-    if(abs(d)<2.55+r&&lo<9.3){
+    const d=edge(x,z),city=E.campaigns[state.id];
+    if(city.style==='river'&&abs(x-40)<23.5+r&&z>-span+80&&z<80){
+      const dz=min(abs(z-36),abs(z-crossing(z)));
+      const pier=abs(abs(x-40)-15)<.53+r;
+      if(abs(dz-4.3)<r+(pier?.39:.11)&&lo<(pier?12:1.2)&&hi>.12)return false;
+      if(pier&&dz<4.5+r&&hi>9.7&&lo<10.3&&['terrace','glass'].includes(city.architecture))return false;
+    }
+    if(d<=-7&&d>=-11.2){
+      const s=stair(x,z);
+      if(s&&lo<s.y-.001)return false;
+    }
+    if(abs(d)<3+r&&lo<16.6&&hi>6.4&&gateAt(x,z,6+r)>=0)return false;
+    if(abs(d)<2.55+r&&lo<fort.cap){
       const i=gateAt(x,z);
       if(i<0||!state.open[i]||abs((i%2?z+half:x))>5.3-r)return false;
     }
     if(d>0||max(abs(x),abs(z))<=80)return true;
     const o=lot(state.id,x,z);
+    const cx=floor(x/20)*20+10,cz=floor(z/20)*20+10;
+    const fixtures=streetFixtures(state.id,cx,cz,o);
+    if(fixtures&1&&abs(x-cx)<3.5+r&&abs(z-cz)<3.5+r){
+      const base=districtHeight(state.id,cx,cz);
+      if(lo<base+.46||lo<base+4.5&&hypot(x-cx,z-cz)<.34+r)return false;
+    }
+    if(fixtures&2&&hypot(x-cx+6,z-cz+6)<.15+r&&lo<districtHeight(state.id,cx-6,cz-6)+4.18)return false;
     if(!o)return true;
     const y=slope(state.id,o.x,o.z);
+    if(colonnade(city.architecture)&&lo<y+3.1&&abs(abs(z-o.z)-o.d*.5-1.57)<r+.2&&
+       pillars.some(k=>abs(x-o.x-k*o.w*.45)<r+.2))return false;
     return clearHome(o,x,z,lo,hi,r,y,y+o.top);
   }
   function roomAt(g,margin=0){
@@ -1919,8 +2079,10 @@ if(typeof module==='object'){require('./district.js');require('./legion.js');req
   function interaction(g){
     const p=g.p;
     if(g.room)return '';
+    if(p.wall?.climb&&g.phase!=='done')return '';
     if(p.wall)return '下城墙';
-    if(p.mode||p.respawn||p.lift>0)return '';
+    if(p.mode||p.respawn||p.lift>0||stairAt(g,p.x,p.z))return '';
+    if(ladderAt(g))return '攀登云梯';
     const q=g.field?g.rest:g.origin;
     if(!g.field||q){
       const x=p.x-(g.field?q.x:0),z=p.z-(g.field?q.z:0);
@@ -1932,6 +2094,14 @@ if(typeof module==='object'){require('./district.js');require('./legion.js');req
   function use(g){
     const text=interaction(g),p=g.p;
     if(!text)return false;
+    if(text==='攀登云梯'){
+      const climb=ladderAt(g);
+      climb.startPitch=climb.pitch=p.pitch;
+      Object.assign(p,{wall:{x:0,y:0,z:0,climb},vx:0,vz:0,vy:0,sprinting:false,
+        pose:0,eye:1.72,yaw:-climb.i*Math.PI/2});
+      climbWall(g,0);
+      return true;
+    }
     {
       const q=g.field?g.rest:{x:0,y:0,z:0};
       let x=p.x-q.x,z=p.z-q.z;
@@ -1961,12 +2131,18 @@ if(typeof module==='object'){require('./district.js');require('./legion.js');req
     g.updateHeight();return true;
   }
   function walkWall(g,dt,input){
-    const p=g.p,v=input.run?8:4.2;
-    const f=input.forward||0,r=input.right||0;
+    if(g.p.wall.climb)return climbWall(g,dt);
+    const p=g.p,f=input.forward||0,r=input.right||0;
+    const v=E.walkLimit?E.walkLimit/max(1,hypot(f,r)):input.run?8:4.2;
     p.vx=(sin(p.yaw)*f+cos(p.yaw)*r)*v;p.vz=(-cos(p.yaw)*f+sin(p.yaw)*r)*v;
     const x=p.x+p.vx*dt,z=p.z+p.vz*dt;
     {
       const q=p.wall,a=half-5.9,dx=x-q.x,dz=z-q.z+half;
+      const landing=stair(dx,dz-half,true);
+      if(landing?.top){
+        if(landing.v>=7.35)p.wall=null;
+        p.x=x;p.z=z;g.updateHeight();return;
+      }
       p.x=q.x+E.clamp(dx,-a,a);p.z=q.z-half+E.clamp(dz,-a,a);
       if(max(abs(dx),abs(dz))<a){
         if(abs(dx)>abs(dz))p.x=q.x+Math.sign(dx)*a;
@@ -1977,7 +2153,7 @@ if(typeof module==='object'){require('./district.js');require('./legion.js');req
   }
   const cityState=id=>({id,open:[false,false,false,false]});
   const isAir=m=>[3,6,7,8].includes(m);
-  Object.assign(E,{half,span,gates,edge,extent,coast,dunes,riverBed,deck,scenic,gateAt,lot,lane,districtHeight,openGround,
+  Object.assign(E,{fort,gatePoint,ladderTime,ladderPath,stair,stairAt,footHeight,streetFixtures,pillars,colonnade,half,span,gates,edge,extent,coast,dunes,riverBed,deck,scenic,gateAt,lot,lane,districtHeight,openGround,
     cityState,isAir,interaction,use,walkWall,districtLife,roomAt,homeParts,clearHome,door,lintel});
 })(typeof module==='object'?require('./campaign.js'):Ember);
 
@@ -1987,12 +2163,33 @@ if(typeof module==='object'){require('./district.js');require('./legion.js');req
 // are deducted from their parent companies, so the roster never counts them twice.
 (function(E){
   'use strict';
-  const {min,max,abs,round,ceil,floor,sin,cos,PI}=Math;
-  const point=(gate,across,inward)=>{
-    const p=E.gates[gate];
-    return {x:p.x+[across,-inward,-across,inward][gate],
-      z:p.z+[-inward,-across,inward,across][gate]};
-  };
+  const {min,max,abs,ceil,floor,sin,cos,PI}=Math;
+  const point=E.gatePoint;
+  const blend=(a,b,t)=>a+(b-a)*E.clamp(t,0,1);
+  // Two sentry ranks on the coping, two on the higher inner walk.
+  // Leave the gatehouse, turrets, ladder openings and side buildings clear.
+  const sentries=[11.45,14,18.8,20,28.6,30,31.4,32.8,34.2,35.6,37,38.4,39.8,41.2,
+    51.6,53,54.4,55.8,57.2,58.6,69,70.5,72,73.5,75];
+  // Keep column centres on the uninterrupted avenue. Coastal queues bend
+  // along the shore instead of marching out onto the water.
+  function avenue(i,u,v,coast){
+    if(coast&&i===0&&v<-60){
+      const arc=min(PI/2,(-60-v)/10),r=10+u;
+      return {x:r*cos(arc)-10+min(0,v+60+5*PI),z:60+r*sin(arc),yaw:-arc};
+    }
+    return {...point(i,u,v),yaw:i*PI/2};
+  }
+  function climb(i,j,time){
+    const side=j%2?1:-1,k=floor(j/2),t=time-E.fort.readyAt-k*.89;
+    const u=(E.fort.ladder-.39)*side;
+    if(t<0){
+      const start=side*(.43+k*.44);
+      const v=blend(-25-floor(j/8),-5.7,min(1,time/3.15));
+      return {...point(i,blend(start,u-side*min(k*1.18,max(0,-t*1.5)),(time-E.fort.raiseAt)/(E.fort.readyAt-E.fort.raiseAt)),v),action:'approach'};
+    }
+    const across=u+side*blend(0,(5-k)*1.42,(t-6.1)/2);
+    return {...E.ladderPath(i,across,t),action:t<4?'climb':t<8.1?'cross':'hold'};
+  }
   class Fleet{
     constructor(){
       this.carriers=[-1,1].map((s,i)=>({name:i?'沧溟号':'扶摇号',x:156*s,z:245+i*75,
@@ -2045,9 +2242,9 @@ if(typeof module==='object'){require('./district.js');require('./legion.js');req
   class Legion{
     constructor(g){
       this.city=g.id;this.center={x:0,z:-E.half,name:'中心广场'};
-      this.companies=[];this.fronts=E.gates.map(q=>({...q,progress:0,depth:0}));
+      this.companies=[];this.fronts=E.gates.map(q=>({...q,progress:0,depth:0,assault:0,moving:false}));
       this.brigades=Array.from({length:6},(_,i)=>({name:'第'+(i+1)+'合成旅',gate:[0,1,2,3,0,2][i],order:'待命'}));
-      this.loss=0;this.taken=0;this.elapsed=0;this.clock=0;this.nextEffect=0;
+      this.loss=0;this.taken=0;this.elapsed=0;this.clock=0;
       this.fleet=E.coast(g.id)?new Fleet():null;
       this.initial=[g.friends*1000,(g.units.length-g.friends)*1000];
       for(const side of [1,-1]){
@@ -2062,7 +2259,7 @@ if(typeof module==='object'){require('./district.js');require('./legion.js');req
       // Four existing companies can be detached. They remain part of the roster.
       this.artillery=this.fronts.map((f,i)=>({
         unit:this.companies.find(c=>c.side>0&&c.gate===i&&c.offset===9),
-        active:false,rounds:0,wait:0,base:point(i,8,-43)
+        active:false,rounds:0,wait:0,base:point(i,-8,-47)
       }));
       this.layout();
     }
@@ -2071,7 +2268,6 @@ if(typeof module==='object'){require('./district.js');require('./legion.js');req
       if(!a||g.phase==='done'||g.map.state.open[i]||!a.unit.n||a.active===active)return false;
       a.active=a.unit.detached=active;
       a.wait=.36;
-      if(active)Object.assign(a.unit,{x:a.base.x,z:a.base.z});
       this.layout();
       return true;
     }
@@ -2083,8 +2279,8 @@ if(typeof module==='object'){require('./district.js');require('./legion.js');req
       g.map.state.open[i]=true;
       const a=this.artillery[i];
       a.active=a.unit.detached=false;
-      g.emit('burst',{x:f.x,z:f.z,y:3});
-      g.emit('notice',{text:f.name+'已突破 · 靠近城墙按 E 攀登'});
+      for(const u of [-3,0,3])g.emit('burst',{...point(i,u,-.55),y:3});
+      g.emit('notice',{text:f.name+'已破门 · 入城左转可走石阶上城墙'});
     }
     support(g,dt){
       for(let i=0;i<4;i++){
@@ -2114,50 +2310,114 @@ if(typeof module==='object'){require('./district.js');require('./legion.js');req
       this.layout();return true;
     }
     layout(){
+      for(const [i,f] of this.fronts.entries()){
+        const leader=this.brigades.findIndex(b=>b.gate===i&&b.order!=='待命');
+        f.moving=leader>=0;
+        if(f.moving)f.leader??=leader;
+      }
       for(const c of this.companies){
         const f=this.fronts[c.gate],n=c.offset,sign=n%2?1:-1;
-        let offset=sign*(14+floor(n/2)%5*21),dist;
+        c.onWall=c.side<0&&(n===2||n===3);
+        let v,u=0;
         if(c.side>0){
-          const order=this.brigades[c.brigade].order;
-          const home=-(28+floor(n/4)*25+(c.brigade>3?86:0));
-          if(order==='待命')dist=home;
-          else if(f.progress<100)dist=home+min(1,this.elapsed/10)*(-13-floor(n/4)*21-home);
-          else dist=max(-11,f.depth-floor(n/2)*44-(c.brigade>3?132:0));
-        }else{
-          dist=n<2?18:floor(n/2)*158+26;
-          if(n<2)offset=sign*35;
-          if(f.depth>dist)dist=min(E.half-10,f.depth+28);
-          if(n===2||n===3){dist=0;offset=sign*82;}
+          // Assign the front ranks to the brigade ordered out first. All
+          // equivalent ranks start on the same road, including the reserves.
+          const index=n+(c.brigade===(f.leader??c.gate)?0:10);
+          if(c.index!==index){c.v=undefined;c.index=index;}
+          const moving=this.brigades[c.brigade].order!=='待命';
+          if(moving)c.advance=f.depth+min(16,f.assault*3);
+          v=-25-index*24+(c.advance||0);
+          c.climbers=c.brigade===f.leader&&n===0;
+        }else if(c.onWall){v=0;u=sign*40;}
+        else{
+          // Street defenders fall back along the same clear axis, keeping
+          // their ranks ahead of the incoming column.
+          v=n<2?max(24,min(E.half-54,f.depth+10))+n*24:min(E.half-18,(floor(n/2)-1)*158+26);
+          if(n>=4)u=sign*80*min(12,1+floor(n/6));
         }
-        c.onWall=c.side<0&&(n===2||n===3)&&f.progress<100;
-        if(dist>78&&!c.onWall){
-          const spread=c.side<0?min(16,floor(dist/115)):1;
-          offset=sign*80*min(spread,(n%13)+1);
-        }
-        const target=c.detached?this.artillery[c.gate].base:point(c.gate,offset,dist);
-        if(c.x===undefined){c.x=target.x;c.z=target.z;}
-        c.fromX=c.x;c.fromZ=c.z;c.toX=target.x;c.toZ=target.z;
+        c.from=c.v??v;c.to=v;c.v=c.from;c.u=u;
+        const a=avenue(c.gate,u,c.from,this.fleet);
+        c.x=a.x;c.z=a.z;
       }
     }
-    // Deterministic local slots for the nearby members of each formation.
+    position(c,j){
+      const f=this.fronts[c.gate];
+      if(c.onWall){
+        const row=floor(j/25),side=c.offset===2?-1:1;
+        return {...point(c.gate,side*sentries[j%25],[-1.13,.43,4.28,5.8][row]),
+          y:row<2?E.fort.cap:E.fort.walk,action:'guard'};
+      }
+      if(c.climbers&&j<12&&f.assault>0)
+        return climb(c.gate,j,E.ladderTime(this,c.gate));
+      const u=(j%8-3.5)*.79,v=floor(j/8)*1.19;
+      return avenue(c.gate,c.u+u,c.v-c.side*v,this.fleet);
+    }
+    // Vehicles have a dedicated gap behind the file. Check the whole hull,
+    // including the leading and trailing ends, before placing a model.
+    vehicle(c,map){
+      if(!c.n||c.onWall||c.detached||!c.kind)return;
+      const a=avenue(c.gate,c.u,c.v-c.side*19.35,this.fleet);
+      const {x,z,yaw}=a;
+      const y=map.height(x,z);
+      for(const d of [-1.28,1.28]){
+        const X=x+d*sin(yaw),Z=z+d*cos(yaw);
+        if(!map.clear(X,Z,y,y+4.3,2.03))return;
+      }
+      return {...a,y,yaw:yaw+(c.side<0?PI:0)};
+    }
     members(p,range,fn){
-      const biome=E.campaigns[this.city].style;
       for(const c of this.companies){
-        if(!c.n||abs(c.x-p.x)>range+108||abs(c.z-p.z)>range+108)continue;
-        for(let j=0;j<c.slots.length;j++){
+        if(!c.n)continue;
+        const far=abs(c.x-p.x)>range+80||abs(c.z-p.z)>range+80;
+        if(far&&(!c.climbers||E.distance(p,this.fronts[c.gate])>range+35))continue;
+        for(let j=0;j<(far?12:c.slots.length);j++){
           if(!c.slots[j])continue;
-          const across=c.onWall?(j%50-24.5)*1.55:((j%10)-4.5)*1.62;
-          const along=c.onWall?floor(j/50)*1.45-.8:(floor(j/10)-4.5)*1.7;
-          let x=c.x+[across,-along,-across,along][c.gate],z=c.z+[-along,-across,along,across][c.gate];
-          if(biome==='river'&&x>13&&x<66&&!c.onWall)x+=58;
-          if(biome==='desert'&&z>26&&x<-16&&x>-74)x-=68;
-          if(this.fleet&&z>68){x+=(x<0?-1:1)*82;z=21+z%46;}
-          if(abs(x-p.x)>range||abs(z-p.z)>range)continue;
-          if(!c.onWall&&E.edge(x,z)<-70&&E.lot(this.city,x,z)&&E.lane(x)>4&&E.lane(z)>4){
-            if(c.gate%2)z=round(z/20)*20+sin(j)*2;
-            else x=round(x/20)*20+sin(j)*2;
-          }
-          fn(c,j,x,z);
+          const a=this.position(c,j);
+          if(abs(a.x-p.x)>range||abs(a.z-p.z)>range)continue;
+          fn(c,j,a.x,a.z,a);
+        }
+      }
+    }
+    // Use the same living slots and elevations as the renderer. A volley
+    // visualizes the existing company attrition without doubling damage.
+    exchange(g,i){
+      const f=this.fronts[i],near=E.distance(g.p,f)<220||E.distance(g.p,point(i,0,f.depth))<170;
+      if(!near||g.time<(f.nextVolley||0))return;
+      f.nextVolley=g.time+.25;
+      const allies=[],guards=[];
+      for(const c of this.companies){
+        if(!c.n||c.gate!==i||c.detached||E.distance(c,g.p)>210||!c.onWall&&c.side<0&&c.offset>=4)continue;
+        if(c.side>0&&this.brigades[c.brigade].order==='待命')continue;
+        (c.side>0?allies:guards).push(c);
+      }
+      const at=(c,j)=>{
+        const a=this.position(c,j);
+        a.y=(a.y??g.map.height(a.x,a.z))+1.36;
+        return a;
+      };
+      const fire=(c,j,a,b)=>{
+        const angle=Math.atan2(a.x-b.x,a.z-b.z),pitch=Math.atan2(b.y-a.y,E.distance(a,b));
+        (c.aim??=new Map()).set(j,{angle,pitch,until:g.time+.43});
+        g.emit('beam',{a,b,side:c.side,volley:true});
+      };
+      const turn=floor(g.time*4);
+      // Each side selects its own visible opponent. Returning along the
+      // very same segment would hide one of the two tracers.
+      for(const enemy of guards)for(const defending of [true,false]){
+        if(!allies.length||!enemy.onWall&&f.progress<100)continue;
+        for(let k=0;k<8;k++){
+          const shift=defending?0:1;
+          const friend=allies[k<4?0:(turn+k+shift)%allies.length];
+          const j=(turn*7+11*k+enemy.id+shift*37)%friend.slots.length;
+          const m=(turn+3*k+shift)%(enemy.onWall?(k<4?4:14):80);
+          if(!friend.slots[j]||!enemy.slots[m]||friend.climbers&&j<12)continue;
+          const a=at(enemy,m),b=at(friend,j);
+          if(b.action==='climb'||E.distance(a,b)>80||g.map.ray(a,b)<.999)continue;
+          // Most shots miss. Reserve occasional direct hits for the next
+          // loss update so the entire visible front rank is not erased.
+          if(defending){fire(enemy,m,a,b);if((turn+friend.id)%7===0)friend.hitSlot??=j;}
+          else{fire(friend,j,b,a);if((turn+enemy.id)%11===0)enemy.hitSlot??=m;}
+          break;
         }
       }
     }
@@ -2170,16 +2430,25 @@ if(typeof module==='object'){require('./district.js');require('./legion.js');req
       return lost;
     }
     drain(side,gate,n){
-      for(const c of this.companies)if(c.side===side&&c.gate===gate&&c.n){
-        n-=this.remove(c,n);if(!n)break;
+      // Spread the losses over engaged units so that the entire garrison
+      // does not disappear as soon as the first gate opens.
+      const units=this.companies.filter(c=>c.side===side&&c.gate===gate&&c.n&&
+        (side<0||this.brigades[c.brigade].order!=='待命'));
+      if(!units.length)return;
+      const start=floor(this.elapsed*4)%units.length;
+      for(let k=0;k<units.length&&n;k++){
+        const c=units[(k+start)%units.length];
+        n-=this.remove(c,min(n,ceil(n/(units.length-k))),c.hitSlot??-1);
+        c.hitSlot=undefined;
       }
     }
     tick(g,dt){
       this.clock+=dt;
       const t=min(1,this.clock*4);
       for(const c of this.companies){
-        c.x=c.fromX+(c.toX-c.fromX)*t;
-        c.z=c.fromZ+(c.toZ-c.fromZ)*t;
+        c.v=blend(c.from,c.to,t);
+        const a=avenue(c.gate,c.u,c.v,this.fleet);
+        c.x=a.x;c.z=a.z;
       }
       if(this.clock<.25)return;
       const step=this.clock;this.clock=0;this.elapsed+=step;
@@ -2198,30 +2467,22 @@ if(typeof module==='object'){require('./district.js');require('./legion.js');req
           }
         }
         if(!attack)continue;
+        f.assault+=step;
         const power=E.clamp(attack/1050,.12,1.65)*support;
         if(f.progress<100){
           this.pushGate(g,i,step*(4.1+power*5.3)/(1+guard/9500));
         }else{
-          f.depth=min(E.half,f.depth+step*(29+power*19));
+          f.depth=min(E.half,f.depth+step*(f.depth<95?6.7:29+power*19));
           if(f.depth>=E.half)occupied++;
         }
         if(guard){
           this.drain(-1,i,ceil(step*power*(f.progress<100?16:40)));
           this.drain(1,i,ceil(step*(1.2+guard*.0011)*(mode===9?.55:1)));
+          this.exchange(g,i);
         }
       }
       if(occupied)g.capture=min(100,g.capture+step*occupied*2.2);
       this.layout();
-      if(g.time>=this.nextEffect){
-        this.nextEffect=g.time+1.55;
-        const i=this.fronts.findIndex((f,k)=>!g.map.state.open[k]&&E.distance(f,g.p)<190);
-        if(i>=0){
-          const a=point(i,Math.sin(g.time)>0?16:-16,0);
-          const b=point(i,Math.sin(g.time*2)*25,-34);
-          g.launch({...a,y:10},{...b,y:g.map.height(b.x,b.z)+.6},-1);
-          g.emit('burst',{...a,y:10});
-        }
-      }
     }
   }
   Object.assign(E,{Legion,Fleet});
@@ -2707,8 +2968,9 @@ if(typeof module==='object'){require('./district.js');require('./legion.js');req
           h=mix(h,q.y+floor,smooth((165-d)/145));
           if(near<84)h=mix(h,q.y+cityMap(q).height(E.clamp(dx,-80,80),E.clamp(dz,-80,80)),smooth((84-near)/4));
         }
-        if(E.coast(q.id)&&dz>70){
-          const water=smooth((dz-70)/35)*smooth((1720-abs(dx))/580)*smooth((1050-dz)/165);
+        // Keep the detailed 160 m gate mesh and its contact surface identical through the last row.
+        if(E.coast(q.id)&&dz>80){
+          const water=smooth((dz-80)/25)*smooth((1720-abs(dx))/580)*smooth((1050-dz)/165);
           h=mix(h,-5,water);
           const c=E.campaigns[q.id];
           if(c.style==='strait'){
@@ -2759,6 +3021,11 @@ if(typeof module==='object'){require('./district.js');require('./legion.js');req
       const bin=around(x,z);
       for(const q of bin.forts){
         const a=x-q.x,b=z-q.z;
+        if(E.coast(q.id)&&b>=130&&b<=265){
+          const u=abs(a)-64;
+          if(hi>2.45&&lo<28&&hypot(u,b-238)<4+r)return false;
+          if(hi>2.45&&lo<4&&abs(b-222)<1+r&&abs(u)<15+r&&abs(u-7*round(u/7))<1+r)return false;
+        }
         if(E.edge(a,b)>max(80,r+3))continue;
         const m=cityMap(q);
         if(!E.openGround(m.state,a,b,lo-q.y,hi-q.y,r))return false;
@@ -3277,7 +3544,7 @@ if(typeof module==='object'){require('./district.js');require('./legion.js');req
       const edge=z+s*(d/2+.58);
       if(style==='arcade'||style==='terrace'){
         b.box(x,y+3.14,edge,w+.8,.28,2.38,wall);
-        for(const k of [-1,-.46,.46,1])b.cyl(x+k*w*.45,y+1.46,edge+s*.99,.14,.2,3.1,wall,10);
+        for(const k of E.pillars)b.cyl(x+k*w*.45,y+1.46,edge+s*.99,.14,.2,3.1,wall,10);
         b.box(x,y+3.87,edge+s*1.09,w,.14,.12,wood);
         for(let j=-4;j<=4;j++)b.box(x+j*w*.117,y+3.53,edge+s*1.09,.08,.81,.1,wood);
       }else if(style==='sand'){
@@ -3291,7 +3558,7 @@ if(typeof module==='object'){require('./district.js');require('./legion.js');req
         for(let k=0;k<3;k++)b.box(x+s*w/2,y+h+.24+k*.38,z,.32,.48,d-k*1.6,wall);
         b.box(x+s*w/2,y+h+1.3,z,.44,.17,d-2.7,roof);
       }else if(style==='glass'&&h>5){
-        for(let l=4.1;l<h;l+=3.25)b.box(x,y+l,edge-s*.32,w*.95,1.6,.14,0x385565);
+        for(let l=4.1;l<h;l+=3.25)b.box(x,y+l,edge-s*.53,w*.95,1.6,.14,0x385565);
       }
     }
   }
@@ -3460,12 +3727,12 @@ if(typeof module==='object'){require('./district.js');require('./legion.js');req
     }
     if(arch==='tibet'||arch==='terrace'||id===14){
       for(const s of [-1,1])for(let j=0;j<5;j++){
-        const h=25+j*3,x=s*(38+j*8);
+        const h=25+j*3,x=s*(36+j*9.7);
         if(id===14)b.cyl(x,h*.5,-68,4.7,10,h,0x668372,9);
         else{
-          b.box(x,7+j*2,-70,13,18+j*5,8,p.wall);
-          b.box(x,16+j*4.5,-70,14,1.83,9,p.roof);
-          for(let a=8;a<15+j*4.5;a+=3)light.box(x,a,-65.94,10,.96,.23,0xffcc84);
+          b.box(x,7+j*2,-70,9.1,18+j*5,8,p.wall);
+          b.box(x,16+j*4.5,-70,9.55,1.83,9,p.roof);
+          for(let a=8;a<15+j*4.5;a+=3)light.box(x,a,-65.94,8.3,.96,.23,0xffcc84);
         }
       }
     }
@@ -3752,7 +4019,7 @@ if(typeof module==='object'){require('./district.js');require('./legion.js');req
           b.box(x,y+3.55,z,w,.99,d,wall);
           b.box(x,y+4.08,z,w+.46,.24,d+.46,tile);
           if(gabled&&i===floors-1)E.gable(b,x,y+4.17,z,w+1.5,d+1.5,arch==='stone'?3.5:2.63,arch);
-        }else roof(x,y+3.12,z,w+3.7,d+3.7,i===floors-1?2.35:1.72,fancy);
+        }else roof(x,y+3.12,z,w+(residential?2.15:3.7),d+(residential?2.15:3.7),i===floors-1?2.35:1.72,fancy);
         y+=4.15;
       }
     }
@@ -3783,10 +4050,9 @@ if(typeof module==='object'){require('./district.js');require('./legion.js');req
     }else{
     for(const wall of map.walls) {
       const s=Math.sign(wall.x);
-      stone.box(wall.x,2.7,0,wall.w,11.4,5,0x918475);
-      b.box(wall.x,8.17,0,wall.w+.1,.42,5.56,0x574e47);
-      for(let i=0;i<32;i++)stone.box(s*(6.3+i*2),8.9,2.04,1.15,1.29,.84,0x84786b);
-      for(const x of [24,47,64])building(s*x,8.38,0,6,5,x===24&&id%3===1?2:1);
+      stone.box(wall.x,3.3,0,wall.w,12.6,5,0x918475);
+      b.box(wall.x,9.52,0,wall.w+.1,.46,5.56,0x574e47);
+      for(const x of [24,47,64])building(s*x,E.fort.cap,0,6,5,x===24&&id%3===1?2:1);
       for(const x of [6.4,10.5,19,29,42,54]) {
         b.cyl(s*x,7.4,3,.08,.1,7,wood,6);
         b.box(s*x,7.47,3.1,1.5,5.68,.08,red);
@@ -4021,15 +4287,21 @@ if(typeof module==='object'){require('./district.js');require('./legion.js');req
       const vertical=i%2,along=vertical?dz+R:dx;
       const sign=i<2?1:-1,gate=along===0;
       if(abs(along)>R)continue;
+      const orient=i===1||i===2?-1:1;
       const a=along===-R?0:-80,bound=along===R?0:80;
       const box=(u,y,v,w,h,d,color)=>vertical?b.box(v*sign,y,u,d,h,w,color):b.box(u,y,v*sign,w,h,d,color);
       for(const [lo,hi] of gate?[[a,-5.5],[5.5,bound]]:[[a,bound]]){
         if(!(i===0&&gate)){
           box((lo+hi)/2,3.6,0,hi-lo,12,5,0x8a8175);
-          box((lo+hi)/2,9.52,0,hi-lo,.45,5.5,0x504d48);
-          for(let k=lo+1;k<hi;k+=3)box(k,10.16,2.11,1.65,1.42,.95,0xa09480);
+          box((lo+hi)/2,9.52,0,hi-lo,.46,5.5,0x504d48);
+
         }else{
-          box(Math.sign(lo)*74.7,3,0,10.7,11,5,0x8a8175);
+          box(Math.sign(lo)*74.7,3.6,0,10.7,12,5,0x8a8175);
+          box(Math.sign(lo)*74.7,9.52,0,10.7,.46,5.5,0x504d48);
+        }
+        for(let k=lo+1;k<hi;k+=3){
+          if(gate&&abs(abs(k)-E.fort.ladder)<1.65)continue;
+          box(k,E.fort.cap+.43,2.18,1.47,.86,.88,0xa09480);
         }
         for(let k=lo+9;k<hi;k+=20){
           box(k,3.7,2.65,2,10.8,.82,0x74695d);
@@ -4039,7 +4311,27 @@ if(typeof module==='object'){require('./district.js');require('./legion.js');req
       }
       // The continuous promenade runs along the inner side of the towers.
       box((a+bound)/2,10.07,-4.72,bound-a,.46,5.1,0x61594b);
-      box((a+bound)/2,10.63,-7.12,bound-a,.65,.24,0xa58a65);
+      if(!gate)box((a+bound)/2,10.63,-7.12,bound-a,.65,.24,0xa58a65);
+      else{
+        const {walk,foot,run,steps,landing}=E.fort,top=foot+run;
+        const stepBox=(u,y,v,w,h,d,c)=>box(-orient*u,y,-v,w,h,d,c);
+        for(const [l,r] of [[-80,top],[top+landing,80]])
+          stepBox((l+r)/2,10.63,7.12,r-l,.65,.24,0xa58a65);
+        const rise=walk/steps,tread=run/steps;
+        for(let n=0;n<steps;n++){
+          const u=foot+(n+.5)*tread,h=rise*(n+1);
+          stepBox(u,h/2-.1,9.325,tread,h+.2,3.75,n%2?0x91887a:0x9f9582);
+          stepBox(u-tread*.39,h-.03,9.325,.065,.06,3.75,0xd1b88c);
+          if(n%4===0)for(const v of [7.55,11.1])stepBox(u,h+.39,v,.19,.85,.19,0x544131);
+        }
+        for(const v of [7.55,11.1]){
+          const rail=(u,y)=>vertical?[-v*sign,y,-orient*u]:[-orient*u,y,-v*sign];
+          b.line(...rail(foot,.89),...rail(top,walk+.89),.085,0xa8673d,8);
+        }
+        stepBox(top+landing/2,walk/2-.1,9.1,landing,walk+.2,4.2,0x827664);
+        stepBox(top+landing/2,walk+.4,11.1,landing,.8,.2,0xa58a65);
+        stepBox(top+landing-.1,walk+.4,9.1,.2,.8,4.2,0xa58a65);
+      }
       if(!gate){
         box(0,5.6,0,10,14,8,0x796e63);
         box(0,13.2,0,11,.66,9.1,0x354746);
@@ -4060,16 +4352,21 @@ if(typeof module==='object'){require('./district.js');require('./legion.js');req
           }
         }
         const door=doors.mesh(I.surface);door.rotation.y=vertical?PI/2:0;
-        group.add(door);gates.push([door,i]);
+        const debris=new I.Batch();
+        for(const side of [-1,1])for(let j=0;j<8;j++)
+          debris.box(side*(4.76+.3*cos(j)),.15+(j%3)*.14,(j-4)*.69,.68,.41,1.27,
+            j%2?0x762e1b:0x664330,j*.17,side*.23,j*.19);
+        const wreck=debris.mesh(I.surface);wreck.rotation.y=door.rotation.y;
+        group.add(door,wreck);gates.push([door,wreck,i]);
         for(const s of [-1,1]){
-          box(s*16,9.76,.12,3.8,1.75,3,0x553932);
-          box(s*16,10.9,.15,2.11,1.45,2.3,0x453e39);
-          box(s*16,11.13,1.52,1.03,.54,.32,0xff8539);
+          box(s*16,10.6,.12,3.8,1.75,3,0x553932);
+          box(s*16,11.8,.15,2.11,1.45,2.3,0x453e39);
+          box(s*16,12.03,1.52,1.03,.54,.32,0xff8539);
         }
       }
     }
     if(b.p.length)group.add(b.mesh(I.surface));
-    return ()=>{for(const [door,i] of gates)door.visible=!local.state.open[i];};
+    return ()=>{for(const [door,wreck,i] of gates){door.visible=!local.state.open[i];wreck.visible=!door.visible;}};
   }
   function cities(shared){
     const catalog=new Map();
@@ -4104,10 +4401,10 @@ if(typeof module==='object'){require('./district.js');require('./legion.js');req
         const homes=[[],[],[],[]],parks=[],lanterns=[],mat=new T.Matrix4(),color=new T.Color();
         for(let x=-70;x<80;x+=20)for(let z=-70;z<80;z+=20){
           const o=E.lot(q.id,x+dx,z+dz);
-          if(city.style==='river'&&Math.abs(x+dx-40)<20)continue;
+          const fixtures=E.streetFixtures(q.id,x+dx,z+dz,o);
           if(o)homes[o.type].push(o);
-          else if(E.edge(x+dx,z+dz)<-16&&Math.hypot(x+dx,z+dz+E.half)>56)parks.push([x,z]);
-          if((x+70)%40===0&&(z+70)%40===0&&E.edge(x+dx,z+dz)<-16)lanterns.push([x-6,z-6]);
+          if(fixtures&1)parks.push([x,z]);
+          if(fixtures&2)lanterns.push([x-6,z-6]);
         }
         for(const [items,geo] of [[parks,tree],[lanterns,post]]){
           if(!items.length)continue;
@@ -4184,6 +4481,26 @@ if(typeof module==='object'){require('./district.js');require('./legion.js');req
     b.cyl(0,2.94,0,.89,.89,.2,0xc9faff,12);
     return b.geo();
   }
+  function ladder(){
+    const b=new I.Batch(),h=E.fort.cap;
+    for(const s of [-1,1]){
+      b.line(s*.84,0,0,s*.84,h+.85,-2.95,.095,0x8c4925,8);
+      for(const y of [.35,h-.3,h+.62])b.box(s*.84,y,-2.95*y/(h+.85),.21,.2,.21,0x554c3e);
+    }
+    for(let j=1;j<=25;j++){
+      const y=j*h/25;
+      b.line(-.86,y,-2.95*y/(h+.85),.86,y,-2.95*y/(h+.85),.067,0xe6b96f,8);
+    }
+    return b.geo();
+  }
+  function rifle(){
+    const b=new I.Batch();
+    b.box(0,0,-.39,.134,.14,.56,0x303c46);
+    b.box(0,-.115,-.35,.094,.16,.105,0x222733);
+    b.box(0,.092,-.4,.075,.072,.17,0xb4b79b);
+    b.box(0,0,-.77,.066,.064,.26,0x181b20);
+    return b.geo();
+  }
   function formations(scene){
     const root=new T.Group(),o=new T.Object3D();scene.add(root);
     function mesh(geo,n){
@@ -4194,7 +4511,10 @@ if(typeof module==='object'){require('./district.js');require('./legion.js');req
       [1,-1].map(s=>[-1,0,1].map(leg=>mesh(E.marcher(s,leg,lod),capacity))));
     const craft=mesh(plane(),200),decks=mesh(carrier(),2),escorts=[];
     const support=mesh(supportPlatform(),4),batches=[...troops.flat(2),craft,decks,support];
-    const vehicles=[];
+    const ladders=mesh(ladder(),8),arms=mesh(rifle(),220);
+    const poses=[1,-1].map(side=>['aim','left','right'].map(p=>mesh(E.marcher(side,0,1,p),140)));
+    batches.push(ladders,arms,...poses.flat());
+    const vehicles=new Map();
     const put=(m,x,y,z,angle=0,scale=1)=>{
       if(m.count>=m.instanceMatrix.count)return;
       o.position.set(x,y,z);o.rotation.set(0,angle,0);o.scale.setScalar(scale);o.updateMatrix();
@@ -4209,27 +4529,49 @@ if(typeof module==='object'){require('./district.js');require('./legion.js');req
         const {x,z}=a.base;
         if(Math.hypot(p.x-x,p.z-z)<300)put(support,x,g.map.height(x,z),z,i*PI/2);
       });
-      let vehicleCount=0;
-      army.members(p,272,(c,j,x,z)=>{
-        const d=(p.x-x)**2+(p.z-z)**2;
-        if(d<.46||d>270**2||c.detached&&Math.hypot(x-c.x,z-c.z)<2.45)return;
-        if(!c.onWall&&g.bases.some(b=>abs(x-b.x)<22&&abs(z-b.z)<17))return;
-        if(!c.onWall&&abs(x)<80&&abs(z)<80&&g.map.houses.some(h=>abs(x-h.x)<h.w/2&&abs(z-h.z)<h.d/2))return;
-        const dir=c.gate*PI/2+(c.side>0?0:PI);
-        const walk=!c.onWall&&!c.detached&&(Math.abs(c.toX-c.fromX)+Math.abs(c.toZ-c.fromZ)>.03);
-        const stride=walk?sin(t*8+j):0,y=c.onWall?9.75:g.map.height(x,z);
-        const lod=d<13*13?0:d<43*43?1:2;
-        const pose=stride<-.38?0:stride>.38?2:1;
-        const model=troops[lod][c.side>0?0:1][pose];
-        const turn=walk?0:.08*sin(t*.84+j*3.82)+.096*cos(j*2.03);
-        put(model,x,y+(walk?.016*(1-abs(stride)):0),z,dir+turn,.975+.035*sin(j));
-        if(j===0&&!c.onWall&&!c.detached&&vehicleCount<16&&c.kind!==0){
-          let v=vehicles[vehicleCount];
-          if(!v){v=I.model(I.units[[3,2,1,4,3,5][c.kind]],c.side);root.add(v);vehicles.push(v);}
-          v.visible=true;v.position.set(x+3,g.map.height(x+3,z-4),z-4);v.rotation.y=dir;v.scale.setScalar(.8);vehicleCount++;
+      army.fronts.forEach((f,i)=>{
+        const {raiseAt,readyAt}=E.fort,clock=E.ladderTime(army,i);
+        if(clock<raiseAt||E.distance(f,p)>272)return;
+        const k=E.clamp((clock-raiseAt)/(readyAt-raiseAt),0,1);
+        const angle=(1-k*k*(3-2*k))*PI/2;
+        for(const side of [-1,1]){
+          const {x,z}=E.gatePoint(i,side*E.fort.ladder,-5.7);
+          o.position.set(x,.96*sin(angle),z);
+          o.rotation.set(0,i*PI/2,side*angle,'YXZ');o.scale.setScalar(1);o.updateMatrix();
+          ladders.setMatrixAt(ladders.count++,o.matrix);
         }
       });
-      for(let i=vehicleCount;i<vehicles.length;i++)vehicles[i].visible=false;
+      for(const v of vehicles.values())v.visible=false;
+      for(const c of army.companies){
+        if(E.distance(p,c)>280)continue;
+        const a=army.vehicle(c,g.map);
+        if(!a)continue;
+        const key=c.side+':'+c.id;
+        let v=vehicles.get(key);
+        if(!v){
+          v=I.model(I.units[[3,2,1,4,3,5][c.kind]],c.side);root.add(v);
+          vehicles.set(key,v);v.scale.setScalar(.8);
+        }
+        v.visible=true;v.position.set(a.x,a.y,a.z);v.rotation.y=a.yaw;
+      }
+      army.members(p,272,(c,j,x,z,a)=>{
+        const d=(p.x-x)**2+(p.z-z)**2;
+        if(d<.46||d>270**2)return;
+        const y=a.y??g.map.height(x,z),side=c.side>0?0:1;
+        const climb=a.action==='climb',aim=c.aim?.get(j),shoot=aim?.until>g.time;
+        const walk=a.action==='approach'||a.action==='cross'||!a.action&&abs(c.to-c.from)>.03;
+        const stride=walk?sin(t*8+j):0;
+        const dir=shoot?aim.angle:(a.yaw??c.gate*PI/2)+(c.side>0?0:PI);
+        const lod=d<13*13?0:d<43*43?1:2;
+        const pose=stride<-.38?0:stride>.38?2:1;
+        const model=shoot?poses[side][0]:climb?poses[side][sin(t*8+j)>0?1:2]:troops[lod][side][pose];
+        const turn=walk||shoot||climb?0:.08*sin(t*.84+j*3.82)+.096*cos(j*2.03);
+        put(model,x,y,z,dir+turn,shoot||climb?1:.975+.035*sin(j));
+        if(shoot){
+          o.position.set(x,y+1.36,z);o.rotation.set(aim.pitch,dir,0,'YXZ');o.scale.setScalar(1);o.updateMatrix();
+          arms.setMatrixAt(arms.count++,o.matrix);
+        }
+      });
       for(const v of escorts)if(v)v.visible=false;
       if(navy&&abs(p.x)<1400&&p.z>-465){
         const sea=-g.origin.y;
@@ -4658,7 +5000,7 @@ if(typeof module==='object'){require('./district.js');require('./legion.js');req
       if(e.type==='beam'||e.type==='burst'||e.type==='spark'){
         if(e.own)this.kick=.12;
         if(e.type==='burst'&&E.distance(e,this.game.p)<16)this.shake=.18;
-        this.effects.push({...e,start:null,duration:e.type==='burst'?2:e.type==='beam'?.15:.24});
+        this.effects.push({...e,start:null,duration:e.type==='burst'?2:e.volley?.25:e.type==='beam'?.15:.24});
       }
     }
     actorsStep() {
@@ -4749,7 +5091,7 @@ if(typeof module==='object'){require('./district.js');require('./legion.js');req
         const f=(t-e.start)/e.duration;
         if(e.type==='beam'){
           const color=e.side===1?blue:orange,a=e.own?new V(.27,-.18,-.9).applyQuaternion(this.camera.quaternion).add(this.camera.position):e.a;
-          this.line(a,e.b,color,.032,(1-f)*.94);
+          this.line(a,e.b,color,e.volley?.054:.032,(1-f)*.94);
           this.sprite(a.x,a.y,a.z,e.own?.3:1.78,color,1-f,true);
           this.sprite(e.b.x,e.b.y,e.b.z,1.24,color,1-f,true);
         }else{
@@ -5163,7 +5505,7 @@ if(typeof module==='object'){require('./district.js');require('./legion.js');req
       (sight?'<button id="lookout">'+sight[3]+'</button>':'')+'</div><h3>合成旅指挥</h3><div class="commandRow"><select id="groupOrder" aria-label="选择合成旅"><option value="-1">全部 6 个旅</option>'+
       a.brigades.map((b,i)=>'<option value="'+i+'">'+b.name+' · '+E.gates[b.gate].name+'</option>').join('')+'</select>'+
       '<button id="advance">前进</button><button class="primary" id="break">突破</button><button id="wait">待命</button></div>'+
-      '<div id="rosterState"></div><p>前进或突破会下达本城指令。破门后，部队会继续向中心广场推进。战况实时更新。</p>'+
+      '<div id="rosterState"></div><p>前进或突破后，先头步兵架梯登墙。到梯脚按 E 可一起攀登，车队等破门后进城。入城左转可沿石阶登墙。</p>'+
       '<h3>炮兵支援</h3><div class="commandRow"><select id="wallChoice" aria-label="选择城墙">'+
       a.fronts.map((v,i)=>'<option value="'+i+'">'+v.name+'城墙</option>').join('')+'</select>'+
       '<button id="deployArtillery" class="primary">部署炮兵</button><button id="castStar">星陨导弹</button></div><div id="artState" aria-live="polite"></div>'+
@@ -5271,7 +5613,12 @@ if(typeof module==='object'){require('./district.js');require('./legion.js');req
   'use strict';
   const $=id=>document.getElementById(id),modal=$('modal'),panel=$('panel');
   const {campaigns:cities,classes,modes,weather,clamp}=E;
-  const sound=new E.Sound(),storage='emberfall-v1';
+  const args=new URLSearchParams(location.hash.slice(1));
+  const destination=parent!==window&&/^city(\d{1,3})$/.exec(args.get('starbloom'));
+  const visiting=!!destination&&!!cities[+destination[1]];
+  const notify=(event,id)=>{if(visiting)parent.postMessage({source:'emberfall',event,id},
+    location.protocol==='file:'||location.origin==='null'?'*':location.origin);};
+  const sound=new E.Sound(),storage=visiting?'starbloom-emberfall-v1':'emberfall-v1';
   let game=null,field=null,view=null,selected=0,quality=1,sensitivity=1,speed=1;
   let records={},nextFrame=0,acc=0,previous=0,tick=0,notice=0,loading=false;
   let back=null,drag=null,pad=null,zoom=false,magnify=4,stick={x:0,y:0},keys=new Set();
@@ -5396,7 +5743,7 @@ if(typeof module==='object'){require('./district.js');require('./legion.js');req
   function guide(){
     popup('Controls','操作指南',
       '<p>进入城池就能单独行动。点击画面或「开火」，按住可连续发射。按 Q 才会派出部队，队伍会自行推进、增援和占领。再次按 Q 可直接结算本城。点击小地图或按 M 打开全国地图。搜索地名后选「进入城池」即可到达城外，选「城郊漫游」则先进入聚落。在远征营地按 L 看局部路网，靠近驿站或基地按 E 互动。</p>'+
-      [['W A S D / Shift','移动 / 快跑'],['C / Z','蹲伏 / 卧倒，再按恢复站立'],['鼠标 / 方向键','转动视角'],['右键 / X / 滚轮','按住开镜 / 切换镜头 / 调倍率'],['左键 / F','脉冲或星瞳狙击 / 星火弹'],['G / M','全城指挥与炮兵部署 / 全国地图'],['E','破门后登墙或下墙，房屋可直接走入'],['H / E','查看基地 / 在基地内整备'],['R','星陨导弹 · 城内支援技能'],['V / 1–0','选择载具 / 快速切换'],['空格 / C','跳跃或上升 / 飞机下降'],['B / T','招募 / 切换速度'],['Esc / P','释放鼠标或暂停']].map(([key,name])=>'<div class="row"><b>'+key+'</b>'+name+'</div>').join('')+
+      [['W A S D / Shift','移动 / 快跑'],['C / Z','蹲伏 / 卧倒，再按恢复站立'],['鼠标 / 方向键','转动视角'],['右键 / X / 滚轮','按住开镜 / 切换镜头 / 调倍率'],['左键 / F','脉冲或星瞳狙击 / 星火弹'],['G / M','全城指挥与炮兵部署 / 全国地图'],['E','梯脚攀登云梯，破门后也可走城内石阶'],['H / E','查看基地 / 在基地内整备'],['R','星陨导弹 · 城内支援技能'],['V / 1–0','选择载具 / 快速切换'],['空格 / C','跳跃或上升 / 飞机下降'],['B / T','招募 / 切换速度'],['Esc / P','释放鼠标或暂停']].map(([key,name])=>'<div class="row"><b>'+key+'</b>'+name+'</div>').join('')+
       '<p>点击场景锁定鼠标，Esc 释放。触屏拖动转向，摇杆推满快跑。小地图上绿色为行人，蓝色为友军，红色为对手，金色为目的地。</p>',game?pause:close);
   }
   $('guide').onclick=guide;
@@ -5468,6 +5815,7 @@ if(typeof module==='object'){require('./district.js');require('./legion.js');req
   }
   function show(text,seconds=2.45){label('feedback',text);notice=performance.now()+seconds*1000;}
   function home(){
+    if(visiting){release();notify('exit');return;}
     release();close();cancelAnimationFrame(nextFrame);game=null;view?.clear();choose(selected);
     if(field)field.pending=null;
     $('play').hidden=true;$('home').hidden=false;
@@ -5489,10 +5837,10 @@ if(typeof module==='object'){require('./district.js');require('./legion.js');req
         if(issued)game.order();
         const touch=matchMedia('(pointer:coarse)').matches;
         show(game.field?(touch?'点击小地图选择目的地':'M 全国地图 · 绿色为行人 · 红色为巡逻队'):
-          issued?'指令已接收 · 部队出发':touch?'点按开火 · 拖动转向 · 点击小地图展开':'G 全城指挥 · M 全国地图 · Q 全旅突破',4);
-        previous=performance.now();acc=0;tick=0;loading=false;frame(previous);
+          issued?'指令已接收 · 部队出发':visiting?'下令进攻后可在梯脚攀登 · 破门后左转走石阶':touch?'点按开火 · 拖动转向 · 点击小地图展开':'G 全城指挥 · M 全国地图 · Q 全旅突破',4);
+        previous=performance.now();acc=0;tick=0;loading=false;frame(previous);notify('ready',game.id);
       }catch(e){
-        console.error(e);home();
+        console.error(e);if(visiting){notify('error');return;}home();
         popup('Graphics','场景未能载入','<p>请使用启用硬件加速的 Chrome 或 Edge 打开此页面。</p><p id="errorText"></p>');
         label('errorText',String(e.message));
       }finally{loading=false;$('loading').hidden=true;}
@@ -5504,6 +5852,7 @@ if(typeof module==='object'){require('./district.js');require('./legion.js');req
       '<button id="mapBtn">全国地图</button>'+(game.field?'':'<button id="toField">返回郊野</button>')+
       '<button id="opts">游戏设置</button><button id="help">操作指南</button><button id="leave">回到主菜单</button>'+
       (game.field?'':'<p>离开将结束当前城池的战斗。已完成的战报保留在本机。</p>'));
+    if(visiting)label('leave','返回星旅');
     $('resume').onclick=close;
     $('mapBtn').onclick=atlas;if(!game.field)$('toField').onclick=roam;
     $('opts').onclick=settings;$('help').onclick=guide;$('leave').onclick=home;
@@ -5563,7 +5912,7 @@ if(typeof module==='object'){require('./district.js');require('./legion.js');req
     const army=g.army;
     const s=g.stats,seconds=Math.round(g.time*10)/10;
     release();
-    if(g.won){records[g.id]={time:seconds,...s};save();}
+    if(g.won){records[g.id]={time:seconds,...s};save();notify('won',g.id);}
     popup('Mission report',g.city.name+(g.won?' · 已解放':' · 未完成'),
       '<p>本城任务已结束。部队原地待命。攻破 '+g.map.state.open.filter(Boolean).length+' / 4 门。</p>'+
       '<div class="row">剩余兵力<b>我方 '+army.total(g,1)+' · 守军 '+army.total(g,-1)+'</b></div>'+
@@ -5576,7 +5925,9 @@ if(typeof module==='object'){require('./district.js');require('./legion.js');req
       field.continueFrom(game);
       roam();
     };
-    $('pick').onclick=()=>{home();cityList();};$('quit').onclick=home;
+    if(visiting){label('quit','返回星旅');$('pick').hidden=true;}
+    else $('pick').onclick=()=>{home();cityList();};
+    $('quit').onclick=home;
   }
   function squad(){
     popup('Reinforcements','招募部队','<p>随行小队跟在你身后，合成旅听从独立指令。</p><p>补给 '+Math.floor(game.budget)+'　·　队伍 '+game.friends+' / 18</p>'+
@@ -5658,14 +6009,15 @@ if(typeof module==='object'){require('./district.js');require('./legion.js');req
       $('campaignMap').title=regional?'进入对应城池 [G]':'全城指挥 [G]';
       $('campaignMap').innerHTML=(regional?'进入城池':'指挥')+' <kbd>G</kbd>';
     }
-    label('phase',g.room?'室内 · '+g.room.label:p.wall?'城墙步道':f?'郊野远征':active?'解放行动':g.solo?'单独行动 · 部队待命':'等待指令');
+    label('phase',g.room?'室内 · '+g.room.label:p.wall?.climb?'攀登云梯':p.wall?'城墙步道':f?'郊野远征':active?'解放行动':g.solo?'单独行动 · 部队待命':'等待指令');
     label('location',f?local&&local!==destination?local+' → '+destination:destination:g.city.name+' · '+Math.floor(g.capture)+'%');
     const artillery=g.army?.artillery.filter(b=>b.active).length;
     label('mission',field.pending?field.pending.city.name+' · 行动中 '+Math.floor(field.pending.capture)+'%':f?exploring?(g.goal.region||'已抵达')+' · 选择下一站':Math.round(E.distance(g.goal,p))+' m · 全国地图':
       (artillery?'炮兵支援 '+artillery+' 处':active||g.map.state.open.includes(true)?'已破 '+g.map.state.open.filter(Boolean).length+'/4 门':'全城 26.21 km²')+' · 守军 '+g.army.total(g,-1).toLocaleString('zh-CN'));
     label('skyInfo',time(g.hour)+'　'+weather[g.weather]);
     label('team',(f?g.friends:g.army.total(g,1).toLocaleString('zh-CN'))+' 名友军 · '+Math.floor(g.budget)+' 补给');
-    label('status','护甲 '+Math.ceil(p.hp)+'　'+Math.round(Math.hypot(p.vx,p.vz)*3.6)+' km/h');
+    const speedNow=Math.hypot(p.vx,p.vz);
+    label('status','护甲 '+Math.ceil(p.hp)+'　'+(visiting&&!p.mode?speedNow.toFixed(2)+' m/s':Math.round(speedNow*3.6)+' km/h'));
     label('ride',p.mode?modes[p.mode].name:'单兵 · '+(p.sprinting?'快跑':E.poses[p.pose].name));
     label('pulse',zoom?'星瞳狙击 · '+magnify+'×':'脉冲机枪');
     $('prone').hidden=$('crouch').hidden=!!p.mode;
@@ -5813,7 +6165,7 @@ if(typeof module==='object'){require('./district.js');require('./legion.js');req
     if(e.repeat)return;
     press(e.code);
     const fn={KeyQ:order,KeyG:armyMap,KeyH:depots,KeyR:()=>E.starCast(game),KeyB:squad,KeyV:vehicle,KeyT:changeSpeed,KeyP:pause,Escape:pause,KeyM:atlas,KeyN:atlas,KeyL:worldMap,
-      KeyC:()=>game.stance(1),KeyZ:()=>game.stance(2),KeyX:()=>{zoom=!zoom;},KeyE:()=>{if(game.room)return;if(game.field||E.interaction(game)||E.atBase(game))interact();else show('房屋直接走进门洞 · 破门后靠近城墙按 E');}}[e.code];
+      KeyC:()=>game.stance(1),KeyZ:()=>game.stance(2),KeyX:()=>{zoom=!zoom;},KeyE:()=>{if(game.room)return;if(game.field||E.interaction(game)||E.atBase(game))interact();else show('云梯架好后在梯脚按 E · 破门后也可走城内石阶');}}[e.code];
     if(fn)fn();
     if(/^Digit[0-9]$/.test(e.code))ride((Number(e.code.at(-1))+9)%10);
   });
@@ -5824,6 +6176,21 @@ if(typeof module==='object'){require('./district.js');require('./legion.js');req
     else if(sound.ctx)sound.start();
   });
   window.addEventListener('resize',()=>view?.resize());
+  if(visiting){
+    // Starbloom opens the actual regional campaign, including atlas-only cities.
+    E.walkLimit=1.45;
+    // Keep the same protection per metre travelled at Starbloom walking speed.
+    modes[0].armor*=E.walkLimit/modes[0].speed;
+    sound.muted=args.get('sound')!=='1';
+    const leave=document.createElement('button');
+    leave.id='backToEarth';leave.textContent='返回星旅';leave.onclick=home;
+    $('skyInfo').after(leave);
+    $('home').hidden=true;
+    choose(+destination[1]);
+    const g=outdoors().battle(selected);
+    Object.assign(g.p,{x:4.1,z:20,pitch:.18});
+    g.updateHeight();g.followSquad(0);load(g);
+  }
 })(Ember);
 
 </script>

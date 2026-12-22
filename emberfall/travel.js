@@ -253,8 +253,9 @@
           h=mix(h,q.y+floor,smooth((165-d)/145));
           if(near<84)h=mix(h,q.y+cityMap(q).height(E.clamp(dx,-80,80),E.clamp(dz,-80,80)),smooth((84-near)/4));
         }
-        if(E.coast(q.id)&&dz>70){
-          const water=smooth((dz-70)/35)*smooth((1720-abs(dx))/580)*smooth((1050-dz)/165);
+        // Keep the detailed 160 m gate mesh and its contact surface identical through the last row.
+        if(E.coast(q.id)&&dz>80){
+          const water=smooth((dz-80)/25)*smooth((1720-abs(dx))/580)*smooth((1050-dz)/165);
           h=mix(h,-5,water);
           const c=E.campaigns[q.id];
           if(c.style==='strait'){
@@ -305,6 +306,11 @@
       const bin=around(x,z);
       for(const q of bin.forts){
         const a=x-q.x,b=z-q.z;
+        if(E.coast(q.id)&&b>=130&&b<=265){
+          const u=abs(a)-64;
+          if(hi>2.45&&lo<28&&hypot(u,b-238)<4+r)return false;
+          if(hi>2.45&&lo<4&&abs(b-222)<1+r&&abs(u)<15+r&&abs(u-7*round(u/7))<1+r)return false;
+        }
         if(E.edge(a,b)>max(80,r+3))continue;
         const m=cityMap(q);
         if(!E.openGround(m.state,a,b,lo-q.y,hi-q.y,r))return false;

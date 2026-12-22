@@ -323,3 +323,14 @@ dialog.wide.atlas,dialog.wide.campaignMap{position:fixed;inset:0;margin:0;width:
  .playtools{gap:2px}
  #nation{padding:0 5px}#nation svg{margin-right:4px}
 }
+
+#backToEarth{width:auto;padding:0 11px;color:#adffeb;background:#0a2834de;border-color:#92dfcc85;font-size:14px}
+@media(max-width:700px){
+  .playtools:has(#backToEarth){gap:4px}
+  .playtools:has(#backToEarth) #skyInfo{display:none}
+  #backToEarth{padding:0 6px;font-size:12px}
+}
+@media(max-width:480px){
+  #backToEarth{position:absolute;right:0;top:39px;white-space:nowrap;min-height:29px}
+  #play:has(#backToEarth) .loadout{top:95px}
+}

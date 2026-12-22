@@ -36,6 +36,26 @@
     b.cyl(0,2.94,0,.89,.89,.2,0xc9faff,12);
     return b.geo();
   }
+  function ladder(){
+    const b=new I.Batch(),h=E.fort.cap;
+    for(const s of [-1,1]){
+      b.line(s*.84,0,0,s*.84,h+.85,-2.95,.095,0x8c4925,8);
+      for(const y of [.35,h-.3,h+.62])b.box(s*.84,y,-2.95*y/(h+.85),.21,.2,.21,0x554c3e);
+    }
+    for(let j=1;j<=25;j++){
+      const y=j*h/25;
+      b.line(-.86,y,-2.95*y/(h+.85),.86,y,-2.95*y/(h+.85),.067,0xe6b96f,8);
+    }
+    return b.geo();
+  }
+  function rifle(){
+    const b=new I.Batch();
+    b.box(0,0,-.39,.134,.14,.56,0x303c46);
+    b.box(0,-.115,-.35,.094,.16,.105,0x222733);
+    b.box(0,.092,-.4,.075,.072,.17,0xb4b79b);
+    b.box(0,0,-.77,.066,.064,.26,0x181b20);
+    return b.geo();
+  }
   function formations(scene){
     const root=new T.Group(),o=new T.Object3D();scene.add(root);
     function mesh(geo,n){
@@ -46,7 +66,10 @@
       [1,-1].map(s=>[-1,0,1].map(leg=>mesh(E.marcher(s,leg,lod),capacity))));
     const craft=mesh(plane(),200),decks=mesh(carrier(),2),escorts=[];
     const support=mesh(supportPlatform(),4),batches=[...troops.flat(2),craft,decks,support];
-    const vehicles=[];
+    const ladders=mesh(ladder(),8),arms=mesh(rifle(),220);
+    const poses=[1,-1].map(side=>['aim','left','right'].map(p=>mesh(E.marcher(side,0,1,p),140)));
+    batches.push(ladders,arms,...poses.flat());
+    const vehicles=new Map();
     const put=(m,x,y,z,angle=0,scale=1)=>{
       if(m.count>=m.instanceMatrix.count)return;
       o.position.set(x,y,z);o.rotation.set(0,angle,0);o.scale.setScalar(scale);o.updateMatrix();
@@ -61,27 +84,49 @@
         const {x,z}=a.base;
         if(Math.hypot(p.x-x,p.z-z)<300)put(support,x,g.map.height(x,z),z,i*PI/2);
       });
-      let vehicleCount=0;
-      army.members(p,272,(c,j,x,z)=>{
-        const d=(p.x-x)**2+(p.z-z)**2;
-        if(d<.46||d>270**2||c.detached&&Math.hypot(x-c.x,z-c.z)<2.45)return;
-        if(!c.onWall&&g.bases.some(b=>abs(x-b.x)<22&&abs(z-b.z)<17))return;
-        if(!c.onWall&&abs(x)<80&&abs(z)<80&&g.map.houses.some(h=>abs(x-h.x)<h.w/2&&abs(z-h.z)<h.d/2))return;
-        const dir=c.gate*PI/2+(c.side>0?0:PI);
-        const walk=!c.onWall&&!c.detached&&(Math.abs(c.toX-c.fromX)+Math.abs(c.toZ-c.fromZ)>.03);
-        const stride=walk?sin(t*8+j):0,y=c.onWall?9.75:g.map.height(x,z);
-        const lod=d<13*13?0:d<43*43?1:2;
-        const pose=stride<-.38?0:stride>.38?2:1;
-        const model=troops[lod][c.side>0?0:1][pose];
-        const turn=walk?0:.08*sin(t*.84+j*3.82)+.096*cos(j*2.03);
-        put(model,x,y+(walk?.016*(1-abs(stride)):0),z,dir+turn,.975+.035*sin(j));
-        if(j===0&&!c.onWall&&!c.detached&&vehicleCount<16&&c.kind!==0){
-          let v=vehicles[vehicleCount];
-          if(!v){v=I.model(I.units[[3,2,1,4,3,5][c.kind]],c.side);root.add(v);vehicles.push(v);}
-          v.visible=true;v.position.set(x+3,g.map.height(x+3,z-4),z-4);v.rotation.y=dir;v.scale.setScalar(.8);vehicleCount++;
+      army.fronts.forEach((f,i)=>{
+        const {raiseAt,readyAt}=E.fort,clock=E.ladderTime(army,i);
+        if(clock<raiseAt||E.distance(f,p)>272)return;
+        const k=E.clamp((clock-raiseAt)/(readyAt-raiseAt),0,1);
+        const angle=(1-k*k*(3-2*k))*PI/2;
+        for(const side of [-1,1]){
+          const {x,z}=E.gatePoint(i,side*E.fort.ladder,-5.7);
+          o.position.set(x,.96*sin(angle),z);
+          o.rotation.set(0,i*PI/2,side*angle,'YXZ');o.scale.setScalar(1);o.updateMatrix();
+          ladders.setMatrixAt(ladders.count++,o.matrix);
         }
       });
-      for(let i=vehicleCount;i<vehicles.length;i++)vehicles[i].visible=false;
+      for(const v of vehicles.values())v.visible=false;
+      for(const c of army.companies){
+        if(E.distance(p,c)>280)continue;
+        const a=army.vehicle(c,g.map);
+        if(!a)continue;
+        const key=c.side+':'+c.id;
+        let v=vehicles.get(key);
+        if(!v){
+          v=I.model(I.units[[3,2,1,4,3,5][c.kind]],c.side);root.add(v);
+          vehicles.set(key,v);v.scale.setScalar(.8);
+        }
+        v.visible=true;v.position.set(a.x,a.y,a.z);v.rotation.y=a.yaw;
+      }
+      army.members(p,272,(c,j,x,z,a)=>{
+        const d=(p.x-x)**2+(p.z-z)**2;
+        if(d<.46||d>270**2)return;
+        const y=a.y??g.map.height(x,z),side=c.side>0?0:1;
+        const climb=a.action==='climb',aim=c.aim?.get(j),shoot=aim?.until>g.time;
+        const walk=a.action==='approach'||a.action==='cross'||!a.action&&abs(c.to-c.from)>.03;
+        const stride=walk?sin(t*8+j):0;
+        const dir=shoot?aim.angle:(a.yaw??c.gate*PI/2)+(c.side>0?0:PI);
+        const lod=d<13*13?0:d<43*43?1:2;
+        const pose=stride<-.38?0:stride>.38?2:1;
+        const model=shoot?poses[side][0]:climb?poses[side][sin(t*8+j)>0?1:2]:troops[lod][side][pose];
+        const turn=walk||shoot||climb?0:.08*sin(t*.84+j*3.82)+.096*cos(j*2.03);
+        put(model,x,y,z,dir+turn,shoot||climb?1:.975+.035*sin(j));
+        if(shoot){
+          o.position.set(x,y+1.36,z);o.rotation.set(aim.pitch,dir,0,'YXZ');o.scale.setScalar(1);o.updateMatrix();
+          arms.setMatrixAt(arms.count++,o.matrix);
+        }
+      });
       for(const v of escorts)if(v)v.visible=false;
       if(navy&&abs(p.x)<1400&&p.z>-465){
         const sea=-g.origin.y;

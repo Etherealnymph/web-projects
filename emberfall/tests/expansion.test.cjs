@@ -90,3 +90,33 @@ test('Lookouts and town geometry align with bridge decks, dunes and piers',()=>{
     assert.ok(w.map.relief(g.origin.x+309,g.origin.z+88)<0);
   }
 });
+
+test('Riverside railings, quay beacons, tree trunks and colonnades stop walkers',()=>{
+  const w=new E.Wilds();
+  const free=(g,x,z)=>{const y=g.map.height(x,z);return g.map.clear(x,z,y,y+1.72,.28);};
+  const g=w.battle(25);
+  for(const z of [36,-32,-192,-352]){
+    assert.ok(free(g,40,z));
+    for(const s of [-1,1])assert.ok(!free(g,40,z+4.3*s));
+  }
+  const port=w.battle(35);
+  assert.ok(!free(port,64,238));
+  assert.ok(!free(port,-57,222));
+  const house=port.map.houses[0];
+  assert.ok(!free(port,house.x+.45*house.w,house.z+house.d/2+1.57));
+  for(const t of port.map.trees)assert.ok(!free(port,t.x,t.z));
+  assert.ok(!free(port,164,-316),'street lantern');
+  const canal=w.battle(1);
+  assert.ok(free(canal,13,11)&&!free(canal,13,12.78));
+});
+
+test('Residential eaves and front arcades stay inside separate plots in all cities',()=>{
+  for(let id=0;id<E.campaigns.length;id++){
+    const homes=E.terrain(id).houses;
+    for(let i=0;i<homes.length;i++)for(let j=0;j<i;j++){
+      const a=homes[i],b=homes[j];
+      const gapX=Math.abs(a.x-b.x)-(a.w+b.w)*.5,gapZ=Math.abs(a.z-b.z)-(a.d+b.d)*.5;
+      assert.ok(gapX>=2.5||gapZ>=3.8,'city '+id+' roofs '+i+' / '+j);
+    }
+  }
+});

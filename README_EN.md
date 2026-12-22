@@ -57,12 +57,13 @@ Reorder clips, adjust playback speed, insert title cards and export individual c
 
 ## Recent additions
 
-Choose **最近收录** in the homepage directory for the 26 recent additions. The footer counts days, hours, minutes and seconds from **20 November 2026 at 00:00 Beijing time (UTC+8)**. It uses the same start time after a reload or device change.
+Choose **最近收录** in the homepage directory for the 27 recent additions. The footer counts days, hours, minutes and seconds from **20 November 2026 at 00:00 Beijing time (UTC+8)**. It uses the same start time after a reload or device change.
 
 When opened from a local file, pages that need HTTP point to the [setup guide](portal/local-services.html). With the static server running, the portal opens them directly. Campus Market, Blog Platform and Stock Quote API each require a separate service.
 
 | Project | What it does | Entry |
 | --- | --- | --- |
+| [HumanBench](humanbench/index.html) | Answer 27 questions, view a six-axis chart and review each solution. | [Offline version](humanbench/outputs/20261222-humanbench/Humanbench.html) |
 | [InkRun](portal/downloads.html#inkrun) | Complete names, pair brackets and quotes, edit SH and BAT scripts, run interactive examples or connect an AI assistant. | [Visit](https://etherealnymph.github.io/web-projects/portal/downloads.html#inkrun) · [Guide](InkRun/README.md) |
 | [Starbloom](starbloom/index.html) | Ride any of twelve companions through planetary rings, follow their lead or steer with two touch controls. Discover six myths, including three at the Moon Palace. | [Visit](https://etherealnymph.github.io/web-projects/starbloom/index.html) · [Guide](starbloom/README.md) |
 | [Field Drift](field-drift/index.html) | Ride seven magnetic routes, fly in endless mode or explore nine physics labs. | [Visit](https://etherealnymph.github.io/web-projects/field-drift/index.html) · [Guide](field-drift/README.md) |
@@ -92,7 +93,7 @@ When opened from a local file, pages that need HTTP point to the [setup guide](p
 
 ## Sections
 
-The 11 sections contain 127 cards. [Site search](portal/search.html) groups them by primary URL into 108 projects. A bookmark follows the same project across sections.
+The 11 sections contain 128 cards. [Site search](portal/search.html) groups them by primary URL into 109 projects. A bookmark follows the same project across sections.
 
 | Section | Cards | What you can do | Page and source |
 | --- | --- | --- | --- |
@@ -101,7 +102,7 @@ The 11 sections contain 127 cards. [Site search](portal/search.html) groups them
 | [Study & Competitions](portal/docs/sections/learning-quiz/README_EN.md) | 5 | Courses, quizzes, competitions, faculty profiles and student projects | [Visit](https://etherealnymph.github.io/web-projects/portal/learning-quiz.html) · [`portal/learning-quiz.html`](portal/learning-quiz.html) |
 | [Daily Check-ins](portal/docs/sections/checkin/README_EN.md) | 5 | Check-in pages and service dashboards | [Visit](https://etherealnymph.github.io/web-projects/portal/checkin.html) · [`portal/checkin.html`](portal/checkin.html) |
 | [Engineering Community](portal/docs/sections/forum/README_EN.md) | 6 | Electronics forums, discussion boards and course notes | [Visit](https://etherealnymph.github.io/web-projects/portal/forum.html) · [`portal/forum.html`](portal/forum.html) |
-| [Local Projects](portal/docs/sections/projects/README_EN.md) | 46 | Labs, tools, downloads, virtual worlds and local services | [Visit](https://etherealnymph.github.io/web-projects/portal/projects.html) · [`portal/projects.html`](portal/projects.html) |
+| [Local Projects](portal/docs/sections/projects/README_EN.md) | 47 | Labs, tools, downloads, virtual worlds and local services | [Visit](https://etherealnymph.github.io/web-projects/portal/projects.html) · [`portal/projects.html`](portal/projects.html) |
 | [Games](portal/docs/sections/games/README_EN.md) | 24 | Lunar landing, space combat, racing, capture the flag and city tours | [Visit](https://etherealnymph.github.io/web-projects/portal/games.html) · [`portal/games.html`](portal/games.html) |
 | [Books](portal/docs/sections/books/README_EN.md) | 3 | Chinese book search and reading portals | [Visit](https://etherealnymph.github.io/web-projects/portal/books.html) · [`portal/books.html`](portal/books.html) |
 | [AI Tools & Services](portal/docs/sections/ai/README_EN.md) | 17 | Chat, creative tools and service dashboards | [Visit](https://etherealnymph.github.io/web-projects/portal/ai.html) · [`portal/ai.html`](portal/ai.html) |

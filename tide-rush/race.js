@@ -61,6 +61,22 @@
     }
     return false;
   }
+  // Project hulls into a navigable gap. Near a bank only one side of a rock may fit.
+  function constrainHull(path,b,hit) {
+    const bank=path.width(b.s)-2.3;
+    b.x=clamp(b.x,-bank,bank);
+    if(b.h>2.3)return;
+    for(const rock of path.rocks){
+      const dz=b.s-rock.s,r=rock.r+2.2;
+      if(abs(dz)>=r)continue;
+      const dx=Math.sqrt(r*r-dz*dz),left=rock.x-dx,right=rock.x+dx;
+      if(b.x<=left||b.x>=right)continue;
+      const toLeft=right>bank||(left>=-bank&&b.x<rock.x);
+      b.x=toLeft?left:right;
+      if(hit)hit(toLeft?-1:1,.45);
+      if(toLeft?b.side>0:b.side<0)b.side=0;
+    }
+  }
   function step(r,input,dt) {
     if (r.done) return;
     r.time+=dt;
@@ -127,16 +143,7 @@
         emit(r,'jump');
       }
     }
-    for (const rock of path.rocks) {
-      if (abs(rock.s-p.s)>9 || p.h>2.3) continue;
-      const delta=p.x-rock.x;
-      const dist=Math.hypot(delta,p.s-rock.s);
-      if (dist<rock.r+1.05) {
-        const dir=delta<0?-1:1;
-        hit(dir,.45);
-        p.x=rock.x+dir*Math.sqrt(Math.max(0,(rock.r+1.15)**2-(p.s-rock.s)**2));
-      }
-    }
+    constrainHull(path,p,hit);
     const gate=path.gates[r.gate];
     if (gate && p.s>=gate.s) {
       r.gate++;
@@ -184,8 +191,10 @@
         p.x-=dir*amount; b.x+=dir*amount;
         b.side+=dir*1.1; p.side-=dir*1.1;
       }
+      constrainHull(path,b);
       if (b.s>=path.length) b.finish=r.time-(b.s-path.length)/(b.s-old)*dt;
     }
+    if(r.rivals.length)constrainHull(path,p,hit);
     if(p.s>=path.length) {
       p.finish=r.time-(p.s-path.length)/(p.s-prev)*dt;
       p.s=path.length;

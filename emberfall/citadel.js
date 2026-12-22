@@ -132,15 +132,21 @@
       const vertical=i%2,along=vertical?dz+R:dx;
       const sign=i<2?1:-1,gate=along===0;
       if(abs(along)>R)continue;
+      const orient=i===1||i===2?-1:1;
       const a=along===-R?0:-80,bound=along===R?0:80;
       const box=(u,y,v,w,h,d,color)=>vertical?b.box(v*sign,y,u,d,h,w,color):b.box(u,y,v*sign,w,h,d,color);
       for(const [lo,hi] of gate?[[a,-5.5],[5.5,bound]]:[[a,bound]]){
         if(!(i===0&&gate)){
           box((lo+hi)/2,3.6,0,hi-lo,12,5,0x8a8175);
-          box((lo+hi)/2,9.52,0,hi-lo,.45,5.5,0x504d48);
-          for(let k=lo+1;k<hi;k+=3)box(k,10.16,2.11,1.65,1.42,.95,0xa09480);
+          box((lo+hi)/2,9.52,0,hi-lo,.46,5.5,0x504d48);
+
         }else{
-          box(Math.sign(lo)*74.7,3,0,10.7,11,5,0x8a8175);
+          box(Math.sign(lo)*74.7,3.6,0,10.7,12,5,0x8a8175);
+          box(Math.sign(lo)*74.7,9.52,0,10.7,.46,5.5,0x504d48);
+        }
+        for(let k=lo+1;k<hi;k+=3){
+          if(gate&&abs(abs(k)-E.fort.ladder)<1.65)continue;
+          box(k,E.fort.cap+.43,2.18,1.47,.86,.88,0xa09480);
         }
         for(let k=lo+9;k<hi;k+=20){
           box(k,3.7,2.65,2,10.8,.82,0x74695d);
@@ -150,7 +156,27 @@
       }
       // The continuous promenade runs along the inner side of the towers.
       box((a+bound)/2,10.07,-4.72,bound-a,.46,5.1,0x61594b);
-      box((a+bound)/2,10.63,-7.12,bound-a,.65,.24,0xa58a65);
+      if(!gate)box((a+bound)/2,10.63,-7.12,bound-a,.65,.24,0xa58a65);
+      else{
+        const {walk,foot,run,steps,landing}=E.fort,top=foot+run;
+        const stepBox=(u,y,v,w,h,d,c)=>box(-orient*u,y,-v,w,h,d,c);
+        for(const [l,r] of [[-80,top],[top+landing,80]])
+          stepBox((l+r)/2,10.63,7.12,r-l,.65,.24,0xa58a65);
+        const rise=walk/steps,tread=run/steps;
+        for(let n=0;n<steps;n++){
+          const u=foot+(n+.5)*tread,h=rise*(n+1);
+          stepBox(u,h/2-.1,9.325,tread,h+.2,3.75,n%2?0x91887a:0x9f9582);
+          stepBox(u-tread*.39,h-.03,9.325,.065,.06,3.75,0xd1b88c);
+          if(n%4===0)for(const v of [7.55,11.1])stepBox(u,h+.39,v,.19,.85,.19,0x544131);
+        }
+        for(const v of [7.55,11.1]){
+          const rail=(u,y)=>vertical?[-v*sign,y,-orient*u]:[-orient*u,y,-v*sign];
+          b.line(...rail(foot,.89),...rail(top,walk+.89),.085,0xa8673d,8);
+        }
+        stepBox(top+landing/2,walk/2-.1,9.1,landing,walk+.2,4.2,0x827664);
+        stepBox(top+landing/2,walk+.4,11.1,landing,.8,.2,0xa58a65);
+        stepBox(top+landing-.1,walk+.4,9.1,.2,.8,4.2,0xa58a65);
+      }
       if(!gate){
         box(0,5.6,0,10,14,8,0x796e63);
         box(0,13.2,0,11,.66,9.1,0x354746);
@@ -171,16 +197,21 @@
           }
         }
         const door=doors.mesh(I.surface);door.rotation.y=vertical?PI/2:0;
-        group.add(door);gates.push([door,i]);
+        const debris=new I.Batch();
+        for(const side of [-1,1])for(let j=0;j<8;j++)
+          debris.box(side*(4.76+.3*cos(j)),.15+(j%3)*.14,(j-4)*.69,.68,.41,1.27,
+            j%2?0x762e1b:0x664330,j*.17,side*.23,j*.19);
+        const wreck=debris.mesh(I.surface);wreck.rotation.y=door.rotation.y;
+        group.add(door,wreck);gates.push([door,wreck,i]);
         for(const s of [-1,1]){
-          box(s*16,9.76,.12,3.8,1.75,3,0x553932);
-          box(s*16,10.9,.15,2.11,1.45,2.3,0x453e39);
-          box(s*16,11.13,1.52,1.03,.54,.32,0xff8539);
+          box(s*16,10.6,.12,3.8,1.75,3,0x553932);
+          box(s*16,11.8,.15,2.11,1.45,2.3,0x453e39);
+          box(s*16,12.03,1.52,1.03,.54,.32,0xff8539);
         }
       }
     }
     if(b.p.length)group.add(b.mesh(I.surface));
-    return ()=>{for(const [door,i] of gates)door.visible=!local.state.open[i];};
+    return ()=>{for(const [door,wreck,i] of gates){door.visible=!local.state.open[i];wreck.visible=!door.visible;}};
   }
   function cities(shared){
     const catalog=new Map();
@@ -215,10 +246,10 @@
         const homes=[[],[],[],[]],parks=[],lanterns=[],mat=new T.Matrix4(),color=new T.Color();
         for(let x=-70;x<80;x+=20)for(let z=-70;z<80;z+=20){
           const o=E.lot(q.id,x+dx,z+dz);
-          if(city.style==='river'&&Math.abs(x+dx-40)<20)continue;
+          const fixtures=E.streetFixtures(q.id,x+dx,z+dz,o);
           if(o)homes[o.type].push(o);
-          else if(E.edge(x+dx,z+dz)<-16&&Math.hypot(x+dx,z+dz+E.half)>56)parks.push([x,z]);
-          if((x+70)%40===0&&(z+70)%40===0&&E.edge(x+dx,z+dz)<-16)lanterns.push([x-6,z-6]);
+          if(fixtures&1)parks.push([x,z]);
+          if(fixtures&2)lanterns.push([x-6,z-6]);
         }
         for(const [items,geo] of [[parks,tree],[lanterns,post]]){
           if(!items.length)continue;

@@ -91,7 +91,7 @@
     const road=z=>z>=0?0:c.goal*clamp((-z-6)/21,0,1);
     for(const side of [-1,1]) {
       trenches.push({x:side*18,z:23+c.gate,w:11});
-      walls.push({x:side*37.5,z:0,w:64,d:5,y:-3,top:8.6});
+      walls.push({x:side*37.5,z:0,w:64,d:5,y:-3,top:E.fort.cap});
       if(id===1)trenches.push({x:side*35,z:39,w:8});
     }
     function height(x,z) {
@@ -118,19 +118,36 @@
         const d=max(abs(x-o.x)-o.w/2,abs(z-o.z)-o.d/2);
         if(d<1.6){h+=(o.y-h)*clamp(1-d/1.6,0,1);break;}
       }
-      return h;
+      // Flat foundations for the inner stairs and the ladder feet.
+      const pad=min(max(abs(x+20)-12,abs(z+9)-3),max(abs(x)-14,abs(z-5)-1));
+      return h*clamp(pad/1.5,0,1);
     }
     const block=(x,z,w,d,top,y=-4)=>blocks.push({x,z,w,d,y,top});
     blocks.push(...walls);
     block(0,0,11,5,23,6.4);
     const gate={x:0,z:0,w:11,d:5,y:-4,top:6.4};
     blocks.push(gate);
-    const rng=random(c.seed);
+    block(0,0,17,7.3,22,9);
+    for(const side of [-1,1]){
+      block(side*16,.12,3.8,3,12.57,E.fort.cap);
+      for(const x of [24,47,64])block(side*x,0,6,5,x===24&&id%3===1?19:14.5,E.fort.cap);
+    }
+    const rng=random(c.seed),profile=c.template??id;
+    // Reserve the main hall and a full passage under both eaves before laying out homes.
+    const hall={x:abs(c.goal)<13?-14:c.goal,z:-49,w:12,d:11};
     function house(x,z,w,d,floors,special=false) {
+      // Leave the gate avenue continuous through the landmark tile.
+      if(abs(x)<w/2+5.6||z===-10&&x<0&&x>-40)return;
+      if(!special&&[hall,...houses].some(o=>abs(x-o.x)<(w+o.w)/2+2.5&&abs(z-o.z)<(d+o.d)/2+3.8))return;
       const y=height(x,z);
       houses.push({x,z,w,d,floors,y,special});
       E.homeParts(w,d,(a,b,width,depth,h)=>block(x+a,z+b,width,depth,y+(h||E.lintel),y-1.2));
-      block(x,z,w,d,y+floors*3.65+1.3,y+E.lintel);
+      const top=y+floors*4.15;
+      block(x,z,w,d,top,y+E.lintel);
+      if(!['glass','sand','tibet','arcade'].includes(c.architecture))
+        block(x,z,w*.8,d*.62,top+(['stone','north','palm','redroof'].includes(c.architecture)?3.4:1.45),top);
+      if(E.colonnade(c.architecture))for(const s of [-1,1])for(const k of E.pillars)
+        block(x+k*w*.45,z+s*(d*.5+1.57),.4,.4,y+3.1,y);
     }
     for(let row=0;row<5;row++){
       const z=-10-row*12;
@@ -141,20 +158,34 @@
         house(x,z,7+rng()*2,7,1+Math.floor(rng()*2));
       }
     }
-    house(c.goal,-49,12,11,3+c.level,true);
+    house(hall.x,hall.z,hall.w,hall.d,3+c.level,true);
     const towers=[];
     if(['glass','north','terrace'].includes(c.architecture)||[25,26,29,37].includes(c.template??id)){
       const rnd=random(c.seed);
       for(let j=-5;j<=5;j++){
         const x=j*13,z=-73+sin(j*13)*1.9;
-        if(c.style==='river'&&x>13)continue;
+        if(!j||c.style==='river'&&x>13||c.architecture==='terrace'&&abs(x)>26)continue;
         const h=12+rnd()*(c.architecture==='glass'?64:c.architecture==='terrace'?48:23);
         towers.push({x,z,h,j});
         block(x,z,9,7,h+2.3);
       }
     }
     const landmark={x:(id%2&&c.style!=='river'?1:-1)*13,z:11};
-    if((c.template??id)!==1&&(c.template??id)!==10)block(landmark.x,landmark.z,6,5,7);
+    if(profile===1||profile===10){
+      for(const s of [-1,1]){
+        block(landmark.x,11+s*1.78,12.1,.24,3.67,-.4);
+        if(profile===10)for(const k of [-2,2])block(landmark.x+k,11+s*1.78,.22,.22,5.36,2);
+      }
+      if(profile===10)block(landmark.x,11,6.3,5,7.1,5.3);
+    }else{
+      const y=height(landmark.x,landmark.z);
+      block(landmark.x,landmark.z,6,5,y+7,y-1);
+      if(profile===19||profile===32)block(landmark.x,11,5.6,5.6,y+41,y);
+      if(profile===18||profile===21||profile===29){
+        const r=profile===18?7:3;
+        block(landmark.x,11.45,2*r+.64,1.05,y+2*r+1.4,y+.65);
+      }
+    }
     for(const s of [-1,1]) {
       if(s===1&&c.style==='river')continue;
       if(s*landmark.x<0)house(s*(19+c.level*2),10,8,6,1);
@@ -163,14 +194,16 @@
     }
     for(let i=0;i<600;i++){
       const x=(rng()-.5)*185,z=(rng()-.5)*164;
-      if(c.style==='desert'||abs(x-road(z))<9||abs(z)<5||height(x,z)<-1.2||
+      if(c.style==='desert'||abs(x-road(z))<9||abs(x)<6||abs(z)<6.5||z<0&&z>-14&&x<0&&x>-35||height(x,z)<-1.2||
         (c.style==='river'&&abs(x-40)<24)||
         (abs(x-landmark.x)<6&&z>landmark.z&&z<35)||
         trenches.some(t=>abs(x-t.x)<t.w+1&&abs(z-t.z)<3)||
         blocks.some(b=>abs(x-b.x)<b.w*.5+2&&abs(z-b.z)<b.d*.5+2))continue;
       const h=2.5+rng()*7;
+      if(abs(x)>=79||abs(z)>=79||abs(z+66)<13||abs(z-11)<6&&abs(x-landmark.x)<10)continue;
+      const y=height(x,z),w=max(.32,h*.08);
       trees.push({x,z,h});
-      if(abs(x)<60&&abs(z)<65&&h>5)block(x,z,.45,.45,height(x,z)+h*.6);
+      block(x,z,w,w,y+h*.68,y-.25);
     }
     const clear=(x,z,low,high,r)=>!blocks.some(b=>(b!==gate||!state.open[0])&&b.top>low&&b.y<high&&abs(b.x-x)<b.w/2+r&&abs(b.z-z)<b.d/2+r);
     // Segment vs finite boxes, including the upper storey over the open gate.
@@ -189,7 +222,8 @@
       const steps=Math.ceil(hypot(dx,dz)*.55);
       for(let i=1;i<steps*end;i++) {
         const t=i/steps;
-        if(a.y+t*dy<height(a.x+t*dx,a.z+t*dz)){end=t;break;}
+        const x=a.x+t*dx,z=a.z+t*dz;
+        if(a.y+t*dy<(E.stair(x,z)?.y??height(x,z))){end=t;break;}
       }
       return end;
     }
@@ -295,10 +329,19 @@
       const reset=!dt||d>26||behind(u.x,u.z)<1;
       u.angle=Math.atan2(-dir.x,-dir.z);u.walk=false;
       if(!reset&&d<.045)return;
+      if(!fly&&dt&&(p.wall||E.stairAt(this,p.x,p.z)))return;
       const place=(x,z,snap)=>{
         const y=this.map.height(x,z);
-        if(!fly&&!this.map.clear(x,z,y,y+1.84,.25))return false;
+        if(!fly&&!this.map.clear(x,z,y,y+1.84,.37))return false;
         const step=hypot(x-u.x,z-u.z);
+        // A sudden reversal can put the requested rear slot across a
+        // house or closed wall even when the destination itself is free.
+        if(!fly&&dt&&step>.4&&step<30){
+          for(let i=.3;i<step;i+=.3){
+            const X=u.x+(x-u.x)*i/step,Z=u.z+(z-u.z)*i/step,Y=this.map.height(X,Z);
+            if(!this.map.clear(X,Z,Y,Y+1.84,.37))return false;
+          }
+        }
         if(!snap&&step>.001){
           u.stride=(u.stride||0)+step;u.walk=true;
           u.angle=Math.atan2(u.x-x,u.z-z);
@@ -338,7 +381,7 @@
       this.emit('order');return true;
     }
     changeMode(m) {
-      if(this.p.respawn||this.room||this.p.wall||m<0||m>=modes.length)return false;
+      if(this.p.respawn||this.room||this.p.wall||E.stairAt(this,this.p.x,this.p.z)||m<0||m>=modes.length)return false;
       if(m===10&&!this.army?.fleet)return false;
       const p=this.p,base=this.map.height(p.x,p.z);
       const h=E.isAir(m)?max(modes[m].height,p.lift):0;
@@ -350,15 +393,15 @@
     }
     stance(k) {
       const p=this.p;
-      if(p.mode||p.respawn||p.lift>0||!poses[k])return;
+      if(p.mode||p.respawn||p.wall?.climb||p.lift>0||!poses[k])return;
       p.pose=p.pose===k?0:k;p.sprinting=false;
     }
     updateHeight() {
       const p=this.p;
       this.room=E.roomAt(this);
-      if(p.wall){p.y=(p.wall.y||0)+10.3+p.eye;return;}
+      if(p.wall){p.y=(p.wall.y||0)+(p.wall.climb?.height??E.fort.walk)+p.eye;return;}
       if(p.mode===10){p.y=21-(this.origin?.y||0);return;}
-      p.y=this.map.height(p.x,p.z)+p.lift+(E.isAir(p.mode)?0:p.mode?modes[p.mode].height:p.eye);
+      p.y=(p.mode?this.map.height(p.x,p.z):E.footHeight(this,p.x,p.z))+p.lift+(E.isAir(p.mode)?0:p.mode?modes[p.mode].height:p.eye);
     }
     move(dt,input) {
       E.crew(this,dt);
@@ -377,12 +420,12 @@
       if(p.wall)E.walkWall(this,dt,input);
       else{
       let f=input.forward||0,r=input.right||0;
-      p.sprinting=Boolean(input.run&&!input.scope&&!p.mode&&(f||r));
+      p.sprinting=Boolean(!E.walkLimit&&input.run&&!input.scope&&!p.mode&&(f||r));
       if(p.sprinting)p.pose=0;
       const pose=poses[p.pose];
       p.eye+=(pose.eye-p.eye)*(1-Math.exp(-dt*13));
       const m=modes[p.mode],pace=p.sprinting?1.72:p.mode&&input.run?1.35:pose.pace;
-      const v=m.speed*pace*(input.scope?.6:1)/max(1,hypot(f,r));
+      const v=(p.mode?m.speed:E.walkLimit??m.speed)*pace*(input.scope?.6:1)/max(1,hypot(f,r));
       const ease=1-Math.exp(-dt*(p.mode===5?2.25:p.mode?4:14));
       p.vx+=((sin(p.yaw)*f+cos(p.yaw)*r)*v-p.vx)*ease;
       p.vz+=((-cos(p.yaw)*f+sin(p.yaw)*r)*v-p.vz)*ease;
@@ -399,9 +442,14 @@
         if(!p.lift)p.vy=0;
       }
       for(const [key,speed] of [['x','vx'],['z','vz']]){
-        const old=p[key]; p[key]=old+p[speed]*dt;
-        const floor=this.map.height(p.x,p.z)+p.lift;
-        if(!this.map.clear(p.x,p.z,floor-(E.isAir(p.mode)?1:0),floor+(E.isAir(p.mode)?1:m.height),p.mode?1.18:.28)){
+        const old=p[key],prev=!p.mode&&E.stairAt(this,p.x,p.z);
+        p[key]=old+p[speed]*dt;
+        const step=!p.mode&&E.stairAt(this,p.x,p.z);
+        if(prev?.top&&!step&&E.edge(p.x-(this.field?this.rest.x:0),p.z-(this.field?this.rest.z:0))>-7){
+          p.wall=this.field?{...this.rest}:{x:0,y:0,z:0};p.lift=p.vy=0;break;
+        }
+        const floor=(step?E.footHeight(this,p.x,p.z):this.map.height(p.x,p.z))+p.lift;
+        if(abs((step?.y||0)-(prev?.y||0))>.61||!this.map.clear(p.x,p.z,floor-(E.isAir(p.mode)?1:0),floor+(E.isAir(p.mode)?1:m.height),p.mode?1.18:.28)){
           p[key]=old;p[speed]=0;
         }
       }
@@ -438,9 +486,9 @@
         if((x-d*dx)**2+((y-d*dy)*.64)**2+(z-d*dz)**2<radius*radius){victim=u;length=d;}
       }
       let company=null,slot=-1;
-      if(this.army&&!special)this.army.members(p,125,(c,j,x,z)=>{
+      if(this.army&&!special)this.army.members(p,125,(c,j,x,z,a)=>{
         if(c.side>0)return;
-        const y=c.onWall?10.8:this.map.height(x,z)+1.04;
+        const y=(a.y??this.map.height(x,z))+1.04;
         const d=(x-p.x)*dx+(z-p.z)*dz+(y-p.y)*dy;
         if(d>0&&d<length&&(x-p.x-d*dx)**2+((y-p.y-d*dy)*.6)**2+(z-p.z-d*dz)**2<.5){
           company=c;slot=j;victim=null;length=d;

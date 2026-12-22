@@ -58,6 +58,7 @@ Type a prefix to complete variable names, parameters or functions in the current
 
 | 项目 · Project | 说明 · Guides | 预览 · Preview |
 | --- | --- | --- |
+| [HumanBench](humanbench/index.html) | 27 题人脑算力测试 / 27-question cognitive quiz | [打开 / Open](humanbench/index.html) |
 | [InkRun 1.2.0](InkRun/README.md) | 离线代码补全与脚本编辑 / Offline code completion and script editing | [下载 / Download](portal/downloads.html#inkrun) |
 | [Starbloom 2.1](starbloom/README.md) | 自由操控坐骑或跟随动物，探索星环与月宫 / Steer or follow your mount through planetary rings | [漫游 / Explore](starbloom/index.html) · [Windows](tools/Starbloom-2.1.0.zip) |
 | [PocketArcade 2.3.1](PocketArcade/README.md) | 内置 Starbloom 2.1，在线游戏可在应用内或浏览器打开 / Includes Starbloom 2.1 and two ways to launch online games | [游戏库 / Library](PocketArcade/web/index.html) · [下载 / Download](portal/downloads.html#pocketarcade) |
@@ -73,11 +74,11 @@ Type a prefix to complete variable names, parameters or functions in the current
 
 ## 最近收录 · Recent additions
 
-首页「项目目录」的 **最近收录** 汇集 26 个入口。页脚从北京时间 **2026-11-20 00:00** 起按秒显示本站运行时长。
+首页「项目目录」的 **最近收录** 汇集 27 个入口。页脚从北京时间 **2026-11-20 00:00** 起按秒显示本站运行时长。
 
-The **最近收录** filter lists 26 recent additions. The footer shows elapsed time since **2026-11-20 00:00 UTC+8** and updates every second.
+The **最近收录** filter lists 27 recent additions. The footer shows elapsed time since **2026-11-20 00:00 UTC+8** and updates every second.
 
-- [InkRun 1.2.0](portal/downloads.html#inkrun) · [Starbloom](starbloom/index.html) · [Field Drift](field-drift/index.html)
+- [HumanBench](humanbench/index.html) · [InkRun 1.2.0](portal/downloads.html#inkrun) · [Starbloom](starbloom/index.html) · [Field Drift](field-drift/index.html)
 - [AI 工具大全 / AI Directory](ai-tools/README.md) · [近月点 / Perilune](lunar-descent/README.md) · [Riftwing](riftwing/README.md)
 - [Rune Relay](PocketArcade/web/extra/runes.html) · [Hexbloom](PocketArcade/web/extra/hex.html)
 - [Cellarium · 生命游戏](cellarium/README.md) · [OrbitPix · 影像工作室](OrbitPix/README.md)
@@ -93,9 +94,9 @@ The **最近收录** filter lists 26 recent additions. The footer shows elapsed 
 
 ## 主题分区 · Sections
 
-11 个分区，127 张卡片，按主链接去重后共 108 个项目。
+11 个分区，128 张卡片，按主链接去重后共 109 个项目。
 
-11 sections with 127 cards and 108 distinct projects. Some projects appear in more than one section.
+11 sections with 128 cards and 109 distinct projects. Some projects appear in more than one section.
 
 | 分区 · Section | 卡片数 · Cards | 说明 · Guides | 网页与源码 · Page and source |
 | --- | --- | --- | --- |
@@ -104,7 +105,7 @@ The **最近收录** filter lists 26 recent additions. The footer shows elapsed 
 | [学习题库 · Study & Competitions](portal/docs/sections/learning-quiz/README.md) | 5 | [中文](portal/docs/sections/learning-quiz/README_CN.md) · [EN](portal/docs/sections/learning-quiz/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/portal/learning-quiz.html) · [`portal/learning-quiz.html`](portal/learning-quiz.html) |
 | [每日签到 · Daily Check-ins](portal/docs/sections/checkin/README.md) | 5 | [中文](portal/docs/sections/checkin/README_CN.md) · [EN](portal/docs/sections/checkin/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/portal/checkin.html) · [`portal/checkin.html`](portal/checkin.html) |
 | [论坛社区 · Engineering Community](portal/docs/sections/forum/README.md) | 6 | [中文](portal/docs/sections/forum/README_CN.md) · [EN](portal/docs/sections/forum/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/portal/forum.html) · [`portal/forum.html`](portal/forum.html) |
-| [本地项目 · Local Projects](portal/docs/sections/projects/README.md) | 46 | [中文](portal/docs/sections/projects/README_CN.md) · [EN](portal/docs/sections/projects/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/portal/projects.html) · [`portal/projects.html`](portal/projects.html) |
+| [本地项目 · Local Projects](portal/docs/sections/projects/README.md) | 47 | [中文](portal/docs/sections/projects/README_CN.md) · [EN](portal/docs/sections/projects/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/portal/projects.html) · [`portal/projects.html`](portal/projects.html) |
 | [游戏分区 · Games](portal/docs/sections/games/README.md) | 24 | [中文](portal/docs/sections/games/README_CN.md) · [EN](portal/docs/sections/games/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/portal/games.html) · [`portal/games.html`](portal/games.html) |
 | [书籍分区 · Books](portal/docs/sections/books/README.md) | 3 | [中文](portal/docs/sections/books/README_CN.md) · [EN](portal/docs/sections/books/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/portal/books.html) · [`portal/books.html`](portal/books.html) |
 | [AI 分区 · AI Tools & Services](portal/docs/sections/ai/README.md) | 17 | [中文](portal/docs/sections/ai/README_CN.md) · [EN](portal/docs/sections/ai/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/portal/ai.html) · [`portal/ai.html`](portal/ai.html) |

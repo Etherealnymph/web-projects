@@ -13,7 +13,7 @@ const camera=new T.PerspectiveCamera(47,1,.2,2000);
 const world=createWorld(scene);
 const avatar=makeAvatar();
 scene.add(avatar.body);
-const player=new T.Vector3(spawn.x,.15,spawn.z);
+const player=new T.Vector3(spawn.x,world.floorAt(spawn.x,spawn.z),spawn.z);
 const routes=[
   {x:-91,z:61.9,yaw:-Math.PI/2,color:'#e3a74b'},
   {x:141.8,z:-37,yaw:0,color:'#429d95'},
@@ -21,18 +21,24 @@ const routes=[
 ];
 const cars=routes.map(route=>{
   const model=makeCar(route.color);
-  model.position.set(route.x,.15,route.z);
+  model.position.set(route.x,world.floorAt(route.x,route.z),route.z);
   model.rotation.y=route.yaw;
   scene.add(model);
   return model;
 });
 const traffic=[
   {axis:'x',lane:55.4,start:-404,end:404,speed:12,phase:30,color:'#b87355'},
-  {axis:'x',lane:60.4,start:-404,end:404,speed:-8,phase:250,color:'#688d9c'},
-  {axis:'z',lane:71.9,start:-350,end:330,speed:9,phase:340,color:'#afac92'},
-  {axis:'z',lane:-72.3,start:-350,end:330,speed:-10,phase:520,color:'#629a8c'},
+  {axis:'x',lane:59.1,start:-404,end:404,speed:-8,phase:250,color:'#688d9c'},
+  {axis:'z',lane:68.4,start:-350,end:330,speed:9,phase:340,color:'#afac92'},
+  {axis:'z',lane:-68.4,start:-350,end:330,speed:-10,phase:520,color:'#629a8c'},
 ].map(route=>({...route,model:makeCar(route.color)}));
-for(const car of traffic) scene.add(car.model);
+for(const car of traffic){
+  scene.add(car.model);
+  car.cursor=car.start+car.phase;
+  car.model.rotation.y=car.axis==='x'?-Math.sign(car.speed)*Math.PI/2:car.speed>0?Math.PI:0;
+  car.model.visible=false;
+}
+const vehicles=cars.concat(traffic.map(t=>t.model));
 const ring = new T.Mesh(new T.RingGeometry(1.3,1.55,36),new T.MeshBasicMaterial({color:'#ffdc9e',side:T.DoubleSide}));
 ring.rotation.x=-Math.PI/2;
 ring.visible=false;
@@ -103,17 +109,18 @@ function changeMode(next){
     if(next==='fly'){
       flyOnDeck=onDeck;onDeck=false;
       player.y=Math.max(player.y+10,25);
+      while(player.y<350&&blocked(player.x,player.z,.7,player.y))player.y+=.5;
       first=false;
     }
     if(next==='walk'&&player.y>4&&!onDeck){
       const roofDistance=Math.hypot(player.x-tower.x,player.z-tower.z);
-      if(flyOnDeck&&roofDistance<18&&player.y<175) {
+      if(flyOnDeck&&roofDistance<18&&roofDistance>2&&player.y<175) {
         onDeck=true;player.y=tower.deck;
       } else if(blocked(player.x,player.z,.5,0)) {
         const landing=nearestGround();
-        player.set(landing.x,.15,landing.z);
+        player.set(landing.x,world.floorAt(landing.x,landing.z),landing.z);
       } else {
-        player.y=.15;
+        player.y=world.floorAt(player.x,player.z);
       }
       flyOnDeck=false;
     }
@@ -148,14 +155,42 @@ function nearestGround(){
   }
   return spawn;
 }
-function blocked(x,z,radius,height){
-  if(Math.abs(x)>edge.x-radius||z<edge.north+radius||z>edge.z-radius) return true;
-  if(height<1&&Math.abs(x)<river+radius&&Math.abs(z-bridge)>9.1-radius) return true;
-  return world.solids.some(b=>height<b.h&&x+radius>b.minX&&x-radius<b.maxX&&z+radius>b.minZ&&z-radius<b.maxZ);
+// Vehicle dimensions include the wheels and bumpers of makeCar().
+function nearCar(x,z,r,except){
+  return vehicles.some(car=>{
+    if(car===except||!car.visible)return false;
+    const dx=x-car.position.x,dz=z-car.position.z;
+    const a=car.rotation.y,c=Math.cos(a),s=Math.sin(a);
+    return Math.abs(dx*c-dz*s)<1.23+r&&Math.abs(dx*s+dz*c)<2.36+r;
+  });
+}
+function blocked(x,z,r,y,except=null){
+  return world.blocked(x,z,r,y)||y<1.9&&nearCar(x,z,r,except);
+}
+function driveClear(car,x,z,a){
+  const s=Math.sin(a),c=Math.cos(a);
+  for(const offset of [-1.15,0,1.15]){
+    if(blocked(x+offset*s,z+offset*c,1.24,0,car))return false;
+  }
+  return true;
+}
+function advanceTraffic(dt){
+  for(const lane of traffic){
+    const {model,axis,start,end,speed}=lane;
+    let next=lane.cursor+speed*dt;
+    if(next<start)next+=end-start;
+    if(next>end)next-=end-start;
+    const x=axis==='x'?next:lane.lane,z=axis==='z'?next:lane.lane;
+    if(!driveClear(model,x,z,model.rotation.y))continue;
+    const dx=axis==='x'?2.9:1.65,dz=axis==='z'?2.9:1.65;
+    if(mode!=='drive'&&player.y<2&&Math.abs(player.x-x)<dx&&Math.abs(player.z-z)<dz)continue;
+    lane.cursor=next;model.visible=true;
+    model.position.set(x,world.floorAt(x,z),z);
+  }
 }
 function walkable(x,z,y){
-  if(onDeck) return Math.hypot(x-tower.x,z-tower.z)<18.4;
-  return (Math.abs(x)>=river+.4||Math.abs(z-bridge)<=8.7)&&!blocked(x,z,.40,y);
+  if(onDeck) return Math.hypot(x-tower.x,z-tower.z)<18.4&&!world.blocked(x,z,.4,y);
+  return !blocked(x,z,.40,y);
 }
 function enterCar(car){
   if(!car){notify('步行靠近路边的车，按 E 上车。');return;}
@@ -168,9 +203,9 @@ function leaveCar(){
   const start=currentCar.position;
   const angle=currentCar.rotation.y;
   for(const turn of [Math.PI/2,-Math.PI/2,0,Math.PI]){
-    const x=start.x-Math.sin(angle+turn)*2.65,z=start.z-Math.cos(angle+turn)*2.65;
+    const x=start.x-Math.sin(angle+turn)*3.15,z=start.z-Math.cos(angle+turn)*3.15;
     if(blocked(x,z,.5,0)) continue;
-    player.set(x,.15,z);
+    player.set(x,world.floorAt(x,z),z);
     currentCar=null;speed=0;
     return true;
   }
@@ -184,7 +219,7 @@ function lift(up){
     yaw=Math.PI*.53;
     stamp('spire',false);
   } else {
-    player.set(151,.15,-44);
+    player.set(151,world.floorAt(151,-44),-44);
     yaw=-Math.PI/2;
   }
   vertical=0;cameraSnap=true;
@@ -431,10 +466,11 @@ function move(dt){
     speed=clamp(speed,-7,boosted?32:22);
     if(Math.abs(speed)<.045) speed=0;
     const car=currentCar;
-    car.rotation.y-=xInput*clamp(speed*.18,-1.7,1.7)*dt;
-    yaw=car.rotation.y;
-    const x=player.x-Math.sin(yaw)*speed*dt,z=player.z-Math.cos(yaw)*speed*dt;
-    if(!blocked(x,z,1.45,0)) player.set(x,.15,z);else speed=0;
+    const angle=yaw-xInput*clamp(speed*.18,-1.7,1.7)*dt;
+    const x=player.x-Math.sin(angle)*speed*dt,z=player.z-Math.cos(angle)*speed*dt;
+    if(driveClear(car,x,z,angle)){
+      car.rotation.y=yaw=angle;player.set(x,world.floorAt(x,z),z);
+    }else speed=0;
     car.position.copy(player);
   } else {
     const pace=mode==='fly'?(boosted?61:35):boosted?9:5;
@@ -448,12 +484,16 @@ function move(dt){
     }
     if(mode==='fly'){
       const rise=Number(keys.has('Space'))-Number(keys.has('KeyQ'));
-      player.y=clamp(player.y+rise*pace*.66*dt,6,350);
-      const x=clamp(player.x+viewOffset.x,-edge.x,edge.x),z=clamp(player.z+viewOffset.z,edge.north,edge.z);
-      if(!blocked(x,player.z,.7,player.y)) player.x=x;
-      if(!blocked(player.x,z,.7,player.y)) player.z=z;
+      const steps=Math.max(1,Math.ceil(pace*dt/.6));
+      for(let i=0;i<steps;i++){
+        const y=clamp(player.y+rise*pace*.66*dt/steps,6,350);
+        if(!blocked(player.x,player.z,.7,y))player.y=y;
+        const x=player.x+viewOffset.x/steps,z=player.z+viewOffset.z/steps;
+        if(!blocked(x,player.z,.7,player.y))player.x=x;
+        if(!blocked(player.x,z,.7,player.y))player.z=z;
+      }
     } else {
-      const ground=onDeck?tower.deck:.15;
+      const ground=onDeck?tower.deck:world.floorAt(player.x,player.z);
       if(keys.has('Space')&&player.y<=ground+.01&&vertical===0) vertical=5.1;
       if(vertical!==0||player.y>ground) {
         vertical-=16*dt;player.y+=vertical*dt;
@@ -462,6 +502,7 @@ function move(dt){
       const x=player.x+viewOffset.x,z=player.z+viewOffset.z;
       if(walkable(x,player.z,player.y)) player.x=x;
       if(walkable(player.x,z,player.y)) player.z=z;
+      if(!vertical&&!onDeck)player.y=world.floorAt(player.x,player.z);
       const swing=(Math.abs(xInput)+Math.abs(zInput)>0?Math.sin(walkPhase):0)*.60;
       avatar.legs[0].rotation.x=swing;avatar.legs[1].rotation.x=-swing;
       avatar.arms[0].rotation.x=-swing;avatar.arms[1].rotation.x=swing;
@@ -491,18 +532,24 @@ function updateCamera(dt){
       const aim=mode==='drive'?-.16:pitch;
       desired.copy(lookAt).addScaledVector(forward,-Math.cos(aim)*follow);
       desired.y+=1.25-Math.sin(aim)*follow;
-      const reference=lookAt.clone();
-      for(let step=1;step<=6;step++){
-        coords.copy(reference).lerp(desired,step/6);
-        if(coords.y<4&&blocked(coords.x,coords.z,.2,coords.y)){
-          desired.copy(reference).lerp(desired,(step-1)/6);
-          break;
-        }
-      }
       lookAt.addScaledVector(forward,mode==='drive'?3.7:1.15);
     }
   }
-  camera.position.lerp(desired,cameraSnap?1:1-Math.exp(-14*dt));
+  const direct=mode==='fly'||mode==='walk'&&first;
+  if(!direct&&mode!=='orbit'){
+    // Check the interpolated camera path as well, so rounding a corner cannot cut through a wall.
+    if(!cameraSnap)desired.lerp(camera.position,Math.exp(-14*dt));
+    const from=player.clone();from.y+=mode==='drive'?2.6:1.67;
+    const n=Math.max(1,Math.ceil(from.distanceTo(desired)/.2));
+    for(let i=1;i<=n;i++){
+      coords.copy(from).lerp(desired,i/n);
+      if(world.blocked(coords.x,coords.z,.22,coords.y-.2,coords.y+.2)){
+        desired.lerp(from,1-(i-1)/n);
+        break;
+      }
+    }
+  }
+  camera.position.lerp(desired,cameraSnap||mode!=='orbit'?1:1-Math.exp(-14*dt));
   camera.lookAt(lookAt);
   camera.updateMatrixWorld();
   cameraSnap=false;
@@ -528,12 +575,7 @@ function frame(timestamp){
   move(dt);
   updateCamera(dt);
   world.update(animatedFlag.matches?0:elapsed,camera,show);
-  for(const {model,axis,lane,start,end,speed:trafficSpeed,phase} of traffic){
-    const range=end-start;
-    const position=start+((elapsed*trafficSpeed+phase)%range+range)%range;
-    model.position.set(axis==='x'?position:lane,.15,axis==='z'?position:lane);
-    model.rotation.y=axis==='x'?-Math.sign(trafficSpeed)*Math.PI/2:trafficSpeed>0?Math.PI:0;
-  }
+  advanceTraffic(dt);
   if(timestamp>=hudTimer){
     renderMap();updateAction();updateMarker();
     hudTimer=timestamp+75;

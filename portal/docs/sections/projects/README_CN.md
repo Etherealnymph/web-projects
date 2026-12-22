@@ -6,7 +6,7 @@
 
 [GitHub Pages](https://etherealnymph.github.io/web-projects/portal/projects.html) · [分区源码](../../../projects.html) · [本地打开](http://127.0.0.1:8123/portal/projects.html)
 
-## 项目清单 (46)
+## 项目清单 (47)
 
 部分项目含多个入口，每张卡片计数一次。知集、博客和行情服务需要单独启动，详见[本地启动指南](../../../local-services.html)。
 
@@ -29,6 +29,7 @@
 | 股市训练场 | 模拟股票投资终端，包含行情、自选股、模拟下单、持仓、交易记录和日常支出管理。 | [源码](../../../../stock-trading-simulator/stock-trading-simulator.html) · [说明](../../../../stock-trading-simulator/README_CN.md) |
 | 双语专业词典 | 面向电子、电气和计算机相关词汇的双语查询工具，适合学习和查阅专业术语。 | [源码](../../../../bilingual-dictionary/index.html) · [说明](../../../../bilingual-dictionary/README_CN.md) |
 | 傅里叶轮廓实验室 | 将图形轮廓分解为傅里叶旋转分量，支持示例图形、参数调整和动画演示。 | [源码](../../../../fourier-contour/index.html) · [说明](../../../../fourier-contour/README_CN.md) |
+| HumanBench · 人脑算力测试 | 完成 27 道题，生成六维能力报告，支持断点续答和错题回顾。 | [打开](../../../../humanbench/index.html) · [说明](../../../../humanbench/outputs/20261222-humanbench/00-项目概览.md) |
 | 词汇选择题刷题 | 180 题英语词汇选择题练习，适合快速刷题、检查词义和巩固记忆。 | [源码](../../../../vocabulary-quiz-180/index.html) · [说明](../../../../vocabulary-quiz-180/README.md) |
 | 数感训练场 | 在 7 种模式中练习原式还原、24 点和心算，挑战 12 站山径与每日任务，重练错题。 | [源码](../../../../number-sense-trainer/index.html) · [说明](../../../../number-sense-trainer/README_CN.md) |
 | 潮汐声景 | 实时合成 18 种自然、空间、音乐与噪声，混合出你的专注、睡眠和放松背景。 | [源码](../../../../soundscape/index.html) · [说明](../../../../soundscape/README_CN.md) |

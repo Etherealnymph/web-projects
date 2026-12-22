@@ -407,6 +407,13 @@
     moveWithCollision(dt) {
       const w = this.game.world;
       if (!w) return;
+      // Keep each sample within the player's footprint even after a slow frame.
+      const distance = Math.max(Math.abs(this.vel.x), Math.abs(this.vel.z)) * dt;
+      const steps = Math.max(1, Math.ceil(distance / this.radius), Math.ceil(Math.abs(this.vel.y) * dt / (this.height * .5)));
+      for (let i = 0; i < steps; i++) this.moveSlice(dt / steps, w);
+    }
+
+    moveSlice(dt, w) {
       const r = this.radius, h = this.height;
       const solid = (x, y, z) => w.collidesBox(x, y, z, r, h, true) || this.game.collidesDoor(x, y, z, r, h);
       const stepH = this.inWater ? 1.35 : 1.05;

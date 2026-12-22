@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="观澜的实验与造物。用 InkRun 编写代码和脚本，在 Starbloom 骑乘青龙、探索月宫，在 PocketArcade 畅玩离线和在线游戏，挑战 Field Drift。探索芯片设计、课程题库和 AI 工具，下载 Windows 与 Android 软件。">
+<meta name="description" content="观澜的实验与造物。体验 HumanBench 人脑算力测试，用 InkRun 编写代码和脚本，在 Starbloom 骑乘青龙、探索月宫，在 PocketArcade 畅玩离线和在线游戏，挑战 Field Drift。探索芯片设计、课程题库和 AI 工具，下载 Windows 与 Android 软件。">
 <title>观澜 · 实验与造物</title>
 <link rel="icon" href="favicon.ico?v=sail" type="image/x-icon">
 <link rel="icon" type="image/png" sizes="192x192" href="portal/assets/guanlan-d153b250-192.png">
@@ -54,6 +54,15 @@
       <a href="#projects">全部项目 <svg class="ico arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
     <div class="promos">
+      <article class="card promo promo-humanbench" data-key="humanbench/index.html">
+        <a class="entry" href="humanbench/index.html">
+          <img src="portal/assets/covers/humanbench-640.webp" alt="" decoding="async">
+          <span class="cover-tag"><svg class="ico learning-quiz" aria-hidden="true"><use href="#i-learning-quiz"/></svg> 人脑算力测试</span>
+          <div><h3>HumanBench</h3><p>完成 27 道题，生成六维能力报告</p></div>
+          <svg class="ico open" aria-hidden="true"><use href="#i-open"/></svg>
+        </a>
+        <button type="button" class="pin-btn" title="收藏或取消收藏" aria-label="收藏 HumanBench"><svg class="ico save" aria-hidden="true"><use href="#i-save"/></svg></button>
+      </article>
       <article class="card promo promo-inkrun" data-key="portal/downloads.html#inkrun">
         <a class="entry" href="portal/downloads.html#inkrun">
           <img src="SuiteKit/previews/symbols.png" alt="" decoding="async">
@@ -71,15 +80,6 @@
           <svg class="ico open" aria-hidden="true"><use href="#i-open"/></svg>
         </a>
         <button type="button" class="pin-btn" title="收藏或取消收藏" aria-label="收藏 Starbloom"><svg class="ico save" aria-hidden="true"><use href="#i-save"/></svg></button>
-      </article>
-      <article class="card promo promo-field-drift" data-key="field-drift/index.html">
-        <a class="entry" href="field-drift/index.html">
-          <img src="portal/assets/covers/field-drift-864.jpg" alt="" decoding="async">
-          <span class="cover-tag"><svg class="ico games" aria-hidden="true"><use href="#i-games"/></svg> 磁场飞行</span>
-          <div><h3>Field Drift</h3><p>挑战七条磁场航线与无尽模式</p></div>
-          <svg class="ico open" aria-hidden="true"><use href="#i-open"/></svg>
-        </a>
-        <button type="button" class="pin-btn" title="收藏或取消收藏" aria-label="收藏 Field Drift"><svg class="ico save" aria-hidden="true"><use href="#i-save"/></svg></button>
       </article>
     </div>
     <article class="git-tool" id="git-tool" aria-labelledby="git-title">
@@ -116,6 +116,7 @@
         <div id="entries" class="project-grid"></div>
         <div id="paging"></div>
         <nav id="recentAdditions" class="offline-nav" aria-label="最近收录">
+          <a href="humanbench/index.html">HumanBench · 人脑算力测试</a>
           <a href="portal/downloads.html#inkrun">InkRun · 文档与代码编辑器</a>
           <a href="starbloom/index.html">Starbloom · 自由骑乘与月宫故事</a>
           <a href="field-drift/index.html">Field Drift</a>

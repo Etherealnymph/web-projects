@@ -13,7 +13,7 @@ Object.assign(SB,(()=>{
     varying vec3 local,normalW,toEye;
     uniform vec3 sunDir;
     uniform sampler2D grain;
-    uniform float seconds;
+    uniform float seconds;uniform vec3 pigment;
     float field(vec3 p){
       vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
       vec2 v=i.xy+vec2(37.,71.)*i.z+f.xy;
@@ -87,7 +87,7 @@ Object.assign(SB,(()=>{
         c*=vec3(.209,.201,.346)+sun*vec3(.901,.888,.825);
         c+=vec3(.341,.425,.579)*rim*.71;
       #endif
-      gl_FragColor=vec4(c,1.);
+      gl_FragColor=vec4(c*pigment,1.);
     }`;
   function saturnRing(g,sunDir){
     const disk=new T.Mesh(new T.RingGeometry(1.148,2.057,144),new T.ShaderMaterial({
@@ -110,7 +110,7 @@ Object.assign(SB,(()=>{
     const g=group(),sunDir={value:new V(-.739,.686,.46)},seconds={value:0};
     const n=compact||size<3?36:72;
     const sphere=new T.Mesh(new T.SphereGeometry(1,n,n*.625),new T.ShaderMaterial({
-      uniforms:{grain:{value:noise},seconds,sunDir},defines:{[kind]:1},vertexShader:vert,fragmentShader:frag
+      uniforms:{grain:{value:noise},seconds,sunDir,pigment:{value:new V(1,1,1)}},defines:{[kind==='GAS'?'RINGED':kind]:1},vertexShader:vert,fragmentShader:frag
     }));
     g.add(sphere);g.scale.setScalar(size);
     if(kind==='RINGED'){
@@ -134,111 +134,12 @@ Object.assign(SB,(()=>{
         flare.add(mesh);
       }
     }
-    return {kind,g,sphere,radius:size,world:new V(),tick(t,direction,spin=.036){
+    return {kind,g,sphere,flare,radius:size,world:new V(),tick(t,direction,spin=.036){
       seconds.value=t;
       if(direction)sunDir.value.copy(direction);
       sphere.rotation.y=t*spin;
       if(flare){flare.rotation.z=t*.047;flare.scale.setScalar(.98+.041*sin(t*.685));}
     }};
   }
-  // A floating origin keeps close encounters stable far from the first garden.
-  // Parent translations are sampled before their satellites, independent of camera motion.
-  function systems(scene,compact){
-    const items=[],stock=[],far=[],light=new V(),center=new V(),temp=new V();
-    let mode='home',start=0,slim=false,cellKey='';
-    const add=(type,size,id)=>{
-      const o=body(type,size,compact);
-      o.id=id;scene.add(o.g);items.push(o);return o;
-    };
-    const star=add('STELLAR',6,'sun'),gas=add('RINGED',14,'gas'),earth=add('OCEAN',9,'ocean');
-    const moon=add('ROCK',moonRadius,'moon'),ice=add('ROCK',2,'ice'),cinder=add('ROCK',1.41,'cinder');
-    function enter(zone,origin,portrait,time){
-      mode=zone;center.copy(origin);slim=portrait;start=time;cellKey='';
-      for(const o of items)o.g.visible=true;
-      moon.g.visible=mode==='moon';
-    }
-    function place(o,x,y,z,r,parent=center){
-      o.world.set(x,y,z).add(parent);o.radius=r;o.g.scale.setScalar(r);
-    }
-    function orbit(o,parent,r,a,h,tilt,size){
-      place(o,r*cos(a),h+r*sin(a)*sin(tilt),r*sin(a)*cos(tilt),size,parent.world);
-    }
-    function update(t){
-      const u=t-start;
-      if(mode==='solar'){
-        const k=slim?.562:1;
-        place(star,-13.2*k,4.16,-35.6,5.246*k);
-        orbit(gas,star,26.418*k,.496-u*.00872,-.35,-.077,4.216*k);
-        orbit(earth,star,11.022*k,.053-u*.0161,-11.943,-.186,4.434*k);
-      }else if(mode==='moon'){
-        place(moon,0,-moonRadius,0,moonRadius);
-        place(earth,slim?9.4:28.5,14.117,-53.6,9.405);
-        place(star,-66.3,37.48,43.81,7.156);
-        place(gas,-116,29.4,-101,12);
-      }else{
-        const garden=mode==='home';
-        place(star,slim?-55:-110,garden?18:24,-178,garden?3.378:7.58);
-        place(gas,slim?-27:-67,slim?64:57,-129,slim?10.6:15.6);
-        place(earth,slim?32:67,garden?-40:67,garden?95:-164,10.75);
-      }
-      const r=gas.radius,k=earth.radius;
-      orbit(ice,gas,2.49*r,.564-u*.085,.073*r,.456,r*.187);
-      orbit(cinder,earth,2.044*k,2.372+u*.135,.066*k,-.42,k*.254);
-      for(const o of items){
-        if(!o.g.visible)continue;
-        const dir=light.copy(star.world).sub(o.world);
-        if(o===gas&&mode!=='solar')dir.set(1,-.416,.17);
-        if(o===earth&&mode==='moon')dir.set(-.823,.611,.395);
-        o.tick(u,dir,o===moon?0:o===gas?.0256:.044);
-      }
-    }
-    // Recycle only far-off bodies. A 3-D cell has no preferred up direction.
-    const edge=238;
-    function deep(pos,t){
-      temp.copy(pos).sub(center).multiplyScalar(1/edge).round();
-      const key=temp.x+'/'+temp.y+'/'+temp.z;
-      if(cellKey!==key){
-        cellKey=key;
-        for(const o of far){o.g.visible=false;stock.push(o);}
-        far.length=0;
-        for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)for(let k=-1;k<=1;k++){
-          const x=temp.x+i,y=temp.y+j,z=temp.z+k;
-          if(!(x||y||z))continue;
-          const gen=R(SB.unit(x+56,z-8)^Math.imul(y-97,85801));
-          if(gen()<.428)continue;
-          const kind=['OCEAN','RINGED','STELLAR','ROCK'][Math.floor(gen()*4)];
-          const idx=stock.findIndex(o=>o.kind===kind);
-          let o;
-          if(idx===-1){o=body(kind,2,true);scene.add(o.g);}else o=stock.splice(idx,1)[0];
-          place(o,(x+gen()*.372-.186)*edge,(y+gen()*.372-.186)*edge,(z+gen()*.372-.186)*edge,4.343+gen()*11.26);
-          far.push(o);
-        }
-      }
-      for(const o of far){
-        const d=pos.distanceTo(o.world),fade=SB.clamp((291-d)/72,0,1);
-        o.g.visible=fade>.001;
-        if(o.g.visible){o.g.scale.setScalar(o.radius*fade);o.tick(t,null,.0216);}
-      }
-    }
-    function guard(pos,vel,padding=0){
-      for(const arr of [items,far])for(const o of arr){
-        if(!o.g.visible)continue;
-        const r=o.radius+padding+(o===moon?.422:Math.max(.317,o.radius*.049));
-        temp.copy(pos).sub(o.world);
-        if(temp.lengthSq()<r*r){
-          if(temp.lengthSq()===0)temp.set(0,1,0);
-          temp.normalize();pos.copy(o.world).addScaledVector(temp,r);
-          if(vel)vel.addScaledVector(temp,-Math.min(0,temp.dot(vel)));
-        }
-      }
-    }
-    function render(pos,base,t){
-      deep(pos,t);
-      for(const arr of [items,far])for(const o of arr){
-        if(o.g.visible)o.g.position.copy(o.world).sub(base);
-      }
-    }
-    return {enter,update,render,guard,items,moon};
-  }
-  return {body,systems};
+  return {body};
 })());

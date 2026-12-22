@@ -23,7 +23,8 @@ def asset(route):
     if path.name == "flight.js":
         # Add a test handle in memory, leaving production free of debug globals.
         source = source.replace(b"size();travel(0);", b"""
-          window.check={meet,cam,pos,move,base,atlas,travel,visit,systems,animals,scene,renderer,flora,
+          window.check={port,fire,toggleFight,meet,cam,pos,move,base,atlas,travel,visit,systems,animals,scene,renderer,flora,jump,bridge,weather,label,land,launch,snapshot,loadSnapshot,selectPlan,placeBuilding,vel,palaces,
+            get ground(){return groundWorld;},get anchor(){return anchor;},
             clocks:()=>[t,animalTime,peopleTime],sizes:()=>[stamp,flora.size(),scene.children.length]};
           size();travel(0);""")
     route.fulfill(body=source, content_type=mime)
@@ -69,7 +70,7 @@ def test_math(p):
         meet.stop();step();assert(!meet.occupied(),'stuck '+id);
         all++;
       }
-      for(const id of Object.keys(SB.stories)){
+      for(const id of Object.keys(SB.stories).filter(k=>k!=='qixi')){
         visit(id,true);step(5);
         assert(meet.reading?.id===id,'story '+id);
         meet.stepPage(1);meet.stepPage(-1);
@@ -95,12 +96,12 @@ def test_math(p):
       assert(planet.world.distanceTo(initialPlanet)>.01,'static planet');
       assert(orbit.distanceTo(ice.world.clone().sub(planet.world))>.01,'static satellite');
       assert(sun.g.visible&&ocean.g.visible,'missing body');
-      const direction=sun.world.clone().sub(pos).normalize();
+      const direction=planet.world.clone().sub(pos).normalize();
       assert(meet.pick(direction),'missed star');step(12);assert(meet.occupied(),'no inspection');
       meet.another();step(10);meet.stop();
       visit('orbit');step();meet.interact();step();
-      assert(document.getElementById('title').textContent==='广寒月宫','landing');
-      assert(atlas.targets.map(a=>a.id).join('/')==='change/wugang/rabbit','lunar cast');
+      assert(pos.distanceTo(moon.world)<moon.radius+10,'landing');
+      assert(atlas.targets.filter(a=>a.story).map(a=>a.id).join('/')==='change/wugang/rabbit','lunar cast');
       pos.copy(moon.world);move(0);
       assert(pos.distanceTo(moon.world)>moon.radius,'inside Moon');
       travel(0);config.animal='0';config.people='0';
@@ -123,6 +124,148 @@ def test_math(p):
       return [all,count,check.sizes()];
     }""")
     print("PASS mounts, wildlife, stories, orbits, Moon, independent clocks, long flights", result, flush=True)
+
+def test_universe(p):
+    p.keyboard.press("m")
+    p.locator('#ephemeris').evaluate("e=>{e.value=500;e.dispatchEvent(new Event('input',{bubbles:true}))}")
+    assert p.locator('.forecast circle').count() == 8
+    p.locator('#destinationSearch').fill('海卫一')
+    assert p.locator('.destinations button:visible').count() == 1
+    p.locator('#destinationSearch').fill('')
+    assert p.locator('.forecast').get_attribute('opacity') == '1'
+    p.locator('.starmap [data-act="jump-ocean"] text').click()
+    assert p.locator('#sheet').is_hidden()
+    result = p.evaluate("""()=>{
+      const {jump,systems,pos,move,cam,label,bridge,travel,visit,weather,scene,renderer,meet}=check;
+      const assert=(v,s)=>{if(!v)throw Error(s)};
+      const step=n=>{for(let i=0;i<n;i++)move(.1)};
+      const bodies=systems.items,earth=bodies.find(o=>o.id==='ocean');
+      assert(!document.getElementById('number'),'numbered zones');
+      assert(bodies.filter(o=>o.planet).length===8,'planet count');
+      assert(Math.abs(earth.world.distanceTo(systems.sun.world)-149600)<1e-5,'Earth orbit');
+      assert(Math.abs(earth.world.distanceTo(systems.moon.world)-384.4)<1e-5,'Moon orbit');
+      const gap=()=>systems.closest(pos).gap;
+      assert(systems.closest(pos).body===earth,'map jump');
+      const initial=gap(),spin=earth.sphere.rotation.y;
+      step(12);assert(gap()<initial&&spin!==earth.sphere.rotation.y,'gravity and spin');
+      step(210);
+      assert(gap()>.54&&gap()<.6&&check.ground?.body===earth,'surface');
+      renderer.render(check.ground.scene,cam);
+      const key=(code,down)=>dispatchEvent(new KeyboardEvent(down?'keydown':'keyup',{code}));
+      const feet=check.ground.feet.clone();
+      key('KeyW',true);key('ShiftLeft',true);step(16);key('ShiftLeft',false);key('KeyW',false);
+      assert(feet.distanceTo(check.ground.feet)>2&&feet.distanceTo(check.ground.feet)<=2.321,'walking limit');
+      check.launch();const d0=gap();step(14);
+      assert(check.anchor===earth&&Math.abs(gap()-d0)<.0001,'lost anchor');
+      key('ShiftLeft',true);step(16);key('ShiftLeft',false);
+      assert(gap()>d0+18,'escape');
+      key('ShiftLeft',true);step(110);key('ShiftLeft',false);
+      assert(gap()>earth.radius*3.5,'did not leave gravity field');
+      const before=earth.world.clone();
+      travel(0);travel(2);assert(earth.world.distanceTo(before)<1e-6,'orbit reset');
+      jump('white');const d=gap();step(17);assert(gap()>d,'white hole');
+      jump('black');const e=gap();step(17);assert(gap()<e,'black hole');
+      for(const o of bodies){
+        jump(o.id);step(1);
+        assert(systems.closest(pos).body===o,'wrong arrival '+o.id);
+        assert(label.visible&&label.position.distanceTo(cam.position)<1e-6,'signature centre drift');
+        assert(label.geometry.parameters.radius>200&&label.geometry.parameters.radius<cam.far,'signature clipping');
+      }
+      const kinds=new Set();
+      for(let i=1;i<=200;i++){
+        const p=new THREE.Vector3(weather.span*i,0,0),cell=weather.sample(p);
+        if(!cell.amount)continue;
+        kinds.add(cell.kind);
+        assert(weather.sample(p).kind===cell.kind,'unstable weather');
+        p.x+=80;const edge=weather.sample(p).amount;
+        assert(edge>0&&edge<1,'weather boundary');
+      }
+      assert(kinds.size===5,'missing weather');
+      travel(0);
+      const random=Math.random;
+      try{
+        Math.random=()=>.01;
+        for(let i=0;i<12&&!bridge.found;i++){pos.z-=10;step(1)}
+      }finally{Math.random=random}
+      assert(bridge.found,'no bridge');
+      const spot=bridge.location.clone();
+      visit('qixi');step(44);
+      assert(bridge.g.visible&&bridge.g.userData.fade.value===1,'invisible bridge');
+      meet.interact();step(30);assert(meet.reading?.id==='qixi','qixi story');
+      renderer.render(scene,cam);
+      travel(4);step(5);visit('qixi');step(4);
+      assert(bridge.location.equals(spot)&&scene.children.filter(o=>o===bridge.g).length===1,'bridge moved');
+      travel(0);
+      return [bodies.length,kinds.size];
+    }""")
+    print("PASS global map, distances, spin, gravity, landing, escape, signature, weather, bridge", result, flush=True)
+
+
+def test_progress(p):
+    click = lambda name: p.locator('[data-act="'+name+'"]').first.click()
+    p.evaluate("""()=>{
+      const {move,travel,jump,pos,vel,systems,label,cam}=check;
+      const assert=(v,s)=>{if(!v)throw Error(s)};
+      const key=(code,down)=>dispatchEvent(new KeyboardEvent(down?'keydown':'keyup',{code}));
+      travel(0);
+      const geo=label.geometry,ink=label.material.uniforms.ink.value;
+      assert(geo.type==='SphereGeometry'&&geo.parameters.phiLength===2*Math.PI,'incomplete signature ring');
+      assert(ink.wrapS===THREE.RepeatWrapping&&Number.isInteger(ink.repeat.x),'signature seam');
+      const star=new THREE.Vector3().fromBufferAttribute(geo.attributes.position,Math.floor(geo.attributes.position.count/2));
+      const relative=()=>star.clone().applyQuaternion(label.quaternion).add(label.position).sub(cam.position);
+      const initial=relative(),facing=cam.quaternion.clone();
+      config.sign=false;move(0);assert(!label.visible,'hidden signature');
+      config.sign=true;move(0);assert(label.visible,'missing signature');
+      config.speed='8';key('KeyW',true);key('ShiftLeft',true);
+      for(let i=0;i<40;i++)move(.1);
+      assert(vel.length()>29.9&&vel.length()<=29.97901,'free flight light speed');
+      config.speed='1';key('KeyW',false);key('ShiftLeft',false);
+      jump('sun');move(.1);
+      assert(facing.angleTo(cam.quaternion)>.3,'turn not exercised');
+      assert(initial.distanceTo(relative())<.0001,'signature should stay aligned with the stars');
+      assert(!check.animals.update(pos,1,false,false,false,0).length,'wildlife at surface');
+      jump('black');
+      for(let i=0;i<300&&systems.closest(pos).body===systems.black;i++)move(.1);
+      assert(systems.closest(pos).body===systems.white&&vel.length()>0,'horizon transfer');
+      jump('mars');check.land();
+      check.selectPlan('tree');move(.1);check.placeBuilding();
+      assert(check.snapshot().buildings.mars.length===1,'Mars construction');
+      jump('ocean');
+    }""")
+    click("land")
+    click("build")
+    click("plan-house")
+    p.evaluate("()=>{for(let i=0;i<16;i++)check.move(.1)}")
+    click("place")
+    p.wait_for_function("check.snapshot().buildings.ocean.length===1")
+    click("settings")
+    p.locator('[data-key="avatar"]').select_option("peach")
+    with p.expect_download() as download:
+        click("export")
+    data = download.value.path().read_bytes()
+    p.keyboard.press("Escape")
+    p.evaluate("check.travel(0)")
+    click("settings")
+    p.locator('[data-key="avatar"]').select_option("night")
+    def load(content):
+        p.locator("#loadJourney").set_input_files(dict(name="journey.json",mimeType="application/json",buffer=content))
+    load(b'{"version":1}')
+    p.wait_for_function("document.querySelector('#saveHint').textContent.includes('JSON')")
+    assert p.evaluate("!check.ground&&config.avatar==='night'")
+    load(data)
+    p.wait_for_function("check.ground?.body.id==='ocean'&&!document.querySelector('#sheet').open")
+    assert p.evaluate("""()=>{
+      const state=check.snapshot();
+      return state.buildings.mars.length===1&&state.buildings.ocean[0].type==='house'&&
+         state.avatar==='peach'&&state.anchor==='ocean'&&state.bridge!==null;
+    }""")
+    click("build")
+    click("undoBuild")
+    assert p.evaluate("!check.snapshot().buildings.ocean.length")
+    click("launch")
+    p.evaluate("check.travel(0)")
+    print("PASS light speed, spherical signature, black/white transit, construction, avatar, export/import", flush=True)
+
 
 def test_course(p):
     result = p.evaluate("""()=>{
@@ -216,7 +359,7 @@ def test_course(p):
       key('KeyW',true);steps(50);key('KeyW',false);
       assert(meet.helm.throttle===30&&a.course.speed>29,'speed limit');
       const before=a.world.clone();key('ShiftLeft',true);steps(60);
-      assert(a.world.distanceTo(before)>110&&a.course.speed>47,'boost');
+      assert(a.world.distanceTo(before)>85&&a.course.speed<=SB.lightSpeed,'boost limit');
       assert(pos.distanceTo(base)<44,'floating origin');
       rendered(a);key('ShiftLeft',false);
       key('KeyS',true);steps(54);key('KeyS',false);
@@ -327,8 +470,9 @@ def test_view(p):
         p.locator('[data-act="'+action+'"]').first.click()
     p.keyboard.press("m")
     assert p.locator(".postcard").count() == 9
+    assert p.locator('.starmap').evaluate('e=>e.scrollWidth<=e.clientWidth+1')
     click("tab-wild")
-    assert p.locator(".postcard").count() == 12
+    assert p.locator(".postcard").count() == 15
     click("visit-azure")
     p.keyboard.press("f")
     p.wait_for_function("check.meet.mount?.id==='azure'")
@@ -373,6 +517,8 @@ if __name__ == "__main__":
         for w, h in [(1170, 721), (390, 844), (754, 370)]:
             page = open_scene(browser, w, h)
             if w >= 1000:
+                test_universe(page)
+                test_progress(page)
                 test_math(page)
                 test_course(page)
             test_flight_controls(page, w < 900)

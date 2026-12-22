@@ -273,3 +273,15 @@ test('discovery rewards are once-only, require walking nearby and reject altitud
   assert.equal(g.player.coins, coins + 15);
   assert.equal(journal.visited.size, 1);
 });
+
+test('a slow frame cannot skip a thin closed door or a landing', () => {
+  const g = fixture(), p = g.player;
+  g.collidesDoor = (x,y,z,r,h) => Math.abs(x)<r+.035 || (y<2 && y+h>1.94);
+  p.pos.set(-1,3,0);
+  p.vel.set(24,-42,0);
+  p.moveWithCollision(.12);
+  assert.ok(p.pos.x<-.34 && p.pos.x>-.99);
+  assert.ok(Math.abs(p.pos.y-2)<.001);
+  assert.equal(p.vel.x,0);
+  assert.equal(p.vel.y,0);
+});

@@ -43,8 +43,22 @@ export function createWorld(scene) {
     if (!batch.has(geometry)) batch.set(geometry, []);
     batch.get(geometry).push([x,y,z,w,h,d,angle,tilt]);
   }
-  function solid(x,z,w,d,h) {
-    solids.push({ minX:x-w/2,maxX:x+w/2,minZ:z-d/2,maxZ:z+d/2,h });
+  function solid(x,z,w,d,h,base=0) {
+    solids.push({minX:x-w/2,maxX:x+w/2,minZ:z-d/2,maxZ:z+d/2,h,base});
+  }
+  function blocked(x,z,r,y,top=y+1.75) {
+    if(Math.abs(x)>edge.x-1-r||z<edge.north+1+r||z>edge.z-1-r)return true;
+    if(y<1.4&&Math.abs(x)<55.1+r&&Math.abs(z-bridge)>8.9-r)return true;
+    if(top>146&&y<tower.deck&&Math.hypot(x-tower.x,z-tower.z)<22+r)return true;
+    return solids.some(b=>y<b.h&&top>b.base&&x+r>b.minX&&x-r<b.maxX&&z+r>b.minZ&&z-r<b.maxZ);
+  }
+  function floorAt(x,z){
+    if(Math.abs(x)<54.6)return Math.abs(z-bridge)>6.5?.27:.14;
+    if(Math.abs(x+172)<27&&Math.abs(z+180)<27)return .32;
+    if(Math.abs(x-151)<1.9&&Math.abs(z+45)<2.5)return .38;
+    if(Math.abs(x-tower.x)<26.5&&Math.abs(z-tower.z)<26.5)return .355;
+    if(roadsX.some(a=>Math.abs(a-x)<5.5)||roadsZ.some(a=>Math.abs(a-z)<5.5))return .09;
+    return Math.abs(x)<64?.15:.19;
   }
   function beam(material, a, b, size) {
     const from = new T.Vector3(...a), to = new T.Vector3(...b);
@@ -124,7 +138,8 @@ export function createWorld(scene) {
   });
   const water = new T.Mesh(new T.PlaneGeometry(3200,3600),waterMat);
   water.rotation.x=-Math.PI/2;
-  water.position.y=-2.1;
+  const waterLevel=-4.85;
+  water.position.y=waterLevel;
   scene.add(water);
 
   const soil = standard('#59716b'), quay = standard('#a0a191'), asphalt = standard('#384648');
@@ -156,11 +171,14 @@ export function createWorld(scene) {
     scene.add(new T.Mesh(terrain,standard(layer?'#778b8d':'#577177',{side:T.DoubleSide})));
   }
   for (const side of [-1,1]) {
-    part(soil,side*235,-1.15,-10,362,2.2,696);
+    part(soil,side*235,-2.65,-10,362,5.2,696);
     part(quay,side*59,.035,-10,10,.23,694);
     part(steel,side*54,-1,-10,.34,2.15,694);
-    for (let z=-345;z<340;z+=5) part(steel,side*55,.55,z,.13,1.05,.13);
-    part(steel,side*55,1.05,-10,.10,.10,690);
+    for (let z=-345;z<340;z+=5) if(Math.abs(z-bridge)>10)part(steel,side*55,.55,z,.13,1.05,.13);
+    for(const [lo,hi] of [[-355,bridge-10],[bridge+10,335]]){
+      part(steel,side*55,1.05,(lo+hi)/2,.10,.10,hi-lo);
+      solid(side*55,(lo+hi)/2,.18,hi-lo,1.15);
+    }
   }
   for (const x of roadsX) part(asphalt,x,.015,-10,11,.12,690);
   for (const z of roadsZ) for (const side of [-1,1]) part(asphalt,side*236,.021,z,361,.12,11);
@@ -182,7 +200,9 @@ export function createWorld(scene) {
     part(steel,0,1.28,bridge+side*9,110.1,.10,.12);
     for (let x=-52;x<=52;x+=4) part(steel,x,.73,bridge+side*9,.12,1.1,.12);
     for (const x of [-31,31]) {
-      part(ivory,x,17,bridge+side*8.2,2.6,37,2.6);
+      part(ivory,x,14.25,bridge+side*8.2,2.6,42.5,2.6);
+      solid(x,bridge+side*8.2,2.7,2.7,36);
+      solid(x,bridge,1.5,17,28.85,27.15);
       part(cyan,x,35.7,bridge+side*8.2,2.7,.45,2.7);
       for (const direction of [-1,1]) for (let i=1;i<=6;i++) {
         const end=x+direction*i*4.7;
@@ -239,11 +259,15 @@ export function createWorld(scene) {
     solid(x,z,w,d,h+.3);
   }
   function tree(x,z,scale=1,index=Math.floor(random()*greens.length)) {
+    const crown=2.25*scale;
+    if(solids.some(o=>x>o.minX-crown&&x<o.maxX+crown&&z>o.minZ-crown&&z<o.maxZ+crown))return;
+    solid(x,z,.86*scale,.86*scale,3*scale);
     part(bark,x,1.48*scale,z,.43*scale,3*scale,.43*scale,0,cylinder);
     part(greens[index],x,3.56*scale,z,2.2*scale,4.5*scale,2.1*scale,random()*4,cone);
     part(greens[(index+1)%4],x+.36*scale,4.55*scale,z-.15*scale,1.52*scale,3.2*scale,1.45*scale,random()*4,cone);
   }
   function lamp(x,z) {
+    solid(x,z,.12,.12,5.7);
     part(steel,x,2.85,z,.10,5.7,.10);
     part(steel,x+.35,5.62,z,.8,.12,.11);
     part(beacon,x+.69,5.53,z,.44,.12,.22);
@@ -277,7 +301,8 @@ export function createWorld(scene) {
   part(turf,-172,.24,-180,54,.15,54);
   part(quay,-169,.34,-179,3.6,.15,53);
   part(quay,-169,.34,-166,48,.15,3.6);
-  part(teal,-184,.40,-177,15,.10,13,0,cylinder);
+  part(teal,-184,.40,-177,7.5,.10,6.5,0,cylinder);
+  solid(-184,-177,15,13,.69);
   part(ivory,-184,.53,-177,2.6,.28,2.6,0,cylinder);
   part(cyan,-184,2,-177,.2,3.2,.2,0,cylinder);
   for(let i=0;i<25;i++){
@@ -290,6 +315,7 @@ export function createWorld(scene) {
   part(beacon,-77,3.85,76.87,4.8,.2,.10);
   solid(-77,80,8,6,4.8);
   for(let i=0;i<4;i++) {
+    solid(-96+i*6,103,5.1,4.8,2.93);
     part(red,-96+i*6,.55,103,5,1.1,4);
     part(ivory,-96+i*6,2.8,103,5.1,.25,4.8);
     for(const x of [-2.1,2.1]) part(steel,-96+i*6+x,1.75,101,.12,2.1,.12);
@@ -312,12 +338,15 @@ export function createWorld(scene) {
     const next=angle+Math.PI/6;
     beam(cyan,[x,150.1,z],[tower.x+Math.cos(next)*19.6,150.1,tower.z+Math.sin(next)*19.6],.14);
   }
+  solid(tower.x,tower.z,2.4,2.4,164,tower.deck);
+  solid(tower.x,tower.z,22,22,153.65,152.35);
   part(ivory,tower.x,158,tower.z,1.2,10,1.2,0,cylinder);
   part(cyan,tower.x,163.4,tower.z,.55,.6,.55,0,cylinder);
   part(steel,151,.16,-45,3.8,.3,5);
   part(cyan,151,.34,-45,3.4,.07,4.6);
   for(const point of landmarks){
     if(point.id==='bridge') continue;
+    solid(point.x,point.z-.9,.24,.24,2.25);
     part(beacon,point.x,1.2,point.z-.9,.24,2.1,.24);
     const cap=new T.Mesh(new T.OctahedronGeometry(.48),cyan);
     cap.position.set(point.x,2.6,point.z-.9);
@@ -369,7 +398,7 @@ export function createWorld(scene) {
     sky.position.copy(camera.position);
     waterMat.uniforms.time.value=t;
     for(const [i,boat] of boats.entries()) {
-      boat.position.set(i%2?21:-22,-1.34+Math.sin(t*1.7+i)*.12,((i*216+t*(3+i)*Math.sign(i%2-.5)+2000)%900)-450);
+      boat.position.set(i%2?21:-22,waterLevel+.49+Math.sin(t*1.7+i)*.12,((i*216+t*(3+i)*Math.sign(i%2-.5)+2000)%900)-450);
       boat.rotation.y=i%2?0:Math.PI;
     }
     if(show) {
@@ -381,7 +410,7 @@ export function createWorld(scene) {
     }
   }
   setPeriod(1);
-  return { solids, periods, setPeriod, update };
+  return { solids, blocked, floorAt, periods, setPeriod, update };
 }
 
 export function makeCar(paint) {

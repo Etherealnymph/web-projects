@@ -25,7 +25,7 @@
       const edge=z+s*(d/2+.58);
       if(style==='arcade'||style==='terrace'){
         b.box(x,y+3.14,edge,w+.8,.28,2.38,wall);
-        for(const k of [-1,-.46,.46,1])b.cyl(x+k*w*.45,y+1.46,edge+s*.99,.14,.2,3.1,wall,10);
+        for(const k of E.pillars)b.cyl(x+k*w*.45,y+1.46,edge+s*.99,.14,.2,3.1,wall,10);
         b.box(x,y+3.87,edge+s*1.09,w,.14,.12,wood);
         for(let j=-4;j<=4;j++)b.box(x+j*w*.117,y+3.53,edge+s*1.09,.08,.81,.1,wood);
       }else if(style==='sand'){
@@ -39,7 +39,7 @@
         for(let k=0;k<3;k++)b.box(x+s*w/2,y+h+.24+k*.38,z,.32,.48,d-k*1.6,wall);
         b.box(x+s*w/2,y+h+1.3,z,.44,.17,d-2.7,roof);
       }else if(style==='glass'&&h>5){
-        for(let l=4.1;l<h;l+=3.25)b.box(x,y+l,edge-s*.32,w*.95,1.6,.14,0x385565);
+        for(let l=4.1;l<h;l+=3.25)b.box(x,y+l,edge-s*.53,w*.95,1.6,.14,0x385565);
       }
     }
   }
@@ -208,12 +208,12 @@
     }
     if(arch==='tibet'||arch==='terrace'||id===14){
       for(const s of [-1,1])for(let j=0;j<5;j++){
-        const h=25+j*3,x=s*(38+j*8);
+        const h=25+j*3,x=s*(36+j*9.7);
         if(id===14)b.cyl(x,h*.5,-68,4.7,10,h,0x668372,9);
         else{
-          b.box(x,7+j*2,-70,13,18+j*5,8,p.wall);
-          b.box(x,16+j*4.5,-70,14,1.83,9,p.roof);
-          for(let a=8;a<15+j*4.5;a+=3)light.box(x,a,-65.94,10,.96,.23,0xffcc84);
+          b.box(x,7+j*2,-70,9.1,18+j*5,8,p.wall);
+          b.box(x,16+j*4.5,-70,9.55,1.83,9,p.roof);
+          for(let a=8;a<15+j*4.5;a+=3)light.box(x,a,-65.94,8.3,.96,.23,0xffcc84);
         }
       }
     }

@@ -6,7 +6,7 @@ Start with the digital oscilloscope to inspect a signal in time. Open its FFT ed
 
 [GitHub Pages](https://etherealnymph.github.io/web-projects/portal/projects.html) · [Section source](../../../projects.html) · [Local page](http://127.0.0.1:8123/portal/projects.html)
 
-## Directory (46)
+## Directory (47)
 
 Each card counts once even if it has multiple links. See [local setup](../../../local-services.html) for Campus Market, Blog Platform and Stock Quote API.
 
@@ -29,6 +29,7 @@ Each card counts once even if it has multiple links. See [local setup](../../../
 | Stock Trading Simulator | Practice with simulated holdings and market data. | [Source](../../../../stock-trading-simulator/stock-trading-simulator.html) · [Guide](../../../../stock-trading-simulator/README_EN.md) |
 | Bilingual Dictionary | Look up technical terms in Chinese and English. | [Source](../../../../bilingual-dictionary/index.html) · [Guide](../../../../bilingual-dictionary/README_EN.md) |
 | Fourier Contour | Reconstruct an outline with rotating circles. | [Source](../../../../fourier-contour/index.html) · [Guide](../../../../fourier-contour/README_EN.md) |
+| HumanBench | Take a 27-question quiz, resume a session and review a six-axis report. | [Open](../../../../humanbench/index.html) · [Guide](../../../../humanbench/outputs/20261222-humanbench/00-项目概览.md) |
 | Vocabulary Quiz | Practice 180 multiple-choice vocabulary questions. | [Source](../../../../vocabulary-quiz-180/index.html) · [Guide](../../../../vocabulary-quiz-180/README.md) |
 | Number Sense Trainer | Play seven modes including Make 24 and mental sprints. Collect stars across 12 stops, try a daily challenge and revisit missed problems. | [Source](../../../../number-sense-trainer/index.html) · [Guide](../../../../number-sense-trainer/README_EN.md) |
 | Tidal Soundscape | Mix layers of synthesized ambience. | [Source](../../../../soundscape/index.html) · [Guide](../../../../soundscape/README_EN.md) |

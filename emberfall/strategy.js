@@ -75,7 +75,7 @@
       (sight?'<button id="lookout">'+sight[3]+'</button>':'')+'</div><h3>合成旅指挥</h3><div class="commandRow"><select id="groupOrder" aria-label="选择合成旅"><option value="-1">全部 6 个旅</option>'+
       a.brigades.map((b,i)=>'<option value="'+i+'">'+b.name+' · '+E.gates[b.gate].name+'</option>').join('')+'</select>'+
       '<button id="advance">前进</button><button class="primary" id="break">突破</button><button id="wait">待命</button></div>'+
-      '<div id="rosterState"></div><p>前进或突破会下达本城指令。破门后，部队会继续向中心广场推进。战况实时更新。</p>'+
+      '<div id="rosterState"></div><p>前进或突破后，先头步兵架梯登墙。到梯脚按 E 可一起攀登，车队等破门后进城。入城左转可沿石阶登墙。</p>'+
       '<h3>炮兵支援</h3><div class="commandRow"><select id="wallChoice" aria-label="选择城墙">'+
       a.fronts.map((v,i)=>'<option value="'+i+'">'+v.name+'城墙</option>').join('')+'</select>'+
       '<button id="deployArtillery" class="primary">部署炮兵</button><button id="castStar">星陨导弹</button></div><div id="artState" aria-live="polite"></div>'+

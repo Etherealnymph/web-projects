@@ -201,6 +201,7 @@ function land(index){
   const dock=world.docks[index];
   if(!placeNear(dock.x,dock.z)) { notify('岸边有人，请稍候靠岸。');return; }
   world.boat.position.set(dock.boatX,-.34,dock.z);
+  world.boat.rotation.set(0,0,0);if(world.rig)world.rig.rotation.x=0;
   moored=index;yaw=dock.side===-1?Math.PI/2:-Math.PI/2;mode='walk';snap=true;
   interfaceMode();
 }
@@ -267,8 +268,11 @@ function hillHeight(x,z) {
   return top;
 }
 function canWalk(x,z,y){
-  return y!==null&&inBounds(x,z)&&hillHeight(x,z)<1.2&&
-    !world.solids.some(s=>Math.abs(s.x-x)<s.w/2+.25&&Math.abs(s.z-z)<s.d/2+.25&&y<s.h)&&
+  if(y===null||!inBounds(x,z)||hillHeight(x,z)>=1.2)return false;
+  if(bridgeY(config,x,z)!==null){
+    if(Math.abs(z-config.crossing)>3.08)return false;
+  }else if(Math.abs(x-riverCenter(config,z))<riverWidth(config,z)+.27)return false;
+  return !world.solids.some(s=>Math.abs(s.x-x)<s.w/2+.25&&Math.abs(s.z-z)<s.d/2+.25&&y<s.h)&&
     !world.pedestrianBlocked(x,y,z,.32);
 }
 function move(dt){
@@ -286,12 +290,11 @@ function move(dt){
     const drift=bian?.34*(1-T.MathUtils.smoothstep(Math.abs(player.x-riverCenter(config,player.z))/riverWidth(config,player.z),.51,.94)):0;
     const x=player.x-Math.sin(turn)*boatVelocity*dt,z=player.z+(drift-Math.cos(turn)*boatVelocity)*dt;
     function clearHull(x,z,a){
-      if(!bian)return inBounds(x,z)&&Math.abs(x-riverCenter(config,z))<riverWidth(config,z)-1.5&&!world.boatBlocked(x,z);
       for(const l of [-2.15,-1,0,1,2.15]){
         const xx=x+l*Math.sin(a),zz=z+l*Math.cos(a);
         if(!inBounds(xx,zz)||Math.abs(xx-riverCenter(config,zz))>=riverWidth(config,zz)-1.09||world.boatBlocked(xx,zz))return false;
         const deck=bridgeY(config,xx,zz);
-        if(deck!==null&&deck<3.92)return false;
+        if(deck!==null&&deck<(bian?3.92:2.03))return false;
       }
       return true;
     }
@@ -300,6 +303,7 @@ function move(dt){
       if(clearHull(player.x,player.z,turn))boatYaw=turn;
       boatVelocity=0;
     }
+    if(world.rig)world.rig.rotation.x=-1.42*(1-T.MathUtils.smoothstep(Math.abs(player.z-config.crossing),7,13));
     world.boat.position.set(player.x,-.34+Math.sin(clock*2.6)*.055,player.z);
     world.boat.rotation.set(0,boatYaw,Math.sin(clock*1.8)*.022);
   } else if(mode==='walk'||mode==='fly'){
@@ -310,16 +314,27 @@ function move(dt){
       if(stride.lengthSq()<1e-5)stride.setScalar(0);
       input.copy(stride).multiplyScalar(dt);
     }
-    const x=player.x+input.x,z=player.z+input.z;
     if(mode==='fly'){
       const rise=Number(keys.has('Space'))-Number(keys.has('KeyQ'));
-      if(inBounds(x,z)){player.x=x;player.z=z;}
-      player.y=clamp(player.y+rise*speed*.65*dt,Math.max(4,hillHeight(player.x,player.z)+5),240);
+      // Buildings and bridge decks also support the low-altitude flight floor.
+      const count=Math.max(1,Math.ceil(input.length()/.55));
+      for(let i=0;i<count;i++){
+        const px=player.x+input.x/count,pz=player.z+input.z/count;
+        if(!inBounds(px,pz))break;
+        let floor=Math.max(4,hillHeight(px,pz)+5,(bridgeY(config,px,pz)??0)+2);
+        for(const b of world.solids)if(Math.abs(px-b.x)<b.w/2+.45&&Math.abs(pz-b.z)<b.d/2+.45)
+          floor=Math.max(floor,b.h+2);
+        player.set(px,clamp(player.y+rise*speed*.65*dt/count,floor,240),pz);
+      }
     } else {
-      const first=groundAt(config,x,player.z);
-      if(Math.abs(first-player.y)<.49&&canWalk(x,player.z,first)&&canWalk((x+player.x)/2,player.z,first)){player.x=x;player.y=first;}
-      const second=groundAt(config,player.x,z);
-      if(Math.abs(second-player.y)<.49&&canWalk(player.x,z,second)&&canWalk(player.x,(z+player.z)/2,second)){player.z=z;player.y=second;}
+      const n=Math.max(1,Math.ceil(input.length()/.2));
+      for(let i=0;i<n;i++){
+        const px=player.x+input.x/n,pz=player.z+input.z/n;
+        const first=groundAt(config,px,player.z);
+        if(Math.abs(first-player.y)<.49&&canWalk(px,player.z,first)){player.x=px;player.y=first;}
+        const second=groundAt(config,player.x,pz);
+        if(Math.abs(second-player.y)<.49&&canWalk(player.x,pz,second)){player.z=pz;player.y=second;}
+      }
     }
   }
 }
@@ -344,7 +359,7 @@ function view(dt){
     aim.addScaledVector(direction,Math.cos(pitch)*12);
     aim.y+=Math.sin(pitch)*12;
   }
-  camera.position.lerp(eye,snap||mode==='walk'&&config.id==='qingming'?1:1-Math.exp(-12*dt));
+  camera.position.lerp(eye,snap||mode!=='orbit'?1:1-Math.exp(-12*dt));
   camera.lookAt(aim);camera.updateMatrixWorld();snap=false;
 }
 
