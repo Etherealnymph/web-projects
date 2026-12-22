@@ -1,0 +1,17 @@
+Station | low / default / high inputs (demonstration seconds)
+1 11.9 13.2 14.5
+2 11.5 12.0 13.0
+3 11.0 10.5 11.0
+4 11.8 12.8 13.0
+5 10.0 11.7 13.4
+6 10.5 11.0 12.0
+7 10.0 11.0 12.0
+8 11.0 11.0 11.0
+8 14.0 14.0 14.0
+PASS 9 cycles x 3 recipes x 2001 timestamps, sequencing, complete probe samples
+Preview growth 旋转外延生长 55%
+Preview mask 紫外曝光 50%
+Preview probe 扫描漏源电压 60%
+Preview heat 恒温退火 50%
+Preview deposit 沉积源漏金属 53%
+Preview load 升起晶圆托盘 9%

@@ -163,7 +163,7 @@ def check_portal(page):
     latest = page.locator("#recentAdditions a").evaluate_all(
         "links => links.map(link => link.getAttribute('href'))")
     assert latest[:3] == page.locator(".promos .promo").evaluate_all("rows => rows.map(n => n.dataset.key)")
-    assert len(latest) == len(set(latest)) == 27
+    assert len(latest) == len(set(latest)) == 28
     page.locator('#filters [data-group="latest"]').click()
     visible = []
     next_page = page.locator('#paging [aria-label="下一页"]')
@@ -181,7 +181,8 @@ def check_portal(page):
     for word in ("变量名", "函数名", "自动配对", ".bat", "Shell"):
         page.fill("#filter", word)
         assert page.locator('#entries [data-key="portal/downloads.html#inkrun"]').count() == 1, word
-    for word, key in (("人脑算力", "humanbench/index.html"), ("HumanBench", "humanbench/index.html"),
+    for word, key in (("氮化镓", "hemt/index.html"), ("WaferLab", "hemt/index.html"),
+                      ("人脑算力", "humanbench/index.html"), ("HumanBench", "humanbench/index.html"),
                       ("青龙", "starbloom/index.html"), ("月宫", "starbloom/index.html"),
                       ("默认浏览器", "portal/downloads.html"), ("PocketArcade", "portal/downloads.html")):
         page.fill("#filter", word)

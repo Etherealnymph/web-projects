@@ -2,13 +2,13 @@
 
 **简体中文** · [English](README_EN.md) · [概览](README.md) · [仓库首页](../../../README_CN.md) · [全站搜索](https://etherealnymph.github.io/web-projects/portal/search.html)
 
-门户的 11 个分区有 128 张卡片，按主链接去重后共 109 个项目。各分区说明提供页面源码、使用示例和项目清单，并区分仓库文件与外部站点。
+门户的 11 个分区有 129 张卡片，按主链接去重后共 110 个项目。各分区说明提供页面源码、使用示例和项目清单，并区分仓库文件与外部站点。
 
-在首页「项目目录」选择 **最近收录**，可翻页查看 27 个入口。按 **Ctrl + K** 或 **⌘ K** 可跨分区查找项目。页脚的「本站已运行」从北京时间 **2026 年 11 月 20 日零点** 起算，按当前时间显示累计天、时、分、秒。刷新或切换设备后继续使用同一起点。
+在首页「项目目录」选择 **最近收录**，可翻页查看 28 个入口。按 **Ctrl + K** 或 **⌘ K** 可跨分区查找项目。页脚的「本站已运行」从北京时间 **2026 年 11 月 20 日零点** 起算，按当前时间显示累计天、时、分、秒。刷新或切换设备后继续使用同一起点。
 
 | 分区说明 | 卡片数 | 内容 | 网页与源码 |
 | --- | --- | --- | --- |
-| [芯片工作台](workbench/README_CN.md) | 5 | 电路仿真、拓扑探索与数字逻辑 | [打开](https://etherealnymph.github.io/web-projects/portal/workbench.html) · [`portal/workbench.html`](../../workbench.html) |
+| [芯片工作台](workbench/README_CN.md) | 6 | 电路仿真、拓扑探索与数字逻辑 | [打开](https://etherealnymph.github.io/web-projects/portal/workbench.html) · [`portal/workbench.html`](../../workbench.html) |
 | [个人项目](personal-projects/README_CN.md) | 2 | 私人写作与工程札记 | [打开](https://etherealnymph.github.io/web-projects/portal/personal-projects.html) · [`portal/personal-projects.html`](../../personal-projects.html) |
 | [学习题库](learning-quiz/README_CN.md) | 5 | 课程、题库、竞赛、师资查询和大创招募 | [打开](https://etherealnymph.github.io/web-projects/portal/learning-quiz.html) · [`portal/learning-quiz.html`](../../learning-quiz.html) |
 | [每日签到](checkin/README_CN.md) | 5 | 常用服务的签到和个人中心入口 | [打开](https://etherealnymph.github.io/web-projects/portal/checkin.html) · [`portal/checkin.html`](../../checkin.html) |

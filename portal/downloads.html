@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN" data-theme="dark">
 <head>
   <meta name="author" content="Etherealnymph">
 <meta charset="UTF-8">
@@ -17,7 +17,7 @@
     if (appMode) root.dataset.guanlan = appMode[1];
     let saved;
     try { saved = localStorage.getItem("portal:theme"); } catch {}
-    root.dataset.theme = root.dataset.guanlan || saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    root.dataset.theme = root.dataset.guanlan || saved || "dark";
   }
 </script>
 <link rel="stylesheet" href="assets/site.css">
@@ -88,6 +88,10 @@
 }
 @media(max-width:360px){.packages .files,.packages li:has(.files>a+a) .files{grid-column:1/-1}.packages a{flex:1 0 auto}}
 </style>
+<link rel="stylesheet" href="assets/optics.css">
+<script defer src="assets/optics.js"></script>
+<link rel="stylesheet" href="assets/voyage.css">
+<script defer src="assets/voyage.js"></script>
 </head>
 <body id="top" data-root="../" data-portal="downloads">
 <div id="portalStart"></div>

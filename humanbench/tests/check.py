@@ -78,14 +78,17 @@ with sync_playwright() as p:
     for i in range(27):
         assert page.evaluate('state.active.answers.length')==i
         if i==3:screenshot('tiles')
-        if i in [4,10,16,22]:
-            assert page.locator('.recall').count()==1 and page.locator('.option').count()==0
-            if i==4:
-                page.wait_for_timeout(1100)
-                page.reload(); click('continue')
-                assert page.evaluate('state.active.elapsed>=1000')
-            page.locator('.option').first.wait_for()
-            assert not page.locator('.recall').count()
+        assert page.locator('.option').count()==4
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        if i==4:
+            snapshot=page.inner_text('#task')
+            page.reload();click('continue')
+            assert page.inner_text('#task')==snapshot
+            assert page.locator('.context>div').count()==3
+            screenshot('dialogue')
+        if i==8:screenshot('instruction')
+        if i==15:screenshot('layers')
+        if i==26:screenshot('structured')
         if i==21:screenshot('net')
         choose(i)
     assert page.evaluate('state.records[0].right===19 && state.records[0].attempts===27')
@@ -107,7 +110,7 @@ with sync_playwright() as p:
         const {axes,right,attempts,total,params,mean}=state.records[0];
         return {axes,right,attempts,total,params,mean}
     }''')
-    ok('27 题完整实测、4 次记忆隐藏、19 题答对、展开解析、1200×1600 PNG')
+    ok('27 题完整实测、上下文续答、19 题答对、展开解析、1200×1600 PNG')
     click('rank')
     assert page.locator('.rank').count()==2
     click('record1')
@@ -151,6 +154,27 @@ with sync_playwright() as p:
       return true;
     }''')
     ok('100 套抽样检查、全对每题 10 / 20 / 30 秒和空卷边界')
+    first=page.evaluate("state.records[0].paper.map(q=>q.variant)")
+    page.click('#begin')
+    second=page.evaluate("state.active.paper.map(q=>q.variant)")
+    assert all(x!=y for x,y in zip(first,second))
+    viewport(320,900)
+    for i in range(27):
+        page.evaluate("(i)=>{state.active.answers=Array(i).fill({choice:null,ms:10});quiz()}",i)
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"),i
+        assert page.locator('.option').count()==4
+    ok('连续两套不重题，第二套 320 px 大字号全题无横向溢出')
+    click('home')
+    page.evaluate("localStorage.clear()")
+    page.goto((out/'v1.0'/'Humanbench.html').as_uri())
+    page.click('#begin')
+    legacy=page.evaluate("state")
+    page.goto((root/'index.html').as_uri())
+    page.evaluate("s=>{state=s;home()}",legacy)
+    click('continue');choose(0);click('submit');click('finish')
+    assert '短时记忆' in page.locator('.chart').get_attribute('aria-label')
+    assert '旧版' in page.inner_text('.report h2')
+    ok('旧卷续答、交卷和旧版维度显示')
     page.goto((out/'Humanbench.html').as_uri())
     assert page.evaluate('document.querySelector(".brand img").naturalWidth>0 && document.querySelector(".brain").naturalWidth>0')
     if page.locator('#launch').is_hidden():click('restart');click('reset')

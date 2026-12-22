@@ -147,3 +147,13 @@ main{flex:1;min-width:0}
   .sub-hero h1{font-size:28px}
   .sub-hero p{max-width:59%}
 }
+
+.collection .chip-filter{display:inline-flex;align-items:center;min-height:38px}
+.collection .chip-filter .count{padding:.08rem .4rem;border-radius:6px;background:var(--bg-input);color:var(--text-muted);opacity:1;font-variant-numeric:tabular-nums}
+.collection .chip-filter.active .count{color:inherit;background:#ffffff26}
+.course-cards li:focus-within{outline:2px solid var(--border-focus);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+  .chip-filter.active .count{animation:gl-reveal .27s ease-out}
+  .course-cards li::after{transition:translate .18s ease}
+  .course-cards li:is(:hover,:focus-within)::after{translate:2px -2px}
+}

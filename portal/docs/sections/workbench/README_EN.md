@@ -6,12 +6,13 @@ To compare two runs, simulate a circuit in Circuit Lab and save the experiment t
 
 [GitHub Pages](https://etherealnymph.github.io/web-projects/portal/workbench.html) · [Section source](../../../workbench.html) · [Local page](http://127.0.0.1:8123/portal/workbench.html)
 
-## Directory (5)
+## Directory (6)
 
 Use the local HTTP server for simulation and experiment handoff. The course backup includes circuit projects. Export note text separately from Silicon Notes.
 
 | Project | Purpose | Links and source |
 | --- | --- | --- |
+| WaferLab · 晶圆工坊 | Build a GaN HEMT and compare simulated I–V curves. | [WaferLab](../../../../hemt/index.html) |
 | AnalogIC · Analog integrated circuits | Browse analog IC projects and Cadence pre-simulation reports, search for schematics and papers, and run CircuitJS experiments. | [Visit AnalogIC](https://etherealnymph.github.io/analogic/index.html) |
 | Silicon Notes | Link lab notes, circuit snapshots and design decisions. | [Source](../../../../silicon-notes/index.html) · [Guide](../../../../silicon-notes/README_EN.md) |
 | Analog Atlas | Explore oscillator, reference and PLL topologies. | [Source](../../../../analog-atlas/index.html) · [Guide](../../../../analog-atlas/README_EN.md) |

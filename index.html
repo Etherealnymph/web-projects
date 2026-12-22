@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="观澜的实验与造物。体验 HumanBench 人脑算力测试，用 InkRun 编写代码和脚本，在 Starbloom 骑乘青龙、探索月宫，在 PocketArcade 畅玩离线和在线游戏，挑战 Field Drift。探索芯片设计、课程题库和 AI 工具，下载 Windows 与 Android 软件。">
+<meta name="description" content="观澜的实验与造物。在晶圆工坊以第一人称制作 GaN HEMT，体验 HumanBench 人脑算力测试，用 InkRun 编写代码和脚本，在 Starbloom 骑乘青龙、探索月宫，在 PocketArcade 畅玩离线和在线游戏，挑战 Field Drift。探索芯片设计、课程题库和 AI 工具，下载 Windows 与 Android 软件。">
 <title>观澜 · 实验与造物</title>
 <link rel="icon" href="favicon.ico?v=sail" type="image/x-icon">
 <link rel="icon" type="image/png" sizes="192x192" href="portal/assets/guanlan-d153b250-192.png">
@@ -18,7 +18,7 @@
     if (appMode) root.dataset.guanlan = appMode[1];
     let saved;
     try { saved = localStorage.getItem("portal:theme"); } catch {}
-    root.dataset.theme = root.dataset.guanlan || saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    root.dataset.theme = root.dataset.guanlan || saved || "dark";
   }
 </script>
 <link rel="stylesheet" href="portal/assets/site.css">
@@ -30,15 +30,28 @@
 <script defer src="portal/assets/frame.js"></script>
 <script defer src="portal/assets/site.js"></script>
 <script defer src="portal/assets/home.js"></script>
+<link rel="stylesheet" href="portal/assets/optics.css">
+<script defer src="portal/assets/optics.js"></script>
+<link rel="stylesheet" href="portal/assets/voyage.css">
+<script defer src="portal/assets/threads.js"></script>
+<script defer src="portal/assets/voyage.js"></script>
 </head>
 
 <body id="top" data-portal="home">
 <div id="portalStart"><noscript><nav class="offline-nav"><a href="index.html">观澜首页</a><a href="portal/workbench.html">芯片工作台</a><a href="portal/personal-projects.html">个人项目</a><a href="portal/learning-quiz.html">学习题库</a><a href="portal/checkin.html">每日签到</a><a href="portal/forum.html">论坛社区</a><a href="portal/projects.html">本地项目</a><a href="portal/games.html">游戏分区</a><a href="portal/books.html">书籍分区</a><a href="portal/ai.html">AI 分区</a><a href="portal/eda.html">电子设计</a><a href="portal/modules.html">模块资料</a><a href="portal/downloads.html">下载中心</a></nav></noscript></div>
 <main>
-  <section class="ocean" aria-labelledby="headline">
+  <section class="ocean" data-scene="orbit" aria-labelledby="headline">
+    <div class="sky" aria-hidden="true">
+      <div class="strands"><canvas></canvas></div>
+      <div class="constellation"></div>
+      <div class="orbit-art">
+        <i class="trajectory"></i><i class="planet"></i>
+        <img src="portal/assets/covers/voyager.webp" width="1254" height="1254" fetchpriority="high" alt="">
+      </div>
+    </div>
     <div class="wrap">
-      <div class="overline">实验与造物 <span lang="en">GUANLAN LAB</span></div>
-      <h1 id="headline">让想法<span class="seal" aria-hidden="true">观澜</span><br>有迹可循。</h1>
+      <div class="overline"><i aria-hidden="true"></i>实验与造物 <span lang="en">GUANLAN LAB</span></div>
+      <h1 id="headline">让想法<br><span>有迹可循。</span></h1>
       <p>从一条波形到一个开放世界，<wbr>探索电路、代码与游戏。</p>
       <div class="actions">
         <a class="primary" href="#projects">探索项目 <svg class="ico arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -46,19 +59,42 @@
         <a href="portal/downloads.html" aria-label="下载中心，20 款软件与 4 份数学竞赛练习卷"><svg class="ico download" aria-hidden="true"><use href="#i-download"/></svg> 下载中心</a>
       </div>
     </div>
+    <div class="scene-bar" hidden>
+      <a href="flux-gallery/index.html" title="打开动效画廊"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2Q10 11 1 12Q10 13 10 22Q11 13 20 12Q11 11 10 2ZM19 1V7M16 4H22" /></svg>动效画廊</a>
+      <div role="group" aria-label="切换首页场景">
+        <button type="button" data-sky="orbit" aria-pressed="true">星际漫游</button>
+        <button type="button" data-sky="silk" aria-pressed="false">流光</button>
+        <button type="button" data-sky="wave" aria-pressed="false">观潮</button>
+      </div>
+      <button class="motion" type="button" aria-label="暂停动效"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6v12M16 6v12"/></svg></button>
+    </div>
   </section>
 
   <section class="wrap block latest" aria-labelledby="new-title">
     <div class="heading">
       <h2 id="new-title"><svg class="ico waves" aria-hidden="true"><use href="#i-waves"/></svg> 最新收录</h2>
+      <div class="poster-nav" role="group" aria-label="浏览最新收录" hidden>
+        <button type="button" aria-label="上一组项目"><svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+        <span aria-live="polite" aria-atomic="true">1 / 3</span>
+        <button type="button" aria-label="下一组项目"><svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+      </div>
       <a href="#projects">全部项目 <svg class="ico arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
     <div class="promos">
+      <article class="card promo promo-hemt" data-key="hemt/index.html">
+        <a class="entry" href="hemt/index.html">
+          <img src="hemt/room.jpg" alt="" decoding="async">
+          <span class="cover-tag"><svg class="ico workbench" aria-hidden="true"><use href="#i-workbench"/></svg> 第一人称实验</span>
+          <div><h3>晶圆工坊</h3><p>从更衣风淋到 GaN HEMT 测试</p></div>
+          <svg class="ico open" aria-hidden="true"><use href="#i-open"/></svg>
+        </a>
+        <button type="button" class="pin-btn" title="收藏或取消收藏" aria-label="收藏 晶圆工坊"><svg class="ico save" aria-hidden="true"><use href="#i-save"/></svg></button>
+      </article>
       <article class="card promo promo-humanbench" data-key="humanbench/index.html">
         <a class="entry" href="humanbench/index.html">
           <img src="portal/assets/covers/humanbench-640.webp" alt="" decoding="async">
           <span class="cover-tag"><svg class="ico learning-quiz" aria-hidden="true"><use href="#i-learning-quiz"/></svg> 人脑算力测试</span>
-          <div><h3>HumanBench</h3><p>完成 27 道题，生成六维能力报告</p></div>
+          <div><h3>HumanBench</h3><p>用 27 道大模型评测题考考自己</p></div>
           <svg class="ico open" aria-hidden="true"><use href="#i-open"/></svg>
         </a>
         <button type="button" class="pin-btn" title="收藏或取消收藏" aria-label="收藏 HumanBench"><svg class="ico save" aria-hidden="true"><use href="#i-save"/></svg></button>
@@ -71,15 +107,6 @@
           <svg class="ico open" aria-hidden="true"><use href="#i-open"/></svg>
         </a>
         <button type="button" class="pin-btn" title="收藏或取消收藏" aria-label="收藏 InkRun"><svg class="ico save" aria-hidden="true"><use href="#i-save"/></svg></button>
-      </article>
-      <article class="card promo promo-starbloom" data-key="starbloom/index.html">
-        <a class="entry" href="starbloom/index.html">
-          <img src="portal/assets/covers/starbloom-864.jpg" alt="" decoding="async">
-          <span class="cover-tag"><svg class="ico games" aria-hidden="true"><use href="#i-games"/></svg> 3D 漫游</span>
-          <div><h3>Starbloom</h3><p>骑上青龙，自由飞向月宫</p></div>
-          <svg class="ico open" aria-hidden="true"><use href="#i-open"/></svg>
-        </a>
-        <button type="button" class="pin-btn" title="收藏或取消收藏" aria-label="收藏 Starbloom"><svg class="ico save" aria-hidden="true"><use href="#i-save"/></svg></button>
       </article>
     </div>
     <article class="git-tool" id="git-tool" aria-labelledby="git-title">
@@ -116,6 +143,7 @@
         <div id="entries" class="project-grid"></div>
         <div id="paging"></div>
         <nav id="recentAdditions" class="offline-nav" aria-label="最近收录">
+          <a href="hemt/index.html">WaferLab · 晶圆工坊</a>
           <a href="humanbench/index.html">HumanBench · 人脑算力测试</a>
           <a href="portal/downloads.html#inkrun">InkRun · 文档与代码编辑器</a>
           <a href="starbloom/index.html">Starbloom · 自由骑乘与月宫故事</a>

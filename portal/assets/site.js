@@ -10,8 +10,7 @@
   (function(){
     let saved;
     try { saved = localStorage.getItem("portal:theme"); } catch {}
-    const sysDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const theme = document.documentElement.dataset.guanlan || saved || (sysDark ? "dark" : "light");
+    const theme = document.documentElement.dataset.guanlan || saved || "dark";
     document.documentElement.setAttribute("data-theme", theme);
   })();
   const themeToggle = document.getElementById("themeToggle");

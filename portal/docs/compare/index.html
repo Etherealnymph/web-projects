@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>改版前后 · 观澜</title>
+<link rel="icon" href="../../assets/guanlan-d153b250-32.png">
+<link rel="stylesheet" href="../../assets/voyage.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;background:radial-gradient(ellipse at 80% 0,#202c60,transparent 58%),var(--bg);min-height:100vh}
+main{max-width:1160px;margin:auto;padding:30px 4vw 42px}
+header,nav,footer,header a{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+header{margin-bottom:18px;justify-content:space-between}
+h1{font-size:clamp(21px,3vw,30px);display:flex;align-items:center;gap:12px;margin:0}
+header a,button{font:inherit;border-radius:24px;text-decoration:none;background:var(--bg-panel);padding:7px 15px;border:1px solid var(--border);color:var(--text);cursor:pointer}
+button[aria-pressed=true],header a{background:var(--accent);border-color:#709aff}
+button:hover,header a:hover{border-color:#79ecff}
+:focus-visible{outline:3px solid #7be4ff;outline-offset:4px}
+nav{margin-bottom:20px;font-size:14px}
+figure{margin:0;position:relative;isolation:isolate;overflow:hidden;border-radius:15px;box-shadow:0 12px 44px #0004;border:1px solid var(--border-strong);background:#111a33}
+figure img{width:100%;display:block;user-select:none;pointer-events:none}
+#before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#divider{position:absolute;left:var(--split);width:2px;height:100%;top:0;background:white;box-shadow:0 0 10px #071129;pointer-events:none}
+#divider::before{content:"↔";position:absolute;top:50%;left:50%;translate:-50% -50%;width:40px;aspect-ratio:1;display:grid;place-items:center;font-size:24px;background:var(--accent);color:white;border-radius:50%;border:2px solid white}
+input{margin:0;position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;touch-action:pan-y}
+figure:focus-within{outline:3px solid #7be4ff}
+footer{justify-content:space-between;margin-top:18px}
+footer span{color:var(--text-muted);text-align:center}
+@media(max-width:660px){
+ main{padding-top:20px}
+ header a,button{padding:6px 10px;font-size:13px}
+ nav{gap:6px}
+ footer span{order:3;flex-basis:100%;font-size:13px}
+ #divider::before{width:29px;font-size:18px}
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1><img src="../../assets/guanlan-sail-64.png" alt="" width="38" height="38">改版前后</h1>
+    <a id="live" href="../../../index.html">打开新版首页 ↗</a>
+  </header>
+  <nav aria-label="选择对比页面"></nav>
+  <figure style="--split:36%">
+    <img src="home-after.jpg" id="after" alt="新版首页">
+    <img src="home-before.jpg" id="before" alt="原版首页">
+    <div id="divider" aria-hidden="true"></div>
+    <input aria-label="原版画面占比" type="range" value="36" min="0" max="100">
+  </figure>
+  <footer>
+    <button type="button" data-at="100">只看原版</button>
+    <span>左侧原版，右侧新版。拖动分隔线或用方向键对比。</span>
+    <button type="button" data-at="0">只看新版</button>
+  </footer>
+</main>
+<script>
+const pages=[
+  ['home','首页','index.html'],['workbench','芯片工作台','portal/workbench.html'],
+  ['courses','课程中心','courses/index.html'],['ai','AI 工具','ai-tools/index.html'],
+  ['pid-control-lab','控制算法'],['emc-filter-lab','EMC 滤波'],
+  ['digital-filter-lab','数字滤波'],['light-scattering-lab','光的散射']
+];
+const nav=document.querySelector('nav');
+const figure=document.querySelector('figure');
+const input=figure.querySelector('input');
+const live=document.getElementById('live');
+function split(value){
+  input.value=value;
+  figure.style.setProperty('--split',value+'%');
+  document.getElementById('divider').hidden=value==0||value==100;
+  input.setAttribute('aria-valuetext','原版占 '+value+'%');
+}
+for(const [key,label,link] of pages){
+  const button=document.createElement('button');
+  button.type='button';
+  button.textContent=label;
+  button.onclick=()=>{
+    for(const other of nav.children)other.setAttribute('aria-pressed',String(other===button));
+    for(const id of ['before','after']){
+      const image=document.getElementById(id);
+      image.src=key+'-'+id+'.jpg';
+      image.alt=(id==='before'?'原版':'新版')+label;
+    }
+    live.href='../../../'+(link||key+'/index.html');
+    live.textContent='打开新版'+label+' ↗';
+    split(36);
+  };
+  nav.append(button);
+}
+input.oninput=()=>split(input.value);
+for(const side of document.querySelectorAll('[data-at]'))side.onclick=()=>split(side.dataset.at);
+nav.firstElementChild.click();
+</script>
+</body>
+</html>

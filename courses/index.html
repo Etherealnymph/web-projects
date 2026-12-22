@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -15,7 +15,7 @@
   // Pick the matching illustration before the first paint.
   try {
     document.documentElement.dataset.theme = localStorage.getItem("portal:theme") ||
-      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      "dark";
   } catch {}
 </script>
 <link rel="stylesheet" href="../portal/assets/site.css">
@@ -29,6 +29,10 @@
   <script defer src="progress.js"></script>
   <script defer src="workspace.js"></script>
   <script defer src="hub.js"></script>
+<link rel="stylesheet" href="../portal/assets/optics.css">
+<script defer src="../portal/assets/optics.js"></script>
+<link rel="stylesheet" href="../portal/assets/voyage.css">
+<script defer src="../portal/assets/voyage.js"></script>
 </head>
 
 <body id="top" data-portal="courses" data-root="../">

@@ -12,10 +12,9 @@
 <link rel="manifest" href="../site.webmanifest">
   <style>
     * { box-sizing: border-box; }
-    #bgCanvasFallback { position: fixed; inset: 0; z-index: 0; pointer-events: none; display: block; }
     .markdown-body {
       max-width: 1100px;
-      margin: clamp(32px, 10vh, 100px) auto 120px;
+      margin: 20px auto 90px;
       padding: clamp(12px, 3vw, 32px);
       border-radius: 12px;
       background: rgba(255, 255, 255, 0.02);
@@ -99,8 +98,29 @@
       .link-item a { padding: 14px 16px; gap: 8px 12px; }
     }
   </style>
+<link rel="stylesheet" href="../portal/assets/optics.css">
+<script defer src="../portal/assets/optics.js"></script>
 </head>
-<body>
+<body class="directory-tools">
+  <header class="tool-head">
+    <a href="../index.html">← 观澜首页</a>
+    <h1>AI 工具大全</h1>
+    <div class="tool-search" role="search" hidden>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input id="tools-query" type="search" autocomplete="off" aria-label="搜索工具名称或用途" placeholder="搜索名称或用途">
+      <button type="button" hidden>清空</button>
+      <output for="tools-query"></output>
+    </div>
+    <div class="uses" role="group" aria-label="按用途筛选" hidden>
+      <button type="button" data-use="">全部</button>
+      <button type="button" data-use="代码">代码</button>
+      <button type="button" data-use="办公">办公</button>
+      <button type="button" data-use="推理">推理</button>
+      <button type="button" data-use="创作">创作</button>
+      <button type="button" data-use="语音">语音</button>
+    </div>
+    <p id="tools-empty" hidden>没有匹配的工具，换个关键词试试。</p>
+  </header>
   <!-- 直接打开本地文件或无法读取 AI.md 时，保留完整的可点击列表。 -->
   <main id="content" class="markdown-body">
     <section>
@@ -200,10 +220,41 @@
 
   <script>
     (async function(){
-      startFallbackBg();
-      if (location.protocol === 'file:') return;
-
       const container = document.getElementById('content');
+      const search = document.querySelector('.tool-search');
+      const field = search.querySelector('input');
+      const clear = search.querySelector('button');
+      const uses = document.querySelector('.uses');
+      uses.hidden = false;
+      uses.addEventListener('click', event => {
+        const button = event.target.closest('button');
+        if (!button) return;
+        field.value = button.dataset.use;
+        filterTools();
+      });
+      function filterTools(){
+        for (const button of uses.children) {
+          button.setAttribute('aria-pressed', String(button.dataset.use === field.value.trim()));
+        }
+        const terms=field.value.trim().toLowerCase().split(/\s+/);
+        let count=0;
+        for(const item of container.querySelectorAll('.link-item')){
+          const label=item.textContent.toLowerCase();
+          item.hidden=!terms.every(term=>label.includes(term));
+          if(!item.hidden) count++;
+        }
+        for(const group of container.querySelectorAll('section,section>div')){
+          group.hidden=!group.querySelector('.link-item:not([hidden])');
+        }
+        search.querySelector('output').textContent=count+' 款';
+        clear.hidden=!field.value;
+        document.getElementById('tools-empty').hidden=count>0;
+      }
+      field.addEventListener('input',filterTools);
+      clear.addEventListener('click',()=>{field.value='';filterTools();field.focus()});
+      search.hidden=false;
+      filterTools();
+      if (location.protocol === 'file:') return;
       const removeTitles = ['仓库亮点','为什么选这个合集','使用指南','贡献指南','避坑提醒','项目进度','联系我'];
 
       function stripSections(md){
@@ -347,21 +398,14 @@
           });
         });
 
-        if (content.querySelector('.link-item')) container.replaceChildren(content);
+        if (content.querySelector('.link-item')) {
+          container.replaceChildren(content);
+          filterTools();
+        }
       } catch (error) {
         console.warn('无法读取 AI.md，已使用内置列表。', error);
       }
 
-      // 回退背景（保留原实现）
-      function startFallbackBg(){
-        if(document.getElementById('bgCanvasFallback')) return;
-        const c = document.createElement('canvas'); c.id = 'bgCanvasFallback'; document.body.appendChild(c);
-        const ctx = c.getContext('2d'); let W = c.width = innerWidth, H = c.height = innerHeight;
-        const particles = Array.from({length:420}, ()=>({ x: Math.random()*W, y: Math.random()*H, r: 0.6+Math.random()*2.6, vx:(Math.random()-0.5)*0.3, vy:(Math.random()-0.5)*0.3, alpha:0.25+Math.random()*0.5 }));
-        function onResize(){ W = c.width = innerWidth; H = c.height = innerHeight; }
-        addEventListener('resize', onResize, {passive:true});
-        let t0 = performance.now(); (function loop(t){ const dt=(t-t0)*0.001; t0=t; ctx.clearRect(0,0,W,H); const g=ctx.createLinearGradient(0,0,W,H); g.addColorStop(0,'rgba(4,20,30,0.35)'); g.addColorStop(1,'rgba(8,12,20,0.45)'); ctx.fillStyle=g; ctx.fillRect(0,0,W,H); ctx.globalCompositeOperation='lighter'; particles.forEach(p=>{ p.x+=p.vx*60*dt; p.y+=p.vy*60*dt; if(p.x<-50)p.x=W+50; if(p.x>W+50)p.x=-50; if(p.y<-50)p.y=H+50; if(p.y>H+50)p.y=-50; const grad=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*8); grad.addColorStop(0, `rgba(127,212,207,${p.alpha})`); grad.addColorStop(1, 'rgba(127,212,207,0)'); ctx.fillStyle=grad; ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill(); }); ctx.globalCompositeOperation='source-over'; requestAnimationFrame(loop); })(t0);
-      }
     })();
   </script>
 </body>

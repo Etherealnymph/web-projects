@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -18,7 +18,7 @@
     if (appMode) root.dataset.guanlan = appMode[1];
     let saved;
     try { saved = localStorage.getItem("portal:theme"); } catch {}
-    root.dataset.theme = root.dataset.guanlan || saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    root.dataset.theme = root.dataset.guanlan || saved || "dark";
   }
 </script>
 <link rel="stylesheet" href="assets/site.css">
@@ -30,6 +30,10 @@
 <script defer src="assets/site.js"></script>
 <script defer src="assets/sections.js"></script>
 <script defer src="../courses/glossary.js" data-course="computing"></script>
+<link rel="stylesheet" href="assets/optics.css">
+<script defer src="assets/optics.js"></script>
+<link rel="stylesheet" href="assets/voyage.css">
+<script defer src="assets/voyage.js"></script>
 </head>
 
 <body id="top" data-root="../" data-portal="modules" data-section="modules">

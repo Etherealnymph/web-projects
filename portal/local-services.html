@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -16,7 +16,7 @@
     if (appMode) root.dataset.guanlan = appMode[1];
     let saved;
     try { saved = localStorage.getItem("portal:theme"); } catch {}
-    root.dataset.theme = root.dataset.guanlan || saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    root.dataset.theme = root.dataset.guanlan || saved || "dark";
   }
 </script>
 <link rel="stylesheet" href="assets/site.css">
@@ -41,6 +41,10 @@
   .guide .launch a:target{color:var(--bg);background:var(--accent-text)}
   @media(max-width:900px){.guide{grid-template-columns:minmax(0,1fr)}.guide h2{font-size:22px}.guide .launch a{scroll-margin-top:calc(var(--nav-h) + 390px)}}
 </style>
+<link rel="stylesheet" href="assets/optics.css">
+<script defer src="assets/optics.js"></script>
+<link rel="stylesheet" href="assets/voyage.css">
+<script defer src="assets/voyage.js"></script>
 </head>
 <body id="top" data-root="../" data-portal="projects">
 <div id="portalStart"><noscript><a href="../index.html">返回首页</a></noscript></div>

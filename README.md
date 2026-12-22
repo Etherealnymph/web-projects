@@ -58,6 +58,7 @@ Type a prefix to complete variable names, parameters or functions in the current
 
 | 项目 · Project | 说明 · Guides | 预览 · Preview |
 | --- | --- | --- |
+| [WaferLab · 晶圆工坊](hemt/index.html) | 第一人称晶圆实验 / First-person GaN HEMT lab | [WaferLab](hemt/README.md) |
 | [HumanBench](humanbench/index.html) | 27 题人脑算力测试 / 27-question cognitive quiz | [打开 / Open](humanbench/index.html) |
 | [InkRun 1.2.0](InkRun/README.md) | 离线代码补全与脚本编辑 / Offline code completion and script editing | [下载 / Download](portal/downloads.html#inkrun) |
 | [Starbloom 2.1](starbloom/README.md) | 自由操控坐骑或跟随动物，探索星环与月宫 / Steer or follow your mount through planetary rings | [漫游 / Explore](starbloom/index.html) · [Windows](tools/Starbloom-2.1.0.zip) |
@@ -74,11 +75,11 @@ Type a prefix to complete variable names, parameters or functions in the current
 
 ## 最近收录 · Recent additions
 
-首页「项目目录」的 **最近收录** 汇集 27 个入口。页脚从北京时间 **2026-11-20 00:00** 起按秒显示本站运行时长。
+首页「项目目录」的 **最近收录** 汇集 28 个入口。页脚从北京时间 **2026-11-20 00:00** 起按秒显示本站运行时长。
 
-The **最近收录** filter lists 27 recent additions. The footer shows elapsed time since **2026-11-20 00:00 UTC+8** and updates every second.
+The **最近收录** filter lists 28 recent additions. The footer shows elapsed time since **2026-11-20 00:00 UTC+8** and updates every second.
 
-- [HumanBench](humanbench/index.html) · [InkRun 1.2.0](portal/downloads.html#inkrun) · [Starbloom](starbloom/index.html) · [Field Drift](field-drift/index.html)
+- [晶圆工坊](hemt/index.html) · [HumanBench](humanbench/index.html) · [InkRun 1.2.0](portal/downloads.html#inkrun) · [Starbloom](starbloom/index.html) · [Field Drift](field-drift/index.html)
 - [AI 工具大全 / AI Directory](ai-tools/README.md) · [近月点 / Perilune](lunar-descent/README.md) · [Riftwing](riftwing/README.md)
 - [Rune Relay](PocketArcade/web/extra/runes.html) · [Hexbloom](PocketArcade/web/extra/hex.html)
 - [Cellarium · 生命游戏](cellarium/README.md) · [OrbitPix · 影像工作室](OrbitPix/README.md)
@@ -94,13 +95,13 @@ The **最近收录** filter lists 27 recent additions. The footer shows elapsed 
 
 ## 主题分区 · Sections
 
-11 个分区，128 张卡片，按主链接去重后共 109 个项目。
+11 个分区，129 张卡片，按主链接去重后共 110 个项目。
 
-11 sections with 128 cards and 109 distinct projects. Some projects appear in more than one section.
+11 sections with 129 cards and 110 distinct projects. Some projects appear in more than one section.
 
 | 分区 · Section | 卡片数 · Cards | 说明 · Guides | 网页与源码 · Page and source |
 | --- | --- | --- | --- |
-| [芯片工作台 · Chip Workbench](portal/docs/sections/workbench/README.md) | 5 | [中文](portal/docs/sections/workbench/README_CN.md) · [EN](portal/docs/sections/workbench/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/portal/workbench.html) · [`portal/workbench.html`](portal/workbench.html) |
+| [芯片工作台 · Chip Workbench](portal/docs/sections/workbench/README.md) | 6 | [中文](portal/docs/sections/workbench/README_CN.md) · [EN](portal/docs/sections/workbench/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/portal/workbench.html) · [`portal/workbench.html`](portal/workbench.html) |
 | [个人项目 · Personal Projects](portal/docs/sections/personal-projects/README.md) | 2 | [中文](portal/docs/sections/personal-projects/README_CN.md) · [EN](portal/docs/sections/personal-projects/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/portal/personal-projects.html) · [`portal/personal-projects.html`](portal/personal-projects.html) |
 | [学习题库 · Study & Competitions](portal/docs/sections/learning-quiz/README.md) | 5 | [中文](portal/docs/sections/learning-quiz/README_CN.md) · [EN](portal/docs/sections/learning-quiz/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/portal/learning-quiz.html) · [`portal/learning-quiz.html`](portal/learning-quiz.html) |
 | [每日签到 · Daily Check-ins](portal/docs/sections/checkin/README.md) | 5 | [中文](portal/docs/sections/checkin/README_CN.md) · [EN](portal/docs/sections/checkin/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/portal/checkin.html) · [`portal/checkin.html`](portal/checkin.html) |

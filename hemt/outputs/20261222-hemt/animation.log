@@ -1,0 +1,19 @@
+# 从 1.1 版终端测试输出转录恢复，非原始日志文件。
+Python 3.13.11 Playwright 1.58.0 Chrome 159.0.8154.113
+PASS offline homepage, bookmark, first-person walk, look, route, return
+PASS manual and system themes, font and viewport persistence, author URL
+Stage 1 外延生长炉 · 4.9 m
+PASS pause, input lock, stop without committing, restart
+Stage 2 隔离刻蚀机 · 3.5 m
+Stage 3 源漏光刻机 · 3.5 m
+Stage 4 金属沉积台 · 3.5 m
+Stage 5 快速退火炉 · 3.5 m
+Stage 6 栅极光刻机 · 3.5 m
+Stage 7 栅极蒸镀台 · 3.5 m
+Stage 8 探针测试台 · 3.5 m
+Stage 8 探针测试台 · 3.5 m
+PASS 8/8, reload after step 4, quiz, CSV 101 points x 4, Id at Vgs=0 V Vds=6 V: 83.336578 mA
+PASS touch entry, 4 viewport layouts, large text
+PASS two complete runs without WebGL, gate length comparison 导通电流取栅压 0 V、漏压 6 V。上一片为 72.09 mA，本次变化 -25.58 mA。数据来自简化教学模型，仅供定性比较。
+PASS two complete runs without WebGL, gate length comparison 导通电流取栅压 0 V、漏压 6 V。上一片为 72.09 mA，本次变化 -25.58 mA。数据来自简化教学模型，仅供定性比较。
+PASS WebGL fallback, 0 unexpected errors

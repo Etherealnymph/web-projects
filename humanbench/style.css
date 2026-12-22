@@ -176,3 +176,23 @@ details .sample{font-size:1.05rem}
   dialog{padding:16px}
   .label{gap:5px}
 }
+
+.context{display:grid;gap:.75rem;margin-top:1.15rem;border:1px solid var(--line);border-radius:13px;padding:1rem 1.15rem;background:color-mix(in srgb,var(--bg) 64%,transparent);color:var(--sub)}
+.context>div{display:flex;align-items:baseline;gap:1em;line-height:1.75}
+.context b{flex:none;font-size:.87em;color:var(--accent);letter-spacing:.03em;min-width:3.4em}
+.context span,.option{overflow-wrap:anywhere}
+.layers{display:flex;justify-content:center;align-items:center;gap:2em;margin:1.4rem 0}
+.layers .matrix{margin:0}
+.prompt,.option{text-wrap:pretty}
+@media(max-width:620px){
+  .context{padding:.85rem;gap:.6rem}
+  .context>div{gap:.6rem;line-height:1.6}
+  .context b{min-width:2.1em}
+  .context+.options{margin-top:18px}
+  .quiz .progress{margin-bottom:18px}
+  .quiz .panel{padding:16px}
+  .quiz .options{margin-bottom:16px}
+  .quiz .kicker{letter-spacing:.1em}
+  .report details summary{font-size:.94rem}
+}
+

@@ -8,7 +8,7 @@ Choose a section for its project list, page source and getting-started notes.
 
 | 分区 · Section | 卡片数 · Cards | 说明 · Guides | 网页与源码 · Page and source |
 | --- | --- | --- | --- |
-| [芯片工作台 · Chip Workbench](workbench/README.md) | 5 | [中文](workbench/README_CN.md) · [EN](workbench/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/portal/workbench.html) · [`portal/workbench.html`](../../workbench.html) |
+| [芯片工作台 · Chip Workbench](workbench/README.md) | 6 | [中文](workbench/README_CN.md) · [EN](workbench/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/portal/workbench.html) · [`portal/workbench.html`](../../workbench.html) |
 | [个人项目 · Personal Projects](personal-projects/README.md) | 2 | [中文](personal-projects/README_CN.md) · [EN](personal-projects/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/portal/personal-projects.html) · [`portal/personal-projects.html`](../../personal-projects.html) |
 | [学习题库 · Study & Competitions](learning-quiz/README.md) | 5 | [中文](learning-quiz/README_CN.md) · [EN](learning-quiz/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/portal/learning-quiz.html) · [`portal/learning-quiz.html`](../../learning-quiz.html) |
 | [每日签到 · Daily Check-ins](checkin/README.md) | 5 | [中文](checkin/README_CN.md) · [EN](checkin/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/portal/checkin.html) · [`portal/checkin.html`](../../checkin.html) |

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="走进第一人称三维洁净室，从更衣风淋、清洗光刻到退场分析，亲手完成一片 GaN HEMT 教学晶圆。">
+<title>WaferLab · 晶圆工坊</title>
+<link rel="icon" href="mark.svg">
+<link rel="alternate icon" href="mark.ico">
+<link rel="stylesheet" href="lab.css">
+<script defer src="../vendor/three.min.js"></script>
+<script defer src="machines.js"></script>
+<script defer src="route.js"></script>
+<script defer src="journey.js"></script>
+<script defer src="rooms.js"></script>
+<script defer src="lab.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<main id="room">
+  <canvas id="view" aria-label="第一人称洁净室，拖动环视，使用 WASD 行走"></canvas>
+  <div id="fallback" hidden>当前浏览器无法显示三维场景，可用实验路线和操作按钮完成实验。</div>
+  <header>
+    <div class="brand glass"><a href="../index.html" title="返回观澜首页" aria-label="返回观澜首页" data-icon="back"></a><img src="mark.svg" alt=""><h1>晶圆工坊</h1><span>GaN HEMT</span></div>
+    <nav class="glass" aria-label="实验室工具">
+      <button id="help" data-icon="help" aria-label="操作指南" title="操作指南"></button>
+      <button id="audio" aria-label="音效"></button>
+      <button id="full" data-icon="full" aria-label="切换全屏" title="切换全屏"></button>
+      <button id="settings" data-icon="settings" aria-label="设置" title="设置"></button>
+    </nav>
+  </header>
+  <section class="mission glass" aria-label="当前任务">
+    <div class="row"><strong id="phase"></strong><button id="route">实验路线 <span data-icon="next"></span></button></div>
+    <div id="track"></div><div id="shift"></div>
+    <h2 id="task"></h2><p id="objective"></p>
+    <button id="action" class="primary"></button>
+  </section>
+  <button id="target" hidden><span class="diamond"></span><span id="distance"></span></button>
+  <span id="aim" aria-hidden="true"></span>
+  <button id="map" class="glass" title="查看实验路线" aria-label="查看实验路线"><canvas width="284" height="228"></canvas></button>
+  <div id="stick" aria-label="移动摇杆"><i></i></div>
+  <div id="tips" class="glass"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动</span><span><i data-icon="mouse"></i> 拖动环视</span><span><kbd>E</kbd> 交互</span><span><kbd>M</kbd> 路线</span></div>
+  <button id="sample" class="glass"><i class="wafer"></i><span><small>实验记录</small><b id="status"></b></span><i data-icon="next"></i></button>
+  <section id="run" aria-label="设备运行" hidden>
+    <div class="glass run-name"><b id="machine"></b><small>工艺透视 · 时间压缩演示</small></div>
+    <canvas id="schematic" width="720" height="460" aria-label="设备动作示意"></canvas>
+    <div class="glass controls">
+      <div class="row"><strong id="motion" aria-live="polite"></strong><b id="percent"></b></div>
+      <progress id="progress" max="1" value="0" aria-label="本次进度"></progress>
+      <div class="row"><span id="readout"></span><small id="left"></small></div>
+      <div class="row commands"><button id="abort">停止并调整</button><button id="speed" aria-label="切换演示速度">1×</button><button id="pause">暂停</button></div>
+    </div>
+  </section>
+  <output id="toast" class="glass" hidden></output>
+  <dialog id="modal" aria-labelledby="title">
+    <div class="row head"><h2 id="title"></h2><button data-icon="close" aria-label="关闭" id="close"></button></div>
+    <div id="body"></div>
+  </dialog>
+  <noscript>请启用 JavaScript 后进入实验室。</noscript>
+</main>
+</body>
+</html>

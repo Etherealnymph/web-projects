@@ -125,7 +125,9 @@
       item.firstElementChild.download = file.name;
       files.append(item);
     }
-    if (!files.children.length) files.append(node("li", "这个课程还没有 PPT。"));
+    if (!files.children.length) files.append(node("li", !info && location.protocol === "file:"
+      ? "本地模式下，请打开课件文件夹查看 PPT。"
+      : "这个课程还没有 PPT。"));
     query("#ppt-path").textContent = "courses/materials/" + sectionId + "/ppt/";
     const terms = info?.terms || [];
     displayTerms([...(category?.terms || []), ...terms]);
@@ -156,6 +158,7 @@
     } catch {
       enabled = false;
       display([]);
+      if (status) status.textContent = "未能读取课件目录。请通过课程服务打开，或查看本地文件夹。";
     } finally {
       refreshing = false;
     }
@@ -237,13 +240,79 @@
     return "专业词汇表已保存。";
   });
 
-  query("#material-refresh")?.addEventListener("click", refreshCatalog);
+  const refreshButton = query("#material-refresh");
+  if (refreshButton && location.protocol === "file:") {
+    const folder = node("a", "打开课件文件夹 ↗");
+    folder.id = "material-folder";
+    folder.href = url("materials/" + sectionId + "/ppt/");
+    folder.target = "_blank";
+    folder.rel = "noopener";
+    refreshButton.replaceWith(folder);
+  } else {
+    refreshButton?.addEventListener("click", refreshCatalog);
+  }
   window.addEventListener("course-progress", showReviews);
   window.addEventListener("storage", showReviews);
   showReviews();
-  if (!isDetail || Object.hasOwn(catalog, sectionId)) display([]);
+  if (!isDetail || location.protocol === "file:" || Object.hasOwn(catalog, sectionId)) display([]);
   // The offline hub already has its built-in courses and glossary. A file://
   // document cannot fetch the optional JSON catalog in Chrome or Edge.
-  if (isDetail || location.protocol !== "file:") refreshCatalog();
+  if (location.protocol !== "file:") refreshCatalog();
   if (canTryLocal) setInterval(() => { if (!document.hidden && enabled && !busy) refreshCatalog(); }, 4000);
+})();
+
+// React Bits #226 DotGrid, rendered as a small signal trace in Canvas 2D.
+// Copyright (c) 2026 David Haz. See ../portal/assets/React-Bits-LICENSE.md.
+(() => {
+  const hero = document.querySelector('[data-course-page] .course-hero');
+  if (!hero) return;
+  const canvas = document.createElement('canvas');
+  canvas.setAttribute('aria-hidden','true');
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  hero.append(canvas);
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+  const dark = matchMedia('(prefers-color-scheme: dark)');
+  const smootherstep = t => t*t*t*(t*(t*6-15)+10);
+  const phase = (document.body.dataset.section || '').length * .45;
+  let frame = 0, cursor;
+  function draw() {
+    frame = 0;
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h) return;
+    const ratio = Math.min(2,devicePixelRatio);
+    if (canvas.width !== Math.round(w*ratio) || canvas.height !== Math.round(h*ratio)) {
+      canvas.width = Math.round(w*ratio);
+      canvas.height = Math.round(h*ratio);
+    }
+    ctx.setTransform(ratio,0,0,ratio,0,0);
+    ctx.clearRect(0,0,w,h);
+    ctx.fillStyle = getComputedStyle(hero).getPropertyValue('--tone').trim();
+    for (let x = 4; x < w; x+=8) {
+      const u = x/w;
+      for (let y = 3; y < h; y+=7) {
+        const d = cursor ? Math.hypot(cursor.x-x,cursor.y-y) : Infinity;
+        const energy = smootherstep(Math.max(0,1-d/94));
+        const wave = Math.sin(u*10 + phase + energy*.9) * Math.sin(u*2.9) * h*.27;
+        const trace = Math.exp(-(((y-h/2-wave)/13)**2));
+        const radius = (.78 + 1.64*trace) * (1+.65*energy);
+        ctx.globalAlpha = Math.min(1,(.13 + .72*trace + .35*energy)*Math.min(1, u*3));
+        ctx.beginPath();
+        ctx.arc(x,y,radius,0,2*Math.PI);
+        ctx.fill();
+      }
+    }
+  }
+  function refresh() { if (!frame) frame=requestAnimationFrame(draw); }
+  function reset() { cursor=null; refresh(); }
+  hero.addEventListener('pointermove',event => {
+    if (!motion.matches || event.pointerType==='touch') return;
+    const rect=canvas.getBoundingClientRect();
+    cursor = {x:event.clientX-rect.left,y:event.clientY-rect.top};
+    refresh();
+  });
+  hero.addEventListener('pointerleave',reset);
+  motion.addEventListener('change',reset);
+  dark.addEventListener('change',refresh);
+  new ResizeObserver(refresh).observe(canvas);
 })();

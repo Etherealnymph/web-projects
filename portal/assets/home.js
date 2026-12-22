@@ -104,4 +104,69 @@
   }
   render();
   additions.hidden = true;
+
+  // Keep the first set as ordinary HTML so its links survive script-free use.
+  const posters = document.querySelector(".promos");
+  const nav = document.querySelector(".poster-nav");
+  const pages = [
+    [...posters.children],
+    [
+      ["field-drift/index.html","Field Drift","磁场飞行","切换极性，飞越七条磁场航线","portal/assets/covers/field-drift-864.jpg"],
+      ["OrbitPix/app/index.html","OrbitPix","影像工作室","剪视频、修照片，生成双语字幕","OrbitPix/app/assets/icon-256.png","orbitpix"],
+      ["ai-tools/index.html","AI 工具大全","智能助手","按用途找代码、创作和办公助手","portal/assets/covers/ai.webp","ai"]
+    ],
+    [
+      ["lunar-descent/index.html","近月点","登月救援","调整推力，驾驶登月舱着陆","lunar-descent/media/preview.png"],
+      ["riftwing/index.html","Riftwing","星环空战","在行星环中追击敌机","riftwing/media/battle.jpg"],
+      ["cellarium/index.html","Cellarium","生命游戏","并排比较两种细胞演化规则","cellarium/assets/preview.png"]
+    ]
+  ];
+  function poster([key, name, label, detail, src, style]){
+    const item = all.get(key);
+    const node = pages[0][0].cloneNode(true);
+    node.className = "card promo promo-" + (style || "photo");
+    node.removeAttribute("data-rb-lit");
+    node.removeAttribute("style");
+    node.dataset.key = key;
+    node.querySelector("a").href = key;
+    node.querySelector("img").src = src;
+    node.querySelector("h3").textContent = name;
+    node.querySelector("p").textContent = detail;
+    node.querySelector(".cover-tag").replaceChildren(icon(item.section.id)," "+label);
+    node.querySelector(".pin-btn").setAttribute("aria-label","收藏 "+name);
+    return node;
+  }
+  let current = 0;
+  function flip(direction) {
+    current = (current + direction + pages.length) % pages.length;
+    const items = pages[current];
+    if (Array.isArray(items[0])) pages[current] = items.map(poster);
+    posters.replaceChildren(...pages[current]);
+    nav.querySelector("span").textContent = (current+1)+" / "+pages.length;
+    document.dispatchEvent(new Event("portal:cards-rendered"));
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      [...posters.children].forEach((card,index)=>card.animate([
+        {opacity:.35,translate:(direction*30)+"px 0"},{opacity:1,translate:"0 0"}
+      ],{duration:330,delay:index*45,fill:"backwards",easing:"cubic-bezier(.2,.7,.2,1)"}));
+    }
+  }
+  nav.firstElementChild.addEventListener("click",()=>flip(-1));
+  nav.lastElementChild.addEventListener("click",()=>flip(1));
+  nav.hidden=false;
+  let origin;
+  posters.addEventListener("pointerdown",event=>{
+    if (event.isPrimary && event.pointerType==="touch") origin = event.clientX;
+  });
+  posters.addEventListener("pointercancel",()=>{ origin=null; });
+  posters.addEventListener("pointerup",event=>{
+    if (origin == null || !event.isPrimary) return;
+    const dx = event.clientX-origin;
+    origin=null;
+    if (Math.abs(dx)>56) {
+      const suppress=event=>{event.preventDefault();event.stopPropagation()};
+      posters.addEventListener("click",suppress,{capture:true,once:true});
+      setTimeout(()=>posters.removeEventListener("click",suppress,true),350);
+      flip(dx<0?1:-1);
+    }
+  });
 })();

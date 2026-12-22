@@ -57,12 +57,13 @@ PocketArcade 的 38 个在线入口支持应用内和默认浏览器两种方式
 
 ## 最近收录
 
-在首页「项目目录」选择 **最近收录**，可翻页查看 27 个入口。页脚的「本站已运行」从北京时间 **2026 年 11 月 20 日零点** 起算，按当前时间显示累计天、时、分、秒。刷新或切换设备后继续使用同一起点。
+在首页「项目目录」选择 **最近收录**，可翻页查看 28 个入口。页脚的「本站已运行」从北京时间 **2026 年 11 月 20 日零点** 起算，按当前时间显示累计天、时、分、秒。刷新或切换设备后继续使用同一起点。
 
 直接双击首页时，需要 HTTP 的新增页面会先打开[本地启动指南](portal/local-services.html)。通过静态服务访问首页即可直接进入这些页面。知集、博客平台和 A 股行情后端各有单独的服务。
 
 | 项目 | 用途 | 入口 |
 | --- | --- | --- |
+| [WaferLab · 晶圆工坊](hemt/index.html) | 在三维洁净室制作氮化镓晶体管，测量转移和输出特性。 | [WaferLab](hemt/README.md) |
 | [HumanBench · 人脑算力测试](humanbench/index.html) | 完成 27 道题，生成六维报告，查看逐题解析。 | [离线版](humanbench/outputs/20261222-humanbench/Humanbench.html) |
 | [InkRun · 文档与代码编辑器](portal/downloads.html#inkrun) | 离线补全变量、函数和参数，自动配对括号及引号。支持 SH 和 BAT 编辑、交互运行、转换和 AI 编程。 | [打开](https://etherealnymph.github.io/web-projects/portal/downloads.html#inkrun) · [说明](InkRun/README.md) |
 | [Starbloom](starbloom/index.html) | 骑乘青龙、凤凰等十二种坐骑，可跟随动物或用双滑杆自由飞行，探访星环、月宫与六段神话。 | [打开](https://etherealnymph.github.io/web-projects/starbloom/index.html) · [说明](starbloom/README.md) |
@@ -93,11 +94,11 @@ PocketArcade 的 38 个在线入口支持应用内和默认浏览器两种方式
 
 ## 主题分区
 
-11 个分区合计 128 张卡片。按主链接去重后，[全站搜索](portal/search.html) 收录 109 个项目。同一项目在不同分区共用收藏状态。
+11 个分区合计 129 张卡片。按主链接去重后，[全站搜索](portal/search.html) 收录 110 个项目。同一项目在不同分区共用收藏状态。
 
 | 分区说明 | 卡片数 | 内容 | 网页与源码 |
 | --- | --- | --- | --- |
-| [芯片工作台](portal/docs/sections/workbench/README_CN.md) | 5 | 电路仿真、拓扑探索与数字逻辑 | [打开](https://etherealnymph.github.io/web-projects/portal/workbench.html) · [`portal/workbench.html`](portal/workbench.html) |
+| [芯片工作台](portal/docs/sections/workbench/README_CN.md) | 6 | 电路仿真、拓扑探索与数字逻辑 | [打开](https://etherealnymph.github.io/web-projects/portal/workbench.html) · [`portal/workbench.html`](portal/workbench.html) |
 | [个人项目](portal/docs/sections/personal-projects/README_CN.md) | 2 | 私人写作与工程札记 | [打开](https://etherealnymph.github.io/web-projects/portal/personal-projects.html) · [`portal/personal-projects.html`](portal/personal-projects.html) |
 | [学习题库](portal/docs/sections/learning-quiz/README_CN.md) | 5 | 课程、题库、竞赛、师资查询和大创招募 | [打开](https://etherealnymph.github.io/web-projects/portal/learning-quiz.html) · [`portal/learning-quiz.html`](portal/learning-quiz.html) |
 | [每日签到](portal/docs/sections/checkin/README_CN.md) | 5 | 常用服务的签到和个人中心入口 | [打开](https://etherealnymph.github.io/web-projects/portal/checkin.html) · [`portal/checkin.html`](portal/checkin.html) |

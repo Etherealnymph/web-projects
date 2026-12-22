@@ -3,15 +3,19 @@ window.PORTAL_DATA = [
     "id": "workbench",
     "title": "芯片工作台",
     "subtitle": "从设计到验证",
-    "desc": "交互式工作台：电路仿真、模拟拓扑、札记、逻辑门与微型世界。",
+    "desc": "交互式工作台：晶圆制造、电路仿真、模拟拓扑、札记与逻辑门。",
     "accent": "#6366f1",
     "icon": "∿",
-    "total": 5,
+    "total": 6,
     "sub_categories": [
       {
         "tag": "交互工作台",
-        "count": 4,
+        "count": 5,
         "preview": [
+          {
+            "title": "晶圆工坊 · GaN HEMT",
+            "icon": "GaN"
+          },
           {
             "title": "硅间札记",
             "icon": "笺"
@@ -57,6 +61,24 @@ window.PORTAL_DATA = [
           }
         ],
         "search": "AnalogIC Analog IC 模拟IC 模拟集成电路 观澜子站 模拟电路 芯片设计 Cadence 前仿真 电路图 论文检索 CircuitJS",
+        "section": "workbench",
+        "sectionTitle": "芯片工作台"
+      },
+      {
+        "title": "晶圆工坊 · GaN HEMT",
+        "icon": "GaN",
+        "tag": "交互工作台",
+        "desc": "从更衣风淋、取样和三轮清洗光刻，到探针测试、离场换装与电脑分析，体验完整的一天。",
+        "entries": [
+          {
+            "href": "hemt/index.html",
+            "target": "",
+            "rel": "",
+            "span": "hemt/index.html",
+            "label": "进入洁净室 →"
+          }
+        ],
+        "search": "WaferLab 晶圆工坊 氮化镓 GaN HEMT 高电子迁移率晶体管 3D 第一人称 半导体 光刻 退火 电子气 工艺 转移特性 输出特性 探针台",
         "section": "workbench",
         "sectionTitle": "芯片工作台"
       },
@@ -1274,7 +1296,7 @@ window.PORTAL_DATA = [
         "title": "HumanBench · 人脑算力测试",
         "icon": "HB",
         "tag": "学习训练",
-        "desc": "挑战 27 道逻辑、数学、语言、空间、记忆和观察题，查看六维雷达图、趣味参数量和逐题解析。",
+        "desc": "用 27 道大模型评测风格的题考考自己。追踪多轮对话、执行指令、核对证据，生成六维报告。",
         "entries": [
           {
             "href": "humanbench/index.html",
@@ -1284,7 +1306,7 @@ window.PORTAL_DATA = [
             "label": "开始评测 →"
           }
         ],
-        "search": "HumanBench Human Benchmark 人类基准测试 人脑算力测试 能工智人 智力测试 大模型 参数量 脑力 记忆力 六维报告 认知能力",
+        "search": "HumanBench Human Benchmark 人类基准测试 人脑算力测试 能工智人 智力测试 AI评测 大模型 参数量 脑力 六维报告 认知能力 指令遵循 事实核验 上下文追踪 数学推理 空间推理 逻辑推理 代码执行",
         "section": "projects",
         "sectionTitle": "本地项目"
       },
@@ -3279,7 +3301,7 @@ window.PORTAL_SECTIONS = [
     "id": "workbench",
     "title": "芯片工作台",
     "subtitle": "从设计到验证",
-    "desc": "交互式工作台：电路仿真、模拟拓扑、札记、逻辑门与微型世界。",
+    "desc": "交互式工作台：晶圆制造、电路仿真、模拟拓扑、札记与逻辑门。",
     "accent": "#6366f1",
     "icon": "∿"
   },

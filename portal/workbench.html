@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -18,7 +18,7 @@
     if (appMode) root.dataset.guanlan = appMode[1];
     let saved;
     try { saved = localStorage.getItem("portal:theme"); } catch {}
-    root.dataset.theme = root.dataset.guanlan || saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    root.dataset.theme = root.dataset.guanlan || saved || "dark";
   }
 </script>
 <link rel="stylesheet" href="assets/site.css">
@@ -29,6 +29,10 @@
 <script defer src="assets/frame.js"></script>
 <script defer src="assets/site.js"></script>
 <script defer src="assets/sections.js"></script>
+<link rel="stylesheet" href="assets/optics.css">
+<script defer src="assets/optics.js"></script>
+<link rel="stylesheet" href="assets/voyage.css">
+<script defer src="assets/voyage.js"></script>
 </head>
 
 <body id="top" data-root="../" data-portal="workbench" data-section="workbench">
@@ -52,6 +56,7 @@
     <div class="project-grid" id="cardsGrid"></div>
     <div class="no-results" id="emptyState" hidden>没有匹配的项目。<button type="button" id="resetFilter">清除筛选</button></div>
     <noscript><div class="offline-nav"><a href="https://etherealnymph.github.io/analogic/index.html" target="_blank" rel="noopener noreferrer">AnalogIC · 观澜模拟集成电路</a>
+        <a href="../hemt/index.html">晶圆工坊 · GaN HEMT</a>
         <a href="../silicon-notes/index.html">硅间札记</a>
         <a href="../analog-atlas/index.html">硅海图谱</a>
         <a href="../circuit-lab/index.html">观澜电路</a>

@@ -57,12 +57,13 @@ Reorder clips, adjust playback speed, insert title cards and export individual c
 
 ## Recent additions
 
-Choose **最近收录** in the homepage directory for the 27 recent additions. The footer counts days, hours, minutes and seconds from **20 November 2026 at 00:00 Beijing time (UTC+8)**. It uses the same start time after a reload or device change.
+Choose **最近收录** in the homepage directory for the 28 recent additions. The footer counts days, hours, minutes and seconds from **20 November 2026 at 00:00 Beijing time (UTC+8)**. It uses the same start time after a reload or device change.
 
 When opened from a local file, pages that need HTTP point to the [setup guide](portal/local-services.html). With the static server running, the portal opens them directly. Campus Market, Blog Platform and Stock Quote API each require a separate service.
 
 | Project | What it does | Entry |
 | --- | --- | --- |
+| [WaferLab · 晶圆工坊](hemt/index.html) | Fabricate and test a GaN HEMT in a first-person cleanroom. | [WaferLab](hemt/README.md) |
 | [HumanBench](humanbench/index.html) | Answer 27 questions, view a six-axis chart and review each solution. | [Offline version](humanbench/outputs/20261222-humanbench/Humanbench.html) |
 | [InkRun](portal/downloads.html#inkrun) | Complete names, pair brackets and quotes, edit SH and BAT scripts, run interactive examples or connect an AI assistant. | [Visit](https://etherealnymph.github.io/web-projects/portal/downloads.html#inkrun) · [Guide](InkRun/README.md) |
 | [Starbloom](starbloom/index.html) | Ride any of twelve companions through planetary rings, follow their lead or steer with two touch controls. Discover six myths, including three at the Moon Palace. | [Visit](https://etherealnymph.github.io/web-projects/starbloom/index.html) · [Guide](starbloom/README.md) |
@@ -93,11 +94,11 @@ When opened from a local file, pages that need HTTP point to the [setup guide](p
 
 ## Sections
 
-The 11 sections contain 128 cards. [Site search](portal/search.html) groups them by primary URL into 109 projects. A bookmark follows the same project across sections.
+The 11 sections contain 129 cards. [Site search](portal/search.html) groups them by primary URL into 110 projects. A bookmark follows the same project across sections.
 
 | Section | Cards | What you can do | Page and source |
 | --- | --- | --- | --- |
-| [Chip Workbench](portal/docs/sections/workbench/README_EN.md) | 5 | Circuit simulation, analog topologies and digital logic | [Visit](https://etherealnymph.github.io/web-projects/portal/workbench.html) · [`portal/workbench.html`](portal/workbench.html) |
+| [Chip Workbench](portal/docs/sections/workbench/README_EN.md) | 6 | Circuit simulation, analog topologies and digital logic | [Visit](https://etherealnymph.github.io/web-projects/portal/workbench.html) · [`portal/workbench.html`](portal/workbench.html) |
 | [Personal Projects](portal/docs/sections/personal-projects/README_EN.md) | 2 | Private writing and engineering notes | [Visit](https://etherealnymph.github.io/web-projects/portal/personal-projects.html) · [`portal/personal-projects.html`](portal/personal-projects.html) |
 | [Study & Competitions](portal/docs/sections/learning-quiz/README_EN.md) | 5 | Courses, quizzes, competitions, faculty profiles and student projects | [Visit](https://etherealnymph.github.io/web-projects/portal/learning-quiz.html) · [`portal/learning-quiz.html`](portal/learning-quiz.html) |
 | [Daily Check-ins](portal/docs/sections/checkin/README_EN.md) | 5 | Check-in pages and service dashboards | [Visit](https://etherealnymph.github.io/web-projects/portal/checkin.html) · [`portal/checkin.html`](portal/checkin.html) |
