@@ -1,7 +1,9 @@
 // Station faces point along local +Z. The last coordinate is an integral number of quarter turns.
+// World coordinates for the interlock, local depths for the two banks on either side.
+const shower={x:3.8,inner:5.65,outer:9.55,stand:8.27,outlet:.795,banks:[.41,1.4],rows:[.43,.901,1.372,1.843,2.314]}
 const stations=[[0,0,0],[1.14,-4.1,1],[1.14,-8.2,1],[1.14,-12.3,1],
   [10.67,-11.4,-1],[10.67,-7.3,-1],[10.67,-3.2,-1],[10.67,1,-1],
-  [.1,7.7,0],[3.8,7,0],[-3.37,-.94,0],[8.05,7,2],[-3.36,7.8,0]]
+  [.1,7.7,0],[shower.x,shower.inner,0],[-3.37,-.94,0],[8.05,7,2],[-3.36,7.8,0]]
 const toolNames=['外延生长炉','隔离刻蚀机','掩模对准曝光机','电子束蒸镀台','快速退火炉','清洗涂胶台','显影与剥离台','探针测试台','更衣柜','风淋室','样品柜','洁净室出口','分析电脑']
 const families={
   hemt:{name:'GaN HEMT',title:'氮化镓高电子迁移率管',note:'三轮光刻、欧姆接触和双指肖特基栅。挑战负栅压关断。',sample:'AlGaN / AlN / GaN',budget:1700},
@@ -16,7 +18,7 @@ const rates={
   albany:['奥尔巴尼大学 · Extrion 标准费率，最低 $200 / 次','https://www.albany.edu/ion-beam-lab/usage-fees'],
   tamu:['得州农工大学 AggieFab · G&P CMP，企业按 $55 × 3','https://aggiefab.tamu.edu/fees/'],
   si:['UniversityWafer · 100 mm 硅片 #1114','https://order.universitywafer.com/default.aspx?cat=Silicon&diam=100mm'],
-  gan:['MSE Supplies · 2 英寸半绝缘 GaN 模板','https://www.msesupplies.com/collections/gan-epitaxial-wafers-gan-epi-wafers/mse-pro-wafers-and-substrates']
+  gan:['MSE Supplies · 2 英寸半绝缘 GaN 模板','https://www.msesupplies.com/collections/gallium-nitride-gan-template-on-sapphire-0001-n-type-p-type-semi-insulating/products/mse-pro-2-inch-semi-insulating-gan-2-um-gallium-nitride-template-on-sapphire-0001-1']
 }
 const costs={
   free:[],si:[['硅片',14.62,0,'si']],gan:[['GaN 模板',899.95,0,'gan'],['MOCVD 外延估算',196,60,'utah']],

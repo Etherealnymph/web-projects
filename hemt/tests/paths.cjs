@@ -41,7 +41,7 @@ function explore(){
       tryStart(+x.toFixed(3),+z.toFixed(3),n)
     if(['air','stock','change'].includes(n.key)){
       for(const chamber of [3.8,8.05])for(const dx of [-.66,-.05,0,.66])
-        for(const z of [6.36,6.64,6.71,7,7.31,7.36,7.8,8.13,8.16,8.6,9.19,9.23,9.55,9.86,9.91,10.08])
+        for(const z of [5.01,5.03,5.29,5.32,5.65,5.98,6.01,6.36,6.64,6.71,7,7.31,7.36,7.8,8.13,8.16,8.6,9.19,9.23,9.55,9.86,9.91,10.08])
           tryStart(chamber+dx,z,n)
     }
   }

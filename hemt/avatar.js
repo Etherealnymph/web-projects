@@ -2,7 +2,7 @@
 function tailor(T){
   const sphere=new T.SphereGeometry(1,24,16),cylinder=new T.CylinderGeometry(1,1,1,20)
   const colors=new Map()
-  const yellow=0xffb523,cream=0xffdfa2,blue=0x137ea1,snow=0xe9f8ff,fabric=0xb4def0,seal=0x244563
+  const blue=0x137ea1,snow=0xe9f8ff,fabric=0xb4def0,seal=0x244563
   function group(root,x=0,y=0,z=0){
     const o=new T.Group();root.add(o);o.position.set(x,y,z);return o
   }
@@ -90,169 +90,129 @@ function tailor(T){
     sew(o,true)
     return o
   }
-  function mascot(root,shadow){
-    const hero=group(root),body=group(hero),head=group(body,0,1.101,.017)
-    const profile=[[.124,0],[.138,.157],[.191,.254],[.303,.326],[.46,.361],[.615,.344],[.754,.294],[.884,.196],[.989,0]]
-    const torso=shape(body,yellow,profile,.905)
-    const belly=[],pts=torso.geometry.attributes.position
-    const gold=new T.Color(yellow),warm=new T.Color(cream),shade=new T.Color()
-    for(let i=0;i<pts.count;i++){
-      const x=pts.getX(i),y=pts.getY(i),z=pts.getZ(i)
-      const d=(x/.248)**2+((y-.468)/.29)**2
-      shade.copy(gold).lerp(warm,z>0?T.MathUtils.smoothstep(1-d,-.22,.27):0)
-      belly.push(shade.r,shade.g,shade.b)
-    }
-    torso.geometry.setAttribute('color',new T.Float32BufferAttribute(belly,3))
-    torso.material=new T.MeshPhongMaterial({vertexColors:true,shininess:15,specular:0x111111})
-    // Displace the same continuous cheek surface so the muzzle has no intersecting sphere seam.
-    const face=shape(head,yellow,[[-.314,0],[-.303,.163],[-.256,.265],[-.196,.316],[-.099,.345],[.036,.328],[.164,.278],[.269,.181],[.31,.073],[.315,0]],.971)
-    const fp=face.geometry.attributes.position
-    for(let i=0;i<fp.count;i++){
-      const x=fp.getX(i),y=fp.getY(i),z=fp.getZ(i)
-      if(z>0)fp.setZ(i,z+.034*Math.exp(-((x/.18)**2+((y+.14)/.089)**2)))
-    }
-    face.geometry.computeVertexNormals()
-    for(const side of [-1,1]){
-      const eye=group(head,side*.157,-.004,.276)
-      eye.rotation.y=side*.433
-      ball(eye,0xd58d23,0,0,0,.069,.071,.025)
-      ball(eye,0x372813,0,0,.009,.06,.064,.031)
-      ball(eye,0x377f35,0,0,.013,.055,.059,.032,70)
-      ball(eye,0x100f0b,0,.004,.023,.044,.048,.028,90)
-      ball(eye,0xffffff,-.014,.024,.05,.009,.01,.004)
-      ball(eye,0xd0fff1,.013,-.005,.052,.004,.004,.002)
-      sew(eye,true)
-    }
-    pipe(head,0xd48a1d,[[-.031,-.125,.363],[0,-.134,.363],[.033,-.125,.363]],.0028)
-    const hood=group(head),suit=group(body)
-    const shell=add(hood,new T.SphereGeometry(1,48,28,0,Math.PI*2,.929,Math.PI-.929),snow,0,-.022,.01,.381,.408,.369)
-    shell.rotation.x=Math.PI/2
-    ring(hood,blue,0,-.022,.253,.305,.017,.972)
-    ball(hood,fabric,0,-.205,.273,.245,.121,.117)
-    for(let i=0;i<3;i++)pipe(hood,snow,[[-.17,-.164-.033*i,.35],[0,-.17-.033*i,.392],[.17,-.164-.033*i,.35]],.005)
-    shape(suit,fabric,profile.map(([y,r])=>[y,r*1.057]),.953)
-    ring(suit,blue,0,.353,0,.365,.018,.949).rotation.x=Math.PI/2
-    pipe(suit,blue,[[0,.24,.29],[0,.466,.374],[0,.61,.351],[0,.798,.268]],.01)
-    for(const side of [-1,1]){
-      pipe(suit,blue,[[side*.088,.821,-.184],[side*.221,.75,-.21],[side*.31,.605,-.182]],.014)
-      pipe(suit,snow,[[side*.038,.707,-.306],[side*.181,.65,-.299],[side*.238,.632,-.245]],.008)
-    }
-    ball(suit,blue,.144,.611,.326,.055,.042,.015).rotation.y=.45
-    sew(hood,true);sew(suit,true)
-    const limbs=[]
-    for(const side of [-1,1]){
-      const arm=group(body,side*.299,.758,-.002)
-      arm.rotation.z=side*.275
-      ball(arm,yellow,0,-.14,0,.101,.216,.113)
-      const sleeve=group(arm),glove=group(arm)
-      ball(sleeve,snow,0,-.12,0,.116,.212,.124)
-      add(sleeve,cylinder,blue,0,-.272,0,.099,.05,.104)
-      ball(glove,0x6dd8d5,0,-.316,.008,.092,.103,.093)
-      ball(glove,0x6dd8d5,-side*.048,-.297,.074,.046,.057,.041)
-      const leg=group(body,side*.198,.27,.011)
-      ball(leg,yellow,0,-.138,0,.117,.161,.119)
-      ball(leg,yellow,0,-.204,.024,.119,.079,.139)
-      for(let k=-1;k<=1;k++)ball(leg,0x9f602e,k*.056,-.238,.152-Math.abs(k)*.017,.022,.022,.025)
-      const shoe=group(leg,0,-.283,0);shoe.scale.setScalar(1.17);boot(shoe)
-      sew(leg);sew(shoe,true);sew(sleeve);sew(glove)
-      limbs.push({arm,sleeve,glove,leg,shoe,side})
-    }
-    if(shadow){
-      const shade=new T.Mesh(new T.PlaneGeometry(1.42,1.06),new T.MeshBasicMaterial({map:shadow,transparent:true,depthWrite:false}))
-      shade.rotation.x=-Math.PI/2;shade.position.y=.021;hero.add(shade)
-    }
-    function update(kit,phase,amount,spread=0){
-      hood.visible=kit>=2;suit.visible=kit>=3
-      body.position.y=.026+amount*.041*Math.abs(Math.sin(phase))
-      body.rotation.z=amount*.05*Math.sin(phase)
-      head.rotation.z=-body.rotation.z*.69
-      head.rotation.x=-.126+amount*.04*Math.sin(phase*2)
-      for(const {arm,leg,side,sleeve,glove,shoe} of limbs){
-        sleeve.visible=suit.visible;glove.visible=kit>=5;shoe.visible=kit>=4
-        arm.rotation.z=side*(.275+.72*spread)
-        arm.rotation.x=-side*amount*.53*Math.sin(phase)
-        leg.rotation.x=side*amount*.59*Math.sin(phase)
-        leg.position.y=.27+amount*.053*Math.max(0,side*Math.cos(phase))
-      }
-    }
-    return {hero,update}
+  function mascot(root,shadow,tint){
+    return makeDragon(T,root,shadow,{group,add,ball,pipe,ring,sew,cylinder,boot,tint})
   }
   return {mascot,lockerOutfit}
 }
 
-// Lightweight fitting mirror for a browser with Canvas 2D only.
-function drawKitPortrait(g,w,h,level,yaw){
-  const scale=Math.min(w/168,h/213)
-  g.translate(w/2,h/2);g.scale(scale,scale)
-  const hood=level>=2,suit=level>=3,boots=level>=4,gloves=level>=5
-  const t=Math.sin(yaw),front=Math.cos(yaw),dx=t*25
-  const ivory=['#fffeff','#e6f6ff','#88acca'],gold=['#ffea7b','#ffc02a','#ea8523']
-  const fabric=suit?ivory:gold,blue=['#78ffff','#15c4d5','#1089b4']
+// Lightweight fitting mirror for devices without a WebGL context. Project each
+// joint from its local side and depth, then paint far to near around the torso.
+function drawKitPortrait(g,w,h,level,yaw,time=0){
+  const scale=Math.min(w/163,h/218),hood=level>=2,suit=level>=3,boots=level>=4,gloves=level>=5
+  const t=Math.sin(yaw),front=Math.cos(yaw),turn=Math.abs(t),stride=Math.sin(time*7.8),lift=Math.cos(time*7.8)
+  const ivory=['#fffeff','#e6f6ff','#88acca'],gold=['#ffe66b','#ffbf31','#e68823']
+  const fabric=suit?ivory:gold,blue=['#dafff9','#62e0d4','#249eae'],seam='#277694'
+  const sides=t>0?[1,-1]:[-1,1]
+  const shade=(x,y,r,colors)=>{
+    if(typeof colors==='string')return colors
+    const fill=g.createRadialGradient(x-r*.28,y-r*.43,0,x,y,r*1.09)
+    fill.addColorStop(0,colors[0]);fill.addColorStop(.62,colors[1]);fill.addColorStop(1,colors[2])
+    return fill
+  }
   function oval(x,y,rx,ry,paint,tilt=0){
     g.beginPath();g.ellipse(x,y,rx,ry,tilt,0,Math.PI*2)
-    if(typeof paint==='string')g.fillStyle=paint
-    else{
-      const gradient=g.createRadialGradient(x-rx*.22,y-ry*.52,0,x,y,Math.max(rx,ry)*1.12)
-      gradient.addColorStop(0,paint[0]);gradient.addColorStop(.67,paint[1]);gradient.addColorStop(1,paint[2])
-      g.fillStyle=gradient
-    }
-    g.fill()
+    g.fillStyle=shade(x,y,Math.max(rx,ry),paint);g.fill()
   }
-  function line(a,b,c,d,color,width){
+  function line(x,y,x1,y1,color,width,cx=(x+x1)/2,cy=(y+y1)/2){
     g.strokeStyle=color;g.lineWidth=width;g.lineCap='round'
-    g.beginPath();g.moveTo(a,b);g.lineTo(c,d);g.stroke()
+    g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(cx,cy,x1,y1);g.stroke()
   }
-  oval(0,87,62,10,'#03193363')
-  const sides=[-1,1]
-  const arm=s=>{
-    const x=s*(34+Math.abs(front)*14),y=18+s*t*7
-    oval(x,y,12,31,fabric,-s*.26)
-    if(suit)line(x+s*11,y+21,x-s*4,y+24,'#3286ae',3.3)
-    oval(x+4*s,y+29,9,10,gloves?blue:gold)
+  function tail(){
+    g.save()
+    g.translate(-t*28,45);g.scale((t>0?1:-1)*(.47+.53*turn),1)
+    g.rotate(-.08*stride)
+    if(!suit)for(let i=0;i<4;i++)oval(-6-10*i,-13+i*3,5-i*.67,6-i*.63,'#ec9125')
+    g.beginPath();g.moveTo(2,-24);g.bezierCurveTo(-14,-18,-21,4,-53,-6)
+    g.bezierCurveTo(-44,18,-25,20,-9,16);g.quadraticCurveTo(19,9,2,-24)
+    g.fillStyle=shade(-25,0,28,fabric);g.fill();g.restore()
   }
-  for(const s of sides){
-    if(s*t<0)arm(s)
-    const x=s*(16+6*Math.abs(front)),y=66+s*t*3
-    oval(x,y,16,23,fabric)
-    oval(x+t*5,y+13,19,11,boots?ivory:gold)
-    if(boots)line(x-15,y+4,x+15,y+4,'#307eab',3)
-    else if(front>0)for(let i=-1;i<=1;i++)oval(x+7*i+t*7,y+20,2.7,2.6,'#af6629')
+  function arm(side){
+    const x=side*45*front,y=11+side*t*4
+    g.save();g.translate(x,y);g.rotate(-side*(.17*front+.38*stride*t))
+    oval(0,0,11.8,31.2,fabric)
+    if(suit){
+      line(-9,19,9,19,seam,3)
+      line(side*5,-18,side*5,13,'#8cbed1',1.4,side*11,-4)
+    }
+    oval(0,25,gloves?10:8,9,gloves?blue:gold)
+    for(const j of [-1,0,1])oval(4.3*j,32-1.2*Math.abs(j),2.4,gloves?3.7:2.2,gloves?'#55beba':'#95522b')
+    g.restore()
   }
-  oval(0,25,47,52,fabric)
-  if(front>-.08){
-    if(!suit)oval(dx,30,31*Math.max(.36,front),35,['#fff9ce','#ffe5a9','#f8c57a'])
+  function foot(side){
+    const x=side*(27*front-14*stride*t),y=71+side*t*3-(time?Math.max(0,side*lift*7):0)
+    g.save();g.translate(x,y);g.rotate(-side*stride*t*.22)
+    oval(0,-2,16,25,fabric)
+    if(boots){
+      oval(t*5,14,18+turn*6,9,'#173852')
+      oval(t*5,9,18+turn*6,12,ivory)
+      line(-15,-1,15,-1,seam,3,0,3)
+      line(-14,11,16,11,'#76b2cd',1.3,1,15)
+    }else{
+      oval(t*4,11,15+turn*6,11,gold)
+      if(front>-.1)for(const j of [-1,0,1])oval(j*9*front+t*(21-3*Math.abs(j)),19-j*t,3.4,3.05,'#95522b')
+    }
+    g.restore()
+  }
+  g.save();g.translate(w/2,h/2);g.scale(scale,scale)
+  oval(0,92,62,10,'#03193363')
+  g.translate(10*t,-Math.abs(stride)*1.7)
+  if(front>=0)tail()
+  arm(sides[0])
+  for(const s of sides)foot(s)
+  oval(0,24,48,55,fabric)
+  if(front>=0){
+    if(!suit)oval(t*34,33,32*(.34+.66*front),37,['#fff5d1','#ffdda5','#f3b66b'])
     else{
-      line(dx,0,dx,70,'#3f8aa8',2);line(dx+2,0,dx+2,70,'#fff',1.4)
-      line(dx-4,9,dx+4,9,'#247ea8',4)
-      if(front>.55){
-        line(dx+9,20,dx+24,20,'#14a79f',5)
-        line(dx+10,24,dx+23,24,'#72afbd',1.2)
-        line(dx+11,26,dx+22,26,'#72afbd',1)
+      line(t*37,-3,t*23,67,seam,2.4,t*54,44)
+      line(t*37+1,-3,t*23+1,67,'#effaff',1.1,t*54+1,44)
+      if(front>.45){
+        const x=t*38+front*16
+        g.fillStyle='#fff';g.fillRect(x-7,10,14,11)
+        g.fillStyle=seam;g.fillRect(x-7,10,14,3)
+        for(let j=-4;j<=4;j+=2)g.fillRect(x+j,15,1,4)
       }
     }
-  }
-  for(const s of sides)if(s*t>=0)arm(s)
-  if(suit)oval(0,-2,38,7,'#3f85a9')
-  oval(0,-44,50,48,hood?ivory:gold)
-  if(front<-.32)return
-  const face=36*Math.max(.45,front),cx=t*28
-  if(hood){
-    oval(cx,-40,face+7,33,'#235477')
-    oval(cx,-42,face+4,29,'#9ed3e0')
-    oval(cx,-42,face+2,27,'#ffc12e')
-  }
-  for(const s of sides){
-    if(s*t>0&&front<.23)continue
-    const x=cx+s*.584*face,y=-49
-    oval(x,y,9,10.5,'#806322');oval(x,y,8,9.5,'#71a32c')
-    oval(x,y-1,6.7,8,'#0c201d');oval(x-2.7,y-4,2.45,2.3,'#fff')
-    oval(x+2,y+1,1,1,'#b2ffe2')
-  }
-  if(hood){
-    oval(cx,-25,face*.87,14,['#ffffff','#f7fdff','#a2cfe4'])
-    for(let i=0;i<2;i++)line(cx-face*.56,-26+i*5,cx+face*.56,-26+i*5,'#a9d1e4',1.2)
   }else{
-    g.beginPath();g.moveTo(cx-6,-27);g.quadraticCurveTo(cx,-23,cx+6,-27)
-    g.strokeStyle='#cf8525';g.lineWidth=1.2;g.stroke()
+    if(suit)line(-39,7,39,7,seam,2,0,-4)
+    tail()
   }
+  if(suit)line(-42,51,42,51,seam,2.8,0,58)
+  arm(sides[1])
+  const shadow=g.createRadialGradient(4*t,-6,1,4*t,-6,30)
+  shadow.addColorStop(0,'#4b22004b');shadow.addColorStop(1,'#4b220000')
+  g.fillStyle=shadow;g.fillRect(4*t-30,-36,60,60)
+  g.translate(t*9,0)
+  const face=t*38
+  g.beginPath();g.moveTo(0,-97)
+  g.bezierCurveTo(33,-97,48,-69,48,-38)
+  g.bezierCurveTo(48,-10,28,-4,0,-4)
+  g.bezierCurveTo(-28,-4,-48,-10,-48,-38)
+  g.bezierCurveTo(-48,-69,-33,-97,0,-97)
+  g.fillStyle=shade(0,-47,52,hood?ivory:gold);g.fill()
+  if(hood&&front<.25)line(-t*11,-95,-t*11,-6,'#8db6c8',1.5,-t*63,-55)
+  if(front>-.38){
+    const width=37*(.36+.64*Math.max(0,front))
+    if(hood){
+      oval(face,-44,width+4,37,seam)
+      oval(face,-44,width+1,35,'#93cbdb')
+      oval(face,-44,width-1,33,gold)
+    }else if(turn>.6)oval(face,-31,14+5*turn,19,['#ffc539','#fcb22b','#f6a42a'])
+    for(const s of sides){
+      if(s*t>0&&front<.52)continue
+      const x=face+s*22*front,r=8.8*(.54+.46*Math.max(0,front))
+      oval(x,-53,r+2,11.7,'#ce8c33')
+      oval(x,-53,r,9.1,'#172921')
+      oval(x,-53,r*.88,8.1,['#23522b','#60a22e','#183b29'])
+      oval(x,-54,r*.65,6.3,'#091617')
+      oval(x-r*.28,-54,1.39,1.39,'#fff')
+      oval(x+r*.32,-52,.81,.81,'#98b5bf')
+    }
+    if(hood){
+      const x=t*48
+      oval(x,-30,width*.96,17,ivory)
+      for(let i=0;i<3;i++)line(x-width*.72,-35+i*5,x+width*.72,-35+i*5,'#afcddd',1.35,x,-29+i*5)
+    }else if(front>0)line(t*51-6*front,-31,t*51+6*front,-31,'#ca7e20',1.16,t*51,-28)
+  }
+  g.restore()
 }

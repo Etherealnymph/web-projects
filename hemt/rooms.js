@@ -1,5 +1,5 @@
 // The suite is south of the clean bay. No swapping or hiding one room to enter another.
-function makeRooms({T,scene,box,cyl,panel,label,flush,setParent,tools,wafer,screen,flat,tailorKit,shadow}){
+function makeRooms({T,scene,box,cyl,panel,label,placards,flush,setParent,tools,wafer,screen,flat,ceiling,tailorKit,shadow}){
   const pale=0xb9cedc,metal=0x54738a,dark=0x102e49,blue=0x166ca3,white=0xe7f2fa,teal=0x008e88
   const suite=new T.Group(),labGroup=new T.Group(),leaves=[],sensors=[]
   for(const object of [...scene.children])if(!object.isLight)labGroup.add(object)
@@ -23,7 +23,7 @@ function makeRooms({T,scene,box,cyl,panel,label,flush,setParent,tools,wafer,scre
     box(x,4.45,z,1.575,.06,1.55,white)
     if((i+1)%3===0||!i){
       box(x,4.385,z,.62,.07,1.39,metal)
-      box(x,4.34,z,.55,.048,1.31,0xf5fcff,flat)
+      box(x,4.34,z,.55,.048,1.31,0xf5fcff,ceiling)
     }else if(k%3===1){
       box(x,4.36,z,1.2,.06,1.1,metal)
       for(let j=-5;j<=5;j++)box(x,4.31,z+.092*j,1.18,.037,.062,pale)
@@ -42,22 +42,23 @@ function makeRooms({T,scene,box,cyl,panel,label,flush,setParent,tools,wafer,scre
     box(x,.25,z,w,.4,.255,metal)
   }
   // Four real door apertures. The two exit doors share a second interlock.
-  for(const x of [3.8,8.05]){
-    box(x,3.74,8.215,2.56,1.48,2.71,white)
-    box(x,3.277,8.225,2.59,.118,2.74,blue)
+  for(const x of [shower.x,8.05]){
+    const inner=x===shower.x?shower.inner:7,middle=(inner+9.55)*.5,depth=9.72-inner
+    box(x,3.74,middle,2.56,1.48,depth,white)
+    box(x,3.277,middle,2.59,.118,depth,blue)
     for(const side of [-1,1]){
-      box(x+side*1.139,1.53,8.26,.347,3.07,2.72,metal)
+      box(x+side*1.139,1.53,middle,.347,3.07,depth,metal)
       box(x+side*1.139,1.4,9.628,.352,2.8,.045,white)
       for(let y=.12;y<2.88;y+=.55)box(x+side*1.139,y,9.659,.293,.021,.04,pale)
     }
-    box(x,.047,8.265,2.06,.076,2.7,dark)
-    for(let k=-8;k<=8;k++)box(x+k*.113,.094,8.26,.076,.019,2.69,metal)
-    box(x,2.92,8.27,1.9,.097,2.7,metal)
-    box(x,2.85,8.27,.66,.041,1.94,0xf9ffff,flat)
+    box(x,.047,middle,2.06,.076,depth,dark)
+    for(let k=-8;k<=8;k++)box(x+k*.113,.094,middle,.076,.019,depth-.02,metal)
+    box(x,2.92,middle,1.94,.097,depth,metal)
+    box(x,2.85,middle,.66,.041,depth-.8,0xf9ffff,ceiling)
     box(x,2.97,9.651,2.62,.53,.061,x<6?blue:teal)
     label(x,2.978,9.691,2.18,.353,x<6?'02   /   风淋入口':'单向出口   ·   请勿进入','transparent')
-    box(x,2.97,6.865,2.62,.516,.063,x<6?blue:teal)
-    const sign=label(x,2.978,6.826,2.18,.353,x<6?'风淋室   ·   入口':'出口   /   更衣区','transparent')
+    box(x,2.97,inner-.135,2.62,.516,.063,x<6?blue:teal)
+    const sign=label(x,2.978,inner-.174,2.18,.353,x<6?'风淋室   ·   入口':'出口   /   更衣区','transparent')
     sign.rotation.y=Math.PI
   }
   for(const z of [10.18,13.59])box(3,.012,z,15.8,.012,.045,0xf7bc38)
@@ -82,12 +83,14 @@ function makeRooms({T,scene,box,cyl,panel,label,flush,setParent,tools,wafer,scre
   flush()
   station(8)
   panel(0,.018,.17,6,3.38,shadow,-Math.PI/2)
+  const lockers=[]
   for(let j=-2;j<=2;j++){
     const x=j*.787,c=j===0
     box(x,1.32,.042,.782,2.635,.944,metal)
     box(x,1.33,.49,.759,2.502,.07,c?dark:j%2?pale:white)
     box(x,2.371,.54,.747,.332,.08,c?0x007b84:blue)
-    label(x,2.369,.588,.665,.236,c?'我的柜位':'A 0'+(j+3),'transparent')
+    lockers.push([x,2.369,.588,.665,.236,c?'我的柜位':j===2?'配电':'A 0'+(j+3),'transparent'])
+    if(j===2)continue
     if(!c){
       for(let k=0;k<5;k++)box(x,.442+k*.057,.543,.449,.021,.014,metal)
       box(x-.216,1.439,.561,.098,.296,.089,dark)
@@ -102,21 +105,51 @@ function makeRooms({T,scene,box,cyl,panel,label,flush,setParent,tools,wafer,scre
         box(side*.366,1.181,.938,.013,2.055,.009,0x75f7e0,flat)
       }
       box(0,2.167,.739,.733,.044,.359,white)
-      box(0,2.138,.812,.61,.022,.034,0xf4ffff,flat)
+      box(0,2.138,.812,.61,.022,.034,0xf4ffff,ceiling)
     }
   }
+  placards(lockers)
   tailorKit.lockerOutfit(tools[8])
   flush()
   station(9)
-  for(const side of [-1,1])for(let k=0;k<5;k++)for(const z of [.651,1.858]){
-    const y=.43+.471*k
-    cyl(side*.968,y,z,.125,.049,dark,undefined,'x')
-    cyl(side*.932,y,z,.098,.063,pale,undefined,'x')
-    cyl(side*.896,y,z,.062,.027,metal,undefined,'x')
-    cyl(side*.877,y,z,.043,.021,dark,undefined,'x')
+  const jets=new T.Group()
+  tools[9].add(jets);setParent(jets)
+  // Each articulated jet faces the marked standing point. Its outlet position is
+  // shared with the air-stream renderer and the overhead plan.
+  for(const s of [-1,1]){
+    for(const z of shower.banks){
+      const tilt=Math.atan2(shower.stand-shower.inner-z,shower.outlet),dx=Math.cos(tilt),dz=Math.sin(tilt)
+      box(s*.952,1.374,z-.079,.042,2.42,.526,dark)
+      box(s*.923,1.374,z-.079,.018,2.369,.461,pale)
+      for(const y of shower.rows){
+        cyl(s*.915,y,z-.107,.156,.039,metal,undefined,'x')
+        for(const [setback,radius,len,c] of [[.126,.128,.128,0x7293ac],[.081,.105,.108,metal],
+          [.033,.09,.058,pale],[.013,.071,.027,teal],[0,.054,.012,dark]]){
+          cyl(s*(shower.outlet+setback*dx),y,z-setback*dz,radius,len,c,c===dark?flat:undefined,'x',s*tilt)
+        }
+      }
+      for(const y of [.255,2.49])box(s*.911,y,z-.063,.012,.022,.278,0x73f2f4,flat)
+    }
   }
-  box(-1.169,1.597,2.705,.232,.475,.09,dark)
-  box(-1.169,1.636,2.761,.178,.253,.021,0x00d5c7,flat)
+  flush();setParent(tools[9])
+  for(const s of [-1,1]){
+    // Service panels and return grilles extend to the entry threshold.
+    for(const z of [1.885,2.505,3.125,3.655]){
+      box(s*.956,1.435,z,.027,2.697,.603,pale)
+      box(s*.938,1.41,z,.018,2.46,.551,0x93aebf)
+      for(let k=0;k<8;k++)box(s*.923,.27+k*.045,z,.015,.019,.402,metal)
+      box(s*.923,1.41,z,.017,.81,.382,metal)
+      box(s*.908,1.41,z,.017,.77,.343,dark)
+      for(let k=0;k<18;k++)box(s*.893,1.064+k*.041,z,.023,.021,.335,0x94b6cc)
+      for(const y of [.83,2.03])for(const dz of [-.213,.213]){
+        cyl(s*.919,y,z+dz,.018,.012,metal,undefined,'x')
+      }
+    }
+    for(const y of [.137,2.715])box(s*.916,y,1.95,.057,.051,3.81,white)
+    box(s*.897,2.674,1.95,.01,.019,3.81,0xb4f4ff,flat)
+  }
+  box(-1.169,1.597,shower.outer-shower.inner+.155,.232,.475,.09,dark)
+  box(-1.169,1.636,shower.outer-shower.inner+.211,.178,.253,.021,0x00d5c7,flat)
   flush()
   station(11)
   box(1.169,1.59,.196,.244,.495,.097,dark)
@@ -166,11 +199,26 @@ function makeRooms({T,scene,box,cyl,panel,label,flush,setParent,tools,wafer,scre
   box(1.12,1.391,.57,.316,.93,.79,dark)
   label(0,2.33,.589,1.57,.221,'器件分析工作站')
   flush();setParent(scene)
-  return (values,mask,z)=>{
+  // Project the full width of a recessed object onto the entrance. Reject it
+  // only when the entire sight cone passes through an opaque side wall.
+  function hidden(eye,x,z,r){
+    const jamb=shower.outer+.06,halfWidth=.98
+    if(!eye||eye.z<=jamb||z>=jamb)return false
+    return (Math.abs(eye.x-x)-halfWidth)*(jamb-z)>(halfWidth+r)*(eye.z-jamb)
+  }
+  const lastJet=shower.inner+Math.max(...shower.banks)+.2
+  return (values,mask,z,eye)=>{
     // Cull the far side only when the shared opaque wall and closed doors occlude it.
     labGroup.visible=z<10.08||mask!==0
+    jets.visible=!hidden(eye,shower.x,lastJet,.98)
     for(let i=0;i<4;i++){
-      leaves[i].forEach((g,j)=>g.position.x=doors[i].x+(j?1:-1)*.946*values[i])
+      const {x,z:depth}=doors[i],travel=.946*values[i]
+      const visible=!hidden(eye,x,depth+.1,.96+travel)
+      sensors[i].visible=visible
+      leaves[i].forEach((g,j)=>{
+        g.visible=visible
+        g.position.x=x+(j?1:-1)*travel
+      })
       sensors[i].material.color.setHex(values[i]>.95?0x30efc6:mask&(1<<i)?0x77d4ff:0xffb13e)
     }
   }

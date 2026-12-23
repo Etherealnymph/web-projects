@@ -1,0 +1,332 @@
+{
+  "1280-first-jets": {
+    "counts": [
+      10,
+      10
+    ],
+    "gap": 65.62227843962125,
+    "clearance": 2.619999999999999,
+    "view": "first"
+  },
+  "1280-first-filter": {
+    "counts": [
+      10,
+      10
+    ],
+    "gap": 65.62227843962125,
+    "clearance": 2.619999999999999,
+    "view": "first"
+  },
+  "1280-third-jets": {
+    "counts": [
+      10,
+      10
+    ],
+    "gap": 18.435020701031135,
+    "clearance": 2.619999999999999,
+    "view": "third"
+  },
+  "1280-third-filter": {
+    "counts": [
+      10,
+      10
+    ],
+    "gap": 18.435020701031135,
+    "clearance": 2.619999999999999,
+    "view": "third"
+  },
+  "1024-first-jets": {
+    "counts": [
+      10,
+      10
+    ],
+    "gap": 65.62227843962114,
+    "clearance": 2.619999999999999,
+    "view": "first"
+  },
+  "1024-first-filter": {
+    "counts": [
+      10,
+      10
+    ],
+    "gap": 65.62227843962114,
+    "clearance": 2.619999999999999,
+    "view": "first"
+  },
+  "1024-third-jets": {
+    "counts": [
+      10,
+      10
+    ],
+    "gap": 18.435020701031135,
+    "clearance": 2.619999999999999,
+    "view": "third"
+  },
+  "1024-third-filter": {
+    "counts": [
+      10,
+      10
+    ],
+    "gap": 18.435020701031135,
+    "clearance": 2.619999999999999,
+    "view": "third"
+  },
+  "768-first-jets": {
+    "counts": [
+      10,
+      10
+    ],
+    "gap": 112.81893956801468,
+    "clearance": 2.619999999999999,
+    "view": "first"
+  },
+  "768-first-filter": {
+    "counts": [
+      10,
+      10
+    ],
+    "gap": 112.81893956801468,
+    "clearance": 2.619999999999999,
+    "view": "first"
+  },
+  "768-third-jets": {
+    "counts": [
+      10,
+      10
+    ],
+    "gap": 31.693801798094796,
+    "clearance": 2.619999999999999,
+    "view": "third"
+  },
+  "768-third-filter": {
+    "counts": [
+      10,
+      10
+    ],
+    "gap": 31.693801798094796,
+    "clearance": 2.619999999999999,
+    "view": "third"
+  },
+  "390-first-jets": {
+    "counts": [
+      10,
+      10
+    ],
+    "gap": 112.8189395680148,
+    "clearance": 2.619999999999999,
+    "view": "first"
+  },
+  "390-first-filter": {
+    "counts": [
+      10,
+      10
+    ],
+    "gap": 68.7580081537566,
+    "clearance": 2.619999999999999,
+    "view": "first"
+  },
+  "390-third-jets": {
+    "counts": [
+      10,
+      10
+    ],
+    "gap": 24.78877618593833,
+    "clearance": 2.619999999999999,
+    "view": "third"
+  },
+  "390-third-filter": {
+    "counts": [
+      10,
+      10
+    ],
+    "gap": 24.78877618593833,
+    "clearance": 2.619999999999999,
+    "view": "third"
+  },
+  "320-first-jets": {
+    "counts": [
+      10,
+      10
+    ],
+    "gap": 51.40717088518103,
+    "clearance": 2.619999999999999,
+    "view": "first"
+  },
+  "320-first-filter": {
+    "counts": [
+      10,
+      10
+    ],
+    "gap": 51.40717088518103,
+    "clearance": 2.619999999999999,
+    "view": "first"
+  },
+  "320-third-jets": {
+    "counts": [
+      10,
+      10
+    ],
+    "gap": 14.44162382020508,
+    "clearance": 2.619999999999999,
+    "view": "third"
+  },
+  "320-third-filter": {
+    "counts": [
+      10,
+      10
+    ],
+    "gap": 14.44162382020508,
+    "clearance": 2.619999999999999,
+    "view": "third"
+  },
+  "844-first-jets": {
+    "counts": [
+      10,
+      10
+    ],
+    "gap": 37.52825491374438,
+    "clearance": 2.619999999999999,
+    "view": "first"
+  },
+  "844-first-filter": {
+    "counts": [
+      10,
+      10
+    ],
+    "gap": 37.52825491374438,
+    "clearance": 2.619999999999999,
+    "view": "first"
+  },
+  "844-third-jets": {
+    "counts": [
+      10,
+      10
+    ],
+    "gap": 10.542671980598925,
+    "clearance": 2.619999999999999,
+    "view": "third"
+  },
+  "844-third-filter": {
+    "counts": [
+      10,
+      10
+    ],
+    "gap": 10.542671980598925,
+    "clearance": 2.619999999999999,
+    "view": "third"
+  },
+  "568-first-jets": {
+    "counts": [
+      10,
+      10
+    ],
+    "gap": 37.52825491374438,
+    "clearance": 2.619999999999999,
+    "view": "first"
+  },
+  "568-first-filter": {
+    "counts": [
+      10,
+      10
+    ],
+    "gap": 37.52825491374438,
+    "clearance": 2.619999999999999,
+    "view": "first"
+  },
+  "568-third-jets": {
+    "counts": [
+      10,
+      10
+    ],
+    "gap": 10.542671980598925,
+    "clearance": 2.619999999999999,
+    "view": "third"
+  },
+  "568-third-filter": {
+    "counts": [
+      10,
+      10
+    ],
+    "gap": 10.542671980598925,
+    "clearance": 2.619999999999999,
+    "view": "third"
+  },
+  "manual-webgl": {
+    "start": 6.03,
+    "standing": 8.27,
+    "frames": 15,
+    "longest": 0.27200000000000096
+  },
+  "doors-webgl": {
+    "crossings": [
+      {
+        "before": 7,
+        "after": 8,
+        "threshold": 2,
+        "opening": 5,
+        "offset": 0
+      },
+      {
+        "before": 3,
+        "after": 6,
+        "threshold": 2,
+        "opening": 5,
+        "offset": 0
+      },
+      {
+        "before": 3,
+        "after": 3,
+        "threshold": 2,
+        "opening": 5,
+        "offset": 0
+      },
+      {
+        "before": 10,
+        "after": 6,
+        "threshold": 2,
+        "opening": 5,
+        "offset": 0
+      }
+    ],
+    "longest": 0.32400000000000073
+  },
+  "manual-plan": {
+    "start": 6.03,
+    "standing": 8.27,
+    "frames": 15,
+    "longest": 0.27200000000000096
+  },
+  "doors-plan": {
+    "crossings": [
+      {
+        "before": 7,
+        "after": 8,
+        "threshold": 2,
+        "opening": 5,
+        "offset": 0
+      },
+      {
+        "before": 3,
+        "after": 6,
+        "threshold": 2,
+        "opening": 5,
+        "offset": 0
+      },
+      {
+        "before": 3,
+        "after": 3,
+        "threshold": 2,
+        "opening": 5,
+        "offset": 0
+      },
+      {
+        "before": 10,
+        "after": 6,
+        "threshold": 2,
+        "opening": 5,
+        "offset": 0
+      }
+    ],
+    "longest": 0.32400000000000073
+  }
+}

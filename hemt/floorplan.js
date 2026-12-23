@@ -2,7 +2,7 @@
 function makeFloorPlan(onUse,onMove,source=null){
   const c=document.createElement('canvas'),g=c.getContext('2d')
   c.id='floorPlan'
-  c.setAttribute('aria-label','洁净室俯视图。点击地面、使用摇杆或方向键行走。')
+  ui.attr(c,'aria-label','洁净室俯视图。点击地面、使用摇杆或方向键行走。')
   $('#view').after(c)
   $('#room').classList.add('plan')
   let walker=source?.walker||newWalker(node(),state.pose),dirty=true,last=0,x0=0,z0=0,scale=1,lastWidth=0,lastHeight=0
@@ -17,12 +17,13 @@ function makeFloorPlan(onUse,onMove,source=null){
     else g.rect(X(x-w/2),Z(z-d/2),w*scale,d*scale)
     g.fillStyle=color;g.fill()
   }
-  function caption(t,x,z,color='#d7f2ff',size=.29){
+  function caption(t,x,z,color='#d7f2ff',size=.29,available=3){
     g.font=`600 ${Math.max(11,scale*size)}px "Microsoft YaHei",sans-serif`
-    g.fillStyle=color;g.textAlign='center';g.textBaseline='middle';g.fillText(t,X(x),Z(z))
+    g.fillStyle=color;g.textAlign='center';g.textBaseline='middle';g.fillText(ui.text(t),X(x),Z(z),available*scale)
   }
   function draw(){
-    const a=walker.actor,i=locationId(),nearby=walker.nearby(i),guide=walker.guideTo(i)
+    const a=walker.actor,i=locationId(),target=navigationStop(i)
+    const nearby=walker.nearby(i,target),guide=walker.guideTo(i,target)
     const w=c.clientWidth,h=c.clientHeight,ratio=Math.min(1.6,devicePixelRatio)
     if(w<1||h<1)return
     if(lastWidth!==w||lastHeight!==h){
@@ -41,9 +42,13 @@ function makeFloorPlan(onUse,onMove,source=null){
       shape((l+r)/2,(b+t)/2,r-l,t-b,'#48637e')
       shape((l+r)/2,(b+t)/2-.04,r-l-.11,t-b-.11,'#27445e')
     }
-    for(const x of [3.8,8.05]){
-      for(let j=0;j<14;j++)shape(x,7.12+j*.174,1.32,.061,'#78b7c343')
-      for(const s of [-1,1])shape(x+s*.82,8.27,.21,2.74,'#96c2d5')
+    for(const x of [shower.x,8.05]){
+      const inner=x===shower.x?shower.inner:7
+      for(let z=inner+.12;z<9.55;z+=.174)shape(x,z,1.32,.061,'#78b7c343')
+      for(const s of [-1,1]){
+        shape(x+s*.82,(inner+9.55)/2,.21,9.72-inner,'#96c2d5')
+        if(x===shower.x)for(const bank of shower.banks)shape(x+s*.696,inner+bank,.17,.2,'#58f0ce')
+      }
     }
     for(const [j,d] of doors.entries()){
       const open=walker.openness[j],unlocked=walker.mask&(1<<j)
@@ -63,15 +68,20 @@ function makeFloorPlan(onUse,onMove,source=null){
       shape(sx,sz-.51,1.04,.54,key?'#70f2d1':'#3c6385')
       caption(next?two(Math.min(journey.length-1,next.index+1)):'—',sx,sz-.51,key?'#053d46':'#d0ecff')
       const name=next?.tool||toolNames[j]
-      caption(name.slice(0,8),sx,sz+.188,'#edfaff',.251)
+      caption(name,sx,sz+.188,'#edfaff',.251,fw-.18)
       for(let k=-2;k<=2;k++)shape(sx+k*.29,sz+.64,.193,.059,key?'#63f3d6':'#54799a')
     }
-    caption('风淋',3.8,8.235,'#aef6eb')
+    if(!state.power.main||!state.power.lights){
+      g.fillStyle=state.power.main?'#01163042':'#02132489'
+      g.fillRect(0,0,w,h)
+    }
+    shape(panelStop.x,8.38,.87,.65,state.power.main?'#148c79':'#f8ba64')
+    caption('总闸',panelStop.x,8.38,state.power.main?'#efffff':'#071b29',.24)
+    caption('风淋',shower.x,(shower.inner+shower.outer)/2,'#aef6eb')
     caption('出口',8.05,8.235,'#b0dae5')
     g.setLineDash([.116*scale,.129*scale]);g.beginPath();g.moveTo(X(a.x),Z(a.z))
     for(const v of guide.path)g.lineTo(X(v.x),Z(v.z))
     g.strokeStyle='#58efd4';g.lineWidth=3;g.stroke();g.setLineDash([])
-    const target=approach[i]
     g.beginPath();g.arc(X(target.x),Z(target.z),.49*scale,0,2*Math.PI);g.stroke()
     const kit=kitLevel(),step=Math.sin(walker.distance*9)*walker.motion
     const disk=(x,z,r,color)=>{
@@ -98,24 +108,24 @@ function makeFloorPlan(onUse,onMove,source=null){
   }
   function tick(t){
     const dt=Math.min(.125,(t-last)/1000);last=t
-    if(!activeRun&&!document.hidden&&!modal.open&&!watch.paused){
+    if(!activeRun&&!document.hidden&&!modal.open&&!watch.paused&&(!watch.on||state.power.main||watch.startup)){
       const x=lateral+(keys.has('KeyD')||keys.has('ArrowRight'))-(keys.has('KeyA')||keys.has('ArrowLeft'))
       const z=forward+(keys.has('KeyW')||keys.has('ArrowUp'))-(keys.has('KeyS')||keys.has('ArrowDown'))
       if(x||z)walker.actor.yaw=0
-      for(let time=dt*(watch.on?watch.speed:1);time>0;time-=.024)
-        if(walker.step(Math.min(time,.024),x,z,watch.on?3.6:3.4))dirty=true
-      if(dirty)draw()
+      if(walker.moveFrame(dt,x,z,watch.on?watch.speed:0))dirty=true
     }
+    if(dirty&&!activeRun&&!document.hidden)draw()
     frame=requestAnimationFrame(tick)
   }
   function go(i){
     stop();walker.setStage(node())
-    if(!canVisit(i)||!walker.go(i)){toast('请先完成当前区域的门禁步骤。');return false}
+    if(!canVisit(i)||!walker.go(i,navigationStop(i))){toast('请先完成当前区域的门禁步骤。');return false}
     return true
   }
   c.onclick=e=>{
     if(activeRun||watch.on||modal.open)return
     const r=c.getBoundingClientRect(),x=(e.clientX-r.left-x0)/scale,z=(e.clientY-r.top-z0)/scale
+    if(Math.abs(x-panelStop.x)<.55&&Math.abs(z-8.38)<.55){powerPanel();return}
     const i=stations.findIndex(([sx,sz],j)=>Math.hypot(x-sx,z-sz)<1.49&&canVisit(j))
     if(i===locationId())onUse(i)
     else if(i>=0)go(i)

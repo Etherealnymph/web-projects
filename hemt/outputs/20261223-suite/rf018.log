@@ -1,0 +1,12 @@
+tt_rfmos nmos_rf OK · 36 cases
+tt_rfmos pmos_rf OK · 72 cases
+ff_rfmos nmos_rf OK · 108 cases
+ff_rfmos pmos_rf OK · 144 cases
+ss_rfmos nmos_rf OK · 180 cases
+ss_rfmos pmos_rf OK · 216 cases
+sf_rfmos nmos_rf OK · 252 cases
+sf_rfmos pmos_rf OK · 288 cases
+fs_rfmos nmos_rf OK · 324 cases
+fs_rfmos pmos_rf OK · 360 cases
+PASS · all 360 sweeps match the local RF018 dataset, including metadata.
+ngspice-46 / WebAssembly b4092aa94e82163db65264158b9baaef3f16a7363d6f0701ebd4e674a728ded3

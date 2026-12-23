@@ -1,5 +1,7 @@
 const $=s=>document.querySelector(s)
 const icons={
+  power:'M12 2v10M6.3 5.4a9 9 0 1 0 11.4 0',
+  bulb:'M9 17h6m-6 0c0-3-4-3.6-4-8a7 7 0 1 1 14 0c0 4.4-4 5-4 8m-6 2.5h6M11 22h2',
   tune:'M4 6h6m4 0h6M4 12h2m4 0h10M4 18h10m4 0h2M10 4v4m-4 2v4m8 2v4',
   video:'M3 5h12v14H3zM15 10l6-4v12l-6-4M9 8v8m-3-3 3 3 3-3',
   down:'M6 9l6 6 6-6',camera:'M3 7h4l2-3h6l2 3h4v13H3zM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0',direction:'M12 2 21 21 12 16 3 21 12 2Z',
@@ -19,11 +21,11 @@ const two=n=>String(n).padStart(2,'0')
 const mainButton=label=>`<button class="primary" id="confirm">${label} ${icon('arrow')}</button>`
 const systemTheme=matchMedia('(prefers-color-scheme:dark)'),motionReduced=matchMedia('(prefers-reduced-motion:reduce)')
 const modal=$('#modal')
-const watch={on:false,paused:false,speed:2,delay:0,phase:'',stamp:0}
-const prefs={theme:'dark',font:16,size:'fit',audio:false,volume:24,music:true,camera:'third',quality:'auto',arrows:'look'}
+const watch={on:false,paused:false,speed:2,delay:0,phase:'',stamp:0,startup:null,fitting:false}
+const prefs={language:'zh-CN',theme:'dark',font:16,size:'fit',audio:false,volume:24,music:true,camera:'first',cameraChosen:false,quality:'auto',arrows:'look'}
 const fresh=()=>({stage:0,step:0,kit:0,p:defaults(),pose:null,scans:0,previous:null,answer:null,observed:false,sampleId:null,unit:'density'})
 let lab,suspendedLab,activeRun=null,near=false,storage=true,notifier,journey=routes.hemt
-let state={...fresh(),...prefs,family:'hemt',runs:{},history:[],serial:1}
+let state={...fresh(),...prefs,power:{main:false,lights:false},family:'hemt',runs:{},history:[],serial:1}
 const node=()=>journey[state.stage]
 const locationId=()=>node().station
 const kitLevel=()=>node().key==='suit'?state.kit:node().key==='change'?5-state.kit:state.stage<journey.length-2?5:0
@@ -56,6 +58,8 @@ function restore(){
     }
   }catch{storage=false}
   if(!s)return
+  // Existing coursework started before a separate distribution panel existed.
+  state.power={main:s.power?.main!==false,lights:s.power?.lights!==false}
   const id=validFamily(s.family)?s.family:'hemt'
   journey=routes[id]
   Object.assign(state,restoreRun(s,id),{family:id})
@@ -70,9 +74,13 @@ function restore(){
     if(routes[k][run.stage].key==='done'&&!run.sampleId)run.sampleId=state.history.find(h=>h.family===k)?.serial||null
   }
   state.serial=state.history.reduce((next,h)=>Math.max(next,h.serial+1),Math.max(1,Number(s.serial)||1))
-  for(const [key,values] of Object.entries({theme:['light','dark','auto'],size:['fit','compact','wide'],font:[14,16,18],
-    camera:['first','third'],arrows:['move','look'],quality:['low','auto','high'],audio:[true,false],music:[true,false]}))
+  for(const [key,values] of Object.entries({language:['zh-CN','en','ja'],theme:['light','dark','auto'],size:['fit','compact','wide'],font:[14,16,18],
+    arrows:['move','look'],quality:['low','auto','high'],audio:[true,false],music:[true,false]}))
     if(values.includes(s[key]))state[key]=s[key]
+  // Old saves wrote the third-person default on every page hide, even without user input.
+  if(s.cameraChosen===true&&['first','third'].includes(s.camera)){
+    state.camera=s.camera;state.cameraChosen=true
+  }
   if(Number.isFinite(s.volume))state.volume=Math.max(0,Math.min(100,s.volume))
 }
 restore()
@@ -96,7 +104,7 @@ function save(){
 }
 function toast(msg){
   clearTimeout(notifier)
-  $('#toast').textContent=msg;$('#toast').hidden=false
+  ui.write($('#toast'),msg);$('#toast').hidden=false
   notifier=setTimeout(()=>$('#toast').hidden=true,2600)
 }
 let audioCtx,mixer,ambience,melody
@@ -117,7 +125,7 @@ function updateSound(){
   if(!audioCtx)return
   if(state.audio&&audioCtx.state==='suspended')audioCtx.resume().catch(()=>{})
   mixer.gain.setTargetAtTime(state.audio&&!document.hidden?state.volume/100:0,audioCtx.currentTime,.03)
-  const level=activeRun&&!activeRun.paused&&!modal.open?(activeRun.cycle.kind==='air'?.21:.08):.025
+  const level=!state.power.main?0:activeRun&&!activeRun.paused&&!modal.open?(activeRun.cycle.kind==='air'?.21:.08):.025
   ambience.gain.setTargetAtTime(level,audioCtx.currentTime,.06)
 }
 function tone(freq=780,gain=.17,time=.19){
@@ -128,8 +136,8 @@ function tone(freq=780,gain=.17,time=.19){
 }
 function cameraLabel(){
   const third=state.camera==='third'
-  $('#camera span').textContent=third?'第三人称':'第一人称'
-  $('#camera').setAttribute('aria-label',third?'切换到第一人称':'切换到奶龙第三人称')
+  ui.write($('#camera span'),third?'第三人称':'第一人称')
+  ui.attr($('#camera'),'aria-label',third?'切换到第一人称':'切换到奶龙第三人称')
   $('#camera').setAttribute('aria-pressed',third)
   $('#room').dataset.camera=state.camera
 }
@@ -138,17 +146,21 @@ function apply(){
   document.documentElement.style.fontSize=state.font+'px'
   $('#room').dataset.size=state.size
   $('#audio').innerHTML=icon(state.audio?'sound':'muted')
-  $('#audio').title=state.audio?'关闭音效':'开启音效'
-  $('#audio').setAttribute('aria-label',$('#audio').title)
+  ui.attr($('#audio'),'title',state.audio?'关闭音效':'开启音效')
+  ui.attr($('#audio'),'aria-label',ui.sourceTitle($('#audio')))
   cameraLabel()
+  if(watch.fitting)wardrobeMirror(true)
+  syncPower()
+  // Apply control heights before the first paint at the new type size.
+  activeRun?.measure()
   lab?.refresh()
 }
 function show(title,html,layout=''){
   lab?.stop()
   detachPreview();plotResize?.disconnect()
   modal.className=layout
-  $('#title').textContent=title
-  $('#body').innerHTML=html
+  ui.write($('#title'),title)
+  ui.html($('#body'),html)
   if(!modal.open)modal.showModal()
   if(activeRun)updateSound()
   modal.scrollTop=0;$('#close').focus({preventScroll:true})
@@ -169,6 +181,7 @@ modal.addEventListener('click',e=>{
 modal.addEventListener('close',()=>{
   if(modal.open)return
   detachPreview();plotResize?.disconnect()
+  if(watch.fitting)wardrobeMirror(true)
   $('#body').replaceChildren()
   if(activeRun){
     activeRun.resetClock()
@@ -181,6 +194,7 @@ modal.addEventListener('close',()=>{
 function settings(){
   const select=(key,name,values)=>`<label class="row">${name}<select id="${key}">${Object.entries(values).map(([k,v])=>`<option value="${k}" ${state[key]==k?'selected':''}>${v}</option>`).join('')}</select></label>`
   show('实验室设置',`${activeRun||watch.on?'<div class="note">设置打开期间实验暂停，关闭后保持原来的播放状态。</div>':''}
+    ${select('language','语言 / Language',{'zh-CN':'简体中文',en:'English',ja:'日本語'})}
     ${select('theme','界面主题',{dark:'夜间',light:'日间',auto:'跟随系统'})}
     ${select('font','字体大小',{14:'小',16:'标准',18:'大'})}
     ${select('size','默认窗口大小',{fit:'填满窗口',wide:'宽屏 · 1440 × 900',compact:'紧凑 · 1120 × 720'})}
@@ -192,9 +206,26 @@ function settings(){
     <label class="row" for="volume">音量 <output id="level">${state.volume}%</output></label>
     <input type="range" id="volume" min="0" max="100" value="${state.volume}">
     <small>窗口大小限制实验区最大尺寸，全屏时自动铺满。${storage?'设置和已完成步骤自动保存。':'进度仅在本次会话中有效。'}</small>
+    ${activeRun?'':'<button class="secondary" id="viewDragon">奶龙试衣镜 · 查看模型与步态</button>'}
     <a class="link" target="_blank" rel="noopener noreferrer" href="https://etherealnymph.github.io/web-projects/index.html">作者 Etherealnymph ${icon('arrow')}</a>
     <button class="danger" id="reset" ${activeRun?'disabled':''}>重置当前实验</button>`)
+  $('#language').onchange=async e=>{
+    const control=e.currentTarget
+    control.disabled=true
+    try{
+      await ui.change(control.value)
+      state.language=ui.code
+      save()
+      lab?.languageChanged?.();suspendedLab?.languageChanged?.()
+      hud();lab?.refresh()
+      if(activeRun){activeRun.measure();activeRun.render()}
+    }catch(err){
+      control.value=state.language
+      toast(err.message)
+    }finally{control.disabled=false}
+  }
   for(const key of ['theme','font','size','cameraMode','quality','arrows'])$('#'+key).onchange=e=>{
+    if(key==='cameraMode')state.cameraChosen=true
     state[key==='cameraMode'?'camera':key]=key==='font'?Number(e.target.value):e.target.value
     apply();save()
     if(key==='quality')lab?.resize()
@@ -202,13 +233,15 @@ function settings(){
   $('#soundToggle').onchange=e=>{state.audio=e.target.checked;apply();updateSound();save();tone()}
   $('#musicToggle').onchange=e=>{state.music=e.target.checked;save()}
   $('#volume').oninput=e=>{state.volume=+e.target.value;$('#level').textContent=state.volume+'%';updateSound();save()}
+  if($('#viewDragon'))$('#viewDragon').onclick=()=>dragonStudio(settings)
   $('#reset').onclick=()=>restart(false)
 }
 function help(){
   show('操作指南',`<h3>从 08:00 到 17:00，完成一片器件</h3>
     <p>点击器件名切换工艺。更衣后走进风淋室，在格栅中央启动风淋。内门开启后领取晶圆，按编号加工。双扫描后到出口刷卡，换回常服并前往分析电脑。</p>
-    <div class="note">WASD、摇杆或点地面行走，拖动或方向键环视，V 切换视角，E 或空格交互，M 打开路线。点击方向标可沿地面箭头自动前往，按移动键随时接管。设置里可将方向键切为行走。</div>
-    <p>全程旁观会自动穿戴、过门、加工、测量与判读。旁观按钮右侧可预设尚未执行的工艺参数。按 Esc 暂停设备，拖动进度条回看。停止调整会放弃本次未完成的加工。</p>
+    <div class="note">WASD、摇杆或点地面行走，拖动或方向键环视，V 切换视角，C 打开奶龙试衣镜，E 或空格交互，M 打开路线。点击方向标可沿地面箭头自动前往，按移动键随时接管。设置里可将方向键切为行走。</div>
+    <p>实验前先点击更衣柜右侧的配电箱，或按 P 打开控制面板。合闸后可按 L 开关顶灯。断电会停住设备，合闸并关闭面板后回到原进度。全程旁观会自动完成第一次送电。</p>
+    <p>全程旁观会自动穿戴、过门、加工、测量与判读。旁观按钮右侧可预设尚未执行的工艺参数。舱门关闭后镜头自动靠近。帧率较低时会放慢短动作。按 Esc 暂停设备，拖动进度条回看。停止调整会放弃本次未完成的加工。</p>
     <p>放大图与舱内共用时间轴，可拖动三维模型或切换截面与俯视。点击图内放大键看大图。实验记录支持免费回放，浏览器支持录制时还可保存本步器件视频。</p>
     <p>预设参数或分析时，在 HEMT 与平面 MOS 的「整管」页点 S、G、D 可高亮对应电极。平面 MOS 的局部图放大一个栅指，整管图显示全部栅指的并联方式。</p>
     <h3>实验目标与评分</h3>
@@ -220,8 +253,17 @@ function help(){
     <small>WaferLab 2.0 · 图标和界面由 Etherealnymph 制作</small>`)
   $('#costInfo').onclick=priceInfo
 }
-$('#camera').onclick=()=>{state.camera=state.camera==='first'?'third':'first';apply();save()}
+// Steering uses pointer capture. Do not let the same touch start a browser
+// fling that suppresses the tap immediately following joystick release.
+$('#stick').addEventListener('touchstart',e=>{if(e.cancelable)e.preventDefault()},{passive:false})
+$('#camera').onclick=()=>{
+  state.camera=state.camera==='first'?'third':'first'
+  state.cameraChosen=true
+  apply();save()
+}
 $('#help').onclick=help
+$('#power').onclick=$('#runPower').onclick=powerPanel
+$('#quickLight').onclick=toggleCeiling
 $('#audio').onclick=()=>{state.audio=!state.audio;apply();updateSound();save();tone();toast(state.audio?'环境音效已开启':'音效已关闭')}
 $('#full').hidden=!document.fullscreenEnabled
 $('#full').onclick=async()=>{
@@ -237,17 +279,25 @@ $('#action').onclick=$('#target').onclick=()=>use()
 $('#director').onclick=()=>navigate()
 $('#observe').onclick=startWatch
 $('#preset').onclick=preset
-$('#watchPause').onclick=pauseWatch
+$('#watchPause').onclick=()=>!state.power.main&&!watch.startup?powerPanel():pauseWatch()
 $('#watchSpeed').onclick=changeSpeed
 $('#takeover').onclick=takeControl
 addEventListener('keydown',e=>{
-  if(!lab||modal.open||e.repeat||e.ctrlKey||e.altKey||e.metaKey)return
+  if(!lab||e.repeat||e.ctrlKey||e.altKey||e.metaKey)return
+  if(modal.open){
+    if($('#breaker')&&e.code==='KeyP'){e.preventDefault();dismiss()}
+    else if($('#breaker')&&e.code==='KeyL'&&state.power.main){e.preventDefault();toggleCeiling()}
+    return
+  }
+  if(e.code==='KeyP'){e.preventDefault();powerPanel();return}
+  if(e.code==='KeyL'){e.preventDefault();toggleCeiling();return}
   if(activeRun){
     if(e.code==='Escape'||e.code==='Space'&&e.target===document.body){
       e.preventDefault();$('#pause').click()
     }
     return
   }
+  if(e.code==='KeyC')dragonStudio()
   if(e.code==='KeyV'&&!lab.plan)$('#camera').click()
   if(e.code==='KeyM')route()
   if(e.code==='Escape'){
@@ -270,7 +320,7 @@ function sceneAvailable(ok){
 }
 function showFloorPlan(source){
   lab=makeFloorPlan(use,position,source)
-  $('#fallback').textContent='二维俯视 · 三维渲染不可用'
+  ui.write($('#fallback'),'二维俯视 · 三维渲染不可用')
   sceneAvailable(false)
 }
 $('#view').addEventListener('webglcontextlost',e=>{
@@ -281,7 +331,7 @@ $('#view').addEventListener('webglcontextlost',e=>{
   // Both renderers use one walker, including in-flight paths and partially opened doors.
   showFloorPlan(suspendedLab)
   if(watch.on&&!watch.paused)pauseWatch()
-  else if(activeRun&&!activeRun.paused)$('#pause').click()
+  else if(activeRun&&!activeRun.paused&&state.power.main)$('#pause').click()
   activeRun?.render()
   toast('已切到二维俯视，可继续行走和实验。')
 })
@@ -298,6 +348,10 @@ $('#view').addEventListener('webglcontextrestored',()=>{
 })
 async function boot(){
   $('#room').inert=true
+  if(state.language!=='zh-CN'){
+    try{await ui.change(state.language)}
+    catch(err){state.language='zh-CN';toast(err.message)}
+  }
   apply()
   if(state.family==='mos'){
     try{await ensureRF()}catch(e){toast(e.message);selectFamily('hemt')}

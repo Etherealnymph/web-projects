@@ -24,11 +24,11 @@ def turn(browser,root,legacy=False):
     p.add_init_script('('+COUNT+')()')
     errors=[]
     p.on('pageerror',lambda e:errors.append(e.stack or str(e)))
+    p.on('console',lambda m:errors.append(m.text[:1200]) if m.type=='error' else None)
     p.goto((root/'index.html').resolve().as_uri())
     p.wait_for_function('!!lab && draws>0')
     if not legacy:
-        p.keyboard.press('v')
-        p.wait_for_function("state.camera==='first'")
+        assert p.evaluate("state.camera==='first'")
     p.wait_for_timeout(550)
     p.mouse.move(682,380)
     p.evaluate("document.querySelector('#view').addEventListener('pointerdown',e=>window.activePointer=e.pointerId,{once:true})")

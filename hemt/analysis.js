@@ -17,6 +17,15 @@ function scanSpec(family=state.family,p=state.p){
   const supply=family==='mos'?1.8:.75
   return {low:0,high:supply,drain:supply,max:supply,gates:[supply,supply*.75,supply*.5,supply*.25],pmos:family==='mos'&&p.polarity===1}
 }
+// History can be browsed before the RF samples have been loaded.
+function modelWidth(family,p){
+  switch(family){
+    case 'hemt':return p.gateWidth
+    case 'mos':return [1.5,4,8][p.rfWidth]*[1,8,64][p.fingers]
+    case 'fin':return p.fins*2*(p.finH+p.finW/2)/1000
+    case 'gaa':return 2*p.sheets*(p.sheetW+p.sheetH)/1000
+  }
+}
 function model(p,family=state.family){
   const {low,high,drain}=scanSpec(family,p)
   let vth,id,width,err='',bypass=false,curves
@@ -51,7 +60,7 @@ function model(p,family=state.family){
     id=(vg,vd)=>err?0:strength*(1/(1+Math.exp(-(vg-vth)/.326))*Math.tanh(vd/(1+.27*p.access))+leakage*vd/5)
   }else{
     const fin=family==='fin'
-    width=(fin?p.fins*(2*p.finH+p.finW):2*p.sheets*(p.sheetW+p.sheetH))/1000
+    width=modelWidth(family,p)
     const thickness=fin?p.finW:p.sheetH
     const control=thickness*p.eot/p.nanoL
     vth=(fin?.302:.273)+.052*(p.eot-.9)-.062*(control-.26)
@@ -118,7 +127,7 @@ function plot(tab,ready){
   g.fillStyle='#0b2136';g.fillRect(0,0,c.width,c.height)
   function text(t,x,y,color='#c6deec',align='center',size=23,max=940){
     g.fillStyle=color;g.textAlign=align;g.font=`${compact?size*1.72:size}px "Segoe UI","Microsoft YaHei",sans-serif`
-    g.fillText(t,x,y,max)
+    g.fillText(ui.text(t),x,y,max)
   }
   const bars=s.pmos?'|':''
   text(`${bars}ID${bars} (${density?'A/mm':'mA'})`,26,compact?58:42,'#e4f1ff','left',24)
@@ -143,9 +152,9 @@ function plot(tab,ready){
   if(old)draw(old,1,oldW,'#9dafbf',true)
   if(ready)for(let j=data[0].length-1;j>=1;j--)draw(data,j,w,colors[j-1])
   else text('等待扫描',X(60),Y(.5))
-  c.setAttribute('aria-label',(tab?'输出':'转移')+'特性曲线，用左右键查看测量点')
+  ui.attr(c,'aria-label',(tab?'输出':'转移')+'特性曲线，用左右键查看测量点')
   const note=$('#compareNote')
-  if(note)note.textContent='灰色虚线为对照片的首条曲线。'+(density?'两片分别按各自的有效宽度归一化。':'电流以 mA 显示。')
+  if(note)ui.write(note,'灰色虚线为对照片的首条曲线。'+(density?'两片分别按各自的有效宽度归一化。':'电流以 mA 显示。'))
   if(!ready)return
   const values=$('#pointValue'),unit=density?' A/mm':' mA',snapshot=document.createElement('canvas')
   snapshot.width=c.width;snapshot.height=c.height
@@ -162,7 +171,7 @@ function plot(tab,ready){
     }
     const items=row.slice(1).map((i,j)=>
       `<span><i style="background:${colors[j]}"></i>${tab?concise(s.gates[j])+' V → ':''}${(i/w).toPrecision(4)+unit}</span>`)
-    values.innerHTML=`<b>${bars}${tab?'VDS':'VGS'}${bars} ${concise(row[0])} V</b>${items.join('')}`
+    ui.html(values,`<b>${bars}${tab?'VDS':'VGS'}${bars} ${concise(row[0])} V</b>${items.join('')}`)
   }
   c.onpointerdown=c.onpointermove=e=>{
     if(e.type==='pointermove'&&e.pointerType==='touch'&&!e.buttons)return
@@ -239,7 +248,7 @@ function bindDevice(){
     const v=+bias.value
     $('#biasText').textContent=concise(v)+' V'
     function rect(c,x,y,w,h){g.fillStyle=c;g.fillRect(x,y,w,h)}
-    function text(t,x,y,c='#d1ecff'){g.fillStyle=c;g.font='21px "Microsoft YaHei",sans-serif';g.textAlign='center';g.fillText(t,x,y)}
+    function text(t,x,y,c='#d1ecff'){g.fillStyle=c;g.font='21px "Microsoft YaHei",sans-serif';g.textAlign='center';g.fillText(ui.text(t),x,y)}
     rect('#0a2135',0,0,820,319)
     const primary=hemt?'AlGaN':'栅介质',semi=hemt?'GaN':'Si',spacer=hemt&&p.spacer
     const edge=hemt?(p.barrier?195+p.barrier*1.8:55):242
@@ -318,7 +327,7 @@ function report(tab=0){
   $('#again').onclick=()=>restart(true)
 }
 function shareScore(){
-  const text=`我在晶圆工坊${state.observed?'旁观完成了':'完成了'} ${families[state.family].name} 实验，获得 ${score(model(state.p))} / 220 分。 #WaferLab`+(location.protocol==='https:'?'\n'+location.origin+location.pathname:'')
+  const text=ui.text(`我在晶圆工坊${state.observed?'旁观完成了':'完成了'} ${families[state.family].name} 实验，获得 ${score(model(state.p))} / 220 分。 #WaferLab`)+(location.protocol==='https:'?'\n'+location.origin+location.pathname:'')
   show('分享成绩',`<p>先预览内容，再选择分享方式。</p><textarea id="postText" aria-label="分享预览" rows="4" readonly></textarea>
     <div class="choices"><a class="secondary" id="shareX" target="_blank" rel="noopener noreferrer">X ↗</a><a class="secondary" id="shareLine" target="_blank" rel="noopener noreferrer">LINE ↗</a></div>
     <button id="copyScore" class="primary">复制文字</button><button id="native" class="secondary">更多应用</button><p id="notice" role="status"></p><button class="secondary" id="backReport">返回报告</button>`)
@@ -326,11 +335,11 @@ function shareScore(){
   $('#shareX').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(text)
   $('#shareLine').href='https://line.me/R/share?text='+encodeURIComponent(text)
   $('#copyScore').onclick=async()=>{
-    try{await navigator.clipboard.writeText(text);if($('#notice'))$('#notice').textContent='已复制'}
-    catch{if($('#postText')){$('#postText').select();$('#notice').textContent='请复制已选中的分享文字。'}}
+    try{await navigator.clipboard.writeText(text);if($('#notice'))ui.write($('#notice'),'已复制')}
+    catch{if($('#postText')){$('#postText').select();ui.write($('#notice'),'请复制已选中的分享文字。')}}
   }
   $('#native').hidden=!navigator.share
-  $('#native').onclick=async()=>{try{await navigator.share({text})}catch(e){if(e.name!=='AbortError'&&$('#notice'))$('#notice').textContent='系统分享不可用，请复制文字。'}}
+  $('#native').onclick=async()=>{try{await navigator.share({text})}catch(e){if(e.name!=='AbortError'&&$('#notice'))ui.write($('#notice'),'系统分享不可用，请复制文字。')}}
   $('#backReport').onclick=()=>report()
 }
 function exportCSV(raw){
@@ -354,7 +363,7 @@ function exportCSV(raw){
       [],['栅源电压(V)',`漏极电流(mA)@漏压${sign*s.drain}V`],...transfer.map(r=>r.map(v=>sign*v)),
       [],['漏源电压(V)',...s.gates.map(v=>`漏极电流(mA)@栅压${sign*concise(v)}V`)],...output.map(r=>r.map(v=>sign*v))]
   }
-  const csv=rows.map(r=>r.map(v=>typeof v==='number'?values(v):`"${String(v).replaceAll('"','""')}"`).join(',')).join('\r\n')
+  const csv=rows.map(r=>r.map(v=>typeof v==='number'?values(v):`"${String(ui.text(v)).replaceAll('"','""')}"`).join(',')).join('\r\n')
   const url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}))
   const a=document.createElement('a');a.href=url
   a.download='WaferLab-'+state.family+(raw?'-IV':'-report')+'.csv';a.click()
@@ -407,18 +416,18 @@ function terminalMap(view){
   }
   const summary=rf?`${count} 指 · 每指 ${RF018.widths[p.rfWidth]} µm · 总宽 ${rfInfo(p).width} µm`:
     `双指栅 · 中央共漏 · ${coverage<1?'栅未完整覆盖台面':'台面宽 '+p.width+' µm'}`
-  drawing.setAttribute('aria-label','整管接线示意。'+summary)
-  drawing.innerHTML=`<g fill="#417ca8" stroke="#79b7dc" stroke-width="1.3">${rect(start-55,y1,span+110,body,10)}</g>
+  ui.attr(drawing,'aria-label','整管接线示意。'+summary)
+  ui.html(drawing,`<g fill="#417ca8" stroke="#79b7dc" stroke-width="1.3">${rect(start-55,y1,span+110,body,10)}</g>
     <g fill="${paint.G}" data-net="G">${net.G}</g>
     <g fill="${paint.S}" data-net="S"><path d="M70 91H${sourceEnd}" stroke="#0d273a" stroke-width="21"/>${net.S}</g>
-    <g fill="${paint.D}" data-net="D">${net.D}</g>`
+    <g fill="${paint.D}" data-net="D">${net.D}</g>`)
   const key=mount.parentElement.querySelector('.materialKey')
   if(key.dataset.codes!=='nets'){
     key.dataset.codes='nets'
-    key.innerHTML=['全部','S 源极','G 栅极','D 漏极'].map((label,i)=>{
+    ui.html(key,['全部','S 源极','G 栅极','D 漏极'].map((label,i)=>{
       const k=i?label[0]:''
       return `<button type="button" data-select="${k}" aria-pressed="${!k}">${k?`<i style="background:${paint[k]}"></i>`:''}${label}</button>`
-    }).join('')
+    }).join(''))
     key.querySelectorAll('button').forEach(b=>b.onclick=()=>{
       view.selectedNet=b.dataset.select
       for(const other of key.querySelectorAll('button'))other.setAttribute('aria-pressed',other===b)
@@ -428,5 +437,5 @@ function terminalMap(view){
   drawing.querySelectorAll('[data-net]').forEach(g=>{
     g.style.opacity=!view.selectedNet||view.selectedNet===g.dataset.net?'1':'.16'
   })
-  $('#previewCaption').textContent=summary+'。交叉连线分层绝缘，图示不按比例。'
+  ui.write($('#previewCaption'),summary+'。交叉连线分层绝缘，图示不按比例。')
 }

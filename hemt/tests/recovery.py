@@ -51,10 +51,11 @@ def lost_during_walk(p):
     p.keyboard.down('w')
     p.wait_for_timeout(400)
     p.keyboard.up('w')
-    assert p.evaluate('lab.walker.actor.z>7.34')
+    assert p.evaluate('lab.walker.actor.z>doors[1].z+.34')
     p.click('#action')
     p.click('#confirm')
     p.wait_for_function('activeRun && activeRun.elapsed>.05')
+    assert p.evaluate('dist(lab.walker.actor,approach[9])<.012')
     p.click('#speed')
     p.click('#speed')
     p.wait_for_selector('#walk')
@@ -67,7 +68,7 @@ def lost_during_walk(p):
     assert p.evaluate('[lab.walker.actor.x,lab.walker.actor.z]')==before
     p.click('#director')
     p.wait_for_function('near && !lab.walker.moving')
-    assert p.evaluate('state.stage===2 && lab.walker.actor.z<6.38 && lab.walker.mask===0')
+    assert p.evaluate('state.stage===2 && lab.walker.actor.z<doors[1].z-.62 && lab.walker.mask===0')
     print('PASS 3D to plan mid-walk, locked entrance, 2D shower, back to 3D at same coordinates and walk to stock')
 
 

@@ -328,7 +328,6 @@ function createMicroscope(forVideo=false){
         mesh.renderOrder=opacity===1?0:Math.round((1-opacity)*10)
         scene.add(mesh);return mesh
       })
-      if(!forVideo)fit=tailor(T).mascot(scene)
     }catch{renderer=null}
   }
   if(!renderer)flatCanvas=document.createElement('canvas')
@@ -348,7 +347,7 @@ function createMicroscope(forVideo=false){
     if(c.height!==h)c.height=h
     const g=c.getContext('2d')
     g.resetTransform();g.globalAlpha=1;g.clearRect(0,0,w,h)
-    if(view.angle==='fit')return drawKitPortrait(g,w,h,view.kit,view.yaw)
+    if(view.angle==='fit')return drawKitPortrait(g,w,h,view.kit,view.yaw,view.walking?view.time:0)
     const top=view.angle==='top',iso=view.angle==='iso'
     const yaw=iso?view.yaw+view.spin:0,pitch=iso?view.pitch:top?Math.PI/2:0
     const cw=Math.cos(yaw),sw=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch)
@@ -408,23 +407,26 @@ function createMicroscope(forVideo=false){
         Object.assign(names,{latent:'潜像',active:'激活区',hot:'热区',liner:'阻挡层',fill:'填充金属'})
         if(state.family==='hemt'&&view.n.index<17)names.gate='合金界面'
         if(view.n.key==='clean'){names.aln='杂质';delete names.side}
-        key.innerHTML=Object.entries(names).filter(([k])=>colors.has(diePaint[k])).map(([k,label])=>
-          `<span><i style="background:#${diePaint[k].toString(16).padStart(6,'0')}"></i>${label}</span>`).join('')
+        ui.html(key,Object.entries(names).filter(([k])=>colors.has(diePaint[k])).map(([k,label])=>
+          `<span><i style="background:#${diePaint[k].toString(16).padStart(6,'0')}"></i>${label}</span>`).join(''))
       }
     }
     const top=view.angle==='top',side=view.angle==='side',asp=w/h
     const cross=side&&['fin','gaa'].includes(state.family)
-    const sx=fitting?1.22:cross?3.26:side||top?4.6:5.42,sy=fitting?1.78:top?3.21:side?3.38:4.42
+    const sx=fitting?1.21:cross?3.26:side||top?4.6:5.42,sy=fitting?1.69:top?3.21:side?3.38:4.42
     const span=Math.max(sx/asp,sy)*.5
     const y=fitting?.745:state.family==='hemt'?-.209:.13
     if(!renderer)return flat(w,h,h/(2*span),y)
     if(w!==lastWidth||h!==lastHeight){renderer.setSize(w,h,false);lastWidth=w;lastHeight=h}
     Object.assign(camera,{left:-span*asp,right:span*asp,bottom:-span,top:span})
     camera.updateProjectionMatrix()
+    if(fitting&&!fit)fit=tailor(T).mascot(scene)
     if(fit)fit.hero.visible=fitting
+    const centreX=fitting?-.1*Math.sin(view.yaw):0
     if(fitting){
-      fit.update(view.kit,0,0)
-      fit.hero.rotation.y=view.yaw;camera.position.set(0,1.58,9)
+      const t=view.time||0
+      fit.update(view.kit,t*7.8,view.walking?.86:0,0,t)
+      fit.hero.rotation.y=view.yaw;camera.position.set(centreX,1.25,9)
     }else{
       const pitch=top?Math.PI/2-.0001:side?.0001:view.pitch
       const yaw=top||side?0:view.yaw+view.spin
@@ -434,7 +436,7 @@ function createMicroscope(forVideo=false){
         if(m.instanceColor)m.instanceColor.needsUpdate=true
       }
     }
-    camera.lookAt(0,y,0)
+    camera.lookAt(centreX,y,0)
     renderer.render(scene,camera)
   }
   if(forVideo)return {
@@ -466,12 +468,12 @@ function createMicroscope(forVideo=false){
     c.style.visibility=angle==='nets'?'hidden':''
     if(view.mount.id==='preview'&&angle!=='nets'){
       view.mount.querySelector('.terminalMap')?.remove()
-      $('#previewCaption').textContent=microText(view.n,view.p,view.f)
+      ui.write($('#previewCaption'),microText(view.n,view.p,view.f))
       view.selectedNet=''
     }
     view.angle=angle
-    if(view.mount.id==='microMount')$('#microKind').textContent=families[state.family].name+' · '+
-      (angle==='side'?['fin','gaa'].includes(state.family)?'栅中心横截面':'沟道纵截面':'示意')
+    if(view.mount.id==='microMount')ui.write($('#microKind'),families[state.family].name+' · '+
+      (angle==='side'?['fin','gaa'].includes(state.family)?'栅中心横截面':'沟道纵截面':'示意'))
     for(const b of view.mount.parentElement.querySelectorAll('[data-angle]')){
       b.setAttribute('aria-pressed',b.dataset.angle===view.angle)
       b.onclick=()=>setAngle(b.dataset.angle)
@@ -479,9 +481,9 @@ function createMicroscope(forVideo=false){
     render()
   }
   function attach(mount,angle,n,p,f,kit=0){
-    Object.assign(view,{mount,n,p,f,kit,yaw:angle==='fit'?-.24:.68,pitch:.43,spin:0})
+    Object.assign(view,{mount,n,p,f,kit,time:0,walking:false,yaw:angle==='fit'?-.24:.68,pitch:.43,spin:0})
     mount.append(c)
-    c.setAttribute('aria-label',angle==='fit'?'奶龙洁净装备试穿镜，可拖动旋转':'单个晶体管动态放大示意，三维视图可拖动旋转')
+    ui.attr(c,'aria-label',angle==='fit'?'奶龙洁净装备试穿镜，可拖动旋转':'单个晶体管动态放大示意，三维视图可拖动旋转')
     setAngle(angle)
   }
   function update(n,p,f){
@@ -495,7 +497,7 @@ function scope(){return microscope??=createMicroscope()}
 function detachPreview(){
   if(microscope?.view.mount?.id!=='microMount')microscope?.detach()
 }
-function showFitting(kit){scope().attach($('#fitting'),'fit',null,null,null,kit)}
+function showFitting(kit,mount=$('#fitting')){scope().attach(mount,'fit',null,null,null,kit)}
 function previewHTML(){
   const angles={iso:'三维',side:'截面',top:'俯视'}
   if(state.family==='hemt'||state.family==='mos')angles.nets='整管'
@@ -510,17 +512,17 @@ function showPreview(n,p){
 }
 function updatePreview(n,p){
   scope().update(n,p,previewFrame)
-  if(scope().view.angle!=='nets')$('#previewCaption').textContent=microText(n,p,previewFrame)
+  if(scope().view.angle!=='nets')ui.write($('#previewCaption'),microText(n,p,previewFrame))
 }
 function mountMicro(n,p){
   scope().attach($('#microMount'),'iso',n,p,{...previewFrame,work:0})
-  $('#microKind').textContent=families[state.family].name+' · 示意'
+  ui.write($('#microKind'),families[state.family].name+' · 示意')
   const zoom=$('#microZoom')
   zoom.onclick=()=>{
     const expanded=$('#microPanel').classList.toggle('expanded')
     zoom.setAttribute('aria-pressed',expanded)
-    zoom.title=expanded?'还原器件视图':'放大器件视图'
-    zoom.setAttribute('aria-label',zoom.title)
+    ui.attr(zoom,'title',expanded?'还原器件视图':'放大器件视图')
+    ui.attr(zoom,'aria-label',ui.sourceTitle(zoom))
     scope().render()
   }
 }
@@ -532,5 +534,5 @@ function unmountMicro(){
 function renderMicro(cycle,f){
   scope().update(cycle.n,cycle.p,f)
   const label=microText(cycle.n,cycle.p,f)
-  if($('#microCaption').textContent!==label)$('#microCaption').textContent=label
+  ui.write($('#microCaption'),label)
 }

@@ -1,0 +1,35 @@
+{
+  "browser": "159.0.8154.113",
+  "firstPerson": {
+    "frame": 174,
+    "calls": 29,
+    "triangles": 41410,
+    "points": 0,
+    "lines": 0,
+    "geometries": 29,
+    "textures": 9,
+    "pixelRatio": 1,
+    "baseRatio": 1
+  },
+  "thirdPerson": {
+    "frame": 80,
+    "calls": 60,
+    "triangles": 127402,
+    "points": 0,
+    "lines": 0,
+    "geometries": 59,
+    "textures": 11,
+    "pixelRatio": 1,
+    "baseRatio": 1
+  },
+  "outage3D": {
+    "frozenSeconds": 4.2664,
+    "before": 1969.49,
+    "after": 2073.49
+  },
+  "outage2D": {
+    "frozenSeconds": 3.9514,
+    "before": 1969.49,
+    "after": 2073.49
+  }
+}

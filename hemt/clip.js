@@ -90,14 +90,14 @@ async function renderClip(run,recording,status){
       g.fillStyle=bg;g.fillRect(0,0,960,640)
       g.drawImage(scopeForFile.canvas,118,67)
       g.fillStyle='#f4f9ff';g.font='bold 28px "Microsoft YaHei",sans-serif'
-      g.fillText(title,34,52,700)
+      g.fillText(ui.text(title),34,52,700)
       g.fillStyle='#90bbd4';g.font='21px "Microsoft YaHei",sans-serif'
-      g.fillText('局部放大示意',778,50)
+      g.fillText(ui.text('局部放大示意'),778,50)
       g.fillStyle='#72f7d5';g.font='bold 26px "Microsoft YaHei",sans-serif'
-      g.fillText(f.phase,34,541,688)
+      g.fillText(ui.text(f.phase),34,541,688)
       g.fillText(Math.round(f.ratio*100)+'%',828,541)
       g.fillStyle='#d6e6f6';g.font='23px "Microsoft YaHei",sans-serif'
-      g.fillText(microText(n,p,f),34,585,880)
+      g.fillText(ui.text(microText(n,p,f)),34,585,880)
       g.fillStyle='#25485e';g.fillRect(34,610,892,6)
       g.fillStyle='#61f2ce';g.fillRect(34,610,892*f.ratio,6)
       if(encoder){
@@ -107,7 +107,7 @@ async function renderClip(run,recording,status){
       }else frames.push({key:true,data:await vp8Image(output)})
       if(performance.now()>yieldAt){
         if(recording!==run.recording)return
-        status.textContent='导出中 '+Math.floor(f.ratio*100)+'%'
+        ui.write(status,'导出中 '+Math.floor(f.ratio*100)+'%')
         yieldAt=performance.now()+38
         await new Promise(r=>setTimeout(r,0))
       }
@@ -129,8 +129,8 @@ function setupClip(run){
     const paused=run.paused
     function controls(recording){
       button.classList.toggle('recording',recording)
-      button.title=recording?'取消导出':'导出本步器件演示视频'
-      button.setAttribute('aria-label',button.title)
+      ui.attr(button,'title',recording?'取消导出':'导出本步器件演示视频')
+      ui.attr(button,'aria-label',ui.sourceTitle(button))
       button.innerHTML=icon(recording?'close':'video')
       status.hidden=!recording
       for(const k of ['speed','pause','replay','progress'])$('#'+k).disabled=recording
@@ -143,7 +143,7 @@ function setupClip(run){
       }
     }}
     run.recording=job;run.paused=true;controls(true)
-    status.textContent='导出中 0%';run.render();updateSound()
+    ui.write(status,'导出中 0%');run.render();updateSound()
     try{
       const clip=await renderClip(run,job,status)
       if(!clip||run.recording!==job)return

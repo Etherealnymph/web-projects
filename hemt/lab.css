@@ -163,7 +163,7 @@ select{background:var(--sheet);max-width:67%;padding:.42rem;border-radius:8px;bo
 #abort{margin-right:auto}
 #pause{min-width:5rem;background:var(--cta);color:var(--on)}
 #schematic{display:none}
-.offline #schematic{display:block;position:absolute;inset:12% 0 24%;margin:auto;width:min(92%,43rem);height:58%;object-fit:contain}
+.offline #schematic{display:block;position:absolute;inset:var(--tool-top) auto auto 0;width:var(--tool-width);height:var(--tool-height);object-fit:contain}
 @media(max-width:500px){
   .controls{padding:.8rem}
   #readout,#left{font-size:.76rem}
@@ -275,6 +275,12 @@ dialog{width:min(95%,33rem);max-height:min(93dvh,61rem);scrollbar-width:thin;scr
 #fitting canvas{width:100%;aspect-ratio:3/4;display:block;cursor:grab;touch-action:none}
 .kit{gap:.78rem;padding:.76rem}
 .kit p{white-space:nowrap;font-size:.85rem}
+html:not(:lang(zh)) .kit>div:last-child{min-width:0}
+html:not(:lang(zh)) .kit p{white-space:normal;line-height:1.5;margin:.42em 0;overflow-wrap:anywhere}
+html:not(:lang(zh)) #body label.row{gap:.55rem}
+html:not(:lang(zh)) #body label.row select{min-width:0;max-width:59%}
+html:not(:lang(zh)) #body label.row input[type=checkbox]{flex-shrink:0}
+html:not(:lang(zh)) .kit #fitting{min-width:0;flex:0 0 40%}
 .sequence{display:flex;flex-wrap:wrap;gap:.38rem}
 .sequence span{padding:.29rem .57rem;border-radius:6px;background:var(--tint);font-size:.78rem}
 .sequence span b{color:var(--accent);margin-right:.43rem}
@@ -301,8 +307,6 @@ dialog{width:min(95%,33rem);max-height:min(93dvh,61rem);scrollbar-width:thin;scr
 #readout{white-space:normal}
 #run .controls input{cursor:ew-resize}
 #run .controls input:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
-.offline #schematic{width:61%;left:2.4%;right:auto;top:12%;height:56%}
-.offline #run:has(#microPanel[hidden]) #schematic{left:0;right:0;width:min(95%,43rem)}
 @media(min-width:820px){
   dialog.process{width:min(94%,57rem)}
   dialog.process #body{grid-template-columns:minmax(0,1.26fr) minmax(0,1fr);align-items:start;gap:1.38rem}
@@ -374,7 +378,6 @@ dialog{width:min(95%,33rem);max-height:min(93dvh,61rem);scrollbar-width:thin;scr
   #microPanel .tabs{gap:.18rem}
   #microCaption{min-height:0}
   #motion{font-size:.84rem}
-  .offline #schematic{top:12%;width:100%;left:0;bottom:auto;height:37%}
 }
 @media(max-height:540px) and (orientation:landscape){
   .mission{max-width:17.2rem;padding:.48rem .64rem;gap:.12rem .4rem}
@@ -401,6 +404,18 @@ dialog{width:min(95%,33rem);max-height:min(93dvh,61rem);scrollbar-width:thin;scr
   #run .commands button,#run .commands #replay{padding:.35rem .51rem;font-size:.72rem}
   #pause{min-width:3.3rem}
   .kit p{font-size:.74rem}
+}
+@media(max-width:380px){
+  #watchBar{width:calc(100% - 2 * var(--gap));padding:.36rem;gap:.26rem}
+  #watchBar button{min-width:40px;min-height:40px;padding:.3rem .49rem}
+  #watchBar strong{flex:1;white-space:normal;line-height:1.16;text-align:center;padding:.18rem}
+  #watchBar strong .signal{display:none}
+}
+@media(max-width:360px){
+  #sample{padding-inline:.49rem;gap:.4rem}
+  #sample .wafer{width:2rem;height:2rem}
+  html:lang(en) #microPanel:not(.expanded){grid-template-columns:minmax(0,1fr) minmax(6.5rem,.8fr);column-gap:.46rem}
+  html:lang(en) #microPanel .tabs button{padding-inline:.12rem;min-height:1.82rem}
 }
 @media(max-width:350px){
   #room{--gap:7px}
@@ -435,9 +450,16 @@ textarea{background:var(--tint);font:inherit;color:var(--fg);border:1px solid va
 .preset #preview canvas{aspect-ratio:auto;height:clamp(8rem,28dvh,21rem)}
 #room.running #toast{top:var(--gap);bottom:auto;pointer-events:none}
 @media(max-width:760px){#room.running #toast{top:23%;max-width:98%;font-size:.8rem}}
-#course ol{padding:0;margin:0}
-#course li{font-size:.86rem;line-height:2.1;border-bottom:1px solid var(--edge)}
-#course li:last-child{border:0}
+.course ol{padding:0;margin:0;list-style:none}
+#body .course li details{background:transparent;margin:0;padding:.36rem .14rem;border:0;border-radius:0}
+#body .course li details small{font-size:.79rem;margin-top:.22rem}
+#body .course li details p{font-size:.86rem;margin:.58rem 0 .26rem;line-height:1.6}
+.course li details summary{font-size:.85rem}
+.course li small{display:block;line-height:1.55}
+#archive .course,#archive button{margin:.7rem 0}
+#archive summary{overflow-wrap:anywhere}
+.course li{font-size:.86rem;line-height:2.1;border-bottom:1px solid var(--edge)}
+.course li:last-child{border:0}
 .journal [data-review]{font-size:.8rem;min-height:2.2rem}
 #microMount button,#clipState{position:absolute;top:.36rem;right:.36rem;z-index:1;color:#d4f7ff;background:#0619299c;border:1px solid #c1f6ff40}
 #microMount button{width:2.15rem;height:2.15rem;border-radius:9px}
@@ -446,6 +468,12 @@ textarea{background:var(--tint);font:inherit;color:var(--fg);border:1px solid va
 #microMount #clip{right:2.82rem}
 #microMount #clip.recording,#clipState{background:#8a3823;color:#fff}
 #clipState{top:auto;bottom:.4rem;padding:.14rem .46rem;font-size:.75rem;border-radius:7px}
+/* The microscope uses viewport units even when settings cap the lab width.
+   Centre playback below the machine using the actually available width. */
+@media(min-width:720px) and (min-height:541px){
+  #run .controls{left:calc(var(--tool-width,70%) / 2);width:min(36rem,calc(var(--tool-width,70%) - 2 * var(--gap)))}
+  #run:has(#microPanel.expanded) .controls{left:50%;width:min(36rem,94%)}
+}
 #microPanel.expanded{inset:calc(var(--gap) + var(--banner-h,4.5rem) + .52rem) var(--gap) calc(var(--gap) + var(--control-h,9.64rem) + .52rem);width:auto;max-width:60rem;translate:0 0;margin:auto;gap:.48rem;grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto auto auto;background:var(--sheet)}
 #microPanel.expanded #microMount{grid-row:2;align-self:stretch}
 #microPanel.expanded .row,#microPanel.expanded small{display:flex}

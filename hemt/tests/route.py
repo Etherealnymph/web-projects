@@ -2,10 +2,11 @@
 from pathlib import Path
 import csv
 import io
+import os
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / 'outputs' / '20261222-fab'
+OUT = Path(os.environ.get('WAFERLAB_OUTPUT',ROOT/'outputs'/'20261223-motion'))
 OUT.mkdir(parents=True, exist_ok=True)
 URL = (ROOT / 'index.html').as_uri()
 
@@ -81,7 +82,17 @@ def run_manual(page, family):
                 page.locator('#al').fill('49')
                 assert '上限' in page.text_content('#advice')
                 page.locator('#al').fill('25')
+            initial=page.evaluate('[state.stage,paid()]')
             page.click('#confirm')
+            page.wait_for_function("activeRun?.cycle.kind==='stock'")
+            assert page.evaluate('[state.stage,paid()]')==initial
+            page.click('#abort')
+            assert page.evaluate('[state.stage,paid()]')==initial
+            if family=='mos':
+                assert page.input_value('#polarity')=='1' and page.input_value('#rfWidth')=='2'
+            page.click('#confirm')
+            fast_forward(page)
+            assert page.evaluate('Math.abs(paid()-quote(journey[2]))<.005')
         elif k == 'exit':
             page.click('#confirm')
         elif k == 'probe':

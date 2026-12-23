@@ -5,7 +5,8 @@ function makeLab(canvas, onUse, onMove) {
   const sky = 0xcbebff
   scene.fog = new T.FogExp2(sky,.033)
   scene.background = new T.Color(sky)
-  scene.add(new T.HemisphereLight(0xeaf7ff,0xa7acbd,1.10))
+  const fill=new T.HemisphereLight(0xeaf7ff,0xa7acbd,1.10)
+  scene.add(fill)
   const sun = new T.DirectionalLight(0xfff6e6,.94)
   sun.position.set(5,9,4)
   scene.add(sun)
@@ -14,10 +15,12 @@ function makeLab(canvas, onUse, onMove) {
   const cube=new T.BoxGeometry(), drum=new T.CylinderGeometry(1,1,1,24)
   const lit=new T.MeshPhongMaterial({vertexColors:true,shininess:34,specular:0x27374a})
   const flat=new T.MeshBasicMaterial({vertexColors:true})
+  const ceiling=new T.MeshBasicMaterial({vertexColors:true})
+  const panels=[],electronics=[]
   const steel=new T.MeshPhongMaterial({vertexColors:true,shininess:23,specular:0xb6d4ea})
   let parent=scene
   // Batch the static primitives of each machine, keeping separate surface finishes.
-  const batches=new Map()
+  const batches=new Map(),finishes=[]
   function shape(geo,x,y,z,w,h,d,color,mat=lit,ax=0,ay=0,az=0){
     const transform=new T.Matrix4().makeRotationFromEuler(new T.Euler(ax,ay,az))
     transform.scale(new T.Vector3(w,h,d)).setPosition(x,y,z)
@@ -38,13 +41,15 @@ function makeLab(canvas, onUse, onMove) {
       for(const [name,a] of Object.entries({position:pos,normal:norm,color:colors}))
         geometry.setAttribute(name,new T.Float32BufferAttribute(a,3))
       geometry.setIndex(indices)
-      parent.add(new T.Mesh(geometry,mat))
+      const mesh=new T.Mesh(geometry,mat)
+      if(mat===lit||mat===steel)finishes.push({mesh,mat})
+      parent.add(mesh)
     }
     batches.clear()
   }
   function box(...a){shape(cube,...a)}
-  function cyl(x,y,z,r,h,c,m=steel,axis='y'){
-    shape(drum,x,y,z,r,h,r,c,m,axis==='z'?Math.PI/2:0,0,axis==='x'?Math.PI/2:0)
+  function cyl(x,y,z,r,h,c,m=steel,axis='y',yaw=0){
+    shape(drum,x,y,z,r,h,r,c,m,axis==='z'?Math.PI/2:0,yaw,axis==='x'?Math.PI/2:0)
   }
   function texture(w,h,draw){
     const el=document.createElement('canvas')
@@ -54,19 +59,58 @@ function makeLab(canvas, onUse, onMove) {
     t.colorSpace=T.SRGBColorSpace;t.anisotropy=2
     return t
   }
+  // Repaint existing sign textures on a language change. Preserve GPU objects
+  // and the walker, including any process being inspected in the other view.
+  const repaint=[]
+  function signTexture(w,h,draw){
+    const map=texture(w,h,draw),g=map.image.getContext('2d')
+    repaint.push(()=>{g.clearRect(0,0,w,h);draw(g,w,h);map.needsUpdate=true})
+    return map
+  }
   function panel(x,y,z,w,h,map,ax=0,ay=0){
     const p=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map,transparent:true}))
     p.position.set(x,y,z);p.rotation.set(ax,ay,0);parent.add(p)
+    if(map===screen||map===port)electronics.push(p.material)
+    else if(map!==shadow)panels.push(p.material)
     return p
   }
   function label(x,y,z,w,h,str,bg='#0c395c',fg='#ffffff',size=.61){
-    const tex=texture(Math.round(128*w/h),128,(g,W)=>{
+    const tex=signTexture(Math.round(128*w/h),128,(g,W)=>{
       g.fillStyle=bg;g.fillRect(0,0,W,128)
       g.fillStyle=fg;g.textBaseline='middle';g.textAlign='center'
       g.font='bold '+128*size+'px "Microsoft YaHei",sans-serif'
-      g.fillText(str,W/2,68,W*.94)
+      g.fillText(ui.text(str),W/2,68,W*.94)
     })
     return panel(x,y,z,w,h,tex)
+  }
+  // Co-planar legends share a texture and a draw. Leave two texels of bleed
+  // above and below each line to keep text sharp when mipmapped.
+  function placards(rows,line=128){
+    const widths=rows.map(([,,,w,h])=>Math.round(line*w/h))
+    const stride=line+4,vertices=[],uv=[],indices=[]
+    const W=Math.max(...widths),H=rows.length*stride
+    const map=signTexture(W,H,g=>{
+      g.textBaseline='middle';g.textAlign='center'
+      rows.forEach(([,,,,,str,bg='#0c395c',fg='#fff',size=.61],i)=>{
+        const y0=i*stride,sw=widths[i]
+        g.fillStyle=bg;g.fillRect(0,y0,sw,stride)
+        g.fillStyle=fg;g.font='bold '+Math.round(line*size)+'px "Microsoft YaHei",sans-serif'
+        g.fillText(ui.text(str),sw/2,y0+2+line*.53,sw*.94)
+      })
+    })
+    rows.forEach(([x,y,z,w,h],i)=>{
+      const y0=i*stride,sw=widths[i]
+      const k=4*i,u=sw/W,top=1-(y0+2)/H,bottom=1-(y0+line+2)/H
+      vertices.push(x-w/2,y-h/2,z,x+w/2,y-h/2,z,x+w/2,y+h/2,z,x-w/2,y+h/2,z)
+      uv.push(0,bottom,u,bottom,u,top,0,top);indices.push(k,k+1,k+2,k,k+2,k+3)
+    })
+    const geo=new T.BufferGeometry()
+    geo.setAttribute('position',new T.Float32BufferAttribute(vertices,3))
+    geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
+    geo.setIndex(indices)
+    const mat=new T.MeshBasicMaterial({map,transparent:rows.some(r=>r[6]==='transparent')})
+    panels.push(mat)
+    parent.add(new T.Mesh(geo,mat))
   }
   const shadow=texture(128,128,g=>{
     const grad=g.createRadialGradient(64,64,4,64,64,64)
@@ -77,10 +121,10 @@ function makeLab(canvas, onUse, onMove) {
     g.fillStyle='#ffbd25';g.fillRect(0,0,384,48);g.fillStyle='#14283b'
     for(let i=-48;i<384;i+=48){g.beginPath();g.moveTo(i,0);g.lineTo(i+24,0);g.lineTo(i+48,48);g.lineTo(i+24,48);g.fill()}
   })
-  const screen=texture(384,300,(g,w,h)=>{
+  const screen=signTexture(384,300,(g,w,h)=>{
     g.fillStyle='#071f36';g.fillRect(0,0,w,h)
     g.fillStyle='#34cedc';g.fillRect(0,0,w,45)
-    g.font='bold 24px sans-serif';g.fillStyle='#082f42';g.fillText('晶圆工艺监控',20,31)
+    g.font='bold 24px sans-serif';g.fillStyle='#082f42';g.fillText(ui.text('晶圆工艺监控'),20,31)
     g.strokeStyle='#1e4d66'
     for(let i=14;i<375;i+=28)g.strokeRect(i,64,28,124)
     for(let i=64;i<190;i+=30)g.strokeRect(14,i,356,30)
@@ -89,7 +133,7 @@ function makeLab(canvas, onUse, onMove) {
       for(let i=0;i<355;i++)g.lineTo(i+14,172-Math.min(1,i/90)*(65-j*23)-16*Math.sin(i/32+j))
       g.stroke()
     }
-    g.font='20px sans-serif';g.fillStyle='#c9f8ff';g.fillText('腔体稳定          真空正常          就绪',17,230)
+    g.font='20px sans-serif';g.fillStyle='#c9f8ff';g.fillText(ui.text('腔体稳定          真空正常          就绪'),17,230,352)
     for(let i=0;i<3;i++){g.fillStyle=i===0?'#13cfa4':'#15618a';g.fillRect(18+i*120,249,106,30)}
   })
   const port=texture(512,512,(g,w,h)=>{
@@ -121,7 +165,7 @@ function makeLab(canvas, onUse, onMove) {
     box(x,4.5,z,1.57,.065,1.57,white)
     if(i%3===1||i===5){
       box(x,4.44,z,.51,.08,1.55,rim)
-      box(x,4.39,z,.43,.04,1.49,0xfaffff,flat)
+      box(x,4.39,z,.43,.04,1.49,0xfaffff,ceiling)
     }else if(j%3===1){
       box(x,4.454,z,1.17,.05,1.14,metal)
       for(let k=0;k<12;k++)box(x,4.42,z-.51+k*.093,1.13,.03,.055,pale)
@@ -171,7 +215,7 @@ function makeLab(canvas, onUse, onMove) {
     for(let z=-14;z<3;z+=2)box(x,3.81,z,.26,.74,.061,metal)
   }
   flush()
-  const bays=[],monitors=[],tools=[],signs=[],numberTags=[],poses=stations
+  const bays=[],monitors=[],tools=[],signs=[],poses=stations
   function chamber(x,y,z,r){
     for(const [radius,depth,color] of [[1,.12,dark],[.96,.19,rim],[.89,.22,white],[.75,.26,metal],[.69,.28,ink]]){
       cyl(x,y,z,r*radius,depth,color,steel,'z')
@@ -208,8 +252,9 @@ function makeLab(canvas, onUse, onMove) {
     }
     box(0,.96,.72,3.77,.067,.18,blue)
     box(0,.27,.68,3.76,.079,.12,rim)
-    numberTags.push(label(-1.60,2.36,.684,.52,.30,'','transparent','#0d5680',.78))
-    signs.push(label(-.25,2.65,.74,2.4,.221,toolNames[i],'transparent'))
+    // One continuous header sits above the door hinges, including at oblique angles.
+    const header=texture(1900,120,()=>{})
+    signs.push(panel(0,2.657,.746,3.8,.24,header))
     for(let j=0;j<4;j++){
       const dx=-1.51+j*.33
       cyl(dx,3.56,-.58,.074,1.55,j===1?blue:pale)
@@ -264,21 +309,34 @@ function makeLab(canvas, onUse, onMove) {
   })
   parent=scene
   const tailorKit=tailor(T)
-  const updateDoors=makeRooms({T,scene,box,cyl,panel,label,flush,setParent:g=>parent=g,tools,wafer,screen,flat,tailorKit,shadow})
-  const mascot=tailorKit.mascot(scene,shadow)
-  let walker=newWalker(node(),state.pose)
+  const updateDoors=makeRooms({T,scene,box,cyl,panel,label,placards,flush,setParent:g=>parent=g,tools,wafer,screen,flat,ceiling,tailorKit,shadow})
+  const tint=new T.Color(0xffffff)
+  const grid=installSupply({T,scene,box,cyl,placards,paint:lit,flush,setParent:g=>parent=g,ceiling,flat,fill,sun,panels,electronics,tint})
+  let mascot
+  // A fresh first-person visit doesn't need a second copy of the fitting mesh.
+  function showCharacter(visible){
+    if(visible&&!mascot)mascot=tailorKit.mascot(scene,shadow,tint)
+    if(mascot)mascot.hero.visible=visible
+  }
+  function makeWalker(){
+    const w=newWalker(node(),state.pose)
+    if(!state.pose&&node().key==='suit'&&canvas.clientWidth<canvas.clientHeight)
+      w.actor.yaw=state.power.main?.24:.042
+    return w
+  }
+  let walker=makeWalker()
   // Render a lower-resolution reflected view only when the camera moves.
   const mirror=new T.PerspectiveCamera(), target=new T.WebGLRenderTarget(512,320)
   const floor=new T.Mesh(new T.PlaneGeometry(18,33),new T.ShaderMaterial({
-    uniforms:{reflection:{value:target.texture},size:{value:new T.Vector2()},reflective:{value:true}},
+    uniforms:{tint:{value:tint},reflection:{value:target.texture},size:{value:new T.Vector2()},reflective:{value:true}},
     vertexShader:`varying vec2 coord;
       void main(){coord=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
-    fragmentShader:`uniform sampler2D reflection; uniform vec2 size; uniform bool reflective; varying vec2 coord;
+    fragmentShader:`uniform vec3 tint; uniform sampler2D reflection; uniform vec2 size; uniform bool reflective; varying vec2 coord;
       void main(){
         vec2 uv=gl_FragCoord.xy/size;uv.y=1.-uv.y;
         vec2 f=abs(fract(coord+.5)-.5);
         float seam=smoothstep(.493,.499,max(f.x,f.y));
-        vec3 base=vec3(.39,.54,.66)*(1.-seam*.43);
+        vec3 base=tint*vec3(.39,.54,.66)*(1.-seam*.43);
         if(reflective){
           vec3 rgb=texture2D(reflection,uv).rgb;
           for(int i=0;i<4;i++){
@@ -293,7 +351,7 @@ function makeLab(canvas, onUse, onMove) {
   }))
   floor.rotation.x=-Math.PI/2;floor.position.set(3,0,.5);scene.add(floor)
   let last=0,dirty=true,drag=null,walkX=0,walkY=0,inspection=null,hasReflected=false
-  let lastStage=-1,lastActorHeading=.21,lastDistance=0
+  let lastStage=-1,lastActorHeading=.21,lastDistance=0,armLength=null,armTime=0
   const keys=new Set(),ray=new T.Raycaster(),plane=new T.Plane(new T.Vector3(0,1,0),0)
   const clamp=(v,min,max)=>Math.min(max,Math.max(min,v))
   const breadcrumbs=new T.InstancedMesh(new T.BoxGeometry(),new T.MeshBasicMaterial({color:0x50ffdb}),88)
@@ -303,14 +361,14 @@ function makeLab(canvas, onUse, onMove) {
   scene.add(ring,breadcrumbs)
   const temp=new T.Object3D()
   function paintTrail(guide,i,atStation){
-    const a=approach[i]
+    const a=navigationStop(i)
     ring.position.set(a.x,i===9?.116:.031,a.z)
     let start=walker.actor,count=0,left=.83
     for(const end of guide.path){
       const len=dist(start,end),ang=bearing(start,end)
       for(;left<len&&count<88&&!atStation;left+=1.08){
         const x=start.x-left*Math.sin(ang),z=start.z-left*Math.cos(ang)
-        const y=z>6.86&&z<9.66&&(Math.abs(x-3.8)<1||Math.abs(x-8.05)<1)?.122:.032
+        const y=z<9.66&&(z>shower.inner-.09&&Math.abs(x-shower.x)<1||z>6.86&&Math.abs(x-8.05)<1)?.122:.032
         for(const side of [-1,1]){
           temp.position.set(x+side*.104*Math.cos(ang),y,z-side*.104*Math.sin(ang))
           temp.rotation.y=ang+side*.88;temp.scale.set(.071,.017,.344);temp.updateMatrix()
@@ -324,33 +382,41 @@ function makeLab(canvas, onUse, onMove) {
   function refreshSigns(selected=null){
     for(let i=0;i<8;i++){
       const todo=selected?.station===i?selected:journey.find(n=>n.station===i&&n.index>=state.stage)||journey.find(n=>n.station===i)
-      for(const [obj,str] of [[signs[i],todo?.tool||toolNames[i]],[numberTags[i],todo?two(todo.index+1):'—']]){
-        const active=i===(selected?.station??locationId())
-        if(obj.userData.text===str&&obj.userData.active===active)continue
-        obj.userData.text=str;obj.userData.active=active
-        const map=obj.material.map,c=map.image,g=c.getContext('2d')
-        g.clearRect(0,0,c.width,c.height)
-        if(obj===numberTags[i]){
-          g.fillStyle=i===locationId()?'#007069':'#0c5481';g.fillRect(0,0,c.width,c.height)
-        }
-        g.fillStyle='#f7ffff';g.textBaseline='middle';g.textAlign='center';g.font='bold 90px "Microsoft YaHei",sans-serif'
-        g.fillText(str,c.width/2,68,c.width*.94);map.needsUpdate=true
-      }
+      const obj=signs[i],active=i===(selected?.station??locationId())
+      const name=ui.text(todo?.tool||toolNames[i])
+      const number=todo?two(todo.index+1):'—'
+      if(obj.userData.name===name&&obj.userData.number===number&&obj.userData.active===active)continue
+      Object.assign(obj.userData,{name,number,active})
+      const map=obj.material.map,c=map.image,g=c.getContext('2d')
+      g.clearRect(0,0,c.width,c.height)
+      g.fillStyle=active?'#44e8d1':'#0b395b'
+      g.fillRect(0,0,238,120)
+      g.textBaseline='middle';g.textAlign='center'
+      g.font='bold 108px Arial,sans-serif'
+      g.fillStyle=active?'#063041':'#f7ffff'
+      g.fillText(number,119,66,212)
+      g.fillStyle='#f7ffff'
+      g.font='bold 82px "Microsoft YaHei",sans-serif'
+      g.fillText(name,1022,64,1460)
+      map.needsUpdate=true
     }
   }
-  function placeCamera(){
+  function placeCamera(now){
     const a=walker.actor
+    let extending=false
     const third=state.camera==='third'
+    let fov=camera.aspect<1?74:62
     const bob=motionReduced.matches?0:walker.motion
-    mascot.hero.visible=third
+    showCharacter(third)
     if(third){
-      mascot.hero.position.set(a.x,a.z>6.8&&a.z<9.63&&a.x>2.7?.086:0,a.z)
+      const threshold=a.z<9.63&&(a.z>shower.inner-.09&&Math.abs(a.x-shower.x)<1||a.z>6.8&&Math.abs(a.x-8.05)<1)
+      mascot.hero.position.set(a.x,threshold?.086:0,a.z)
       if(a.heading!==undefined){
         lastActorHeading+=wrapAngle(a.heading+Math.PI-lastActorHeading)*Math.min(1,.23+Math.abs(walker.distance-lastDistance)*2)
         lastDistance=walker.distance
       }
       mascot.hero.rotation.y=lastActorHeading
-      mascot.update(kitLevel(),walker.distance*6.4,bob)
+      mascot.update(kitLevel(),walker.distance*5.3,bob,0,bob>.001?walker.distance*.55:0)
       // A short camera boom avoids crossing walls, glass and machines. It retracts inside the airlock.
       const boxes=obstacles.concat(doorBoxes.filter((_,i)=>walker.openness[i]<.93))
       let boom=0
@@ -360,17 +426,43 @@ function makeLab(canvas, onUse, onMove) {
         if(!inside(a.x+dirX*r,a.z+dirZ*r,boxes))break
         boom=r
       }
+      // The interlock will close behind us after the threshold. Move up
+      // before that point so the door cannot suddenly push the camera forward.
+      if(walker.moving&&!motionReduced.matches){
+        for(let i=1;i<doors.length;i++){
+          if(!(walker.mask&(1<<i)))continue
+          const direction=i===1?-1:1,travel=(a.z-doors[i].z)*direction
+          if(travel<.78&&direction*dirZ<-.55)
+            boom=Math.min(boom,.42+2.71*(1-T.MathUtils.smoothstep(travel,-1.79,.52)))
+        }
+      }
+      // Retract immediately at a wall, but ease back out as the door clears.
+      if(armLength!==null&&boom>armLength&&!motionReduced.matches){
+        const travel=5.2*Math.max(.004,Math.min(.075,(now-armTime)/1000))
+        if(boom-armLength>travel){boom=armLength+travel;extending=true}
+      }
+      armLength=boom;armTime=now
       const lift=Math.min(1,(range-boom)/1.7)
-      const height=1.72+boom*.156+lift*.64-Math.sin(a.pitch)*Math.min(boom,1.61)
-      camera.position.set(a.x+dirX*boom,clamp(height,1.1,3.62),a.z+dirZ*boom)
-      camera.lookAt(a.x-dirX*(1.3-.86*lift),.98+a.pitch*.79,a.z-dirZ*(1.3-.86*lift))
+      const eyeX=a.x+dirX*boom,eyeZ=a.z+dirZ*boom
+      const enclosed=eyeZ<9.9&&((eyeZ>shower.inner-.33&&Math.abs(eyeX-shower.x)<1.36)||
+        (eyeZ>6.67&&Math.abs(eyeX-doors[2].x)<1.36))
+      const pitch=a.pitch*(1-.85*lift)
+      const height=clamp(1.57+boom*.089+lift*.98-Math.sin(pitch)*Math.min(boom,1.45),1.1,enclosed?2.64:3.62)
+      camera.position.set(eyeX,height,eyeZ)
+      camera.lookAt(a.x-dirX*(1.3-.63*lift),.84+pitch*.79,a.z-dirZ*(1.3-.63*lift))
+      // Fit the hood and a strip of the floor on both sides in a portrait viewport.
+      const distance=Math.hypot(boom,height-(threshold?1.185:1.099))
+      fov=Math.max(fov,Math.min(112,T.MathUtils.radToDeg(2*Math.atan2(.866,camera.aspect*distance))))
     }else{
+      armLength=null
       camera.position.set(a.x,1.62+.014*bob*Math.sin(walker.distance*8),a.z)
       camera.rotation.set(a.pitch,a.yaw,0,'YXZ')
     }
+    if(Math.abs(camera.fov-fov)>.01){camera.fov=fov;camera.updateProjectionMatrix()}
     camera.updateMatrixWorld()
+    return extending
   }
-  let lastReflection=0,baseRatio=1,previousDraw=0,pressure=0,fastFrames=0
+  let lastReflection=0,baseRatio=1,previousDraw=0,pressure=0,fastFrames=0,matte=false
   // Adapt the expensive full-window pass while moving. The HUD and microscope keep
   // their own resolutions and a parked or paused scene always returns to full quality.
   function tune(moving,now){
@@ -383,6 +475,11 @@ function makeLab(canvas, onUse, onMove) {
       }
     }
     previousDraw=moving?now:0
+    const simplify=moving&&(state.quality==='low'||(state.quality==='auto'&&pressure>=3))
+    if(matte!==simplify){
+      matte=simplify
+      for(const {mesh,mat} of finishes)mesh.material=matte?grid.diffuse:mat
+    }
     const ratio=!moving||state.quality==='high'?baseRatio:
       state.quality==='low'?baseRatio*.78:pressure>=6?baseRatio*.59:pressure>=3?baseRatio*.8:baseRatio
     if(Math.abs(renderer.getPixelRatio()-ratio)>.004){
@@ -396,9 +493,10 @@ function makeLab(canvas, onUse, onMove) {
     const moving=walker.moving||walker.motion>0||!!drag||keys.size>0
     tune(moving&&!modal.open&&!watch.paused,now)
     if(lastStage!==state.stage){walker.setStage(node());lastStage=state.stage;refreshSigns()}
-    const guide=walker.guideTo(i),atStation=walker.nearby(i)
-    updateDoors(walker.openness,walker.mask,a.z)
-    placeCamera();paintTrail(guide,i,atStation)
+    const stop=navigationStop(i),guide=walker.guideTo(i,stop),atStation=walker.nearby(i,stop)
+    const extending=placeCamera(now)
+    updateDoors(walker.openness,walker.mask,a.z,camera.position)
+    paintTrail(guide,i,atStation)
     // Skip the second pass on low power devices. Do not redraw a static lab while a dialog is open.
     const reflective=state.quality!=='low'&&!(state.quality==='auto'&&moving&&pressure>=3)
     floor.material.uniforms.reflective.value=reflective
@@ -409,18 +507,20 @@ function makeLab(canvas, onUse, onMove) {
     }
     renderer.render(scene,camera)
     const [x,z,d]=stations[i],turn=d*Math.PI/2
-    const pt=new T.Vector3(x+Math.sin(turn)*1.25,i===8?2.55:i===9?2.45:i===11?2.1:2.42,z+Math.cos(turn)*(i===9?2.64:1.25))
+    const pt=new T.Vector3(x+Math.sin(turn)*1.25,i===8?2.55:i===9?2.45:i===11?2.1:2.42,z+Math.cos(turn)*(i===9?shower.outer-shower.inner+.09:1.25))
+    if(needsPanel())pt.set(panelStop.x,2.28,8.44)
+    else if(i===8)pt.set(x,2.44,z+.59)
     const visible=pt.clone().applyMatrix4(camera.matrixWorldInverse).z<0
     pt.project(camera)
     onMove({...a,nearby:atStation,dx:(pt.x+1)/2,dy:(1-pt.y)/2,visible,guide,moving:walker.moving,mask:walker.mask})
-    dirty=false
+    dirty=extending
   }
   function stop(){
     keys.clear();drag=null;walkX=walkY=0;dirty=true
     stick.firstChild.style.transform=''
   }
   function inspect(cycle,f){
-    tune(!activeRun.paused&&!modal.open,performance.now())
+    tune(state.power.main&&!activeRun.paused&&!modal.open,performance.now())
     floor.material.uniforms.reflective.value=false
     if(!inspection){
       const i=cycle.station
@@ -431,49 +531,62 @@ function makeLab(canvas, onUse, onMove) {
       const rig=buildMachine(cycle,tools[i],monitors[i],wafer)
       inspection={i,rig}
       if(bays[i])bays[i].visible=false
-      breadcrumbs.visible=ring.visible=mascot.hero.visible=false
+      breadcrumbs.visible=ring.visible=false
+      showCharacter(false)
       stop()
     }
     const tool=tools[inspection.i]
-    const air=cycle.kind==='air',portrait=canvas.clientWidth<720&&canvas.clientHeight>canvas.clientWidth
+    const air=cycle.kind==='air'
     const w=canvas.clientWidth,h=canvas.clientHeight
-    const hud=activeRun.layout,head={height:hud.head}
-    const insetX=portrait||air?0:hud.width+Math.min(38,w*.027)
-    const insetY=portrait&&!air?hud.height+head.height+35:head.height+8
-    const viewW=w-insetX,viewH=Math.max(150,h-insetY)
-    const centerY=portrait&&!air?(h-insetY)/2+hud.banner*.68:(h-head.height)/2+(h<530?17:35)
-    // Off-axis projection leaves space for the synchronized die view and controls.
+    const {width:viewW,height:viewH,top}=activeRun.layout
+    const centerY=top+viewH/2
     const showerView=air&&state.camera==='third'
-    camera.fov=showerView?51:air?86:49
     camera.near=.04
-    const range=Math.max(2.29*h/viewH,3.75*h/viewW)
-    const center=new T.Vector3(portrait?-.34:.08,1.75,1.37)
-    const eye=new T.Vector3(.29*range,1.75+.32*range,1.37+range)
+    const center=new T.Vector3(),eye=new T.Vector3()
     if(air){
       const a=walker.actor
       updateDoors([1-f.outer,f.inner,0,0],2,a.z)
-      mascot.hero.visible=showerView
+      showCharacter(showerView)
+      const depth=shower.outer-shower.inner,stand=shower.stand-shower.inner
       if(showerView){
-        const dx=a.x-3.8,z=a.z-7,room=Math.max(2.5*h/viewH,1.98*h/w)
-        // Look into the airlock from the outer side. Clip only the near wall for this cutaway.
-        eye.set(dx*.57,1.42,z+room)
-        center.set(dx*.8,.94,z)
-        camera.near=Math.max(.04,eye.z-2.415)
+        // Look through the entrance wall for the external view, keeping the person on the grate.
+        eye.set(0,1.19,depth+2.64)
+        camera.near=eye.z-depth+.125
         const spin=T.MathUtils.smoothstep(f.ratio,.225,.775),turn=motionReduced.matches?0:Math.PI*(1+2*spin)
         const action=motionReduced.matches?0:Math.sin(spin*Math.PI)
         mascot.hero.position.set(a.x,.086,a.z)
         mascot.hero.rotation.y=turn
-        mascot.update(5,spin*4*Math.PI,action*.33,action*(1-Math.min(1,Math.abs(dx)*1.7)))
+        mascot.update(5,spin*4*Math.PI,action*.33,action,motionReduced.matches?0:f.time+.38)
       }else{
-        eye.set((a.x-3.8)*.5,1.54,clamp(a.z-7,1.07,1.72))
-        center.set(0,1.38,0)
+        eye.set(0,1.42,stand)
       }
-    }else if(cycle.kind==='deposit'){
-      eye.y=1.75+.15*range
+      center.set(0,eye.y,0)
+      const nearest=eye.z-shower.banks.at(-1)
+      const focal=nearest*Math.min(viewW/2.02,viewH/(showerView?3.08:2.40))
+      camera.fov=T.MathUtils.radToDeg(2*Math.atan2(h,2*focal))
+    }else if(cycle.kind==='stock'){
+      center.set(0,1.418,1.384)
+      eye.set(1.06,2.53,3.47)
+      const scale=Math.min(viewW/1.79,viewH/1.33)
+      camera.fov=T.MathUtils.radToDeg(2*Math.atan2(h,2*scale*eye.distanceTo(center)))
+    }else{
+      // Keep the eye inside the aisle at every aspect ratio. Backing away on
+      // tall screens used to put it behind a partition or the opposite tool.
+      const mix=T.MathUtils.lerp,wide=T.MathUtils.smoothstep(viewW/viewH,1.03,1.75)
+      const focus=motionReduced.matches?0:f.load===1?1-f.door:0
+      const wet=!!routineNames[cycle.kind]||cycle.kind==='cmp'
+      const pitch=cycle.kind==='deposit'?.105:wet?.38:.26
+      const panel=cycle.kind==='probe'?wide:0
+      center.set(-.34+mix(.42*wide,.48*panel,focus),mix(1.595,wet?1.665:1.752,focus),mix(1.61,1.287,focus))
+      eye.set(center.x+mix(.72,.60,focus),center.y+pitch*2.78,4.13)
+      const full=Math.min(viewW/(2.29+1.22*wide),viewH/2.01)
+      const close=Math.min(viewW/(1.91+1.51*panel),viewH/(wet?1.24:1.39))
+      // Fit the action in the free rectangle without moving through any nearby geometry.
+      const scale=mix(full,close,focus)
+      camera.fov=T.MathUtils.radToDeg(2*Math.atan2(h,2*scale*eye.distanceTo(center)))
     }
     camera.clearViewOffset()
-    if(!air||showerView)camera.setViewOffset(w,h,insetX/2,h/2-centerY,w,h)
-    else camera.updateProjectionMatrix()
+    camera.setViewOffset(w,h,(w-viewW)/2,h/2-centerY,w,h)
     camera.position.copy(tool.localToWorld(eye))
     camera.lookAt(tool.localToWorld(center))
     inspection.rig.update(f)
@@ -491,9 +604,14 @@ function makeLab(canvas, onUse, onMove) {
   }
   function frame(time){
     const dt=Math.min(.125,(time-last)/1000);last=time
-    if(!suspendedLab&&!inspection&&!renderer.getContext().isContextLost()&&!document.hidden){
+    if(!suspendedLab&&!document.hidden&&!renderer.getContext().isContextLost()){
+      if(grid.update(time)){
+        dirty=true;hasReflected=false
+        if(inspection&&activeRun)activeRun.render()
+      }
+      if(inspection){requestAnimationFrame(frame);return}
       if(lastStage!==state.stage){walker.setStage(node());refreshSigns();lastStage=state.stage;dirty=true}
-      if(!modal.open&&!watch.paused){
+      if(!modal.open&&!watch.paused&&(!watch.on||state.power.main||watch.startup)){
         const stepX=Number(keys.has('KeyD')||keys.has('ArrowRight')&&state.arrows==='move')-Number(keys.has('KeyA')||keys.has('ArrowLeft')&&state.arrows==='move')+walkX
         const stepZ=Number(keys.has('KeyW')||keys.has('ArrowUp')&&state.arrows==='move')-Number(keys.has('KeyS')||keys.has('ArrowDown')&&state.arrows==='move')+walkY
         const turn=state.arrows==='move'?0:Number(keys.has('ArrowLeft'))-keys.has('ArrowRight')
@@ -502,9 +620,7 @@ function makeLab(canvas, onUse, onMove) {
           walker.actor.yaw+=turn*dt*1.94
           walker.actor.pitch=clamp(walker.actor.pitch+tilt*dt*1.4,-1.07,.93);dirty=true
         }
-        const seconds=dt*(watch.on?Math.min(4,watch.speed):1)
-        // Substeps prevent a slow frame or accelerated observation from crossing a closed door.
-        for(let t=seconds;t>0;t-=.024)if(walker.step(Math.min(t,.024),stepX,stepZ,watch.on?3.6:3.4))dirty=true
+        if(walker.moveFrame(dt,stepX,stepZ,watch.on?watch.speed:0))dirty=true
       }
       if(dirty)draw(time)
     }
@@ -548,6 +664,14 @@ function makeLab(canvas, onUse, onMove) {
     if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6&&!watch.on){
       const r=canvas.getBoundingClientRect()
       ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:1-(e.clientY-r.top)/r.height*2},camera)
+      const wall=grid.hit(ray)
+      if(wall&&wall.distance<7.4&&walker.actor.z>8.46&&walker.actor.x<2.9&&walker.actor.x> -1.82){
+        drag=null
+        if(wall.switch==='main')setSupply('main',!state.power.main)
+        else if(wall.switch==='lights')toggleCeiling()
+        else powerPanel()
+        return
+      }
       const hit=ray.intersectObjects(tools.filter((_,i)=>canVisit(i)),true).find(h=>h.point.y>.16)
       const point=ray.ray.intersectPlane(plane,new T.Vector3())
       if(hit&&(!point||hit.distance<camera.position.distanceTo(point))){
@@ -575,13 +699,19 @@ function makeLab(canvas, onUse, onMove) {
   stick.onlostpointercapture=()=>{walkX=walkY=0;stick.firstChild.style.transform=''}
   function go(i){
     stop();walker.setStage(node())
-    if(!canVisit(i)||!walker.go(i)){toast('请先完成当前区域的门禁步骤。');return false}
+    if(!canVisit(i)||!walker.go(i,navigationStop(i))){toast('请先完成当前区域的门禁步骤。');return false}
     dirty=true;return true
   }
   canvas.addEventListener('webglcontextrestored',()=>{hasReflected=false;dirty=true})
   resize();requestAnimationFrame(frame)
   return {go,inspect,leaveMachine,resize,stop,get walker(){return walker},cancel(){walker.cancel();dirty=true},
+    powerChanged(){dirty=true;hasReflected=false},
+    languageChanged(){
+      for(const drawSign of repaint)drawSign()
+      refreshSigns(activeRun?.cycle.n)
+      hasReflected=false;dirty=true
+    },
     refresh(){lastStage=-1;dirty=true},
-    reset(){stop();walker=newWalker(node(),state.pose);lastStage=-1;lastActorHeading=.21;dirty=true},
+    reset(){stop();walker=makeWalker();lastStage=-1;lastActorHeading=.21;lastDistance=0;armLength=null;dirty=true},
     stats(){return {...renderer.info.render,...renderer.info.memory,pixelRatio:renderer.getPixelRatio(),baseRatio}}}
 }

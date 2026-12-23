@@ -59,10 +59,38 @@ function check(){
       }
       assert.ok(ticks<1800&&cases.nearby(n.station),'Stuck at '+n.title)
       maxTime=Math.max(maxTime,ticks)
-      if(['suit','stock','exit','change','pc','done'].includes(n.key))continue
+      if(['suit','exit','change','pc','done'].includes(n.key))continue
       for(const tab of n.key==='probe'?[0,1]:[0]){
         const cycle=machineCycle(n,state.p,tab)
         assert.ok(cycle.phases.length>=3)
+        for(const speed of [1,2,4]){
+          for(const tick of [1/60,.083,.25]){
+            let elapsed=0,frames=0
+            const estimate=cycle.timeLeft(0,tick,speed)
+            const seen=new Set()
+            while(elapsed<cycle.length&&frames++<1800){
+              const f=cycle.frame(elapsed)
+              if(f.processing)seen.add(f.phase)
+              const next=cycle.nextTime(elapsed,tick,speed)
+              assert.ok(next>elapsed&&next<=cycle.length&&next-elapsed<=tick*speed+1e-8)
+              assert.ok(cycle.timeLeft(next,tick,speed)<cycle.timeLeft(elapsed,tick,speed))
+              elapsed=next
+            }
+            assert.ok(frames<1800&&cycle.timeLeft(elapsed,tick,speed)===0)
+            assert.ok(Math.abs(estimate-frames*tick)<tick*3,'ETA drift for '+n.title)
+            if(tick===1/60)assert.ok(frames*tick<cycle.length/speed+.06,'Playback too slow on a fast display')
+            if(n.mode!=='stack')assert.equal(seen.size,cycle.phases.length,'Skipped phase on '+n.title)
+          }
+        }
+        if(n.key==='stock'){
+          for(let j=0;j<=160;j++){
+            const f=cycle.frame(j/160*cycle.length)
+            if(f.lift>0)assert.equal(f.reach,1,'Fork lifted before reaching the case')
+            if(f.take>0)assert.equal(f.lift,1,'Case moved before clearing the tray')
+            if(f.u>.75)assert.equal(f.take,1,'Tray retracted before the case cleared it')
+          }
+          continue
+        }
         if(n.key==='ald'){
           for(let rep=0;rep<3;rep++)for(let k of [1,3]){
             const exposure=q=>cycle.frame(3.15+(cycle.length-6.3)*(rep+(k+q)/4)/3)
@@ -158,16 +186,19 @@ function check(){
   assert.equal(locked.go(10),false)
   const air=newWalker(routes.hemt[1],{x:3.8,z:11,yaw:0})
   for(let i=0;i<200;i++)air.step(.022,0,1)
-  assert.ok(air.actor.z>=7.34&&air.actor.z<7.6,'Walked through inner door')
+  assert.ok(air.actor.z>=doors[1].z+.34&&air.actor.z<doors[1].z+.5,'Walked through inner door')
   assert.ok(air.nearby(9),'Cannot start shower at the inner door')
+  assert.ok(approach[9].z-doors[1].z>=2.5&&doors[0].z-approach[9].z>=1.2,'Too little clearance at shower position')
   assert.ok(newWalker(routes.hemt[1],{x:3.8,z:3,yaw:0}).actor.z>9.89,'Invalid pose stranded in lab')
   // Back up to the air-shower target, activate the process, then walk through the inner door.
-  for(let i=0;i<12;i++)air.step(.022,0,-1)
+  assert.ok(air.go(9))
+  for(let i=0;i<180&&air.moving;i++)air.step(.022)
+  assert.ok(dist(air.actor,approach[9])<.01,'Did not align with the shower banks')
   assert.ok(air.nearby(9))
   air.openness[0]=0;air.openness[1]=1
   air.setStage(routes.hemt[2])
   for(let i=0;i<50;i++)air.step(.022,0,1)
-  assert.ok(air.actor.z<6.38&&air.mask===0)
+  assert.ok(air.actor.z<doors[1].z-.62&&air.mask===0)
   assert.equal(air.go(8),false)
   console.log('Manual airlock entry, interlock, one-way passage and collision checks OK.')
 }

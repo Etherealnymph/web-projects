@@ -4,17 +4,18 @@ const obstacles=[
   [-5,2.46,-1.92,-1.18],[1.99,3.42,-1.32,.22],[-4.95,-1.91,-1.46,.42],
   [-2.16,2.37,6.7,8.97],[-5,-1.68,6.7,9.62],[-2.32,-1.6,7,11.57],
   [-5,3.12,6.6,7.41],[4.48,7.37,6.6,7.41],[8.73,11,6.6,7.41],
-  [2.2,3.12,6.65,9.97],[4.48,5.41,6.65,9.97],[6.53,7.37,6.65,9.97],[8.73,9.56,6.65,9.97]
+  [2.2,3.12,shower.inner-.35,9.97],[4.48,5.41,shower.inner-.35,9.97],
+  [6.53,7.37,6.65,9.97],[8.73,9.56,6.65,9.97]
 ]
 for(const [x,z,d] of stations.slice(0,8)){
   obstacles.push(d?[x-1.64,x+1.64,z-2.28,z+2.28]:[x-2.26,x+2.26,z-1.39,z+1.66])
 }
 const doors=[
-  {x:3.8,z:9.55,label:'风淋外门'},{x:3.8,z:7,label:'风淋内门'},
+  {x:shower.x,z:shower.outer,label:'风淋外门'},{x:shower.x,z:shower.inner,label:'风淋内门'},
   {x:8.05,z:7,label:'出口内门'},{x:8.05,z:9.55,label:'出口外门'}
 ]
 const approach=stations.map(([x,z,d],i)=>{
-  const forward=[3.56,3.42,3.42,3.42,3.42,3.42,3.42,3.42,2.94,1.27,3.19,1.74,3.14][i]
+  const forward=[3.56,3.42,3.42,3.42,3.42,3.42,3.42,3.42,2.94,shower.stand-shower.inner,3.19,1.74,3.14][i]
   return {x:x+Math.sin(d*Math.PI/2)*forward,z:z+Math.cos(d*Math.PI/2)*forward,yaw:d*Math.PI/2}
 })
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z)
@@ -53,7 +54,7 @@ function graphFor(mask){
   graphs.set(mask,graph)
   return graph
 }
-function findPath(start,end,mask){
+function shortestPath(start,end,mask){
   const {boxes,nodes,links}=graphFor(mask)
   if(!inside(end.x,end.z,boxes)||!inside(start.x,start.z,boxes))return []
   if(clearLine(start,end,boxes))return [end]
@@ -74,11 +75,37 @@ function findPath(start,end,mask){
   for(let i=last;i>=0;i=prev[i])path.unshift(nodes[i])
   return path
 }
+// Follow the centre of each authorised doorway before turning into the next
+// aisle. Graph corners alone give the shortest path but can graze a door jamb.
+function findPath(start,end,mask){
+  if(!mask)return shortestPath(start,end,mask)
+  const direction=Math.sign(end.z-start.z)
+  const gates=doors.filter((d,i)=>(mask&(1<<i))&&
+    (d.z-start.z)*direction>0&&(end.z-d.z)*direction>0)
+  if(!gates.length)return shortestPath(start,end,mask)
+  gates.sort((a,b)=>(a.z-b.z)*direction)
+  const waypoints=[]
+  for(const d of gates){
+    for(const side of [-1,1]){
+      const gap=Math.abs(d.z-(side<0?start:end).z)
+      if(gap>.36)waypoints.push({x:d.x,z:d.z+side*direction*Math.min(.84,gap)})
+    }
+  }
+  const path=[]
+  let from=start
+  for(const target of [...waypoints,end]){
+    if(target!==end&&dist(from,target)<.01)continue
+    const leg=shortestPath(from,target,mask)
+    if(!leg.length)return shortestPath(start,end,mask)
+    path.push(...leg);from=target
+  }
+  return path
+}
 const wrapAngle=v=>Math.atan2(Math.sin(v),Math.cos(v))
 const bearing=(from,to)=>Math.atan2(from.x-to.x,from.z-to.z)
 function doorAccess(stage,position){
   if(stage==='air')return 1
-  if(stage==='stock'&&position.z>6.38)return 2
+  if(stage==='stock'&&position.z>shower.inner-.62&&Math.abs(position.x-shower.x)<1.5)return 2
   if(stage==='change'&&position.z<10.08)return 12
   return 0
 }
@@ -86,7 +113,7 @@ function newWalker(n,snapshot){
   const fallback=n.key==='suit'?{x:1.04,z:11.66,yaw:.24}:n.key==='air'?approach[8]:
     n.key==='stock'?approach[9]:n.key==='change'?approach[11]:approach[n.station]
   // A stale pose from a previous floor plan must not start on the wrong side of an interlock.
-  const sameZone=z=>n.key==='air'?z>7.34:n.key==='stock'?z<9.21:n.key==='change'?true:
+  const sameZone=z=>n.key==='air'?z>shower.inner+.34:n.key==='stock'?z<shower.outer-.34:n.key==='change'?true:
     ['suit','pc','done'].includes(n.key)?z>9.89:z<6.66
   // A point can be outside the collision boxes yet isolated in the wrong vestibule
   // or behind an entire row of machines. Test the route once when loading a saved pose.
@@ -110,23 +137,22 @@ function newWalker(n,snapshot){
     path=points;destination=id;goal=target
     return true
   }
-  function go(i){return walk(approach[i],i)}
-  function nearby(i){
-    const a=approach[i]
+  function go(i,target=approach[i]){return walk(target,i)}
+  function nearby(i,a=approach[i]){
     // Holding W until the inner door stops the body still leaves it fully on the grate.
-    if(i===9)return Math.abs(actor.x-a.x)<.68&&actor.z>7.34&&actor.z<8.86
+    if(i===9)return Math.abs(actor.x-a.x)<.68&&actor.z>shower.inner+.34&&actor.z<8.86
     if(i===11)return Math.abs(actor.x-a.x)<.95&&Math.abs(actor.z-a.z)<1.06
     return dist(actor,a)<(i>=8?1.64:1.96)&&clearLine(actor,a,closedBoxes(mask))
   }
   function updateDoors(dt){
     let changed=false
-    if((mask===2&&actor.z<6.38)||(mask===12&&actor.z>10.08)){
+    if((mask===2&&actor.z<shower.inner-.62)||(mask===12&&actor.z>10.08)){
       mask=0;guideAt=null
     }
     // Exit vestibule interlock. Let the first door seal before opening the second.
     for(let i=0;i<4;i++){
       const d=doors[i]
-      const sensor=Math.abs(actor.x-d.x)<1.5&&Math.abs(actor.z-d.z)<2
+      const sensor=Math.abs(actor.x-d.x)<1.5&&Math.abs(actor.z-d.z)<(i===1?shower.stand-shower.inner+.6:2)
       const interlocked=openness[i^1]===0
       const want=(mask&(1<<i))&&sensor&&interlocked&&(i!==2||actor.z<8.15)&&(i!==3||actor.z>=8.15)
       const value=want?Math.min(1,openness[i]+dt*2.1):Math.max(0,openness[i]-dt*2.1)
@@ -138,12 +164,12 @@ function newWalker(n,snapshot){
     return inside(x,z,obstacles)&&doorBoxes.every((box,i)=>!containsXZ(x,z,box)||
       ((mask&(1<<i))&&openness[i]>=.96))
   }
-  function guideTo(i){
-    if(!guideAt||guideAt.id!==i||dist(actor,guideAt)>.27){
-      guide=findPath(actor,approach[i],mask);guideAt={x:actor.x,z:actor.z,id:i}
+  function guideTo(i,target=approach[i]){
+    if(!guideAt||guideAt.target!==target||dist(actor,guideAt)>.27){
+      guide=findPath(actor,target,mask);guideAt={x:actor.x,z:actor.z,target}
       remaining=guide.slice(1).reduce((s,p,j)=>s+dist(guide[j],p),0)
     }
-    const next=guide[0]||approach[i]
+    const next=guide[0]||target
     return {path:guide,angle:wrapAngle(actor.yaw-bearing(actor,next)),distance:remaining+dist(actor,next)}
   }
   function step(dt,lateral=0,forward=0,speed=3.4){
@@ -180,7 +206,19 @@ function newWalker(n,snapshot){
     bob=d>.0001?Math.min(1,bob+dt*10):Math.max(0,bob-dt*7)
     return changed||d>0||was!==bob
   }
-  return {actor,openness,canMove,go,walk,nearby,step,guideTo,cancel,setStage,
+  function moveFrame(dt,lateral,forward,watchSpeed){
+    // A collision-safe path can still appear to skip an entire doorway at 4x.
+    // Show at least five intervals of a door stroke and two poses in its threshold.
+    const gated=mask||openness.some(Boolean)
+    const seconds=watchSpeed?Math.min(dt*watchSpeed,gated?.09:.25):dt
+    let changed=false
+    // Collision checks use the same short substeps in both renderers.
+    for(let t=seconds;t>0;t-=.024){
+      if(step(Math.min(t,.024),lateral,forward,watchSpeed?3.6:3.4))changed=true
+    }
+    return changed
+  }
+  return {actor,openness,canMove,go,walk,nearby,step,moveFrame,guideTo,cancel,setStage,
     get moving(){return !!goal},get destination(){return destination},get distance(){return travel},
     get motion(){return bob},get mask(){return mask},get path(){return path}}
 }

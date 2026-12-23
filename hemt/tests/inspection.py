@@ -88,17 +88,22 @@ def test_layout(p):
     for w,h in [(1366,768),(1024,600),(820,768),(760,560),(390,844),(320,568),(844,390),(667,375),(568,320)]:
         p.set_viewport_size({'width':w,'height':h})
         for size in [16,18]:
-            p.evaluate('size=>{state.font=size;apply()}',size)
+            first_gap=p.evaluate("""size=>{
+                state.font=size;apply()
+                return document.querySelector('.controls').getBoundingClientRect().top-
+                    document.querySelector('#microPanel').getBoundingClientRect().bottom
+            }""",size)
+            if h<=540 and w>h:assert first_gap>0,(w,h,size,first_gap)
             p.wait_for_timeout(220)
             issues=p.evaluate("""()=>{
                 const bounds=sel=>document.querySelector(sel).getBoundingClientRect()
                 const problems=[]
-                for(const id of ['#microPanel','#microMount','#runSettings','.run-name','.controls','#abort','#pause','#microTabs','#clip']){
+                for(const id of ['#microPanel','#microMount','#runSettings','#runPower','.run-name','.controls','#abort','#pause','#microTabs','#clip']){
                   const b=bounds(id)
                   if(b.left<-.5||b.right>innerWidth+.5||b.top<-.5||b.bottom>innerHeight+.5)problems.push('off-screen '+id)
                 }
                 const overlap=(a,b)=>a.x<b.right-1&&b.x<a.right-1&&a.y<b.bottom-1&&b.y<a.bottom-1
-                for(const [a,b] of [['#microPanel','.controls'],['#runSettings','#microPanel'],['#microPanel','.run-name'],['.run-name','#runSettings']]){
+                for(const [a,b] of [['#microPanel','.controls'],['#runSettings','#microPanel'],['#runPower','#microPanel'],['#runPower','#runSettings'],['#runPower','.run-name'],['#microPanel','.run-name'],['.run-name','#runSettings']]){
                     if(overlap(bounds(a),bounds(b)))problems.push('intersection '+a+' '+b)
                 }
                 return problems
@@ -117,6 +122,9 @@ def test_clip(p):
     before=p.evaluate('[state.stage,paid(),activeRun.elapsed,activeRun.paused]')
     p.click('#clip')
     p.wait_for_selector('#clip.recording')
+    p.keyboard.press('l')
+    assert all(p.is_disabled('#'+key) for key in ['pause','speed','progress','replay'])
+    p.keyboard.press('l')
     p.click('#clip')
     assert before==p.evaluate('[state.stage,paid(),activeRun.elapsed,activeRun.paused]')
     with p.expect_download(timeout=180000) as job:

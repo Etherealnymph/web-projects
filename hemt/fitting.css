@@ -1,0 +1,65 @@
+/* The mirror shares the microscope's canvas. Its controls stay out of the 3D hit area. */
+#fitting{position:relative}
+#fitting button#mirrorZoom{
+  position:absolute;top:.38rem;right:.38rem;width:2.06rem;height:2.06rem;z-index:1;padding:0;
+  background:#081c30b3;color:white;border:1px solid #b3dffb4a;border-radius:.54rem
+}
+#fitting button#mirrorZoom svg{padding:0;width:1rem;height:1rem;background:none}
+#watchFit{
+  top:calc(50% + .56rem);right:var(--gap);width:clamp(12rem,20vw,18rem);padding:.81rem;
+  transform:translateY(-50%);pointer-events:none
+}
+#watchFit .row{font-size:.91rem;margin-bottom:.55rem}
+#watchFit small{font-size:.75rem}
+#liveKit,#modelStage{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 46% 69%,#41677c 0,#26485f 48%,#0d263f 98%);border-radius:.81rem}
+#liveKit canvas,#modelStage canvas{display:block;width:100%;height:100%;position:relative}
+#liveKit{aspect-ratio:.87;max-height:41dvh}
+#liveKit::before{
+  content:"";position:absolute;bottom:2%;left:18%;width:64%;height:13%;
+  background:radial-gradient(ellipse,#08203798 10%,transparent 70%)
+}
+#room:has(dialog[open]) #watchFit{visibility:hidden}
+dialog.lookbook{width:min(95%,32rem)}
+.lookbook #body{gap:.68rem}
+.lookbook #body>small{margin:0}
+.lookbook label{font-size:.87rem}
+#modelStage{height:clamp(15rem,49dvh,32rem)}
+#modelStage canvas{touch-action:none;cursor:grab}
+#modelStage canvas:active{cursor:grabbing}
+.studio-floor{
+  position:absolute;left:13%;bottom:.7%;width:74%;height:15%;border-radius:50%;
+  background:radial-gradient(ellipse,#031425a8 0,#0a253d9e 31%,#79dbf009 68%);
+  border:1px solid #a9eeff38;box-shadow:0 .36rem 0 #102d4155
+}
+.studio-tools{position:absolute;right:.62rem;top:.62rem;display:flex;flex-direction:column;gap:.38rem;z-index:1}
+.studio-tools button{padding:.36rem .52rem;background:#0b2940bd;color:#f2faff;border:1px solid #ceecff4d;font-size:.76rem;border-radius:.61rem}
+.studio-tools button[aria-pressed=true]{background:#83f4db;color:#07342c}
+.pose-select,.studio-actions{display:flex;gap:.45rem;align-items:center}
+.pose-select button,.studio-actions button{flex:1}
+.pose-select button{font-size:.83rem;padding:.5rem .13rem;background:var(--tint);border:1px solid var(--edge)}
+.pose-select button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+#body .studio-actions #mirrorBack{flex:.57}
+@media(max-width:690px){
+  #watchFit{width:min(36vw,9.5rem);top:46%;padding:.5rem;transform:translateY(-38%)}
+  #watchFit .row{font-size:.76rem;margin:0}
+  #watchFit small{display:none}
+  #liveKit{margin-top:.4rem}
+  .lookbook .head{padding:.69rem .84rem}
+  .lookbook #body{padding:.78rem;gap:.52rem}
+  #modelStage{height:clamp(13rem,46dvh,29rem)}
+  .studio-tools{right:.32rem;top:.35rem}
+  .studio-tools button{font-size:.68rem;padding:.34rem}
+  .studio-actions button{font-size:.81rem}
+}
+@media(max-height:540px) and (min-width:530px){
+  #watchFit{width:8.6rem;top:51%;padding:.4rem}
+  #watchFit .row{font-size:.73rem;margin:0 0 .3rem}
+  #watchFit small{display:none}
+  dialog.lookbook{width:min(96%,42rem)}
+  .lookbook .head{padding:.29rem .85rem}
+  .lookbook #body{display:grid;grid-template-columns:47% 1fr;gap:.55rem;padding:.55rem .84rem}
+  #modelStage{grid-row:1/5;height:max(12.1rem,67dvh)}
+  .pose-select{gap:.19rem}
+  .pose-select button,.studio-actions button{font-size:.7rem;line-height:1.5}
+}
+@media(max-width:365px){.studio-actions button{font-size:.72rem}.studio-actions{gap:.22rem}}
