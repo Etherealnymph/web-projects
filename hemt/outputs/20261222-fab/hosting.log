@@ -1,0 +1,2 @@
+PASS HTTP subdirectory, lazy RF data, missing-file retry, reload and price list
+PASS blocked local storage and no automatic external requests

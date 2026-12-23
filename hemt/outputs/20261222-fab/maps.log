@@ -1,0 +1,3 @@
+PASS selective terminal maps, partial gate and 1/8/64 finger routing
+PASS preconfigure RF PMOS FS 250 nm, start observer, take control and reload
+PASS all selected inspection tests with no browser errors

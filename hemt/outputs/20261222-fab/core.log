@@ -1,0 +1,7 @@
+hemt 23 stages 140.72 metres 114019 timeline samples $1,608.43 350.143 mA
+mos 41 stages 253.80 metres 222037 timeline samples $2,290.15 18.7535 mA
+fin 44 stages 281.85 metres 240040 timeline samples $2,683.68 0.256505 mA
+gaa 49 stages 327.20 metres 270045 timeline samples $3,184.01 0.356704 mA
+8130 device model views, parameter limits, ALD purges, pricing sources and contact patterns OK.
+360 RF018 operating cases OK, 360 different Id values. HEMT failure diagnostics OK.
+Manual airlock entry, interlock, one-way passage and collision checks OK.

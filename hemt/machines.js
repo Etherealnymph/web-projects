@@ -1,403 +1,561 @@
-// One clock drives the transfer mechanism, the process, the plots and the HUD.
-// Durations are for the teaching animation, not equipment recipes.
-function machineCycle(i,p,tab){
-  const seconds=[4+p.barrier*.16,5+p.width/100,4+Math.abs(p.offset),3+p.coverage*.04,
-    4+p.anneal*1.7,4+p.length,4+p.gate,tab?8:5][i]
-  const length=seconds+6
-  const names=[
-    ['气路预吹扫','旋转外延生长','停止供气，吹扫冷却'],
-    ['抽气，建立等离子体','刻蚀有源区外围','熄灭等离子体，排气'],
-    ['源漏掩模对准','紫外曝光','关闭光源，抬起掩模'],
-    ['打开蒸发源挡板','沉积源漏金属','关闭挡板，停止沉积'],
-    ['开启加热灯，升温','恒温退火','关闭加热灯，冷却'],
-    ['定位栅极掩模','栅极图形曝光','关闭光源，移开掩模'],
-    ['打开栅金属源挡板','沉积栅金属','关闭挡板，停止蒸镀'],
-    ['探针下降，接触焊盘',tab?'扫描漏源电压':'扫描栅源电压','电压归零，抬起探针']
-  ][i]
-  const data=i===7?series(p,tab):null
-  const limit=x=>Math.min(1,Math.max(0,x))
-  const ease=x=>{const t=limit(x);return t*t*(3-2*t)}
-  return {length,i,tab,p,data,frame(time){
-    const u=limit((time-3)/seconds)
-    const lift=ease((time-.4)/1.1)-ease((time-length+1.5)/1.1)
-    const load=ease((time-1.5)/1.2)-ease((time-length+2.7)/1.2)
-    const door=ease((time-.12)/1.25)-ease((time-length+1.37)/1.25)
-    const head=ease(u/.15)-ease((u-.83)/.17)
-    const work=limit((u-.15)/.68)
-    const power=i===4?head:ease((u-.15)/.045)-ease((u-.785)/.045)
-    const phase=time<.45?'打开传送口':time<1.5?'升起晶圆托盘':time<2.7?'送入晶圆':time<3?'晶圆定位':
-      u<.15?names[0]:u<.83?names[1]:u<1?names[2]:time<length-2.7?'解除定位':
-      time<length-1.5?'晶圆退出':time<length-.4?'托盘下降':'关闭传送口'
-    const sweep=Math.min(tab?3:0,Math.floor(work*(tab?4:1)))
-    const point=Math.round((work*(tab?4:1)-sweep)*100)
-    const status=[
-      ()=>`铝 ${p.al}% · 势垒 ${(work*p.barrier).toFixed(1)} / ${p.barrier} nm`,
-      ()=>`有源区 ${p.width} µm · 刻蚀 ${Math.floor(work*100)}%`,
-      ()=>`目标偏移 ${p.offset} µm · 曝光 ${Math.floor(work*100)}%`,
-      ()=>`金属覆盖率 ${(work*p.coverage).toFixed(1)}%`,
-      ()=>`退火${['不足','适中','过度'][p.anneal]} · 灯功率 ${Math.round(head*(60+p.anneal*20))}%`,
-      ()=>`栅长 ${p.length} µm · 曝光 ${Math.floor(work*100)}%`,
-      ()=>`${['较低','标准','较高'][p.gate]}势垒 · 沉积 ${Math.floor(work*100)}%`,
-      ()=>u<.15?'等待探针接触':u>=.83?`已采集 ${tab?404:101} 点`:
-        `${tab?'漏压':'栅压'} ${data[point][0].toFixed(2)} V · ${data[point][sweep+1].toFixed(2)} mA`
-    ][i]()
-    return {phase,status,lift,load,door,head,work,power,time,sweep,point,u,ratio:time/length}
-  }}
+// One timeline drives the load port, view glass, process hardware, microscope and probe data.
+function processPhases(n,tab=0,p=state.p){
+  const phases={
+    growth:['反应腔吹扫','旋转载盘 · GaN 缓冲层',p.spacer?'间隔层与 AlGaN 势垒':'生长 AlGaN 势垒','停止供气 · 吹扫冷却'],
+    expose:['锁定基准标记','对准掩模','紫外曝光 · 形成潜像','关闭光闸 · 分离掩模'],
+    fine:['抽气与对焦','标记对准','电子束扫描写入','消隐电子束 · 回填'],
+    etch:['抽气与稳流','点燃 ICP 等离子体','定向刻蚀','熄灭等离子体 · 去胶'],
+    deposit:['抽真空 · 挡板闭合','电子束加热坩埚','打开挡板 · 向上蒸镀','合上挡板 · 冷却回填'],
+    anneal:['氮气置换','灯阵快速升温','保温处理','熄灯冷却'],
+    implant:['束流选择与校准','晶圆倾斜定位','离子束逐行扫描','关束与回填'],
+    oxide:['升温与稳流','氧化气氛建立','界面氧化生长','吹扫冷却'],
+    epi:['反应腔预处理','引入硅源','选择性外延生长','吹扫与降温'],
+    poly:['预热与抽气','反应气体分布','沉积多晶硅','清空反应气体'],
+    wcvd:['抽气并稳定温度','建立反应气氛','化学气相沉积钨','排气吹扫 · 冷却'],
+    film:['抽气与配气','点燃等离子体','介质薄膜沉积','关断等离子体 · 吹扫'],
+    release:['预处理与稳压','选择性反应','横向移除目标材料','吹扫 · 干燥'],
+    ald:['前驱体 A 吸附','惰性气体吹扫','反应物 B · 表面反应','副产物吹扫'],
+    metal:['抽真空 · 引入氩气','点燃靶前等离子体','溅射粒子沉积','关断电源 · 回填'],
+    cmp:['抛光垫供液','载片头下降','相对旋转抛光','抬起载片头 · 漂洗'],
+    probe:['真空吸附 · 对准测试区','探针接触焊盘',tab?'扫描漏源电压':'扫描栅源电压','偏压归零 · 抬起探针']
+  }
+  const special={
+    stack:['表面预处理','外延 SiGe 牺牲层','交替外延 Si / SiGe','吹扫与降温'],
+    salicide:['浸入选择性刻蚀液','移除未反应金属','保留硅化物','漂洗与干燥'],
+    side:['抽气与稳流','点燃等离子体','各向异性回刻','检查栅侧墙'],
+    inner:['建立反应环境','稳定刻蚀条件','回刻外部介质','检查硅片端面'],
+    sti:['腔体抽气','引入刻蚀气体','降低隔离介质高度','检查鳍侧壁'],
+    via:['定位接触孔','点燃等离子体','刻蚀至接触区','去胶与预清洁']
+  }
+  return special[n.mode]||routineNames[n.key]||phases[n.key]||[]
 }
-
+function machineCycle(n,p,tab){
+  const kind=n.key,air=kind==='air',data=kind==='probe'?series(p,tab):null
+  const phases=processPhases(n,tab,p)
+  const seconds=air?6.4:kind==='probe'?(tab?10:6):kind==='ald'?9.6:phases.length*(kind==='wash'?1.4:1.65)
+  const guard=air?0:3.15,length=seconds+guard*2
+  const unit=v=>Math.min(1,Math.max(0,v))
+  const ease=v=>{const t=unit(v);return t*t*(3-2*t)}
+  function frame(t){
+    const time=Math.max(0,Math.min(length,t)),ratio=time/length
+    const u=unit((time-guard)/seconds),ald=kind==='ald'
+    const cycleNo=ald?Math.min(2,Math.floor(3*u)):0
+    const progress=ald?u*3-cycleNo:u,k=Math.min(phases.length-1,Math.floor(progress*phases.length)),local=progress*phases.length-k
+    // In the ALD cutaway each pair of pulses adds one layer. Purges do not add thickness.
+    const work=kind==='probe'?unit((u-.5)*4):ald?(cycleNo+(Math.floor((k+1)/2)+(k%2?0:local))/2)/3:u
+    const after=length-time
+    // Door must be fully open during transfer, then fully closed before the process can start.
+    const door=air?0:Math.min(ease(time/.62),ease(after/.62),1-ease((time-2.41)/.64)+ease((time-length+3.05)/.64))
+    const lift=air?0:Math.min(ease((time-.63)/.52),ease((after-.63)/.52))
+    const load=air?0:Math.min(ease((time-1.18)/1.16),ease((after-1.18)/1.16))
+    const head=ease((u-.25)/.19)-ease((u-.75)/.16)
+    const power=air?k===1||k===2?1:0:ease((u-.26)/.1)-ease((u-.745)/.115)
+    const sweep=Math.min(tab?3:0,Math.floor(work*(tab?4:1)))
+    const point=Math.max(0,Math.min(120,Math.round((work*(tab?4:1)-sweep)*120)))
+    const processing=time>=guard&&after>=guard
+    let phase=phases[k],status=n.tool,reading=''
+    if(!processing){
+      phase=time<.62?'打开传送口':time<1.18?'升起载片台':time<2.34?'送入晶圆':time<guard?'关闭玻璃舱门':
+        after>2.34?'解除联锁 · 开门':after>1.18?'晶圆退出':after>.62?'载片台下降':'关闭传送口'
+      status=after<guard?'工艺结束 · 收片':'传送联锁 · 工艺待机'
+    }else{
+      status=two(k+1)+' / '+two(phases.length)+'　'+(n.part||n.tool)
+      if(ald)status=`第 ${cycleNo+1} / 3 个示范周期 · ${k%2?'吹扫':k===0?'A 脉冲':'B 脉冲'}`
+      if(air)status=['外门关闭，确认内门已锁','两侧喷口 → 衣物表面','底部格栅回风过滤','内门开启，从前方走出'][k]
+      if(data&&k===2){
+        const s=scanSpec(state.family,p),sign=s.pmos?-1:1
+        const vg=tab?s.gates[sweep]:data[point][0],vd=tab?data[point][0]:s.drain
+        status=`${tab?'漏压':'栅压'} ${(sign*data[point][0]).toFixed(3)} V · ${(sign*data[point][sweep+1]).toPrecision(4)} mA`
+        reading=`VGS ${concise(sign*vg)} V · VDS ${concise(sign*vd)} V · ${point+1} / 121${tab?'（第 '+(sweep+1)+' 条）':''}`
+      }
+      if(data&&k===3)status=`已采集 ${tab?484:121} 点`
+      if(kind==='deposit'&&k===2)status=valueText(n.part==='栅极'?'gateMetal':'metal',p)+' · 真空蒸镀'
+      if(kind==='etch'&&n.mode==='etch'&&k===2)status=`刻蚀深度 ${Math.round(p.depth*local)} / ${p.depth} nm`
+      if(kind==='growth'&&k===2){
+        const spacer=p.spacer?.2:0
+        status=local<spacer?`AlN 间隔层 ${(p.spacer*local/spacer).toFixed(2)} nm`:
+          `Al ${p.al}% · 势垒 ${(p.barrier*(local-spacer)/(1-spacer)).toFixed(1)} / ${p.barrier} nm`
+      }
+      if(n.mode==='stack'&&(k===1||k===2)){
+        const j=Math.floor((u-.25)*4*p.sheets)
+        phase=j%2?'外延 Si 沟道':'外延 SiGe 牺牲层'
+        status=`第 ${Math.floor(j/2)+1} / ${p.sheets} 组 · ${phase}`
+      }
+      if(kind==='anneal'&&state.family==='hemt'&&k===2)status=`热处理示意 · ${p.temp} °C`
+      if(kind==='expose'&&k===2)status=n.part+' · 曝光 '+Math.round(local*100)+'%'
+    }
+    return {phase,status,reading,lift,load,door,head,work,power,time,sweep,point,u,ratio,
+      k,local,processing,outer:ease(u*4),inner:ease((u-.75)*4)}
+  }
+  return {kind,n,p,tab,length,phases,station:n.station,data,frame}
+}
 function machineDisplay(g,cycle,f){
-  const {i,data,tab}=cycle
-  g.fillStyle='#071c30';g.fillRect(0,0,512,400)
-  g.fillStyle='#46efd5';g.fillRect(0,0,512,64)
-  g.font='bold 31px sans-serif';g.fillStyle='#062b40';g.fillText(f.phase,17,44,479)
-  g.strokeStyle='#1e4961';g.lineWidth=2
-  for(let x=24;x<488;x+=58)g.strokeRect(x,93,58,174)
-  for(let y=93;y<267;y+=29)g.strokeRect(24,y,464,29)
+  const {data,tab}=cycle
+  g.fillStyle='#051a30';g.fillRect(0,0,512,400)
+  g.fillStyle='#58e9ca';g.fillRect(0,0,512,61)
+  g.font='bold 31px sans-serif';g.fillStyle='#092c40';g.fillText(f.phase,17,43,481)
+  g.strokeStyle='#25506a';g.lineWidth=2
+  for(let x=24;x<488;x+=58)g.strokeRect(x,110,58,146)
+  for(let y=110;y<255;y+=29)g.strokeRect(24,y,464,29)
   if(data){
-    const scale=Math.max(1,data[100][1])
+    const max=Math.max(.00001,data[120][1])
     for(let j=0;j<=f.sweep;j++){
       g.strokeStyle=['#50ffd5','#ffc469','#978bff','#ff92c6'][j];g.lineWidth=5;g.beginPath()
-      for(let k=0;k<=(j===f.sweep?f.point:100);k++)
-        g.lineTo(24+4.64*k,265-162*data[k][j+1]/scale)
+      for(let i=0;i<=(j===f.sweep?f.point:120);i++)g.lineTo(24+464*i/120,252-133*data[i][j+1]/max)
       g.stroke()
     }
-    g.fillStyle='#d6efff';g.font='22px sans-serif'
-    g.fillText(tab?'输出特性 · 栅压 '+(-f.sweep)+' V':'转移特性 · 漏压 5 V',27,89)
+    g.fillStyle='#d6efff';g.font='24px sans-serif'
+    g.fillText(tab?'输出特性 · 栅压 '+concise(scanSpec().gates[f.sweep])+' V':'转移特性 · 漏压 '+scanSpec().drain+' V',27,96)
   }else{
-    for(let j=0;j<2;j++){
-      g.strokeStyle=j?'#ffc363':'#4bffdd';g.lineWidth=5;g.beginPath()
-      for(let k=0;k<=f.ratio*140;k++){
-        const sample=cycle.frame(k*cycle.length/140)
-        g.lineTo(24+464*k/140,265-(j?sample.power*115:sample.work*160))
-      }
-      g.stroke()
-    }
-    g.fillStyle='#4bffdd';g.font='21px sans-serif';g.fillText('工艺进度',28,88)
-    g.fillStyle='#ffc363';g.fillText(i===4?'加热强度':'工艺启停',184,88)
+    cycle.phases.forEach((_,j)=>{
+      const dx=462/cycle.phases.length
+      g.fillStyle=j<f.k?'#40c9b4':'#275979'
+      g.fillRect(26+j*dx,150,dx-5,64)
+      if(j===f.k){g.fillStyle='#85f2d7';g.fillRect(26+j*dx,150,(dx-5)*f.local,64)}
+      g.fillStyle='#061a2c';g.font='bold 24px sans-serif';g.fillText(two(j+1),30+j*dx,191,dx-10)
+    })
+    g.fillStyle='#a9ebff';g.font='24px sans-serif'
+    g.fillText(f.processing?'舱门锁定 · 加工中':'联锁保护 · 传送中',28,94)
   }
-  g.font='26px sans-serif';g.fillStyle='#f2fbff';g.fillText(f.status,24,318,466)
-  g.fillStyle='#235172';g.fillRect(24,349,372,17)
-  g.fillStyle='#48ffcc';g.fillRect(24,349,372*f.ratio,17);g.fillText(Math.floor(f.ratio*100)+'%',410,369)
+  g.font='25px sans-serif';g.fillStyle='#f2fbff';g.fillText(f.status,24,313,466)
+  g.fillStyle='#235172';g.fillRect(24,344,372,17)
+  g.fillStyle='#48ffcc';g.fillRect(24,344,372*f.ratio,17);g.fillText(Math.floor(f.ratio*100)+'%',410,365)
 }
-
-// All moving parts are in the selected tool's local coordinates.
-function buildMachine(cycle,tool,monitor,waferTexture){
-  const {i,p}=cycle,T=THREE
-  const group=new T.Group()
-  tool.add(group);group.position.set(-.34,1.76,.78)
-  const materials=new Map(),geometries=new Set()
-  const solid=new T.BoxGeometry(),round=new T.CylinderGeometry(1,1,1,48)
-  function mesh(root,geometry,c,x,y,z,w,h,d,lit=true){
-    const key=c+'-'+lit
-    if(!materials.has(key))materials.set(key,lit?
-      new T.MeshPhongMaterial({color:c,specular:0x92b7cf,shininess:37}):new T.MeshBasicMaterial({color:c}))
-    const m=new T.Mesh(geometry,materials.get(key))
-    m.position.set(x,y,z);m.scale.set(w,h,d);root.add(m);geometries.add(geometry)
-    return m
-  }
-  const box=(root,c,...a)=>mesh(root,solid,c,...a)
-  const cyl=(root,c,x,y,z,r,h,lit)=>mesh(root,round,c,x,y,z,r,h,r,lit)
-  function sub(root,x=0,y=0,z=0){
-    const obj=new T.Group();root.add(obj);obj.position.set(x,y,z);return obj
-  }
-  const alloy=0x829ab1,mid=0x375671,black=0x091a2a,bright=0xd8ebfa
-  const uv=i===1?0xb378ff:0x769fff
-  const color=[0x60edff,uv,uv,0xffbd4c,0xff5711,uv,0xff9962,0x30f9cf][i]
-  const lamp=new T.PointLight(color,0,1.65,2)
-  lamp.position.set(0,.11,.64);group.add(lamp)
-  // Cross-section with a pair of interlocked sliding guards and two linear stages.
-  box(group,black,0,0,0,1.95,1.5,.075)
-  for(const side of [-1,1]){
-    box(group,mid,side*.89,0,.25,.16,1.47,.52)
-    box(group,alloy,side*.89,0,.53,.13,1.44,.055)
-    box(group,black,side*.89,0,.564,.054,1.31,.02)
-    cyl(group,alloy,side*.7,.03,.3,.042,1.31)
-    for(let j=0;j<9;j++)box(group,alloy,side*.60,-.43+.106*j,.06,.22,.036,.04)
-    for(let y of [-.64,.64]){
-      const pin=cyl(group,bright,side*.89,y,.581,.021,.023)
-      pin.rotation.x=Math.PI/2
+function airJets(tool){
+  const T=THREE,pts=new Float32Array(3*560),geo=new T.BufferGeometry()
+  geo.setAttribute('position',new T.BufferAttribute(pts,3))
+  const material=new T.PointsMaterial({color:0xd0fbff,size:.017,transparent:true,depthWrite:false})
+  const spray=new T.Points(geo,material)
+  spray.frustumCulled=false;tool.add(spray)
+  return {update(f){
+    spray.visible=f.power>0
+    if(!spray.visible)return
+    for(let j=0;j<560;j++){
+      const t=(j*.617+f.time*1.74)%1,side=j%2?1:-1
+      pts[3*j]=side*(.877-.88*t)
+      pts[3*j+1]=.43+(j%5)*.471+.095*t*Math.sin(j)-.59*t*t*t
+      pts[3*j+2]=(j%4<2?.651:1.858)+.33*t*Math.sin(37*j)
     }
+    geo.attributes.position.needsUpdate=true
+  },dispose(){tool.remove(spray);geo.dispose();material.dispose()}}
+}
+function buildMachine(cycle,tool,monitor,wafer){
+  const {kind,n,p}=cycle,T=THREE
+  if(kind==='air')return airJets(tool)
+  const materials=new Map(),geometries=new Set(),cube=new T.BoxGeometry(),drum=new T.CylinderGeometry(1,1,1,44)
+  function sub(parent,x=0,y=0,z=0){
+    const group=new T.Group();group.position.set(x,y,z);parent.add(group);return group
   }
-  box(group,mid,0,.687,.25,1.79,.084,.56)
-  box(group,alloy,0,.641,.49,1.57,.025,.04)
-  box(group,black,0,-.66,.25,1.7,.115,.51)
-  const guards=[]
-  for(const side of [-1,1]){
-    const guard=sub(group)
-    box(guard,mid,0,0,0,.80,1.25,.035)
-    box(guard,alloy,0,0,.024,.76,1.18,.025)
-    box(guard,black,-side*.33,0,.044,.05,.42,.06)
-    for(let j=0;j<7;j++)box(guard,mid,0,.22+j*.042,.044,.51,.019,.02)
-    guards.push(guard)
+  function mesh(parent,geo,color,x,y,z,w=1,h=1,d=1,basic=false){
+    const key=color+'_'+basic
+    if(!materials.has(key))materials.set(key,basic?new T.MeshBasicMaterial({color}):new T.MeshPhongMaterial({color,specular:0x617684,shininess:38}))
+    const obj=new T.Mesh(geo,materials.get(key))
+    obj.position.set(x,y,z);obj.scale.set(w,h,d)
+    parent.add(obj);geometries.add(geo)
+    return obj
   }
-  const stage=sub(group),carrier=sub(stage)
-  for(const side of [-1,1]){
-    box(stage,mid,side*.48,-.071,.44,.08,.088,.72)
-    box(stage,bright,side*.48,-.019,.44,.042,.028,.72)
-    cyl(stage,alloy,side*.7,-.058,.30,.073,.16)
-  }
-  box(stage,mid,0,-.10,.31,1.46,.089,.24)
-  box(carrier,alloy,0,-.043,0,1.09,.056,.72)
-  cyl(carrier,black,0,.016,0,.431,.094)
-  const disk=sub(carrier,0,.07,0)
-  cyl(disk,0xaccbd5,0,0,0,.369,.018)
-  const face=mesh(disk,new T.CircleGeometry(.365,72),0xfdfaff,0,.011,0,1,1,1,false)
-  face.rotation.x=-Math.PI/2;face.material.map=waferTexture
-  for(let j=0;j<12;j++){
-    const a=j*Math.PI/6
-    cyl(disk,bright,.399*Math.sin(a),-.01,.399*Math.cos(a),.012,.019)
-  }
-  box(disk,0xffe797,.32,.014,0,.065,.009,.017,false)
-  // Source, drain and gate patterns are enlarged for visibility.
-  const contacts=[]
-  if(i>=3)for(const side of [-1,1]){
-    const pad=box(disk,0xffbc4e,side*.18+.032*p.offset,.018,0,.13*p.coverage/100,.01,.40)
-    contacts.push(pad)
-  }
-  const gate=box(disk,0xff9162,0,.021,0,p.length*.058,.012,.51)
-  gate.visible=i>=6
-  const secondGate=gate.clone()
-  secondGate.position.x=.079+p.gateOffset*.04
-  gate.position.x=-.079+p.gateOffset*.04
-  disk.add(secondGate)
-  const bridge=box(disk,0xff9162,p.gateOffset*.04,.021,.22,.2,.012,.062)
-  bridge.visible=i>=6
-  const head=sub(group,0,0,.434)
-  const piston=cyl(group,alloy,0,.44,.434,i===7?.1:.145,.20)
-  cyl(group,mid,0,.612,.434,.188,.072)
-  // An adjustable support under each rail follows the lift table.
-  const supports=[-.48,.48].map(x=>cyl(group,alloy,x,-.56,.32,.041,.14))
-  const rotating=i===0||i===3||i===6
-  const litho=i===2||i===5,mesa=cycle.part==="台面"
-  const mask=sub(head)
-  const lights=[]
-  if(i===7){
-    for(let j=-1;j<=1;j++){
-      const needle=sub(head,.18*j+(j?.032*p.offset:p.gateOffset*.04),0,j?0:.22)
-      cyl(needle,mid,0,.14,0,.071,.28)
-      cyl(needle,alloy,0,-.055,0,.042,.13)
-      mesh(needle,new T.CylinderGeometry(.026,.004,1,16),0xe9bd62,0,-.173,0,1,.106,1)
-      lights.push(cyl(needle,0x28ffd5,0,.084,0,.073,.027,false))
+  const box=(parent,c,...a)=>mesh(parent,cube,c,...a)
+  const cyl=(parent,c,x,y,z,r,h,basic)=>mesh(parent,drum,c,x,y,z,r,h,r,basic)
+  const batches=[]
+  function repeat(parent,geometry,color,count,place){
+    const key=color+'_false'
+    if(!materials.has(key))materials.set(key,new T.MeshPhongMaterial({color,shininess:38}))
+    const m=new T.InstancedMesh(geometry,materials.get(key),count)
+    const mat=new T.Matrix4()
+    for(let i=0;i<count;i++){
+      const [x,y,z,w,h,d]=place(i)
+      m.setMatrixAt(i,mat.makeScale(w,h,d).setPosition(x,y,z))
     }
-    box(head,mid,0,.32,0,1.44,.13,.31)
-  }else if(i===4){
-    for(let j=-3;j<=3;j++){
-      const bar=cyl(head,0xff7535,0,.062,j*.087,.036,.99,false)
-      bar.rotation.z=Math.PI/2;lights.push(bar)
-      for(let side of [-1,1])box(head,alloy,side*.519,.057,j*.087,.096,.12,.07)
+    m.frustumCulled=false;parent.add(m);batches.push(m)
+  }
+  function tube(parent,c,start,end,r){
+    const a=new T.Vector3(...start),b=new T.Vector3(...end),center=a.clone().lerp(b,.5)
+    const bar=cyl(parent,c,center.x,center.y,center.z,r,a.distanceTo(b))
+    bar.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),b.sub(a).normalize())
+    return bar
+  }
+  const root=sub(tool,-.34,1.76,.745),machine=sub(root,0,0,.542)
+  const bright=0xd6e8f8,mid=0x4b6c84,alloy=0x8ca6bc,black=0x0d2336
+  const faceDown=kind==='deposit'||kind==='cmp'
+  const updates=[]
+  box(root,black,0,0,.004,1.94,1.51,.09)
+  for(const s of [-1,1]){
+    box(root,mid,s*.896,0,.572,.149,1.48,1.092)
+    box(root,alloy,s*.896,0,1.131,.139,1.432,.037)
+    box(root,black,s*.896,0,1.152,.055,1.325,.012)
+    cyl(root,alloy,s*.736,.017,.208,.047,1.33)
+    repeat(root,cube,mid,9,j=>[s*.586,-.411+j*.097,.063,.195,.036,.04])
+    for(const y of [-.618,.618])cyl(root,bright,s*.896,y,1.167,.02,.026).rotation.x=Math.PI/2
+  }
+  box(root,mid,0,.686,.574,1.842,.109,1.144)
+  box(root,black,0,-.668,.568,1.84,.116,1.098)
+  box(root,alloy,0,-.615,1.501,1.39,.105,.841)
+  box(root,mid,0,-.628,1.934,1.37,.081,.036)
+  for(const s of [-1,1])box(root,black,.41*s,-.549,1.512,.044,.036,.788)
+  // The carrier clears the gate plane by its full radius on either side.
+  const carrier=sub(root),disk=sub(carrier)
+  cyl(carrier,mid,0,-.064,0,.38,.086)
+  cyl(carrier,black,0,-.019,0,.303,.018)
+  cyl(disk,0xa8bdc9,0,-.005,0,.292,.009)
+  const face=mesh(disk,new T.CircleGeometry(.291,80),0xfffefe,0,.001,0,1,1,1,true)
+  face.rotation.x=-Math.PI/2;face.material.map=wafer
+  box(disk,0x244264,0,.003,.289,.016,.003,.008)
+  if(faceDown)carrier.rotation.x=Math.PI
+  const stageY=faceDown?(kind==='cmp'?-.127:.313):-.268
+  const base=cyl(machine,alloy,0,faceDown?.492:-.5,0,.116,.16)
+  const gates=[]
+  for(const s of [-1,1]){
+    const gate=sub(root)
+    for(const y of [-.59,.59])box(gate,alloy,0,y,0,.824,.084,.037)
+    for(const x of [-.379,.379])box(gate,mid,x,0,0,.058,1.12,.036)
+    box(gate,black,-s*.397,0,.019,.017,1.154,.019)
+    box(gate,bright,s*.322,-.041,.061,.026,.286,.076)
+    const pane=box(gate,0x7bcce5,0,0,0,.703,1.11,.015)
+    Object.assign(pane.material,{transparent:true,opacity:.125,depthWrite:false,shininess:96})
+    for(const x of [-.245,-.183]){
+      const streak=box(gate,0xd0f5ff,x,.039,.015,x<-.21?.051:.014,.966,.002,true)
+      streak.rotation.z=-.146
+      Object.assign(streak.material,{transparent:true,opacity:.12,depthWrite:false})
     }
-    box(head,mid,0,.18,0,1.36,.13,.74)
+    const seal=box(gate,0x24ffd6,0,.585,.024,.49,.018,.009,true)
+    gates.push({s,gate,seal})
+  }
+  const lamp=new T.PointLight(0x62eaff,0,1.96,2)
+  lamp.position.set(0,.09,.623);root.add(lamp)
+  function particles(color,fn,size=.009){
+    const N=182,points=new Float32Array(N*3),g=new T.BufferGeometry()
+    g.setAttribute('position',new T.BufferAttribute(points,3))
+    const mat=new T.PointsMaterial({color,size,transparent:true,depthWrite:false,blending:T.AdditiveBlending})
+    const cloud=new T.Points(g,mat)
+    cloud.frustumCulled=false;machine.add(cloud);geometries.add(g);materials.set('cloud'+updates.length,mat)
+    updates.push(f=>{
+      const power=fn(f,-1)
+      cloud.visible=f.processing&&power>.005
+      if(!cloud.visible)return
+      mat.opacity=power
+      for(let j=0;j<N;j++)fn(f,j,points,((j*j*.17321+j*.432)+f.time*1.49)%1,j*2.39996,.284*Math.sqrt((j+.5)/N))
+      g.attributes.position.needsUpdate=true
+    })
+  }
+  if(kind==='deposit'){
+    // Upward thermal flux. The deflected electron beam strikes the source, never the wafer.
+    cyl(machine,mid,0,-.511,0,.172,.187)
+    const pool=cyl(machine,0xffab50,0,-.413,0,.118,.016,true)
+    const shutter=box(machine,alloy,0,-.225,0,.667,.029,.674)
+    cyl(machine,alloy,.442,-.468,0,.081,.191)
+    const arc=new T.CatmullRomCurve3([[.442,-.377,0],[.367,-.288,0],[.145,-.283,0],[0,-.401,0]].map(a=>new T.Vector3(...a)))
+    const electron=mesh(machine,new T.TubeGeometry(arc,24,.006,6),0x7ff9ff,0,0,0,1,1,1,true)
+    particles(0xffca5f,(f,j,q,v,a,r)=>{
+      if(j===-1)return f.k===2?1:0
+      q[3*j]=r*Math.sin(a)*v;q[3*j+1]=-.406+v*.712;q[3*j+2]=r*Math.cos(a)*v
+    },.012)
+    updates.push(f=>{
+      const open=Math.min(1,Math.max(0,(f.u-.45)*20),Math.max(0,(.8-f.u)*20))
+      shutter.position.x=-.72*open
+      electron.visible=f.power>.02
+      pool.material.color.setHex(0xffb751).multiplyScalar(.13+f.power*1.72)
+      disk.rotation.y=f.work*8;lamp.color.setHex(0xff9240)
+    })
+  }else if(kind==='cmp'){
+    const pad=cyl(machine,0x839eb6,0,-.232,0,.479,.172)
+    const track=box(machine,0x486388,0,-.141,0,.873,.005,.028)
+    const jet=cyl(machine,0x97f3ea,.388,.012,0,.008,.312,true)
+    tube(machine,alloy,[.642,.289,0],[.388,.289,0],.034)
+    tube(machine,mid,[.388,.289,0],[.388,.17,0],.022)
+    updates.push(f=>{
+      jet.visible=f.processing
+      pad.rotation.y=track.rotation.y=f.work*27
+      carrier.position.x=.065*Math.sin(f.work*14)*f.head
+      carrier.position.y+=(.216*(1-f.head)-.016*f.head)*f.load
+      disk.rotation.y=-f.work*22
+    })
+  }else if(kind==='probe'){
+    const head=sub(machine)
+    cyl(machine,alloy,0,.429,0,.157,.36)
+    cyl(machine,mid,0,.193,0,.106,.15)
+    cyl(machine,black,0,.104,0,.081,.043)
+    cyl(machine,0x72eaff,0,.079,0,.064,.012,true)
+    for(const s of [-1,0,1]){
+      const x=s*.48,z=s?.056:-.392,tx=s*.012,tz=s?0:-.011
+      box(head,mid,x,.008,z,.142,.143,.158)
+      cyl(head,bright,x,.131,z,.043,.129)
+      tube(head,alloy,[x,-.052,z],[s*.136,-.20,s?.034:-.101],.017)
+      tube(head,0xffbf4b,[s*.136,-.20,s?.034:-.101],[tx,stageY+.004,tz],.0048)
+    }
+    updates.push(f=>{head.position.y=.144*(1-f.head);lamp.intensity=f.head*.46})
+  }else if(kind==='anneal'){
+    const bars=[]
+    for(const s of [-1,1])for(let j=-3;j<=3;j++){
+      const y=s===1?.291:-.456
+      const b=cyl(machine,0xff893a,0,y,j*.102,.029,.897,true)
+      b.rotation.z=Math.PI/2;bars.push(b)
+      for(const side of [-1,1])box(machine,mid,side*.48,y,j*.102,.075,.091,.071)
+    }
+    box(machine,alloy,0,.404,0,1.098,.082,.827)
+    updates.push(f=>{
+      lamp.position.y=.104;lamp.intensity=f.power*1.64;lamp.color.setHex(0xff6721)
+      bars[0].material.color.setHex(0xff8a39).multiplyScalar(.13+f.power*2.32)
+      face.material.color.setRGB(1,1-.66*f.power,1-.94*f.power)
+    })
+  }else if(routineNames[kind]){
+    // Immersion strip, spinning wet module, N2 knife and separate hotplate are distinct operations.
+    const basin=sub(machine),tubeHead=sub(machine),shower=sub(machine),bake=sub(machine),airKnife=sub(machine)
+    const bowl=mesh(basin,new T.CylinderGeometry(.454,.396,.201,56,1,true),mid,0,-.301,0)
+    bowl.material.side=T.DoubleSide
+    cyl(basin,black,0,-.41,0,.41,.038)
+    const liquid=cyl(basin,0x53cced,0,-.29,0,.427,.14)
+    Object.assign(liquid.material,{transparent:true,opacity:.45,depthWrite:false})
+    box(tubeHead,mid,.268,.326,0,.66,.092,.087)
+    cyl(tubeHead,bright,0,.233,0,.047,.156)
+    cyl(tubeHead,alloy,0,.126,0,.019,.054)
+    const jet=cyl(tubeHead,0x7ad6ff,0,-.084,0,.009,.366,true)
+    cyl(bake,0xff8855,0,stageY-.143,0,.43,.067,true)
+    cyl(bake,alloy,0,stageY-.231,0,.456,.11)
+    tube(airKnife,alloy,[-.542,.277,.014],[-.278,-.002,.014],.043)
+    tube(airKnife,mid,[-.278,-.002,.014],[-.234,-.046,.014],.024)
+    const film=cyl(disk,0x9e76fc,0,.003,0,.289,.004,true)
+    Object.assign(film.material,{transparent:true,opacity:.45,depthWrite:false})
+    particles(0xc8fbff,(f,j,q,v,a,r)=>{
+      if(j===-1)return airKnife.visible?.75:0
+      q[3*j]=-.216+v*(.235+r);q[3*j+1]=-.055-.202*v;q[3*j+2]=v*Math.sin(a)*.101
+    })
+    updates.push(f=>{
+      const hot=/热板|软烘/.test(f.phase),dry=/吹干/.test(f.phase),spin=/旋转|旋干/.test(f.phase)
+      const dip=kind==='strip'&&f.k<3
+      const liquidFlow=!hot&&!dry&&!spin&&!dip&&!/静置/.test(f.phase)
+      basin.visible=!hot;bake.visible=hot;liquid.visible=dip&&f.processing
+      tubeHead.visible=liquidFlow&&f.processing
+      airKnife.visible=dry
+      jet.visible=tubeHead.visible&&f.local>.04&&f.local<.93
+      jet.material.color.setHex(f.phase.includes('滴胶')?0xbf8dff:0x6feaff)
+      tubeHead.position.x=/滴胶|显影/.test(f.phase)?0:.14*Math.sin(f.local*5)
+      disk.rotation.y=spin?f.time*11.3:!hot&&!dip&&!/静置|滴胶/.test(f.phase)&&f.processing?f.time*2:0
+      film.visible=kind==='wash'&&f.k>=5||kind==='develop'||kind==='strip'&&n.mode!=='salicide'
+      const r=kind==='wash'&&f.k===5?.15* Math.max(.005,f.local):kind==='wash'&&f.k===6?.15+.85*f.local:1
+      film.scale.set(.289*r,.004,.289*r)
+      film.material.opacity=kind==='wash'?.44:Math.max(0,.48*(1-f.work))
+      lamp.color.setHex(hot?0xff8844:0x74ddff);lamp.intensity=hot?.72:.14
+    })
+  }else if(['expose','fine','implant'].includes(kind)){
+    const optical=kind==='expose',mask=sub(machine)
+    cyl(machine,mid,0,.413,0,optical?.279:.141,.385)
+    cyl(machine,alloy,0,.201,0,optical?.317:.173,.076)
+    const beam=cyl(machine,0x9287ff,0,-.054,0,optical?.283:.009,.422,true)
+    Object.assign(beam.material,{transparent:true,opacity:.34,depthWrite:false,blending:T.AdditiveBlending})
+    if(optical){
+      const quartz=box(mask,0x8ceaff,0,0,0,.689,.012,.693)
+      Object.assign(quartz.material,{transparent:true,opacity:.35,depthWrite:false})
+      for(const s of [-1,1]){
+        box(mask,bright,s*.372,0,0,.037,.048,.765);box(mask,mid,0,0,s*.364,.755,.035,.037)
+      }
+      repeat(mask,cube,black,81,i=>[(i%9-4)*.063,-.009,(Math.floor(i/9)-4)*.063,.03,.005,.042])
+    }
+    const origin=new T.Vector3(0,.161,0),end=new T.Vector3(),axis=new T.Vector3(0,1,0)
+    updates.push(f=>{
+      mask.position.y=-.049-.199*f.head
+      mask.position.x=(1-f.head)*.27+(n.part==='源漏'?p.offset:n.part==='栅极'?p.gateOffset:0)*.012
+      const implant=kind==='implant',active=f.processing&&f.k===2
+      beam.visible=active
+      if(implant)carrier.rotation.z=.13*f.head
+      if(!optical){
+        // Keep the beam anchored at the final lens and the hit point on the tilted disk.
+        const z=.279*(2*f.local-1)
+        const x=Math.sqrt(Math.max(0,.28**2-z*z))*Math.sin(47*f.time)
+        end.set(x,stageY+.004+x*Math.tan(carrier.rotation.z),z)
+        beam.position.lerpVectors(origin,end,.5)
+        beam.scale.y=origin.distanceTo(end)
+        beam.quaternion.setFromUnitVectors(axis,end.sub(origin).normalize())
+        beam.material.color.setHex(implant?0x6ef6e5:0xe6acff)
+      }
+      lamp.intensity=beam.visible?.54:0;lamp.color.setHex(0x7069ff)
+    })
   }else{
-    const r=litho?.255:i===1?.495:.405
-    cyl(head,alloy,0,.144,0,.165,.081)
-    cyl(head,mid,0,.056,0,r,.156)
-    cyl(head,alloy,0,-.018,0,r+.014,.043)
-    lights.push(cyl(head,color,0,-.055,0,r-.025,.043,false))
-    if(litho){
-      for(let side of [-1,1]){
-        box(mask,bright,side*.40,-.212,0,.036,.035,.79)
-        box(mask,mid,0,-.212,side*.38,.836,.04,.05)
-        box(mask,alloy,side*.4,-.119,0,.025,.192,.025)
-        box(mask,black,side*(mesa?.066:i===2?.18:p.length*.029+.033),-.215,0,mesa?.136:.065,.02,.59)
-      }
-    }
-  }
-  const shutters=[]
-  if(i===3||i===6)for(const side of [-1,1])
-    shutters.push(box(group,alloy,.21*side,.262,.434,.421,.03,.8))
-  const stream=rotating||i===1
-  let particles,positions
-  if(stream){
-    positions=new Float32Array(3*240)
-    const geo=new T.BufferGeometry()
-    geo.setAttribute('position',new T.BufferAttribute(positions,3))
-    particles=new T.Points(geo,new T.PointsMaterial({color,size:.013,transparent:true,depthWrite:false,blending:T.AdditiveBlending}))
-    particles.frustumCulled=false
-    group.add(particles);geometries.add(geo);materials.set('stream',particles.material)
-  }
-  let beam
-  if(litho||i===1){
-    beam=mesh(head,new T.CylinderGeometry(litho?.205:.436,.356,1,48,1,true),0x94a3ff,0,-.18,0,1,.28,1,false)
-    Object.assign(beam.material,{transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide})
-  }
-  const display=document.createElement('canvas')
-  display.width=512;display.height=400
-  const tex=new T.CanvasTexture(display),idle=monitor.material.map
-  tex.colorSpace=T.SRGBColorSpace;monitor.material.map=tex
-  let lastDisplay=-1
-  function update(f){
-    const {lift,load,door,head:h,work,power,time}=f
-    guards.forEach((m,k)=>{
-      m.position.set((k?1:-1)*(.402+.401*door),0,.58)
-      m.scale.x=1-door
-      m.visible=door<.999
+    const plasma=['etch','metal','film'].includes(kind)
+    const grow=['growth','epi','poly','wcvd','oxide'].includes(kind)
+    cyl(machine,mid,0,.423,0,.343,.336)
+    cyl(machine,alloy,0,.238,0,.39,.067)
+    if(kind==='metal')cyl(machine,0x7b94ae,0,.181,0,.317,.058)
+    else repeat(machine,drum,black,31,j=>{
+      const a=j*2.4,r=.31*Math.sqrt(j/31)
+      return [r*Math.cos(a),.199,r*Math.sin(a),.015,.014,.015]
     })
-    stage.position.y=-.565+.315*lift
-    carrier.position.z=1.045-.611*load
-    disk.rotation.y=rotating?Math.PI*2*work*(i===0?3:1):0
-    head.position.y=i===7?.332-.261*h:i===4?.36-.24*h:i===3||i===6?.40:.418-.306*h
-    const top=head.position.y+(i===7?.375:i===4?.21:.17)
-    piston.scale.y=Math.max(.001,.624-top)
-    piston.position.y=top+piston.scale.y/2
-    for(const support of supports){
-      support.scale.y=.69+stage.position.y-.084
-      support.position.y=-.69+support.scale.y/2
+    if(kind==='etch')for(let i=0;i<4;i++){
+      const coil=mesh(machine,new T.TorusGeometry(.403,.014,7,40),0xb6814b,0,.31+i*.072,0)
+      coil.rotation.x=-Math.PI/2
     }
-    if(litho)mask.position.x=(1-h)*.22+(mesa?0:i===2?p.offset*.032:p.gateOffset*.04)*h
-    if(i===3)contacts.forEach(m=>{
-      m.visible=work>0
-      m.scale.z=.4*work
+    const glow=cyl(machine,0x9772ff,0,kind==='metal'?.113:-.015,0,.342,kind==='metal'?.079:.338,true)
+    Object.assign(glow.material,{transparent:true,opacity:.23,depthWrite:false,blending:T.AdditiveBlending})
+    const gas=cyl(machine,0x61bffe,0,-.042,0,.361,.412,true)
+    Object.assign(gas.material,{transparent:true,opacity:.11,depthWrite:false})
+    particles(plasma?0xc8b8ff:0x68f2ff,(f,j,q,v,a,r)=>{
+      if(j===-1)return kind==='ald'?f.k%2===0?.81:.41:kind==='metal'&&f.k!==2?0:f.power*.89
+      const purge=kind==='ald'&&f.k%2
+      const outgoing=kind==='release'&&j%2||purge
+      const radius=outgoing?r+(.6-r)*v:r
+      q[j*3]=radius*Math.sin(a);q[j*3+1]=outgoing?-.255+.09*v:.154-v*.412;q[j*3+2]=radius*Math.cos(a)
     })
-    if(i===6){
-      gate.visible=work>0
-      gate.scale.z=.51*work
-      secondGate.visible=gate.visible
-      secondGate.scale.z=gate.scale.z
-      bridge.visible=work>.92
-    }
-    if(i===0)face.material.color.setRGB(.48+work*.5,.54+work*.37,1)
-    if(i===1)face.material.color.setRGB(1-work*.52,1-work*.4,1)
-    if(i===4)face.material.color.setRGB(1,1-.65*power,1-.92*power)
-    shutters.forEach((m,k)=>m.position.x=(k?1:-1)*(.21+.41*h))
-    lamp.intensity=power*(i===4?1+p.anneal*.55:i===7?.25:1.22)
-    lights.forEach(m=>m.material.color.setHex(color).multiplyScalar(.1+power*1.9))
-    if(beam){
-      const height=head.position.y+.09
-      beam.position.y=-.072-height/2;beam.scale.y=height
-      beam.material.opacity=power*.32
-    }
-    if(stream){
-      particles.visible=power>0
-      particles.material.opacity=power
-      for(let j=0;j<240;j++){
-        const a=j*2.39996,r=.349*Math.sqrt((j+.5)/240)
-        const v=(j*j*.17283+time*(i===0?1.25:1.9))%1
-        positions[3*j]=r*Math.sin(a)
-        positions[3*j+1]=-.16+v*(head.position.y+.08)
-        if(i!==1)positions[3*j+1]=head.position.y-.08-v*(head.position.y+.08)
-        positions[3*j+2]=.434+r*Math.cos(a)
-      }
-      particles.geometry.attributes.position.needsUpdate=true
-    }
-    if(time-lastDisplay>.07||f.ratio===1){
-      machineDisplay(display.getContext('2d'),cycle,f);tex.needsUpdate=true;lastDisplay=time
-    }
+    updates.push(f=>{
+      glow.visible=plasma&&f.power>.01
+      glow.material.opacity=.19*f.power
+      gas.visible=!plasma&&f.processing;gas.material.opacity=kind==='ald'?(f.k%2?.1*(1-f.local):.16*f.local):.09*f.power
+      gas.material.color.setHex(kind==='ald'&&(f.k===2||f.k===3)?0xf99234:0x61bffe)
+      if(grow)disk.rotation.y=f.work*12
+      lamp.color.setHex(plasma?0x9865ff:0x55ddff)
+      face.material.color.setRGB(.59+f.work*.4,.75+.17*f.work,1)
+    })
   }
-  function dispose(){
-    monitor.material.map=idle;tex.dispose();tool.remove(group)
+  const display=document.createElement('canvas');display.width=512;display.height=400
+  const map=new T.CanvasTexture(display),original=monitor.material.map
+  map.colorSpace=T.SRGBColorSpace;map.generateMipmaps=false;map.minFilter=T.LinearFilter;monitor.material.map=map
+  let last=-1
+  return {update(f){
+    for(const {s,gate,seal} of gates){
+      gate.position.set(s*(.408+f.door*.827),0,1.104)
+      seal.material.color.setHex(f.processing?0x21e9ca:0xffb045)
+    }
+    carrier.position.set(0,-.406+(stageY+.406)*f.lift,1.563-1.021*f.load)
+    lamp.intensity=f.power*.72
+    for(const update of updates)update(f)
+    const support=faceDown?.612:-.582,end=carrier.position.y+(faceDown?.104:-.104)
+    base.visible=f.load>.97
+    base.position.y=(support+end)*.5;base.scale.y=Math.max(.001,Math.abs(support-end))
+    if(Math.abs(f.time-last)>.085||f.ratio===1){
+      machineDisplay(display.getContext('2d'),cycle,f);map.needsUpdate=true;last=f.time
+    }
+  },dispose(){
+    for(const m of batches)m.dispose()
+    tool.remove(root);monitor.material.map=original;map.dispose()
     geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose())
-  }
-  return {update,dispose}
+  }}
 }
-
-// The same machine state also drives a section view in browsers without WebGL.
 function schematic(cycle,f){
-  const g=document.querySelector('#schematic').getContext('2d')
-  const {i,p}=cycle,x=360,y=376-f.lift*65-f.load*28,top=93+f.head*63
-  g.fillStyle='#081e34';g.fillRect(0,0,720,460)
-  function rect(c,x,y,w,h){g.fillStyle=c;g.fillRect(x,y,w,h)}
-  const color=['#5adfff','#a28aff','#7fb3ff','#ffc46c','#ff7041','#7f94ff','#ffb755','#51eedc'][i]
-  for(const side of [-1,1]){
-    rect('#49667d',x+side*298-12,38,24,385)
-    rect('#b4ccdb',x+side*298-4,38,8,385)
-    rect('#416884',x+side*195-12,28,24,top)
+  const g=$('#schematic').getContext('2d'),x=360
+  const rect=(c,x,y,w,h)=>{g.fillStyle=c;g.fillRect(x,y,w,h)}
+  rect('#081e34',0,0,720,460)
+  for(const s of [-1,1]){
+    rect('#709ab3',x+s*292-12,23,24,405)
+    if(cycle.kind==='air'){
+      for(let i=0;i<6;i++){
+        rect('#4edee2',x+s*274-9,57+i*63,18,26)
+        if(f.power)for(let j=0;j<6;j++)rect('#bbf7ff',x+s*248*(1-(f.time*1.3+j/6)%1),65+i*63,s*26,5)
+      }
+    }
   }
-  rect('#385c74',43,19,634,40);rect('#416884',43,404,634,30)
-  rect('#55748a',x-233,top-22,466,41);rect('#a7c1d6',x-225,top-19,450,9)
-  rect('#7494a9',x-292,y+13,584,22);rect('#0c3856',x-180,y,360,13)
-  g.save();g.translate(x,y);g.scale(1,.21)
-  g.beginPath();g.ellipse(0,0,161-21*f.load,134,0,0,Math.PI*2)
-  g.fillStyle=i===4&&f.power>.4?'#f97d32':'#5798e6';g.fill();g.strokeStyle='#d4f7ff';g.lineWidth=7;g.stroke()
-  g.clip()
-  if([0,3,6].includes(i))g.rotate(f.work*4*Math.PI)
-  for(let j=-150;j<170;j+=30){rect('#aad6ff',j,-180,2,350);rect('#aad6ff',-170,j,340,2)}
+  if(cycle.kind==='air'){g.fillStyle='#dbf3ff';g.font='bold 29px sans-serif';g.textAlign='center';g.fillText(f.phase,x,230);return}
+  const line=(color,width,x1,y1,x2,y2)=>{
+    g.strokeStyle=color;g.lineWidth=width;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()
+  }
+  const k=cycle.kind,open=f.door>.97,up=k==='deposit'||k==='cmp'
+  const hot=/热板|软烘/.test(f.phase),dry=/吹干/.test(f.phase),wet=!!routineNames[k]
+  const waferX=x-177*(1-f.load),target=k==='deposit'?127:k==='cmp'?209+f.head*57:284
+  const surface=target+(1-f.lift)*(362-target)
+  // Carrier and load gate are actuated independently of the process head.
+  g.save()
+  g.translate(waferX,surface)
+  if(k==='implant')g.rotate(-.109*f.head)
+  rect('#68849d',-144,up?-29:0,288,29)
+  rect('#244862',-133,up?-13:0,266,12)
+  rect('#94e0ff',-129,up?0:-7,258,7)
+  rect('#d2eeff',-121,up?4:-7,242,2)
   g.restore()
-  if(i===7){
-    for(let k=-1;k<=1;k++){
-      rect('#fdb34e',x+93*k-23,y-8,46,12)
-      rect('#b9d5e4',x+93*k-10,top+20,20,72)
-      rect(color,x+93*k-3,top+91,6,26)
+  if(!open&&f.load===1){
+    if(up)rect('#6789a4',x-32,48,64,surface-77)
+    else rect('#6789a4',x-32,surface+29,64,365-surface)
+  }
+  if(k==='deposit'){
+    rect('#53768e',x-66,330,132,48)
+    rect('#ff9948',x-44,329,88,7)
+    const shutter=Math.min(1,Math.max(0,(f.u-.45)*20),Math.max(0,(.8-f.u)*20))
+    rect('#9db3c8',x-120-211*shutter,216,240,13)
+    if(f.power>.04){
+      g.strokeStyle='#8aedfc';g.lineWidth=4
+      g.beginPath();g.moveTo(548,349);g.quadraticCurveTo(495,204,x,328);g.stroke()
+    }
+    if(f.processing&&f.k===2)for(let j=0;j<80;j++){
+      const v=(f.time*1.4+j*.413)%1
+      rect('#ffe18b',x+(j*81%260-130)*v,324-v*187,4,5)
+    }
+  }else if(k==='probe'){
+    rect('#82a5c4',x-62,61,124,74)
+    rect('#4b6684',x-41,135,82,42)
+    for(const s of [-1,0,1]){
+      const from=x+212*s,y=151-53*(1-f.head),to=x+s*24,tip=surface-7-53*(1-f.head)
+      rect('#62819d',from-22,y-16,44,33)
+      line('#bed4e4',9,from,y,(to+from)/2,(tip+y)/2)
+      line('#ffcf64',4,(to+from)/2,(tip+y)/2,to,tip)
+    }
+  }else if(k==='anneal'){
+    for(const row of [121,352])for(let j=-4;j<=4;j++){
+      rect('#648196',x+j*47-18,row-8,36,26)
+      rect(f.power>.08?'#ffa55a':'#ad795e',x+j*47-13,row-2,26,15)
+    }
+    g.globalAlpha=f.power*.3
+    rect('#ff913a',x-184,141,368,203)
+  }else if(k==='cmp'){
+    rect('#49819e',x-218,273,436,55)
+    for(let j=-4;j<4;j++)rect('#92bcce',x+49*j+(f.time*58%49),273,19,9)
+    rect('#80a2b9',528,91,62,18)
+    rect('#6f9ab3',528,93,18,63)
+    if(f.processing)line('#94e2ee',6,537,155,537,271)
+  }else if(wet){
+    if(hot){
+      rect('#ff985b',x-155,311,310,22)
+      rect('#617e99',x-168,333,336,33)
+    }else if(k==='strip'&&f.k<3&&f.processing){
+      rect('#4ebac858',x-204,228,408,122)
+      for(const s of [-1,1])rect('#85abc1',x+s*210-6,197,12,162)
+      rect('#85abc1',x-216,350,432,10)
+    }else if(dry){
+      line('#80abc7',24,145,106,218,178)
+      for(let i=0;i<24;i++){
+        const u=(i*.38+f.time*2.23)%1
+        rect('#cff3ff',226+u*(113+i*4),186+u*84,9,3)
+      }
+    }else if(f.processing&&!/旋转|静置|旋干/.test(f.phase)){
+      const centered=/滴胶|显影/.test(f.phase),nozzle=x+(centered?0:73*Math.sin(f.local*5))
+      rect('#6494b8',nozzle-18,66,212,25)
+      rect('#9bbdd2',nozzle-12,88,24,57)
+      rect('#698ba6',nozzle-6,145,12,24)
+      if(f.local>.04&&f.local<.93)rect(f.phase.includes('滴胶')?'#bb88fe':'#6cddef',nozzle-3,169,6,108)
+    }
+    if(k==='wash'&&f.processing&&f.k>=5){
+      const r=f.k===5?f.local*24:f.k===6?24+f.local*100:124
+      rect('#bd91ff',x-r,271,r*2,6)
+    }
+  }else if(['implant','fine','expose'].includes(k)){
+    rect('#698aa5',x-84,54,168,66)
+    rect('#98b9cc',x-54,120,108,42)
+    if(k==='expose'){
+      const mask=186+83*f.head
+      rect('#75bccc',x-150,mask,300,6)
+      for(let j=-4;j<=4;j++)rect('#132e4a',x+28*j-8,mask-4,16,8)
+      if(f.processing&&f.k===2)rect('#a979ff77',x-132,163,264,111)
+    }else if(f.processing&&f.k===2){
+      const dx=121*Math.sin(f.time*17)
+      line(k==='implant'?'#6dedd8':'#ddb3ff',4,x,162,x+dx,surface-7-(k==='implant'?dx*.109:0))
     }
   }else{
-    if(i===2||i===5)rect('#96afc4',x-172+80*(1-f.head)+(i===2?p.offset*14:0),top+46,344,13)
-    rect(color,x-177,top+20,354,8)
-    g.globalAlpha=.24*f.power;rect(color,x-155,top+28,310,y-top-28)
-    g.globalAlpha=f.power
-    for(let k=0;k<65;k++){
-      const dx=(k*73%290)-145
-      rect(color,x+dx,top+29+((k*.37+f.time*1.3)%1)*(y-top-32),3,7)
+    rect('#7599b0',x-158,67,316,51)
+    rect('#92b2c5',x-189,118,378,17)
+    const plasma=['etch','metal','film'].includes(k)
+    if(k==='metal')rect('#a2bed0',x-150,135,300,12)
+    if(k==='etch')for(let j=0;j<3;j++)rect('#d99557',x-173,65+j*19,346,7)
+    if(plasma&&f.power>.01)rect('#9065ed63',x-161,147,322,k==='metal'?29:98)
+    if(f.processing&&f.k%2===0&&k==='ald'||f.processing&&k!=='ald'&&f.power>0){
+      for(let j=0;j<58;j++){
+        const v=(j*.397+f.time*1.18)%1
+        const color=k==='metal'||k==='ald'&&f.k===2?'#ffcc72':plasma?'#cbafff':'#8ddbe8'
+        rect(color,x+(j*91%247-124),150+v*121,3,6)
+      }
     }
-    g.globalAlpha=1
   }
-  for(const side of [-1,1])rect('#224461',x+280*side,64,-side*280*(1-f.door),265)
-}
-
-let activeRun=null
-function operate(i,p,tab,finish,cancel,custom){
-  if(activeRun)return
-  const cycle=custom||machineCycle(i,p,tab)
-  cycle.station=locationId()
-  cycle.part=node().part
-  const run={cycle,elapsed:0,paused:false,speed:1}
-  activeRun=run
-  modal.close()
-  $('#room').classList.add('running')
-  $('#machine').textContent=two(state.stage+1)+' · '+node().title
-  $('#run').hidden=false
-  $('#pause').textContent='暂停'
-  $('#speed').textContent='1×'
-  $('#pause').focus({preventScroll:true})
-  tone()
-  let last=0,frameID,lastPhase='',lastLab
-  function render(){
-    const f=cycle.frame(run.elapsed)
-    if(cycle.part==='台面'&&!cycle.kind)f.status='台面 '+p.width+' µm · 曝光 '+Math.round(100*f.work)+'%'
-    if(lab)lab.inspect(cycle,f)
-    else if(cycle.kind==='air')airDiagram(f)
-    else schematic(cycle,f)
-    lastLab=lab
-    if(lastPhase!==f.phase){
-      $('#motion').textContent=f.phase
-      lastPhase=f.phase
-    }
-    $('#progress').value=f.ratio
-    $('#percent').textContent=Math.floor(f.ratio*100)+'%'
-    $('#readout').textContent=f.status
-    $('#left').textContent=run.paused?'已暂停':'剩余 '+Math.ceil((cycle.length-run.elapsed)/run.speed)+' 秒'
+  g.globalAlpha=1
+  for(const s of [-1,1]){
+    const edge=x+s*247*f.door
+    rect('#8dcae629',edge,42,246*s,355)
+    rect('#8aaac6',edge,42,12*s,355)
+    rect(f.processing?'#46efd6':'#ffc15e',edge+52*s,42,149*s,7)
   }
-  function end(completed){
-    if(run!==activeRun)return
-    cancelAnimationFrame(frameID)
-    document.removeEventListener('visibilitychange',resetClock)
-    activeRun=null
-    ;(lab||suspendedLab)?.leaveMachine()
-    $('#room').classList.remove('running')
-    $('#run').hidden=true
-    $('#speed').onclick=$('#pause').onclick=$('#abort').onclick=null
-    if(completed)finish()
-    else cancel()
-  }
-  function resetClock(){last=0}
-  function tick(now){
-    if(!document.hidden&&!run.paused){
-      const dt=last?Math.max(0,Math.min(.3,(now-last)/1000)):0
-      run.elapsed=Math.min(cycle.length,run.elapsed+dt*run.speed)
-      render()
-      if(run.elapsed>=cycle.length){end(true);return}
-    }else if(lastLab!==lab)render()
-    last=now
-    frameID=requestAnimationFrame(tick)
-  }
-  $('#abort').onclick=()=>end(false)
-  $('#pause').onclick=()=>{
-    run.paused=!run.paused;resetClock()
-    $('#pause').textContent=run.paused?'继续':'暂停'
-    render()
-  }
-  $('#speed').onclick=()=>{
-    run.speed=run.speed===4?1:run.speed*2
-    $('#speed').textContent=run.speed+'×';resetClock();render()
-  }
-  document.addEventListener('visibilitychange',resetClock)
-  frameID=requestAnimationFrame(tick)
+  g.fillStyle='#d4ebfa';g.font='600 22px "Microsoft YaHei",sans-serif';g.textAlign='center'
+  g.fillText(f.processing?'舱门闭锁 · '+f.phase:f.phase,360,434,584)
 }

@@ -1,0 +1,5 @@
+Chrome 159.0.8154.113
+PASS settings persistence, author link and live system theme
+PASS movement, cancellation, locker, both door sensors, settings during run, scrub and reload, route switching
+PASS mobile tap, joystick -> settings, 6 viewport sizes and reduced motion
+PASS no browser errors

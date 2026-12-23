@@ -1,130 +1,188 @@
-
-function routineDialog(n){
-  const labels=routines[n.key]
-  show(n.title,`<p>${n.hint}</p><div class="note">${labels.map((label,j)=>`<div>${two(j+1)}　${label}</div>`).join('')}</div>
-    <small>设备将按顺序演示每一项。中途停止不会完成本环节。</small>${mainButton(n.key==='air'?'启动风淋':'启动设备')}`)
+// Both manual and observer runs commit through these transitions. No DOM clicks or location changes.
+function beginCurrent(n,p){
+  if(n.key==='stock'){
+    state.p={...p};advance();complete('取样');return
+  }
+  operate(n,p,0,()=>{
+    state.p={...p};advance();complete(n.title)
+  },()=>processStep(n,p))
+}
+function startWatch(){
+  if(!lab||watch.on||activeRun||node().key==='done')return
+  dismiss();lab?.cancel();lab?.stop()
+  Object.assign(watch,{on:true,paused:false,delay:.45,phase:'',stamp:0})
+  state.observed=true
+  save();hud()
+}
+function takeControl(){
+  lab?.cancel()
+  if(!watch.on)return
+  watch.on=watch.paused=false
+  hud();toast('已切回手动操作')
+}
+function pauseWatch(){
+  if(!watch.on)return
+  watch.paused=!watch.paused
+  if(activeRun){activeRun.paused=watch.paused;activeRun.resetClock();activeRun.render()}
+  hud()
+}
+function changeSpeed(){
+  const next=v=>v>=4?1:v*2
+  if(watch.on){
+    watch.speed=next(watch.speed)
+    $('#watchSpeed').textContent=watch.speed+'×'
+  }
+  if(activeRun){
+    activeRun.speed=watch.on?watch.speed:next(activeRun.speed)
+    activeRun.resetClock();activeRun.render()
+  }
+}
+function finishProbe(){
+  if(state.scans!==3)return
+  advance();complete('两组电学测试')
+}
+function runProbe(tab){
+  operate(node(),state.p,tab,()=>{
+    state.scans|=1<<tab;save();tone()
+    if(watch.on){watch.delay=.85;return}
+    testing(tab)
+  },()=>testing(tab))
+}
+function watchTick(now){
+  requestAnimationFrame(watchTick)
+  if(!lab||!watch.on||watch.paused||document.hidden||modal.open||activeRun)return
+  const dt=watch.stamp?Math.min(.25,(now-watch.stamp)/1000):0
+  watch.stamp=now
+  if(watch.delay>0){watch.delay-=dt*watch.speed;return}
+  if(lab?.walker.moving)return
+  const n=node()
+  if(watch.phase!==n.index){
+    watch.phase=n.index
+    if(!lab.go(n.station)){
+      takeControl();toast('未找到可通行路线，已暂停引导。');return
+    }
+    watch.delay=1.05;return
+  }
+  if(!lab.walker.nearby(n.station)){
+    watch.phase='';return
+  }
+  if(n.key==='suit'||n.key==='change'){
+    wearItem();watch.delay=1.3;return
+  }
+  if(n.key==='done'){
+    watch.on=watch.paused=false;hud();report();return
+  }
+  if(n.key==='pc'){finishAnalysis(diagnosis(model(state.p)).correct);return}
+  if(n.key==='exit'){advance();watch.delay=.75;return}
+  if(n.key==='probe'){
+    if(state.scans===3)finishProbe()
+    else runProbe(state.scans&1?1:0)
+    return
+  }
+  beginCurrent(n,{...state.p})
+}
+function operate(n,p,tab,finish,cancel,review=false){
+  if(activeRun)return
+  const cycle=machineCycle(n,p,tab)
+  const run={cycle,review,elapsed:0,paused:false,speed:watch.on?watch.speed:1,render,resetClock}
+  activeRun=run
+  lab?.cancel();dismiss();detachPreview()
+  $('#room').classList.add('running')
+  $('#run').hidden=false
+  $('#machine').textContent=(review?'回放 · ':'')+two(n.index+1)+' · '+n.title
+  $('#machineRate').innerHTML=`<span>${n.tool}　·　</span>${review?'已计入':'本步约'} ${dollars(quote(n))}<span>${n.key==='probe'?'（含双扫描）':''}</span>`
+  $('#microPanel').hidden=cycle.kind==='air'
+  $('#abort').textContent=review?'返回记录':watch.on?'接管并调整':'停止并调整'
+  if(cycle.kind!=='air'){mountMicro(n,p);setupClip(run)}
+  $('#pause').focus({preventScroll:true})
+  tone();updateSound()
+  let last=0,frameID,lastPhase='',lastLab
+  const room=$('#run'),panel=$('#microPanel'),controls=$('.controls'),banner=$('.run-name')
+  // These bounds only change on reflow. Do not force layout reads in every camera frame.
+  function measure(){
+    if(activeRun!==run)return
+    const head=controls.offsetHeight,height=banner.offsetHeight
+    room.style.setProperty('--control-h',head+'px')
+    room.style.setProperty('--banner-h',height+'px')
+    if(!panel.classList.contains('expanded')){
+      run.layout={width:panel.offsetWidth,height:panel.offsetHeight,head,banner:height}
+    }
+    if(run.paused||modal.open)render()
+  }
+  const layoutObserver=new ResizeObserver(measure)
+  for(const el of [controls,panel,banner])layoutObserver.observe(el)
+  function render(){
+    if(activeRun!==run)return
+    const f=cycle.frame(run.elapsed)
+    if(lab)lab.inspect(cycle,f)
+    else schematic(cycle,f)
+    if(cycle.kind!=='air')renderMicro(cycle,f)
+    lastLab=lab
+    if(lastPhase!==f.phase){
+      $('#motion').textContent=f.phase
+      lastPhase=f.phase
+    }
+    $('#progress').value=f.ratio
+    $('#percent').textContent=Math.floor(f.ratio*100)+'%'
+    $('#readout').textContent=f.status
+    $('#left').textContent=run.paused?'已暂停':'剩余 '+Math.ceil((cycle.length-run.elapsed)/run.speed)+' 秒'
+    $('#pause').textContent=run.paused?'继续':'暂停'
+    $('#speed').textContent=run.speed+'×'
+  }
+  function end(completed){
+    if(run!==activeRun)return
+    run.recording?.cancel(true)
+    layoutObserver.disconnect()
+    cancelAnimationFrame(frameID)
+    document.removeEventListener('visibilitychange',resetClock)
+    lab?.leaveMachine()
+    unmountMicro()
+    activeRun=null
+    watch.stamp=0
+    $('#room').classList.remove('running')
+    $('#run').hidden=true
+    $('#speed').onclick=$('#pause').onclick=$('#abort').onclick=$('#replay').onclick=$('#progress').oninput=null
+    updateSound()
+    if(completed)finish()
+    else {takeControl();cancel()}
+  }
+  function resetClock(){last=0}
+  function tick(now){
+    if(run!==activeRun)return
+    if(!document.hidden&&!run.paused&&!modal.open){
+      const dt=last?Math.max(0,Math.min(.25,(now-last)/1000)):0
+      run.elapsed=Math.min(cycle.length,run.elapsed+dt*run.speed)
+      render()
+      if(run.elapsed>=cycle.length){end(true);return}
+      last=now
+    }else{
+      if(lastLab!==lab)render()
+      last=0
+    }
+    frameID=requestAnimationFrame(tick)
+  }
+  $('#abort').onclick=()=>end(false)
+  $('#pause').onclick=()=>{
+    run.paused=!run.paused
+    if(watch.on){watch.paused=run.paused;$('#watchPause').textContent=watch.paused?'继续':'暂停'}
+    resetClock();render();updateSound()
+  }
+  $('#speed').onclick=changeSpeed
+  $('#replay').onclick=()=>{run.elapsed=0;resetClock();render()}
+  $('#progress').oninput=e=>{
+    run.elapsed=+e.target.value*cycle.length
+    if(!run.paused)$('#pause').click()
+    else render()
+  }
+  document.addEventListener('visibilitychange',resetClock)
+  measure();render();frameID=requestAnimationFrame(tick)
+}
+function restart(compare){
+  show(compare?'开始下一片':'重置当前实验',`<p>${compare?'保留本次器件参数。在下一次测量时，用虚线叠加之前的曲线。':'清除当前器件的进度与参数。保留历史样片、其他路线和界面偏好。'}</p>${mainButton('确认并返回更衣区')}`)
   $('#confirm').onclick=()=>{
-    const cycle=routineCycle(n)
-    operate(cycle.i,state.p,0,()=>{
-      advance();complete(n.title)
-    },()=>routineDialog(n),cycle)
+    takeControl()
+    const p=compare?{...state.p}:defaults()
+    Object.assign(state,fresh(),{p,previous:compare?{...p}:null})
+    lab?.reset();near=false;save();hud();dismiss()
   }
-}
-function routineCycle(n){
-  const kind=n.key,labels=routines[kind]
-  const length=labels.length*1.9
-  return {kind,i:kind==='strip'?3:2,p:state.p,station:n.station,length,frame(time){
-    const ratio=Math.min(1,time/length),num=Math.min(labels.length-1,Math.floor(time/1.9))
-    const local=ratio*labels.length-num,phase=labels[num]
-    const power=Math.min(1,local*6,(1-local)*6)
-    const status=two(num+1)+' / '+two(labels.length)+'　'+(n.part||n.tool)
-    return {phase,status,power,ratio,work:ratio,time,num,local,door:1,head:power,lift:1,load:1}
-  }}
-}
-function airDiagram(f){
-  const g=$('#schematic').getContext('2d')
-  g.fillStyle='#0a1e32';g.fillRect(0,0,720,460)
-  for(let side of [-1,1]){
-    g.fillStyle='#779aa8';g.fillRect(360+side*285,15,side*34,425)
-    for(let j=0;j<6;j++){
-      g.fillStyle='#60eee0';g.fillRect(360+side*285,54+62*j,side*20,24)
-      if(f.num===1||f.num===2)for(let k=0;k<4;k++){
-        g.fillRect(360+side*256*(1-(f.time*1.75+k/4)%1),56+62*j+k*6,side*27,2)
-      }
-    }
-  }
-  g.fillStyle='#cfefff';g.font='bold 29px sans-serif';g.textAlign='center';g.fillText(f.phase,360,230)
-}
-function buildRoutine(cycle,tool,monitor,wafer){
-  const T=THREE,root=new T.Group(),kind=cycle.kind
-  tool.add(root)
-  const geo=new Set(),mats=new Set()
-  function part(shape,c,x,y,z,glow=false){
-    const material=glow?new T.MeshBasicMaterial({color:c}):new T.MeshPhongMaterial({color:c,shininess:62})
-    geo.add(shape);mats.add(material)
-    const mesh=new T.Mesh(shape,material);mesh.position.set(x,y,z);root.add(mesh);return mesh
-  }
-  const box=(x,y,z,w,h,d,c,g)=>part(new T.BoxGeometry(w,h,d),c,x,y,z,g)
-  const drum=(x,y,z,r,h,c,g)=>part(new T.CylinderGeometry(r,r,h,64),c,x,y,z,g)
-  const updateList=[]
-  let tex,old
-  if(kind==='air'){
-    const points=new Float32Array(960)
-    const geometry=new T.BufferGeometry()
-    geometry.setAttribute('position',new T.BufferAttribute(points,3))
-    const mat=new T.PointsMaterial({color:0xe2ffff,size:.012,transparent:true})
-    geo.add(geometry);mats.add(mat)
-    const spray=new T.Points(geometry,mat)
-    spray.frustumCulled=false;root.add(spray)
-    for(const side of [-1,1]){
-      const strip=box(side*.64,1.4,.07,.042,2.6,.04,0x51fbea,true)
-      updateList.push(f=>strip.material.color.setHex(f.num===3?0x43ffd5:0xffba4e))
-    }
-    updateList.push(f=>{
-      const open=f.num===3?f.local:0
-      tool.userData.doors.forEach((m,i)=>m.position.x=(i?1:-1)*open)
-      spray.visible=f.num===1||f.num===2
-      for(let i=0;i<320;i++){
-        const v=(i*.317+f.time*1.4)%1
-        points[3*i]=(i%2?1:-1)*(.97-v)
-        points[3*i+1]=.48+(i%5)*.48+.14*Math.sin(i+7*f.time)-v*.18
-        points[3*i+2]=.34+.82*((i*.438)%1)
-      }
-      geometry.attributes.position.needsUpdate=true
-    })
-  }else{
-    root.position.set(-.34,1.74,.78)
-    box(0,0,0,1.96,1.5,.08,0x102939)
-    box(0,-.492,.53,1.93,.41,1.06,0x728ea1)
-    drum(0,-.243,.61,.514,.15,0x0b2b43)
-    const hot=drum(0,-.161,.61,.46,.05,0x216687,true)
-    const disk=part(new T.CircleGeometry(.421,72),0xffffff,0,-.126,.61,true)
-    disk.rotation.x=-Math.PI/2;disk.material.map=wafer
-    for(const side of [-1,1]){
-      box(side*.88,.07,.51,.11,1.33,1,0x869eb6)
-      box(side*.795,.15,.33,.04,.82,.04,0x7dffff,true)
-    }
-    box(0,.625,.54,1.84,.19,1.04,0x607a93)
-    const rail=box(0,.526,.585,1.48,.05,.075,0x192d49)
-    const nozzle=drum(0,.404,.61,.086,.238,0xe2ecf3)
-    const tip=drum(0,.251,.61,.042,.103,0x284464)
-    const jet=drum(0,.04,.61,.017,.36,0x67eafa,true)
-    const mist=Array.from({length:38},()=>box(0,0,0,.009,.034,.009,0x92ffff,true))
-    const film=drum(0,-.115,.61,.417,.006,0x9c80ff,true)
-    film.material.transparent=true
-    const pads=[]
-    if(kind==='strip'){
-      for(const dx of (node().step===3?[-.2,.2]:[-.2,-.06,.06,.2]))
-        pads.push(box(dx,-.1,.61,Math.abs(dx)>.1?.111:.033,.012,.43,0xf7c15a))
-    }
-    const display=document.createElement('canvas')
-    display.width=512;display.height=400
-    tex=new T.CanvasTexture(display);tex.colorSpace=T.SRGBColorSpace
-    old=monitor.material.map;monitor.material.map=tex
-    updateList.push(f=>{
-      const dry=f.phase.includes('吹干'),bake=/热板|软烘/.test(f.phase),spin=f.phase.includes('旋涂')
-      const offset=spin?0:bake?.61:.31*Math.sin(f.time*3)
-      nozzle.position.x=tip.position.x=jet.position.x=offset
-      jet.visible=!bake&&!dry&&f.power>.1
-      jet.material.color.setHex(spin?0xb484ff:0x78dfff)
-      hot.material.color.setHex(bake?0xff7832:0x236483)
-      disk.rotation.z=kind==='strip'?0:f.time*(spin?6:1.5)
-      film.visible=kind!=='wash'||spin||bake&&f.num===6
-      film.material.opacity=kind==='wash'?.51:Math.max(.05,.9-f.ratio)
-      film.material.color.setHex(kind==='strip'?0xffb551:0x8362ed)
-      film.scale.setScalar(spin?Math.max(.01,f.local):1)
-      mist.forEach((m,j)=>{
-        m.visible=!bake&&f.power>.1
-        const t=(f.time*2.4+j*.29)%1
-        m.position.set(offset+t*.21*Math.sin(j),.19-.305*t,.61+t*.18*Math.cos(j))
-        m.material.color.setHex(dry?0xffffff:0x77edff)
-      })
-      machineDisplay(display.getContext('2d'),cycle,f);tex.needsUpdate=true
-    })
-  }
-  return {update(f){updateList.forEach(fn=>fn(f))},dispose(){
-    if(tex){monitor.material.map=old;tex.dispose()}
-    if(kind==='air')tool.userData.doors.forEach(m=>m.position.x=0)
-    tool.remove(root);geo.forEach(g=>g.dispose());mats.forEach(m=>m.dispose())
-  }}
 }

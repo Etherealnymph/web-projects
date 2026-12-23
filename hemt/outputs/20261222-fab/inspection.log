@@ -1,0 +1,26 @@
+PASS selective terminal maps, partial gate and 1/8/64 finger routing
+PASS preconfigure RF PMOS FS 250 nm, start observer, take control and reload
+hemt growth 间隔层与 AlGaN 势垒 134 draw calls
+hemt wash 中心滴胶 82 draw calls
+hemt expose 紫外曝光 · 形成潜像 93 draw calls
+hemt deposit 打开挡板 · 向上蒸镀 70 draw calls
+hemt anneal 保温处理 114 draw calls
+hemt strip 溶解光刻胶 80 draw calls
+mos well 离子束逐行扫描 98 draw calls
+mos fine 电子束扫描写入 87 draw calls
+mos cmp 相对旋转抛光 81 draw calls
+mos plug 化学气相沉积钨 134 draw calls
+mos silicideHeat 保温处理 114 draw calls
+mos probe 扫描漏源电压 81 draw calls
+fin gate 前驱体 A 吸附 134 draw calls
+gaa innerFilm 前驱体 A 吸附 134 draw calls
+gaa release 横向移除目标材料 100 draw calls
+gaa gate 前驱体 A 吸附 134 draw calls
+gaa gateFill 化学气相沉积钨 134 draw calls
+gaa probe 扫描栅源电压 81 draw calls
+PASS settings stop the running clock, keep both pause states, allow quality and viewport changes
+PASS open transfer, closed processing, cross section, top view, rotation, enlarged die
+Inspected 9 process viewports × 2 font sizes
+PASS local video export, cancellation, restore, decode and seek [960, 640, 12.916666, 5]
+PASS reviewing a previous process from the analysis desk preserves location, bill, history and scans
+PASS all selected inspection tests with no browser errors

@@ -1,0 +1,5 @@
+Chrome 159.0.8154.113 · SwiftShader, 1366 x 768, first-person camera
+previous · 48 fixed-angle samples · median draws 25.0 · median frame interval 152.0 ms · buffer widths [1366]
+PASS stopped at full resolution with no idle draw calls
+current · 48 fixed-angle samples · median draws 30.0 · median frame interval 121.0 ms · buffer widths [805]
+PASS stopped at full resolution with no idle draw calls

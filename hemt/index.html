@@ -3,26 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="走进第一人称三维洁净室，从更衣风淋、清洗光刻到退场分析，亲手完成一片 GaN HEMT 教学晶圆。">
+<meta name="description" content="走进三维洁净室，亲手制作或旁观 GaN HEMT、180 nm RF MOS、FinFET 与 GAA 晶体管，在探针台测量并分析器件。">
 <title>WaferLab · 晶圆工坊</title>
 <link rel="icon" href="mark.svg">
 <link rel="alternate icon" href="mark.ico">
 <link rel="stylesheet" href="lab.css">
 <script defer src="../vendor/three.min.js"></script>
-<script defer src="machines.js"></script>
-<script defer src="route.js"></script>
-<script defer src="journey.js"></script>
+<script defer src="processes.js"></script>
+<script defer src="navigation.js"></script>
+<script defer src="avatar.js"></script>
 <script defer src="rooms.js"></script>
 <script defer src="lab.js"></script>
+<script defer src="floorplan.js"></script>
+<script defer src="machines.js"></script>
+<script defer src="microscope.js"></script>
+<script defer src="clip.js"></script>
+<script defer src="analysis.js"></script>
+<script defer src="route.js"></script>
+<script defer src="journey.js"></script>
 <script defer src="app.js"></script>
 </head>
 <body>
 <main id="room">
-  <canvas id="view" aria-label="第一人称洁净室，拖动环视，使用 WASD 行走"></canvas>
-  <div id="fallback" hidden>当前浏览器无法显示三维场景，可用实验路线和操作按钮完成实验。</div>
+  <canvas id="view" aria-label="三维实验室。拖动环视，WASD 行走，点击地面自动前往"></canvas>
+  <div id="fallback" hidden>三维渲染暂不可用</div>
   <header>
-    <div class="brand glass"><a href="../index.html" title="返回观澜首页" aria-label="返回观澜首页" data-icon="back"></a><img src="mark.svg" alt=""><h1>晶圆工坊</h1><span>GaN HEMT</span></div>
+    <div class="brand glass"><a href="../index.html" title="返回观澜首页" aria-label="返回观澜首页" data-icon="back"></a><img src="mark.svg" alt=""><h1>晶圆工坊</h1></div>
     <nav class="glass" aria-label="实验室工具">
+      <button id="camera" title="切换视角 V"><i data-icon="camera"></i><span></span></button>
       <button id="help" data-icon="help" aria-label="操作指南" title="操作指南"></button>
       <button id="audio" aria-label="音效"></button>
       <button id="full" data-icon="full" aria-label="切换全屏" title="切换全屏"></button>
@@ -30,25 +38,50 @@
     </nav>
   </header>
   <section class="mission glass" aria-label="当前任务">
-    <div class="row"><strong id="phase"></strong><button id="route">实验路线 <span data-icon="next"></span></button></div>
-    <div id="track"></div><div id="shift"></div>
+    <div class="row"><button id="family" title="选择器件与模型"><i data-icon="layers"></i><b></b><i data-icon="down"></i></button><button id="route">实验路线 <span data-icon="next"></span></button></div>
+    <div id="track"></div>
+    <div class="row"><strong id="phase"></strong><span id="shift"></span></div>
     <h2 id="task"></h2><p id="objective"></p>
+    <button id="price" title="查看美元估价明细"></button>
     <button id="action" class="primary"></button>
+    <div id="watchOptions">
+      <button id="observe" class="secondary"><i data-icon="play"></i>全程旁观</button>
+      <button id="preset" class="secondary" aria-label="预设实验参数" title="调整本片参数并旁观" data-icon="tune"></button>
+    </div>
   </section>
   <button id="target" hidden><span class="diamond"></span><span id="distance"></span></button>
+  <button id="director" class="glass" title="点击沿路线自动前往" hidden><i data-icon="direction"></i><span></span></button>
   <span id="aim" aria-hidden="true"></span>
-  <button id="map" class="glass" title="查看实验路线" aria-label="查看实验路线"><canvas width="284" height="228"></canvas></button>
+  <button id="map" class="glass" title="查看实验路线" aria-label="查看实验路线"><canvas width="330" height="292"></canvas></button>
   <div id="stick" aria-label="移动摇杆"><i></i></div>
   <div id="tips" class="glass"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动</span><span><i data-icon="mouse"></i> 拖动环视</span><span><kbd>E</kbd> 交互</span><span><kbd>M</kbd> 路线</span></div>
   <button id="sample" class="glass"><i class="wafer"></i><span><small>实验记录</small><b id="status"></b></span><i data-icon="next"></i></button>
+  <div id="watchBar" class="glass" hidden>
+    <strong><i class="signal"></i>自动旁观</strong>
+    <button id="watchSpeed">2×</button><button id="watchPause">暂停</button><button id="takeover">接管</button>
+  </div>
   <section id="run" aria-label="设备运行" hidden>
-    <div class="glass run-name"><b id="machine"></b><small>工艺透视 · 时间压缩演示</small></div>
+    <div class="glass run-name"><b id="machine"></b><small id="machineRate"></small></div>
+    <button id="runSettings" class="glass" data-icon="settings" aria-label="实验中打开设置" title="设置"></button>
     <canvas id="schematic" width="720" height="460" aria-label="设备动作示意"></canvas>
+    <aside id="microPanel" class="glass">
+      <div class="row"><b>器件放大</b><small id="microKind"></small></div>
+      <div id="microMount">
+        <button id="microZoom" data-icon="full" title="放大器件视图" aria-label="放大器件视图" aria-pressed="false"></button>
+        <button id="clip" hidden data-icon="video" title="导出本步器件演示视频" aria-label="导出本步器件演示视频"></button>
+        <output id="clipState" hidden></output>
+      </div>
+      <div id="microCaption"></div>
+      <div class="materialKey"></div>
+      <div class="tabs" id="microTabs">
+        <button data-angle="iso">三维</button><button data-angle="side">截面</button><button data-angle="top">俯视</button>
+      </div>
+    </aside>
     <div class="glass controls">
       <div class="row"><strong id="motion" aria-live="polite"></strong><b id="percent"></b></div>
-      <progress id="progress" max="1" value="0" aria-label="本次进度"></progress>
+      <input type="range" id="progress" min="0" max="1" step="0.001" value="0" aria-label="拖动回看本步动画">
       <div class="row"><span id="readout"></span><small id="left"></small></div>
-      <div class="row commands"><button id="abort">停止并调整</button><button id="speed" aria-label="切换演示速度">1×</button><button id="pause">暂停</button></div>
+      <div class="row commands"><button id="abort">停止并调整</button><button id="replay" aria-label="重播本步" data-icon="replay"></button><button id="speed" aria-label="切换演示速度">1×</button><button id="pause">暂停</button></div>
     </div>
   </section>
   <output id="toast" class="glass" hidden></output>

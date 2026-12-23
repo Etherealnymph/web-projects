@@ -1,0 +1,35 @@
+Chrome 159.0.8154.113
+hemt 5 / 23
+hemt 10 / 23
+hemt 15 / 23
+hemt 20 / 23
+PASS hemt 23 steps at 4x, no time jumps 115.5 seconds
+mos 5 / 41
+mos 10 / 41
+mos 15 / 41
+mos 20 / 41
+mos 25 / 41
+mos 30 / 41
+mos 35 / 41
+mos 40 / 41
+PASS mos 41 steps at 4x, no time jumps 243.9 seconds
+fin 5 / 44
+fin 10 / 44
+fin 15 / 44
+fin 20 / 44
+fin 25 / 44
+fin 30 / 44
+fin 35 / 44
+fin 40 / 44
+PASS fin 44 steps at 4x, no time jumps 283.6 seconds
+gaa 5 / 49
+gaa 10 / 49
+gaa 15 / 49
+gaa 20 / 49
+gaa 25 / 49
+gaa 30 / 49
+gaa 35 / 49
+gaa 40 / 49
+gaa 45 / 49
+PASS gaa 49 steps at 4x, no time jumps 304.6 seconds
+PASS no browser errors

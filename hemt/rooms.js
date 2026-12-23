@@ -1,121 +1,177 @@
-// Geometry for the entry suite and the two cleanroom transition points.
-function makeRooms({T,scene,box,cyl,panel,label,flush,setParent,tools,wafer,screen}){
-  const pale=0xb9cedc,metal=0x54738a,dark=0x102e49,blue=0x166ca3,white=0xe7f2fa
-  const labGroup=new T.Group(),suite=new T.Group()
+// The suite is south of the clean bay. No swapping or hiding one room to enter another.
+function makeRooms({T,scene,box,cyl,panel,label,flush,setParent,tools,wafer,screen,flat,tailorKit,shadow}){
+  const pale=0xb9cedc,metal=0x54738a,dark=0x102e49,blue=0x166ca3,white=0xe7f2fa,teal=0x008e88
+  const suite=new T.Group(),labGroup=new T.Group(),leaves=[],sensors=[]
   for(const object of [...scene.children])if(!object.isLight)labGroup.add(object)
   scene.add(labGroup,suite)
   function station(id){
-    const [x,z,turn]=stations[id]
-    const g=new T.Group()
-    tools[id]=g;g.position.set(x,0,z);g.rotation.y=turn*Math.PI/2
-    ;(foyer(id)?suite:labGroup).add(g);setParent(g)
+    const [x,z,turn]=stations[id],g=new T.Group()
+    g.position.set(x,0,z);g.rotation.y=turn*Math.PI/2
+    ;(id===10?labGroup:suite).add(g)
+    tools[id]=g;setParent(g)
+  }
+  function glass(g,x,y,z,w,h,d,opacity=.24){
+    const m=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshPhongMaterial({
+      color:0x79cadc,specular:0xf5ffff,transparent:true,opacity,depthWrite:false,shininess:75
+    }))
+    g.add(m);m.position.set(x,y,z);return m
   }
   setParent(suite)
-  box(-1.4,4,-.2,13.7,.15,10.6,metal)
-  for(let i=-8;i<6;i++)for(let k=-4;k<5;k++){
-    box(i+.4,3.91,k,.98,.06,.98,white)
-    if(k%3===0)box(i+.4,3.85,k,.89,.04,.32,0xffffff)
+  box(3,4.56,11.5,16,.16,9.4,metal)
+  for(let i=0;i<10;i++)for(let k=0;k<6;k++){
+    const x=-4.2+i*1.6,z=7.63+k*1.58
+    box(x,4.45,z,1.575,.06,1.55,white)
+    if((i+1)%3===0||!i){
+      box(x,4.385,z,.62,.07,1.39,metal)
+      box(x,4.34,z,.55,.048,1.31,0xf5fcff,flat)
+    }else if(k%3===1){
+      box(x,4.36,z,1.2,.06,1.1,metal)
+      for(let j=-5;j<=5;j++)box(x,4.31,z+.092*j,1.18,.037,.062,pale)
+    }
   }
-  for(let i=-8;i<=5;i++)for(const z of [-3.8,4.5]){
-    box(i,1.98,z,.988,3.94,.19,pale)
-    box(i,.26,z,.996,.44,.24,metal)
-    box(i,3.18,z,1,.10,.24,blue)
+  for(const x of [-5,11]){
+    box(x,2.25,11.55,.15,4.5,9.2,pale)
+    box(x,1.94,11.55,.2,1.89,8.81,0x73b7d5)
+    for(let z=7;z<=16;z+=1.5)box(x,2.06,z,.24,4.12,.091,white)
+    for(const y of [.16,.86,3.28])box(x,y,11.54,.26,.091,9.15,blue)
   }
-  for(let x of [-7.95,5.03]){
-    box(x,1.95,.1,.21,3.91,8.8,pale)
-    box(x,2,.04,.23,1.64,8.5,0x72bdd6)
-    for(let z=-3.6;z<4.5;z+=1.25)box(x,1.92,z,.28,3.84,.09,white)
+  for(const [x,w,z,h] of [[3,16,16.08,4.5],[-1.18,7.64,7,4.5],[5.93,2.06,7,4.5],[10.06,1.88,7,4.5]]){
+    box(x,h/2,z,w,h,.21,white)
+    for(let i=0;i<Math.floor(w);i++)box(x-w/2+i+.5,1.99,z,.986,3.96,.227,pale)
+    box(x,3.28,z,w,.114,.254,blue)
+    box(x,.25,z,w,.4,.255,metal)
   }
-  // Glazed partition, open at its near end.
-  box(-3.37,1.45,-2,.105,2.9,3.4,0x72b8c9)
-  for(let z of [-3.65,-2,-.3])box(-3.37,1.97,z,.14,3.95,.13,metal)
-  for(let y of [.25,1.2,2.87])box(-3.37,y,-2,.145,.09,3.4,white)
-  for(let z of [-.72,2.74])box(-1.22,.008,z,11,.012,.045,0xf7bc38)
-  label(-4.89,3.08,-3.64,2.63,.42,'C   /   数据分析区')
-  label(-.82,3.15,-3.62,3.28,.41,'A   /   更衣准备区')
+  // Four real door apertures. The two exit doors share a second interlock.
+  for(const x of [3.8,8.05]){
+    box(x,3.74,8.215,2.56,1.48,2.71,white)
+    box(x,3.277,8.225,2.59,.118,2.74,blue)
+    for(const side of [-1,1]){
+      box(x+side*1.139,1.53,8.26,.347,3.07,2.72,metal)
+      box(x+side*1.139,1.4,9.628,.352,2.8,.045,white)
+      for(let y=.12;y<2.88;y+=.55)box(x+side*1.139,y,9.659,.293,.021,.04,pale)
+    }
+    box(x,.047,8.265,2.06,.076,2.7,dark)
+    for(let k=-8;k<=8;k++)box(x+k*.113,.094,8.26,.076,.019,2.69,metal)
+    box(x,2.92,8.27,1.9,.097,2.7,metal)
+    box(x,2.85,8.27,.66,.041,1.94,0xf9ffff,flat)
+    box(x,2.97,9.651,2.62,.53,.061,x<6?blue:teal)
+    label(x,2.978,9.691,2.18,.353,x<6?'02   /   风淋入口':'单向出口   ·   请勿进入','transparent')
+    box(x,2.97,6.865,2.62,.516,.063,x<6?blue:teal)
+    const sign=label(x,2.978,6.826,2.18,.353,x<6?'风淋室   ·   入口':'出口   /   更衣区','transparent')
+    sign.rotation.y=Math.PI
+  }
+  for(const z of [10.18,13.59])box(3,.012,z,15.8,.012,.045,0xf7bc38)
+  for(const x of [2.79,4.81,7.03,9.07])box(x,.013,11.9,.048,.011,3.37,0xf7bc38)
+  for(const x of [3.8,8.05])for(let i=0;i<3;i++)for(const side of [-1,1])
+    box(x+.147*side,.015,10.68+i*1.04,.061,.012,.429,0xf9fdff,flat,0,side*(x<6?.84:-.84))
+  // The analysis partition stops before the walkway.
+  glass(suite,-1.965,1.54,9.13,.051,3.05,4.18,.38)
+  for(const z of [7.17,9.25,11.21])box(-1.96,1.92,z,.117,3.82,.121,metal)
+  for(const y of [.17,1.28,2.96])box(-1.96,y,9.13,.13,.092,4.24,white)
+  label(-3.47,3.24,7.17,2.68,.48,'C   /   数据分析区')
+  label(.09,3.24,7.17,3.45,.51,'A   /   更衣准备区')
+  label(3.1,2.35,15.926,4.4,.65,'洁净室   ·   制造与测试').rotation.y=Math.PI
+  // Storage bench along the back wall.
+  for(let k=0;k<7;k++){
+    const x=-2.25+k*1.71
+    box(x,.56,15.947,1.68,1.11,.24,metal)
+    box(x,.61,15.794,1.61,.867,.072,white)
+    box(x,.914,15.744,.63,.061,.035,metal)
+    box(x,1.132,15.91,1.704,.095,.43,dark)
+  }
   flush()
   station(8)
+  panel(0,.018,.17,6,3.38,shadow,-Math.PI/2)
   for(let j=-2;j<=2;j++){
-    const x=j*.754,c=j===0
-    box(x,1.29,.04,.75,2.56,.91,metal)
-    box(x,1.31,.49,.728,2.43,.07,c?dark:j%2?pale:white)
-    box(x,2.35,.54,.72,.32,.08,c?0x007b84:blue)
-    label(x,2.35,.587,.62,.255,c?'我的柜位':'A 0'+(j+3),'transparent')
+    const x=j*.787,c=j===0
+    box(x,1.32,.042,.782,2.635,.944,metal)
+    box(x,1.33,.49,.759,2.502,.07,c?dark:j%2?pale:white)
+    box(x,2.371,.54,.747,.332,.08,c?0x007b84:blue)
+    label(x,2.369,.588,.665,.236,c?'我的柜位':'A 0'+(j+3),'transparent')
     if(!c){
-      for(let k=0;k<5;k++)box(x,.42+k*.061,.542,.43,.025,.014,metal)
-      box(x-.21,1.45,.57,.106,.31,.095,dark)
-      box(x-.21,1.53,.621,.065,.053,.014,0x44e6c1)
+      for(let k=0;k<5;k++)box(x,.442+k*.057,.543,.449,.021,.014,metal)
+      box(x-.216,1.439,.561,.098,.296,.089,dark)
+      box(x-.216,1.53,.608,.054,.042,.013,0x41e6bf,flat)
+      box(x-.216,1.395,.628,.039,.127,.044,metal)
     }else{
-      // Hanging clean suit with a hood, zip, sleeves and boots.
-      cyl(0,2.08,.7,.026,.62,metal,undefined,'x')
-      box(0,1.93,.72,.046,.33,.03,white)
-      box(0,1.55,.69,.34,.57,.22,0xc6eded)
-      box(0,1.56,.812,.018,.55,.01,blue)
-      box(-.094,1.65,.815,.117,.086,.02,blue)
+      cyl(0,2.065,.706,.019,.725,metal,undefined,'x')
+      box(0,.534,.712,.733,.047,.386,pale)
+      box(0,.152,.712,.733,.043,.383,pale)
       for(const side of [-1,1]){
-        box(.235*side,1.529,.67,.112,.548,.162,0xc6eded)
-        box(.097*side,.972,.68,.167,.635,.204,0xb2d9e8)
-        box(.14*side,.284,.76,.185,.211,.337,white)
-        box(.14*side,.18,.76,.201,.032,.359,metal)
+        box(side*.366,1.181,.726,.036,2.06,.406,metal)
+        box(side*.366,1.181,.938,.013,2.055,.009,0x75f7e0,flat)
       }
-      box(0,.532,.676,.7,.076,.336,pale)
-      box(0,1.926,.727,.27,.272,.219,white)
-      box(0,1.957,.84,.218,.092,.015,metal)
-      for(const side of [-1,1])box(side*.339,1.32,.6,.027,2.32,.11,0x43edd5)
+      box(0,2.167,.739,.733,.044,.359,white)
+      box(0,2.138,.812,.61,.022,.034,0xf4ffff,flat)
     }
   }
+  tailorKit.lockerOutfit(tools[8])
   flush()
   station(9)
-  tools[9].userData.doors=[]
-  for(const side of [-1,1]){
-    box(side*1.12,1.45,.64,.28,2.9,1.82,metal)
-    box(side*1.12,1.45,1.56,.292,2.9,.045,pale)
-    for(let y=.54;y<2.6;y+=.48){
-      cyl(side*.971,y,.83,.112,.081,dark,undefined,'x')
-      cyl(side*.95,y,.83,.069,.09,pale,undefined,'x')
-    }
-    flush()
-    const door=new T.Group();tools[9].add(door);tools[9].userData.doors.push(door);setParent(door)
-    box(side*.48,1.4,-.1,.953,2.78,.09,0x96b4c2)
-    box(side*.48,1.54,-.03,.707,1.42,.05,0x325f78)
-    box(side*.48,1.54,.004,.63,1.33,.04,0x72d3e1)
-    flush();setParent(tools[9])
+  for(const side of [-1,1])for(let k=0;k<5;k++)for(const z of [.651,1.858]){
+    const y=.43+.471*k
+    cyl(side*.968,y,z,.125,.049,dark,undefined,'x')
+    cyl(side*.932,y,z,.098,.063,pale,undefined,'x')
+    cyl(side*.896,y,z,.062,.027,metal,undefined,'x')
+    cyl(side*.877,y,z,.043,.021,dark,undefined,'x')
   }
-  box(0,2.9,.64,2.55,.41,1.86,blue)
-  label(0,2.9,1.58,2.25,.34,'风淋室   /   入口','transparent')
-  box(0,.051,.64,2.04,.082,1.9,metal)
-  for(let k=-8;k<=8;k++)box(k*.11,.101,.64,.046,.02,1.85,dark)
+  box(-1.169,1.597,2.705,.232,.475,.09,dark)
+  box(-1.169,1.636,2.761,.178,.253,.021,0x00d5c7,flat)
   flush()
+  station(11)
+  box(1.169,1.59,.196,.244,.495,.097,dark)
+  box(1.169,1.63,.251,.171,.245,.021,0x30fcd7,flat)
+  flush()
+  doors.forEach(({x,z},i)=>{
+    const pair=[]
+    for(const side of [-1,1]){
+      const g=new T.Group();suite.add(g);pair.push(g);setParent(g);g.position.set(x,0,z)
+      const cx=side*.472
+      box(cx,.494,0,.946,.955,.092,pale)
+      box(cx,2.545,0,.946,.411,.092,pale)
+      for(const k of [-1,1])box(cx+k*.414,1.655,0,.119,1.43,.093,white)
+      for(const y of [.969,2.345])box(cx,y,0,.87,.062,.111,metal)
+      box(side*.028,1.41,0,.04,2.74,.105,dark)
+      box(cx,1.274,0,.725,.023,.064,0xdbfafb)
+      glass(g,cx,1.654,0,.713,1.344,.039)
+      box(cx,.268,0,.828,.203,.106,metal)
+      flush()
+    }
+    leaves.push(pair)
+    const indicator=new T.Mesh(new T.BoxGeometry(1.86,.046,.18),new T.MeshBasicMaterial({color:0xffb039}))
+    indicator.position.set(x,2.748,z);suite.add(indicator);sensors.push(indicator)
+  })
   station(10)
   box(0,1.27,0,2.24,2.53,1.05,metal)
   box(0,1.36,.535,2.15,2.21,.08,dark)
   for(let j=0;j<3;j++){
-    const y=.73+j*.58
+    const y=.571+j*.566
     box(0,y,.71,2.11,.065,.57,pale)
     for(const x of [-.62,0,.62]){
-      cyl(x,y+.105,.739,.255,.148,blue)
-      panel(x,y+.189,.74,.478,.478,wafer,-Math.PI/2)
+      cyl(x,y+.091,.739,.244,.11,blue)
+      panel(x,y+.15,.74,.447,.447,wafer,-Math.PI/2)
+      cyl(x,y+.19,.739,.082,.035,metal)
     }
   }
-  label(0,2.33,.591,2.07,.28,'样品柜   /   外延片')
-  flush()
-  station(11)
-  label(0,2.6,.27,2.5,.36,'出口   /   返回更衣区','#00776c')
-  box(0,1.71,.321,.182,.46,.18,metal)
-  box(0,1.8,.418,.119,.13,.022,0x26fdd7)
+  label(0,2.33,.591,2.07,.28,'样品柜   /   外延片与硅片')
   flush()
   station(12)
-  box(0,.868,.55,3.46,.12,1.71,white)
-  for(let x of [-1.42,1.42])box(x,.43,.48,.38,.85,1.41,metal)
+  box(0,.868,.55,2.65,.12,1.71,white)
+  for(let x of [-1.11,1.11])box(x,.43,.48,.28,.85,1.41,metal)
   box(0,1.33,.37,.17,.85,.23,metal)
   box(0,1.77,.491,1.92,1.17,.147,dark)
   panel(0,1.788,.57,1.835,1.058,screen)
   box(0,.983,1.13,1.18,.089,.455,dark)
   for(let j=-6;j<=6;j++)for(let k=0;k<4;k++)box(j*.082,1.032,.994+k*.085,.074,.015,.071,pale)
-  box(1.34,1.391,.57,.49,.93,.79,dark)
+  box(1.12,1.391,.57,.316,.93,.79,dark)
   label(0,2.33,.589,1.57,.221,'器件分析工作站')
   flush();setParent(scene)
-  return function zone(id){
-    suite.visible=foyer(id);labGroup.visible=!suite.visible
+  return (values,mask,z)=>{
+    // Cull the far side only when the shared opaque wall and closed doors occlude it.
+    labGroup.visible=z<10.08||mask!==0
+    for(let i=0;i<4;i++){
+      leaves[i].forEach((g,j)=>g.position.x=doors[i].x+(j?1:-1)*.946*values[i])
+      sensors[i].material.color.setHex(values[i]>.95?0x30efc6:mask&(1<<i)?0x77d4ff:0xffb13e)
+    }
   }
 }

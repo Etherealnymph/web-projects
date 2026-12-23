@@ -1,239 +1,268 @@
-"""Run from the repository root. Browser traffic stays local."""
-import csv
-import platform
+"""Real-time offline observation and controls in Chromium. Run without arguments to cover every course."""
+import argparse
+import json
+import time
 from pathlib import Path
-from importlib.metadata import version
 from playwright.sync_api import sync_playwright
 
-ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "hemt/outputs/20261222-journey"
-HOME = (ROOT / "index.html").as_uri()
-LAB = (ROOT / "hemt/index.html").as_uri()
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / 'outputs' / '20261222-fab'
+OUT.mkdir(parents=True, exist_ok=True)
+URL = (ROOT / 'index.html').as_uri()
+AUTHOR = 'https://etherealnymph.github.io/web-projects/index.html'
 
 
-def capture(page, name):
-    page.wait_for_timeout(350)
-    page.screenshot(path=OUT / (name + ".jpg"), quality=90)
+def shot(page, name):
+    page.wait_for_timeout(330)
+    page.screenshot(path=OUT / (name+'.jpg'), quality=92)
 
 
-def run_machine(page, check_controls=False):
-    before=page.evaluate("[state.stage,state.scans]")
-    page.click("#confirm")
-    page.wait_for_selector("#run")
-    assert page.evaluate("activeRun && !modal.open")
-    if check_controls:
-        page.click("#pause")
-        elapsed=page.evaluate("activeRun.elapsed")
-        page.wait_for_timeout(230)
-        page.keyboard.press("e")
-        page.keyboard.press("m")
-        assert page.evaluate("activeRun.elapsed") == elapsed
-        assert not page.is_visible("#modal")
-        page.click("#abort")
-        assert page.is_visible("#section")
-        assert page.evaluate("[state.stage,state.scans]")==before
-        page.click("#confirm")
-        print("PASS pause, input lock, stop without committing, restart")
-    page.evaluate("document.querySelector('#speed').click();document.querySelector('#speed').click()")
-    assert page.evaluate("activeRun.speed") == 4
-    assert page.evaluate("[state.stage,state.scans]")==before
-    if before[0] in (1,4,6,12,19) and page.evaluate("!!lab"):
-        page.evaluate("""()=>{
-          activeRun.elapsed=activeRun.cycle.length*.42
-          document.querySelector('#pause').click()
-        }""")
-        capture(page, 'stage-'+str(before[0]+1)+'-'+str(before[1]))
-        page.click('#pause')
-    # Exercise both ends of each cycle without requiring real-time rendering on CI.
-    if before[0] not in (1,4) or not page.evaluate("!!lab"):
-        page.evaluate("activeRun.elapsed=activeRun.cycle.length-.15")
-    page.wait_for_selector("#run",state="hidden",timeout=40000)
-    assert page.evaluate("[state.stage,state.scans]")!=before
-    assert page.evaluate("activeRun===null")
+def set_up(b, errors, **kwargs):
+    p=b.new_page(**kwargs)
+    p.context.set_offline(True)
+    p.set_default_timeout(30000)
+    p.on('pageerror',lambda e:errors.append(e.stack or str(e)))
+    p.on('console',lambda m:errors.append(m.text) if m.type=='error' else None)
+    p.goto(URL)
+    p.wait_for_function("lab && near")
+    return p
 
 
-def run_process(page):
-    real=page.evaluate('!!lab')
-    for index in range(23):
-        if real:
-            page.wait_for_function("lab && near && !document.querySelector('#target').hidden")
-        key=page.evaluate('node().key')
-        print(index+1,page.text_content('#task'),page.text_content('#shift'))
-        assert page.evaluate("state.stage")==index
-        if index in (0,2,20,22) and real:
-            capture(page,'station-'+str(index+1))
-        page.keyboard.press('e')
-        page.wait_for_selector('dialog[open]')
-        if key=='pc':
-            break
-        if key in ['suit','change']:
-            for k in range(5):
-                assert page.evaluate("state.kit")==k
-                if k==3 and real:
-                    capture(page,key)
-                    page.reload()
-                    page.wait_for_function("near")
-                    page.click('#action')
-                    assert page.evaluate('state.kit')==3
-                page.click('#confirm')
-        elif key in ['stock','exit']:
-            page.click('#confirm')
-        elif key=='probe':
-            run_machine(page)
-            page.click("#confirm")
-            run_machine(page)
-            assert page.evaluate("state.scans")==3
-            page.click('#confirm')
-        else:
-            if index==9:page.locator('#offset').fill('0')
-            run_machine(page,index==3 and real)
-        if key!='exit':
-            page.wait_for_selector("#walk")
-            page.click("#confirm")
-        assert page.evaluate("state.stage")==index+1
-        if index==12:
-            page.reload()
-            page.click('#sample')
-            assert '0 µm' in page.text_content('#body')
-            page.keyboard.press('Escape')
-    assert page.evaluate('shift()').startswith('17:00')
-    page.click("#wrong")
-    assert "光刻" in page.text_content("#reason")
-    page.click("#right")
-    assert page.evaluate("state.step") == 8
-    if not real:return
-    page.click("[data-tab='1']")
-    capture(page, "report")
-    with page.expect_download() as downloaded:
-        page.click("#csv")
-    downloaded.value.save_as(OUT / "example.csv")
-    with (OUT / "example.csv").open(encoding="utf-8-sig") as f:
-        rows = list(csv.reader(f))
-    pos=next(j for j,row in enumerate(rows) if row and row[0]=='栅源电压(V)')
-    assert len(rows[pos+1:pos+102])==101 and len(rows[-1])==5
-    assert len(rows)==pos+205
-    assert 0<float(rows[pos+1][1])<float(rows[pos+101][1])
-    assert all(float(a)>=float(b) for a,b in zip(rows[-1][1:],rows[-1][2:]))
-    print("PASS 23 steps, two locker reloads, mid-fab reload, quiz, 101 points x 5, 5V on-current",rows[pos+101][1])
-    page.click("#again")
-    page.click("#confirm")
-    assert page.evaluate("state.step===0 && state.previous.offset===0 && state.scans===0")
-    page.click("#settings")
-    page.click("#reset")
-    page.click("#confirm")
-    assert page.evaluate("state.previous===null && state.p.offset===.5")
+def preferences(p):
+    p.click('#settings')
+    assert p.get_attribute('#body a','href') == AUTHOR
+    p.select_option('#theme','light')
+    p.emulate_media(color_scheme='dark')
+    assert p.get_attribute('html','data-theme') == 'light'
+    p.select_option('#theme','dark')
+    p.emulate_media(color_scheme='light')
+    assert p.get_attribute('html','data-theme') == 'dark'
+    p.select_option('#theme','auto')
+    p.wait_for_selector('html[data-theme=light]')
+    p.emulate_media(color_scheme='dark')
+    p.wait_for_selector('html[data-theme=dark]')
+    p.select_option('#font','18')
+    p.select_option('#size','compact')
+    p.select_option('#cameraMode','first')
+    p.select_option('#arrows','move')
+    p.reload()
+    assert p.evaluate("document.documentElement.style.fontSize==='18px' && room.offsetWidth===1120 && state.camera==='first'")
+    p.click('#settings')
+    p.select_option('#size','fit')
+    p.select_option('#font','16')
+    p.select_option('#arrows','look')
+    p.keyboard.press('Escape')
+    p.keyboard.press('v')
+    p.wait_for_function("state.camera==='third'")
+    p.click('#price')
+    assert p.locator('details').count()==23
+    p.keyboard.press('Escape')
+    print('PASS settings persistence, author link and live system theme')
 
 
-def settings(page):
-    page.click("#settings")
-    assert page.get_attribute("#body a", "href") == "https://etherealnymph.github.io/web-projects/index.html"
-    page.select_option("#theme", "light")
-    page.emulate_media(color_scheme="dark")
-    assert page.get_attribute('html','data-theme') == 'light'
-    page.select_option("#theme", "dark")
-    page.emulate_media(color_scheme="light")
-    assert page.get_attribute('html','data-theme') == 'dark'
-    page.select_option("#theme", "auto")
-    page.wait_for_selector('html[data-theme="light"]')
-    page.emulate_media(color_scheme="dark")
-    page.wait_for_selector('html[data-theme="dark"]')
-    page.select_option("#font","18")
-    page.select_option("#size","compact")
-    page.reload()
-    assert page.evaluate("getComputedStyle(document.documentElement).fontSize==='18px' && room.offsetWidth===1120")
-    page.click("#settings")
-    page.select_option("#font","16")
-    page.select_option("#size","fit")
-    page.keyboard.press("Escape")
-    print("PASS manual and system themes, font and viewport persistence, author URL")
-
-
-with sync_playwright() as pw:
-    browser = pw.chromium.launch(channel="chrome",args=["--use-angle=swiftshader","--enable-unsafe-swiftshader"])
-    print("Python",platform.python_version(),"Playwright",version("playwright"),"Chrome",browser.version)
-    errors = []
-    def open_page(**options):
-        page=browser.new_page(reduced_motion="reduce", **options)
-        page.context.set_offline(True)
-        page.set_default_timeout(12000)
-        page.on('pageerror',lambda err:errors.append(str(err)))
-        page.on('console',lambda msg:errors.append(msg.text) if msg.type=='error' else None)
-        return page
-
-    p=open_page(viewport={"width":1366,"height":768})
-    p.goto(HOME)
-    promo=p.locator(".promo-hemt")
-    promo.scroll_into_view_if_needed()
-    p.locator("section.latest").screenshot(path=OUT/"home.jpg",quality=90)
-    promo.locator(".pin-btn").click()
-    p.wait_for_selector('#favorite-shelf a[href="hemt/index.html"]')
-    promo.locator("a").click()
-    p.wait_for_url(LAB)
-    p.wait_for_selector("#target")
-    capture(p,"desktop")
-    old=p.text_content("#distance")
-    p.keyboard.down("w")
-    p.wait_for_function("old=>document.querySelector('#distance').textContent!==old",arg=old)
-    p.keyboard.up("w")
-    orig=p.locator("#target").bounding_box()
-    p.mouse.move(710,530)
+def interact(p):
+    p.evaluate('document.activeElement.blur()')
+    shot(p,'entry')
+    p.keyboard.press('v')
+    shot(p,'first-person')
+    p.keyboard.press('v')
+    p.keyboard.down('w')
+    p.wait_for_function('lab.walker.actor.z<11.45')
+    p.keyboard.up('w')
+    p.mouse.move(747,453)
     p.mouse.down()
-    p.mouse.move(750,530)
+    p.mouse.move(789,446)
     p.mouse.up()
-    p.wait_for_function("x=>Math.abs(document.querySelector('#target').getBoundingClientRect().x-x)>10",arg=orig['x'])
-    p.keyboard.press("m")
-    assert p.locator("[data-step='7']").is_disabled()
-    p.click("[data-step='22']")
-    p.wait_for_function("!near")
-    p.click("#action")
-    p.wait_for_function("near")
-    print("PASS offline homepage, bookmark, first-person walk, look, route, return")
-    settings(p)
-    run_process(p)
+    p.wait_for_function('lab.walker.actor.yaw < .1')
+    p.keyboard.press('m')
+    assert p.locator('[data-step="2"]').is_disabled()
+    p.click('[data-step="22"]')
+    p.wait_for_function('lab.walker.moving')
+    p.keyboard.down('s')
+    p.wait_for_function('!lab.walker.moving')
+    p.keyboard.up('s')
+    p.keyboard.press('m')
+    p.click('#return')
+    p.wait_for_function('!lab.walker.moving && near')
+    p.keyboard.press('e')
+    for j in range(5):
+        if j==4:shot(p,'dress')
+        p.click('#confirm')
+    p.click('#walk')
+    p.click('#director')
+    p.wait_for_function('!lab.walker.moving && near')
+    assert p.evaluate('lab.walker.actor.z>7.34 && lab.walker.actor.z<8.9 && lab.walker.openness[0]>.96')
+    shot(p,'airlock')
+    p.keyboard.press('e')
+    p.click('#confirm')
+    p.wait_for_function('activeRun && activeRun.elapsed>.3')
+    p.click('#runSettings')
+    frozen=p.evaluate('activeRun.elapsed')
+    p.wait_for_timeout(500)
+    assert p.evaluate('modal.open && !activeRun.paused && activeRun.elapsed')==frozen
+    p.select_option('#theme','light')
+    p.keyboard.press('Escape')
+    p.wait_for_function('v=>activeRun.elapsed>v',arg=frozen)
+    p.click('#pause')
+    p.click('#runSettings')
+    p.select_option('#theme','dark')
+    p.click('#close')
+    assert p.evaluate('activeRun.paused')
+    p.locator('#progress').fill('0.5')
+    shot(p,'shower')
+    third=p.evaluate('lab.stats().triangles')
+    pose=p.evaluate('[lab.walker.actor.x, lab.walker.actor.z]')
+    p.click('#runSettings')
+    p.select_option('#cameraMode','first')
+    p.click('#close')
+    assert p.evaluate("activeRun.paused && state.camera==='first'")
+    shot(p,'shower-first')
+    assert p.evaluate('lab.stats().triangles')<third
+    assert (OUT/'shower-first.jpg').read_bytes()!=(OUT/'shower.jpg').read_bytes()
+    p.click('#runSettings')
+    p.select_option('#cameraMode','third')
+    p.click('#close')
+    p.set_viewport_size({'width':390,'height':844})
+    shot(p,'shower-phone')
+    p.set_viewport_size({'width':1366,'height':768})
+    p.locator('#progress').fill('0.9')
+    assert p.evaluate('[lab.walker.actor.x, lab.walker.actor.z]')==pose
+    assert p.evaluate('activeRun.cycle.frame(activeRun.elapsed).inner>0')
+    shot(p,'shower-exit')
+    p.click('#replay')
+    assert p.evaluate('activeRun.elapsed===0')
+    p.click('#speed')
+    p.click('#speed')
+    p.click('#pause')
+    p.wait_for_selector('#walk')
+    p.click('#walk')
+    p.keyboard.down('w')
+    p.wait_for_function('lab.walker.actor.z<6.4')
+    p.keyboard.up('w')
+    p.wait_for_function('lab.walker.openness[1]===0')
+    assert p.evaluate('lab.walker.mask===0')
+    p.click('#director')
+    p.wait_for_function('!lab.walker.moving && near')
+    p.click('#action')
+    p.locator('#al').fill('26')
+    shot(p,'sample')
+    p.click('#confirm')
+    p.click('#walk')
+    pose=p.evaluate('[lab.walker.actor.x,lab.walker.actor.z]')
+    p.reload()
+    p.wait_for_function('!!lab')
+    assert p.evaluate('[lab.walker.actor.x,lab.walker.actor.z]')==pose
+    assert p.evaluate("state.stage===3 && state.p.al===26")
+    p.click('#observe')
+    p.click('#watchPause')
+    p.wait_for_timeout(300)
+    assert p.evaluate('watch.paused')
+    p.click('#takeover')
+    assert p.evaluate('!watch.on && !lab.walker.moving')
+    p.click('#family')
+    p.click('[data-family=mos]')
+    p.wait_for_function("state.family==='mos' && typeof RF018!=='undefined'")
+    p.click('#family')
+    p.click('[data-family=hemt]')
+    assert p.evaluate("state.stage===3 && state.p.al===26")
+    print('PASS movement, cancellation, locker, both door sensors, settings during run, scrub and reload, route switching')
+
+
+def mobile(p):
+    p.tap('#target')
+    assert p.is_visible('#fitting canvas')
+    p.tap('#close')
+    r=p.locator('#stick').bounding_box()
+    cdp=p.context.new_cdp_session(p)
+    for event,dy in [('touchStart',0),('touchMove',-33)]:
+        cdp.send('Input.dispatchTouchEvent',{'type':event,'touchPoints':[{'x':r['x']+r['width']/2,'y':r['y']+r['height']/2+dy}]})
+    p.wait_for_function('lab.walker.actor.z<11.6')
+    cdp.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]})
+    p.tap('#settings')
+    p.wait_for_timeout(500)
+    assert p.evaluate('modal.open')
+    p.select_option('#font','18')
+    p.tap('#close')
+    for w,h in [(320,568),(360,740),(390,844),(844,390),(768,1024),(1024,768)]:
+        p.set_viewport_size({'width':w,'height':h})
+        p.wait_for_timeout(240)
+        assert p.evaluate("""()=>{
+          const a=document.querySelector('.brand').getBoundingClientRect()
+          const b=document.querySelector('nav').getBoundingClientRect()
+          const s=document.querySelector('.mission')
+          return a.right<=b.left && s.scrollWidth<=s.clientWidth+1 && s.getBoundingClientRect().right<=innerWidth
+        }"""), (w,h)
+        if w==390:shot(p,'mobile')
+    print('PASS mobile tap, joystick -> settings, 6 viewport sizes and reduced motion')
+
+
+def observer(b, family, errors):
+    p=set_up(b,errors,viewport={'width':1000,'height':665},reduced_motion='reduce')
+    p.click('#settings')
+    p.select_option('#quality','low')
+    p.click('#close')
+    if family!='hemt':
+        p.click('#family')
+        p.click('[data-family="'+family+'"]')
+        p.wait_for_function('id=>state.family===id',arg=family)
+    start=time.monotonic()
+    total=p.evaluate('journey.length-1')
+    p.click('#observe')
+    p.click('#watchSpeed')
+    p.evaluate("""()=>{
+      window.events=[]
+      let lastStage=-1,lastRun=null,previous=null
+      const monitor=()=>{
+        const a=lab.walker.actor
+        if(previous && Math.hypot(previous.x-a.x,previous.z-a.z)>1.85)throw Error('Position jumped')
+        previous={x:a.x,z:a.z}
+        if(state.stage!==lastStage||activeRun!==lastRun){
+          lastStage=state.stage;lastRun=activeRun
+          events.push([lastStage,node().title,Number(a.x.toFixed(2)),Number(a.z.toFixed(2)),!!lastRun])
+        }
+        if(!document.querySelector('#csv'))requestAnimationFrame(monitor)
+      }
+      monitor()
+    }""")
+    for j in range(total):
+        try:
+            p.wait_for_function('index=>state.stage>index',arg=j,timeout=100000)
+        except Exception:
+            print(family,p.evaluate('({events,pose:lab.walker.actor,path:lab.walker.path,watch,stage:state.stage})'))
+            shot(p,'interrupted-'+family)
+            raise
+        if j%5==4:print(family,j+1,'/',total)
+    p.wait_for_selector('#csv')
+    shot(p,'report-'+family)
+    info=p.evaluate('({events,scans:state.scans,observed:state.history[0].observed,stage:state.stage,paid:paid(),on:state.history[0].on,score:state.history[0].score,watch:watch.on})')
+    assert info['stage']==total and info['scans']==3 and info['observed'] and not info['watch']
+    assert len(set(e[0] for e in info['events']))==total+1
+    assert info['events'][-1][2:4]==[-3.36,10.94]
+    (OUT/(family+'-walk.json')).write_text(json.dumps(info,ensure_ascii=False,indent=1),encoding='utf-8')
+    print('PASS',family,total,'steps at 4x, no time jumps',round(time.monotonic()-start,1),'seconds')
     p.close()
 
-    p=open_page(viewport={"width":390,"height":844},is_mobile=True,has_touch=True)
-    p.goto(LAB)
-    p.wait_for_selector('#target')
-    capture(p,'phone')
-    p.tap("#target")
-    assert p.is_visible('.kit')
-    p.tap("#confirm")
-    assert p.evaluate('state.kit')==1
-    p.tap("#close")
-    old=p.text_content("#distance")
-    session=p.context.new_cdp_session(p)
-    pad=p.locator("#stick").bounding_box()
-    for event,dy in [("touchStart",0),("touchMove",-30)]:
-        session.send("Input.dispatchTouchEvent",{"type":event,"touchPoints":[{"x":pad["x"]+53,"y":pad["y"]+53+dy}]})
-    p.wait_for_function("old=>document.querySelector('#distance').textContent!==old",arg=old)
-    session.send("Input.dispatchTouchEvent",{"type":"touchEnd","touchPoints":[]})
-    p.tap("#settings")
-    p.select_option("#theme","light")
-    p.select_option("#font","18")
-    p.tap("#close")
-    for width,height in [(320,568),(390,844),(844,390),(768,1024)]:
-        p.set_viewport_size({"width":width,"height":height})
-        assert p.evaluate("""() => {
-            const a=document.querySelector('.brand').getBoundingClientRect()
-            const b=document.querySelector('nav').getBoundingClientRect()
-            return a.right<=b.left && document.querySelector('#action').getBoundingClientRect().right<=innerWidth
-        }"""),width
-    p.close()
-    print("PASS touch entry, 4 viewport layouts, large text")
-    p=open_page()
-    p.add_init_script("""const original=HTMLCanvasElement.prototype.getContext;
-      HTMLCanvasElement.prototype.getContext=function(type,...args){
-        if(type.includes('webgl'))return null;
-        return original.call(this,type,...args)
-      }""")
-    p.goto(LAB)
-    assert p.is_visible('#fallback')
-    run_process(p)
-    print('PASS complete journey without WebGL')
-    p.close()
-    browser.close()
-    errors=[e for e in errors if 'Error creating WebGL context' not in e]
-    assert not errors,errors
-    print("PASS WebGL fallback, 0 unexpected errors")
 
+if __name__=='__main__':
+    parser=argparse.ArgumentParser()
+    parser.add_argument('tasks',nargs='*',default=['controls','mobile','hemt','mos','fin','gaa'])
+    args=parser.parse_args()
+    with sync_playwright() as pw:
+        b=pw.chromium.launch(channel='chrome',args=['--use-angle=swiftshader','--enable-unsafe-swiftshader'])
+        errors=[]
+        print('Chrome',b.version)
+        if 'controls' in args.tasks:
+            p=set_up(b,errors,viewport={'width':1366,'height':768})
+            preferences(p)
+            interact(p)
+            p.close()
+        if 'mobile' in args.tasks:
+            p=set_up(b,errors,viewport={'width':390,'height':844},has_touch=True,is_mobile=True,reduced_motion='reduce')
+            mobile(p)
+            p.close()
+        for fam in args.tasks:
+            if fam not in ('mobile','controls'):
+                observer(b,fam,errors)
+        b.close()
+        assert not errors,errors
+        print('PASS no browser errors')

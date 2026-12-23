@@ -1,0 +1,4 @@
+Inspected 9 process viewports × 2 font sizes
+PASS local video export, cancellation, restore, decode and seek [960, 640, 12.916666, 5]
+PASS reviewing a previous process from the analysis desk preserves location, bill, history and scans
+PASS all selected inspection tests with no browser errors

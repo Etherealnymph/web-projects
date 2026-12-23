@@ -1,223 +1,361 @@
-// Equipment locations and ordered tasks share IDs. Several processes revisit the same tool.
-const toolNames=['外延生长炉','隔离刻蚀机','掩模对准曝光机','电子束蒸镀台','快速退火炉','清洗涂胶台','显影与剥离台','探针测试台','更衣柜','风淋室','样品柜','洁净室出口','分析电脑']
-const stations=[[0,0,0],[1.14,-4.1,1],[1.14,-8.2,1],[1.14,-12.3,1],
-  [10.67,-11.4,-1],[10.67,-7.3,-1],[10.67,-3.2,-1],[10.67,1,-1],
-  [-1,-3,0],[2.55,-3,0],[-3.37,-.94,0],[6,6.85,2],[-5.5,-3,0]]
-const routines={
-  wash:['丙酮清洗','异丙醇清洗','去离子水漂洗','氮气吹干','热板脱水','旋涂光刻胶','软烘定膜'],
-  develop:['显影形成窗口','去离子水冲洗','氮气吹干'],
-  strip:['浸润胶层','剥离光刻胶与多余金属','冲洗残留物','吹干检查'],
-  air:['关闭外侧门','侧向喷流除尘','循环过滤','打开内侧门']
-}
-const journey=[]
-function task(key,step,station,title,hint,options={}){
-  journey.push({key,step,station,tool:toolNames[station],title,hint,...options})
-}
-function lithography(part,step,machine){
-  task('wash',step,5,part+' · 清洗涂胶','依次清洗、漂洗、吹干、脱水、旋涂和软烘。',{part})
-  task('expose',step,2,part+' · 对准曝光','将掩模对准样片，曝光转移'+part+'图形。',{part,machine})
-  task('develop',step,6,part+' · 显影冲洗','显影后用去离子水冲洗并吹干，检查开口。',{part,hour:true})
-}
-task('suit',0,8,'换上洁净服','在更衣柜完成清洁和穿戴，再去右侧的风淋室。')
-task('air',0,9,'风淋除尘','进入风淋室，等喷流除尘结束、内侧门开启。')
-task('stock',0,10,'领取外延样片','在样品柜选取一片氮化镓样片，核对材料层。',{hour:true})
-task('growth',0,0,'回看外延生长','观察所选样片的生长过程，确认异质结结构。',{machine:0})
-lithography('台面',1,2)
-task('etch',1,1,'刻蚀隔离台面','沿光刻开口刻蚀，隔离相邻器件。',{machine:1,hour:true})
-lithography('源漏',2,2)
-task('deposit',3,3,'蒸镀源漏金属','金属落在开口和胶层表面，随后需返回湿台剥离。',{machine:3})
-task('strip',3,6,'源漏金属剥离','去除胶层和上方金属，只留下源极与漏极。',{hour:true})
-task('anneal',4,4,'快速热退火','观察升温、保温和冷却，让源漏形成欧姆接触。',{machine:4,hour:true})
-lithography('栅极',5,5)
-task('deposit',6,3,'蒸镀栅极金属','返回蒸镀台，在源漏之间形成栅金属层。',{machine:6})
-task('strip',6,6,'栅极金属剥离','去除栅极周围的多余金属，检查双指栅图形。',{hour:true})
-task('probe',7,7,'测量器件特性','分别扫描栅压和漏压。完成两组扫描后收片离场。',{hour:true})
-task('exit',7,11,'退出洁净室','收好样片和测试数据，通过出口回到更衣区。')
-task('change',7,8,'换回日常服装','依次归还洁净装备，再到左侧的分析区。')
-task('pc',7,12,'在电脑上分析数据','调出两组曲线，检查电流、开关比并完成判读。')
-task('done',8,12,'实验已完成','查看分析报告、导出数据，或沿用参数开始下一次实验。')
-const node=()=>journey[state.stage]
-const foyer=id=>[8,9,12].includes(id)
-const locationId=()=>node().station
-function shift(){
-  const hours=journey.slice(0,state.stage).filter(n=>n.hour).length
-  return two(8+hours)+':00　·　模拟余额 '+(hours?9-hours:50)+' 万日元'
+const clockLabel=minutes=>two(8+Math.floor(minutes/60))+':'+two(minutes%60)
+const shift=()=>clockLabel(node().start)+' · '+dollars(paid())
+const area=n=>n.key==='pc'||n.key==='done'?'分析区':n.station===8?'更衣区':n.station===9?'风淋室':'洁净室'
+const canVisit=i=>{
+  if(i===locationId())return true
+  const k=node().key
+  if(['suit','air','change','pc','done'].includes(k))return [8,12].includes(i)&&k!=='change'
+  return ![8,9,12].includes(i)
 }
 function actionLabel(){
-  const names={suit:'打开更衣柜',air:'进入风淋室',stock:'选择样片',probe:'打开探针台',exit:'收片并离场',change:'归还洁净服',pc:'打开分析电脑',done:'查看实验报告'}
   const n=node()
-  const text=lab&&!near?'前往'+n.tool:names[n.key]||'操作'+n.tool
+  const names={suit:'打开更衣柜',air:'启动风淋',stock:'选择样片',probe:'打开探针台',exit:'刷卡开门',change:'归还洁净服',pc:'打开分析电脑',done:'查看实验报告'}
+  const walking=lab?.walker.moving
+  const text=watch.on?'正在旁观':walking?'停止行走':lab&&!near?'前往'+n.tool:names[n.key]||'操作'+n.tool
   $('#action').innerHTML=text+' <kbd>E</kbd>'
   $('#target').setAttribute('aria-label',text)
 }
 function hud(){
   const n=node(),end=journey.length-1
-  $('#phase').textContent=(state.stage===end?'已完成':foyer(n.station)?n.station===12?'分析区':'更衣区':'洁净室')+'  '+two(Math.min(end,state.stage+1))+' / '+end
-  $('#track').innerHTML=journey.slice(0,end).map((_,i)=>`<i class="${i<state.stage?'done':i===state.stage?'active':''}"></i>`).join('')
-  $('#shift').textContent=shift()
+  $('#family b').textContent=families[state.family].name
+  $('#phase').textContent=(n.key==='done'?'已完成':area(n))+'  '+two(Math.min(end,state.stage+1))+' / '+end
+  $('#track').innerHTML=journey.slice(0,end).map((s,i)=>`<i title="${two(i+1)} ${s.title}" class="${i<state.stage?'done':i===state.stage?'active':''}"></i>`).join('')
+  $('#shift').textContent=clockLabel(n.start)
   $('#task').textContent=n.title
   $('#objective').textContent=n.hint
-  $('#status').textContent=state.stage<3?'尚未取样':state.scans===3?'已测器件':state.step===0?'外延样片':current().sample
-  actionLabel();lab?.refresh()
+  $('#price').innerHTML=`<span>本步约 <b>${dollars(quote(n))}</b></span><span>累计 ${dollars(paid())}</span>`
+  $('#status').textContent=state.stage<3?'尚未取样':state.scans===3?'已测器件':state.stage===3?'已取样':two(state.stage)+' 步已完成'
+  $('#watchOptions').hidden=watch.on||n.key==='done'
+  $('#preset').hidden=!journey.slice(state.stage).some(step=>step.fields.length)
+  $('#action').hidden=watch.on
+  $('#room').classList.toggle('watching',watch.on)
+  $('#watchBar').hidden=!watch.on
+  $('#watchSpeed').textContent=watch.speed+'×'
+  $('#watchPause').textContent=watch.paused?'继续':'暂停'
+  $('#family').disabled=watch.on
+  actionLabel()
+  lab?.refresh()
+}
+let lastMove=false,lastPlan=0
+function position({x,z,yaw,nearby,dx,dy,visible,guide,moving,mask}){
+  const marker=$('#target'),pointer=$('#director'),n=node()
+  if(near!==nearby||lastMove!==moving){near=nearby;lastMove=moving;actionLabel()}
+  const mobile=$('#room').clientWidth<690
+  marker.hidden=watch.on||!visible||dx<.09||dx>.91||dy<-.07||dy>.79||guide.distance>6||moving
+  if(!marker.hidden){
+    marker.style.left=Math.max(.18,Math.min(.82,dx+(mobile?.21:.066)))*100+'%'
+    marker.style.top=Math.max(mobile?.264:.13,dy-.04)*100+'%'
+    $('#distance').textContent=two(Math.min(journey.length-1,state.stage+1))+' · '+n.tool
+  }
+  pointer.hidden=nearby&&!moving
+  pointer.querySelector('i').style.transform=`rotate(${guide.angle}rad)`
+  pointer.querySelector('span').textContent=(guide.distance<.4?'定位中':n.tool+' · '+guide.distance.toFixed(1)+' m')
+  if(performance.now()-lastPlan>60||!moving){
+    drawPlan(x,z,yaw,mask,guide.path)
+    lastPlan=performance.now()
+  }
+}
+function drawPlan(x,z,yaw,mask,path){
+  const g=$('#map canvas').getContext('2d'),outside=z>=7
+  const point=outside?(x,z)=>[17+(x+5)*18.5,40+(z-7)*24.6]:(x,z)=>[19+(x+5)*18,17+(z+15)*11.45]
+  g.clearRect(0,0,330,292);g.fillStyle='#16334b';g.fillRect(6,8,318,276)
+  g.fillStyle='#223f53'
+  for(const box of obstacles){
+    const [a,b]=point(box[0],box[2]),[r,t]=point(box[1],box[3])
+    g.fillRect(a,b,r-a,t-b)
+  }
+  doors.forEach((d,i)=>{
+    const [a,b]=point(d.x,d.z)
+    g.fillStyle=(mask&(1<<i))?'#57f9dc':'#cf9c67'
+    g.fillRect(a-17,b-2,34,4)
+  })
+  g.lineWidth=3;g.strokeStyle='#63efcb';g.beginPath();g.moveTo(...point(x,z))
+  for(const p of path)g.lineTo(...point(p.x,p.z))
+  g.stroke()
+  stations.forEach(([sx,sz],id)=>{
+    if(([8,9,12].includes(id))!==outside)return
+    const n=journey.find(n=>n.station===id&&n.index>=state.stage)||journey.find(n=>n.station===id)
+    if(!n)return
+    let [a,b]=point(sx,sz)
+    a=Math.max(33,Math.min(298,a));b=Math.max(25,Math.min(260,b))
+    g.fillStyle=id===locationId()?'#65f3d4':'#45647e'
+    g.fillRect(a-(outside?25:18),b-14,outside?50:36,28)
+    g.fillStyle=id===locationId()?'#05243b':'#eff7ff';g.font='bold 18px sans-serif';g.textAlign='center'
+    g.fillText(outside?toolNames[id].slice(0,2):two(Math.min(journey.length-1,n.index+1)),a,b+6)
+  })
+  g.save();g.translate(...point(x,z));g.rotate(-yaw)
+  g.beginPath();g.moveTo(0,-17);g.lineTo(-11,11);g.lineTo(0,6);g.lineTo(11,11);g.closePath()
+  g.fillStyle='#fcd065';g.fill();g.strokeStyle='#062437';g.lineWidth=2;g.stroke();g.restore()
 }
 function advance(){
-  const old=locationId()
-  state.stage++
-  state.step=node().step
-  state.kit=0
+  if(node().key==='done')return
+  state.stage++;state.step=node().step;state.kit=0
   near=false;$('#target').hidden=true
-  if(node().key==='done')state.history=[{p:{...state.p},on:model(state.p).on},...state.history].slice(0,20)
-  if(foyer(old)!==foyer(locationId()))lab?.go(locationId())
+  if(node().key==='done'){
+    const m=model(state.p)
+    state.sampleId=state.serial
+    state.history.unshift({serial:state.sampleId,family:state.family,p:{...state.p},on:m.on,score:score(m),
+      observed:state.observed,answer:state.answer,paid:paid()})
+    state.serial++
+  }
+  lab?.walker.setStage(node())
   save();hud();tone()
 }
-function jump(id=locationId()){
-  if(foyer(id)!==foyer(locationId()))return
-  near=false;$('#target').hidden=true
-  modal.close();lab?.go(id);actionLabel()
-  if(id!==locationId())toast(toolNames[id]+' · 当前任务为'+node().title)
+function navigate(i=locationId()){
+  if(activeRun)return
+  if(watch.on)takeControl()
+  dismiss()
+  lab?.go(i)
 }
-function complete(title,diagramVisible=false){
+function complete(title){
+  if(watch.on){watch.delay=.95;return}
   const n=node()
-  show(title+'完成',`${diagramVisible?diagram:''}<div class="kicker">下一步 · ${n.title}</div><p>${n.hint}</p>${mainButton('前往'+n.tool)}<button id="walk" class="secondary">自己走过去</button>`)
-  if(diagramVisible)crossSection(state.step,state.p)
-  $('#confirm').onclick=()=>jump()
-  $('#walk').onclick=()=>modal.close()
+  show('已完成 · '+title,`<div class="kicker">下一步 ${two(state.stage+1)} / ${journey.length-1}</div><h3>${n.title}</h3>
+    <p>${n.hint}</p>${billLine(n)}${mainButton('前往'+n.tool)}<button id="walk" class="secondary">自己走过去</button>`)
+  $('#confirm').onclick=()=>navigate()
+  $('#walk').onclick=dismiss
 }
 function use(id=locationId()){
-  if(activeRun||modal.open)return
+  if(!lab||activeRun||modal.open||watch.on)return
   const n=node()
+  if(lab.walker.moving){lab.cancel();return}
   if(id!==locationId()){toast('请先完成「'+n.title+'」');return}
-  if(lab&&!near){jump();return}
+  if(!near)return navigate()
   if(n.key==='suit'||n.key==='change')return locker()
   if(n.key==='done')return report()
   if(n.key==='pc')return quiz()
   if(n.key==='probe')return testing()
-  if(n.key==='stock')return stock()
   if(n.key==='exit'){
-    if(state.scans!==3)return
-    show(n.title,`<h3>探针已抬起，样片已装盒</h3><p>转移和输出特性已保存。请带上测量记录，经出口回到更衣柜。</p>${mainButton('离开洁净室')}`)
-    $('#confirm').onclick=()=>{advance();jump()}
+    if(state.scans!==3){toast('请先完成两项扫描');return}
+    show('收片并离场',`<p>探针已抬起，晶圆已装盒。刷卡后穿过出口的两道门，再去更衣柜换装。</p>${billLine(n)}${mainButton('刷卡解锁出口')}`)
+    $('#confirm').onclick=()=>{advance();complete('出口授权')}
     return
   }
-  if(routines[n.key])return routineDialog(n)
-  processStep(n.machine)
+  return processStep(n)
+}
+function selectFamily(id){
+  if(!validFamily(id))return
+  if(id!==state.family){
+    save()
+    state.runs[state.family]=restoreRun(state,state.family)
+    journey=routes[id]
+    Object.assign(state,restoreRun(state.runs[id],id),{family:id})
+    delete state.runs[id]
+    near=false;lab?.reset();save();hud()
+  }
+  dismiss()
+}
+function chooseFamily(){
+  if(watch.on||activeRun)return
+  show('选择器件与模型',`<p>四条路线分别保存进度，可随时切回。下方为单片实验费用估算。</p>
+    <div class="families">${Object.entries(families).map(([id,f])=>{
+      const current=id===state.family,s=current?state:state.runs[id],list=routes[id]
+      return `<button data-family="${id}" aria-pressed="${current}"><span class="row"><b>${f.name}</b><small>${s?.stage?'继续 '+two(Math.min(list.length-1,s.stage+1))+' / ':''}${list.length-1} 步 · ${dollars(paid(list.length,list))}</small></span><strong>${f.title}</strong><small>${f.note}</small></button>`
+    }).join('')}</div><p id="loadNote" role="status">点击「全程旁观」从已保存的步骤开始，旁边的调节按钮可预设参数。</p>
+    <a class="link" href="https://okumura-lab.github.io/hemt/" target="_blank" rel="noopener noreferrer">奥村研究室原站 · 日本語 / English ${icon('arrow')}</a>`)
+  document.querySelectorAll('[data-family]').forEach(el=>el.onclick=async()=>{
+    const id=el.dataset.family
+    if(id==='mos'){
+      $('#loadNote').textContent='读取本地 RF018 仿真曲线…'
+      try{await ensureRF()}catch(e){if($('#loadNote'))$('#loadNote').textContent=e.message;return}
+    }
+    if(modal.open&&el.isConnected)selectFamily(id)
+  })
 }
 function route(){
   const list=journey.slice(0,-1).map((n,i)=>{
     const active=i===state.stage
-    const locked=foyer(n.station)!==foyer(locationId())
-    return `<button data-step="${i}" class="${active?'now':''}" ${locked?'disabled':''}><b>${two(i+1)}</b><span>${n.title}</span><small>${i<state.stage?'已完成':active?'前往 →':n.tool}</small></button>`
+    return `<button data-step="${i}" class="${active?'now':''}" ${canVisit(n.station)?'':'disabled'}><b>${two(i+1)}</b>
+      <span>${n.title}<small>${clockLabel(n.start)} · ${n.tool}</small></span><small>${dollars(quote(n))}<br>${i<state.stage?'已完成':active?'前往 →':canVisit(n.station)?'参观':'待解锁'}</small></button>`
   }).join('')
-  show('实验路线',`<p>当前区域可自由参观。完成风淋才能入场，测量后由出口返回更衣区。</p><button class="primary" id="return">前往${node().tool}</button><div id="path">${list}</div>`)
-  document.querySelectorAll('[data-step]').forEach(el=>el.onclick=()=>jump(journey[+el.dataset.step].station))
-  $('#return').onclick=()=>jump()
+  show('实验路线 · '+families[state.family].name,`<p>点击已开放的工位可步行参观。门禁按穿戴、风淋和测量进度解锁。</p>
+    ${courseClock()}<button class="primary" id="return">前往${node().tool}</button><div id="path">${list}</div>`)
+  document.querySelectorAll('[data-step]').forEach(el=>el.onclick=()=>navigate(journey[+el.dataset.step].station))
+  $('#return').onclick=()=>navigate()
+  const now=$('#path .now')
+  if(now&&now.offsetTop>modal.clientHeight*.72)modal.scrollTop=now.offsetTop-modal.clientHeight*.39
 }
-function drawPlan(x,z,yaw){
-  const g=$('#map canvas').getContext('2d'),outside=foyer(locationId())
-  const point=outside?(x,z)=>[32+(x+7)*19,40+(z+3)*21]:(x,z)=>[18+(7-z)*11,23+(x+5)*11]
-  g.clearRect(0,0,284,228);g.fillStyle='#16334b';g.fillRect(8,12,268,204)
-  stations.forEach(([sx,sz],id)=>{
-    if(foyer(id)!==outside)return
-    let [a,b]=point(sx,sz)
-    a=Math.max(30,Math.min(250,a));b=Math.max(32,Math.min(186,b))
-    g.fillStyle=id===locationId()?'#65f3d4':'#49657d'
-    g.fillRect(a-(outside?28:19),b-15,outside?56:38,30)
-    g.fillStyle=id===locationId()?'#05243b':'#e5f2ff';g.font='bold 18px sans-serif';g.textAlign='center'
-    g.fillText(outside?toolNames[id].slice(0,2):id===10?'样':id===11?'出':two(id+1),a,b+6)
-  })
-  g.save();g.translate(...point(x,z));g.rotate(-yaw-(outside?Math.PI/2:0))
-  g.beginPath();g.moveTo(17,0);g.lineTo(-11,-11);g.lineTo(-6,0);g.lineTo(-11,11);g.closePath()
-  g.fillStyle='#fcd065';g.fill();g.strokeStyle='#062437';g.lineWidth=2;g.stroke();g.restore()
+function courseClock(){
+  if(state.family!=='hemt')return ''
+  const milestones=journey.filter(s=>s.hour)
+  const index=milestones.filter(s=>s.index<state.stage).length
+  const remaining=index?9-index:50
+  const schedule=milestones.map((s,i)=>{
+    const name=['挑选样片','台面光刻','隔离刻蚀','源漏光刻','源漏金属与剥离','欧姆接触退火','栅极光刻','栅极金属与剥离','探针测量'][i]
+    return `<li class="row ${i===index?'good':''}"><span>${clockLabel(s.start)}　${name}</span><b>${i<index?'✓ ':''}−${i?1:42}</b></li>`
+  }).join('')
+  return `<details id="course"><summary>原版课程日程 · 余额 ${remaining} / 50</summary>
+    <p>课程从 08:00 开始。按原站规则，每份额度代表 1 万日元。领取外延片使用 42 份，其余八项各使用 1 份。各步美元参考价独立核算。</p>
+    <ol>${schedule}<li class="row ${index===9?'good':''}"><span>17:00　分析电脑判读</span><b>0</b></li></ol></details>`
+}
+const billLine=n=>`<div class="bill"><b>${two(n.index+1)} / ${journey.length-1}　${clockLabel(n.start)}</b><span>本步约 ${dollars(quote(n))}</span></div>`
+function costRows(n){
+  return n.charge.map(([label,price,min,source])=>{
+    const desc=min?`${dollars(price)}/h × ${min} 分钟`:`${dollars(price)}/片`
+    const s=source?`<a class="source" href="${rates[source][1]}" target="_blank" rel="noopener noreferrer">${rates[source][0]} ↗</a>`:'教学估算，无同型机台公开价'
+    return `<p>${label} · ${desc}<small>${s}</small></p>`
+  }).join('')||'<small>入场、离场、回放或判读无额外机时费。</small>'
+}
+function priceInfo(){
+  const n=node(),f=families[state.family]
+  show('单片实验估价 · USD',`<div class="metrics"><div class="metric">已计入<b>${dollars(paid())}</b></div><div class="metric">预算剩余<b>${dollars(f.budget-paid())}</b></div></div>
+  <div class="note">课程预算 ${dollars(f.budget)}，全程参考 ${dollars(paid(journey.length))}。按公开企业机时和样片目录价折算，时长为教学假设。未计人工、金属耗材、掩模、最低起租时长和税费。与代工厂量产报价有差异。</div>
+  ${n.key!=='done'?`<h3>当前 · ${n.title}　${dollars(quote(n))}</h3>${costRows(n)}`:''}
+  <p>${state.family==='hemt'?'取样按 GaN 模板加一小时外延机时估算，回放已生长的结构不再计费。':
+    state.family==='mos'?'注入机按批次分摊，每片按 30 分钟估算。单独预约 Extrion 最低 $200。':
+    '硅与 SiGe 外延按 MOCVD 机时类比，选择性移除按 ICP 类比，实际工艺与机型不同。'}</p>
+  <h3>按步骤查看计价依据</h3>${journey.slice(0,-1).map(s=>`<details><summary>${two(s.index+1)}　${s.title} · ${dollars(quote(s))}</summary>${costRows(s)}</details>`).join('')}`)
 }
 function locker(){
-  const back=node().key==='change'
-  const items=back?['收好手套','归还洁净靴','归还连体洁净服','收好头罩与口罩','换回常服，清洁双手']:['清洁双手','戴好口罩和头罩','穿上连体洁净服','穿好洁净靴','戴好无尘手套']
-  const k=state.kit,suit=back?4-k:k-1
-  show(node().title,`<div class="kit">
-    <svg viewBox="0 0 120 190" aria-label="洁净装备示意" fill="#92daec" stroke="#c6f9ff" stroke-width="2" stroke-linejoin="round">
-    <g opacity="${suit>=1?1:.14}"><path d="M40 47V26Q40 4 60 4T80 26V47Z"/><rect x="45" y="18" width="30" height="15" rx="6" fill="#244966"/><path d="M46 35H74L66 43H54Z" fill="white"/></g>
-    <g opacity="${suit>=2?1:.14}"><path d="M39 50H81L96 59 112 97 96 104 83 78 86 153 65 154 60 104 55 154 34 153 37 78 24 104 8 97 24 59Z"/><path d="M60 52V100M39 91H81M68 65H78V75H68Z" fill="none" stroke="#4986a6"/></g>
-    <path opacity="${suit>=3?1:.14}" d="M33 159H55V182H22V173L33 168ZM65 159H87V168L98 173V182H65Z"/>
-    <path opacity="${suit>=4?1:.14}" fill="#60f8dc" d="M8 102L21 108 17 121Q10 133 3 119ZM112 102L99 108 103 121Q110 133 117 119Z"/></svg>
-    <div>${items.map((v,i)=>`<p class="${i<=k?'good':''}">${i<k?'✓':i===k?'›':'·'}　${v}</p>`).join('')}</div></div>
-    <p>${back?'设备区工作已结束。换回常服后到左侧分析电脑查看数据。':'逐项穿戴并检查袖口、裤脚，完成后再进入风淋室。'}</p>${mainButton(items[k])}`)
-  $('#confirm').onclick=()=>{
-    if(++state.kit===items.length){advance();complete(back?'换装':'更衣')}
-    else {save();locker()}
+  const back=node().key==='change',items=kitNames[+back],k=state.kit
+  show(node().title,`<div class="kit"><div id="fitting"></div>
+    <div>${items.map((v,i)=>`<p class="${i<=k?'good':''}">${i<k?'✓':two(i+1)}　${v}</p>`).join('')}</div></div>
+    <p>${back?'设备区工作已结束，换回常服后到左侧分析电脑查看数据。':'检查袖口和裤脚。穿戴完成后，走进右侧的风淋室。'}</p>${billLine(node())}${mainButton(items[k])}`)
+  showFitting(kitLevel())
+  $('#confirm').onclick=()=>wearItem()
+}
+function wearItem(){
+  if(++state.kit===5){
+    const back=node().key==='change'
+    advance();complete(back?'归还装备':'穿戴检查')
+  }else{
+    save();lab?.refresh();tone(580)
+    if(!watch.on)locker()
+    else $('#objective').textContent='✓ '+kitNames[+(node().key==='change')][state.kit-1]
   }
 }
-function stock(){
-  const p={...state.p}
-  show('领取样片',`<div class="row field"><i class="wafer"></i><b>AlGaN / AlN / GaN</b></div><p>选择样片材料结构。下一站将回放其外延生长过程。</p>
-    ${steps[0].fields.map(([k,name,unit,min,max,step])=>`<div class="field"><label class="row" for="${k}">${name}<output id="v-${k}"></output></label><input type="range" id="${k}" min="${min}" max="${max}" step="${step}" value="${p[k]}"></div>`).join('')}
-    <small>模拟样品费 42 万日元 · 每轮领取一片</small>${mainButton('领取并登记样片')}`)
-  for(const [k,,unit] of steps[0].fields){
-    const el=$('#'+k)
-    el.oninput=()=>{p[k]=Number(el.value);$('#v-'+k).textContent=el.value+' '+unit}
-    el.oninput()
+function advice(n,p){
+  if(state.family==='mos')return `TSMC 180 RF · ${rfInfo(p).label}。采用 rf018.scs 转换后的 ngspice 直流扫描，流程动画为平面器件示意。`
+  if(state.family==='gaa'||state.family==='fin')return `教学模型 · 有效栅宽约 ${(model(p).width*1000).toFixed(0)} nm。可在放大视图中拖动旋转。`
+  if(n.key==='stock'||n.key==='growth'){
+    const strain=p.spacer+p.barrier*(p.al/100)**2
+    return `应变指标 ${strain.toFixed(2)} / 4.00 nm　${!p.al||!p.barrier?'缺少势垒':strain>4?'超出教学上限':'在教学范围内'}`
   }
-  $('#confirm').onclick=()=>{state.p=p;advance();complete('取样')}
+  if(n.key==='etch')return `异质结界面深约 ${p.barrier+p.spacer} nm。${p.depth<p.barrier+p.spacer?'沟道仍可能连通。':'当前刻蚀深度可隔断台面外围沟道。'}`
+  if(n.key==='anneal')return `课程退火窗口 720 至低于 840 °C。${p.temp<720||p.temp>=840?'此设置会导致接触失效。':'比较不同设置的接触损耗。'}`
+  if(n.part==='栅极')return `台面宽度 ${p.width} µm。${p.gateWidth<p.width?'当前栅宽无法完全覆盖台面。':'对准栅极中心，减少旁路漏电。'}`
+  if(n.key==='deposit')return p.metal===2?'Ni 作为源漏首层会使本课程的欧姆接触失效。':'先沉积，后剥离。首层紧贴半导体表面。'
+  return n.part==='源漏'?'俯视图用虚线标出显影窗口，青色与金色十字表示对准关系。':'放大图展示局部器件，厚度与横向尺寸分别缩放。'
 }
-function recipe(i){
-  const s=steps[i],n=node()
-  if(n.key==='growth')return {...s,task:n.title,fields:[],detail:`样片已登记。铝组分 ${state.p.al}%，势垒 ${state.p.barrier} nm，AlN 间隔层 ${state.p.spacer} nm。${s.detail}`}
-  if(n.part==='台面')return {...s,task:'定义台面图形',detail:'对准台面掩模，曝光确定有源区的边界。显影、漂洗和吹干后才可刻蚀。',fields:[steps[1].fields[0]]}
-  if(i===1)return {...s,fields:s.fields.slice(1)}
-  return s
+function inputFields(keys,p){
+  return keys.map(k=>{
+    const {name,lo,hi,step,hint,labels}=params[k]
+    return `<div class="field"><label class="row" for="${k}">${name}${labels?'':`<output id="v-${k}">${valueText(k,p)}</output>`}</label>
+      ${labels?`<select id="${k}">${labels.map((v,i)=>`<option value="${i}" ${p[k]===i?'selected':''}>${v}</option>`).join('')}</select>`:`<input type="range" id="${k}" min="${lo}" max="${hi}" step="${step}" value="${p[k]}">`}
+      <small>${hint}</small></div>`
+  }).join('')
 }
-function sample(){
-  const n=node()
-  const log=journey.slice(0,state.stage).map((s,i)=>`<li>${two(i+1)} · ${s.title}${routines[s.key]?`<small>${routines[s.key].join(' → ')}</small>`:''}</li>`).join('')
-  const params=steps.slice(0,Math.max(state.step,state.stage>=3?1:0)).flatMap(s=>s.fields)
-  show('实验记录',`<h3>${shift()}</h3><p>${state.stage===journey.length-1?'实验完成':'当前任务 · '+n.title}</p>
-    ${mainButton(n.key==='done'?'查看报告':'前往当前工位')}
-    ${state.stage>=3?diagram:''}<div class="note">${params.map(([k,name,unit,,,,,,labels])=>`<div class="row">${name}<b>${labels?labels[state.p[k]]:state.p[k]+' '+unit}</b></div>`).join('')||'样片待领取'}</div>
-    <h3>已完成的操作</h3><ul class="journal">${log||'从更衣柜开始本次实验。'}</ul>
-    ${state.history.length?'<h3>近期样片 · 导通电流</h3>'+state.history.map((h,i)=>`<p>样片 ${state.history.length-i}　${Number(h.on).toFixed(2)} mA</p>`).join(''):''}`)
-  if(state.stage>=3)crossSection(Math.max(1,state.step),state.p)
-  $('#confirm').onclick=()=>n.key==='done'?report():jump()
+function preset(){
+  if(watch.on||activeRun)return
+  const p={...state.p},steps=journey.slice(state.stage).filter(n=>n.fields.length)
+  const preview=journey.find(n=>n.key==='probe')
+  if(!steps.length)return
+  const fields=steps.flatMap(n=>n.fields)
+  const describe=()=>state.family==='mos'?'tsmc180rf · '+rfInfo(p).label:
+    state.family==='hemt'?advice({key:'stock'},p):advice(preview,p)
+  show('预设参数 · '+families[state.family].name,`<div class="processInfo">
+    <p>可调整接下来的操作。已经加工的部分保持不变。下图预览最终器件结构，纵横比例分别放大。</p>
+    ${previewHTML()}<div class="note" id="advice">${describe()}</div>
+    ${mainButton('应用并开始旁观')}<button id="savePreset" class="secondary">保存并手动操作</button>
+    </div><div class="processFields">${steps.map(n=>`<h3>${two(n.index+1)} · ${n.title}</h3>${inputFields(n.fields,p)}`).join('')}</div>`,'process preset')
+  showPreview(preview,p)
+  for(const k of fields)$('#'+k).oninput=e=>{
+    p[k]=+e.target.value
+    const output=$('#v-'+k)
+    if(output)output.textContent=valueText(k,p)
+    $('#advice').textContent=describe()
+    updatePreview(preview,p)
+  }
+  function commit(auto){
+    state.p={...p};save();dismiss()
+    if(auto)startWatch()
+    else toast('本片参数已保存')
+  }
+  $('#confirm').onclick=()=>commit(true)
+  $('#savePreset').onclick=()=>commit(false)
 }
-
-function deviceViews(){
-  return `<details class="inspect-device"><summary>查看双指栅版图与能带</summary>
-    <canvas id="layout" width="760" height="325" aria-label="器件俯视图和能带示意"></canvas>
-    <label for="bias">栅压　<output id="biasText">0 V</output></label>
-    <input id="bias" type="range" value="0" min="-6" max="0" step=".1">
-    <small>拖动栅压，观察栅下势垒和电子浓度变化。图形仅作定性示意。</small></details>`
+// Classroom examples, kept separate from facility rate sheets and real equipment instructions.
+function equipmentNote(id,n,p){
+  if(n.key==='probe'){
+    const s=scanSpec(id,p)
+    return `${id==='hemt'?'Keysight · NPF051。':''}转移扫描固定 VDS 为 ${s.drain} V，输出扫描选取 VGS 为 ${s.gates.map(concise).join('、')} V。每条 121 点。${s.pmos?'电压按绝对值列出。':''}`
+  }
+  if(id!=='hemt')return ''
+  return {
+    stock:`模板上已有 AlGaN${p.spacer?' / AlN':''} / GaN。下一站回看生长过程。`,
+    wash:'本轮涂胶采用 AZ 5214 示例。清洗后先脱水，滴胶时喷头对准中心，铺展后再软烘。',
+    expose:'课程曝光机 uMG501。掩模接近晶圆表面后曝光，曝光完成先关光闸，再分离掩模。',
+    develop:'显影示例 NMD-3。曝光形成的潜像在显影后成为开口，随后漂洗、干燥。',
+    etch:`SAMCO RIE-400iPS · NPF082。按课程刻蚀速率 7.5 nm/min，${p.depth} nm 约需 ${(p.depth/7.5).toFixed(2)} 分钟。计费时段另含装片与抽气。`,
+    deposit:'Eiko · NPF023。电子束加热坩埚中的金属，蒸气从下方到达朝下的晶圆表面。',
+    strip:'剥离时溶去胶层。胶顶的金属随胶脱离，窗口内的金属保留。',
+    anneal:'ULVAC · NPF089。氮气环境中用灯阵加热，冷却后再取出晶圆。'
+  }[n.key]||''
 }
-function bindDevice(){
-  const p=state.p,ctx=$('#layout').getContext('2d')
-  const bias=$('#bias')
-  bias.oninput=()=>{
-    const v=+bias.value
-    $('#biasText').textContent=v.toFixed(1)+' V'
-    function rect(c,x,y,w,h){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
-    function text(s,x,y){ctx.fillStyle='#d9edff';ctx.font='21px sans-serif';ctx.fillText(s,x,y)}
-    rect('#10283f',0,0,760,325)
-    text('俯视图 · 双指栅',24,34)
-    const top=158-p.width*.425
-    rect('#245c83',25,top,324,2*(158-top))
-    for(let j of [-1,1]){
-      const x=163+j*(78+p.gap*6)+p.offset*8
-      rect('#ffca61',x,88,43,148)
-      text(j===-1?'源极':'漏极',x,276)
-      rect('#63f4cd',186+j*27+p.gateOffset*18,55,8*p.length,28+p.gateWidth*.84)
+function processStep(n,p={...state.p}){
+  const air=n.key==='air',stock=n.key==='stock',routine=routineNames[n.key]
+  const details=equipmentNote(state.family,n,p)
+  const fields=stock&&state.family==='mos'?[...n.fields,'rfLength','rfWidth','fingers']:n.fields
+  show(`${two(n.index+1)} · ${n.tool}`,`<div class="processInfo"><h3>${stock?families[state.family].sample:n.title}</h3><p>${n.hint}</p>
+    ${!air?previewHTML():''}${routine?`<div class="sequence">${routine.map((v,i)=>`<span><b>${two(i+1)}</b>${v}</span>`).join('')}</div>`:''}</div>
+    <div class="processFields">${billLine(n)}${inputFields(fields,p)}${!air?`<div class="note" id="advice">${advice(n,p)}</div>`:''}
+    ${details?`<details><summary>课程设备与工艺说明</summary><p id="equipmentDetail">${details}</p></details>`:''}
+    ${mainButton(stock?'领取并登记样片':air?'启动风淋':n.key==='growth'?'回放外延生长':'启动加工')}</div>`,air?'':'process')
+  if(!air)showPreview(n,p)
+  for(const k of fields)$('#'+k).oninput=e=>{
+    p[k]=+e.target.value
+    const output=$('#v-'+k)
+    if(output)output.textContent=valueText(k,p)
+    $('#advice').textContent=advice(n,p);updatePreview(n,p)
+    if(details)$('#equipmentDetail').textContent=equipmentNote(state.family,n,p)
+  }
+  $('#confirm').onclick=()=>beginCurrent(n,p)
+}
+function logHTML(id,p,count,review=false){
+  return routes[id].slice(0,count).filter(n=>n.key!=='done').map(n=>{
+    const keys=n.fields.map(k=>params[k].name+' '+valueText(k,p)).join(' · ')
+    const notes=processPhases(n,0,p)
+    const extra=equipmentNote(id,n,p)
+    const canReview=review&&notes.length&&n.key!=='air'
+    const buttons=canReview?(n.key==='probe'?['回放转移扫描','回放输出扫描']:['回放设备与器件变化']).map((v,i)=>
+      `<button class="secondary" data-review="${n.index}" data-scan="${i}">${icon('play')} ${v}</button>`).join(''):''
+    return `<li><details><summary>${two(n.index+1)}　${n.title}　${dollars(quote(n))}</summary><small>${clockLabel(n.start)} → ${clockLabel(n.end)} · ${n.tool}</small>
+      <p>${n.hint}</p>${keys?`<p>${keys}</p>`:''}${notes.length?`<small>${notes.map((s,i)=>two(i+1)+' '+s).join(' → ')}</small>`:''}
+      ${extra?`<p>${extra}</p>`:''}${buttons}${costRows(n)}</details></li>`
+  }).join('')
+}
+function sample(focusIndex){
+  const n=node(),done=n.key==='done'
+  const serial=done?state.sampleId:state.serial
+  const best=Math.max(0,...state.history.filter(h=>!h.observed).map(h=>h.score))
+  const keys=[...new Set(journey.slice(0,state.stage).flatMap(s=>s.fields))]
+  show('实验记录',`<div class="row"><strong>${families[state.family].name} · #${two(serial||1)}</strong><small>手动最佳 ${best} 分</small></div>
+    <p>${shift()}　余额 ${dollars(families[state.family].budget-paid())}</p>
+    ${courseClock()}
+    ${mainButton(done?'查看报告':'前往当前工位')}
+    ${state.stage>=3?previewHTML():''}
+    <div class="note">${keys.map(k=>`<div class="row">${params[k].name}<b>${valueText(k,state.p)}</b></div>`).join('')||'尚未设置器件参数'}</div>
+    <h3>已完成的操作</h3><ul class="journal">${logHTML(state.family,state.p,state.stage,!watch.on)||'请先在更衣柜领取洁净服。'}</ul>
+    <h3>历史样片 · ${state.history.length} 片</h3><div id="archive"></div>`)
+  if(state.stage>=3)showPreview(journey[state.stage-1],state.p)
+  for(const button of document.querySelectorAll('[data-review]')){
+    const j=+button.dataset.review
+    if(j===focusIndex){
+      const detail=button.closest('details')
+      detail.open=true
+      detail.scrollIntoView({block:'center'})
     }
-    rect('#63f4cd',159+p.gateOffset*18,55,54+p.length*8,14)
-    text('栅极',164,306)
-    text('栅下导带 · 示意',410,34)
-    rect('#103958',412,62,123,200)
-    rect('#1b506c',535,62,204,200)
-    rect('#82cdff',416,184,317,2)
-    text('费米能级',626,176)
-    const valley=223+v*19
-    ctx.strokeStyle='#ffca61';ctx.lineWidth=4;ctx.beginPath()
-    ctx.moveTo(412,98-v*5);ctx.lineTo(534,valley-62);ctx.lineTo(535,valley)
-    ctx.quadraticCurveTo(559,valley-102,731,95);ctx.stroke()
-    for(let j=0;j<12*Math.max(0,1-v/model(p).vth);j++){
-      rect('#58ffd9',540+j%4*7,185+Math.floor(j/4)*7,4,4)
+    button.onclick=()=>{
+      const back=()=>sample(j)
+      operate(journey[j],{...state.p},+button.dataset.scan,back,back,true)
     }
-    text('AlGaN',425,295);text('GaN',578,295)
   }
-  bias.oninput()
+  const archive=$('#archive')
+  for(const h of state.history){
+    const item=document.createElement('details')
+    item.innerHTML=`<summary>#${two(h.serial)} · ${families[h.family].name}　${h.on.toFixed(3)} mA　${h.score} 分${h.observed?' · 旁观':''}</summary><ul class="journal"></ul>`
+    item.ontoggle=()=>{if(item.open&&!item.querySelector('li'))item.querySelector('ul').innerHTML=logHTML(h.family,h.p,routes[h.family].length-1)}
+    archive.append(item)
+  }
+  $('#confirm').onclick=()=>done?report():navigate()
 }

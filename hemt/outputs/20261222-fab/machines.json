@@ -1,0 +1,380 @@
+[
+  {
+    "family": "hemt",
+    "mode": "growth",
+    "title": "回看外延生长",
+    "ratio": 0.56,
+    "phase": "间隔层与 AlGaN 势垒",
+    "load": 1,
+    "door": 0,
+    "mic": "蓝色 GaN → AlN 0.5 nm → AlGaN 25 nm",
+    "stats": {
+      "frame": 6,
+      "calls": 134,
+      "triangles": 54622,
+      "points": 182,
+      "lines": 0,
+      "geometries": 172,
+      "textures": 36,
+      "pixelRatio": 1,
+      "baseRatio": 1
+    }
+  },
+  {
+    "family": "hemt",
+    "mode": "wash",
+    "title": "台面 · 清洗涂胶",
+    "ratio": 0.613,
+    "phase": "中心滴胶",
+    "load": 1,
+    "door": 0,
+    "mic": "紫色光刻胶先铺展，再通过软烘定膜",
+    "stats": {
+      "frame": 11,
+      "calls": 82,
+      "triangles": 27688,
+      "points": 0,
+      "lines": 0,
+      "geometries": 179,
+      "textures": 38,
+      "pixelRatio": 1,
+      "baseRatio": 1
+    }
+  },
+  {
+    "family": "hemt",
+    "mode": "expose",
+    "title": "源漏 · 对准曝光",
+    "ratio": 0.575,
+    "phase": "紫外曝光 · 形成潜像",
+    "load": 1,
+    "door": 0,
+    "mic": "浅黄色为潜像，紫色为未曝光光刻胶",
+    "stats": {
+      "frame": 16,
+      "calls": 93,
+      "triangles": 31676,
+      "points": 0,
+      "lines": 0,
+      "geometries": 178,
+      "textures": 38,
+      "pixelRatio": 1,
+      "baseRatio": 1
+    }
+  },
+  {
+    "family": "hemt",
+    "mode": "deposit",
+    "title": "蒸镀源漏金属",
+    "ratio": 0.57,
+    "phase": "打开挡板 · 向上蒸镀",
+    "load": 1,
+    "door": 0,
+    "mic": "金属同时覆盖光刻胶顶面与开口底部",
+    "stats": {
+      "frame": 21,
+      "calls": 70,
+      "triangles": 21452,
+      "points": 182,
+      "lines": 0,
+      "geometries": 180,
+      "textures": 38,
+      "pixelRatio": 1,
+      "baseRatio": 1
+    }
+  },
+  {
+    "family": "hemt",
+    "mode": "anneal",
+    "title": "快速热退火",
+    "ratio": 0.566,
+    "phase": "保温处理",
+    "load": 1,
+    "door": 0,
+    "mic": "接触界面发生变化，降低串联电阻",
+    "stats": {
+      "frame": 26,
+      "calls": 114,
+      "triangles": 24104,
+      "points": 0,
+      "lines": 0,
+      "geometries": 178,
+      "textures": 38,
+      "pixelRatio": 1,
+      "baseRatio": 1
+    }
+  },
+  {
+    "family": "hemt",
+    "mode": "strip",
+    "title": "栅极金属剥离",
+    "ratio": 0.45,
+    "phase": "溶解光刻胶",
+    "load": 1,
+    "door": 0,
+    "mic": "余胶与其上的金属移除，留下接触图形",
+    "stats": {
+      "frame": 31,
+      "calls": 80,
+      "triangles": 26256,
+      "points": 0,
+      "lines": 0,
+      "geometries": 183,
+      "textures": 38,
+      "pixelRatio": 1,
+      "baseRatio": 1
+    }
+  },
+  {
+    "family": "mos",
+    "mode": "well",
+    "title": "阱区离子注入",
+    "ratio": 0.56,
+    "phase": "离子束逐行扫描",
+    "load": 1,
+    "door": 0,
+    "mic": "蓝紫色为 n 阱，后续在两侧形成 p 型源漏",
+    "stats": {
+      "frame": 36,
+      "calls": 98,
+      "triangles": 29690,
+      "points": 0,
+      "lines": 0,
+      "geometries": 182,
+      "textures": 38,
+      "pixelRatio": 1,
+      "baseRatio": 1
+    }
+  },
+  {
+    "family": "mos",
+    "mode": "fine",
+    "title": "栅极 · 电子束直写",
+    "ratio": 0.572,
+    "phase": "电子束扫描写入",
+    "load": 1,
+    "door": 0,
+    "mic": "浅黄色为电子束写入的潜像，紫色部分将在显影后保留",
+    "stats": {
+      "frame": 41,
+      "calls": 87,
+      "triangles": 30644,
+      "points": 0,
+      "lines": 0,
+      "geometries": 182,
+      "textures": 38,
+      "pixelRatio": 1,
+      "baseRatio": 1
+    }
+  },
+  {
+    "family": "mos",
+    "mode": "cmp",
+    "title": "平坦化介质",
+    "ratio": 0.57,
+    "phase": "相对旋转抛光",
+    "load": 1,
+    "door": 0,
+    "mic": "抛光垫和载片头相对旋转，配合浆料去除表面高点。",
+    "stats": {
+      "frame": 46,
+      "calls": 81,
+      "triangles": 26332,
+      "points": 0,
+      "lines": 0,
+      "geometries": 182,
+      "textures": 38,
+      "pixelRatio": 1,
+      "baseRatio": 1
+    }
+  },
+  {
+    "family": "mos",
+    "mode": "plug",
+    "title": "填充钨接触塞",
+    "ratio": 0.583,
+    "phase": "化学气相沉积钨",
+    "load": 1,
+    "door": 0,
+    "mic": "沉积钨填满接触孔，连接下方的源、栅、漏。",
+    "stats": {
+      "frame": 51,
+      "calls": 134,
+      "triangles": 54622,
+      "points": 182,
+      "lines": 0,
+      "geometries": 183,
+      "textures": 38,
+      "pixelRatio": 1,
+      "baseRatio": 1
+    }
+  },
+  {
+    "family": "mos",
+    "mode": "silicideHeat",
+    "title": "形成自对准硅化物",
+    "ratio": 0.59,
+    "phase": "保温处理",
+    "load": 1,
+    "door": 0,
+    "mic": "金属与裸硅在加热时反应，形成低电阻的源漏与多晶硅栅接触。",
+    "stats": {
+      "frame": 56,
+      "calls": 114,
+      "triangles": 24104,
+      "points": 0,
+      "lines": 0,
+      "geometries": 182,
+      "textures": 38,
+      "pixelRatio": 1,
+      "baseRatio": 1
+    }
+  },
+  {
+    "family": "mos",
+    "mode": "probe",
+    "title": "测量器件特性",
+    "ratio": 0.57,
+    "phase": "扫描漏源电压",
+    "load": 1,
+    "door": 0,
+    "mic": "VGS -1.35 V · VDS -1.485 V · 100 / 121（第 2 条）",
+    "stats": {
+      "frame": 61,
+      "calls": 81,
+      "triangles": 27856,
+      "points": 0,
+      "lines": 0,
+      "geometries": 183,
+      "textures": 38,
+      "pixelRatio": 1,
+      "baseRatio": 1
+    }
+  },
+  {
+    "family": "fin",
+    "mode": "gate",
+    "title": "沉积三面金属栅",
+    "ratio": 0.625,
+    "phase": "前驱体 A 吸附",
+    "load": 1,
+    "door": 0,
+    "mic": "橙色为横跨鳍顶与两侧的金属栅",
+    "stats": {
+      "frame": 66,
+      "calls": 134,
+      "triangles": 54622,
+      "points": 182,
+      "lines": 0,
+      "geometries": 184,
+      "textures": 38,
+      "pixelRatio": 1,
+      "baseRatio": 1
+    }
+  },
+  {
+    "family": "gaa",
+    "mode": "innerFilm",
+    "title": "填充内侧墙凹槽",
+    "ratio": 0.61,
+    "phase": "前驱体 A 吸附",
+    "load": 1,
+    "door": 0,
+    "mic": "共形介质覆盖端面并填入 SiGe 的凹槽。",
+    "stats": {
+      "frame": 73,
+      "calls": 134,
+      "triangles": 54622,
+      "points": 182,
+      "lines": 0,
+      "geometries": 184,
+      "textures": 38,
+      "pixelRatio": 1,
+      "baseRatio": 1
+    }
+  },
+  {
+    "family": "gaa",
+    "mode": "release",
+    "title": "释放悬空纳米片",
+    "ratio": 0.594,
+    "phase": "横向移除目标材料",
+    "load": 1,
+    "door": 0,
+    "mic": "选择性去掉粉色 SiGe，蓝色硅沟道悬空",
+    "stats": {
+      "frame": 78,
+      "calls": 100,
+      "triangles": 35146,
+      "points": 182,
+      "lines": 0,
+      "geometries": 184,
+      "textures": 38,
+      "pixelRatio": 1,
+      "baseRatio": 1
+    }
+  },
+  {
+    "family": "gaa",
+    "mode": "gate",
+    "title": "沉积环绕金属栅",
+    "ratio": 0.625,
+    "phase": "前驱体 A 吸附",
+    "load": 1,
+    "door": 0,
+    "mic": "橙色金属栅环绕每层硅沟道",
+    "stats": {
+      "frame": 83,
+      "calls": 134,
+      "triangles": 54622,
+      "points": 182,
+      "lines": 0,
+      "geometries": 184,
+      "textures": 38,
+      "pixelRatio": 1,
+      "baseRatio": 1
+    }
+  },
+  {
+    "family": "gaa",
+    "mode": "gateFill",
+    "title": "填充金属栅槽",
+    "ratio": 0.606,
+    "phase": "化学气相沉积钨",
+    "load": 1,
+    "door": 0,
+    "mic": "在栅槽中填充导电金属，先保留顶部过填充层。",
+    "stats": {
+      "frame": 90,
+      "calls": 134,
+      "triangles": 54622,
+      "points": 182,
+      "lines": 0,
+      "geometries": 184,
+      "textures": 38,
+      "pixelRatio": 1,
+      "baseRatio": 1
+    }
+  },
+  {
+    "family": "gaa",
+    "mode": "probe",
+    "title": "测量器件特性",
+    "ratio": 0.536,
+    "phase": "扫描栅源电压",
+    "load": 1,
+    "door": 0,
+    "mic": "VGS 0.2188 V · VDS 0.75 V · 36 / 121",
+    "stats": {
+      "frame": 95,
+      "calls": 81,
+      "triangles": 27856,
+      "points": 0,
+      "lines": 0,
+      "geometries": 183,
+      "textures": 38,
+      "pixelRatio": 1,
+      "baseRatio": 1
+    }
+  }
+]
