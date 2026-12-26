@@ -8,7 +8,7 @@
 - GitHub Pages：<https://etherealnymph.github.io/web-projects/index.html>
 - Gitee 仓库：<https://gitee.com/AloneLvYi/web-projects>
 
-GitHub Pages 使用 `main` 分支的根目录发布。只要把修改推送到 `main`，GitHub 会自动重新部署。
+仓库推送和网站发布可以使用不同分支。当前工程包含较大的安装包和多个平台的源码。发布网站请先读[静态导出、远端独有目录和体积检查](PAGES.md)，并在仓库的 Pages 设置中确认实际发布源。下面的 Git 命令用于源码协作。
 
 ## 一、第一次在新电脑上使用
 
@@ -53,7 +53,7 @@ git config --global user.name "Etherealnymph"
 git config --global user.email "你的 GitHub 邮箱"
 ```
 
-## 二、日常修改和部署到 GitHub
+## 二、将已核对的源码修改提交到 GitHub
 
 以后每次修改网页后，在项目根目录执行：
 
@@ -66,13 +66,14 @@ git status
 # 查看具体差异
 git diff
 
-# 暂存全部修改
-git add -A
+# 使用明确路径暂存需要提交的文件，下面以首页和总说明为例
+git add -- index.html README.md
+git diff --cached --stat
 
 # 提交修改，提交说明要写清楚
 git commit -m "更新网页内容"
 
-# 推送到 GitHub，触发 GitHub Pages 自动部署
+# 推送到 GitHub。只有发布源对应此分支时才会触发网站部署
 git push github main
 ```
 
