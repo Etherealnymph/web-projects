@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "app": "PocketArcadeTablet",
+  "published": "2026-12-26",
+  "notes": "鸿蒙兼容平板版新增设置内检查更新。仅适用于支持安装 APK 的设备。",
+  "notesEn": "Adds in-app updates for the tablet edition on APK-compatible devices.",
+  "android": {
+    "package": "app.pocketarcade.tablet",
+    "versionCode": 9,
+    "versionName": "2.4.2",
+    "certificateSHA256": "439a762a32b7245a222ca6a377950e55b5ce513eed16a200f0ceeb7b326832ab",
+    "size": 5911815,
+    "sha256": "04fda0c4b9dbc45446963fd824c16b6ae93269b1bd7e4c99e43a987083346288",
+    "file": "PocketArcadeTablet-2.4.2.apk"
+  }
+}

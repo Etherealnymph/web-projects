@@ -1,0 +1,11 @@
+.arc-board {touch-action:none;contain:paint;isolation:isolate}
+.arc-bar {gap:clamp(6px,1.5vw,10px)}
+.arc-bar .arc-key {min-width:0;min-height:46px;transition:background-color .1s,color .1s}
+.arc-bar .arc-key.arc-pressed:not(:disabled) {background:var(--solid,#6052d5);color:#fff}
+.arc-key.arc-main.arc-pressed:not(:disabled) {background:#493bb3}
+.arc-key.arc-main:only-child {width:min(100%,298px)}
+@media (max-width:385px){.arc-bar .arc-key {padding-inline:3px;font-size:.86rem}}
+@media (orientation:landscape) and (max-height:500px) {
+  .arc-board {max-width:calc(100dvh - 76px)}
+  .arc-bar .arc-key {min-height:40px}
+}

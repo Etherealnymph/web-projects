@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1227">
+<title>Field Drift</title>
+<link rel="icon" href="art/icon.svg" type="image/svg+xml">
+<script src="flight/prefs.js"></script>
+<link rel="stylesheet" href="flight/flight.css">
+</head>
+<body>
+<svg aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4.8q0-2 2-1l12 7q2 1 0 2.4l-12 7q-2 1-2-1Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5V19M16 5V19" stroke-width="4"/></symbol>
+<symbol id="i-levels" viewBox="0 0 24 24"><path d="M8 17H6a4 4 0 010-8h9m0 8h2m1-8a3 3 0 110-6 3 3 0 010 6Z"/><circle cx="11" cy="17" r="3"/></symbol>
+<symbol id="i-speaker" viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3Z M16 8Q20 12 16 16M19 5Q26 12 19 19"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3ZM16 9L22 15M22 9L16 15"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><path d="M3 7H7M12 7H21M3 17H13M18 17H21"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></symbol>
+<symbol id="i-go" viewBox="0 0 24 24"><path d="M5 12H19M13 6L19 12L13 18"/></symbol>
+<symbol id="i-lab" viewBox="0 0 24 24"><path d="M8 3H16M10 3V10L4 19Q3 21 6 21H18Q21 21 20 19L14 10V3M8 14H16"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9C9 5 16 5 15 10Q15 11 12 13V14M12 17H12.1"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6L18 18M18 6L6 18"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M14 2L4 14H11L10 22L20 9H13Z" stroke-width="2.4"/></symbol>
+<symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4H9M15 4H20V9M20 15V20H15M9 20H4V15"/></symbol>
+</svg>
+<canvas id="world" aria-label="电磁滑翔飞行区"></canvas>
+<div id="veil"></div>
+<div id="home" class="wrap">
+  <header>
+    <div class="brand"><img src="art/icon.svg" alt="">Field Drift</div>
+    <div class="tools">
+      <button data-action="guide" title="飞行指南"><svg><use href="#i-help"/></svg><span>飞行指南</span></button>
+      <button data-action="sound" title="音效"><svg><use href="#i-speaker"/></svg></button>
+      <button data-action="full" title="全屏"><svg><use href="#i-full"/></svg></button>
+      <button data-action="settings" title="设置"><svg><use href="#i-gear"/></svg></button>
+    </div>
+  </header>
+  <section class="intro">
+    <div class="route"><i></i><span id="sector">01　/　晨星海岸</span></div>
+    <h1 aria-label="Field Drift">Field <em>Drift</em></h1>
+    <p id="story">驾驭磁场，沿着光的轨迹掠过群山。</p>
+    <div class="buttons">
+      <button class="main" data-action="play"><svg><use href="#i-play"/></svg><span id="go">开始飞行</span></button>
+      <button data-action="routes"><svg><use href="#i-levels"/></svg>选航线</button>
+    </div>
+  </section>
+  <footer>
+    <div class="scoreline"><span>最佳航程</span><strong id="record">0</strong><small> 米</small></div>
+    <a class="quiet" href="lab.html"><svg><use href="#i-lab"/></svg>物理实验室</a>
+    <button class="quiet" data-action="endless">无尽飞行 <svg><use href="#i-go"/></svg></button>
+  </footer>
+</div>
+<div id="hud" hidden>
+  <div id="meters"><div id="flight"><b id="track"></b><span id="distance"></span></div><div class="bar"><i id="progress"></i></div></div>
+  <div id="points"><b id="score"></b><small id="chain"></small></div>
+  <button class="round" data-action="pause" title="暂停"><svg><use href="#i-pause"/></svg></button>
+  <div class="health"><span id="shield"></span><span id="charge"></span></div>
+  <output id="hint"></output>
+  <button id="lift"><strong>↑</strong>升力</button>
+  <button id="switch" data-action="switch"><strong>＋</strong><span>换极</span></button>
+  <button id="rush" data-action="rush"><svg><use href="#i-bolt"/></svg><span>脉冲</span></button>
+</div>
+<dialog id="sheet" aria-labelledby="sheet-title"><button class="x" data-action="close" title="关闭" aria-label="关闭"><svg><use href="#i-close"/></svg></button><div id="content"></div></dialog>
+<script src="flight/sky.js"></script>
+<script src="flight/sim.js"></script>
+<script src="flight/check-updates.js"></script>
+<script src="flight/game.js"></script>
+</body></html>

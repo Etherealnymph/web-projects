@@ -1,0 +1,17 @@
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior:none}
+button,.card-open{touch-action:manipulation}
+@media (min-width:600px){
+ #catalog{grid-template-columns:repeat(auto-fill,minmax(clamp(154px,16vw,210px),1fr));gap:18px}
+ #room{width:min(1120px,96vw)}
+ #room-head .ib, .bar .ib, .gbtn, .chips button, #filters button, .opt button{min-height:44px;min-width:44px}
+ #shelf{flex-wrap:wrap;row-gap:8px}
+ #filters{max-width:100%;overflow-x:auto;scrollbar-width:none}
+ #board canvas{max-width:100%;object-fit:contain}
+ #modal{max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px);overflow-y:auto}
+}
+@media(min-width:780px) and (orientation:landscape){
+ #room-head{min-height:56px}
+ #stage{padding:12px 18px}
+ #board{gap:8px}
+}
+@media(max-height:480px){#shelf{position:static}}

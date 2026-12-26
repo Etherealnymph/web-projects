@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hexbloom</title>
+<script src="../boot.js"></script>
+<link rel="stylesheet" href="garden.css"><link rel="icon" href="../logo.png">
+</head><body class="hex">
+<main>
+<header><div><b class="kicker">01 · 潮汐花园</b><h1>Hexbloom</h1></div><button id="gear" aria-label="设置">设置</button></header>
+<div class="info"><b id="caption"></b><span id="meter"></span></div>
+<svg id="map" viewBox="-230 -221 460 442" aria-label="花园领地"></svg><div class="key"><span>● 我方</span><span class="gold">✦ 花心</span><span class="red">◆ 对手</span></div>
+<p id="message" role="status"></p>
+<div class="toolbar"><button id="undo">撤销</button><button id="new">重新开始</button><button id="next" class="primary"></button></div>
+<details><summary>玩法提示</summary><p>你经营青色花园。每轮有三滴露水，点自己的格子加固，点相邻空格播种。要夺取珊瑚色格子，邻接的己方花朵强度之和必须大于守方强度，消耗两滴。每三轮涨潮，占住金色花心可为一圈己方邻居加固。十四轮后，地块各一分，花心额外两分。</p></details>
+</main>
+<dialog>
+<h2>设置</h2>
+<label>外观<select id="mode"><option value="auto">跟随系统</option><option value="light">日间</option><option value="dark">夜间</option></select></label>
+<label>字号<select id="font"><option value="14">小</option><option value="16">标准</option><option value="19">大</option></select></label>
+<label>游戏区宽度<select id="width"><option value="410">紧凑</option><option value="540">标准</option><option value="690">宽大</option></select></label>
+<a href="https://etherealnymph.github.io/web-projects/index.html" rel="noopener noreferrer" target="_blank">作者 Etherealnymph ↗</a>
+<button class="primary" id="done">完成</button></dialog>
+<script src="garden.js"></script><script src="hex.js"></script>
+</body></html>
