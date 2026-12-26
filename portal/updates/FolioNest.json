@@ -6,21 +6,21 @@
   "notesEn": "Check for updates in Settings. Save your work before installing. Personal data and preferences are retained.",
   "android": {
     "package": "com.etherealnymph.folionest",
-    "versionCode": 4,
-    "versionName": "1.0.3",
+    "versionCode": 5,
+    "versionName": "1.0.4",
     "certificateSHA256": "ca742d4652bf050eb7b4503fefa23147382293dc9776c0de13224b361736f15c",
-    "size": 9014441,
-    "sha256": "071120c16c880676538091f636a417c60955032a01ebcfc382255d64f2c403be",
-    "file": "FolioNest-1.0.3.apk"
+    "size": 9018537,
+    "sha256": "159ad5c4ab58065eabd7b6624e8bd3da65ea3a46293bd4af0c8bc3b28f954d8f",
+    "file": "FolioNest-1.0.4.apk"
   },
   "windows": {
-    "version": "1.0.3",
-    "file": "FolioNest-1.0.3.zip",
-    "size": 18716074,
-    "sha256": "670d9c294af2ee2b1016fcf5e7ac3225dc3d04f23214ea429a659dd89461187b",
-    "signature": "K5JIF+9vX6tFAgLkpLx+8oxbR5I0MZWJZq5WTrTytcVnRkU13KmkQtA2+mE3PWgcbPhTG5g0AT3MLR0Vos8UnMsXoRVrGIwWiHBigvLJWbBFehtc15ZPMA3PqoITC36RDlJuLxR8cJnPzNlFGq2ZEDZ58uAfko4VOW2f652HHp5r23zNWf6V3wnkQuSMsExWX7A/saLQgVvVa2cjjN8czNfYU4AkdgxmKn2zU20aQn2S0CnHBO7IX409nBoy95xRIuluGjeQM945ZAWHOYayfLnSGLWGXCqn1BZh9Wg7LkA6KhE9Eah+upU7AeuiUA1p3Lp0+QAecIN3g/G8vxkJ71FAQCwkAqkFTB6+4Q+fhlhDHcHfdXiA3GftQWDeJ2HE9jN7Bg+gbMCvYTHbX6HBzdykghjPfot5qKBLpG6pRARu+1y08Sx6BA5Lj9EmVCAsCl41XI0n7rBcCND7ig2C8a5YNqtDqEOeYUU4YnzYAM7K4ntEp32GH54P4mOHJlHZ"
+    "version": "1.0.4",
+    "file": "FolioNest-1.0.4.zip",
+    "size": 18718574,
+    "sha256": "ce8fe936cc48b86b0f32b4924b14024a895209a80a7d72eca3c41042ffdec2ef",
+    "signature": "KmFwkMs3imYVn4mxHu9Ji0+03TJhuVNsNh6KgKLtKxkVP2scd8orztfZbPp7U4R3ypOVc+b3tZaLGh0dtFOma5tEkynx7XmTvv4fXYXAMTz1Ao+JYXvLXnkXmVcHyOaw/5hYZRN0yL+SdJ0Ej0G+ByE8rG5OUkvk+rvh19FVFEaQZOzAZ28hzwUM46NMNY+lC3tWH5HQFcZZ5U4w5je0+X8ocd+cfYj1v7xAQaFCLGFuxoqXozMEg1VNJhLAkcrX07D9m94fO7dI9N9rK0DGIF4isQnsmhhpDB2tstY99aK/FGKrK7hBylrbD/NcIPH8xN7m2oEwBIi06RCuzKt5PlOYt/MJZHHoc1sJ02Ml+wR0TvBxwkCTmWOoQbI/j/3zv32d3TNttyXcyfEwvvtSzVYcuZoNXIdWHaEtCMJXIgPNagaF+8h8n0M0Ad4pzLUghQb4urnSgpog9BbCCgzXNQPVACVbYczRSemxIWoRQXW9en/PFQxqxEv2iZW/WirR"
   },
   "web": {
-    "version": "1.0.3"
+    "version": "1.0.4"
   }
 }

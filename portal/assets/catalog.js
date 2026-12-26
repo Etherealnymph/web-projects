@@ -1058,7 +1058,7 @@ window.PORTAL_DATA = [
             "label": "Windows 与 Android 下载"
           }
         ],
-        "search": "FolioNest 1.0.3 悬浮岛 套索 MeloTTS 无限白板 仿真翻页 连续阅读 读书 阅读器 阅读 笔记 书架 图书馆 书库 白板 手写 课件 AI 找书 搜书 目录 全文搜索 书签 扫描件 图文识别 OCR 离线 双开 分屏 对照 PDF PPT PPTX EPUB DOC DOCX Word PowerPoint TXT Markdown 鸿蒙 HarmonyOS 平板 安卓 APK Windows 移动 复制",
+        "search": "FolioNest 1.0.4 悬浮岛 套索 MeloTTS 无限白板 仿真翻页 连续阅读 读书 阅读器 阅读 笔记 书架 图书馆 书库 白板 手写 课件 AI 找书 搜书 目录 全文搜索 书签 扫描件 图文识别 OCR 离线 双开 分屏 对照 PDF PPT PPTX EPUB DOC DOCX Word PowerPoint TXT Markdown 鸿蒙 HarmonyOS 平板 安卓 APK Windows 移动 复制",
         "section": "projects",
         "sectionTitle": "本地项目"
       },
@@ -2629,7 +2629,7 @@ window.PORTAL_DATA = [
             "label": "Windows 与 Android 下载"
           }
         ],
-        "search": "FolioNest 1.0.3 悬浮岛 套索 MeloTTS 无限白板 仿真翻页 连续阅读 读书 阅读器 阅读 笔记 书架 图书馆 书库 白板 手写 课件 AI 找书 搜书 目录 全文搜索 书签 扫描件 图文识别 OCR 离线 双开 分屏 对照 PDF PPT PPTX EPUB DOC DOCX Word PowerPoint TXT Markdown 鸿蒙 HarmonyOS 平板 安卓 APK Windows 移动 复制",
+        "search": "FolioNest 1.0.4 悬浮岛 套索 MeloTTS 无限白板 仿真翻页 连续阅读 读书 阅读器 阅读 笔记 书架 图书馆 书库 白板 手写 课件 AI 找书 搜书 目录 全文搜索 书签 扫描件 图文识别 OCR 离线 双开 分屏 对照 PDF PPT PPTX EPUB DOC DOCX Word PowerPoint TXT Markdown 鸿蒙 HarmonyOS 平板 安卓 APK Windows 移动 复制",
         "section": "books",
         "sectionTitle": "书籍分区"
       },

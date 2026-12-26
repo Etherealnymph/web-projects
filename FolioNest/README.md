@@ -1,6 +1,10 @@
 # FolioNest
 
-图书馆、双开阅读、白板笔记与 AI 找书。版本号 1.0.3　更新日期 2026-12-26　[作者 Etherealnymph](https://etherealnymph.github.io/web-projects/index.html)
+图书馆、双开阅读、白板笔记与 AI 找书。版本号 1.0.4　更新日期 2026-12-26　[作者 Etherealnymph](https://etherealnymph.github.io/web-projects/index.html)
+
+## 1.0.4 安卓更新兼容性
+
+当系统未返回新版签名信息时，更新器会分别查询已安装应用和下载包的兼容签名接口，仍要求签名一致。如果旧版提示「未找到有效的应用签名」，先导出重要笔记，再通过系统文件管理器打开官方 FolioNest-1.0.4.apk，选择更新并保留原应用。旧版应用内的本地安装按钮也使用旧校验逻辑。如果系统报告签名冲突，请停止安装并保留原应用。
 
 ## 1.0.3 平板阅读与书写
 
@@ -29,7 +33,7 @@ Windows 版会校验发布签名和安装包，点击「退出后安装」后请
 ## 开始阅读
 
 - Windows x64 解压后运行 `FolioNest.exe`。需要 .NET Framework 4.8 和 Edge WebView2 Runtime。书库位于系统「文档」下的 `FolioNest` 文件夹。
-- 安卓手机和可以安装 APK 的 HarmonyOS 平板安装 `FolioNest-1.0.3.apk`。最低 Android 8，建议更新系统 WebView。首次导入按提示选定一个允许写入的普通文件夹，例如 Documents。程序会在其中创建 `FolioNest`。选择后请保留目录访问权限。
+- 安卓手机和可以安装 APK 的 HarmonyOS 平板安装 `FolioNest-1.0.4.apk`。最低 Android 8，建议更新系统 WebView。首次导入按提示选定一个允许写入的普通文件夹，例如 Documents。程序会在其中创建 `FolioNest`。选择后请保留目录访问权限。
 - [网页入口](https://etherealnymph.github.io/web-projects/FolioNest/) 使用本机浏览器的 IndexedDB。可将项目的 `index.html` 和整个 `public/` 放在同一个 HTTPS 子目录。页面不需要后端。请勿双击 HTML 打开。网页保留原件，清除网站数据会删除网页书库，换设备前请导出重要笔记。
 - 每台设备和每个浏览器配置独立存储。没有自动上传与云端同步。安装版与网页版均可离线索引，网页版首次加载需要网页资源。
 
