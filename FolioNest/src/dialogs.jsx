@@ -241,6 +241,7 @@ export function Dialogs(){
     case 'erase':return <ConfirmDelete/>;
     case 'scan':return <Scan/>;
     case 'more':return <More/>;
+    case 'timer':return <TimerDialog/>;
     case 'note':return <Mark/>;
     case 'export':return <ExportPanel/>;
     case 'label':case 'paper':case 'clear':case 'removeNote':return <MarkTools/>;
@@ -248,12 +249,8 @@ export function Dialogs(){
   }
 }
 
-function More(){
-  const {dialog,book:b,pane,panes,sidebar,dialogFor,setDialog,findPair,setQuiet,run,say}=useApp();
-  function cmd(label,i,fn){
-    return <button onClick={()=>{setDialog(null);fn()}}><I i={i} n={21}/>{label}</button>;
-  }
-  const read=()=>run(async()=>{
+export function speakPage(b,pane,run,say){
+  return run(async()=>{
     const {get}=await import('./db.js');
     const text=await get('text',[b.id,pane.p]);
     if(!text)return say('本页没有可朗读的文字。');
@@ -267,12 +264,35 @@ function More(){
     speech.onerror=e=>{if(e.error!=='interrupted'&&e.error!=='canceled')say('请在系统中安装对应语言的语音。')};
     service.speak(speech);
   });
+}
+function TimerDialog(){
+  const {dialog,setDialog}=useApp(),[mins,set]=useState(25);
+  return <FormDialog title="计时器" confirm="开始计时" submit={()=>{
+    if(mins<1||mins>180||!Number.isInteger(mins))throw Error('请输入 1 到 180 之间的整数。');
+    dialog.timer(mins);setDialog(null);
+  }}><label className="field">专注时长（分钟）<input type="number" min="1" max="180" value={mins} onInput={e=>set(+e.target.value)}/></label></FormDialog>;
+}
+function More(){
+  const {dialog,book:b,pane,panes,sidebar,dialogFor,setDialog,findPair,setQuiet,run,say,open,notes,prefs,preference}=useApp();
+  function cmd(label,i,fn){
+    return <button onClick={()=>{setDialog(null);fn()}}><I i={i} n={21}/>{label}</button>;
+  }
+  const read=()=>speakPage(b,pane,run,say);
   return <Modal title="阅读工具">
     <div className="toolTiles">
       {cmd(dialog.marked?'取消书签':'添加书签','Bookmark',dialog.flag)}
       {cmd('书内搜索','Search',()=>sidebar('find'))}
       {cmd('阅读设置','Palette',()=>sidebar('look'))}
       {cmd(panes.length>1?'结束双开':'双开','Columns2',findPair)}
+      {b.kind==='board'&&<>
+        {cmd('更改模板','Notebook',()=>dialogFor('paper',{b,p:pane.p,sheet:notes[b.id].styles[pane.p]||notes[b.id].styles[0]||'dots'}))}
+        {cmd('拍照插入','Camera',()=>dialog.plane('camera'))}
+        {cmd('插入图片','ImagePlus',()=>dialog.plane('picture'))}
+        {cmd('白板截图','ScanSearch',()=>dialog.plane('capture'))}
+        {panes.length===1&&cmd('当前笔记双开','BookCopy',()=>open(b,pane.p,'',true))}
+        {cmd('侧栏移至'+(prefs.side==='left'?'右侧':'左侧'),'PanelLeft',()=>preference({side:prefs.side==='left'?'right':'left'}))}
+      </>}
+      {cmd('计时器','Timer',()=>dialogFor('timer',{timer:dialog.timer}))}
       {cmd('专注阅读','Maximize',()=>{sidebar('');setQuiet(true)})}
       {b.kind!=='board'&&cmd(dialog.writing?'结束手写':'手写批注','PenTool',dialog.draw)}
       {b.kind!=='board'&&cmd('朗读 / 停止','Volume2',read)}

@@ -74,11 +74,11 @@ export function PageContent({b,p,data,width,done}){
   if(['md','markdown'].includes(b.kind))return <Markdown text={data.text} done={done}/>;
   const head=b.outline?.find(h=>h.p===p)?.t;
   let text=data.text;if(head&&text.startsWith(head))text=text.slice(head.length).trimStart();
-  return <>{head&&<h1>{head}</h1>}{text.split(/\n\s*\n/g).map(s=><p>{s}</p>)}</>
+  return <>{head&&<h1>{head}</h1>}{text.split(b.kind==='txt'?/\n+/:/\n\s*\n/g).map(s=><p className={b.kind==='txt'&&/^[\u3400-\u9fff“「《]/.test(s)?'indented':''}>{s}</p>)}</>
 }
-function rangesFor(el,needle,many=false){
+export function rangesFor(el,needle,many=false){
   const ranges=[],vals=[],nodes=[];
-  if(!needle)return ranges;
+  if(!needle||!el)return ranges;
   const walk=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
   let n,all='';
   while((n=walk.nextNode())){

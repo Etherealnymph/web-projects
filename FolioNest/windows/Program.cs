@@ -348,7 +348,7 @@ internal sealed class Reader:Form {
             await Eval("document.querySelector('.tip').click()");
             await Until("document.querySelector('.hitAction button')");
             await Eval("document.querySelector('.hitAction button').click()");
-            await Until("document.querySelector('.words p')?.textContent.includes('白雾')");
+            await Until("(()=>{const e=document.querySelector('.words [data-page=\\\"1\\\"] p'),v=document.querySelector('.leafStage');if(!e||!v)return false;const r=e.getBoundingClientRect(),s=v.getBoundingClientRect();return e.textContent.includes('白雾')&&r.top>=s.top-1&&r.top<s.bottom&&document.querySelector('.jump input')?.value==='2'})()");
             Console.WriteLine("PASS packaged local query opens second page");
             await Eval("document.querySelector('.readerTop button').click()");
             await Until("document.querySelector('.shelfTop .main')");

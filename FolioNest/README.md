@@ -1,6 +1,16 @@
 # FolioNest
 
-图书馆、双开阅读、白板笔记与 AI 找书。版本号 1.0.1　更新日期 2026-12-26　[作者 Etherealnymph](https://etherealnymph.github.io/web-projects/index.html)
+图书馆、双开阅读、白板笔记与 AI 找书。版本号 1.0.2　更新日期 2026-12-26　[作者 Etherealnymph](https://etherealnymph.github.io/web-projects/index.html)
+
+## 1.0.2 阅读和白板
+
+**手机阅读**　打开 TXT、EPUB 或其他可重排正文，轻点正文中央呼出菜单。点「设置」选择翻页方式、字体、字号、间距和纸色。上下模式可以直接从本章滑到下一章，也能向回滑。只有到达全书的开头或末尾才会停止。仿真、覆盖、简约按屏排版，左右滑动或点正文两侧翻页。目录支持倒序、书签、笔记和章节筛选。点右上角可加书签或全文搜索。进度按书内逻辑页和页内位置估算，书签保留原有逻辑页粒度。
+
+**桌面与平板**　点上方调色板选择翻页方式。点正文中央可进入专注阅读，再点中央调出底部菜单。点「听」朗读当前逻辑页，再点一次停止。语音依赖系统引擎。自动阅读速度在「更多设置」中调节。Android 调整当前窗口亮度，返回书架后恢复系统设置。Windows 和网页只调节阅读区域。PDF 与 PPTX 保留原版式、缩放和逐页批注。可重排文档手写时进入单页，分页阅读时点「查看手写」可回到该页的笔迹。
+
+**无限白板**　每张白板均可向四周移动。点手掌后单指或鼠标拖动，也可以双指平移或捏合缩放。电脑可用鼠标中键拖动、滚轮平移、Ctrl 加滚轮缩放。底部四角图标显示全部笔迹，图钉回到原点。双击钢笔或点颜色圆点，可调稳定性、笔尖、压感和粗细。窄屏可横向滑动书写工具栏。点右上角阅读工具可双开当前白板、更改模板、插图、计时或保存白板截图。
+
+**导出**　白板截图保存当前画面。PNG、PDF 将所有笔迹缩放到输出页，间隔很远的笔迹会相应缩小。请同时保留可编辑的 JSON 副本。Android 拍照使用系统相机返回的预览图，其他平台由系统文件选择器决定能否直接拍照。插入的图片会压缩并保存在本地笔记中。旧版本无法完整识别原纸面之外的笔迹和新插图，请使用 1.0.2 或以上版本打开新版副本。
 
 ## 软件更新
 
@@ -11,7 +21,7 @@ Windows 版会校验发布签名和安装包，点击「退出后安装」后请
 ## 开始阅读
 
 - Windows x64 解压后运行 `FolioNest.exe`。需要 .NET Framework 4.8 和 Edge WebView2 Runtime。书库位于系统「文档」下的 `FolioNest` 文件夹。
-- 安卓手机和可以安装 APK 的 HarmonyOS 平板安装 `FolioNest-1.0.1.apk`。最低 Android 8，建议更新系统 WebView。首次导入按提示选定一个允许写入的普通文件夹，例如 Documents。程序会在其中创建 `FolioNest`。选择后请保留目录访问权限。
+- 安卓手机和可以安装 APK 的 HarmonyOS 平板安装 `FolioNest-1.0.2.apk`。最低 Android 8，建议更新系统 WebView。首次导入按提示选定一个允许写入的普通文件夹，例如 Documents。程序会在其中创建 `FolioNest`。选择后请保留目录访问权限。
 - [网页入口](https://etherealnymph.github.io/web-projects/FolioNest/) 使用本机浏览器的 IndexedDB。可将项目的 `index.html` 和整个 `public/` 放在同一个 HTTPS 子目录。页面不需要后端。请勿双击 HTML 打开。网页保留原件，清除网站数据会删除网页书库，换设备前请导出重要笔记。
 - 每台设备和每个浏览器配置独立存储。没有自动上传与云端同步。安装版与网页版均可离线索引，网页版首次加载需要网页资源。
 
@@ -73,6 +83,8 @@ pwsh -NoProfile -File scripts/windows.ps1 -SkipSite
 pwsh -NoProfile -File scripts/android.ps1 -SkipBundle
 python scripts/release.py
 ```
+
+本次 Android 构建使用 JDK 17 和本机 Android 35 的编译工具，目标版本仍为 API 34。可通过环境变量 `FOLIO_BUILD_TOOLS` 和 `FOLIO_ANDROID_JAR` 分别指定工具目录和平台 android.jar。
 
 签名身份在首次本机构建时创建，保存在本机账户保护的 `.signing` 目录。请独立备份构建环境，不分发密钥。自己构建的签名通常无法覆盖安装作者签名的 APK。安装包包含图标成品。需要重建时用 Pillow、NumPy、resvg-py 运行 `python scripts/icon.py`。
 

@@ -17,9 +17,9 @@
 
 [图标一览](icons.png) · [Android 更新入口](previews/android-update.png) · [Windows 验证安装包](previews/windows-update.png) · [升级实测与截图](VERIFICATION.md)
 
-## FolioNest 1.0.1
+## FolioNest 1.0.2
 
-[打开图书馆](../FolioNest/index.html) · [Android 安装包](../portal/assets/downloads/FolioNest-1.0.1.apk) · [Windows 和源码](../tools/FolioNest-1.0.1.zip) · [使用说明](../FolioNest/README.md) · [实测与限制](../FolioNest/VERIFICATION.md)
+[打开图书馆](../FolioNest/index.html) · [Android 安装包](../portal/assets/downloads/FolioNest-1.0.2.apk) · [Windows 和源码](../tools/FolioNest-1.0.2.zip) · [使用说明](../FolioNest/README.md) · [实测与限制](../FolioNest/VERIFICATION.md)
 
 选择图书馆或新建文件夹后导入 TXT、Markdown、EPUB、PDF、Word 或 PowerPoint。安装版按默认选择移动，校验新文件并写入书库记录后才移除原件，浏览器导入保留原件。阅读时可双开、建立白板、批注并导出。扫描件支持本地中英文文字识别。
 

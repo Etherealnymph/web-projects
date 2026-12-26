@@ -1,14 +1,16 @@
 import {useRef,useLayoutEffect,useState,useEffect} from 'preact/hooks';
-import {paint,touches} from './draw.js';
+import {paint,touches,grid,boxFor,boardFrame,W,H,decodePhoto} from './draw.js';
+import {android,host,download} from './host.js';
 import {I,Icon,useApp} from './view.jsx';
 const palette=['auto','#2361bc','#16836b','#cc543c','#ac5691','#e3af36'];
 const tools=[['hand','Hand','拖动页面'],['pen','PenTool','钢笔'],['marker','Highlighter','荧光笔'],['erase','Eraser','整笔擦除'],['line','Minus','直线'],['arrow','ArrowUpRight','箭头'],['rect','Square','矩形'],['circle','Circle','椭圆'],['text','Type','文字']];
-export const firstPen={tool:'pen',size:3,color:'auto',stylus:false};
-export function InkTools({pen,onChange,undo,redo,canUndo,canRedo,clear,close,board,p,style,onPaper}){
+export const firstPen={tool:'pen',size:3,color:'auto',stylus:false,stability:1,tip:5,sensitivity:67};
+export function InkTools({pen,onChange,undo,redo,canUndo,canRedo,clear,close,board,p,style,onPaper,onImage}){
   const [options,set]=useState(false);
   return <div className="sketch"><div className="penLine">
-    {tools.map(([k,i,label])=><Icon i={i} label={label} n={17} active={pen.tool===k} onClick={()=>onChange({...pen,tool:k})}/>)}
+    {tools.map(([k,i,label])=><Icon i={i} label={label} n={17} active={pen.tool===k} onClick={()=>{set(k==='pen'&&k===pen.tool&&!options);onChange({...pen,tool:k})}}/>)}
     <button aria-label="笔色和粗细" title="笔色和粗细" className="icon color" onClick={()=>set(!options)}><span style={{background:pen.color==='auto'?'currentColor':pen.color}}/></button>
+    {board&&<Icon i="ImagePlus" label="插入图片" onClick={()=>onImage('picture')}/>}
     <div className="cutline"/>
     <Icon i="Undo2" label="撤销笔迹" disabled={!canUndo} onClick={undo}/>
     <Icon i="Redo2" label="重做笔迹" disabled={!canRedo} onClick={redo}/>
@@ -16,33 +18,179 @@ export function InkTools({pen,onChange,undo,redo,canUndo,canRedo,clear,close,boa
     <Icon i="Trash2" label="清空本页笔迹" onClick={clear}/>
     {!board&&<Icon i="Check" label="结束手写" onClick={close}/>}
   </div>
-  {options&&<div className="penLine options">
+  {options&&<div className="penSettings">
+    <header><button onClick={()=>onChange({...firstPen,stylus:pen.stylus})}>重置</button><b>书写设置</b><Icon label="关闭书写设置" i="X" onClick={()=>set(false)}/></header>
+    <Preview pen={pen}/>
+    <div className="presets">{[['速记',2,1,5,35],['流畅',3,5,20,60],['书法',6,3,80,95]].map(([name,size,stability,tip,sensitivity])=>
+      <button onClick={()=>onChange({...pen,tool:'pen',size,stability,tip,sensitivity})}>{name}</button>)}</div>
     <div className="swatches">{palette.map((color,i)=><button title={['跟随纸色','蓝色','绿色','红色','紫色','金色'][i]} style={{background:color==='auto'?'currentColor':color}} aria-pressed={color===pen.color} onClick={()=>onChange({...pen,color})}/>)}</div>
-    <input aria-label="笔画粗细" type="range" min="1" max="11" value={pen.size} onInput={e=>onChange({...pen,size:+e.target.value})}/>
-    <small>{pen.size}</small>
-    <label><input type="checkbox" checked={pen.stylus} onChange={e=>onChange({...pen,stylus:e.target.checked})}/>只用笔写</label>
+    {[['size','笔画粗细',1,11],['stability','稳定性',0,10],['tip','笔头尖度',0,100],['sensitivity','压力灵敏度',0,100]].map(([k,title,min,max])=>
+      <label>{title}<span>{pen[k]}{max===100?'%':''}</span><input aria-label={title} type="range" min={min} max={max} value={pen[k]} onInput={e=>onChange({...pen,[k]:+e.target.value})}/></label>)}
+    <label>只用笔写<input type="checkbox" checked={pen.stylus} onChange={e=>onChange({...pen,stylus:e.target.checked})}/></label>
   </div>}
   </div>
 }
-export function InkLayer({list,pen,onCommit,dark,p}){
+function Preview({pen}){
+  const ref=useRef();
+  useLayoutEffect(()=>{
+    const g=ref.current.getContext('2d');g.clearRect(0,0,760,180);
+    const points=Array.from({length:80},(_,i)=>[.06+i/90,.5-.29*Math.sin(i/12.55),.5+.45*Math.sin(i/21-.6)]);
+    paint(g,{...pen,points,pressure:true,tool:'pen',size:pen.size*2.5},760,180,document.documentElement.classList.contains('night')?'dark':'light');
+  },[pen]);
+  return <canvas ref={ref} width="760" height="180"/>;
+}
+
+export function Plane({id,p,list,pen,onCommit,dark,sheet,controls,onScale}){
+  const {run,say}=useApp();
+  const insert=useRef();
+  const key='folioView:'+id+':'+p;
+  const [view,change]=useState(()=>{
+    try{const a=JSON.parse(localStorage.getItem(key));if([a.x,a.y,a.s].every(Number.isFinite)&&a.s>0)return a}catch{}
+    return {x:0,y:0,s:1};
+  });
+  const el=useRef(),points=useRef(new Map()),cancel=useRef(),moving=useRef(false);
+  insert.current=(photo,ratio)=>{
+    if(!el.current)return;
+    const {clientWidth:w,clientHeight:h}=el.current;
+    const sw=Math.min(w*.6,h*.55*ratio,580),sh=sw/ratio;
+    const pt=sign=>[((w+sign*sw)/2-view.x)/view.s/W,((h+sign*sh)/2-view.y)/view.s/H,.5];
+    onCommit([...list,{tool:'photo',points:[pt(-1),pt(1)],size:1,color:'auto',photo}]);
+  };
+  async function image(action){
+    let src;
+    if(android)src=(await host(action)).photo;
+    else{
+      const input=document.createElement('input');input.type='file';input.accept='image/*';
+      if(action==='camera')input.setAttribute('capture','environment');
+      const file=await new Promise(resolve=>{input.onchange=()=>resolve(input.files[0]);input.oncancel=()=>resolve();input.click()});
+      if(!file)return;
+      if(file.size>32*1024*1024)throw Error('请选择小于 32 MB 的图片。');
+      src=URL.createObjectURL(file);
+    }
+    if(!src)return;
+    try{
+      const img=new Image();img.src=src;await img.decode();
+      const canvas=document.createElement('canvas'),k=Math.min(1,1440/Math.max(img.width,img.height));
+      canvas.width=Math.max(1,Math.round(img.width*k));canvas.height=Math.max(1,Math.round(img.height*k));
+      const g=canvas.getContext('2d');g.fillStyle='white';g.fillRect(0,0,canvas.width,canvas.height);
+      g.drawImage(img,0,0,canvas.width,canvas.height);
+      const data=canvas.toDataURL('image/jpeg',.83);
+      if(data.length>2500000)throw Error('图片过大，请选择较小的图片。');
+      insert.current(data,img.width/img.height);
+    }finally{if(!android)URL.revokeObjectURL(src)}
+  }
+  async function screenshot(){
+    const source=el.current.querySelector('canvas'),out=document.createElement('canvas');
+    out.width=source.width;out.height=source.height;
+    const g=out.getContext('2d');g.fillStyle=getComputedStyle(el.current).backgroundColor;
+    g.fillRect(0,0,out.width,out.height);g.drawImage(source,0,0);
+    const blob=await new Promise(ok=>out.toBlob(ok));
+    if(blob&&await download(blob,'白板截图-'+Date.now()+'.png'))say('已导出当前白板视图');
+  }
+  const apply=v=>{change(v);onScale(v.s)};
+  const zoom=(s,x,y,dx=0,dy=0)=>{
+    const k=Math.max(.02,Math.min(12,s))/view.s;
+    apply({s:k*view.s,x:x+(view.x-x)*k+dx,y:y+(view.y-y)*k+dy});
+  };
+  useLayoutEffect(()=>{
+    onScale(view.s);
+    controls.current=(action)=>{
+      const {clientWidth:w,clientHeight:h}=el.current;
+      if(action==='picture'||action==='camera')return run(()=>image(action));
+      if(action==='capture')return run(screenshot);
+      if(action==='fit'){
+        const frame=boardFrame(list,w,Math.max(40,h-72));apply({...frame,y:frame.y+72});
+      }
+      else if(action==='home')apply({x:0,y:0,s:1});
+      else zoom(view.s*action,w/2,h/2);
+    };
+    const wheel=e=>{
+      e.preventDefault();
+      if(e.ctrlKey||e.metaKey){
+        const box=el.current.getBoundingClientRect();
+        zoom(view.s*Math.exp(-e.deltaY*.002),e.clientX-box.left,e.clientY-box.top);
+      }else apply({...view,x:view.x-(e.shiftKey?e.deltaY:e.deltaX),y:view.y-(e.shiftKey?0:e.deltaY)});
+    };
+    const node=el.current;node.addEventListener('wheel',wheel,{passive:false});
+    return ()=>node.removeEventListener('wheel',wheel);
+  });
+  useEffect(()=>{
+    const save=()=>{try{localStorage.setItem(key,JSON.stringify(view))}catch{}};
+    const timer=setTimeout(save,200);
+    return ()=>{clearTimeout(timer);save()};
+  },[view,key]);
+  function down(e){
+    const ptr=points.current;
+    ptr.set(e.pointerId,[e.clientX,e.clientY]);
+    e.target.setPointerCapture(e.pointerId);
+    if(ptr.size>1||pen.tool==='hand'||e.button===1||pen.stylus&&e.pointerType==='touch'){
+      moving.current=true;cancel.current?.();e.stopPropagation();
+    }
+  }
+  function center(){
+    const [a,b=a]=points.current.values(),r=el.current.getBoundingClientRect();
+    return [(a[0]+b[0])/2-r.left,(a[1]+b[1])/2-r.top,Math.hypot(a[0]-b[0],a[1]-b[1])||1];
+  }
+  function move(e){
+    if(!points.current.has(e.pointerId))return;
+    const [x,y,d]=center();
+    points.current.set(e.pointerId,[e.clientX,e.clientY]);
+    if(!moving.current)return;
+    const [u,v,f]=center();
+    zoom(view.s*f/d,x,y,u-x,v-y);e.stopPropagation();
+  }
+  function up(e){
+    points.current.delete(e.pointerId);
+    if(!points.current.size)moving.current=false;
+  }
+  return <article className={'paperContent boardPaper '+sheet} ref={el}
+    style={{touchAction:'none',cursor:pen.tool==='hand'?'grab':'crosshair'}}
+    onPointerDownCapture={down} onPointerMoveCapture={move} onPointerUpCapture={up} onPointerCancelCapture={up} onLostPointerCapture={up}>
+    <InkLayer {...{list,pen,onCommit,dark,p,view,sheet,cancel}}/>
+  </article>
+}
+export function InkLayer({list,pen,onCommit,dark,p,view,sheet,cancel}){
   const stable=useRef(),live=useRef(),drag=useRef(null),raf=useRef(0);
+  const [loaded,redraw]=useState(0);
+  useEffect(()=>{
+    let live=true;
+    const photos=list.filter(a=>a.tool==='photo');
+    if(photos.length)Promise.allSettled(photos.map(decodePhoto)).then(()=>{if(live)redraw(v=>v+1)});
+    return ()=>{live=false};
+  },[list]);
   const {dialogFor}=useApp(),theme=dark?'dark':'light';
   const draw=(el,actions)=>{
     if(!el)return;
     const g=el.getContext('2d');g.clearRect(0,0,el.width,el.height);
-    for(const a of actions)paint(g,a,el.width,el.height,theme);
+    if(!view){for(const a of actions)paint(g,a,el.width,el.height,theme);return}
+    const w=el.clientWidth,h=el.clientHeight,{x,y,s}=view;
+    if(!w||!h)return;
+    g.save();g.scale(el.width/w,el.height/h);
+    if(el===stable.current)grid(g,sheet,w,h,view,dark);
+    g.translate(x,y);g.scale(s,s);
+    for(const a of actions){
+      if(el===stable.current){
+        const [l,t,r,b]=boxFor(a);
+        if(l*s+x>w||t*s+y>h||r*s+x<0||b*s+y<0)continue;
+      }
+      paint(g,a,W,H,theme);
+    }
+    g.restore();
   };
   useLayoutEffect(()=>{
     const resize=()=>{
       const rect=stable.current?.parentElement?.getBoundingClientRect();if(!rect?.width||!rect.height)return;
       const ratio=Math.min(2.6,window.devicePixelRatio||1,Math.sqrt(6200000/(rect.height*rect.width)),14500/rect.height);
-      for(const c of [stable.current,live.current]){c.width=rect.width*ratio;c.height=rect.height*ratio}
+      for(const c of [stable.current,live.current]){
+        if(c.width!==Math.floor(rect.width*ratio))c.width=rect.width*ratio;
+        if(c.height!==Math.floor(rect.height*ratio))c.height=rect.height*ratio;
+      }
       draw(stable.current,list);
     };
     const ro=new ResizeObserver(resize);ro.observe(stable.current.parentElement);resize();
     return ()=>{ro.disconnect();cancelAnimationFrame(raf.current)};
-  },[p,list,dark]);
-  const point=(e,box)=>[Math.min(1,Math.max(0,(e.clientX-box.left)/box.width)),Math.min(1,Math.max(0,(e.clientY-box.top)/box.height)),e.pressure||.5];
+  },[p,list,dark,view,sheet,loaded]);
+  const point=(e,box)=>view?[(e.clientX-box.left-view.x)/(W*view.s),(e.clientY-box.top-view.y)/(H*view.s),e.pressure||.5]:[Math.min(1,Math.max(0,(e.clientX-box.left)/box.width)),Math.min(1,Math.max(0,(e.clientY-box.top)/box.height)),e.pressure||.5];
   function start(e){
     if(!pen||pen.tool==='hand'||drag.current||pen.stylus&&e.pointerType==='touch')return;
     if(e.button!==0&&e.button!==5)return;
@@ -63,11 +211,15 @@ export function InkLayer({list,pen,onCommit,dark,p}){
     for(const raw of points){
       const [x,y,f]=point(raw,rect),prev=stroke.points.at(-1);
       if(stroke.tool==='erase'){
-        d.filtered=d.filtered.filter(a=>!touches(a,x*rect.width,y*rect.height,rect.width,rect.height));continue;
+        const w=view?W:rect.width,h=view?H:rect.height;
+        d.filtered=d.filtered.filter(a=>!touches(a,x*w,y*h,w,h,9/(view?.s||1)));continue;
       }
-      if(Math.hypot((prev[0]-x)*rect.width,(prev[1]-y)*rect.height)<.65)continue;
+      if(Math.hypot((prev[0]-x)*(view?W*view.s:rect.width),(prev[1]-y)*(view?H*view.s:rect.height))<.65)continue;
       const coords=[+x.toFixed(5),+y.toFixed(5),+f.toFixed(3)];
-      if(['pen','marker'].includes(stroke.tool))stroke.points.push(coords);
+      if(['pen','marker'].includes(stroke.tool)){
+        const k=raw.type==='pointerup'?1:1/(1+stroke.stability*.28);
+        stroke.points.push(coords.map((v,i)=>i===2?v:+(prev[i]+k*(v-prev[i])).toFixed(6)));
+      }
       else stroke.points[1]=coords;
     }
     if(!raf.current)raf.current=requestAnimationFrame(()=>{
@@ -85,10 +237,11 @@ export function InkLayer({list,pen,onCommit,dark,p}){
     if(cancelled){draw(stable.current,list);return}
     onCommit(d.stroke.tool==='erase'?d.filtered:[...list,d.stroke]);
   }
+  if(cancel)cancel.current=()=>{if(drag.current)finish({pointerId:drag.current.id},true)};
   return <>
     <canvas aria-hidden="true" className="inkLayer" ref={stable}/>
     <canvas ref={live} aria-label="手写区域" className={'inkLayer liveInk '+(pen&&pen.tool!=='hand'?'writing':'')}
-      style={{touchAction:pen?.stylus?'pan-x pan-y':'none'}}
+      style={{touchAction:!view&&pen?.stylus?'pan-x pan-y':'none'}}
       onPointerDown={start} onPointerMove={move} onPointerUp={e=>finish(e)} onPointerCancel={e=>finish(e,true)} onLostPointerCapture={e=>finish(e,true)} onContextMenu={e=>e.preventDefault()}/>
   </>
 }

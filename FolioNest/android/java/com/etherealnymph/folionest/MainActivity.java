@@ -23,7 +23,7 @@ import javax.net.ssl.HttpsURLConnection;
 import static com.etherealnymph.folionest.Library.obj;
 
 public final class MainActivity extends Activity {
-    static final int DIRECTORY=40,IMPORT=41,EXPORT=42,RESTORE=43;
+    static final int DIRECTORY=40,IMPORT=41,EXPORT=42,RESTORE=43,CAMERA=44,PICTURE=45;
     static final String HOME="https://folio.local/index.html";
     final ExecutorService files=Executors.newSingleThreadExecutor();
     final ExecutorService network=Executors.newFixedThreadPool(2);
@@ -196,6 +196,14 @@ public final class MainActivity extends Activity {
               case "appearance":
                   getSharedPreferences("ui",MODE_PRIVATE).edit().putString("theme",m.optString("theme","system")).apply();
                   applyTheme();reply(m,obj(),null);return;
+              case "camera":launch(new Intent(android.provider.MediaStore.ACTION_IMAGE_CAPTURE),m,CAMERA);return;
+              case "picture":launch(new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("image/*"),m,PICTURE);return;
+              case "light":{
+                  WindowManager.LayoutParams attrs=getWindow().getAttributes();
+                  attrs.screenBrightness=(float)m.optDouble("value",-1);
+                  getWindow().setAttributes(attrs);reply(m,obj(),null);return;
+              }
+              case "stopSpeech":waiting=null;if(voice!=null)voice.stop();reply(m,obj(),null);return;
               case "speech":speech(m);return;
               case "minimize":moveTaskToBack(true);reply(m,obj(),null);return;
               case "quit":finish();return;
@@ -218,7 +226,24 @@ public final class MainActivity extends Activity {
         files.execute(()->{
             try{
                 Uri uri=data.getData();
-                if(code==DIRECTORY){
+                if(code==CAMERA||code==PICTURE){
+                    android.graphics.Bitmap bm;
+                    if(code==CAMERA)bm=(android.graphics.Bitmap)data.getParcelableExtra("data");
+                    else{
+                        if(uri==null||!"content".equals(uri.getScheme()))throw new IOException("未选择图片。");
+                        android.graphics.BitmapFactory.Options options=new android.graphics.BitmapFactory.Options();
+                        options.inJustDecodeBounds=true;
+                        try(InputStream in=getContentResolver().openInputStream(uri)){android.graphics.BitmapFactory.decodeStream(in,null,options);}
+                        options.inSampleSize=1;
+                        while(Math.max(options.outWidth,options.outHeight)/options.inSampleSize>1600)options.inSampleSize*=2;
+                        options.inJustDecodeBounds=false;
+                        try(InputStream in=getContentResolver().openInputStream(uri)){bm=android.graphics.BitmapFactory.decodeStream(in,null,options);}
+                    }
+                    if(bm==null)throw new IOException("设备没有返回可用的图片。");
+                    ByteArrayOutputStream out=new ByteArrayOutputStream();
+                    bm.compress(android.graphics.Bitmap.CompressFormat.JPEG,85,out);bm.recycle();
+                    reply(m,obj("photo","data:image/jpeg;base64,"+Base64.encodeToString(out.toByteArray(),Base64.NO_WRAP)),null);
+                }else if(code==DIRECTORY){
                     JSONObject status=library.grant(uri,data.getFlags());
                     ui.post(()->{
                         if(dead)return;

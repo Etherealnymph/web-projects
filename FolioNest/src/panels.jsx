@@ -6,6 +6,7 @@ import {compute,lineup} from './tasks.js';
 import {clip,pageLabel,titleAt} from './core.js';
 import {native} from './host.js';
 import {get} from './db.js';
+import {FlipChoice,canFlow} from './flow.jsx';
 // If the panel was dismissed while an optional model request was pending,
 // show a short-lived in-app link, based solely on a verified local record.
 export function FoundNotice(){
@@ -134,23 +135,35 @@ function Chat(){
 }
 function Outline(){
   const {book,pane,turn,active,setPanel,notes}=useApp();
-  const [tab,choose]=useState('toc');
+  const [tab,choose]=useState('toc'),[desc,reverse]=useState(false);
   const markers=notes[book.id].flags;
   const list=tab==='flags'?markers.map(p=>({p,t:titleAt(book,p)||pageLabel(book,p)})):
     book.outline?.length?book.outline:Array.from({length:book.count},(_,p)=>({p,t:notes[book.id].titles[p]||pageLabel(book,p)}));
   const [query,set]=useState('');
   const items=list.filter(x=>!query||x.t.toLowerCase().includes(query.toLowerCase())||String(x.p+1)===query);
-  const [n,more]=useState(120);
+  const [n,more]=useState(120),[offset,startAt]=useState(0),current=useRef();
   const head=list.findLast?.(x=>x.p<=pane.p)||[...list].reverse().find(x=>x.p<=pane.p);
+  useLayoutEffect(()=>{
+    if(!head||tab!=='toc'||query){startAt(0);return}
+    const i=desc?list.length-1-list.indexOf(head):list.indexOf(head);
+    startAt(Math.max(0,i-50));more(120);
+  },[desc,tab,query,book.id]);
+  useLayoutEffect(()=>{
+    current.current?.querySelector('.chosen')?.scrollIntoView({block:'nearest'});
+  },[offset,desc,tab,query,book.id]);
   return <div className="panelScroll">
-    <Choice label="目录或书签" value={tab} options={[['toc','目录'],['flags','书签 · '+markers.length]]} onChange={choose}/>
+    <h3 className="cut">{book.title}</h3><small>{book.author||'佚名'}</small>
+    <div className="tocMeta">{book.outline?.length?'共 '+book.outline.length+' 章':'共 '+book.count+' 页'}<button onClick={()=>reverse(!desc)}><I i="ArrowUpDown" n={16}/>{desc?'正序':'倒序'}</button></div>
+    <Choice label="目录或书签" value={tab} options={[['toc','目录'],['flags','书签 · '+markers.length],['notes','笔记']]} onChange={v=>{choose(v);set('')}}/>
+    {tab==='notes'?<Notes/>:<>
     {list.length>10&&<input className="tocSearch" type="search" placeholder="搜索章节或页码" value={query} onInput={e=>set(e.target.value)}/>}
-    <div className="outlineList">{items.slice(0,n).map((a,i)=>
+    {offset>0&&<button className="btn pale" onClick={()=>{const delta=Math.min(120,offset);startAt(offset-delta);more(n+delta)}}>显示前面的章节</button>}
+    <div className="outlineList" ref={current}>{(desc?items.reverse():items).slice(offset,offset+n).map((a,i)=>
       <button key={i} style={{paddingLeft:(12+Math.min(3,(a.level||1)-1)*10)+'px'}} className={(tab==='flags'?a.p===pane.p:head===a)?'chosen':''}
         onClick={()=>{turn(active,a.p);if(innerWidth<940)setPanel('')}}><span>{a.t}</span><small>{a.p+1}</small></button>)}
     </div>
     {!items.length&&<Empty icon="Bookmark" title={tab==='flags'?'暂无书签':'没有匹配章节'}/>}
-    {items.length>n&&<button className="btn pale" onClick={()=>more(n+160)}>显示更多</button>}
+    {items.length>offset+n&&<button className="btn pale" onClick={()=>more(n+160)}>显示更多</button>}</>}
   </div>
 }
 function FindInPage(){
@@ -175,6 +188,7 @@ function FindInPage(){
 function ReaderLook(){
   const {prefs,preference,book,setPanel}=useApp();
   return <div className="panelScroll stack">
+    {canFlow(book)&&<div className="field"><b>翻页方式</b><FlipChoice/><small>轻点正文中央进入专注阅读，轻点两侧翻页。上下模式可连续跨章。</small></div>}
     <div className="field"><b>阅读纸色</b>
       <Choice label="纸色" value={prefs.paper} onChange={paper=>preference({paper})} options={[['auto','主题'],['warm','暖白'],['leaf','青绿'],['night','夜读']]}/>
     </div>
@@ -183,9 +197,17 @@ function ReaderLook(){
     </div>
     {[['font','字号',14,38,1,' px'],['line','行距',1.3,2.5,.05,' 倍'],['measure','行宽',480,1050,10,' px']].map(([k,n,min,max,step,u])=>
       <label className="field"><b>{n}　{prefs[k]}{u}</b><input type="range" min={min} max={max} step={step} value={prefs[k]} onInput={e=>preference({[k]:+e.target.value})}/></label>)}
+    {canFlow(book)&&<>
+      <label className="field"><b>阅读亮度　{prefs.systemLight?'跟随系统':prefs.brightness+'%'}</b>
+        <input type="range" aria-label="亮度" min="30" max="100" value={prefs.systemLight?100:prefs.brightness} onInput={e=>preference({brightness:+e.target.value,systemLight:false})}/>
+      </label>
+      <label><input type="checkbox" checked={prefs.systemLight} onChange={e=>preference({systemLight:e.target.checked})}/> 跟随系统亮度</label>
+      <label className="field"><b>自动阅读速度　{prefs.speed} px/s</b><input type="range" min="10" max="100" value={prefs.speed} onInput={e=>preference({speed:+e.target.value})}/></label>
+    </>}
+    <div className="field"><b>边栏位置</b><Choice label="边栏位置" value={prefs.side||'right'} onChange={side=>preference({side})} options={[['left','左侧'],['right','右侧']]}/></div>
     <div className="printSample" style={{fontFamily:'var(--'+prefs.face+')',fontSize:prefs.font+'px',lineHeight:prefs.line}}>纸上的风景，留给下一次相遇。</div>
     <p className="minor">文字排版作用于电子书正文。PDF 和幻灯片可使用底部缩放按钮。</p>
-    <button className="btn pale" onClick={()=>preference({font:19,face:'serif',line:1.92,measure:730,paper:'auto'})}>恢复阅读默认值</button>
+    <button className="btn pale" onClick={()=>preference({font:19,face:'serif',line:1.92,measure:730,paper:'auto',systemLight:true,flip:'scroll',speed:25})}>恢复阅读默认值</button>
   </div>
 }
 function Notes(){

@@ -14,7 +14,7 @@
 | Android | [GuanlanInsight 1.4.5](GuanlanInsight-1.4.5.zip) · [APK](../portal/assets/downloads/GuanlanInsight-1.4.5.apk) | 阅读体悟集、整理心得，按访问权限批量导出 Markdown，一键返回观澜。 |
 | Android | [DimScreen 1.1.3](DimScreen-1.1.3.zip) · [APK](../portal/assets/downloads/DimScreen-1.1.3.apk) | 通过悬浮球、快捷开关或桌面图标锁屏。 |
 | Android | [DimTap 1.1.3](DimTap-1.1.3.zip) · [APK](../portal/assets/downloads/DimTap-1.1.3.apk) | 轻触图标锁屏，长按调整显示设置。 |
-| Windows 与 Android | [FolioNest 1.0.1](FolioNest-1.0.1.zip) · [APK](../portal/assets/downloads/FolioNest-1.0.1.apk) · [在线体验](../FolioNest/index.html) | 建立个人书库，双开阅读电子书和课件。可在扫描页识别文字、手写白板和导出笔记，按记得的片段让 AI 找到原页。 |
+| Windows 与 Android | [FolioNest 1.0.2](FolioNest-1.0.2.zip) · [APK](../portal/assets/downloads/FolioNest-1.0.2.apk) · [在线体验](../FolioNest/index.html) | 支持上下连续跨章阅读、仿真翻页、双开对照和无限白板。可识别扫描页文字、导出笔记和用 AI 找书。 |
 | Windows 与 Android | [PocketArcade 2.4.1](PocketArcade-2.4.1.zip) · [APK](../portal/assets/downloads/PocketArcade-2.4.1.apk) | 101 款离线游戏和 42 个在线入口，可在应用内或默认浏览器打开。内置新版 Starbloom 等四款游戏，可骑乘并导入导出星图存档。 |
 | Windows 与 Android | [OrbitPix 2.1.1](OrbitPix-2.1.1-Windows-Android.zip) · [APK](../portal/assets/downloads/OrbitPix-2.1.1.apk) · [视频剪辑](../OrbitPix/app/index.html#video) | 照片和视频画面离线识字，可提取字幕或接入语音转写。支持图像处理、多角度建模、剪辑、配音与双语字幕。 |
 | Windows 与 Android | [SakuraRoute 1.0.2](SakuraRoute.zip) · [APK](../portal/assets/downloads/SakuraRoute-1.0.2.apk) | 管理网站分流规则，查询域名解析地址和 IP 属地。手机端可导入、合并、另存配置。 |

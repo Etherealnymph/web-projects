@@ -24,7 +24,7 @@ groups=[
  ('dimscreen','DimScreen','1.1.3','dimscreen.png','通过悬浮球、快捷开关或桌面图标锁屏。'),
  ('dimtap','DimTap','1.1.3','dimtap.png','轻触图标锁屏，长按调整显示设置。')]),
  ('cross','Windows 与 Android','安装后可在设置中检查更新。Android 可选本地 APK。Windows 请完整解压 ZIP，更新前保存工作并正常退出。',[
- ('folionest','FolioNest','1.0.1','../FolioNest/art/icon.svg','建立个人书库，双开阅读电子书和课件。可在扫描页识别文字、手写白板和导出笔记，按记得的片段让 AI 找到原页。'),
+ ('folionest','FolioNest','1.0.2','../FolioNest/art/icon.svg','支持上下连续跨章阅读、仿真翻页、双开对照和无限白板。可识别扫描页文字、导出笔记和用 AI 找书。'),
  ('pocketarcade','PocketArcade','2.4.1','pocketarcade.png','101 款离线游戏和 42 个在线入口，可在应用内或默认浏览器打开。内置新版 Starbloom 等四款游戏，可骑乘并导入导出星图存档。'),
  ('orbitpix','OrbitPix','2.1.1','../OrbitPix/app/assets/icon-256.png','照片和视频画面离线识字，可提取字幕或接入语音转写。支持图像处理、多角度建模、剪辑、配音与双语字幕。'),
  ('sakura','SakuraRoute','1.0.2','sakuraroute.svg?v=2','管理网站分流规则，查询域名解析地址和 IP 属地。手机端可导入、合并、另存配置。'),

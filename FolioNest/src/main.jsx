@@ -14,7 +14,7 @@ import {modifyChat} from './assistant.js';
 import './ui.css';
 import './reader.css';
 
-const base={theme:'system',size:15,width:0,font:19,line:1.92,face:'serif',paper:'auto',measure:730,sort:'recent',layout:'grid',move:true,clock:false};
+const base={theme:'system',size:15,width:0,font:innerWidth<=660?21:19,line:1.92,face:innerWidth<=660?'sans':'serif',paper:'auto',measure:730,sort:'recent',layout:'grid',move:true,clock:false,flip:'scroll',brightness:100,systemLight:true,speed:25};
 function appearance(){try{return {...base,...JSON.parse(localStorage.folioLook||'{}')}}catch{return base}}
 const night=matchMedia('(prefers-color-scheme:dark)');
 const inRange=(v,n)=>Math.min(n-1,Math.max(0,Number(v)||0));
@@ -132,7 +132,7 @@ function App(){
   function open(b,p=b?.page||0,hit='',side=false){
     if(!b)return say('这本书已不在当前书库中。');
     p=inRange(p,b.count);
-    const data={id:b.id,p,key:uuid(),hit};
+    const data={id:b.id,p,key:uuid(),hit,resume:!hit&&p===b.page};
     setDialog(null);setDrawer(false);setQuiet(false);setPinQuote('');select(null);
     if(side||split){
       setPanes([panes[0]||data,data]);setActive(1);splitSet(false);markRatio(50);
@@ -152,11 +152,15 @@ function App(){
     setPanes(items);setActive(0);markRatio(50);splitSet(false);
     setDialog(null);setDrawer(false);setQuiet(false);setPinQuote('');select(null);setPanel('');
   }
+  function track(i,id,p){
+    setPanes(old=>old.map((v,j)=>j===i&&v.id===id?{...v,p,hit:''}:v));
+    edit(id,{page:p,last:Date.now()},false);
+  }
   function turn(i,p,hit='',nextCount){
     const item=panes[i],b=state.books.find(b=>b.id===item?.id);if(!b)return;
     const n=inRange(p,nextCount||b.count);
     select(null);setPinQuote('');
-    setPanes(old=>old.map((v,j)=>j===i?{...v,p:n,hit}:v));
+    setPanes(old=>old.map((v,j)=>j===i?{...v,p:n,hit,resume:false,jump:(v.jump||0)+1}:v));
     setActive(i);edit(b.id,{page:n,last:Date.now()},false);
   }
   function closePane(i){
@@ -167,6 +171,7 @@ function App(){
     setPanes([]);setActive(0);select(null);setPinQuote('');setPanel('');setDrawer(false);setDialog(null);setQuiet(false);splitSet(false);
     if(section)setWhere(section);
     window.speechSynthesis?.cancel();
+    if(android)host('stopSpeech').catch(()=>{});
     flush().catch(()=>{});
   }
   function sidebar(type,quote=''){
@@ -256,7 +261,7 @@ function App(){
         if(dialog&&e.isTrusted&&document.querySelector('dialog[open]'))return;
         e.preventDefault();escape();return;
       }
-      if(busy||dialog)return;
+      if(busy||dialog||e.defaultPrevented)return;
       const ctrl=e.ctrlKey||e.metaKey;
       if(ctrl&&e.key.toLowerCase()==='k'){e.preventDefault();dialogFor('find');return;}
       if(ctrl&&e.key.toLowerCase()==='s'){e.preventDefault();flush().then(()=>say('已保存')).catch(()=>{});return;}
@@ -270,12 +275,12 @@ function App(){
     window.addEventListener('keydown',key);return ()=>window.removeEventListener('keydown',key);
   });
   if(failure)return <Empty icon="Info" title="书库暂时无法打开"><p>{failure}</p><button className="btn main" onClick={()=>location.reload()}>重试</button></Empty>;
-  const value={prefs,preference,...state,where,home,open,readPair,turn,closePane,active,setActive,panes,pane,book,reading,split,findPair,
+  const value={prefs,preference,...state,where,home,open,readPair,turn,track,closePane,active,setActive,panes,pane,book,reading,split,findPair,
     ratio,markRatio,drawer,setDrawer,selection,select,quiet,setQuiet,panel,setPanel,sidebar,pinQuote,setPinQuote,dialog,dialogFor,
     setDialog:d=>{setDialog(d);if(!d)splitSet(false)},edit,annotate,noteFor,rootPath,setRootPath,say,run,go,flush,refresh,board,directory,
     addFiles,organize,forget,busy,setBusy,saveState,knownMode};
   return <Context.Provider value={value}>
-    <div className={'layout '+(reading?'isReader ':'')+(panel?'withPanel ':'')+(quiet?'quiet ':'')+(drawer?'navOpen ':'')+(prefs.width?'constrained ':'')} onDragOver={e=>{if(e.dataTransfer?.types.includes('Files'))e.preventDefault()}}
+    <div className={'layout '+(reading?'isReader ':'')+(prefs.side==='left'?'leftPanel ':'')+(panel?'withPanel ':'')+(quiet?'quiet ':'')+(drawer?'navOpen ':'')+(prefs.width?'constrained ':'')} onDragOver={e=>{if(e.dataTransfer?.types.includes('Files'))e.preventDefault()}}
       onDrop={e=>{e.preventDefault();if(!dialog&&!native&&!busy&&e.dataTransfer?.files.length)dialogFor('import',{files:[...e.dataTransfer.files]})}}>
       {!reading&&<Nav/>}
       {drawer&&<button className="scrim navScrim" onClick={()=>setDrawer(false)} aria-label="关闭导航"/>}

@@ -10,8 +10,8 @@ $env:npm_config_cache=Join-Path $root 'build/cache'
 }
 $env:ANDROID_USER_HOME=Join-Path $root 'build/android'
 if(!$env:JAVA_HOME -or !$env:ANDROID_HOME){throw 'Set JAVA_HOME to JDK 17 and ANDROID_HOME to an Android SDK with API 34 and Build Tools 34.0.0.'}
-$bt=Join-Path $env:ANDROID_HOME 'build-tools/34.0.0'
-$platform=Join-Path $env:ANDROID_HOME 'platforms/android-34/android.jar'
+$bt=if($env:FOLIO_BUILD_TOOLS){$env:FOLIO_BUILD_TOOLS}else{Join-Path $env:ANDROID_HOME 'build-tools/34.0.0'}
+$platform=if($env:FOLIO_ANDROID_JAR){$env:FOLIO_ANDROID_JAR}else{Join-Path $env:ANDROID_HOME 'platforms/android-34/android.jar'}
 $env:Path="$env:JAVA_HOME\bin;$bt;$env:Path"
 function Assert-BuildResult([string]$Name) {
     if($LASTEXITCODE -ne 0){throw "$Name failed ($LASTEXITCODE)"}
@@ -46,7 +46,8 @@ if($Unsigned){Write-Output "Unsigned $stage/aligned.apk";return}
 # DPAPI protects the per-project signing identity at rest. Never embed it or its password in source archives.
 $identity='.signing/FolioNest.dpapi'
 $ephemeral=Join-Path $env:TEMP ("folionest-"+[guid]::NewGuid().ToString('N')+'.p12')
-$apk='dist/FolioNest-1.0.1.apk'
+$version=(Get-Content -LiteralPath release.json -Raw|ConvertFrom-Json).version
+$apk="dist/FolioNest-$version.apk"
 try {
     if(!(Test-Path -LiteralPath $identity)){
         if(Test-Path -LiteralPath $apk){throw 'The protected signing identity is missing. Refusing to overwrite the installed application build with another key.'}

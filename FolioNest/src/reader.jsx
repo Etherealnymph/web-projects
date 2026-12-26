@@ -1,11 +1,13 @@
 import {useState,useLayoutEffect,useEffect,useRef} from 'preact/hooks';
-import {useApp,useMeasure,I,Icon,Empty} from './view.jsx';
+import {useApp,useMeasure,I,Icon} from './view.jsx';
 import {PageContent,useMarks} from './surface.jsx';
-import {get,readPage,storePages} from './db.js';
-import {firstPen,InkTools,InkLayer} from './ink.jsx';
-import {titleAt,clip,pageLabel} from './core.js';
+import {readPage,storePages} from './db.js';
+import {firstPen,InkTools,InkLayer,Plane} from './ink.jsx';
+import {titleAt,pageLabel} from './core.js';
 import {host,android} from './host.js';
 
+import {Flow,canFlow} from './flow.jsx';
+import './flow.css';
 const none=[];
 function SelectionTools(){
   const {selection,select,noteFor,books,sidebar,say,dialogFor,setActive}=useApp();
@@ -19,15 +21,15 @@ function SelectionTools(){
     <Icon i="X" label="取消选字" n={14} onClick={()=>select(null)}/>
   </div>
 }
-function Footer({b,item,index,scale,zoom,board,newPage}){
-  const {turn,dialogFor}=useApp();
-  const [value,edit]=useState(String(item.p+1)),[drag,sliding]=useState(null),[showZoom,see]=useState(false);
+function Footer({b,item,index,scale,zoom,board,newPage,step,plane,atStart,atEnd}){
+  const {turn}=useApp();
+  const [value,edit]=useState(String(item.p+1)),[drag,sliding]=useState(null);
   useEffect(()=>{edit(String(item.p+1));sliding(null)},[item.p]);
   const jump=()=>{const v=Number(value);if(Number.isInteger(v)&&v>0&&v<=b.count)turn(index,v-1);else edit(String(item.p+1))};
   return <div className="turnBar">
-    <Icon i="ChevronLeft" label="上一页" disabled={item.p<1} onClick={()=>turn(index,item.p-1)}/>
+    <Icon i="ChevronLeft" label="上一页" disabled={atStart??item.p<1} onClick={()=>step?step(-1):turn(index,item.p-1)}/>
     <div className="jump">
-      <input aria-label="跳转到页码" inputMode="numeric" value={value} onFocus={e=>e.target.select()} onInput={e=>edit(e.target.value)} onKeyDown={e=>{if(e.key==='Enter')e.target.blur()}} onBlur={jump}/>
+      <input aria-label="跳转到页码" inputMode="numeric" value={value} onFocus={e=>e.target.select()} onInput={e=>edit(e.target.value)} onKeyDown={e=>{if(e.key==='Enter')e.target.blur()}} onBlur={()=>{if(value!==String(item.p+1))jump()}}/>
       <span>/ {b.count}</span>
     </div>
     <label className="seek">
@@ -36,27 +38,35 @@ function Footer({b,item,index,scale,zoom,board,newPage}){
         onPointerUp={e=>{if(drag!=null){turn(index,+e.target.value);sliding(null)}}}/>
       {drag!=null&&<small>{drag+1}</small>}
     </label>
-    <Icon i="ChevronRight" label="下一页" disabled={item.p>=b.count-1} onClick={()=>turn(index,item.p+1)}/>
+    <Icon i="ChevronRight" label="下一页" disabled={atEnd??item.p>=b.count-1} onClick={()=>step?step(1):turn(index,item.p+1)}/>
     {board&&<Icon i="FilePlus2" label="新建白板页" onClick={newPage}/>}
     <div className="cutline"/>
+    {board?<><Icon i="ZoomOut" label="缩小" onClick={()=>plane.current(.8)}/>
+      <button className="zoomValue" title="回到原点" onClick={()=>plane.current('home')}>{Math.round(scale*100)}%</button>
+      <Icon i="ZoomIn" label="放大" onClick={()=>plane.current(1.25)}/>
+      <Icon i="Maximize" label="查看全部笔迹" onClick={()=>plane.current('fit')}/>
+      <Icon i="Pin" label="回到白板原点" onClick={()=>plane.current('home')}/></>:<>
     <Icon i="ZoomOut" label="缩小" disabled={scale<=.61} onClick={()=>zoom(Math.max(.6,scale-.15))} n={17}/>
     <button className="zoomValue" title="恢复缩放" onClick={()=>zoom(1)}>{Math.round(scale*100)}%</button>
-    <Icon i="ZoomIn" label="放大" disabled={scale>=2.79} onClick={()=>zoom(Math.min(2.8,scale+.15))} n={17}/>
+    <Icon i="ZoomIn" label="放大" disabled={scale>=2.79} onClick={()=>zoom(Math.min(2.8,scale+.15))} n={17}/></>}
   </div>
 }
-function Pane({b,index,item,writing,setWriting}){
+function Pane({b,index,item,writing,setWriting,mobile,menu,setMenu,controls}){
   const {active,panes,notes,prefs,setActive,annotate,select,quiet,setQuiet,turn,closePane,dialogFor,run,say,panel}=useApp();
   const {p}=item,split=panes.length>1,board=b.kind==='board',pdf=b.kind==='pdf',slide=b.kind==='pptx';
-  const fixed=board||pdf||slide;
+  const fixed=board||pdf||slide,plane=useRef();
+  const flowing=canFlow(b)&&!writing;
   const m=notes[b.id],ink=m.ink[p]||none;
-  const [raw,load]=useState(null),[scale,zoom]=useState(1),[pen,setPen]=useState(firstPen);
+  const [raw,load]=useState(null),[scale,zoom]=useState(1),[pen,setPen]=useState(()=>{try{return {...firstPen,...JSON.parse(localStorage.folioPen||'{}'),tool:'pen'}}catch{return firstPen}});
+  useEffect(()=>{try{localStorage.folioPen=JSON.stringify(pen)}catch{}},[pen]);
+  useLayoutEffect(()=>{controls.planes.current[item.key]=plane;return ()=>{delete controls.planes.current[item.key]}},[item.key]);
   const [undo,setUndo]=useState([]),[redo,setRedo]=useState([]);
   const [wrap,width]=useMeasure(),page=useRef(null),scroll=useRef(null),[ready,rendered]=useState(0);
   const [error,fail]=useState(''),[height,setHeight]=useState(0),touch=useRef(null);
   const mode=board||writing;
   const sheet=m.styles[p]||m.styles[0]||'dots';
   const data=raw?.p===p?raw.content:null;
-  const max=board?1120:pdf?1030:slide?1800:prefs.measure+108;
+  const max=pdf?1030:slide?1800:prefs.measure+108;
   const usable=Math.max(1,width-(width<600?fixed?16:0:42));
   const slideFit=slide&&height&&data?.slide?(height-58)*data.slide.w/data.slide.h:Infinity;
   const normal=Math.min(usable,max,Math.max(Math.min(usable,380),slideFit));
@@ -68,12 +78,16 @@ function Pane({b,index,item,writing,setWriting}){
   },[]);
   useLayoutEffect(()=>{
     let alive=true;setUndo([]);setRedo([]);fail('');rendered(0);
-    scroll.current.scrollTop=scroll.current.scrollLeft=0;
-    if(!board)readPage(b.id,p).then(content=>{if(alive){load({p,content});if(!pdf)rendered(1)}}).catch(e=>alive&&fail(e.message));
+    if(!flowing)scroll.current.scrollTop=scroll.current.scrollLeft=0;
+    if(!board&&!flowing)readPage(b.id,p).then(content=>{if(alive){load({p,content});if(!pdf)rendered(1)}}).catch(e=>alive&&fail(e.message));
     return ()=>{alive=false};
-  },[b.id,p]);
+  },[b.id,p,flowing]);
   useMarks(page,scroll,index,m.entries,p,item.hit,ready,w);
-  function changeInk(list){annotate(b.id,prev=>({...prev,ink:{...prev.ink,[p]:list}}))}
+  const knownInk=useRef(ink);
+  useLayoutEffect(()=>{
+    if(knownInk.current!==ink){knownInk.current=ink;setUndo([]);setRedo([])}
+  },[ink]);
+  function changeInk(list){knownInk.current=list;annotate(b.id,prev=>({...prev,ink:{...prev.ink,[p]:list}}))}
   function commit(next){
     if(next===ink)return;
     setUndo(old=>[...old.slice(-38),ink]);setRedo([]);changeInk(next);
@@ -101,16 +115,17 @@ function Pane({b,index,item,writing,setWriting}){
   }
   useEffect(()=>{
     let timer;
-    const change=()=>{clearTimeout(timer);if(!mode)timer=setTimeout(selectText,265)};
+    const change=()=>{clearTimeout(timer);if(!mode&&!flowing)timer=setTimeout(selectText,265)};
     document.addEventListener('selectionchange',change);
     return ()=>{clearTimeout(timer);document.removeEventListener('selectionchange',change)};
   });
   function start(e){
     if(index!==active)setActive(index);
     select(null);
-    if(!mode&&e.pointerType==='touch')touch.current={x:e.clientX,y:e.clientY,t:performance.now()};
+    if(!mode&&!flowing&&e.pointerType==='touch')touch.current={x:e.clientX,y:e.clientY,t:performance.now()};
   }
   function end(e){
+    if(flowing)return;
     if(touch.current&&!mode&&scale<=1&&e.pointerType==='touch'){
       const {x,y,t}=touch.current;touch.current=null;
       if(performance.now()-t<430&&Math.abs(e.clientX-x)>74&&Math.abs(e.clientY-y)<38&&!window.getSelection()?.toString()){
@@ -119,29 +134,30 @@ function Pane({b,index,item,writing,setWriting}){
     }
     if(!mode)requestAnimationFrame(selectText);
   }
-  const paper=prefs.paper,shade=paper==='night'||paper==='auto'&&document.documentElement.classList.contains('night');
-  const classes='paperContent '+(fixed?'fixed ':'prose ')+(board?'boardPaper sheet '+sheet:'')+(mode?' drawing':'');
-  const h=board?Math.max(360,Math.round(w*1.28)):null;
-  return <section ref={wrap} className={'readerPane '+(active===index?'selected ':'')+'tone-'+paper}
+  const paper=prefs.paper,shade=paper==='night'||paper==='slate'||paper==='auto'&&document.documentElement.classList.contains('night');
+  const classes='paperContent '+(fixed?'fixed ':'prose ')+(mode?' drawing':'');
+  return <section ref={wrap} className={'readerPane '+(active===index?'selected ':'')+'tone-'+paper+(flowing?' flowing':'')+(board?' planePane':'')}
     aria-label={'阅读窗格 '+(index+1)} onPointerDown={start} onPointerUp={end}>
     {split&&<header className="paneHead"><b className="cut">{b.title}</b><small className="cut">{pageLabel(b,p)}</small><div className="flow"/><Icon i="X" label="关闭这个窗格" n={16} onClick={()=>closePane(index)}/></header>}
     {mode&&<InkTools pen={pen} onChange={setPen} undo={undoLast} redo={redoLast} canUndo={!!undo.length} canRedo={!!redo.length}
-      board={board} style={sheet} onPaper={()=>dialogFor('paper',{b,p,sheet})}
+      board={board} onImage={action=>plane.current(action)} style={sheet} onPaper={()=>dialogFor('paper',{b,p,sheet})}
       close={()=>setWriting(false)} clear={()=>{if(ink.length)dialogFor('clear',{apply:()=>commit([])})}}/>}
-    <div className="pageScroll" ref={scroll} tabIndex="0" onScroll={()=>select(null)}>
+    <div className={'pageScroll'+(flowing?' flowScroll':'')} ref={scroll} tabIndex="0" onScroll={()=>select(null)}>
+      {flowing?<Flow {...{b,index,item,scroll,width,height,scale,zoom,mobile,menu,setMenu,controls,Footer}}/>:
+      board?<Plane key={p} id={b.id} p={p} list={ink} pen={pen} onCommit={commit} dark={shade} sheet={sheet} controls={plane} onScale={zoom}/>:
       <div className="pageCenter" style={{minWidth:w+'px'}}>
-        <article key={p} className={classes} style={{width:w+'px',minHeight:fixed?0:Math.max(200,height-(width<600?0:42))+'px',height:h?h+'px':null,
+        <article key={p} className={classes} style={{width:w+'px',minHeight:fixed?0:Math.max(200,height-(width<600?0:42))+'px',
           '--pitch':w/31+'px','--readfont':scale*prefs.font+'px','--leading':prefs.line,'--face':'var(--'+prefs.face+')'}}>
-          {!board&&<div className="words" ref={page}>
+          <div className="words" ref={page}>
             {error?<p className="warn">{error}</p>:<PageContent b={b} p={p} data={data} width={w} done={()=>rendered(a=>a+1)}/>}
-          </div>}
+          </div>
           {(mode||ink.length>0)&&<InkLayer list={ink} pen={mode?pen:null} onCommit={commit} dark={shade} p={p}/>}
         </article>
-      </div>
+      </div>}
     </div>
     {pdf&&!mode&&!quiet&&data&&(!data.text||m.ocr?.[p])&&<button className="ocrEntry" onClick={()=>dialogFor('scan',{b,p})}>
       <I i="ScanSearch" n={16}/><span className="cut">{m.ocr?.[p]?'识别文字 · '+m.ocr[p].slice(0,64):'扫描页 · 识别本页文字'}</span></button>}
-    <Footer {...{b,item,index,scale,zoom,board}} newPage={()=>run(addPage)}/>
+    {!flowing&&<Footer {...{b,item,index,scale,zoom,board,plane}} newPage={()=>run(addPage)}/>}
   </section>
 }
 export function Reader(){
@@ -150,6 +166,10 @@ export function Reader(){
   const split=panes.length>1;
   const marked=notes[book.id]?.flags.includes(pane.p);
   const writing=!!drawing[pane.key];
+  const [small,resizeSmall]=useState(innerWidth<=660),[menu,setMenu]=useState('');
+  useEffect(()=>{const f=()=>resizeSmall(innerWidth<=660);window.addEventListener('resize',f);return ()=>window.removeEventListener('resize',f)},[]);
+  const mobile=!split&&canFlow(book)&&!writing&&(small||quiet);
+  useEffect(()=>{setMenu('')},[pane.key,mobile,panel]);
   const toggle=k=>panel===k?setPanel(''):sidebar(k);
   function flag(){
     annotate(book.id,n=>({...n,flags:marked?n.flags.filter(p=>p!==pane.p):[...n.flags,pane.p].sort((a,b)=>a-b)}));
@@ -160,8 +180,20 @@ export function Reader(){
     const pos=vertical?(e.clientY-r.top)/r.height:(e.clientX-r.left)/r.width;
     markRatio(Math.max(26,Math.min(74,pos*100)));
   }
-  return <main className="reader">
-    {quiet?<Icon className="leaveQuiet" label="退出专注" i="Minimize" onClick={()=>setQuiet(false)}/>:<header className="readerTop">
+  const planes=useRef({}),[until,setUntil]=useState(0),[seconds,count]=useState(0);
+  const {say}=useApp();
+  useEffect(()=>{
+    if(!until)return;
+    const tick=()=>{
+      const left=Math.ceil((until-Date.now())/1000);
+      if(left<=0){setUntil(0);say('计时结束，休息一下吧。')}
+      else count(left);
+    };
+    tick();const timer=setInterval(tick,500);return ()=>clearInterval(timer);
+  },[until]);
+  const controls={planes,plane:action=>planes.current[pane.key]?.current?.(action),timer:mins=>setUntil(Date.now()+mins*60000),flag,marked,writing,draw:()=>draw({...drawing,[pane.key]:!writing})};
+  return <main className={mobile?"reader immersive":"reader"}>
+    {mobile?null:quiet?<Icon className="leaveQuiet" label="退出专注" i="Minimize" onClick={()=>setQuiet(false)}/>:<header className="readerTop">
       <Icon i="ArrowLeft" label="返回书架" onClick={()=>home()}/>
       <Icon i="List" label="章节目录" active={panel==='toc'} onClick={()=>toggle('toc')}/>
       <div className="readingName"><strong className="cut">{book.title}</strong><small className="cut">{saveState||titleAt(book,pane.p)||pageLabel(book,pane.p)}</small></div>
@@ -173,7 +205,7 @@ export function Reader(){
       <Icon i="NotebookPen" label="读书笔记" active={panel==='notes'} onClick={()=>toggle('notes')}/>
       <Icon i="Columns2" label={split?'结束双开':'双开'} className="duo" active={split} onClick={findPair}/>
       <button className={'assistantButton '+(panel==='ai'?'active':'')} aria-label="阅读助手" onClick={()=>toggle('ai')}><I i="Sparkles" n={18}/><span>AI 助手</span></button>
-      <Icon i="MoreHorizontal" label="阅读工具" onClick={()=>dialogFor('more',{flag,marked,writing,draw:()=>draw({...drawing,[pane.key]:!writing})})}/>
+      <Icon i="MoreHorizontal" label="阅读工具" onClick={()=>dialogFor('more',controls)}/>
     </header>}
     <div className={'sheets '+(split?'split':'')} ref={ref} style={{'--ratio':ratio+'%'}}>
       {panes.map((item,i)=>{
@@ -182,10 +214,11 @@ export function Reader(){
           {i===1&&<div role="separator" tabIndex="0" className="splitter" aria-label="调整双开比例" onPointerDown={e=>{e.currentTarget.setPointerCapture(e.pointerId);resize.current=true}}
             onPointerMove={adjust} onPointerUp={()=>resize.current=false} onPointerCancel={()=>resize.current=false} onDblClick={()=>markRatio(50)}
             onKeyDown={e=>{if(e.key.startsWith('Arrow')){e.stopPropagation();e.preventDefault();markRatio(Math.max(26,Math.min(74,ratio+(['ArrowUp','ArrowLeft'].includes(e.key)?-4:4))))}}}/>}
-          {b&&<Pane key={item.key} b={b} index={i} item={item} writing={!!drawing[item.key]} setWriting={v=>draw({...drawing,[item.key]:v})}/>}
+          {b&&<Pane key={item.key} {...{mobile,menu,setMenu,controls}} b={b} index={i} item={item} writing={!!drawing[item.key]} setWriting={v=>draw({...drawing,[item.key]:v})}/>}
         </>
       })}
     </div>
+    {!!until&&<button className="folioTimer" title="停止计时" onClick={()=>setUntil(0)}><I i="Timer" n={16}/>{Math.floor(seconds/60)}:{String(seconds%60).padStart(2,'0')} <I i="X" n={14}/></button>}
     <SelectionTools/>
   </main>
 }

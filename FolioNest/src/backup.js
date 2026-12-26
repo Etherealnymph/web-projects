@@ -1,6 +1,6 @@
 import {uuid} from './host.js';
 import {extension,basename,supported,clip} from './core.js';
-const tools=['pen','marker','text','rect','circle','line','arrow'];
+const tools=['pen','marker','text','rect','circle','line','arrow','photo'];
 export function mergeBackup(raw,b,previous){
   if(raw.length>48000000)throw Error('副本超过 48 MB。');
   const {schema,book,notes}=JSON.parse(raw);
@@ -21,13 +21,14 @@ export function mergeBackup(raw,b,previous){
   for(const [k,v] of Object.entries(notes.styles||{}))if(valid(+k)&&['blank','dots','lines','grid','cornell'].includes(v))styles[+k]=v;
   for(const [k,list]of Object.entries(notes.ink||{})){
     if(!valid(+k)||!Array.isArray(list))continue;
-    const target=[...(ink[+k]||[])],seen=new Set(target.map(a=>JSON.stringify([a.points,a.text,a.tool])));
+    const target=[...(ink[+k]||[])],seen=new Set(target.map(a=>JSON.stringify([a.points,a.text,a.tool,a.photo])));
     for(const a of list){
       if(!a||!tools.includes(a.tool)||!Array.isArray(a.points)||!a.points.length||a.points.length>120000)continue;
-      if(!a.points.every(pt=>Array.isArray(pt)&&pt.length===3&&pt.every(v=>Number.isFinite(v)&&v>=0&&v<=1)))continue;
-      const key=JSON.stringify([a.points,a.text,a.tool]);if(seen.has(key))continue;
-      seen.add(key);target.push({points:a.points,tool:a.tool,color:/^#[\da-f]{6}$/i.test(a.color)?a.color:'auto',
-        size:Math.min(12,Math.max(1,+a.size||3)),text:a.tool==='text'?String(a.text||'').slice(0,2000):undefined,pressure:!!a.pressure});
+      if(!a.points.every(pt=>Array.isArray(pt)&&pt.length===3&&pt.every((v,i)=>Number.isFinite(v)&&(i<2&&b.kind==='board'?Math.abs(v)<=Number.MAX_SAFE_INTEGER/1024:v>=0&&v<=1))))continue;
+      if(a.tool==='photo'&&(b.kind!=='board'||typeof a.photo!=='string'||a.photo.length>2500000||!/^data:image\/jpeg;base64,[a-zA-Z0-9+/]+=*$/.test(a.photo)))continue;
+      const key=JSON.stringify([a.points,a.text,a.tool,a.photo]);if(seen.has(key))continue;
+      seen.add(key);target.push({points:a.points,tool:a.tool,photo:a.tool==='photo'?a.photo:undefined,color:/^#[\da-f]{6}$/i.test(a.color)?a.color:'auto',
+        size:Math.min(12,Math.max(1,+a.size||3)),text:a.tool==='text'?String(a.text||'').slice(0,2000):undefined,pressure:!!a.pressure,tip:Math.min(100,Math.max(0,+a.tip||0)),sensitivity:Math.min(100,Math.max(0,Number.isFinite(a.sensitivity)?a.sensitivity:70))});
     }
     ink[+k]=target;
   }

@@ -1,14 +1,22 @@
 import {download,frame} from './host.js';
 import {notesText,pageLabel,clip} from './core.js';
 import {payload,jsonCopy} from './library.js';
-import {paint,paper} from './draw.js';
+import {paint,paper,boardFrame,W,H,grid,decodePhoto} from './draw.js';
 import {PDFDocument,degrees} from 'pdf-lib';
 const safeName=s=>s.replace(/[\\/:*?"<>|\x00-\x1f]/g,'_').slice(0,90);
 const blob=(canvas,type='image/png')=>new Promise((ok,no)=>canvas.toBlob(b=>b?ok(b):no(Error('图像导出失败。')),type,.92));
 function inkPage(b,n,p,w,h,transparent=false){
   const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
   const g=canvas.getContext('2d');
-  if(!transparent)paper(g,b.kind==='board'?n.styles[p]||n.styles[0]||'blank':'blank',w,h);
+  if(b.kind==='board'){
+    const actions=n.ink[p]||[],{x,y,s}=boardFrame(actions,w,h,true);
+    g.fillStyle='#fffefa';g.fillRect(0,0,w,h);
+    grid(g,n.styles[p]||n.styles[0],w,h,{x,y,s},false);
+    g.translate(x,y);g.scale(s,s);
+    for(const a of actions)paint(g,a,W,H);
+    return canvas;
+  }
+  if(!transparent)paper(g,'blank',w,h);
   for(const stroke of n.ink[p]||[])paint(g,stroke,w,h);
   return canvas;
 }
@@ -73,6 +81,7 @@ async function makePDF(b,n,annotated,notify){
     for(let i=0;i<b.count;i++){
       if(b.kind!=='board'&&!n.ink[i]?.length)continue;
       notify('手写页 · '+(i+1)+' / '+b.count);
+      await preparePhotos(n,i);
       const page=inkPage(b,n,i,1400,1792);
       if(b.kind!=='board'){
         const g=page.getContext('2d');g.font='24px sans-serif';g.fillStyle='#24524a';
@@ -84,11 +93,15 @@ async function makePDF(b,n,annotated,notify){
   if(n.entries.length||n.flags.length||!doc.getPageCount())await addNotes(doc,b,n);
   return new Blob([await doc.save()],{type:'application/pdf'});
 }
+async function preparePhotos(n,p){
+  await Promise.all((n.ink[p]||[]).filter(a=>a.tool==='photo').map(decodePhoto));
+}
 export async function exportNotes(kind,b,n,p,progress){
   const name=safeName(b.title)+' · 笔记';
   if(kind==='md')return download(new Blob([notesText(b,n)],{type:'text/markdown;charset=utf-8'}),name+'.md');
   if(kind==='txt')return download(notesText(b,n).replace(/^(?:##?|>) /gm,''),name+'.txt');
   if(kind==='json')return download(new Blob([jsonCopy({...b,cover:undefined},n)],{type:'application/json'}),name+'.folio.json');
+  if(kind==='png')await preparePhotos(n,p);
   if(kind==='png')return download(await blob(inkPage(b,n,p,1800,2304)),name+'-'+(p+1)+'.png');
   if(kind==='pdf'||kind==='copy')return download(await makePDF(b,n,kind==='copy',progress),name+(kind==='copy'?' · 批注副本':'')+'.pdf');
   throw Error('未知格式。');
