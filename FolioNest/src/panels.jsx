@@ -4,7 +4,7 @@ import {Hits} from './dialogs.jsx';
 import {chatState,subscribe,newChat,chooseChat,modifyChat,toggleOnline,stopChat,ask,modes} from './assistant.js';
 import {compute,lineup} from './tasks.js';
 import {clip,pageLabel,titleAt} from './core.js';
-import {native} from './host.js';
+import {native,android,external} from './host.js';
 import {get} from './db.js';
 import {FlipChoice,canFlow} from './flow.jsx';
 // If the panel was dismissed while an optional model request was pending,
@@ -133,11 +133,24 @@ function Chat(){
     </>}
   </>
 }
+import {PageContent} from './surface.jsx';
+function Thumbnails({book,pane,go}){
+  const [start,set]=useState(Math.floor(pane.p/6)*6);
+  return <><div className="tocMeta"><button disabled={!start} onClick={()=>set(start-6)}>上一组</button>
+    {start+1} – {Math.min(start+6,book.count)} / {book.count}
+    <button disabled={start+6>=book.count} onClick={()=>set(start+6)}>下一组</button></div>
+    <div className="pageGrid">{Array.from({length:Math.min(6,book.count-start)},(_,i)=>start+i).map(p=>
+      <button key={p} aria-pressed={pane.p===p} onClick={()=>go(p)}><PageContent b={book} p={p} width={112} data={{}} done={()=>{}}/>{p+1}</button>)}</div></>
+}
 function Outline(){
-  const {book,pane,turn,active,setPanel,notes}=useApp();
+  const {book,pane,turn,active,setPanel,notes,annotate}=useApp();
   const [tab,choose]=useState('toc'),[desc,reverse]=useState(false);
+  const [draft,edit]=useState('');
+  const titles=notes[book.id].titles;
+  useEffect(()=>edit(titles[pane.p]||''),[pane.p,tab]);
+  const go=p=>{turn(active,p);if(innerWidth<940)setPanel('')};
   const markers=notes[book.id].flags;
-  const list=tab==='flags'?markers.map(p=>({p,t:titleAt(book,p)||pageLabel(book,p)})):
+  const list=tab==='custom'?Object.entries(titles).map(([p,t])=>({p:+p,t})):tab==='flags'?markers.map(p=>({p,t:titleAt(book,p)||pageLabel(book,p)})):
     book.outline?.length?book.outline:Array.from({length:book.count},(_,p)=>({p,t:notes[book.id].titles[p]||pageLabel(book,p)}));
   const [query,set]=useState('');
   const items=list.filter(x=>!query||x.t.toLowerCase().includes(query.toLowerCase())||String(x.p+1)===query);
@@ -155,7 +168,13 @@ function Outline(){
     <h3 className="cut">{book.title}</h3><small>{book.author||'佚名'}</small>
     <div className="tocMeta">{book.outline?.length?'共 '+book.outline.length+' 章':'共 '+book.count+' 页'}<button onClick={()=>reverse(!desc)}><I i="ArrowUpDown" n={16}/>{desc?'正序':'倒序'}</button></div>
     <Choice label="目录或书签" value={tab} options={[['toc','目录'],['flags','书签 · '+markers.length],['notes','笔记']]} onChange={v=>{choose(v);set('')}}/>
-    {tab==='notes'?<Notes/>:<>
+    <div className="tocMeta"><button onClick={()=>{choose('custom');set('')}}>自定义大纲</button>{book.kind==='pdf'&&<button onClick={()=>choose('thumb')}>缩略图</button>}</div>
+    {tab==='custom'&&<form onSubmit={e=>{
+      e.preventDefault();const next={...titles};
+      if(draft.trim())next[pane.p]=draft.trim();else delete next[pane.p];
+      annotate(book.id,m=>({...m,titles:next}));
+    }}><input className="tocSearch" maxLength={120} aria-label="大纲标题" placeholder="当前页标题，清空可移除" value={draft} onInput={e=>edit(e.target.value)}/><button className="btn pale">保存第 {pane.p+1} 页标题</button></form>}
+    {tab==='thumb'?<Thumbnails {...{book,pane,go}}/>:tab==='notes'?<Notes/>:<>
     {list.length>10&&<input className="tocSearch" type="search" placeholder="搜索章节或页码" value={query} onInput={e=>set(e.target.value)}/>}
     {offset>0&&<button className="btn pale" onClick={()=>{const delta=Math.min(120,offset);startAt(offset-delta);more(n+delta)}}>显示前面的章节</button>}
     <div className="outlineList" ref={current}>{(desc?items.reverse():items).slice(offset,offset+n).map((a,i)=>
@@ -188,7 +207,7 @@ function FindInPage(){
 function ReaderLook(){
   const {prefs,preference,book,setPanel}=useApp();
   return <div className="panelScroll stack">
-    {canFlow(book)&&<div className="field"><b>翻页方式</b><FlipChoice/><small>轻点正文中央进入专注阅读，轻点两侧翻页。上下模式可连续跨章。</small></div>}
+    {canFlow(book)&&<div className="field"><b>翻页方式</b><FlipChoice/>{prefs.flip==='curl'&&<label><input type="checkbox" checked={prefs.spread!==false} onChange={e=>preference({spread:e.target.checked})}/> 横屏双页</label>}<small>轻点正文中央进入专注阅读，轻点两侧翻页。上下模式可连续跨章。</small></div>}
     <div className="field"><b>阅读纸色</b>
       <Choice label="纸色" value={prefs.paper} onChange={paper=>preference({paper})} options={[['auto','主题'],['warm','暖白'],['leaf','青绿'],['night','夜读']]}/>
     </div>
@@ -204,6 +223,12 @@ function ReaderLook(){
       <label><input type="checkbox" checked={prefs.systemLight} onChange={e=>preference({systemLight:e.target.checked})}/> 跟随系统亮度</label>
       <label className="field"><b>自动阅读速度　{prefs.speed} px/s</b><input type="range" min="10" max="100" value={prefs.speed} onInput={e=>preference({speed:+e.target.value})}/></label>
     </>}
+    <div className="field"><b>听读语音</b>
+      {android&&<><Choice label="语音引擎" value={prefs.system?'system':'auto'} onChange={v=>preference({system:v==='system'})} options={[['auto','优先 MeloTTS'],['system','系统默认']]}/>
+      <small>自动识别已安装的 sherpa-onnx，未安装时使用系统语音。部分引擎不支持调节音调。</small>
+      <button className="btn pale" onClick={()=>external('https://huggingface.co/csukuangfj2/sherpa-onnx-apk/resolve/main/tts-engine-new/2.0.4/sherpa-onnx-2.0.4-arm64-v8a-zho-tts-engine-vits-melo-tts-zh_en.apk')}>下载中文离线引擎 · ARM64</button></>}
+      {[['rate','语速'],['pitch','音调']].map(([k,n])=><label>{n}　{(prefs[k]??1).toFixed(2)} ×<input type="range" min=".65" max="1.45" step=".05" value={prefs[k]??1} onInput={e=>preference({[k]:+e.target.value})}/></label>)}
+    </div>
     <div className="field"><b>边栏位置</b><Choice label="边栏位置" value={prefs.side||'right'} onChange={side=>preference({side})} options={[['left','左侧'],['right','右侧']]}/></div>
     <div className="printSample" style={{fontFamily:'var(--'+prefs.face+')',fontSize:prefs.font+'px',lineHeight:prefs.line}}>纸上的风景，留给下一次相遇。</div>
     <p className="minor">文字排版作用于电子书正文。PDF 和幻灯片可使用底部缩放按钮。</p>

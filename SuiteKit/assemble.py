@@ -151,8 +151,8 @@ if run('bundles'):
     shutil.copy2(tools/'LayerPin.zip',dl)
 if run('folio') or run('bundles'):
     src=Path('FolioNest/dist')
-    shutil.copy2(src/'FolioNest-1.0.2.zip',tools)
-    publication('FolioNest-1.0.2',src/'FolioNest-1.0.2.apk')
+    shutil.copy2(src/'FolioNest-1.0.3.zip',tools)
+    publication('FolioNest-1.0.3',src/'FolioNest-1.0.3.apk')
 if run('skills'):
     for leaf in ['game.zip','icon-palette.zip','analogic-skills.zip']:
         shutil.copy2(Path('tools')/leaf,tools)

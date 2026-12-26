@@ -28,7 +28,7 @@ export function mergeBackup(raw,b,previous){
       if(a.tool==='photo'&&(b.kind!=='board'||typeof a.photo!=='string'||a.photo.length>2500000||!/^data:image\/jpeg;base64,[a-zA-Z0-9+/]+=*$/.test(a.photo)))continue;
       const key=JSON.stringify([a.points,a.text,a.tool,a.photo]);if(seen.has(key))continue;
       seen.add(key);target.push({points:a.points,tool:a.tool,photo:a.tool==='photo'?a.photo:undefined,color:/^#[\da-f]{6}$/i.test(a.color)?a.color:'auto',
-        size:Math.min(12,Math.max(1,+a.size||3)),text:a.tool==='text'?String(a.text||'').slice(0,2000):undefined,pressure:!!a.pressure,tip:Math.min(100,Math.max(0,+a.tip||0)),sensitivity:Math.min(100,Math.max(0,Number.isFinite(a.sensitivity)?a.sensitivity:70))});
+        layer:[2,3].includes(a.layer)?a.layer:1,opacity:Math.min(100,Math.max(5,+a.opacity||100)),pattern:["wave","double","dash"].includes(a.pattern)?a.pattern:"solid",nib:["ball","pencil"].includes(a.nib)?a.nib:"steel",size:Math.min(12,Math.max(1,+a.size||3)),text:a.tool==='text'?String(a.text||'').slice(0,2000):undefined,pressure:!!a.pressure,tip:Math.min(100,Math.max(0,+a.tip||0)),sensitivity:Math.min(100,Math.max(0,Number.isFinite(a.sensitivity)?a.sensitivity:70))});
     }
     ink[+k]=target;
   }

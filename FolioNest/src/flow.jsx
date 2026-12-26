@@ -1,3 +1,4 @@
+import {curlPage} from './turn.js';
 import {memo} from 'preact/compat';
 import {useEffect,useLayoutEffect,useRef,useState} from 'preact/hooks';
 import {useApp,I,Icon,Choice} from './view.jsx';
@@ -56,6 +57,7 @@ function Menu({menu,setMenu,controls,progress,seek,auto,setAuto,dark}){
       <span className="cut">{b.title}</span><div className="flow"/>
       {quiet&&<Icon i="Minimize" label="退出专注" onClick={()=>setQuiet(false)}/>}
       <Icon i="NotebookPen" label="读书笔记" onClick={()=>sidebar('notes')}/>
+      <Icon i="Minimize" label="最小化为悬浮岛" onClick={controls.minimize}/>
       <Icon i="MoreHorizontal" label="阅读工具" onClick={()=>flip('more')}/>
     </header>
     {menu==='more'&&<div className="leafPopup">
@@ -107,9 +109,13 @@ export function Flow({b,index,item,width,height,scale,zoom,mobile,menu,setMenu,c
     host('light',{value:prefs.systemLight?-1:prefs.brightness/100}).catch(()=>{});
     return ()=>{host('light',{value:-1}).catch(()=>{})};
   },[active,index,prefs.brightness,prefs.systemLight]);
-  const w=Math.min(prefs.measure+108,Math.max(1,width)),readyHere=rows.some(r=>r.p===p);
+  const spread=prefs.flip==='curl'&&width>=850&&width>height*1.1&&prefs.spread!==false;
+  const bend=useRef(.85),cancelTurn=useRef();
+  useLayoutEffect(()=>()=>cancelTurn.current?.(),[width,height,prefs.flip]);
+  const w=Math.min((prefs.measure+108)*(spread?2:1),Math.max(1,width)),readyHere=rows.some(r=>r.p===p);
   const getNode=n=>body.current?.querySelector('[data-page="'+n+'"]');
-  const pages=()=>Math.max(1,Math.round(body.current.scrollWidth/(body.current.clientWidth||1)));
+  const stride=()=>body.current.clientWidth+(spread?64:0);
+  const pages=()=>Math.max(1,Math.ceil((body.current.scrollWidth+(spread?64:0)-2)/(stride()||1)));
   const visible=scrolling?rows:rows.filter(r=>r.p===p);
   useLayoutEffect(()=>{
     if(!jump)return;
@@ -166,13 +172,19 @@ export function Flow({b,index,item,width,height,scale,zoom,mobile,menu,setMenu,c
   }
   function column(k){
     const el=body.current,count=pages(),i=clamp(k,0,count-1);
-    el.scrollLeft=i*el.clientWidth;
+    el.scrollLeft=i*stride();
     record(p,i/count,i,count,p===b.count-1&&i===count-1);
   }
   function restore(){
     const row=getNode(p),el=stage.current;
     if(!row||!width||!height||!el.clientHeight||p!==position.current.p||row.querySelector('.md:empty'))return;
     reposition.current=false;
+    const node=body.current;
+    node.classList.remove('oddLeaf');
+    if(spread){
+      const cols=Math.round(2*(node.scrollWidth+64)/stride());
+      node.classList.toggle('oddLeaf',cols%2===1&&cols>1);
+    }
     const part=position.current.part;
     if(scrolling){
       el.scrollTop+=row.getBoundingClientRect().top-el.getBoundingClientRect().top+part*row.offsetHeight;
@@ -181,7 +193,7 @@ export function Flow({b,index,item,width,height,scale,zoom,mobile,menu,setMenu,c
     if(pending.current){animate(pending.current);pending.current=null}
   }
   useLayoutEffect(()=>{if(reposition.current)restore()},[p]);
-  useLayoutEffect(restore,[rows,width,height,prefs.font,prefs.line,prefs.face,prefs.measure,prefs.flip,scale,ready,jump,mobile,readyHere]);
+  useLayoutEffect(restore,[rows,width,height,prefs.font,prefs.line,prefs.face,prefs.measure,prefs.flip,spread,scale,ready,jump,mobile,readyHere]);
   useLayoutEffect(()=>{
     if(!scrolling||!readyHere)return;
     const ro=new ResizeObserver(()=>latest.current.restore());
@@ -201,13 +213,14 @@ export function Flow({b,index,item,width,height,scale,zoom,mobile,menu,setMenu,c
     if(groups.query.length&&lastHit.current!==p+'-'+hit&&width&&height){
       const r=groups.query[0].getBoundingClientRect(),el=stage.current,box=body.current.getBoundingClientRect();
       if(scrolling){el.scrollTop+=Math.max(getNode(p).getBoundingClientRect().top,r.top-48)-el.getBoundingClientRect().top;measure()}
-      else column(Math.floor((r.left-box.left+body.current.scrollLeft)/body.current.clientWidth));
+      else column(Math.floor((r.left-box.left+body.current.scrollLeft)/stride()));
       lastHit.current=p+'-'+hit;
     }
     return ()=>keys.forEach(k=>CSS.highlights.delete(k));
   },[rows,p,hit,ready,m.entries,index,scrolling,width,height,jump]);
 
   function snapshot(){
+    cancelTurn.current?.();cancelTurn.current=null;
     if(prefs.flip==='plain'||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
     const el=body.current,copy=el.cloneNode(true);
     copy.classList.remove('words');copy.classList.add('turnCopy');copy.setAttribute('aria-hidden','true');copy.inert=true;
@@ -218,15 +231,15 @@ export function Flow({b,index,item,width,height,scale,zoom,mobile,menu,setMenu,c
     if(!copy)return;
     const el=dir>0?copy:body.current;
     const curl=prefs.flip==='curl';
-    const frames=curl?[
-      {transform:'perspective(1600px) rotateY(0deg)',filter:'brightness(1)'},
-      {transform:'perspective(1600px) rotateY(-46deg) skewY(-1.5deg)',filter:'brightness(.82)',offset:.58},
-      {transform:'perspective(1600px) rotateY(-97deg)',filter:'brightness(.57)'}
-    ]:[{transform:'translateX(0)'},{transform:'translateX(-103%)'}];
+    const frames=[{transform:'translateX(0)'},{transform:'translateX(-103%)'}];
     if(dir<0)fx.current.style.zIndex='0';else fx.current.style.zIndex='3';
     el.getAnimations().forEach(a=>a.cancel());
+    if(curl){
+      cancelTurn.current=curlPage(el,dir<0,bend.current,()=>copy.remove());
+      return;
+    }
     el.classList.add('turning');
-    const animation=el.animate(frames,{duration:curl?360:225,direction:dir>0?'normal':'reverse',easing:'cubic-bezier(.25,.62,.24,1)'});
+    const animation=el.animate(frames,{duration:225,direction:dir>0?'normal':'reverse',easing:'cubic-bezier(.25,.62,.24,1)'});
     const done=()=>{copy.remove();el.classList.remove('turning')};
     animation.onfinish=animation.oncancel=done;
   }
@@ -297,6 +310,7 @@ export function Flow({b,index,item,width,height,scale,zoom,mobile,menu,setMenu,c
   },[p,index]);
   function start(e){
     if(e.button!==0||e.target.closest('a,button,input,.tableBox'))return;
+    bend.current=(e.clientY-stage.current.getBoundingClientRect().top)/stage.current.clientHeight;
     touch.current={x:e.clientX,y:e.clientY,t:performance.now()};
   }
   function end(e){
@@ -313,7 +327,7 @@ export function Flow({b,index,item,width,height,scale,zoom,mobile,menu,setMenu,c
   const percentage=(status.progress*100).toFixed(2)+'%';
   const paperStyle={'--readfont':scale*prefs.font+'px','--leading':prefs.line,'--face':'var(--'+prefs.face+')','--leafWidth':w+'px'};
   return <>
-    <div className={'leaf '+(scrolling?'continuous':'paged')} style={{...paperStyle,filter:android||prefs.systemLight?'none':'brightness('+prefs.brightness+'%)'}}>
+    <div className={'leaf '+(scrolling?'continuous':'paged')+(spread?' spread':'')} style={{...paperStyle,filter:android||prefs.systemLight?'none':'brightness('+prefs.brightness+'%)'}}>
       <div className="leafInfo"><span className="cut">{titleAt(b,p)||b.title}</span>{!scrolling&&active===index&&m.ink[p]?.length>0&&<button onClick={controls.draw}><I i="PenTool" n={14}/>查看手写</button>}{m.flags.includes(p)&&<I i="Bookmark" fill="currentColor" n={15}/>}</div>
       <div ref={stage} className="leafStage" tabIndex="0" onScroll={()=>{if(selection)select(null);measure()}} onPointerDown={start} onPointerUp={end} onPointerCancel={()=>touch.current=null}
         onWheel={e=>{if(!scrolling&&Math.abs(e.deltaY)>4&&performance.now()>lock.current){lock.current=performance.now()+380;step(Math.sign(e.deltaY))}}}>

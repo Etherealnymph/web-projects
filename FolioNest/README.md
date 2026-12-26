@@ -1,6 +1,14 @@
 # FolioNest
 
-图书馆、双开阅读、白板笔记与 AI 找书。版本号 1.0.2　更新日期 2026-12-26　[作者 Etherealnymph](https://etherealnymph.github.io/web-projects/index.html)
+图书馆、双开阅读、白板笔记与 AI 找书。版本号 1.0.3　更新日期 2026-12-26　[作者 Etherealnymph](https://etherealnymph.github.io/web-projects/index.html)
+
+## 1.0.3 平板阅读与书写
+
+- 使用仿真翻页时，宽横屏自动排成双页，竖屏恢复单页。阅读设置可关闭双页。选择最小化后，按住悬浮岛左侧点阵拖动，点展开图标恢复工具栏。
+- 画完线后保持按下约 0.46 秒。钢笔可规整直线、矩形和椭圆，荧光笔可拉直。再次点钢笔进入设置，可关闭停笔规整或调整笔尖、透明度和直线样式。
+- 套索圈住笔迹后在圈内拖动。书写设置里可选矩形套索、仅擦荧光笔和仅编辑当前层。三个图层按层号叠放。清空本页仍会清除所有层。
+- 目录可编辑当前页的大纲标题，PDF 支持每组六页的缩略图。
+- 在阅读设置中调整语速、音调。安卓可选装 [sherpa-onnx 中文语音引擎 2.0.4](https://huggingface.co/csukuangfj2/sherpa-onnx-apk/resolve/main/tts-engine-new/2.0.4/sherpa-onnx-2.0.4-arm64-v8a-zho-tts-engine-vits-melo-tts-zh_en.apk)，约 187 MiB，适用于 ARM64。单独安装后回到阅读设置选「优先 MeloTTS」。引擎和模型均在本机运行。安装包 SHA-256 为 73169cac5d857c923739b70a2193b1bfede3f47aacbbbfe24136d662688c3f2f。已装同包名的其他语音模型时请注意可能替换原模型。网页与 Windows 使用设备语音。各引擎对语速与音调的支持有所差异。
 
 ## 1.0.2 阅读和白板
 
@@ -21,7 +29,7 @@ Windows 版会校验发布签名和安装包，点击「退出后安装」后请
 ## 开始阅读
 
 - Windows x64 解压后运行 `FolioNest.exe`。需要 .NET Framework 4.8 和 Edge WebView2 Runtime。书库位于系统「文档」下的 `FolioNest` 文件夹。
-- 安卓手机和可以安装 APK 的 HarmonyOS 平板安装 `FolioNest-1.0.2.apk`。最低 Android 8，建议更新系统 WebView。首次导入按提示选定一个允许写入的普通文件夹，例如 Documents。程序会在其中创建 `FolioNest`。选择后请保留目录访问权限。
+- 安卓手机和可以安装 APK 的 HarmonyOS 平板安装 `FolioNest-1.0.3.apk`。最低 Android 8，建议更新系统 WebView。首次导入按提示选定一个允许写入的普通文件夹，例如 Documents。程序会在其中创建 `FolioNest`。选择后请保留目录访问权限。
 - [网页入口](https://etherealnymph.github.io/web-projects/FolioNest/) 使用本机浏览器的 IndexedDB。可将项目的 `index.html` 和整个 `public/` 放在同一个 HTTPS 子目录。页面不需要后端。请勿双击 HTML 打开。网页保留原件，清除网站数据会删除网页书库，换设备前请导出重要笔记。
 - 每台设备和每个浏览器配置独立存储。没有自动上传与云端同步。安装版与网页版均可离线索引，网页版首次加载需要网页资源。
 

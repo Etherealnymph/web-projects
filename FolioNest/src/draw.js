@@ -14,7 +14,13 @@ export function paint(g,a,w,h,theme='light'){
   const color=a.color==='auto'?(theme==='dark'?'#f5efdf':'#24403b'):a.color;
   g.save();
   g.strokeStyle=color;g.fillStyle=color;g.lineWidth=width;g.lineCap='round';g.lineJoin='round';
+  g.globalAlpha=(a.opacity??100)/100;
+  if(a.tool==='pen'&&a.nib==='pencil'){g.globalAlpha*=.56;g.lineWidth*=.72}
   switch(a.tool){
+    case 'lasso':
+      g.strokeStyle='#3279ce';g.fillStyle='#3279ce20';g.lineWidth=w/500;g.setLineDash([w/95,w/150]);g.beginPath();
+      for(const [x,y] of points)g.lineTo(x*w,y*h);
+      g.closePath();g.fill();g.stroke();break;
     case 'photo':{
       const img=images.get(a)?.image;
       if(img?.naturalWidth)g.drawImage(img,sx,sy,tx-sx,ty-sy);
@@ -27,18 +33,27 @@ export function paint(g,a,w,h,theme='light'){
     case 'circle':
       g.beginPath();g.ellipse((sx+tx)/2,(sy+ty)/2,Math.abs(tx-sx)/2,Math.abs(ty-sy)/2,0,0,Math.PI*2);g.stroke();break;
     case 'line':case 'arrow':
-      g.beginPath();g.moveTo(sx,sy);g.lineTo(tx,ty);
+      if(a.pattern==='dash')g.setLineDash([width*4,width*3]);
+      g.beginPath();g.moveTo(sx,sy);
+      if(a.pattern==='wave'||a.pattern==='double'){
+        const dx=tx-sx,dy=ty-sy,L=Math.hypot(dx,dy)||1;
+        const segment=(t,d)=>g.lineTo(sx+t*dx-dy*d/L,sy+t*dy+dx*d/L);
+        if(a.pattern==='wave'){
+          const n=Math.min(8192,Math.max(1,Math.round(L/(width*8))))*12;
+          for(let i=1;i<=n;i++)segment(i/n,Math.sin(i*Math.PI/6)*width*1.3);
+        }else{segment(1,0);g.moveTo(sx-dy*width*2/L,sy+dx*width*2/L);segment(1,width*2)}
+      }else g.lineTo(tx,ty);
       if(a.tool==='arrow'){
         const angle=Math.atan2(ty-sy,tx-sx),len=Math.max(width*4,w*.014);
         for(const add of [-.51,.51]){g.moveTo(tx,ty);g.lineTo(tx-len*Math.cos(angle+add),ty-len*Math.sin(angle+add))}
       }
       g.stroke();break;
     default:
-      if(a.tool==='marker'){g.lineWidth=width*5;g.globalAlpha=.34;g.lineCap='square'}
+      if(a.tool==='marker'){g.lineWidth=width*5;g.globalAlpha*=.34;g.lineCap='square'}
       if(points.length===1){
         g.beginPath();g.arc(sx,sy,g.lineWidth/2,0,Math.PI*2);g.fill();break;
       }
-      if((a.pressure||a.tip)&&a.tool==='pen'){
+      if(!['pencil','ball'].includes(a.nib)&&(a.pressure||a.tip)&&a.tool==='pen'){
         let last=[sx,sy];
         for(let i=1;i<points.length;i++){
           const [x,y,p]=points[i];

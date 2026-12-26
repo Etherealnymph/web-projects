@@ -8,6 +8,8 @@ import {host,android} from './host.js';
 
 import {Flow,canFlow} from './flow.jsx';
 import './flow.css';
+import './tablet.css';
+import {Island,DocTabs} from './island.jsx';
 const none=[];
 function SelectionTools(){
   const {selection,select,noteFor,books,sidebar,say,dialogFor,setActive}=useApp();
@@ -89,10 +91,12 @@ function Pane({b,index,item,writing,setWriting,mobile,menu,setMenu,controls}){
   },[ink]);
   function changeInk(list){knownInk.current=list;annotate(b.id,prev=>({...prev,ink:{...prev.ink,[p]:list}}))}
   function commit(next){
+    next=[...next].sort((a,b)=>(a.layer||1)-(b.layer||1));
     if(next===ink)return;
     setUndo(old=>[...old.slice(-38),ink]);setRedo([]);changeInk(next);
   }
   const undoLast=()=>{if(!undo.length)return;setRedo(old=>[...old,ink]);changeInk(undo.at(-1));setUndo(old=>old.slice(0,-1))};
+  useLayoutEffect(()=>{controls.undo.current[item.key]=undoLast;return ()=>{delete controls.undo.current[item.key]}});
   const redoLast=()=>{if(!redo.length)return;setUndo(old=>[...old,ink]);changeInk(redo.at(-1));setRedo(old=>old.slice(0,-1))};
   useEffect(()=>{
     function shortcut(e){
@@ -191,8 +195,11 @@ export function Reader(){
     };
     tick();const timer=setInterval(tick,500);return ()=>clearInterval(timer);
   },[until]);
-  const controls={planes,plane:action=>planes.current[pane.key]?.current?.(action),timer:mins=>setUntil(Date.now()+mins*60000),flag,marked,writing,draw:()=>draw({...drawing,[pane.key]:!writing})};
-  return <main className={mobile?"reader immersive":"reader"}>
+  const [compact,fold]=useState(false),undo=useRef({});
+  const controls={undo,minimize:()=>{setPanel('');setMenu('');fold(true)},planes,plane:action=>planes.current[pane.key]?.current?.(action),timer:mins=>setUntil(Date.now()+mins*60000),flag,marked,writing,draw:()=>draw({...drawing,[pane.key]:!writing})};
+  return <main className={'reader'+(mobile?' immersive':'')+(compact?' compact':'')}>
+    {!mobile&&<DocTabs/>}
+    {compact&&<Island controls={controls} restore={()=>fold(false)}/>} 
     {mobile?null:quiet?<Icon className="leaveQuiet" label="退出专注" i="Minimize" onClick={()=>setQuiet(false)}/>:<header className="readerTop">
       <Icon i="ArrowLeft" label="返回书架" onClick={()=>home()}/>
       <Icon i="List" label="章节目录" active={panel==='toc'} onClick={()=>toggle('toc')}/>
@@ -205,6 +212,7 @@ export function Reader(){
       <Icon i="NotebookPen" label="读书笔记" active={panel==='notes'} onClick={()=>toggle('notes')}/>
       <Icon i="Columns2" label={split?'结束双开':'双开'} className="duo" active={split} onClick={findPair}/>
       <button className={'assistantButton '+(panel==='ai'?'active':'')} aria-label="阅读助手" onClick={()=>toggle('ai')}><I i="Sparkles" n={18}/><span>AI 助手</span></button>
+      <Icon i="Minimize" label="最小化为悬浮岛" onClick={controls.minimize}/>
       <Icon i="MoreHorizontal" label="阅读工具" onClick={()=>dialogFor('more',controls)}/>
     </header>}
     <div className={'sheets '+(split?'split':'')} ref={ref} style={{'--ratio':ratio+'%'}}>

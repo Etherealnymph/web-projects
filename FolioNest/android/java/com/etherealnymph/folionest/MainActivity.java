@@ -293,31 +293,56 @@ public final class MainActivity extends Activity {
         }catch(Exception e){reply(m,null,"接口未响应或返回格式不兼容。");}
         finally{if(link!=null)link.disconnect();requests.remove(id);cancelled.remove(id);}
     }
+    static final String MELO="com.k2fsa.sherpa.onnx.tts.engine";
+    String engine;
+    int generation;
+    float rate,pitch;
+    boolean hasMelo(){
+        Intent intent=new Intent(TextToSpeech.Engine.INTENT_ACTION_TTS_SERVICE).setPackage(MELO);
+        return !getPackageManager().queryIntentServices(intent,0).isEmpty();
+    }
     void speak(){
         if(!voiceReady||waiting==null)return;
         String text=waiting;waiting=null;
-        voice.setLanguage(text.matches("(?s).*[\\u3400-\\u9fff].*")?Locale.SIMPLIFIED_CHINESE:Locale.ENGLISH);
-        voice.speak(text,TextToSpeech.QUEUE_FLUSH,null,"folio");
+        if(voice.setLanguage(text.matches("(?s).*[一-鿿].*")?Locale.SIMPLIFIED_CHINESE:Locale.ENGLISH)<0){
+            Toast.makeText(this,"当前引擎缺少对应语音，请切换引擎。",Toast.LENGTH_LONG).show();return;
+        }
+        voice.setSpeechRate(rate);voice.setPitch(pitch);voice.stop();
+        for(int i=0,start=0;i<text.length();i++){
+            char c=text.charAt(i);
+            if(i+1<text.length()&&(Character.isHighSurrogate(c)||i-start<139&&"。！？!?；\n".indexOf(c)<0&&(i-start<72||"、，,：.".indexOf(c)<0)))continue;
+            String part=text.substring(start,i+1).trim();start=i+1;
+            if(part.isEmpty())continue;
+            if(voice.speak(part,TextToSpeech.QUEUE_ADD,null,"folio"+i)==TextToSpeech.ERROR){
+                Toast.makeText(this,"语音服务不可用，请切换引擎。",Toast.LENGTH_LONG).show();break;
+            }
+        }
     }
     void speech(JSONObject m)throws Exception{
-        if(voice!=null&&voice.isSpeaking()){
+        if(waiting!=null||voice!=null&&voice.isSpeaking()){
             voice.stop();waiting=null;reply(m,obj("message","已停止朗读。"),null);return;
         }
+        String next=!m.optBoolean("system")&&hasMelo()?MELO:null;
         waiting=m.optString("text");
-        if(voice==null)voice=new TextToSpeech(this,status->{
-            if(dead)return;
-            voiceReady=status==TextToSpeech.SUCCESS;
-            if(!voiceReady)Toast.makeText(this,"请在系统中安装语音服务。",Toast.LENGTH_LONG).show();
-            else speak();
-        });
-        else speak();
-        reply(m,obj("message","已请求系统朗读。"),null);
+        rate=(float)m.optDouble("rate",1);pitch=(float)m.optDouble("pitch",1);
+        if(voice==null||!voiceReady||!java.util.Objects.equals(next,engine)){
+            if(voice!=null)voice.shutdown();
+            int token=++generation;engine=next;voiceReady=false;
+            voice=new TextToSpeech(this,status->runOnUiThread(()->{
+                if(dead||token!=generation)return;
+                voiceReady=status==TextToSpeech.SUCCESS;
+                if(!voiceReady){
+                    waiting=null;Toast.makeText(this,"语音初始化失败，请切换引擎。",Toast.LENGTH_LONG).show();
+                }else speak();
+            }),engine);
+        }else speak();
+        reply(m,obj("message",engine==null?"已请求系统朗读。":"已请求 MeloTTS 离线朗读。"),null);
     }
     @Override public void onBackPressed(){
         if(browser!=null)browser.evaluateJavascript("if(window.folioBack)window.folioBack();",null);
         else super.onBackPressed();
     }
-    @Override protected void onPause(){super.onPause();if(voice!=null)voice.stop();}
+    @Override protected void onPause(){super.onPause();waiting=null;if(voice!=null)voice.stop();}
     @Override protected void onDestroy(){
         dead=true;
         for(HttpsURLConnection link:requests.values())link.disconnect();

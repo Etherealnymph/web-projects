@@ -254,15 +254,23 @@ export function speakPage(b,pane,run,say){
     const {get}=await import('./db.js');
     const text=await get('text',[b.id,pane.p]);
     if(!text)return say('本页没有可朗读的文字。');
-    if(android){const result=await host('speech',{text:text.slice(0,3900)});return say(result.message)}
+    const {rate=1,pitch=1,system=false}=JSON.parse(localStorage.folioLook||'{}');
+    if(android){const result=await host('speech',{text,rate,pitch,system});return say(result.message)}
     const service=window.speechSynthesis;if(!service)throw Error('当前设备没有可用的朗读引擎。');
     if(service.speaking){service.cancel();say('朗读已停止');return}
-    const speech=new SpeechSynthesisUtterance(text.slice(0,4000));
+    const parts=text.match(/[^。！？!?\n]{1,140}[。！？!?]?/gu)||[];
+    let i=0;
+    function next(){
+    if(i>=parts.length)return;
+    const speech=new SpeechSynthesisUtterance(parts[i++]);
+    speech.rate=rate;speech.pitch=pitch;speech.onend=next;
     speech.lang=/[\u3400-\u9fff]/.test(text)?'zh-CN':'en-US';
     const local=service.getVoices().find(v=>v.localService&&v.lang.startsWith(speech.lang.slice(0,2)));
     if(local)speech.voice=local;
     speech.onerror=e=>{if(e.error!=='interrupted'&&e.error!=='canceled')say('请在系统中安装对应语言的语音。')};
     service.speak(speech);
+    }
+    next();
   });
 }
 function TimerDialog(){
@@ -292,6 +300,7 @@ function More(){
         {panes.length===1&&cmd('当前笔记双开','BookCopy',()=>open(b,pane.p,'',true))}
         {cmd('侧栏移至'+(prefs.side==='left'?'右侧':'左侧'),'PanelLeft',()=>preference({side:prefs.side==='left'?'right':'left'}))}
       </>}
+      {cmd('最小化工具栏','Minimize',dialog.minimize)}
       {cmd('计时器','Timer',()=>dialogFor('timer',{timer:dialog.timer}))}
       {cmd('专注阅读','Maximize',()=>{sidebar('');setQuiet(true)})}
       {b.kind!=='board'&&cmd(dialog.writing?'结束手写':'手写批注','PenTool',dialog.draw)}
@@ -328,7 +337,7 @@ function MarkTools(){
   }
   return <FormDialog title={({label:'添加文字',removeNote:'删除笔记',clear:'清空本页笔迹',paper:'纸张样式'})[d.type]}
     confirm={({label:'插入',removeNote:'删除',clear:'清空',paper:'应用到本页'})[d.type]} submit={accept}>
-    {d.type==='label'?<textarea data-focus rows="4" aria-label="文字内容" value={text} maxLength={1800} onInput={e=>set(e.target.value)}/>:
+    {d.type==='label'?<><div className="presets">{['⭐','💡','📌','✅','❓','⚠️'].map(t=><button type="button" onClick={()=>set(text+t)}>{t}</button>)}</div><textarea data-focus rows="4" aria-label="文字内容" value={text} maxLength={1800} onInput={e=>set(e.target.value)}/></>:
       d.type==='paper'?<Papers value={style} set={change}/>:
         <p>{d.type==='clear'?'清空当前页的所有笔迹和文字标记？':'删除这条笔记及其对应的划线？'}</p>}
   </FormDialog>

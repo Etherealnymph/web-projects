@@ -1041,7 +1041,7 @@ window.PORTAL_DATA = [
         "title": "FolioNest · 图书馆",
         "icon": "阅",
         "tag": "应用工具",
-        "desc": "把课件和电子书放进自己的图书馆。用记得的一句话找回原页，双开对照，手写白板或导出笔记。",
+        "desc": "横屏双页看书，双开对照课件。工具栏可收起为悬浮岛，白板支持长按拉直、套索移动和分层书写。",
         "entries": [
           {
             "href": "FolioNest/index.html",
@@ -1058,7 +1058,7 @@ window.PORTAL_DATA = [
             "label": "Windows 与 Android 下载"
           }
         ],
-        "search": "FolioNest 1.0.2 无限白板 仿真翻页 连续阅读 读书 阅读器 阅读 笔记 书架 图书馆 书库 白板 手写 课件 AI 找书 搜书 目录 全文搜索 书签 扫描件 图文识别 OCR 离线 双开 分屏 对照 PDF PPT PPTX EPUB DOC DOCX Word PowerPoint TXT Markdown 鸿蒙 HarmonyOS 平板 安卓 APK Windows 移动 复制",
+        "search": "FolioNest 1.0.3 悬浮岛 套索 MeloTTS 无限白板 仿真翻页 连续阅读 读书 阅读器 阅读 笔记 书架 图书馆 书库 白板 手写 课件 AI 找书 搜书 目录 全文搜索 书签 扫描件 图文识别 OCR 离线 双开 分屏 对照 PDF PPT PPTX EPUB DOC DOCX Word PowerPoint TXT Markdown 鸿蒙 HarmonyOS 平板 安卓 APK Windows 移动 复制",
         "section": "projects",
         "sectionTitle": "本地项目"
       },
@@ -2612,7 +2612,7 @@ window.PORTAL_DATA = [
         "title": "FolioNest · 图书馆",
         "icon": "阅",
         "tag": "阅读工具",
-        "desc": "把课件和电子书放进自己的图书馆。用记得的一句话找回原页，双开对照，手写白板或导出笔记。",
+        "desc": "横屏双页看书，双开对照课件。工具栏可收起为悬浮岛，白板支持长按拉直、套索移动和分层书写。",
         "entries": [
           {
             "href": "FolioNest/index.html",
@@ -2629,7 +2629,7 @@ window.PORTAL_DATA = [
             "label": "Windows 与 Android 下载"
           }
         ],
-        "search": "FolioNest 1.0.2 无限白板 仿真翻页 连续阅读 读书 阅读器 阅读 笔记 书架 图书馆 书库 白板 手写 课件 AI 找书 搜书 目录 全文搜索 书签 扫描件 图文识别 OCR 离线 双开 分屏 对照 PDF PPT PPTX EPUB DOC DOCX Word PowerPoint TXT Markdown 鸿蒙 HarmonyOS 平板 安卓 APK Windows 移动 复制",
+        "search": "FolioNest 1.0.3 悬浮岛 套索 MeloTTS 无限白板 仿真翻页 连续阅读 读书 阅读器 阅读 笔记 书架 图书馆 书库 白板 手写 课件 AI 找书 搜书 目录 全文搜索 书签 扫描件 图文识别 OCR 离线 双开 分屏 对照 PDF PPT PPTX EPUB DOC DOCX Word PowerPoint TXT Markdown 鸿蒙 HarmonyOS 平板 安卓 APK Windows 移动 复制",
         "section": "books",
         "sectionTitle": "书籍分区"
       },
