@@ -280,7 +280,7 @@ function settings(){
     opts('字体大小','font',[['small','小'],['normal','标准'],['large','大']])+
     opts(desktop?'默认窗口大小（下次启动生效）':'默认窗口大小（内容宽度）','size',[['compact','紧凑'],['standard','标准'],['wide','宽大'],['max','铺满']])+
     opts('点击在线游戏封面时','webMode',[['inside','应用内打开','monitor'],['outside','默认浏览器','globe']])+
-    '<div class="release-info"><span>平板版 2.4.2</span><span>更新日期 <time datetime="2026-12-26">2026-12-26</time></span></div>'+
+    '<div class="release-info"><span>平板版 2.4.3</span><span>更新日期 <time datetime="2026-12-26">2026-12-26</time></span></div>'+
     '<button class="gbtn primary" type="button" data-action="tabletUpdate">检查更新</button><a class="author" href="https://etherealnymph.github.io/web-projects/index.html" target="_blank" rel="noopener noreferrer">作者 Etherealnymph ↗</a>'+
     row(null,null,'close','完成'));
 }
@@ -353,7 +353,7 @@ document.addEventListener('click',e=>{
   const btn=e.target.closest('button');
   if(!btn)return;
   const a=btn.dataset;
-  if(a.action&&Object.hasOwn(actions,a.action))actions[a.action]();
+  if(a.action&&Object.prototype.hasOwnProperty.call(actions,a.action))actions[a.action]();
   else if(a.tab)chooseTab(a.tab);
   else if(a.save)favorite(a.save);
   else if(a.game)openGame(a.game);

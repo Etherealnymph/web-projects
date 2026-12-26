@@ -369,13 +369,29 @@ public final class AppUpdateActivity extends Activity {
     private static class Refused extends IOException {
         Refused(String why) { super(why); }
     }
-    private HashSet<Signature> signers(PackageInfo info) throws Refused {
-        Signature[] list;
-        if (Build.VERSION.SDK_INT >= 28)
-            list = info.signingInfo == null ? null : info.signingInfo.getApkContentsSigners();
-        else list = info.signatures;
+    private HashSet<Signature> signers(PackageInfo info, File archive) throws Refused {
+        Signature[] list = null;
+        if (Build.VERSION.SDK_INT >= 28 && info.signingInfo != null) {
+            try { list = info.signingInfo.getApkContentsSigners(); }
+            catch (RuntimeException unavailable) { /* Retry via the legacy package API below. */ }
+        }
+        if (list == null || list.length == 0) {
+            // Some vendor builds omit SigningInfo. Request the legacy field separately.
+            try {
+                PackageInfo legacy = archive == null
+                    ? getPackageManager().getPackageInfo(getPackageName(), PackageManager.GET_SIGNATURES)
+                    : getPackageManager().getPackageArchiveInfo(archive.getAbsolutePath(), PackageManager.GET_SIGNATURES);
+                if (legacy != null && info.packageName.equals(legacy.packageName))
+                    list = legacy.signatures;
+            } catch (Exception unavailable) { list = null; }
+        }
         if (list == null || list.length == 0)
-            throw new Refused(t("未找到有效的应用签名。", "A signing certificate could not be verified."));
+            throw new Refused(archive == null
+                ? t("系统未返回已安装应用的签名，请保留原应用。", "Installed app certificate unavailable.")
+                : t("系统未返回新版 APK 的签名，请使用系统文件管理器打开官方安装包。", "APK certificate unavailable. Open the official APK in Files."));
+        for (Signature signer : list)
+            if (signer == null || signer.toByteArray().length == 0)
+                throw new Refused(t("应用签名数据不完整。", "Incomplete signing certificate."));
         return new HashSet<>(Arrays.asList(list));
     }
     private String verify(File file, Release r) throws Exception {
@@ -383,7 +399,7 @@ public final class AppUpdateActivity extends Activity {
         if (pkg == null) throw new Refused(t("安装包无效或不完整。", "Invalid or incomplete APK."));
         if (!getPackageName().equals(pkg.packageName))
             throw new Refused(t("这个安装包属于其他应用，请重新选择。", "This APK belongs to another app."));
-        if (!signers(installed).equals(signers(pkg)))
+        if (!signers(installed, null).equals(signers(pkg, file)))
             throw new Refused(t("签名与当前应用不同，已阻止安装。请保留原应用。", "Signature mismatch. Keep your installed app."));
         if (version(pkg) <= version(installed))
             throw new Refused(t("所选版本与当前版本相同或更旧，无需安装。", "This build is the same version or older."));

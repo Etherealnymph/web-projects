@@ -80,10 +80,10 @@ for section,heading,intro,apps in groups:
         buttons=[]
         md=f'[{name} {version}]({f.name})'.replace(' ]',']')
         if anchor=='pocketarcade':
-            tablet=dl/'PocketArcadeTablet-2.4.2.apk'
-            buttons.append(link(name,'鸿蒙平板 APK v2.4.2',tablet).replace('<a href=', '<a id="pocketarcade-tablet" href='))
+            tablet=dl/'PocketArcadeTablet-2.4.3.apk'
+            buttons.append(link(name,'鸿蒙平板 APK v2.4.3',tablet).replace('<a href=', '<a id="pocketarcade-tablet" href='))
             manifest.append((tablet.name,tablet))
-            md+=f' · [鸿蒙平板版 2.4.2](../portal/assets/downloads/{tablet.name})'
+            md+=f' · [鸿蒙平板版 2.4.3](../portal/assets/downloads/{tablet.name})'
         if section!='windows':
             apk=dl/(stem+'.apk')
             buttons.append(link(name,'APK',apk))

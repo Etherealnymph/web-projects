@@ -15,7 +15,7 @@
 | Android | [DimScreen 1.1.3](DimScreen-1.1.3.zip) · [APK](../portal/assets/downloads/DimScreen-1.1.3.apk) | 通过悬浮球、快捷开关或桌面图标锁屏。 |
 | Android | [DimTap 1.1.3](DimTap-1.1.3.zip) · [APK](../portal/assets/downloads/DimTap-1.1.3.apk) | 轻触图标锁屏，长按调整显示设置。 |
 | Windows 与 Android | [FolioNest 1.0.4](FolioNest-1.0.4.zip) · [APK](../portal/assets/downloads/FolioNest-1.0.4.apk) · [在线体验](../FolioNest/index.html) | 支持连续跨章、横屏双页、柔性仿真翻页和悬浮工具栏。无限白板支持停笔规整、套索移动和分层书写。 |
-| Windows 与 Android | [鸿蒙平板版 2.4.2](../portal/assets/downloads/PocketArcadeTablet-2.4.2.apk) · [PocketArcade 2.4.1](PocketArcade-2.4.1.zip) · [APK](../portal/assets/downloads/PocketArcade-2.4.1.apk) | 101 款离线游戏和 42 个在线入口，可在应用内或默认浏览器打开。内置新版 Starbloom 等四款游戏，可骑乘并导入导出星图存档。 |
+| Windows 与 Android | [鸿蒙平板版 2.4.3](../portal/assets/downloads/PocketArcadeTablet-2.4.3.apk) · [PocketArcade 2.4.1](PocketArcade-2.4.1.zip) · [APK](../portal/assets/downloads/PocketArcade-2.4.1.apk) | 101 款离线游戏和 42 个在线入口，可在应用内或默认浏览器打开。内置新版 Starbloom 等四款游戏，可骑乘并导入导出星图存档。 |
 | Windows 与 Android | [OrbitPix 2.1.1](OrbitPix-2.1.1-Windows-Android.zip) · [APK](../portal/assets/downloads/OrbitPix-2.1.1.apk) · [视频剪辑](../OrbitPix/app/index.html#video) | 照片和视频画面离线识字，可提取字幕或接入语音转写。支持图像处理、多角度建模、剪辑、配音与双语字幕。 |
 | Windows 与 Android | [SakuraRoute 1.0.2](SakuraRoute.zip) · [APK](../portal/assets/downloads/SakuraRoute-1.0.2.apk) | 管理网站分流规则，查询域名解析地址和 IP 属地。手机端可导入、合并、另存配置。 |
 | Windows 与 Android | [StreamHarbor 1.0.3](StreamHarbor-1.0.3-Windows-Android.zip) · [APK](../portal/assets/downloads/StreamHarbor-1.0.3.apk) | 解析网页中的视频链接并保存到本机。支持 Windows x64 和 Android 10 及以上。 |
