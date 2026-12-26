@@ -1,23 +1,42 @@
-// Positions are body centres, not the camera. Every route uses the same collision hulls.
-const limits=[-4.57,10.57,-14.56,15.62]
-const obstacles=[
-  [-5,2.46,-1.92,-1.18],[1.99,3.42,-1.32,.22],[-4.95,-1.91,-1.46,.42],
+// All courses run up the left bank, cross once and return along the right.
+const limits=[-4.57,10.57,0,15.62]
+const fixedObstacles=[
+  [-5,-.54,.48,3.52],[-.54,1.14,1.56,2.44],
   [-2.16,2.37,6.7,8.97],[-5,-1.68,6.7,9.62],[-2.32,-1.6,7,11.57],
   [-5,3.12,6.6,7.41],[4.48,7.37,6.6,7.41],[8.73,11,6.6,7.41],
   [2.2,3.12,shower.inner-.35,9.97],[4.48,5.41,shower.inner-.35,9.97],
   [6.53,7.37,6.65,9.97],[8.73,9.56,6.65,9.97]
 ]
-for(const [x,z,d] of stations.slice(0,8)){
-  obstacles.push(d?[x-1.64,x+1.64,z-2.28,z+2.28]:[x-2.26,x+2.26,z-1.39,z+1.66])
+const obstacles=[],approach=[]
+let line
+function configureLine(family){
+  if(line?.family===family)return
+  const steps=routes[family].filter(n=>isMachine(n.station))
+  const rows=Math.floor(steps.length/2)
+  const far=2-linePitch*rows
+  line={family,steps,rows,far,back:far-3.7}
+  limits[2]=line.back+.45
+  stations.length=13
+  for(const [rank,n] of steps.entries()){
+    const left=rank<rows,row=left?rank+1:2*rows-rank
+    stations[n.station]=[left?-2.45:9.3,2-linePitch*row,left?1:-1]
+  }
+  // The service void behind a bank is inaccessible. Allow for the extended
+  // load shelves and the operator's body, even when the glass doors are open.
+  obstacles.splice(0,obstacles.length,...fixedObstacles,
+    [-5,.59,line.back,2-linePitch+2.34],
+    [6.26,11,line.back,stations[steps.at(-1).station][1]+2.34])
+  approach.length=stations.length
+  stations.forEach(([x,z,d],i)=>{
+    const forward=isMachine(i)?3.65:[2.94,shower.stand-shower.inner,3.2,1.74,3.14][i-8]
+    approach[i]={x:x+Math.sin(d*Math.PI/2)*forward,z:z+Math.cos(d*Math.PI/2)*forward,yaw:d*Math.PI/2}
+  })
+  graphs.clear()
 }
 const doors=[
   {x:shower.x,z:shower.outer,label:'风淋外门'},{x:shower.x,z:shower.inner,label:'风淋内门'},
   {x:8.05,z:7,label:'出口内门'},{x:8.05,z:9.55,label:'出口外门'}
 ]
-const approach=stations.map(([x,z,d],i)=>{
-  const forward=[3.56,3.42,3.42,3.42,3.42,3.42,3.42,3.42,2.94,shower.stand-shower.inner,3.19,1.74,3.14][i]
-  return {x:x+Math.sin(d*Math.PI/2)*forward,z:z+Math.cos(d*Math.PI/2)*forward,yaw:d*Math.PI/2}
-})
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z)
 const containsXZ=(x,z,[l,r,b,t])=>x>=l&&x<=r&&z>=b&&z<=t
 const inside=(x,z,boxes)=>containsXZ(x,z,limits)&&!boxes.some(box=>containsXZ(x,z,box))
@@ -40,6 +59,7 @@ function gateBox(i){
 const doorBoxes=doors.map((_,i)=>gateBox(i))
 const closedBoxes=mask=>obstacles.concat(doorBoxes.filter((_,i)=>!(mask&(1<<i))))
 const graphs=new Map()
+configureLine('hemt')
 function graphFor(mask){
   if(graphs.has(mask))return graphs.get(mask)
   const boxes=closedBoxes(mask),nodes=[]
@@ -110,6 +130,7 @@ function doorAccess(stage,position){
   return 0
 }
 function newWalker(n,snapshot){
+  configureLine(n.family)
   const fallback=n.key==='suit'?{x:1.04,z:11.66,yaw:.24}:n.key==='air'?approach[8]:
     n.key==='stock'?approach[9]:n.key==='change'?approach[11]:approach[n.station]
   // A stale pose from a previous floor plan must not start on the wrong side of an interlock.
@@ -142,7 +163,7 @@ function newWalker(n,snapshot){
     // Holding W until the inner door stops the body still leaves it fully on the grate.
     if(i===9)return Math.abs(actor.x-a.x)<.68&&actor.z>shower.inner+.34&&actor.z<8.86
     if(i===11)return Math.abs(actor.x-a.x)<.95&&Math.abs(actor.z-a.z)<1.06
-    return dist(actor,a)<(i>=8?1.64:1.96)&&clearLine(actor,a,closedBoxes(mask))
+    return dist(actor,a)<(isMachine(i)?1.96:1.64)&&clearLine(actor,a,closedBoxes(mask))
   }
   function updateDoors(dt){
     let changed=false

@@ -1,12 +1,12 @@
 """Test the two online launch paths, preferences and offline games without contacting third parties."""
 from pathlib import Path
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 import mimetypes, os
 
 web = Path(__file__).resolve().parents[1] / "web"
 origin = "https://pocketarcade.local/"
 links = (web / "links.txt").read_text("utf-8-sig").splitlines()[1:]
-assert len(links) == len(set(links)) == 38
+assert len(links) == len(set(links)) == 42
 assert all(url.startswith("https://") for url in links)
 
 
@@ -26,7 +26,7 @@ def online(page, width):
     find = page.locator
     find("button[data-tab=online]").click()
     assert find(".net-tile a").evaluate_all("a=>a.map(x=>x.href)") == links
-    assert find("button[data-via=inside]").count() == find("button[data-via=outside]").count() == 38
+    assert find("button[data-via=inside]").count() == find("button[data-via=outside]").count() == 42
     assert find("button[data-extra]").count() == 4
     for fontsize in (14, 16, 18):
         page.evaluate("n=>document.documentElement.style.fontSize=n+'px'", fontsize)
@@ -62,6 +62,20 @@ def online(page, width):
     inner.locator("#loaded").wait_for()
     assert find("#netRoom iframe").get_attribute("src") == "https://etherealnymph.github.io/web-projects/starbloom/index.html"
     find("#netExit").click()
+    for pos, path in enumerate(("breakwater", "skyarc", "signal-journey", "simquest"), start=38):
+        assert links[pos] == "https://etherealnymph.github.io/web-projects/" + path + "/index.html"
+        tile = find(f'[data-id="{pos}"]')
+        tile.scroll_into_view_if_needed()
+        assert tile.locator("img").evaluate("async img => {await img.decode();return img.naturalWidth>0}")
+        tile.locator("button[data-via=inside]").click()
+        inner.locator("#loaded").wait_for()
+        assert find("#netRoom iframe").get_attribute("src") == links[pos]
+        find("#netExit").click()
+        with page.expect_popup() as opened:
+            tile.locator("button[data-via=outside]").click()
+        opened.value.wait_for_load_state()
+        assert opened.value.url == links[pos]
+        opened.value.close()
     find("[data-extra=runes]").click()
     page.frame_locator("#extra iframe").locator("#puzzle .avatar").wait_for()
     find("#extra button").click()
@@ -74,7 +88,7 @@ def local_flight(page):
     game.locator("#loading").wait_for(state="hidden")
     game.locator("[data-act=places]").click()
     game.locator("[data-act=tab-wild]").click()
-    assert game.locator(".postcard").count() == 12
+    assert game.locator(".postcard").count() == 15
     game.locator("[data-act=visit-panda]").click()
     game.locator("[data-act=meet]").click()
     game.locator('[data-travel="riding"]').wait_for()
@@ -83,9 +97,11 @@ def local_flight(page):
     game.locator('[data-ride="free"]').wait_for()
     assert game.locator("#joy").is_visible()
     game.locator("#throttle").evaluate("el=>{el.value=16;el.dispatchEvent(new Event('input'))}")
-    game.locator("#velocity").filter(has_text="16.0").wait_for()
+    # The flight panel reads km/s. Throttle units are 1,000 km/s.
+    expect(game.locator("#throttle")).to_have_attribute("aria-valuetext", "16000 千米每秒")
+    expect(game.locator("#velocity")).to_have_text("16000", timeout=22000)
     game.locator("#brake").click()
-    game.locator("#velocity").filter(has_text="0.0").wait_for()
+    expect(game.locator("#velocity")).to_have_text("0")
     game.locator("[data-act=view]").click()
     game.locator("[data-act=follow]").click()
     game.locator('[data-ride="follow"]').wait_for()

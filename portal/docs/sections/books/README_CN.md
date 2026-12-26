@@ -6,12 +6,14 @@
 
 [GitHub Pages](https://etherealnymph.github.io/web-projects/portal/books.html) · [分区源码](../../../books.html) · [本地打开](http://127.0.0.1:8123/portal/books.html)
 
-## 项目清单 (3)
+## 项目清单 (5)
 
-本区只收录外部目录链接。馆藏、可用格式和访问条件以目标站点为准。
+可用 FolioNest 或 InkRun 在当前浏览器阅读本机文件。其余链接为外部目录。馆藏、可用格式和访问条件以目标站点为准。
 
 | 项目 | 用途 | 资料或外站 |
 | --- | --- | --- |
+| FolioNest | 描述片段找回原页，双开课件和白板，把笔记保存在书旁。 | [打开](../../../../FolioNest/index.html) · [说明](../../../../FolioNest/README.md) |
+| InkRun · 文档与代码编辑器 | 按章节阅读和查找，写 Markdown、预览网页，使用代码补全、交互运行和 AI 编程。 | [打开](../../../../inkrun-online/index.html) · [说明](../../../../InkRun/README.md) |
 | 速读谷 | 在线小说与电子书阅读站，可直接在网页里连续阅读全本。 | [www.suduguu.com](https://www.suduguu.com/) |
 | 知轩藏书 | 知轩藏书镜像站，提供 TXT 电子书检索、排版校对与下载。 | [zxcs.zip](https://zxcs.zip/) |
 | 中文电子书库 | 中文电子书资源站，可在线检索书名并获取下载入口。 | [zh.zchongqing.ru](https://zh.zchongqing.ru/) |

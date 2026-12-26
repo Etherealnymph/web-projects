@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "app": "CodexSwitcher",
+  "published": "2026-12-26",
+  "notes": "可在设置中检查更新。安装前请先保存工作。新版会保留个人数据和设置。",
+  "notesEn": "Check for updates in Settings. Save your work before installing. Personal data and preferences are retained.",
+  "windows": {
+    "version": "1.0.1",
+    "file": "CodexSwitcher_WinEXE_Builder.zip",
+    "size": 347148,
+    "sha256": "b8e3b58ef7414d13e801e79be0f905ec14b8bf94d35174f6ca13ff1cb4e45451",
+    "signature": "jhVSzyw4CUa8YjNlZ0EC7iI3N4sAFF068J8fLj1m4POVSCcNgbq+S0u/6PFrGVnYMuHltOHUXcmohbtBsWNp5ZIQokj2VTFSJakdvQBzPtpFvAzd04++aQYhFtLi4pbUt88VnYyPueDp3vSS8gal9pf1L1X7B9yKhCl65b3AJnoat24Hhq/GxLGaC73UMd54e1WAkRIH0tEl0drSxj7MMQSLsNTLFiTmlhTcer/QAi9UxQnkrWl0MPXEMRZl6v/jWb0iWD1IGfrwwPywYLFU2hiWRk8I4WVJfu0tLItI5WIvPtuSNOeBdGoMdg95VmDI5oLbVxxciL7/+hdKZ8uFzaPu5SDQbvg3JJZaNvc5qFqedZ1kYb0Q/kINHG+f5a0CEhxIAGHTLMZidC0DAEfKf6PBYtxX9PzxxfheH837e4FixUGQ7lRZ/28YTQT/YwZkIxveG336FFvPIAsQ2Nc5jds/IrNHMuy59NtJqLKD7/CDsgCh0VybwXrE/QPNSJvG"
+  }
+}

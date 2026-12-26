@@ -45,10 +45,13 @@ if($Unsigned){Write-Output "Unsigned $stage/aligned.apk";return}
 # DPAPI protects the per-project signing identity at rest. Never embed it or its password in source archives.
 $identity='.signing/SakuraRoute.dpapi'
 $ephemeral=Join-Path $env:TEMP ("sakuraroute-"+[guid]::NewGuid().ToString('N')+'.p12')
-$apk='dist/SakuraRoute-1.0.0.apk'
+[xml]$manifest=Get-Content -LiteralPath 'app/src/main/AndroidManifest.xml' -Raw -Encoding UTF8
+$version=$manifest.manifest.GetAttribute('versionName','http://schemas.android.com/apk/res/android')
+if($version -notmatch '^\d+\.\d+\.\d+$'){throw 'Invalid manifest version'}
+$apk="dist/SakuraRoute-$version.apk"
 try {
     if(!(Test-Path -LiteralPath $identity)){
-        if(Test-Path -LiteralPath $apk){throw 'The protected signing identity is missing. Refusing to overwrite the installed application build with another key.'}
+        if((Get-ChildItem -Path 'dist/SakuraRoute-*.apk' -File)){throw 'The protected signing identity is missing. Refusing to overwrite the installed application build with another key.'}
         [IO.Directory]::CreateDirectory((Join-Path $root '.signing')) | Out-Null
         $env:SAKURAROUTE_SIGN_PASS=[guid]::NewGuid().ToString('N')+[guid]::NewGuid().ToString('N')
         keytool.exe -genkeypair -alias sakuraroute -keyalg RSA -keysize 3072 -validity 14000 -dname 'CN=SakuraRoute' -storetype PKCS12 -keystore $ephemeral -storepass:env SAKURAROUTE_SIGN_PASS -keypass:env SAKURAROUTE_SIGN_PASS

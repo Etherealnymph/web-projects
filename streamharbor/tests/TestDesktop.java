@@ -26,9 +26,19 @@ public class TestDesktop {
             else if (child instanceof Container) visit((Container)child,controls);
         }
     }
+    static boolean hasRelease(Container root) {
+        for (Component child:root.getComponents()) {
+            if (child instanceof JLabel label && label.getText()!=null
+                && label.getText().contains("版本号  1.0.3")
+                && label.getText().contains("更新日期  2026-12-26")) return true;
+            if (child instanceof Container && hasRelease((Container)child)) return true;
+        }
+        return false;
+    }
     static void changeSettings() {
         JDialog d=app.createSettings();
         capture(d,d.getContentPane(),"settings");
+        if (!hasRelease(d)) throw new AssertionError("release label");
         java.util.List<Component> controls=new java.util.ArrayList<>();
         visit(d,controls);
         int count=0;
@@ -79,7 +89,16 @@ public class TestDesktop {
                 app.config.size="880 × 670";app.config.font=19;app.config.theme="夜间";
                 app.start(false);
                 image("night");
-                JDialog large=app.createSettings();capture(large,large.getContentPane(),"settings-night");large.dispose();
+                JDialog large=app.createSettings();capture(large,large.getContentPane(),"settings-night");
+                java.util.List<Component> items=new java.util.ArrayList<>();
+                visit(large,items);
+                for (Component child:items) {
+                    if (child instanceof JButton b && ("保存设置".equals(b.getText()) || b.getText().contains("Etherealnymph"))) {
+                        Rectangle area=new Rectangle(child.getParent().getSize());
+                        if(!area.contains(child.getBounds())) throw new AssertionError("clipped action "+b.getText());
+                    }
+                }
+                large.dispose();
                 app.exit();
             });
             System.out.println("Desktop integration passed");

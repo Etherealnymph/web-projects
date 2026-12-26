@@ -40,7 +40,10 @@ def targets():
     # export modules and game chat code, even if an old URL already returns 200.
     changed = set('''
       index.html portal/downloads.html portal/games.html portal/assets/catalog.js
-      portal/assets/frame.js portal/assets/home.css
+      SuiteKit/VERIFICATION.md SuiteKit/previews/android-update.png SuiteKit/previews/windows-update.png
+      SuiteKit/previews/inkrun-update.png SuiteKit/previews/folionest-update.png docs/PAGES.md
+      portal/assets/frame.js portal/assets/home.css portal/assets/home.js portal/assets/site.js
+      portal/books.html portal/search.html FolioNest/index.html
       portal/assets/covers/field-drift-864.jpg portal/assets/covers/starbloom-864.jpg
       OrbitPix/app/index.html OrbitPix/app/assets/icon-256.png portal/projects.html
       InkRun/art/inkrun.svg SuiteKit/previews/symbols.png
@@ -53,23 +56,29 @@ def targets():
       mini-world/css/discussions.css mini-world/css/conversation-list.css
       insight-space/index.html insight-space/src/views/home.js
       insight-space/src/components/content-export.js insight-space/src/core/markdown-export.js
-      tools/SHA256SUMS
+      tools/SHA256SUMS SuiteKit/icons.png PocketArcade/web/check-updates.js
+      field-drift/flight/game.js field-drift/flight/check-updates.js
+      OrbitPix/app/check-updates.js OrbitPix/app/studio.js
+      riftwing/index.html riftwing/src/check-updates.js
     '''.split())
     for file in ('index.html','bloom.css','art/atlas.webp','art/icon.svg','vendor/three.min.js',
                  *(p.name for p in (ROOT/'starbloom').glob('*.js'))):
         changed.update(('starbloom/'+file,'PocketArcade/web/extra/starbloom/'+file))
+    for folder in ('inkrun-online','FolioNest/public','portal/updates'):
+        changed.update(file.relative_to(ROOT).as_posix() for file in (ROOT/folder).rglob('*')
+                       if file.is_file() and not any(p.startswith('.') for p in file.relative_to(ROOT).parts))
     return downloads.paths, landings, changed
 
-def available(path):
-    cur = ROOT
+def available(path, root=ROOT):
+    cur = root
     for part in path.split('/'):
         if not part or part.startswith('.') or part not in os.listdir(cur):
             return False
         cur = cur / part
-    return cur.is_file() and cur.resolve().is_relative_to(ROOT)
+    return cur.is_file() and cur.resolve().is_relative_to(root)
 
 @contextlib.contextmanager
-def server(published, allowed):
+def server(published, allowed, folder):
     if published:
         yield SITE
         return
@@ -78,12 +87,12 @@ def server(published, allowed):
         def send_head(self):
             url = urlsplit(self.path)
             rel = unquote(url.path[len(PREFIX):])
-            if not url.path.startswith(PREFIX) or rel not in allowed or not available(rel):
+            if not url.path.startswith(PREFIX) or rel not in allowed or not available(rel,folder):
                 return self.send_error(404)
             self.path = '/' + quote(rel)
             return super().send_head()
     from functools import partial
-    with http.server.ThreadingHTTPServer(('127.0.0.1',0), partial(Pages,directory=str(ROOT))) as httpd:
+    with http.server.ThreadingHTTPServer(('127.0.0.1',0), partial(Pages,directory=str(folder))) as httpd:
         thread = threading.Thread(target=httpd.serve_forever,daemon=True)
         thread.start()
         try:
@@ -130,17 +139,19 @@ def check(base, rel, mode):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--published',action='store_true',help='Check the actual public GitHub Pages site')
+    source = p.add_mutually_exclusive_group()
+    source.add_argument('--published',action='store_true',help='Check the actual public GitHub Pages site')
+    source.add_argument('--local-dir',type=Path,default=ROOT,help='Serve this exported copy and compare with the source release')
     p.add_argument('--full',action='store_true',help='Read and hash each download instead of comparing its byte count')
     args = p.parse_args()
     downloads, pages, changed = targets()
     tasks = {page:'exists' for page in pages}
-    tasks.update({page:'hash' if Path(page).suffix in {'.jpg','.png'} else 'text' for page in changed})
+    tasks.update({page:'text' if Path(page).suffix in {'.js','.html','.txt','.svg','.css','.json','.mjs','.md'} else 'hash' for page in changed})
     tasks.update({item:'hash' if args.full else 'size' for item in downloads})
     print('GitHub Pages' if args.published else 'Local HTTP', len(pages),'landing URLs,',
           len(changed),'version comparisons,',len(downloads),'downloads')
     failures = 0
-    with server(args.published, tasks) as base, ThreadPoolExecutor(max_workers=4) as pool:
+    with server(args.published, tasks, args.local_dir.resolve(strict=True)) as base, ThreadPoolExecutor(max_workers=4) as pool:
         def run(rel):return rel, check(base, rel, tasks[rel])
         for rel, error in pool.map(run, sorted(tasks)):
             if error:

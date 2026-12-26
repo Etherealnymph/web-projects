@@ -2,19 +2,23 @@
 Object.assign(SB,(()=>{
   const {T,V,clamp,wild,stories}=SB,{cos,sin,PI}=Math;
   const $=id=>document.getElementById(id);
-  const keys=Object.keys(stories);
-  const systems={
-    sun:'恒星 · 赤曜',gas:'行星 · 星环',ice:'卫星 · 霜岩',ocean:'行星 · 碧海',cinder:'卫星 · 灰烬',moon:'月球 · 广寒宫'
-  };
+  const keys=Object.keys(stories).filter(id=>id!=='qixi');
   const yAxis=new V(0,1,0);
   const bearing=v=>Math.atan2(-v.x,-v.z);
   function companions(scene,cam,pos,vel,controls){
     const meet=$('meet'),view=meet.querySelector('[data-act="view"]'),action=meet.querySelector('[data-act="meet"]');
-    const legend=$('legend'),rider=SB.traveler(),helm=SB.helm(controls);
+    const legend=$('legend'),helm=SB.helm(controls);
+    let rider=SB.traveler();
     const temp=new V(),delta=new V(),fwd=new V(),up=new V(),dest=new V(),aim=new V(),ray=new T.Raycaster();
     scene.add(rider.g);rider.g.visible=false;
     let focus,near,arriving,mount,reading,inspecting,first=false,page=0,zoom=1;
-    let candidates=[],flock=[],space=[],place='',elapsed=0,pointed=null,aimTime=0;
+    let candidates=[],flock=[],space=[],elapsed=0,pointed=null,aimTime=0;
+    function changeAvatar(){
+      const old=rider.g;
+      rider=SB.traveler();rider.g.visible=old.visible;
+      rider.g.position.copy(old.position);rider.g.quaternion.copy(old.quaternion);rider.g.scale.copy(old.scale);
+      SB.cleanup(old);scene.add(rider.g);
+    }
     function occupied(){return !!(mount||arriving||reading||inspecting);}
     function getFocus(){return focus??near;}
     function reset(){
@@ -24,8 +28,8 @@ Object.assign(SB,(()=>{
       $('ui').removeAttribute('data-travel');
       first=false;page=0;zoom=1;aimTime=0;
     }
-    function enter(zone,selected,bodies){
-      reset();place=zone;space=bodies;focus=selected;
+    function enter(selected,bodies){
+      reset();space=bodies;focus=selected;
     }
     function stop(silent=false){
       if(!occupied())return;
@@ -93,11 +97,10 @@ Object.assign(SB,(()=>{
         helm.center(first,true);return;
       }
       if(inspecting||pointed){
-        if(place==='moon'){controls.visit('orbit');return;}
-        const list=Object.keys(systems).slice(0,5),k=list.indexOf((inspecting||pointed).id);
-        inspect(space.find(o=>o.id===list[(k+1)%list.length]));return;
+        const list=space.filter(o=>o.id!=='moon');
+        controls.jump(list[(list.indexOf(inspecting||pointed)+1)%list.length].id,true);return;
       }
-      if(place==='moon')return controls.visit('orbit');
+      if(nearMoon())return controls.visit('orbit');
       if(focus?.story)controls.choose('myth');else controls.guide();
     }
     function cameraTo(point,dt){
@@ -139,7 +142,7 @@ Object.assign(SB,(()=>{
       }
       if(reading){
         const a=reading,id=a.id;
-        const ang=id==='kuafu'?a.node.rotation.y-1.034:id==='rabbit'?-.229:id==='wugang'?.029:.146;
+        const ang=id==='qixi'?bearing(new V(0,0,-1).applyQuaternion(a.q)):id==='kuafu'?a.node.rotation.y-1.034:id==='rabbit'?-.229:id==='wugang'?.029:.146;
         const wide=innerHeight<=520&&cam.aspect>=1.46;
         const gap=a.reach*(id==='houyi'?.944:id==='rabbit'?.732:.924)*(portrait?1.357:wide?1.152:1);
         aim.copy(a.point);
@@ -172,7 +175,7 @@ Object.assign(SB,(()=>{
     function pick(dir){
       if(mount||reading||inspecting)return false;
       let best=Infinity,hit=null,planet=null;
-      ray.set(cam.position,dir);ray.far=120;
+      ray.set(cam.position,dir);ray.camera=cam;ray.far=120;
       function sphere(center,r){
         temp.copy(center).sub(pos);
         const d=temp.dot(dir);
@@ -191,7 +194,7 @@ Object.assign(SB,(()=>{
         if(d<best&&d<60){best=d;hit=a;}
       }
       for(const o of space){
-        if(!o.g.visible||o.id==='moon'&&pos.distanceTo(o.world)<o.radius+22)continue;
+        if(pos.distanceTo(o.world)>o.radius*50||o.id==='moon'&&pos.distanceTo(o.world)<o.radius+22)continue;
         const d=sphere(o.world,o.radius);
         if(d<best){best=d;planet=o;hit=null;}
       }
@@ -200,6 +203,7 @@ Object.assign(SB,(()=>{
       if(hit){focus=hit;interact();}else inspect(planet);
       return true;
     }
+    function nearMoon(){return pos.distanceTo(space.find(o=>o.id==='moon').world)<50;}
     function closest(){
       if(focus&&pos.distanceTo(focus.point)>77)focus=null;
       near=null;pointed=null;
@@ -215,12 +219,12 @@ Object.assign(SB,(()=>{
         const value=d/Math.max(.596,a.reach)+(1-facing)*.819;
         if(value<score){near=a;score=value;}
       }
-      if(place==='solar'||place==='moon'&&pos.distanceTo(space.find(o=>o.id==='moon').world)>50){
+      if(!nearMoon()){
         let front=-2;
         for(const o of space){
-          if(!o.g.visible||place==='moon'&&o.id!=='moon')continue;
+          if(pos.distanceTo(o.world)>o.radius*6)continue;
           const k=delta.copy(o.world).sub(pos).normalize().dot(fwd);
-          if(k>front){front=k;pointed=o;}
+          if(k>front&&k>.4){front=k;pointed=o;}
         }
       }
     }
@@ -240,18 +244,18 @@ Object.assign(SB,(()=>{
         hud(mount.name,first?'第一人称':'第三人称','下骑',first?'第三人称':'第一人称');return;
       }
       if(arriving){hud(arriving.name,'正在靠近','取消');return;}
-      if(inspecting){hud(systems[inspecting.id],'环绕观测','自由飞行','下一颗');return;}
+      if(inspecting){hud(inspecting.name,'环绕观测','自由飞行','下一颗');return;}
       aimTime-=dt;
       if(aimTime<=0||!dt){closest();aimTime=.105;}
       const a=getFocus();
       if(a){
         const d=pos.distanceTo(a.point),can=d<=a.reach;
         const label=a.story?(can?'读故事':'走近看看'):(can?'骑乘':'靠近骑乘');
-        hud(a.name,can?(a.story?stories[a.id][1]:'可以骑乘'):d.toFixed(1)+' 米',label,
-          place==='moon'?'环月':a.story?'神话':a.tiny?null:'坐骑');
+        hud(a.name,can?(a.story?stories[a.id][1]:'可以骑乘'):SB.distance(d),label,
+          nearMoon()?'环月':a.story?'神话':a.tiny?null:'坐骑');
       }else if(pointed){
         const lunar=pointed.id==='moon';
-        hud(systems[pointed.id],lunar?'从轨道降落':'选择一颗天体',lunar?'登月':'近看',lunar?null:'下一颗');
+        hud(pointed.name,lunar?'从轨道降落':SB.distance(pos.distanceTo(pointed.world)),lunar?'登月':'近看',lunar?null:'下一颗');
       }else meet.hidden=true;
     }
     function manual(){
@@ -262,7 +266,7 @@ Object.assign(SB,(()=>{
       if(!mount&&!inspecting)return false;
       if(!first)zoom=clamp(zoom*Math.exp(n*.001),.61,1.91);return true;
     }
-    return {helm,enter,follow,interact,another,stop,read,stepPage,update,manual,pick,occupied,wheel,
+    return {helm,enter,changeAvatar,inspect,follow,interact,another,stop,read,stepPage,update,manual,pick,occupied,wheel,
       render(base){if(mount)rider.g.position.copy(mount.seat).sub(base);},
       get mount(){return mount;},get seat(){return first;},get reading(){return reading;},
       get focus(){return getFocus();},get steering(){return !!(mount||inspecting);},

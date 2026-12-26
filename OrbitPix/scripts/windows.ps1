@@ -49,9 +49,14 @@ try {
         $flags += "/resource:$work\sdk\runtimes\win-$arch\native\WebView2Loader.dll,loader-$arch"
     }
 
+    $updates=(Resolve-Path -LiteralPath 'windows/UpdateClient').Path
+    $agent=Join-Path (Get-Location).Path 'build\windows\UpdateAgent.exe'
+    & "$updates\build-client.cmd" $agent
+    if($LASTEXITCODE){throw 'Unable to build update client'}
+    $flags+="/resource:$agent,Suite.Updates"
     if ($Check -or $Fixture) {
         $smoke = "$work\check.exe"
-        & $compiler @flags /define:WINDOWS_TEST "/out:$smoke" windows\Program.cs windows\Voice.cs windows\Check.cs
+        & $compiler @flags /define:WINDOWS_TEST "/out:$smoke" "$updates\UpdateLauncher.cs" windows\Program.cs windows\Voice.cs windows\Check.cs
         if ($LASTEXITCODE -ne 0) { throw 'Windows smoke test compilation failed' }
         $marker = [Guid]::NewGuid().ToString('N')
         foreach ($step in 'write', 'read') {
@@ -70,7 +75,7 @@ try {
     if (-not $Fixture) {
         $null = New-Item -ItemType Directory -Force './release'
         $output = '.\release\OrbitPix-Windows.exe'
-        & $compiler @flags "/out:$output" windows\Program.cs windows\Voice.cs
+        & $compiler @flags "/out:$output" "$updates\UpdateLauncher.cs" windows\Program.cs windows\Voice.cs
         if ($LASTEXITCODE -ne 0) { throw 'Windows compilation failed' }
         Get-FileHash $output
     }

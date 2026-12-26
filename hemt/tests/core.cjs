@@ -34,6 +34,15 @@ function check(){
     assert.equal(route.at(-1).end,540)
     assert.equal(route.at(-1).key,'done')
     const cases=newWalker(route[0])
+    const bank=[10,...route.filter(n=>isMachine(n.station)).map(n=>n.station)]
+    assert.equal(new Set(bank).size,bank.length)
+    let crossings=0
+    for(let j=1;j<bank.length;j++){
+      const a=approach[bank[j-1]],b=approach[bank[j]]
+      assert.ok(dist(a,b)<=4.46&&dist(a,b)>=4.19,'Non-adjacent process stations')
+      if(a.yaw!==b.yaw)crossings++
+    }
+    assert.equal(crossings,1)
     let maxTime=0,samples=0
     for(const n of route){
       assert.ok(Number.isFinite(quote(n)))

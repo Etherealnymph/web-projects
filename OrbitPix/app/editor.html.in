@@ -17,6 +17,7 @@
 <link rel="icon" href="assets/icon-256.png">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="photo-tools.css">
+<link rel="stylesheet" href="text/panel.css">
 <link rel="stylesheet" href="conversation-list.css">
 <style>
 /* guanlan-ui:begin */
@@ -136,7 +137,8 @@ SOFTWARE.
       <span>点击或拖入多角度照片</span>
     </button>
     <div class="media-entries"><button id="openLab" class="lab-entry"><i data-icon="image"></i>图片工具</button><button id="filmLab" class="lab-entry"><i data-icon="film"></i>视频剪辑</button></div>
-    <p class="lab-sub">压缩 · 超分 · 抠图 · 去水印</p>
+    <div class="extract-shortcuts"><button id="readPhotos"><i data-icon="scanText"></i>照片转文字</button><button id="readVideo"><i data-icon="screenText"></i>视频转文字</button></div>
+    <p class="lab-sub">压缩 · 超分 · 抠图 · 去水印 · 本地识字</p>
     <div class="heading gallery-heading"><span>拍摄角度</span><div class="spacer"></div><button class="link" id="even"><i data-icon="distribute"></i>均分角度</button></div>
     <div id="gallery"></div>
     <p class="note" id="angleHint">拖动照片排序，点击角度可修改</p>
@@ -245,6 +247,7 @@ SOFTWARE.
 <script id="engine" src="engine.js"></script>
 <script src="gif.js"></script>
 <script src="conversation-list.js"></script>
+<script src="check-updates.js"></script>
 <script src="studio.js"></script>
 <script src="vision.js"></script>
 <script src="back.js"></script>

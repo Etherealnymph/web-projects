@@ -58,9 +58,17 @@ for owner_pos in ((0,0),(1280,700)):
     main.move(*owner_pos)
     settings=appdefs["Settings"](main)
     settings.setAttribute(appdefs["Qt"].WidgetAttribute.WA_DontShowOnScreen,True)
+    assert "版本号  1.0.2" in settings.release_info.text()
+    assert "2026-12-26" in settings.release_info.text()
     settings.show()
     app.processEvents()
     settings.preview('font',2)
+    from unittest.mock import patch
+    with patch.object(appdefs['suite_update'],"open_updates") as check:
+        settings.check_updates.click()
+        check.assert_called_once_with("SakuraRoute", "1.0.2")
+    assert settings.check_updates.isVisible()
+    assert not settings.check_updates.geometry().intersects(settings.release_info.geometry())
     settings.grab().save(str(qa/'settings.png'))
     print('settings',settings.frameGeometry().getRect(),settings.scroller.verticalScrollBar().maximum())
     assert main.screen().availableGeometry().contains(settings.frameGeometry())

@@ -1,0 +1,85 @@
+<dialog id="textDesk" aria-labelledby="textTitle">
+  <div class="ot-frame">
+    <div class="ot-head">
+      <span class="ot-glyph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3m8 0h3a2 2 0 0 1 2 2v3m0 8v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M7 8V7h10v1m-5-1v10m-3 0h6"/></svg></span>
+      <div><strong id="textTitle">照片转文字</strong><div class="ot-meta" id="otFile"></div></div>
+      <div class="spacer"></div>
+      <button id="otClose" class="icon" title="关闭文字提取" aria-label="关闭文字提取"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+    <div class="ot-body">
+      <div class="ot-left">
+        <div class="ot-modes" id="otModes" role="group" aria-label="文字来源">
+          <button data-method="frame" aria-pressed="true">画面识字</button>
+          <button data-method="voice" aria-pressed="false">语音转写</button>
+          <button data-method="track" aria-pressed="false">已有字幕</button>
+        </div>
+        <div class="ot-preview" id="otPreview">
+          <div class="ot-picture" id="otPicture"><canvas id="otCanvas" aria-label="识别区域预览"></canvas><div id="otBox"></div></div>
+          <button id="otAdd"><svg viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm0 9 5-5 4 4 3-3 4 4M14 9h.1"/></svg>选择照片</button>
+          <input id="otPick" type="file" multiple accept="image/png,image/jpeg,image/webp,image/avif,image/bmp" hidden>
+        </div>
+        <div class="ot-line" id="otPhoto">
+          <button id="otImport" class="ot-btn">选择照片</button>
+          <button id="otLibrary" class="ot-btn">现有素材</button>
+          <button id="otRotate" class="ot-btn">旋转 90°</button>
+          <select id="otChoose" aria-label="照片选择"></select>
+        </div>
+        <div class="ot-line" id="otPlay">
+          <input id="otPlayhead" type="range" value="0" min="0" step="0.05" aria-label="在影片中定位">
+          <output id="otClock" for="otPlayhead"></output>
+        </div>
+        <div class="ot-options">
+          <div id="otVisual">
+            <div class="ot-pair">
+              <label>识别语言<select id="otLanguage"><option value="chi_sim+eng">简中和英文</option><option value="chi_sim">简体中文</option><option value="eng">英文</option></select></label>
+              <label>文字排版<select id="otLayout"><option value="6">单个文本块</option><option value="3">自动分栏</option><option value="11">散落文字</option><option value="7">单行文字</option></select></label>
+              <label>识别范围<select id="otArea"><option value="all">整个画面</option><option value="bottom">底部字幕区</option><option value="middle">画面中部</option><option value="crop" disabled>手动框选</option></select></label>
+              <label>背景与字色<select id="otContrast"><option value="auto">自动增强</option><option value="dark">浅底深字</option><option value="light">深底浅字</option><option value="white">提取亮白字幕</option><option value="raw">原图灰度</option></select></label>
+            </div>
+            <p>在预览上拖动可框选。选区会用于这一批素材，识别在本机完成。</p>
+          </div>
+          <div id="otRange">
+            <div class="ot-pair">
+              <label>起点（秒）<input id="otStart" type="number" step="0.1" min="0" value="0"></label>
+              <label>终点（秒）<input id="otEnd" type="number" min="0" step="0.1"></label>
+              <label id="otStepLabel">每隔几秒识别<input type="number" id="otStep" min="0.25" max="60" step="0.25" value="1"></label>
+              <div class="ot-total" id="otTotal"></div>
+            </div>
+          </div>
+          <div id="otAsr">
+            <div class="ot-line"><label>原声语言<select id="otSpoken"><option value="auto">自动判断</option><option value="zh">中文</option><option value="en">英语</option><option value="ja">日语</option><option value="ko">韩语</option></select></label>
+            <button class="ot-btn" id="otConnect">接口设置</button></div>
+            <p>需要语音转文字接口。确认后只发送所选时间段的原声音频，不上传视频画面。服务商可能收费。</p>
+          </div>
+          <p id="otCaptions">将现有字幕按时间顺序整理为文稿。修改和导出不会更改原有字幕。</p>
+        </div>
+        <div class="ot-line ot-start">
+          <button class="ot-btn" id="otOnce">仅此帧</button>
+          <button class="primary" id="otRead">开始识别</button>
+        </div>
+      </div>
+      <div class="ot-result">
+        <div class="ot-line ot-summary"><b>识别结果</b><span id="otCount">0 字</span><div class="spacer"></div><button id="otClear" class="link">清空</button></div>
+        <div id="otBlank">
+          <svg viewBox="0 0 80 70" aria-hidden="true"><path d="M9 54h62M18 46V16a7 7 0 0 1 7-7h29a7 7 0 0 1 7 7v30M27 20h26M27 28h26M27 36h14"/><path d="m45 44 16-16 5 5-16 16-8 3z"/></svg>
+          <b>文字会显示在这里</b><p>识别后可逐段校对、复制全文或保存文件。</p>
+        </div>
+        <div id="otReview" hidden>
+          <div id="otList" role="group" aria-label="结果片段"></div>
+          <div class="ot-line ot-summary"><span id="otFocus"></span><div class="spacer"></div><button class="link" id="otRemove">移除此段</button></div>
+          <textarea id="otDraft" aria-label="校对本段文字" spellcheck="false"></textarea>
+          <div class="ot-line"><button id="otSub" class="ot-btn">添加至字幕轨</button><label id="otMarked"><input id="otTimed" type="checkbox">TXT 含时间</label></div>
+        </div>
+        <div class="ot-line ot-save"><button class="ot-btn" id="otCopy">复制全文</button>
+          <select id="otFormat" aria-label="文本格式"><option value="txt">TXT</option><option value="md">Markdown</option><option value="srt">SRT 字幕</option><option value="vtt">VTT 字幕</option></select>
+          <button class="primary" id="otSave">导出</button>
+        </div>
+      </div>
+    </div>
+    <div class="ot-status"><span role="status" id="otMsg"></span><progress id="otBar" max="1" hidden></progress><button id="otStop" class="link" hidden>停止</button></div>
+  </div>
+  <dialog id="otConfirm" aria-labelledby="otConfirmTitle">
+    <strong id="otConfirmTitle"></strong><p id="otExplain"></p>
+    <div class="ot-line"><div class="spacer"></div><button id="otNo" class="ot-btn">返回</button><button class="primary" id="otYes">继续</button></div>
+  </dialog>
+</dialog>

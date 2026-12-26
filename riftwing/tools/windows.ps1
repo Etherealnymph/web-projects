@@ -30,6 +30,10 @@ try {
     node ./tools/build.cjs
     if ($LASTEXITCODE -ne 0) { throw 'Web build failed.' }
     Copy-Item -LiteralPath './assets/OFL.txt','./assets/THREE-LICENSE.txt' -Destination ./windows
+    $updates=(Resolve-Path -LiteralPath 'src/UpdateClient').Path
+    $agent=Join-Path (Get-Location).Path 'src\UpdateClient\UpdateAgent.exe'
+    & "$updates\build-client.cmd" $agent
+    if($LASTEXITCODE){throw 'Unable to build update client'}
     $flags = @(
         '/nologo', '/target:winexe', '/platform:x64', '/codepage:65001', '/optimize+', '/debug-',
         '/out:windows/Riftwing.exe', '/win32icon:assets/riftwing.ico', '/win32manifest:src/Riftwing.manifest',
@@ -38,6 +42,7 @@ try {
         '/reference:System.Windows.Forms.dll', '/reference:windows/Microsoft.Web.WebView2.Core.dll',
         '/reference:windows/Microsoft.Web.WebView2.WinForms.dll', 'src\Host.cs'
     )
+    $flags+="/resource:$agent,Suite.Updates","$updates\UpdateLauncher.cs"
     & $Compiler @flags
     if ($LASTEXITCODE -ne 0) { throw 'C# build failed.' }
     Get-ChildItem -LiteralPath ./windows | Select-Object Name,Length

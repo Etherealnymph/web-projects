@@ -4,6 +4,8 @@
 
 # Field Drift
 
+[Windows & offline web 1.0.2](../tools/FieldDrift-1.0.2.zip) · Updated 2026-12-26. Settings show the release date, version and author link.
+
 **[Flight](index.html)** · Seven routes, polarity switching, pulse shields, endless flight and assisted controls. [The original physics lab](lab.html) remains available.
 
 ![Flight preview](docs/flight.png)

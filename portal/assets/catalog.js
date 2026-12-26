@@ -669,7 +669,7 @@ window.PORTAL_DATA = [
     "desc": "本地部署的实验工具、游戏、训练场与外部资源。",
     "accent": "#ec4899",
     "icon": "◈",
-    "total": 47,
+    "total": 49,
     "sub_categories": [
       {
         "tag": "芯片设计",
@@ -703,8 +703,12 @@ window.PORTAL_DATA = [
       },
       {
         "tag": "应用工具",
-        "count": 10,
+        "count": 12,
         "preview": [
+          {
+            "title": "FolioNest · 图书馆",
+            "icon": "阅"
+          },
           {
             "title": "OrbitPix · 影像工作室",
             "icon": "像"
@@ -716,6 +720,10 @@ window.PORTAL_DATA = [
           {
             "title": "InkRun · 文档与代码编辑器",
             "icon": "墨"
+          },
+          {
+            "title": "LayerPin",
+            "icon": "置"
           },
           {
             "title": "StreamHarbor",
@@ -953,7 +961,7 @@ window.PORTAL_DATA = [
             "label": "打开 →"
           }
         ],
-        "search": "宇宙 星空 花园 星辰 3D 鲸鱼 太空 探索 Etherealnymph 星云花潮 恒星 行星 卫星 月宫 嫦娥 吴刚 玉兔 坐骑 骑乘 跟随动物 自由操控 双滑杆 调速 悬停 应龙 玄武 青龙 独角兽 熊猫 鲲鹏 朱雀 凤凰 麒麟 后羿 夸父 女娲",
+        "search": "宇宙 星空 花园 星辰 3D 鲸鱼 太空 探索 Etherealnymph 星云花潮 恒星 行星 卫星 月宫 嫦娥 吴刚 玉兔 坐骑 骑乘 跟随动物 自由操控 双滑杆 调速 悬停 应龙 玄武 青龙 独角兽 熊猫 鲲鹏 朱雀 凤凰 麒麟 后羿 夸父 女娲 星图 地球 城市 探险 存档",
         "section": "projects",
         "sectionTitle": "本地项目"
       },
@@ -1030,10 +1038,35 @@ window.PORTAL_DATA = [
         "sectionTitle": "本地项目"
       },
       {
+        "title": "FolioNest · 图书馆",
+        "icon": "阅",
+        "tag": "应用工具",
+        "desc": "把课件和电子书放进自己的图书馆。用记得的一句话找回原页，双开对照，手写白板或导出笔记。",
+        "entries": [
+          {
+            "href": "FolioNest/index.html",
+            "target": "",
+            "rel": "",
+            "span": "FolioNest/index.html",
+            "label": "打开图书馆 →"
+          },
+          {
+            "href": "portal/downloads.html#folionest",
+            "target": "",
+            "rel": "",
+            "span": "portal/downloads.html#folionest",
+            "label": "Windows 与 Android 下载"
+          }
+        ],
+        "search": "FolioNest 1.0.1 读书 阅读器 阅读 笔记 书架 图书馆 书库 白板 手写 课件 AI 找书 搜书 目录 全文搜索 书签 扫描件 图文识别 OCR 离线 双开 分屏 对照 PDF PPT PPTX EPUB DOC DOCX Word PowerPoint TXT Markdown 鸿蒙 HarmonyOS 平板 安卓 APK Windows 移动 复制",
+        "section": "projects",
+        "sectionTitle": "本地项目"
+      },
+      {
         "title": "OrbitPix · 影像工作室",
         "icon": "像",
         "tag": "应用工具",
-        "desc": "剪辑、拼接视频，插入封面，生成双语字幕和离线配音。支持照片建模、抠图、修补和放大。",
+        "desc": "离线提取照片和视频画面中的文字，整理带时间戳的字幕。支持视频剪辑、双语字幕、配音和图像处理。",
         "entries": [
           {
             "href": "OrbitPix/app/index.html",
@@ -1057,7 +1090,7 @@ window.PORTAL_DATA = [
             "label": "下载"
           }
         ],
-        "search": "OrbitPix 2.0 影像工作室 图像处理 3D 图片 建模 Windows Android 离线 透明 去水印 超分辨率 压缩 背面 API AI 对话 图像编辑 视频 剪辑 拼接 变速 拆分 插页 中英 双语字幕 实时翻译 译制 配音 音色 多格式 MP4 WebM SRT VTT ZIP",
+        "search": "OrbitPix 2.1.1 影像工作室 图像处理 3D 图片 建模 Windows Android 离线 透明 去水印 超分辨率 压缩 背面 API AI 对话 图像编辑 视频 剪辑 拼接 变速 拆分 插页 中英 双语字幕 实时翻译 译制 配音 音色 多格式 MP4 WebM SRT VTT ZIP OCR 文字识别 中文 英文 语音转文字 字幕提取 照片转文字 视频转文字 图像转文字 图片转文字 Orbitfix",
         "section": "projects",
         "sectionTitle": "本地项目"
       },
@@ -1065,7 +1098,7 @@ window.PORTAL_DATA = [
         "title": "下载中心",
         "icon": "↓",
         "tag": "应用工具",
-        "desc": "下载 20 款软件和 4 份数学竞赛练习卷，按平台选择安装包或源码。",
+        "desc": "21 款软件支持在设置中检查更新。另有 3 个 Codex 技能包和 4 份数学竞赛练习卷。",
         "entries": [
           {
             "href": "portal/downloads.html",
@@ -1079,10 +1112,10 @@ window.PORTAL_DATA = [
             "target": "",
             "rel": "",
             "span": "portal/downloads.html#pocketarcade",
-            "label": "PocketArcade 2.3 →"
+            "label": "PocketArcade 2.4.1 →"
           }
         ],
-        "search": "tools APK ZIP MSI PDF Windows Android 时屿 息屏 体悟集 CourseFlow DimScreen DimTap GuanlanInsight DSH 桌宠 DshPetHud CodexSwitcher DeepSeekDSH Deploy GitHub LayerPin PermElevationTool Inkdeck PocketArcade 在线游戏 应用内 默认浏览器 SakuraRoute IP 属地 分流 后台 进程 管家 TaskHarbor InkRun OrbitPix StreamHarbor Starbloom Field Drift",
+        "search": "tools 检查更新 软件升级 下载 更新 保留数据 覆盖安装 Codex 技能 game icon-palette AnalogIC APK ZIP MSI PDF Windows Android 时屿 息屏 体悟集 CourseFlow DimScreen DimTap GuanlanInsight DSH 桌宠 DshPetHud CodexSwitcher DeepSeekDSH Deploy GitHub LayerPin PermElevationTool Inkdeck PocketArcade 在线游戏 应用内 默认浏览器 SakuraRoute IP 属地 分流 后台 进程 管家 TaskHarbor InkRun OrbitPix StreamHarbor Starbloom Field Drift FolioNest 阅读器",
         "section": "projects",
         "sectionTitle": "本地项目"
       },
@@ -1090,17 +1123,42 @@ window.PORTAL_DATA = [
         "title": "InkRun · 文档与代码编辑器",
         "icon": "墨",
         "tag": "应用工具",
-        "desc": "InkRun 1.2.0 在 Android 上补全变量名和函数名，自动配对括号与引号。支持 SH、BAT 编辑、交互运行和 AI 编程。",
+        "desc": "在网页或 Android 上写代码、运行示例。按文件名找书，分章阅读，编辑 Markdown，也能预览带图片和样式的网页。",
         "entries": [
+          {
+            "href": "inkrun-online/index.html",
+            "target": "",
+            "rel": "",
+            "span": "inkrun-online/index.html",
+            "label": "在线运行 →"
+          },
           {
             "href": "portal/downloads.html#inkrun",
             "target": "",
             "rel": "",
             "span": "portal/downloads.html#inkrun",
-            "label": "查看下载 →"
+            "label": "Android 下载"
           }
         ],
-        "search": "Android 下载 APK Python 输入输出 Java JavaScript C++ 编译 转换 编程 AI 对话 代码补全 自动补全 快捷字符 快捷栏 关键字 关键词 自定义变量名 函数名 参数 中文标识符 括号配对 自动配对 引号 脚本 .sh Shell Bash .bat Batch CMD 批处理 Windows",
+        "search": "Android 下载 APK Python 输入输出 Java JavaScript C++ 编译 转换 编程 AI 对话 代码补全 自动补全 快捷字符 快捷栏 关键字 关键词 自定义变量名 函数名 参数 中文标识符 括号配对 自动配对 引号 脚本 .sh Shell Bash .bat Batch CMD 批处理 Windows 1.3.1 在线运行 网页版 读书 分章 TXT Markdown MD 写作 笔记 预览 CSS 排序 交互输入运行 浏览器",
+        "section": "projects",
+        "sectionTitle": "本地项目"
+      },
+      {
+        "title": "LayerPin",
+        "icon": "置",
+        "tag": "应用工具",
+        "desc": "把窗口固定在最前。粘贴网址就能在内嵌浏览器里查看网页，也能单独置顶这个浏览窗口。",
+        "entries": [
+          {
+            "href": "portal/downloads.html#layerpin",
+            "target": "",
+            "rel": "",
+            "span": "portal/downloads.html#layerpin",
+            "label": "下载 Windows 版 →"
+          }
+        ],
+        "search": "LayerPin 1.1.1 内置浏览器 内嵌浏览器 置顶 悬浮窗 网页 WebView2 独立窗口 自动置顶 Windows ZIP",
         "section": "projects",
         "sectionTitle": "本地项目"
       },
@@ -1837,10 +1895,10 @@ window.PORTAL_DATA = [
     "id": "games",
     "title": "游戏分区",
     "subtitle": "在线对战",
-    "desc": "多人在线 IO 游戏与本地游戏集合。",
+    "desc": "飞行、战场、电子实验、解谜与在线游戏。",
     "accent": "#8b5cf6",
     "icon": "◆",
-    "total": 24,
+    "total": 28,
     "sub_categories": [
       {
         "tag": "在线游戏",
@@ -1880,8 +1938,20 @@ window.PORTAL_DATA = [
       },
       {
         "tag": "3D 游戏",
-        "count": 6,
+        "count": 9,
         "preview": [
+          {
+            "title": "潮汐战线 · Breakwater",
+            "icon": "战"
+          },
+          {
+            "title": "远空航线 · SkyArc",
+            "icon": "航"
+          },
+          {
+            "title": "信号之旅 · Signal Journey",
+            "icon": "信"
+          },
           {
             "title": "近月点 · PERILUNE",
             "icon": "月"
@@ -1905,6 +1975,16 @@ window.PORTAL_DATA = [
           {
             "title": "霓虹疾驰 · NEON RUSH",
             "icon": "◇"
+          }
+        ]
+      },
+      {
+        "tag": "仿真实验",
+        "count": 1,
+        "preview": [
+          {
+            "title": "仿真闯关 · SimQuest",
+            "icon": "仿"
           }
         ]
       },
@@ -1971,6 +2051,78 @@ window.PORTAL_DATA = [
     ],
     "cards": [
       {
+        "title": "潮汐战线 · Breakwater",
+        "icon": "战",
+        "tag": "3D 游戏",
+        "desc": "从登陆艇跳上沙滩，呼叫火箭齐射，或从航母起飞。三张昼夜地图，单机 100 对 100，也可自建 25 对 25 房间。",
+        "entries": [
+          {
+            "href": "breakwater/index.html",
+            "target": "",
+            "rel": "",
+            "span": "breakwater/index.html",
+            "label": "打开 →"
+          }
+        ],
+        "search": "二战 大战场 海陆空 大地图 步兵 坦克 战机 飞碟 FPS 第一人称射击 载具 联机 100v100 25v25 破坏建筑 夺旗 试验飞碟 火箭炮车 越肩 航母 登陆艇",
+        "section": "games",
+        "sectionTitle": "游戏分区"
+      },
+      {
+        "title": "远空航线 · SkyArc",
+        "icon": "航",
+        "tag": "3D 游戏",
+        "desc": "飞过城市天际线，切换座舱查看仪表。用四款飞机练进近和穿环，完成速递与空域救援。",
+        "entries": [
+          {
+            "href": "skyarc/index.html",
+            "target": "",
+            "rel": "",
+            "span": "skyarc/index.html",
+            "label": "打开 →"
+          }
+        ],
+        "search": "全球模拟飞行 飞机 航线 航图 座舱 自动驾驶 航班 自由探索 上海 纽约 机场 模拟器 降落 进近 航迹回放 航线规划 穿环 救援",
+        "section": "games",
+        "sectionTitle": "游戏分区"
+      },
+      {
+        "title": "信号之旅 · Signal Journey",
+        "icon": "信",
+        "tag": "3D 游戏",
+        "desc": "第一人称穿行 PCB，放置磁珠、运放与电阻抑制串扰。通过 ADC 判决，锁定频率，在射频窗口跃向接收芯片。",
+        "entries": [
+          {
+            "href": "signal-journey/index.html",
+            "target": "",
+            "rel": "",
+            "span": "signal-journey/index.html",
+            "label": "打开 →"
+          }
+        ],
+        "search": "PCB 走线 信号完整性 电容 电感 放大器 阻抗 反射 比较器 电路搭建 模拟芯片 数字芯片 传感器 数模转换 MOS 射频 PLL DAC",
+        "section": "games",
+        "sectionTitle": "游戏分区"
+      },
+      {
+        "title": "仿真闯关 · SimQuest",
+        "icon": "仿",
+        "tag": "仿真实验",
+        "desc": "在波形上对照 .tran 瞬态分析和 .step 扫参。电路、模拟 IC、数字 IC 三组练习，支持中英切换和示例导出。",
+        "entries": [
+          {
+            "href": "simquest/index.html",
+            "target": "",
+            "rel": "",
+            "span": "simquest/index.html",
+            "label": "打开 →"
+          }
+        ],
+        "search": "电路仿真 梯度仿真 语句 SPICE LTspice LT spice Cadence Spectre SystemVerilog ModelSim Verilog .trans .step .tran .dc .ac 参数扫描 模拟IC 数字IC 网表 时序 信号 语法 教学 电子设计 EDA",
+        "section": "games",
+        "sectionTitle": "游戏分区"
+      },
+      {
         "title": "Starbloom",
         "icon": "星",
         "tag": "3D 漫游",
@@ -1984,7 +2136,7 @@ window.PORTAL_DATA = [
             "label": "打开 →"
           }
         ],
-        "search": "宇宙 星空 花园 星辰 3D 鲸鱼 太空 探索 Etherealnymph 星云花潮 恒星 行星 卫星 月宫 嫦娥 吴刚 玉兔 坐骑 骑乘 跟随动物 自由操控 双滑杆 调速 悬停 应龙 玄武 青龙 独角兽 熊猫 鲲鹏 朱雀 凤凰 麒麟 后羿 夸父 女娲",
+        "search": "宇宙 星空 花园 星辰 3D 鲸鱼 太空 探索 Etherealnymph 星云花潮 恒星 行星 卫星 月宫 嫦娥 吴刚 玉兔 坐骑 骑乘 跟随动物 自由操控 双滑杆 调速 悬停 应龙 玄武 青龙 独角兽 熊猫 鲲鹏 朱雀 凤凰 麒麟 后羿 夸父 女娲 星图 地球 城市 探险 存档",
         "section": "games",
         "sectionTitle": "游戏分区"
       },
@@ -2417,11 +2569,25 @@ window.PORTAL_DATA = [
     "id": "books",
     "title": "书籍分区",
     "subtitle": "电子书库",
-    "desc": "在线阅读与下载的电子书资源。",
+    "desc": "建立个人书库，按线索查找原页，也可以浏览电子书目录。",
     "accent": "#06b6d4",
     "icon": "▤",
-    "total": 3,
+    "total": 5,
     "sub_categories": [
+      {
+        "tag": "阅读工具",
+        "preview": [
+          {
+            "title": "FolioNest · 图书馆",
+            "icon": "阅"
+          },
+          {
+            "title": "InkRun · 文档与代码编辑器",
+            "icon": "墨"
+          }
+        ],
+        "count": 2
+      },
       {
         "tag": "电子书",
         "count": 3,
@@ -2442,6 +2608,56 @@ window.PORTAL_DATA = [
       }
     ],
     "cards": [
+      {
+        "title": "FolioNest · 图书馆",
+        "icon": "阅",
+        "tag": "阅读工具",
+        "desc": "把课件和电子书放进自己的图书馆。用记得的一句话找回原页，双开对照，手写白板或导出笔记。",
+        "entries": [
+          {
+            "href": "FolioNest/index.html",
+            "target": "",
+            "rel": "",
+            "span": "FolioNest/index.html",
+            "label": "打开图书馆 →"
+          },
+          {
+            "href": "portal/downloads.html#folionest",
+            "target": "",
+            "rel": "",
+            "span": "portal/downloads.html#folionest",
+            "label": "Windows 与 Android 下载"
+          }
+        ],
+        "search": "FolioNest 1.0.1 读书 阅读器 阅读 笔记 书架 图书馆 书库 白板 手写 课件 AI 找书 搜书 目录 全文搜索 书签 扫描件 图文识别 OCR 离线 双开 分屏 对照 PDF PPT PPTX EPUB DOC DOCX Word PowerPoint TXT Markdown 鸿蒙 HarmonyOS 平板 安卓 APK Windows 移动 复制",
+        "section": "books",
+        "sectionTitle": "书籍分区"
+      },
+      {
+        "title": "InkRun · 文档与代码编辑器",
+        "icon": "墨",
+        "tag": "阅读工具",
+        "desc": "在网页或 Android 上写代码、运行示例。按文件名找书，分章阅读，编辑 Markdown，也能预览带图片和样式的网页。",
+        "entries": [
+          {
+            "href": "inkrun-online/index.html",
+            "target": "",
+            "rel": "",
+            "span": "inkrun-online/index.html",
+            "label": "在线运行 →"
+          },
+          {
+            "href": "portal/downloads.html#inkrun",
+            "target": "",
+            "rel": "",
+            "span": "portal/downloads.html#inkrun",
+            "label": "Android 下载"
+          }
+        ],
+        "search": "Android 下载 APK Python 输入输出 Java JavaScript C++ 编译 转换 编程 AI 对话 代码补全 自动补全 快捷字符 快捷栏 关键字 关键词 自定义变量名 函数名 参数 中文标识符 括号配对 自动配对 引号 脚本 .sh Shell Bash .bat Batch CMD 批处理 Windows 1.3.1 在线运行 网页版 读书 分章 TXT Markdown MD 写作 笔记 预览 CSS 排序 交互输入运行 浏览器",
+        "section": "books",
+        "sectionTitle": "书籍分区"
+      },
       {
         "title": "速读谷",
         "icon": "📚",
@@ -3349,7 +3565,7 @@ window.PORTAL_SECTIONS = [
     "id": "games",
     "title": "游戏分区",
     "subtitle": "在线对战",
-    "desc": "多人在线 IO 游戏与本地游戏集合。",
+    "desc": "飞行、战场、电子实验、解谜与在线游戏。",
     "accent": "#8b5cf6",
     "icon": "◆"
   },
@@ -3357,7 +3573,7 @@ window.PORTAL_SECTIONS = [
     "id": "books",
     "title": "书籍分区",
     "subtitle": "电子书库",
-    "desc": "在线阅读与下载的电子书资源。",
+    "desc": "建立个人书库，按线索查找原页，也可以浏览电子书目录。",
     "accent": "#06b6d4",
     "icon": "▤"
   },

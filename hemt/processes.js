@@ -1,9 +1,13 @@
 // Station faces point along local +Z. The last coordinate is an integral number of quarter turns.
 // World coordinates for the interlock, local depths for the two banks on either side.
 const shower={x:3.8,inner:5.65,outer:9.55,stand:8.27,outlet:.795,banks:[.41,1.4],rows:[.43,.901,1.372,1.843,2.314]}
-const stations=[[0,0,0],[1.14,-4.1,1],[1.14,-8.2,1],[1.14,-12.3,1],
-  [10.67,-11.4,-1],[10.67,-7.3,-1],[10.67,-3.2,-1],[10.67,1,-1],
-  [.1,7.7,0],[shower.x,shower.inner,0],[-3.37,-.94,0],[8.05,7,2],[-3.36,7.8,0]]
+// Keep the room IDs stable for doors, the stock cabinet and saved lessons.
+// Each manufacturing step gets its own machine, including repeated lithography.
+const linePitch=4.2
+const machineId=rank=>rank<8?rank:rank+5
+const isMachine=i=>i<8||i>=13
+const stations=Array(8).fill(null).concat([
+  [.1,7.7,0],[shower.x,shower.inner,0],[-2,2,1],[8.05,7,2],[-3.36,7.8,0]])
 const toolNames=['外延生长炉','隔离刻蚀机','掩模对准曝光机','电子束蒸镀台','快速退火炉','清洗涂胶台','显影与剥离台','探针测试台','更衣柜','风淋室','样品柜','洁净室出口','分析电脑']
 const families={
   hemt:{name:'GaN HEMT',title:'氮化镓高电子迁移率管',note:'三轮光刻、欧姆接触和双指肖特基栅。挑战负栅压关断。',sample:'AlGaN / AlN / GaN',budget:1700},
@@ -91,7 +95,7 @@ function buildJourney(id){
   const hemt=id==='hemt',planar=id==='mos',gaa=id==='gaa',list=[]
   function add(key,title,hint,fields=[],opts={}){
     const station=equipment[key],bill=opts.bill??[key]
-    const n={key,station,title,hint,fields,tool:moduleNames[key]||toolNames[station],
+    const n={key,family:id,station:station<8?machineId(list.length-3):station,title,hint,fields,tool:moduleNames[key]||toolNames[station],
       charge:bill.flatMap(k=>costs[k]||[]),index:list.length,mode:key,part:'',...opts}
     list.push(n)
     return n

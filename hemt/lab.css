@@ -3,6 +3,8 @@
 :root[data-theme=light]{color-scheme:light;--fg:#0a2943;--muted:#395670;--panel:#f8fdfff0;--sheet:#f6fbff;--edge:#144d7038;--tint:#0a477110;--accent:#007567;--cta:#007c73;--on:#fff;--line:#bbd0db}
 body{margin:0;background:#06162a;color:var(--fg);font:1rem/1.55 "Segoe UI","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;display:grid;place-items:center;height:100dvh;overflow:hidden}
 #room{width:100%;height:100%;position:relative;overflow:hidden;--gap:clamp(16px,2.25vw,44px);background:linear-gradient(125deg,#1e4663,#0c2841)}
+#room[inert]>:not(noscript){visibility:hidden}
+#room[inert]::before{content:"晶圆工坊";position:absolute;inset:0;display:grid;place-items:center;padding-top:5rem;background:url(mark.svg) center calc(50% - 1rem)/48px no-repeat;color:#edfaff;font-weight:650;letter-spacing:.14em}
 dialog{position:fixed}
 #room:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 9vw #05264749;pointer-events:none}
 #room>*:not(#view,#modal){z-index:1;position:absolute}
@@ -66,10 +68,11 @@ kbd{font:600 .78rem/1.45rem ui-monospace,monospace;min-width:1.48rem;text-align:
 #map:hover,#sample:hover{background:var(--sheet);border-color:var(--accent)}
 .wafer{display:block;width:2.65rem;height:2.65rem;border-radius:50%;background:repeating-linear-gradient(90deg,#ffffff45 0 1px,transparent 1px 6px),repeating-linear-gradient(#ffffff50 0 1px,transparent 1px 6px),linear-gradient(135deg,#adfcff 5%,#4480e1 33%,#a685ff 53%,#ffd288 70%,#6de5ff 90%);transform:rotate(-28deg) scaleY(.78);box-shadow:0 3px #30508d;border:1px solid #dcffff}
 #toast,#fallback{left:50%;translate:-50% 0;bottom:calc(var(--gap) + 5rem);font-size:.9rem;padding:.68rem 1rem;max-width:85%;width:max-content;text-align:center}
-#room.offline{background:linear-gradient(#05223d44,#061f3677),url(room.jpg) center/cover}
 .offline :is(#view,#map,#stick,#aim,#tips,#target){visibility:hidden}
 .offline.plan #floorPlan{inset:0;width:100%;height:100%;z-index:0!important;touch-action:none}
 .offline.plan :is(#stick,#tips,#target){visibility:visible}
+.offline.plan #target{translate:-50% -50%;width:44px;height:44px}
+.offline.plan #distance{display:none}
 .offline.plan :is(#camera,#tips span:nth-child(2)){display:none}
 .offline.plan #fallback{left:var(--gap);top:auto;bottom:calc(var(--gap) + .6rem);translate:0;background:var(--panel);color:var(--fg);font-size:.75rem;pointer-events:none}
 .offline.plan.running{background:#112e46}

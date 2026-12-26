@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "app": "StreamHarbor",
+  "published": "2026-12-26",
+  "notes": "可在设置中检查更新。安装前请先保存工作。新版会保留个人数据和设置。",
+  "notesEn": "Check for updates in Settings. Save your work before installing. Personal data and preferences are retained.",
+  "android": {
+    "package": "app.streamharbor.client",
+    "versionCode": 4,
+    "versionName": "1.0.3",
+    "certificateSHA256": "1de0bb352db4a8c1e38a3683974a6cddb07985c4b3eeef6e3671a16a323a3b4f",
+    "size": 528998,
+    "sha256": "f01ca392ce28014c36ec74dc68dd8d5bda3149dc4f710fba46f62b331947bf1f",
+    "file": "StreamHarbor-1.0.3.apk"
+  },
+  "windows": {
+    "version": "1.0.3",
+    "file": "StreamHarbor-1.0.3-Windows-Android.zip",
+    "size": 35748528,
+    "sha256": "5c8b04d0d9e25afd121c0296d25812fad404dc5893016e150b100efcada2313a",
+    "signature": "L+8HTWRfJEZfPMMA/WkZFZ+F7z70H7RvPlv2jYeIZ7UiDDfh6wPy957px5J0O9G3xd4aqzSFL+4c+rXXtWtCCLFXUnxhPpEboUq+uu2Z/qsuf5xCjP0zXOzSD8RCfzd+oyMF3E43TNaqlcH3x1nYxJ2ye3ENk3PmBlSHfcrVfPgNR5kD0tZf0YmCIaebm+jQNXhKS/UGVpEIGvn6diJwBFrJ5j6H7W+vHrzNFQUlH28Ijc8J9c4y7RAxNvKvSkdFnlJkT2AerPlCbrZRlAj/47H7kQ+yS2V2Ws4zc3AkCZHmLCUml4QoX1etK1Qj5Jw+jVgz7A+hfYYiX/pKGgGaqadUbZW2D6PjMTJXpEiL/8cmCoSQlr4MolCcm1PW1YSFbLILozjun8HIsgQ2SQIMYjBp930b3vQ4YUNAo2RNQG4UbxmyWAwZSRDOsItPwz6QU8PD/4wXr5GdyKZh80oA8AwvQ0zmUuRrFFGYBtmtcohnbuXWYnhp+rgnCdVvHeGr"
+  }
+}

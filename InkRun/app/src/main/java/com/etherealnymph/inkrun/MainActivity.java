@@ -58,7 +58,7 @@ public final class MainActivity extends Activity {
 
     private final class LocalClient extends WebViewClient {
         @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r){
-            if (r.isForMainFrame() && r.hasGesture() && "https://etherealnymph.github.io/web-projects/index.html".equals(r.getUrl().toString())) {
+            if (r.isForMainFrame() && r.hasGesture() && ("https".equals(r.getUrl().getScheme()) || "http".equals(r.getUrl().getScheme())) && !"inkrun.invalid".equals(r.getUrl().getHost())) {
                 try { startActivity(new Intent(Intent.ACTION_VIEW, r.getUrl())); }
                 catch (android.content.ActivityNotFoundException | SecurityException e) { Toast.makeText(MainActivity.this,"没有可用的浏览器",Toast.LENGTH_SHORT).show(); }
             }
@@ -134,6 +134,9 @@ public final class MainActivity extends Activity {
     }
 
     private final class Bridge {
+        @android.webkit.JavascriptInterface public void checkForUpdates() {
+            io.github.etherealnymph.updates.AppUpdateActivity.open(MainActivity.this);
+        }
         @JavascriptInterface public boolean dark(){return Appearance.dark(MainActivity.this);}
         @JavascriptInterface public void post(String raw) {
             IO.execute(()->{
@@ -213,7 +216,7 @@ public final class MainActivity extends Activity {
             }
             case "preview":case "browser":{
                 String text=r.getString("html");
-                if(text.length()>2097152)throw new IOException("网页超过可预览的长度。");
+                if(text.length()>24*1024*1024)throw new IOException("网页超过可预览的长度。");
                 Uri page=PageProvider.store(this,text);
                 runOnUiThread(()->{
                     try {

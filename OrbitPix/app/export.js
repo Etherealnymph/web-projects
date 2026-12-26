@@ -1,5 +1,5 @@
 'use strict'
-window.onOrbitSaved=status=>toast(({saved:'文件已保存',cancelled:'已取消保存',failed:'保存失败，请检查空间和权限'})[status]||'保存失败')
+window.onOrbitSaved=status=>{window.OrbitText?.saved(status);toast(({saved:'文件已保存',cancelled:'已取消保存',failed:'保存失败，请检查空间和权限'})[status]||'保存失败')}
 window.chrome?.webview?.addEventListener('message',e=>{
   const status={'download:complete':'saved','download:cancel':'cancelled','download:error':'failed'}[e.data]
   if(status)window.onOrbitSaved(status)

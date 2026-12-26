@@ -491,9 +491,24 @@ function createMicroscope(forVideo=false){
     render()
   }
   function detach(){view.mount=null;c.remove()}
-  return {view,attach,update,detach,render}
+  return {view,attach,update,detach,render,startedInPlan:!!lab?.plan}
 }
-function scope(){return microscope??=createMicroscope()}
+function scope(){
+  // A fitting or sample preview may have been opened while Three.js downloaded.
+  if(microscope?.startedInPlan&&!lab?.plan&&!microscope.view.mount)microscope=null
+  return microscope??=createMicroscope()
+}
+function upgradeMicroscope(){
+  if(!microscope?.startedInPlan)return
+  const {mount,angle,n,p,f,kit,yaw,pitch}=microscope.view
+  // Leave an open fitting dialog alone until it closes. Its animation owns the view.
+  if(!mount||mount.id!=='microMount'&&mount.id!=='liveKit')return
+  microscope.detach()
+  const next=scope()
+  next.attach(mount,angle,n,p,f,kit)
+  Object.assign(next.view,{yaw,pitch})
+  next.render()
+}
 function detachPreview(){
   if(microscope?.view.mount?.id!=='microMount')microscope?.detach()
 }

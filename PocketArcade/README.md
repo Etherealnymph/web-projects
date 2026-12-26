@@ -1,14 +1,21 @@
-# PocketArcade 2.3.1
+# PocketArcade 2.4.1
 
+2026-12-26 更新。本机游戏包含 Starbloom 2.2.1 与 Field Drift 1.0.2。设置页显示当前版本与更新日期。
 作者 [Etherealnymph](https://etherealnymph.github.io/web-projects/index.html)
 
-Windows 与 Android 共享 101 款离线游戏及 38 个在线入口。贪吃蛇可拖动滑杆转向，松手回中。可按游戏选择应用内打开或默认浏览器打开。本机可直接玩 Rune Relay、Hexbloom、Field Drift 和 Starbloom。原作下载页与原创游戏分开标注。
+Windows 与 Android 共享 101 款离线游戏及 42 个在线入口。本站入口包括 Breakwater、SkyArc、Signal Journey 和 SimQuest。贪吃蛇可拖动滑杆转向，松手回中。可按游戏选择应用内打开或默认浏览器打开。本机可直接玩 Rune Relay、Hexbloom、Field Drift 和 Starbloom。原作下载页与原创游戏分开标注。
+
+在设置中选择「检查更新」。Windows 版会校验发布签名和安装包，点击「退出后安装」后请保存工作并正常退出。也可在「本地更新清单」中选择随桌面安装包提供的 JSON 文件。Android 版可下载新版本或选择本地 APK。通过包名、版本和签名验证后，由系统确认覆盖安装，无需先卸载。网页版会在你确认刷新后载入新版本，请先保存未提交的内容。
 
 ![在线游戏图标](docs/online-icons.png)
 
-[Windows 与 Android 完整包](https://etherealnymph.github.io/web-projects/tools/PocketArcade-2.3.1.zip) · [Android APK](https://etherealnymph.github.io/web-projects/portal/assets/downloads/PocketArcade-2.3.1.apk) · [网页大厅](web/index.html) · [测试记录](TESTING.md)
+[Windows 与 Android 完整包](https://etherealnymph.github.io/web-projects/tools/PocketArcade-2.4.1.zip) · [Android APK](https://etherealnymph.github.io/web-projects/portal/assets/downloads/PocketArcade-2.4.1.apk) · [网页大厅](web/index.html) · [测试记录](TESTING.md)
 
 ![游戏大厅](docs/desktop.png)
+
+## 软件更新
+
+在设置中点「检查更新」。Android 版会读取发布清单，确认下载后检查文件、签名、包名和版本，再打开系统安装面板。也可以用「选择本地 APK」导入已下载的包。首次更新时按系统提示允许此来源安装应用。先保存手头的工作，无需卸载旧版。更新不会上传个人数据。
 
 ## 在线游戏
 
@@ -18,7 +25,9 @@ Windows 与 Android 共享 101 款离线游戏及 38 个在线入口。贪吃蛇
 - **浏览器** 交给系统打开游戏网址。网页大厅会打开新标签页。不同浏览器的登录状态和游戏进度可能不同。
 - **本机玩** 直接载入包里的四款游戏，适合离线使用。选择「漫游 → Starbloom → 本机玩」，打开星图即可骑乘青龙、探访月宫。
 
-### Starbloom 2.1
+### Starbloom 2.2.1
+
+在星图中访问地球，登陆后可以建设、挑战星晶，在山河城市进入攻城战。在 Starbloom 设置中导出或导入 JSON 进度，安卓系统会让你选择文件。只读写本次选择的存档，导入上限为 1 MB。在线网页使用另一套浏览视图，不能调用本机存档接口。
 
 在「星图 → 坐骑」选一只动物，点「靠近骑乘」。首次骑乘默认跟随动物。点顶部「自由操控」自己飞，切回跟随时，动物会从当前位置继续。
 

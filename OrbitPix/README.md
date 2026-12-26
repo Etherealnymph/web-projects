@@ -2,11 +2,17 @@
 
 作者：[Etherealnymph](https://etherealnymph.github.io/web-projects/index.html)
 
-[使用说明与 API 协议](./使用说明.md) · [双端压缩包](../tools/OrbitPix-2.0-Windows-Android.zip)
+[使用说明与 API 协议](./使用说明.md) · [双端压缩包](../tools/OrbitPix-2.1.1-Windows-Android.zip)
 
 双击 [app/index.html](./app/index.html) 或解压后的 `OrbitPix.html` 即可离线运行。两个入口均已内嵌 3D 引擎。修改界面时请编辑 `app/editor.html.in` 和对应的 JS、CSS 源文件，再运行 `node scripts/bundle.mjs` 生成网页。Windows 和 Android 封装同一份页面。所有命令以当前工程目录为基准。
 
-## 影像工作室 2.0
+## 软件更新
+
+在设置中点「检查更新」。Android 版会读取发布清单，确认下载后检查文件、签名、包名和版本，再打开系统安装面板。也可以用「选择本地 APK」导入已下载的包。首次更新时按系统提示允许此来源安装应用。先保存手头的工作，无需卸载旧版。更新不会上传个人数据。
+
+## 影像工作室 2.1.1
+
+更新日期 2026-12-26。新增本机中英文照片识字、视频画面抽取、现有字幕整理、原声转写、校对与 TXT、Markdown、SRT、VTT 导出。
 
 [打开视频剪辑](./app/index.html#video) · [图片工作室](./app/index.html) · [下载中心](../portal/downloads.html#orbitpix)
 
@@ -28,7 +34,7 @@ Windows 构建机需要 PowerShell 7、Node.js、Python 3、.NET Framework 4.8�
 New-Item -ItemType Directory -Force -Path ./build/tmp, ./build/vendor, ./release
 $env:TEMP = $env:TMP = (Resolve-Path ./build/tmp).Path
 $env:npm_config_cache = (Join-Path (Get-Location) 'build/npm')
-npm.cmd install --prefix ./build/vendor --ignore-scripts --no-audit --no-fund --save-exact three@0.160.1 esbuild@0.25.5 '@mediapipe/tasks-vision@0.10.22-rc.20250304' mediabunny@1.66.8 '@mediabunny/aac-encoder@1.66.8' '@mediabunny/mp3-encoder@1.66.8' fflate@0.8.4 pinyin-pro@3.29.5
+npm.cmd install --prefix ./build/vendor --ignore-scripts --no-audit --no-fund --save-exact three@0.160.1 esbuild@0.25.5 '@mediapipe/tasks-vision@0.10.22-rc.20250304' mediabunny@1.66.8 '@mediabunny/aac-encoder@1.66.8' '@mediabunny/mp3-encoder@1.66.8' fflate@0.8.4 pinyin-pro@3.29.5 tesseract.js-core@6.1.2 '@tesseract.js-data/eng@1.0.0' '@tesseract.js-data/chi_sim@1.0.0'
 npm.cmd install --prefix ./build/voice --ignore-scripts --no-audit --no-fund --save-exact '@hanzikite/pinyin-mp3@1.0.0'
 $env:PIP_CACHE_DIR = (Join-Path (Get-Location) 'build/pip')
 python -m pip install --target ./build/voice/python av==19.1.0 numpy ziglang==0.13.0
@@ -47,12 +53,15 @@ python scripts/release.py
 
 初次构建需要联网下载依赖。Windows 脚本会校验 WebView2 SDK 包哈希。Android 第一次构建自动创建签名证书和随机密码，保存在 `build/android/private/`。请单独安全备份该目录，更新安装包时继续使用原证书。禁止公开签名材料。发布脚本只收集软件、说明与第三方许可，支持 `--copy-to` 指定已有的分发目录，复制后比对 SHA-256。
 
+提取文字使用 `app/text/` 中的界面、图像预处理和单独的识别 Worker。Tesseract.js Core LSTM、简体中文和英文模型均在构建时核对校验值。模型只在识别时解包，任务完成或取消后释放工作线程。程序保存对话与发送请求的范围见使用说明。
+
 人像分割使用本地 MediaPipe 模型，打包时校验模型的 SHA-256。图像工作区使用 app/lab.html、app/photo-tools.js 和 app/pixels.js。超分滤波器保存在 app/sr-model.json，可用 NumPy、OpenCV 执行 python scripts/train_sr.py 从合成信号重新训练。训练过程无需用户素材。
 
 ## 验证
 
 视频测试需安装 Python Playwright、Pillow、NumPy、PyAV 和本机 Chrome。运行测试前，确保 `PYTHONPATH` 包含上面的依赖目录。
 
+- 在 Windows 上运行 `python tests/text_fixtures.py` 和 `python tests/text.py`，用原创测试图、视频和模拟服务检查识字、框选、重复字幕合并、时间码、导出、授权与取消。可用 `ORBIT_TEXT_FONT` 指定本机中文字体。
 - 打包后运行 `python tests/video_sample.py` 可用发布版离线生成《远山来信》双语样片。脚本将工程保存为 `release/OrbitPix-Letter.orbitpix.zip`，重新打开后生成 `release/OrbitPix-Letter.mp4`，校验 330 帧和三段英语配音。在视频工作室点文件夹图标，选择「打开工程 ZIP」即可继续编辑，不要先将工程解压。
 
 - `python tests/video_fixtures.py` 生成独立的横竖屏视频、纯音和字幕。

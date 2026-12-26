@@ -1,3 +1,34 @@
+// Both the wardrobe and the building use indexed static meshes. Write each
+// transformed vertex directly into its final buffer, without cloning a geometry
+// (including its unused UVs) for every tile, bolt, sleeve or pipe.
+function mergeStatic(T,list){
+  let vertices=0,indices=0
+  for(const {geo} of list){
+    vertices+=geo.attributes.position.count
+    indices+=geo.index.count
+  }
+  const pos=new Float32Array(3*vertices),normal=new Float32Array(pos.length),colors=new Float32Array(pos.length)
+  const index=vertices>=65535?new Uint32Array(indices):new Uint16Array(indices)
+  const matrix=new T.Matrix3(),v=new T.Vector3()
+  let offset=0,k=0
+  for(const {geo,transform,color} of list){
+    const p=geo.attributes.position.array,n=geo.attributes.normal.array
+    matrix.getNormalMatrix(transform)
+    const start=offset/3
+    for(let i=0;i<p.length;i+=3,offset+=3){
+      v.fromArray(p,i).applyMatrix4(transform).toArray(pos,offset)
+      v.fromArray(n,i).applyNormalMatrix(matrix).toArray(normal,offset)
+      color.toArray(colors,offset)
+    }
+    const ids=geo.index.array
+    for(let j=0;j<ids.length;j++)index[k++]=start+ids[j]
+  }
+  const geometry=new T.BufferGeometry()
+  for(const [name,data] of Object.entries({position:pos,normal,color:colors}))
+    geometry.setAttribute(name,new T.BufferAttribute(data,3))
+  geometry.setIndex(new T.BufferAttribute(index,1))
+  return geometry
+}
 // Local +Z is the front of the character. Shared, immutable meshes for the wardrobe and avatar.
 function tailor(T){
   const sphere=new T.SphereGeometry(1,24,16),cylinder=new T.CylinderGeometry(1,1,1,20)
@@ -32,18 +63,11 @@ function tailor(T){
     else for(const o of root.children)if(o.isMesh)objects.push(o)
     if(objects.length<2)return
     root.updateWorldMatrix(true,true)
-    const local=root.matrixWorld.clone().invert(),pos=[],normal=[],colors=[],index=[]
-    for(const o of objects){
-      const g=o.geometry.clone().applyMatrix4(new T.Matrix4().multiplyMatrices(local,o.matrixWorld))
-      const start=pos.length/3,c=o.material.color
-      pos.push(...g.attributes.position.array);normal.push(...g.attributes.normal.array)
-      for(let j=0;j<g.attributes.position.count;j++)colors.push(c.r,c.g,c.b)
-      for(const j of g.index.array)index.push(start+j)
-      o.removeFromParent()
-    }
-    const merged=new T.BufferGeometry()
-    for(const [k,v] of Object.entries({position:pos,normal,color:colors}))merged.setAttribute(k,new T.Float32BufferAttribute(v,3))
-    merged.setIndex(index)
+    const local=root.matrixWorld.clone().invert()
+    const merged=mergeStatic(T,objects.map(o=>({
+      geo:o.geometry,transform:new T.Matrix4().multiplyMatrices(local,o.matrixWorld),color:o.material.color
+    })))
+    for(const o of objects)o.removeFromParent()
     const mat=new T.MeshPhongMaterial({vertexColors:true,specular:0x131d2a,shininess:28,side:T.DoubleSide})
     root.add(new T.Mesh(merged,mat))
   }

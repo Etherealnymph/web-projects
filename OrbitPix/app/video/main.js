@@ -8,6 +8,7 @@ import {receiveVoice} from './speech.js'
 import {player} from './player.js'
 import {timeline} from './rail.js'
 import {editing} from './edits.js'
+import {textStudio} from '../text/desk.js'
 import {language} from './language.js'
 
 const host=document.getElementById('videoRoot')
@@ -18,6 +19,9 @@ function open(){
   editor.open()
 }
 top.onclick=document.getElementById('filmLab').onclick=open
+window.OrbitText=textStudio(()=>{open();editor.extract()},()=>photos.map((p,i)=>({
+  data:p.original||p.src,name:p.original?.name||('照片 '+(i+1)+' · '+p.angle+'°')
+})),(blob,name,signal)=>saveFile(blob,name,signal))
 window.OrbitVideo={isOpen:()=>!host.hidden,back:()=>editor?.back(),notify:s=>editor?.notify(s),receiveVoice,open}
 function route(){if(location.hash==='#video')open()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',route,{once:true})
@@ -166,6 +170,19 @@ function init(){
   $('back').onclick=back
   $('firstImport').onclick=$('import').onclick=$('empty').onclick=()=>$('mediaPick').click()
   $('mediaPick').onchange=e=>{append([...e.target.files]);e.target.value=''}
+  w.extract=(initial='frame')=>{
+    if(task)return
+    if(!p.clips.length){$('textPick').click();return}
+    window.OrbitText.film(w,initial)
+  }
+  $('textPick').onchange=async e=>{
+    const files=[...e.target.files];e.target.value=''
+    if(!files.length)return
+    await append(files)
+    if(p.clips.length)w.extract()
+  }
+  $('extractText').onclick=$('extractTop').onclick=()=>w.extract()
+  $('subText').onclick=()=>w.extract('track')
   $('introLink').onclick=()=>tab('title')
   $('openLink').onclick=$('loadProject').onclick=()=>{$('projectDialog').close();$('projectPick').click()}
   $('saveProject').onclick=()=>{

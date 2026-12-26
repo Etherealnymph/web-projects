@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "app": "Inkdeck",
+  "published": "2026-12-26",
+  "notes": "可在设置中检查更新。安装前请先保存工作。新版会保留个人数据和设置。",
+  "notesEn": "Check for updates in Settings. Save your work before installing. Personal data and preferences are retained.",
+  "windows": {
+    "version": "1.0.2",
+    "file": "Inkdeck-Windows-x64.zip",
+    "size": 44930386,
+    "sha256": "dde44b697540350bc277adfd222c0c490ece00ee0a06275a0b9f1d186d50b3ff",
+    "signature": "DipB9Ydor3tfHaFogZA3fzZFBG+dRQASEYX4rB4y3VCrDn8OU/zlDTJ8mhUm678EWu2dZTmqfLdJnAbOtX/ftzfYl8S41Bb0k/XeeD/705pPmdu2MNrJzw9bqiDYyclihN4Ig8u/nCTZy5DBdWU2RFB8vrkQvQbUKRMAR+/GgZKlTGvaEJvs0JeBVTWyL71iY0rpKxqv/8nF/YZEDfkic89pqnmEIODWS1lXm/55V1vGLU+gab82gf7gwCz1ODZZw/GjWN2Hr5sObNcfuM4MV6i/y4G8MwnsAzFJdTfHoT+t+izLOkc4+GOjAnybe3p7PiRFNsZhm0wMqjRxtiXfGxAVBGMwvIKM92rwgNSmWJTRSOwiJlbvoId7O8kJh9R3/hacKVm8Hvs1BSl71ABumzCFfP4U2LDdjReWdTqQB7XBXub5Bg79W/u8gvm4KgCsZHNpAA6KmV0KFYNwo/bQLUJSYOzCSkhRHErHdekoRg9aW4uLBguIWHw3Hqzbo+BY"
+  }
+}

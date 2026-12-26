@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "app": "PocketArcade",
+  "published": "2026-12-26",
+  "notes": "可在设置中检查更新。安装前请先保存工作。新版会保留个人数据和设置。",
+  "notesEn": "Check for updates in Settings. Save your work before installing. Personal data and preferences are retained.",
+  "android": {
+    "package": "app.pocketarcade.offline",
+    "versionCode": 8,
+    "versionName": "2.4.1",
+    "certificateSHA256": "d39d3a9cdb11c2f6199c0417c838583513ab82dae33a0fe1042d0553ef5ba0a9",
+    "size": 5920156,
+    "sha256": "a5ef5a8c51cf79f7e1c71c1eb6298ba222591cc6d70eab06ee86ec076e5e6b90",
+    "file": "PocketArcade-2.4.1.apk"
+  },
+  "windows": {
+    "version": "2.4.1",
+    "file": "PocketArcade-2.4.1.zip",
+    "size": 12082087,
+    "sha256": "f27eff62718f49bb1815a5b339b912b441ab9c2aaf25e6f161f7a0c567532477",
+    "signature": "liDKTsrpUExdZUe9sfmH6mr0cCkq3Kf8h0hNjyAp2y1BMOjkhVaH+LuMpOKNmGbkVT3ADkZvhzCfABe1kwOWTdUHI4aw0PY1ZO8iRilV5+UciU8w9BdOof4ftxmq+uprzXJBeBVbDyB89DfG8EHwOVYTXdAfbfpIvb8JTnFi3HOxaxAQUrIgSVccwsUTZ46/M1LZicnhYJG3wvIsn/OPykDl4jWYN7ZNW+5kGpspxgNv9sNkWLAOZrYxNhiy+PrLzuSf0ljdaKuQevdOrabhwPmoGGQrTMqLKW79AEulcxZLqTXopsBfa2i5Yt7huYKI93Mi3hsRpA6QvSDpd4LVYQHg8R/g4s4yrQwdRFm5UzpGFEHnjxF2tueABhYxOWNF3+Pk1zi1w8BCL7g9JEEKJVcWJOANa8npP/7NC4WKvdyoc55hfWjXbOt+NGhN3s5MZISshtruBTjfO6jbvnTvHLEgbleF1Hcum80r7ve93Vn7a9oh8c4z272HaMeWuFdQ"
+  },
+  "web": {
+    "version": "2.4.1"
+  }
+}

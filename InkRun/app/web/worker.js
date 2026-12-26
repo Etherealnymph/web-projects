@@ -2,6 +2,7 @@
 import {transform} from 'sucrase';
 import {runJava} from './java.js';
 import {createCompiler} from '@live-codes/clang-wasm';
+const runtime=new URL('.',self.location.href).href;
 const send=self.postMessage.bind(self);
 const maxOutput=128*1024;
 let pending='', sent=0, lastSend=0;
@@ -29,7 +30,7 @@ function terminal({stdin='',session}){
     flush();send({kind:'need'});
     for(;;){
       const req=new XMLHttpRequest();
-      req.open('GET','/terminal/'+session,false);req.send(null);
+      req.open('GET',runtime+'terminal/'+session,false);req.send(null);
       if(req.status!==200)throw Error('交互输入通道已关闭。');
       if(req.responseText==='wait')continue;
       if(req.responseText.startsWith('line'))return req.responseText.slice(4);
@@ -39,8 +40,8 @@ function terminal({stdin='',session}){
 }
 async function python({code,name,stdin,session}) {
   phase('加载 Python 3.12');
-  importScripts('/py/pyodide.js');
-  const vm=await self.loadPyodide({indexURL:location.origin+'/py/',fullStdLib:false});
+  importScripts(runtime+'py/pyodide.js');
+  const vm=await self.loadPyodide({indexURL:runtime+'py/',fullStdLib:false});
   const pipe=()=>{
     const decoder=new TextDecoder();
     return {write(buffer){write(decoder.decode(buffer,{stream:true}));return buffer.length;}};
@@ -77,7 +78,7 @@ let compiler;
 async function clang({code,type,stdin,session}) {
   if(!compiler){
     phase('加载 Clang');
-    compiler=await createCompiler(type,{baseUrl:location.origin+'/clang/',std:type==='cpp'?'gnu++20':'gnu17'});
+    compiler=await createCompiler(type,{baseUrl:runtime+'clang/',std:type==='cpp'?'gnu++20':'gnu17'});
   }
   phase('正在编译并运行');
   // The toolchain can reuse parsed headers and compiled objects. Each program
@@ -106,8 +107,8 @@ async function javascript({code,stdin,session}) {
 }
 async function sql({code}){
   phase('加载 SQLite');
-  importScripts('/sql/sql-wasm.js');
-  const SQL=await self.initSqlJs({locateFile:path=>location.origin+'/sql/'+path});
+  importScripts(runtime+'sql/sql-wasm.js');
+  const SQL=await self.initSqlJs({locateFile:path=>runtime+'sql/'+path});
   const db=new SQL.Database();
   try{
     const results=db.exec(code);

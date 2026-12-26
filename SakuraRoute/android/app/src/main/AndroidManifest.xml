@@ -1,13 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.etherealnymph.sakuraroute" android:versionCode="1" android:versionName="1.0.0">
+    package="com.etherealnymph.sakuraroute" android:versionCode="3" android:versionName="1.0.2">
     <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34" />
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <application android:label="SakuraRoute" android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher" android:theme="@style/AppTheme"
         android:allowBackup="false" android:usesCleartextTraffic="false"
         android:hardwareAccelerated="true" android:supportsRtl="true" android:resizeableActivity="true">
-        
+        <activity android:name="io.github.etherealnymph.updates.AppUpdateActivity" android:exported="false"
+            android:theme="@android:style/Theme.Material.Light.NoActionBar"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden" />
+        <receiver android:name="io.github.etherealnymph.updates.AppUpdateActivity$Result" android:exported="false" />
+        <meta-data android:name="release.1.0.1" android:value="2026-12-26"/>
         <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTop"
             android:windowSoftInputMode="stateAlwaysHidden|adjustResize"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden|uiMode">

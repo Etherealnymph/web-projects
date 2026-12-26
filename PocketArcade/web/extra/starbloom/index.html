@@ -40,13 +40,26 @@
       <button data-act="settings" title="设置"><svg><use href="#tune"/></svg></button>
     </nav>
   </header>
+  <div id="aim" hidden></div>
+  <div id="verse" hidden></div>
+  <div id="localActions" hidden>
+    <button data-act="anchor" title="相对天体停驻 (G)">停驻</button>
+    <button data-act="land" title="地表游览 (L)">登陆</button>
+    <button data-act="earth" title="地球旅行 (T)">地球图</button>
+    <button data-act="siege" title="烽火山河 · 当前城市攻城战 (K)" hidden>攻城</button>
+    <button data-act="fight" title="击退星晶 (J)">作战</button>
+    <button data-act="build" title="选择建筑 (B)">建设</button>
+    <button data-act="place" title="确认建设 (F)">放置</button>
+    <button data-act="cancelBuild" title="取消建设">取消</button>
+    <button data-act="launch" title="返回太空 (L)">升空</button>
+  </div>
   <div id="riding" role="group" aria-label="骑乘模式" hidden>
     <button data-act="follow" aria-pressed="true" title="沿动物的路线飞行 (R)"><svg><use href="#trail"/></svg>跟随动物</button>
     <button data-act="pilot" aria-pressed="false" title="自己控制方向和速度 (R)"><svg><use href="#auto"/></svg>自由操控</button>
   </div>
   <div id="power" hidden>
     <div class="cruise">
-      <div class="speedometer"><b id="velocity">0.0</b><small>m/s</small></div>
+      <div class="speedometer"><b id="velocity">0.0</b><small>km/s</small></div>
       <div class="rail"><input id="throttle" type="range" min="0" max="30" step="0.5" value="8" aria-label="骑乘飞行速度" aria-orientation="vertical" title="上下拖动调速 (W / S)"></div>
     </div>
     <button id="brake" data-act="brake" aria-pressed="false"><svg><use href="#brakes"/><use href="#resume"/></svg><span>悬停</span></button>
@@ -63,8 +76,8 @@
   </article>
   <footer>
     <section id="location">
-      <span id="number">01　/　09</span>
-      <h1 id="title">星云花潮</h1>
+      <div id="conditions"></div>
+      <strong id="speedNow">0 km/s</strong>
       <div id="coords"></div>
     </section>
     <div class="places">
@@ -74,11 +87,15 @@
     </div>
     <div class="help"><span>拖动环视</span><span><kbd>W A S D</kbd> 飞行</span><span><kbd>Q E</kbd> 升降</span><span><kbd>F</kbd> 互动</span><span><kbd>M</kbd> 星图</span></div>
   </footer>
-  <div id="touch"><div id="joy" role="group" aria-label="方向滑杆"><i></i><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M45 13l5-5 5 5M45 87l5 5 5-5M13 45l-5 5 5 5M87 45l5 5-5 5"/></svg></div><div><button data-hold="KeyE" title="升高">＋</button><button data-hold="KeyQ" title="降低">−</button></div></div>
+  <div id="touch"><div id="joy" role="group" aria-label="方向滑杆"><i></i><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M45 13l5-5 5 5M45 87l5 5 5-5M13 45l-5 5 5 5M87 45l5 5-5 5"/></svg></div><div><button data-hold="ShiftLeft" title="加速脱离引力">⇧</button><button data-hold="KeyE" title="升高">＋</button><button data-hold="KeyQ" title="降低">−</button></div></div>
   <div class="flight-keys"><span><kbd>A D</kbd> 转向</span><span><kbd>Q E</kbd> 升降</span><span><kbd>W S</kbd> 调速</span><span><kbd>空格</kbd> 悬停</span></div>
 </div>
 <div id="notice" role="status" hidden></div>
+<input id="loadJourney" type="file" accept=".json,application/json" hidden>
 <dialog id="sheet" aria-labelledby="sheet-title"><button class="x" data-act="close" aria-label="关闭"><svg><use href="#close"/></svg></button><div id="content"></div></dialog>
+<dialog id="battlefield" aria-label="烽火山河攻城战">
+  <div id="battleLoading"><img src="art/icon.svg" alt=""><b id="battlePlace"></b><p>正在进入战场</p><button data-act="leaveSiege">返回星旅</button></div>
+</dialog>
 <script src="vendor/three.min.js"></script>
 <script src="cosmos.js"></script>
 <script src="sculpt.js"></script>
@@ -86,11 +103,23 @@
 <script src="legends.js"></script>
 <script src="moon.js"></script>
 <script src="astronomy.js"></script>
+<script src="orbits.js"></script>
+<script src="encounters.js"></script>
+<script src="chart.js"></script>
 <script src="botany.js"></script>
 <script src="fauna.js"></script>
 <script src="pollen.js"></script>
 <script src="atlas.js"></script>
 <script src="pilot.js"></script>
 <script src="companions.js"></script>
+<script src="earth-models.js"></script>
+<script src="districts.js"></script>
+<script src="excursions.js"></script>
+<script src="sentinels.js"></script>
+<script src="waterworks.js"></script>
+<script src="surface.js"></script>
+<script src="wonders.js"></script>
+<script src="progress.js"></script>
+<script src="check-updates.js"></script>
 <script src="flight.js"></script>
 </body></html>

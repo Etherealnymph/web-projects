@@ -1,0 +1,13 @@
+Chrome 159.0.8154.113 · cache disabled · ms · local
+desktop previous {"gl": 182, "context": 193, "controls": 992, "draw": 1431, "frame": 1926, "paint": null, "requests": 24, "bytes": 1019361, "last": 1937, "lastJS": "app.js"}
+desktop current {"gl": 114, "context": 195, "controls": 320, "draw": 352, "frame": 472, "paint": null, "requests": 24, "bytes": 815044, "last": 477, "lastJS": "three.lab.min.js"}
+phone previous {"gl": 445, "context": 464, "controls": 1978, "draw": 2196, "frame": 2484, "paint": 432, "requests": 24, "bytes": 1019361, "last": 2528, "lastJS": "journey.js"}
+phone current {"controls": 497, "gl": 676, "context": 700, "draw": 1342, "frame": 1594, "paint": 668, "requests": 24, "bytes": 815044, "last": 1612, "lastJS": "three.lab.min.js"}
+desktop current {"controls": 115, "gl": 149, "context": 164, "draw": 300, "frame": 439, "paint": 72, "requests": 24, "bytes": 815044, "last": 444, "lastJS": "three.lab.min.js"}
+desktop previous {"gl": 101, "context": 107, "controls": 413, "draw": 463, "frame": 610, "paint": 76, "requests": 23, "bytes": 969342, "last": 52, "lastJS": "app.js"}
+phone current {"controls": 575, "gl": 787, "context": 805, "draw": 1517, "frame": 1824, "paint": 332, "requests": 24, "bytes": 815044, "last": 1842, "lastJS": "three.lab.min.js"}
+phone previous {"gl": 647, "context": 670, "controls": 2633, "draw": 2868, "frame": 3187, "paint": 576, "requests": 24, "bytes": 1019361, "last": 3237, "lastJS": "app.js"}
+desktop previous median {'controls': 702.5, 'frame': 1268.0, 'bytes': 994351.5}
+desktop current median {'controls': 217.5, 'frame': 455.5, 'bytes': 815044.0}
+phone previous median {'controls': 2305.5, 'frame': 2835.5, 'bytes': 1019361.0}
+phone current median {'controls': 536.0, 'frame': 1709.0, 'bytes': 815044.0}

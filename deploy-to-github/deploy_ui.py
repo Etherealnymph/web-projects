@@ -3,12 +3,16 @@ import _tkinter
 import json
 import sys
 import webbrowser
+import suite_update
 import tempfile
 from pathlib import Path
 import tkinter as tk
 from tkinter import font, ttk
 
 from deploy_i18n import tr, render
+
+APP_VERSION = "1.0.1"
+RELEASE_DATES = {"1.0.1": "2026-12-26"}
 
 OPTIONS = {
     "language": ("zh", "en"),
@@ -167,8 +171,8 @@ def settings(owner):
     controls = scroll_body(win)
     captions = []
 
-    def caption(key):
-        var = Caption(win, tr(key))
+    def caption(key, *args):
+        var = Caption(win, tr(key, *args))
         captions.append(var)
         return var
 
@@ -206,10 +210,23 @@ def settings(owner):
             ttk.Radiobutton(group, variable=variables[key], value=value, style="Theme.TButton",
                             command=lambda k=key, v=value: select(k, v), **label).grid(row=0, column=i, sticky="ew")
     ttk.Label(controls, textvariable=caption("next_launch")).grid(row=4, columnspan=2, sticky="w", pady=6)
+    release = caption("release_info", APP_VERSION, RELEASE_DATES.get(APP_VERSION, tr("unconfirmed")))
+    release_row = ttk.Frame(controls)
+    release_row.grid(row=5, columnspan=2, sticky="ew")
+    release_row.columnconfigure(0, weight=1)
+    ttk.Label(release_row, textvariable=release, name="release_info").grid(
+        row=0, column=0, sticky="w", pady=(1, 5))
+    def check_updates():
+        try:
+            suite_update.open_updates("GitHubDeploy", APP_VERSION)
+        except OSError:
+            showerror(tr("check_updates"), tr("update_unavailable"), parent=win)
+    ttk.Button(release_row, name="check_updates", textvariable=caption("check_updates"),
+               command=check_updates).grid(row=0, column=1, sticky="e", padx=(8,0), pady=(1,5))
     ttk.Button(controls, textvariable=caption("app_author"),
                command=lambda: webbrowser.open_new_tab("https://etherealnymph.github.io/web-projects/index.html")).grid(
-                   row=5, columnspan=2, sticky="w", pady=(8, 0))
-    ttk.Button(controls, textvariable=caption("done"), command=win.destroy).grid(row=5, columnspan=2, sticky="e", pady=(8, 0))
+                   row=6, columnspan=2, sticky="w", pady=(8, 0))
+    ttk.Button(controls, textvariable=caption("done"), command=win.destroy).grid(row=6, columnspan=2, sticky="e", pady=(8, 0))
     win.bind("<Escape>", lambda _: win.destroy())
     refresh()
     win.grab_set()

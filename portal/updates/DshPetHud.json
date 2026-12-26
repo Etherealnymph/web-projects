@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "app": "DshPetHud",
+  "published": "2026-12-26",
+  "notes": "可在设置中检查更新。安装前请先保存工作。新版会保留个人数据和设置。",
+  "notesEn": "Check for updates in Settings. Save your work before installing. Personal data and preferences are retained.",
+  "windows": {
+    "version": "1.1.4",
+    "file": "DshPetHud-1.1.4.zip",
+    "size": 411263,
+    "sha256": "a753f05ef077aa90f1854eba0504afbfa56952e10a0d438467e7ef5a1b599f24",
+    "signature": "CxIvmiJ93ko5SL0OPNwzLwnQlIJuap5Rx7NTy8jGJ5Jx3BT5PSBVBzVTde+xQ1GpgkogcpobMuJ1NHplmjp1kYkDIPNEBliXk8vbfPdxMOxUbDuSFxBQlelKXhWH6beaWIf8RjdXiATGwoO7DbyGcSfcrnsAu3SmK/YcttDD3GQJ2TVlu993WyYdCc1vu8TxfCxRUAJcc+ZSXHorrUcYZAp/R6no8EqOtGcfP6XJFFHtUOSiJC1KOaXlLGVvKGaKGh2UoCyuGY1ouIy7NeZreW72eLviqnuMg4wq7pUJUBBU2Xcabyd+Wey//j6XQaGsqwYay2iqqe6cxCuzKg3SBid7QpOsNaMF2Yu4qYtSS0r0LkgTKa2i68tHP2SbgWeXv8Ifjrm594zx3Q5UWBddhHL/0qcsz95BSQFyfmXNHM4oD9WzzxfqBTHGrW7gggv3baXD/tYGP4RC9I1VZFlobhbhtIrb9jDz17TCwfDkAFVk/X/4K6GqQcnaTwkTuOlN"
+  },
+  "installer": {
+    "version": "1.1.4",
+    "file": "DshPetHud-1.1.4.msi",
+    "size": 258048,
+    "sha256": "f72615170a870ebb6e33debd1694fad071c60d1c5d2702cf70e4e298d0d9699d",
+    "signature": "YkOcO5mfRFr2O7+vRJ9yAe+QVggtPnNFwkpqPcCOK6SZ0hn7vjX7jKcnm7pi4J70XR+PNgAAQfXeLAjQwQbnHIMzYprqCtzVPL2cwdg/F/ArPOE/q7U7ysgA65UO0GB4b7vc8QtaV+ni+zB+GtSFdsg6o6RVqfiFnnksSrJgGTU/DHS8O8BM2NKlDFT2uhX3969m9ITgEid7SSPpY/zen/6aC+fLYU1dl4gN1V7ue0S86lvjQU01aKWOVWjvQmS7eosTS9YCKZxV8Yfm9g99+9LksXXEhATm3iIvwLEqveeo41fJup6D/ZUC8HbtOoi7KJvfqb9RmD/u4HuY5uaDXiIohfpf9jAo43rkQdiwB0ZJruKsHh8Vwzb9hnrVnDOZX48SHip4q1OWWS3dyWRfN8Mfj3ATIPUlM7MvyGZuh23nSPNq1r80WblcrMYvIjca+1Gy5HnWLNUoUCEYg+9MewcOv85rqFcgJUXuyRIIBpg01+Bsy/aOStSjZ/Gs3JZ7"
+  }
+}

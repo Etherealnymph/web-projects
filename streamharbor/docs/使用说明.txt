@@ -1,6 +1,8 @@
-StreamHarbor   1.0.1
+StreamHarbor   1.0.3　|　2026-12-26
 作者：Etherealnymph  https://etherealnymph.github.io/web-projects/index.html
 网页视频下载工具  ·  Windows x64 / Android 10 及以上
+
+在设置中选择「检查更新」。Windows 版会校验发布签名和安装包，点击「退出后安装」后请保存工作并正常退出。也可在「本地更新清单」中选择随桌面安装包提供的 JSON 文件。Android 版可下载新版本或选择本地 APK。通过包名、版本和签名验证后，由系统确认覆盖安装，无需先卸载。
 
 开始使用
 

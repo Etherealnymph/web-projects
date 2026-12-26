@@ -73,7 +73,7 @@ try {
     Invoke-PocketTool $aapt2 @('link','-I',$android,'--manifest','platform/android/AndroidManifest.xml',
         '--min-sdk-version','26','--target-sdk-version','35','-o',"$out/base.apk","$out/resources.zip")
     Invoke-PocketTool $javac ($launcher+@('-encoding','UTF-8','-source','8','-target','8','-bootclasspath',"$android;$stubs",
-        '-d',"$out/classes",'platform/android/src/MainActivity.java'))
+        '-d',"$out/classes",'platform/android/src/MainActivity.java','platform/android/src/AppUpdateActivity.java'))
     Invoke-PocketTool $jar ($launcher+@('cf',"$out/classes.jar",'-C',"$out/classes",'.'))
     Invoke-PocketTool $java ($jvm+@('-cp',$d8,'com.android.tools.r8.D8','--release','--min-api','26',
         '--lib',$android,'--output',"$out/dex","$out/classes.jar"))

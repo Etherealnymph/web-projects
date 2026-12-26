@@ -5,6 +5,7 @@
     <span class="divider"></span>
     <input type="text" id="filmName" maxlength="60" aria-label="影片名称" title="点击修改影片名称" placeholder="我的影片">
     <div class="grow"></div>
+    <button id="extractTop" class="ghost" title="视频转文字" aria-label="视频转文字"><i data-i="cc"></i><span>转文字</span></button>
     <button id="filesMenu" class="ghost" title="工程文件" aria-label="工程文件"><i data-i="file"></i><span>工程</span></button>
     <button id="settings" class="ghost" title="外观与设置" aria-label="外观与设置"><i data-i="settings"></i></button>
     <button id="import" class="soft"><i data-i="plus"></i>导入</button>
@@ -125,6 +126,7 @@
         <p>选择“播放头处”会自动切开当前片段，在中间插入此页。</p>
       </section>
       <section id="subs" hidden>
+        <button class="soft fill" id="extractText"><i data-i="cc"></i>视频转文字 · 画面与语音</button>
         <h2>字幕轨道<button id="importSub" class="link">导入 SRT / VTT</button></h2>
         <div class="two">
           <label>字幕显示<select id="mode"><option value="both">中英双语</option><option value="zh">仅中文</option><option value="en">仅英文</option><option value="target">仅译文</option><option value="pair">原文和译文</option></select></label>
@@ -160,6 +162,7 @@
           <label class="check"><input id="showSubs" type="checkbox">在预览和视频中显示字幕</label>
         </details>
         <div class="flex">
+          <button id="subText" class="soft fill">文字稿</button>
           <button id="srt" class="soft fill">导出 SRT</button>
           <button id="vtt" class="soft fill">导出 VTT</button>
         </div>
@@ -219,6 +222,7 @@
       </section>
     </div>
   </aside>
+  <input type="file" hidden multiple id="textPick" accept="video/*,.mp4,.mov,.m4v,.webm,.mkv">
   <input type="file" hidden multiple id="mediaPick" accept="video/*,image/jpeg,image/png,image/webp,image/avif,.mp4,.mkv,.mov,.webm,.m4v">
   <input type="file" hidden id="photoPick" accept="image/png,image/webp,image/jpeg,image/avif">
   <input type="file" hidden id="soundPick" accept="audio/*,.mp3,.wav,.m4a,.ogg">
@@ -230,7 +234,7 @@
     <button id="saveProject" class="primary fill"><i data-i="download"></i>保存工程 ZIP</button>
     <button id="loadProject" class="soft fill">打开工程 ZIP</button>
     <button id="resetProject" class="ghost fill">新建空白工程</button>
-    <details><summary>OrbitPix 2.0 · 视频与语音组件许可</summary><pre id="credits"></pre></details>
+    <details><summary>OrbitPix 2.1 · 视频、识字与语音组件许可</summary><pre id="credits"></pre></details>
   </dialog>
   <dialog id="connection">
     <h2>语音和翻译接口<button class="ghost" data-close title="关闭"><i data-i="close"></i></button></h2>

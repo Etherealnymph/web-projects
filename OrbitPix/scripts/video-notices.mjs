@@ -4,11 +4,12 @@ const vendor='build/vendor/node_modules/'
 const read=file=>text(vendor+file)
 const version=lib=>JSON.parse(read(lib+'/package.json')).version
 export function videoNotices(){
-  const files=['mediabunny','@mediabunny/aac-encoder','@mediabunny/mp3-encoder','fflate','pinyin-pro']
+  const files=['mediabunny','@mediabunny/aac-encoder','@mediabunny/mp3-encoder','fflate','pinyin-pro','tesseract.js-core','@tesseract.js-data/chi_sim','@tesseract.js-data/eng']
   const labels=files.map(lib=>lib+' '+version(lib)+'\nhttps://www.npmjs.com/package/'+lib+'/v/'+version(lib))
   return [
     'OrbitPix · Video and speech components',
     ...labels,
+    'Tesseract.js Core · LSTM runtime, English and Simplified Chinese language data (4.0.0_best_int). Bundled for local use.\nhttps://github.com/naptha/tesseract.js-core\nhttps://github.com/tesseract-ocr/tessdata_fast\n'+read('tesseract.js-core/LICENSE'),
     'Mediabunny and its encoder extensions · Vanilagy\nhttps://github.com/Vanilagy/mediabunny\n'+read('mediabunny/LICENSE'),
     'FFmpeg AAC and LAME MP3 are the unmodified WebAssembly builds supplied by the two encoder packages. Build details and source locations follow. To replace either encoder, rebuild its package, substitute it in build/vendor/node_modules, and run node scripts/bundle.mjs again.',
     read('@mediabunny/aac-encoder/README.md'),read('@mediabunny/aac-encoder/licenses/ffmpeg/LICENSE.md'),

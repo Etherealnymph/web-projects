@@ -1,8 +1,14 @@
 # StreamHarbor
 
+1.0.3 于 2026-12-26 发布。Windows 和 Android 共用版本与更新日期。设置窗口跟随当前显示器居中，小屏或大字号下可以滚动。
+
 作者：[Etherealnymph](https://etherealnymph.github.io/web-projects/index.html)
 
 Windows x64 和 Android 10+ 的本地网页视频下载工具。两个客户端共用网络传输、链接处理、播放列表及哔哩哔哩公开播放信息解析代码。中文使用步骤及兼容范围见 [使用说明](docs/使用说明.txt)。
+
+## 软件更新
+
+在设置中点「检查更新」。Android 版会读取发布清单，确认下载后检查文件、签名、包名和版本，再打开系统安装面板。也可以用「选择本地 APK」导入已下载的包。首次更新时按系统提示允许此来源安装应用。先保存手头的工作，无需卸载旧版。更新不会上传个人数据。
 
 ## 开始
 
@@ -31,7 +37,7 @@ Windows x64 和 Android 10+ 的本地网页视频下载工具。两个客户端�
 python tools/prepare.py
 python tools/build.py
 python tools/package.py
-python tools/package.py release/StreamHarbor-1.0.1-Windows-Android.zip
+python tools/package.py release/StreamHarbor-1.0.3-Windows-Android.zip
 ```
 
 - 只更新一个平台时可执行 `python tools/build.py windows` 或 `python tools/build.py android`。发布前仍需运行打包命令。

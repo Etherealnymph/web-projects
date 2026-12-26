@@ -145,6 +145,14 @@ class InterfaceTests(unittest.TestCase):
                         self.assert_english(dialog)
                         if settings:
                             self.assertEqual(tr("author"), "Author")
+                            line = next(b for b in widgets(dialog) if b.winfo_name() == "release_info")
+                            self.assertEqual(line.cget("text"), "Version  1.0.1      Last updated  2026-12-26")
+                            updates = next(b for b in widgets(dialog) if b.winfo_name() == "check_updates")
+                            self.assertEqual(updates.cget("text"), "Check for updates")
+                            self.assertLessEqual(line.winfo_rootx()+line.winfo_width(), updates.winfo_rootx())
+                            with patch.object(ui.suite_update, "open_updates") as check:
+                                updates.invoke()
+                                check.assert_called_once_with("GitHubDeploy", "1.0.1")
                             author = next(b for b in widgets(dialog) if isinstance(b, ui.ttk.Button)
                                           and "Etherealnymph" in str(b.cget("text")))
                             with patch.object(ui.webbrowser, "open_new_tab") as open_tab:

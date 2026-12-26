@@ -1,4 +1,4 @@
-StreamHarbor 1.0.0 — Third-party notices
+StreamHarbor 1.0.2 — Third-party notices
 
 Shared Android and Windows components
 

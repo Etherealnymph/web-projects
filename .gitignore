@@ -26,5 +26,9 @@ supabase/.branches/
 opencircuit-eda-v2.1.0/
 node_modules/
 
+# Local design references contain archives larger than the Git host limit.
+/docs/UI-Archive/
+/.next-author-build/
+
 # One-off integration helper
 .portal_integrate.py

@@ -1,8 +1,10 @@
 # Starbloom
 
+2.2.1 于 2026-12-26 更新。Windows、网页版和 PocketArcade 内置版包含相同的星图、可登陆星球、地球场景与攻城战。桌面和浏览器使用 JSON 文件互通进度。PocketArcade 安卓版从系统文档窗口选择存档位置，每份存档不超过 1 MB。
+
 作者 [Etherealnymph](https://etherealnymph.github.io/web-projects/index.html)
 
-[打开花园](index.html) · [部署后的网页](https://etherealnymph.github.io/web-projects/starbloom/index.html) · [旧版 Windows 与离线网页 2.1](../tools/Starbloom-2.1.0.zip) · [PocketArcade](../PocketArcade/README.md)
+[打开花园](index.html) · [部署后的网页](https://etherealnymph.github.io/web-projects/starbloom/index.html) · [Windows 与离线网页 2.2.1](../tools/Starbloom-2.2.1.zip) · [PocketArcade](../PocketArcade/README.md)
 
 在悬浮的花海中自由飞行。抬头看鲸群穿过行星环，或打开**星图**，骑上青龙、跟随凤凰，飞到月宫看玉兔捣药。
 

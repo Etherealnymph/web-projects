@@ -25,7 +25,8 @@ def check(page):
     page.locator('.motion').click()
     assert page.locator('.ocean[data-rest]').count()
     page.locator('.motion').click()
-    for expected in ('Field Drift', '近月点', 'HumanBench'):
+    assert page.locator('.promos h3').all_inner_texts() == ['潮汐战线', '远空航线', '信号之旅', '仿真闯关']
+    for expected in ('晶圆工坊', 'Field Drift', '近月点', '潮汐战线', '晶圆工坊'):
         page.locator('.poster-nav button').last.click()
         assert page.locator('.promo h3').first.inner_text() == expected
         page.wait_for_function("Array.from(document.querySelectorAll('.promo img')).every(i=>i.naturalWidth)")

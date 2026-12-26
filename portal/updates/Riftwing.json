@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "app": "Riftwing",
+  "published": "2026-12-26",
+  "notes": "可在设置中检查更新。安装前请先保存工作。新版会保留个人数据和设置。",
+  "notesEn": "Check for updates in Settings. Save your work before installing. Personal data and preferences are retained.",
+  "windows": {
+    "version": "1.0.2",
+    "file": "Riftwing-Windows.zip",
+    "size": 920967,
+    "sha256": "658052e2d734f9161bb5b540321aaf02b61b2a5272654635a872782fe8a54a68",
+    "signature": "MBtts0DgVo7aW5mLGqOpAJ1WCttMSZcoN2SqGC/Ls9jsmi/NARC2KLwXQmwEGGwINAxg+asa6S8xBSLWKmijshUcNY/tSGW2MEer+HrWBUuOxYNGOUgJeLZXlbez8SOu3z2j/FjTPBuvu7Z9aHkVNnhtnkkCK/rqyDAHHFA1Uq8ebbiV+/AlzC/Ohb0zSAdA6Cufked9njnbdiLrEQhc41/+FtI/eMb4nUgLjKHpjlXwmeVLfEDx88+fTI/LsOSKzZY9mlxmImzs+EjLj+FAODDYJ9suhKckonMCZe0bhDmYDE/oL+ctDu7eqU3zP1qY6FC9BYCK0RPjer0aRDyswgSykFcanXk/pJ2IG9iDrY+e+chNHoDok1dXJIrnqvTYj3JtpRLMeu6ambeqLKJKVzlauo6J8K9SfnOv/p1BlFV0B6ZQClJrTJsAaj/DmQJ8o4idpwKwxMSDal71pvJalM/Kcft0vUxPVayWOXBYng/dAapurMrv+w08ksykCFQM"
+  },
+  "web": {
+    "version": "1.0.2"
+  }
+}

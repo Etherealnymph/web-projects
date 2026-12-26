@@ -75,7 +75,7 @@ Object.assign(SB,(()=>{
       if(displaySpeed!==n||Number(dial.value)!==n){
         displaySpeed=n;dial.value=n;
         dial.style.setProperty('--fill',n/Number(dial.max)*100+'%');
-        dial.setAttribute('aria-valuetext',n+' 米每秒');
+        dial.setAttribute('aria-valuetext',Math.round(Math.min(n,SB.lightSpeed)*SB.km)+' 千米每秒');
       }
       const paused=!throttle;
       if(pause.getAttribute('aria-pressed')!==String(paused)){
@@ -132,13 +132,13 @@ Object.assign(SB,(()=>{
       speed(throttle>0?0:resume);save();
     }
     function meter(n){
-      const value=n.toFixed(1);
+      const value=Math.round(n*SB.km).toString();
       if(shown!==value){readout.textContent=shown=value;}
     }
     function drive(dt,turn,lift,change,boost){
       if(!manual)return;
       if(change)speed(throttle+change*dt*12);
-      const target=throttle*(boost?1.6:1);
+      const target=Math.min(SB.lightSpeed,throttle*(boost?1.6:1));
       animal.course.drive(dt,clamp(turn,-1,1),clamp(lift,-1,1),target);
       rate+=dt;
       if(rate>.084||target===0){

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "app": "DimTap",
+  "published": "2026-12-26",
+  "notes": "新增手动更新。可下载新版或选择本地 APK，校验后由系统确认安装，保留现有数据。",
+  "notesEn": "Check for updates or choose a local APK. Verify and confirm the upgrade in Android without uninstalling.",
+  "android": {
+    "package": "com.etherealnymph.dimtap.next",
+    "versionCode": 6,
+    "versionName": "1.1.3",
+    "certificateSHA256": "846b6bbb1a59812cb756036e93b85fbbfd9ff30f9e5fa6fc14ddae580673b580",
+    "size": 41523,
+    "sha256": "38847ef53e08432d8cc83229195ea6141308b5f2f6975116b2282451a0be8a83",
+    "file": "DimTap-1.1.3.apk"
+  }
+}

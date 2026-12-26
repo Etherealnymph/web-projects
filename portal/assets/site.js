@@ -57,6 +57,7 @@
       const value = JSON.parse(localStorage.getItem(key));
       if (!Array.isArray(value)) return [];
       const keys = value.filter(item => typeof item === "string").map(item => {
+        if (item === "portal/downloads.html#inkrun") return "inkrun-online/index.html";
         const [file, hash] = item.split("#", 2);
         if (!Object.hasOwn(window.PORTAL_ROUTES, file)) return item;
         return window.PORTAL_ROUTES[file] + (hash ? "#" + hash : "");

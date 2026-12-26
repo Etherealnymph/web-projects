@@ -11,7 +11,17 @@ async function unpack(id) {
     parts.push(part)
   }
   const stream=new Blob(parts).stream().pipeThrough(new DecompressionStream('gzip'))
-  return new Uint8Array(await new Response(stream).arrayBuffer())
+  const bytes=new Uint8Array(await new Response(stream).arrayBuffer())
+  if(id==='portrait-model'){
+    const block=new Uint8Array(65536)
+    for(let offset=0;offset<bytes.length;offset+=block.length){
+      const stop=Math.min(offset+block.length,bytes.length)
+      block.set(bytes.subarray(offset,stop))
+      let next=0
+      for(let j=0;j<4;j++)for(let p=offset+j;p<stop;p+=4)bytes[p]=block[next++]
+    }
+  }
+  return bytes
 }
 let pending
 async function init(){

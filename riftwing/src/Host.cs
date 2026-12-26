@@ -11,7 +11,8 @@ using Microsoft.Web.WebView2.WinForms;
 [assembly: AssemblyCompany("Etherealnymph")]
 [assembly: AssemblyTitle("Riftwing")]
 [assembly: AssemblyProduct("Riftwing")]
-[assembly: AssemblyVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.0.2.0")]
+[assembly: AssemblyFileVersion("1.0.2.0")]
 
 internal sealed class FlightWindow : Form
 {
@@ -161,6 +162,7 @@ internal sealed class FlightWindow : Form
         try { value = e.TryGetWebMessageAsString(); }
         catch (ArgumentException) { return; }
         if (value == null) return;
+        if (value == "ethereal:updates") { UpdateLauncher.Open("Riftwing"); return; }
         if (value == "theme:night" || value == "theme:day") SetTone(value.Substring(6));
         if (value.StartsWith("window:", StringComparison.Ordinal) && ValidSize(value.Substring(7)))
         {

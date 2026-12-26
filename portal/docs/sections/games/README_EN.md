@@ -8,7 +8,9 @@ Practice jumps in Tide Rush’s free ride, or place formations before starting t
 
 [![游戏分区 · Games](../../guanlan-games.jpg)](https://etherealnymph.github.io/web-projects/portal/games.html)
 
-## Directory (24)
+## Directory (28)
+
+[Game tests and performance measurements (Chinese)](verification.md) · [Simulation command reference (Chinese)](../../../../simquest/COMMANDS.md)
 
 Tide Rush and Island Command run offline with their folders intact. A click or key press enables sound. Settings provide separate levels for music, cues, ambience and movement. Online games require a connection.
 
@@ -16,6 +18,10 @@ See [local setup](../../../local-services.html) for Virworld and its painting ga
 
 | Project | Purpose | Files or external site |
 | --- | --- | --- |
+| Breakwater | Launch from a landing craft or aircraft carrier in a 100v100 battle. Host a 25v25 room on a trusted LAN. | [Play](../../../../breakwater/index.html) · [Guide](../../../../breakwater/README.md) |
+| SkyArc | Choose among 149 airports and four airframes. Train for landings, fly through rings or take on deliveries and rescues. | [Play](../../../../skyarc/index.html) · [Guide](../../../../skyarc/README.md) |
+| Signal Journey | Place components along a PCB trace, check timing, then cross a radio link to a second chip. | [Play](../../../../signal-journey/index.html) · [Guide](../../../../signal-journey/README.md) |
+| SimQuest | Learn circuit, analog IC and digital IC simulation through 128 bilingual exercises with editable commands, plots and exports. | [Play](../../../../simquest/index.html) · [Guide](../../../../simquest/README.md) |
 | Perilune | Land a lunar module and rewind to retry a rescue after a fault. | [Open](../../../../lunar-descent/index.html) · [Guide](../../../../lunar-descent/README.md) |
 | Starbloom | Ride any of twelve companions through planetary rings, follow their lead or steer with two touch controls. Discover six myths, including three at the Moon Palace. | [Open](../../../../starbloom/index.html) · [Guide](../../../../starbloom/README.md) |
 | Field Drift | Ride seven magnetic routes, fly in endless mode or explore nine physics labs. | [Open](../../../../field-drift/index.html) · [Guide](../../../../field-drift/README.md) |

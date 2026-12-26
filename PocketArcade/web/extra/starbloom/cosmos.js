@@ -129,16 +129,73 @@ const SB=(()=>{
   function wordmark(){
     const c=canvas(2048,420);
     c.textAlign='center';c.textBaseline='middle';
-    c.font='italic 252px Georgia, "Times New Roman", serif';
+    c.font='italic 184px Georgia, "Times New Roman", serif';
     const phrase='Etherealnymph';
-    c.shadowColor='#f5bbee';c.shadowBlur=54;
+    c.shadowColor='#f5bbee';c.shadowBlur=40;
     c.fillStyle='#fff4da';c.fillText(phrase,1024,205);
     c.shadowBlur=14;c.fillText(phrase,1024,205);
     c.shadowBlur=0;c.fillStyle='#fffbef';c.fillText(phrase,1024,205);
-    c.strokeStyle='#fff2c9';c.lineWidth=2;c.beginPath();
-    c.moveTo(463,366);c.quadraticCurveTo(986,334,1560,363);c.stroke();
-    const m=new T.MeshBasicMaterial({map:map(c),transparent:true,depthWrite:false,fog:false,side:T.DoubleSide});
-    const label=new T.Mesh(new T.PlaneGeometry(1,420/2048),m);label.renderOrder=2;
+    // Taper the connecting arcs before the glyphs so they read as one orbit.
+    for(const x of [0,2048]){
+      c.save();c.translate(x,204);if(x)c.scale(-1,1);
+      const gold=c.createLinearGradient(38,0,385,0);
+      gold.addColorStop(0,'#ffdfabbd');gold.addColorStop(1,'#ffebbf00');
+      c.strokeStyle=gold;c.lineWidth=2.4;c.beginPath();
+      c.moveTo(38,0);c.lineTo(385,0);c.stroke();
+      for(const dx of [101,184]){
+        c.fillStyle='#fff1cf';c.beginPath();c.arc(dx,0,dx===101?5:3,0,TAU);c.fill();
+      }
+      c.restore();
+    }
+    // The ends meet at a small star halfway between two inscriptions.
+    for(const x of [0,2048]){
+      c.save();c.translate(x,204);c.shadowColor='#ffdeae';c.shadowBlur=24;
+      c.fillStyle='#fff0cc';c.beginPath();
+      for(let i=0;i<8;i++){
+        const a=TAU*i/8,r=i%2?7:34;
+        c.lineTo(Math.cos(a)*r*.73,Math.sin(a)*r);
+      }
+      c.closePath();c.fill();c.restore();
+    }
+    const texture=map(c);
+    texture.wrapS=T.RepeatWrapping;
+    // View the inside of a spherical band, aligned to the same axes as the stars.
+    // Mirroring X gives the inward winding and keeps the lettering readable.
+    const latitude=.255,band=.34;
+    const geo=new T.SphereGeometry(265,256,12,Math.PI/2,TAU,Math.PI/2-latitude-band/2,band);
+    geo.scale(-1,1,1);
+    // Fade the peripheral lettering where perspective magnifies motion.
+    const m=new T.ShaderMaterial({
+      transparent:true,depthWrite:false,uniforms:{ink:{value:texture},inkTransform:{value:texture.matrix}},
+      vertexShader:`
+        uniform mat3 inkTransform;
+        varying vec2 lettering,clipXW;
+        void main(){
+          lettering=(inkTransform*vec3(uv,1.)).xy;
+          gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+          clipXW=gl_Position.xw;
+        }`,
+      fragmentShader:`
+        uniform sampler2D ink;
+        varying vec2 lettering,clipXW;
+        void main(){
+          float edge=smoothstep(.64,1.08,abs(clipXW.x/clipXW.y));
+          gl_FragColor=texture2D(ink,lettering);
+          gl_FragColor.a*=mix(.71,.12,edge);
+          #include <encodings_fragment>
+        }`
+    });
+    const label=new T.Mesh(geo,m);
+    label.renderOrder=-5;
+    label.fit=(camera)=>{
+      const width=2*Math.atan(camera.aspect*Math.tan(camera.fov*Math.PI/360));
+      // Whole repeats close the seam. Keep one complete name in a portrait view.
+      const count=clamp(Math.ceil(TAU*.65/width),4,10);
+      const rows=band/(TAU/count*Math.cos(latitude)*c.canvas.height/c.canvas.width);
+      texture.repeat.set(count,rows);
+      texture.offset.set((1-count)/2,(1-rows)/2);
+      texture.updateMatrix();
+    };
     return label;
   }
   return {T,V,TAU,R,unit,clamp,canvas,map,glow,glint,noise,universe,wordmark};

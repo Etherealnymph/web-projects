@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "app": "FolioNest",
+  "published": "2026-12-26",
+  "notes": "可在设置中检查更新。安装前请先保存工作。新版会保留个人数据和设置。",
+  "notesEn": "Check for updates in Settings. Save your work before installing. Personal data and preferences are retained.",
+  "android": {
+    "package": "com.etherealnymph.folionest",
+    "versionCode": 2,
+    "versionName": "1.0.1",
+    "certificateSHA256": "ca742d4652bf050eb7b4503fefa23147382293dc9776c0de13224b361736f15c",
+    "size": 8993961,
+    "sha256": "3b988c7f58457f26cb169f4da7345676f7d5bc054b732debf196119c43f05e61",
+    "file": "FolioNest-1.0.1.apk"
+  },
+  "windows": {
+    "version": "1.0.1",
+    "file": "FolioNest-1.0.1.zip",
+    "size": 18641133,
+    "sha256": "a0a19d78cea65358d9e8a56e703327daa25d6970ec197bfd267dd51f8cab63e2",
+    "signature": "P3zv/fhwIy/MjP6GafVpIsF+iDkppBBuchluUSOAB+cOqgC+SshCneFQCMkvYhD08Ghm3BTV5eRnI9RVyb+W9A9nrPlxIvKRvhMqUALY+VyFSrcUjvYucHElLlOW6W7WzKnwVfBkPPuCjBIGM4xtZ0lSydi0YxYsz3brAzUNGChpxkQ2ReOmpmjjykuEqwkDA27tUgoA7H0jgEJ63N+QHt8mvfybX7+mIMksqRCkpxzDwJr/mzILZg4KJ7w2QqgjNvbFmWDzpv4nKMxlVqDm6t7tfOHQsYEAo/g2+TfOpQheTEJ9gpfq0rgp28yQEPmR+pb0cCZ4KZ4SZ1BNs6WbUu6ocM5qVR6pJTDFUfe7S6/5w4j1SWXKZ+1VlSCIFMcjQGxyi2DL1GB4ZtWL5NwHihwwvfGpIdQezVu7P3H7D95otUXfPDw7/m6tQoNpjme/B02hj7NRbZUGQsZ53ne+H7HvbybWFtj/yqAK01gBoIDSV0XJwBY3aSA8j8BOUjp5"
+  },
+  "web": {
+    "version": "1.0.1"
+  }
+}

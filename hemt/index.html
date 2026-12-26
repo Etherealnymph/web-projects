@@ -6,20 +6,14 @@
 <meta name="description" content="走进三维洁净室，亲手制作或旁观 GaN HEMT、180 nm RF MOS、FinFET 与 GAA 晶体管，在探针台测量并分析器件。">
 <title>WaferLab · 晶圆工坊</title>
 <link rel="icon" href="mark.svg">
-<link rel="alternate icon" href="mark.ico">
 <link rel="stylesheet" href="lab.css">
 <link rel="stylesheet" href="supply.css">
 <link rel="stylesheet" href="fitting.css">
-<script defer src="../vendor/three.min.js"></script>
 <script defer src="locale.js"></script>
 <script defer src="processes.js"></script>
 <script defer src="navigation.js"></script>
-<script defer src="dragon.js"></script>
 <script defer src="avatar.js"></script>
-<script defer src="rooms.js"></script>
 <script defer src="power.js"></script>
-<script defer src="supply-scene.js"></script>
-<script defer src="lab.js"></script>
 <script defer src="floorplan.js"></script>
 <script defer src="machines.js"></script>
 <script defer src="microscope.js"></script>
@@ -29,9 +23,14 @@
 <script defer src="route.js"></script>
 <script defer src="journey.js"></script>
 <script defer src="app.js"></script>
+<script defer src="dragon.js" fetchpriority="low"></script>
+<script defer src="rooms.js" fetchpriority="low"></script>
+<script defer src="supply-scene.js" fetchpriority="low"></script>
+<script defer src="lab.js" fetchpriority="low"></script>
+<script defer src="three.lab.min.js" fetchpriority="low"></script>
 </head>
 <body>
-<main id="room">
+<main id="room" inert>
   <canvas id="view" aria-label="三维实验室。拖动环视，WASD 行走，点击地面自动前往"></canvas>
   <div id="fallback" hidden>三维渲染暂不可用</div>
   <header>

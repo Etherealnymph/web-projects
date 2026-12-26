@@ -159,6 +159,11 @@ $('labCompare').onlostpointercapture=()=>{compare=false;desk.classList.remove('c
 $('labStop').onclick=()=>busyLab?.abort()
 function closeLab(){if(busyLab)return busyLab.abort();clearConsent();lab.close()}
 $('labClose').onclick=closeLab
+  $('labRead').onclick=()=>{
+    if(busyLab)return
+    if(!currentImage){say('请先打开要识别的照片。',true);return}
+    window.OrbitText.photo(currentImage,originalName)
+  }
 lab.oncancel=e=>{e.preventDefault();closeLab()}
 function pane(key){
   action=key

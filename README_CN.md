@@ -18,12 +18,16 @@ python -m http.server 8123 --bind 127.0.0.1
 - 部分实验通过 HTTP 加载 ES 模块、WebAssembly 或 JSON 数据。要**上传课件或创建课程**，先关闭占用 8123 端口的静态服务，再运行 `python courses/serve.py`。
 - 论坛、签到和在线工具链接到外站。[博客](blog-platform/README_CN.md)和[行情服务](stock-quote-api/README_CN.md)需要**单独运行后端**。
 
+四款游戏都可以直接打开各自的 `index.html`。前三款需要浏览器开启 WebGL。练习电路仿真可先看 [瞬态分析](simquest/index.html#tran)，再切到 [参数扫描](simquest/index.html#step) 比较三条曲线。还可以用 [联动扫描](simquest/index.html#steptran) 同时配置两条语句。
+
+《潮汐战线》的 25 对 25 房间需要单独启动 [Node.js 房间服务](breakwater/README.md)。在 `breakwater` 目录依次运行 `npm ci` 和 `npm start`，然后打开 [本机房间](http://127.0.0.1:8194/)。要让同一可信局域网里的队友加入，请把最后的启动命令换成 `npm run lan`，进入终端列出的局域网地址。
+
 ## 目录结构
 
 - [首页](index.html)连接 [11 个分区](portal/docs/sections/README_CN.md)。分区页面放在 `portal/`，项目清单和导航脚本放在 [portal/assets](portal/assets/README_CN.md)。
 - 每个项目的页面、资源、配置和测试放在同一目录。例如[数感训练场](number-sense-trainer/index.html)包含构建脚本，[怒海争锋](seawar/README.md)包含联机配置和测试，[DS-2000](ds-2000/index.html)包含[频谱版](ds-2000/fft.html)。
 - GitHub Pages 和 `python courses/serve.py` 共用[旧网址对照表](portal/assets/legacy.js)。直接双击文件或使用普通静态服务器时，请从首页使用新路径。站内收藏和最近访问会自动匹配新地址。
-- 发布前请查看[部署说明](docs/DEPLOY.md)。Windows 上传工具从 [deploy-to-github.bat](deploy-to-github/deploy-to-github.bat) 启动。
+- 发布前请查看[静态导出](docs/PAGES.md)和[仓库协作](docs/DEPLOY.md)。Windows 用户可下载 [GitHub Deploy](tools/deploy-to-github.zip)，完整解压后打开。
 
 ## 找项目和保存进度
 
@@ -33,23 +37,45 @@ python -m http.server 8123 --bind 127.0.0.1
 
 ## 下载中心
 
-[下载中心](https://etherealnymph.github.io/web-projects/portal/downloads.html)提供 6 款 Android 应用、4 款双端软件、10 款 Windows 程序及 4 份数学竞赛练习卷。可查看[软件清单](tools/README.md)及 [ZIP 校验值](tools/SHA256SUMS)。
+[下载中心](https://etherealnymph.github.io/web-projects/portal/downloads.html)提供 6 款 Android 应用、5 款双端软件、10 款 Windows 程序、3 个 Codex 技能包及 4 份数学竞赛练习卷。可查看[软件清单](tools/README.md)及 [ZIP 校验值](tools/SHA256SUMS)。
 
-### PocketArcade 2.3.1 与 Starbloom 2.1
+**保留数据更新**　21 款软件都可以从设置中「检查更新」。第一次请覆盖安装带有该按钮的版本。Android 或兼容 APK 的鸿蒙设备可在线下载，也可选本地 APK。确认应用、签名和版本匹配后按系统提示更新。遇到签名不符，请保留原安装和数据。Windows 便携版请先保存工作，点击「退出后安装」再正常关闭软件。网页端会在确认后刷新。
 
-[游戏库](PocketArcade/web/index.html) · [双端完整包](tools/PocketArcade-2.3.1.zip) · [Android APK](portal/assets/downloads/PocketArcade-2.3.1.apk) · [Starbloom 网页](starbloom/index.html) · [Windows 版](tools/Starbloom-2.1.0.zip)
+[更新说明](SuiteKit/README.md) · [升级实测](SuiteKit/VERIFICATION.md) · [静态发布与容量检查](docs/PAGES.md) · [图标一览](SuiteKit/icons.png)
 
-PocketArcade 的 38 个在线入口支持应用内和默认浏览器两种方式，封面点击偏好可在设置中保存。点「本机玩」也能离线进入 Starbloom。按 M 打开星图，F 骑乘或读故事，V 切换视角，R 切换跟随动物与自由操控。手机用左滑杆转向和升降，右滑杆调速，可以悬停。飞行、动物与人物速度可分别调整。
+### FolioNest 1.0.1
 
-### OrbitPix 2.0
+[打开书库](FolioNest/index.html) · [Windows 与 Android](tools/FolioNest-1.0.1.zip) · [直接安装 APK](portal/assets/downloads/FolioNest-1.0.1.apk) · [操作指南](FolioNest/README.md) · [验证记录](FolioNest/VERIFICATION.md)
+
+1. 点「图书馆」旁的加号，建目录并导入书籍或课件。Windows 和 Android 默认在校验新文件、解析并保存记录后才移除原件。也可以选择保留原件。能安装 APK 的鸿蒙平板用安卓版。网页书库保存在当前浏览器，始终保留原件。
+2. 忘了书名，点「AI 找书」描述片段，例如“我读过一本讲黄鹂筑巢的书”。点目录名可定位书架，点页码直接读原文。默认离线搜索，齿轮中可填写 HTTPS 接口、模型与 API Key。连接后会向所选服务发送问题和候选摘录。密钥仅在当前会话有效。
+3. 用「跨书对读」对照两本书的原文，或双开 PDF 与点阵白板。扫描课件可以本机识字、校对并加入检索。安装版自动在书旁保存笔记副本，支持导出 Markdown、TXT、PDF、PNG 和 JSON。旧版 DOC 和 PPT 主要读取文字。
+
+### LayerPin
+
+[LayerPin 1.1.1](portal/downloads.html#layerpin) 可以直接浏览网址。内嵌窗口有独立置顶开关，也能把当前页交给系统浏览器。
+
+### PocketArcade 2.4.1 与 Starbloom 2.2.1
+
+[游戏库](PocketArcade/web/index.html) · [双端完整包](tools/PocketArcade-2.4.1.zip) · [Android APK](portal/assets/downloads/PocketArcade-2.4.1.apk) · [Starbloom 网页](starbloom/index.html) · [Windows 版](tools/Starbloom-2.2.1.zip)
+
+PocketArcade 的 42 个在线入口支持应用内和默认浏览器两种方式，封面点击偏好可在设置中保存。点「本机玩」也能离线进入 Starbloom。按 M 打开星图，F 骑乘或读故事，V 切换视角，R 切换跟随动物与自由操控。手机用左滑杆转向和升降，右滑杆调速，可以悬停。飞行、动物与人物速度可分别调整。
+
+### OrbitPix 2.1.1
 
 [视频剪辑](OrbitPix/app/index.html#video) · [使用说明](OrbitPix/使用说明.md) · [下载中心](portal/downloads.html#orbitpix)
 
+离线识别照片和视频画面中的中英文，按时间整理字幕，校对后导出 TXT、Markdown、SRT 或 VTT。语音转写需另接兼容接口。
+
 导入多个视频，按播放头拆分、重排和变速，插入封面、章节页与片尾。支持双语字幕、五种离线配音、原声替换和按片段导出 ZIP。语音识别和在线翻译可接入兼容接口。
 
-### InkRun 1.2.0
+### InkRun 1.3.1
 
-[下载 APK](portal/assets/downloads/InkRun-1.2.0.apk) · [下载完整包与源码](tools/InkRun-1.2.0.zip) · [操作指南](InkRun/README.md) · [中文函数补全](SuiteKit/previews/symbols-zh.png) · [脚本类型](SuiteKit/previews/scripts.png)
+[在线运行](inkrun-online/index.html) · [部署后的网址](https://etherealnymph.github.io/web-projects/inkrun-online/index.html)
+
+标签、最近文件和书架按文件名自然排序。阅读时可按章节跳转、查找和恢复进度。切回编辑器就能写 Markdown。打开本地网页时，一并选择关联的样式、脚本和图片，保留相对目录。
+
+[下载 APK](portal/assets/downloads/InkRun-1.3.1.apk) · [下载完整包与源码](tools/InkRun-1.3.1.zip) · [操作指南](InkRun/README.md) · [中文函数补全](SuiteKit/previews/symbols-zh.png) · [脚本类型](SuiteKit/previews/scripts.png)
 
 1. 在当前文件定义 `areaWidth` 和 `areaOf`，输入 `area`，选择变量或函数。点 `areaOf()` 后光标停在括号之间。已有的参数会保留，中文名称也可以补全。
 2. 在键盘或快捷栏输入左括号、引号，右半边会自动出现。选中文字再输入，可将选区包住。代码补全与自动配对可以分别关闭。
@@ -57,15 +83,23 @@ PocketArcade 的 38 个在线入口支持应用内和默认浏览器两种方式
 
 ## 最近收录
 
-在首页「项目目录」选择 **最近收录**，可翻页查看 28 个入口。页脚的「本站已运行」从北京时间 **2026 年 11 月 20 日零点** 起算，按当前时间显示累计天、时、分、秒。刷新或切换设备后继续使用同一起点。
+在首页「项目目录」选择 **最近收录**，可翻页查看 34 个入口。页脚的「本站已运行」从北京时间 **2026 年 11 月 20 日零点** 起算，按当前时间显示累计天、时、分、秒。刷新或切换设备后继续使用同一起点。
 
 直接双击首页时，需要 HTTP 的新增页面会先打开[本地启动指南](portal/local-services.html)。通过静态服务访问首页即可直接进入这些页面。知集、博客平台和 A 股行情后端各有单独的服务。
 
+从 [夜间抢滩](breakwater/index.html#beach)、[航母起飞](breakwater/index.html#carrier)、[炮车齐射](breakwater/index.html#barrage) 或 [纽约巡航](skyarc/index.html#manhattan) 开始。打开预设后可先改参数，再点主按钮进入。 [实测报告](portal/docs/sections/games/verification.md) · [128 关语句速查](simquest/COMMANDS.md)
+
 | 项目 | 用途 | 入口 |
 | --- | --- | --- |
+| [潮汐战线 · Breakwater](breakwater/index.html) | 从登陆艇跳上沙滩，呼叫火箭齐射，或从航母起飞。三张昼夜地图，单机 100 对 100，也可自建 25 对 25 房间。 | [说明](breakwater/README.md) |
+| [远空航线 · SkyArc](skyarc/index.html) | 飞过城市天际线，切换座舱查看仪表。用四款飞机练进近和穿环，完成速递与空域救援。 | [说明](skyarc/README.md) |
+| [信号之旅 · Signal Journey](signal-journey/index.html) | 第一人称穿行 PCB，放置磁珠、运放与电阻抑制串扰。通过 ADC 判决，锁定频率，在射频窗口跃向接收芯片。 | [说明](signal-journey/README.md) |
+| [仿真闯关 · SimQuest](simquest/index.html) | 在波形上对照 .tran 瞬态分析和 .step 扫参。电路、模拟 IC、数字 IC 三组练习，支持中英切换和示例导出。 | [说明](simquest/README.md) |
 | [WaferLab · 晶圆工坊](hemt/index.html) | 在三维洁净室制作氮化镓晶体管，测量转移和输出特性。 | [WaferLab](hemt/README.md) |
 | [HumanBench · 人脑算力测试](humanbench/index.html) | 完成 27 道题，生成六维报告，查看逐题解析。 | [离线版](humanbench/outputs/20261222-humanbench/Humanbench.html) |
-| [InkRun · 文档与代码编辑器](portal/downloads.html#inkrun) | 离线补全变量、函数和参数，自动配对括号及引号。支持 SH 和 BAT 编辑、交互运行、转换和 AI 编程。 | [打开](https://etherealnymph.github.io/web-projects/portal/downloads.html#inkrun) · [说明](InkRun/README.md) |
+| [FolioNest](FolioNest/index.html) | 描述片段找回原页，双开课件和白板，把笔记保存在书旁。 | [打开](https://etherealnymph.github.io/web-projects/FolioNest/index.html) · [说明](FolioNest/README.md) |
+| [InkRun · 文档与代码编辑器](inkrun-online/index.html) | 按章节阅读和查找，写 Markdown、预览网页，使用代码补全、交互运行和 AI 编程。 | [打开](https://etherealnymph.github.io/web-projects/inkrun-online/index.html) · [说明](InkRun/README.md) |
+| [LayerPin](portal/downloads.html#layerpin) | 固定任意窗口，在可独立置顶的内嵌浏览器中查看网页。 | [打开](https://etherealnymph.github.io/web-projects/portal/downloads.html#layerpin) · [说明](tools/README.md) |
 | [Starbloom](starbloom/index.html) | 骑乘青龙、凤凰等十二种坐骑，可跟随动物或用双滑杆自由飞行，探访星环、月宫与六段神话。 | [打开](https://etherealnymph.github.io/web-projects/starbloom/index.html) · [说明](starbloom/README.md) |
 | [Field Drift](field-drift/index.html) | 穿越七条磁场航线或挑战无尽飞行，也可进入原版实验室。 | [打开](https://etherealnymph.github.io/web-projects/field-drift/index.html) · [说明](field-drift/README.md) |
 | [AI 工具大全](ai-tools/index.html) | 点击品牌图标直达 9 款国内、4 款国际 AI，含 MiniMax 国内版和 GLM。 | [打开](https://etherealnymph.github.io/web-projects/ai-tools/index.html) · [说明](ai-tools/README.md) |
@@ -74,8 +108,8 @@ PocketArcade 的 38 个在线入口支持应用内和默认浏览器两种方式
 | [Hexbloom](PocketArcade/web/extra/hex.html) | 在六角花园布置种子，争夺花心。 | [打开](https://etherealnymph.github.io/web-projects/PocketArcade/web/extra/hex.html) · [说明](PocketArcade/README.md) |
 | [Riftwing](riftwing/index.html) | 在行星环中追击敌机、拦截鱼雷，挑战旗舰。 | [打开](https://etherealnymph.github.io/web-projects/riftwing/index.html) · [说明](riftwing/README.md) |
 | [Cellarium · 生命游戏](cellarium/index.html) | 并排比较两种细胞演化规则，沿种群曲线回到任意一代。 | [打开](https://etherealnymph.github.io/web-projects/cellarium/index.html) · [说明](cellarium/README.md) |
-| [OrbitPix · 影像工作室](OrbitPix/app/index.html) | 剪辑、拼接视频，插入封面，生成双语字幕和离线配音。支持照片建模、抠图、修补和放大。 | [打开](https://etherealnymph.github.io/web-projects/OrbitPix/app/index.html) · [说明](OrbitPix/README.md) |
-| [下载中心](portal/downloads.html) | 下载 20 款软件和 4 份数学竞赛练习卷，按平台选择安装包或源码。 | [打开](https://etherealnymph.github.io/web-projects/portal/downloads.html) · [说明](tools/README.md) |
+| [OrbitPix · 影像工作室](OrbitPix/app/index.html) | 离线提取照片、视频中的文字。剪辑、拼接视频，插入封面，生成双语字幕和离线配音。支持照片建模、抠图、修补和放大。 | [打开](https://etherealnymph.github.io/web-projects/OrbitPix/app/index.html) · [说明](OrbitPix/README.md) |
+| [下载中心](portal/downloads.html) | 下载 21 款软件、3 个技能包和 4 份数学竞赛练习卷，按平台选择安装包或源码。 | [打开](https://etherealnymph.github.io/web-projects/portal/downloads.html) · [说明](tools/README.md) |
 | [StreamHarbor](portal/downloads.html#streamharbor) | 在 Windows 或 Android 上解析视频链接，下载到本机。 | [打开](https://etherealnymph.github.io/web-projects/portal/downloads.html#streamharbor) · [说明](streamharbor/README.md) |
 | [票匣 · 发票工作台](invoice-studio/index.html) | 读取本机 PDF 发票，批量命名、按限额凑票，按已报销金额反查未报销组合。 | [打开](https://etherealnymph.github.io/web-projects/invoice-studio/) · [说明](invoice-studio/README.md) |
 | AnalogIC · 观澜模拟集成电路 | 在观澜子站浏览模拟 IC 工程和 Cadence 前仿真报告，检索电路图与论文，进入 CircuitJS 做实验。 | [进入子站](https://etherealnymph.github.io/analogic/index.html) |
@@ -94,7 +128,7 @@ PocketArcade 的 38 个在线入口支持应用内和默认浏览器两种方式
 
 ## 主题分区
 
-11 个分区合计 129 张卡片。按主链接去重后，[全站搜索](portal/search.html) 收录 110 个项目。同一项目在不同分区共用收藏状态。
+11 个分区合计 137 张卡片。按主链接去重后，[全站搜索](portal/search.html) 收录 116 个项目。同一项目在不同分区共用收藏状态。
 
 | 分区说明 | 卡片数 | 内容 | 网页与源码 |
 | --- | --- | --- | --- |
@@ -103,9 +137,9 @@ PocketArcade 的 38 个在线入口支持应用内和默认浏览器两种方式
 | [学习题库](portal/docs/sections/learning-quiz/README_CN.md) | 5 | 课程、题库、竞赛、师资查询和大创招募 | [打开](https://etherealnymph.github.io/web-projects/portal/learning-quiz.html) · [`portal/learning-quiz.html`](portal/learning-quiz.html) |
 | [每日签到](portal/docs/sections/checkin/README_CN.md) | 5 | 常用服务的签到和个人中心入口 | [打开](https://etherealnymph.github.io/web-projects/portal/checkin.html) · [`portal/checkin.html`](portal/checkin.html) |
 | [论坛社区](portal/docs/sections/forum/README_CN.md) | 6 | 电子工程论坛、留言板与课程笔记 | [打开](https://etherealnymph.github.io/web-projects/portal/forum.html) · [`portal/forum.html`](portal/forum.html) |
-| [本地项目](portal/docs/sections/projects/README_CN.md) | 47 | 实验、应用、软件下载、3D 漫游与本地服务 | [打开](https://etherealnymph.github.io/web-projects/portal/projects.html) · [`portal/projects.html`](portal/projects.html) |
-| [游戏分区](portal/docs/sections/games/README_CN.md) | 24 | 月球着陆、太空空战、水上竞速、夺旗演习与漫游 | [打开](https://etherealnymph.github.io/web-projects/portal/games.html) · [`portal/games.html`](portal/games.html) |
-| [书籍分区](portal/docs/sections/books/README_CN.md) | 3 | 中文电子书检索与阅读入口 | [打开](https://etherealnymph.github.io/web-projects/portal/books.html) · [`portal/books.html`](portal/books.html) |
+| [本地项目](portal/docs/sections/projects/README_CN.md) | 49 | 实验、应用、软件下载、3D 漫游与本地服务 | [打开](https://etherealnymph.github.io/web-projects/portal/projects.html) · [`portal/projects.html`](portal/projects.html) |
+| [游戏分区](portal/docs/sections/games/README_CN.md) | 28 | 环球飞行、战场、电子实验、竞速与漫游 | [打开](https://etherealnymph.github.io/web-projects/portal/games.html) · [`portal/games.html`](portal/games.html) |
+| [书籍分区](portal/docs/sections/books/README_CN.md) | 5 | 个人书库、读书笔记与电子书检索 | [打开](https://etherealnymph.github.io/web-projects/portal/books.html) · [`portal/books.html`](portal/books.html) |
 | [AI 分区](portal/docs/sections/ai/README_CN.md) | 17 | 模型对话、创作工具与服务控制台 | [打开](https://etherealnymph.github.io/web-projects/portal/ai.html) · [`portal/ai.html`](portal/ai.html) |
 | [电子设计](portal/docs/sections/eda/README_CN.md) | 11 | 器件手册、仿真模型与在线工具 | [打开](https://etherealnymph.github.io/web-projects/portal/eda.html) · [`portal/eda.html`](portal/eda.html) |
 | [模块资料](portal/docs/sections/modules/README_CN.md) | 3 | 语音模块 SDK、开发板文档与术语查询 | [打开](https://etherealnymph.github.io/web-projects/portal/modules.html) · [`portal/modules.html`](portal/modules.html) |

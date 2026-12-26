@@ -5,7 +5,7 @@ from html import escape
 import os,re
 root=Path(__file__).resolve().parents[1]
 os.chdir(root)
-stage=Path('SuiteKit/.work/published')
+stage=Path('SuiteKit/.work/release')
 packs=stage/'tools'
 dl=stage/'portal/assets/downloads'
 page=Path('portal/downloads.html')
@@ -16,30 +16,31 @@ def ver(f):return tuple(map(int,f.stem.split('-')[-1].split('.')))
 insight=max(dl.glob('GuanlanInsight-*.apk'),key=ver).stem.split('-')[-1]
 # App identifiers preserve all existing #links.
 groups=[
- ('android','Android 软件','手机上可直接安装 APK。已有同包名版本时可直接覆盖升级，建议先备份本地数据。',[
- ('inkrun','InkRun','1.2.0','../InkRun/art/inkrun.svg','补全变量名与函数名，自动配对括号和引号。支持 SH、BAT 脚本编辑、快捷栏、交互运行和 AI 编程。'),
- ('taskharbor','TaskHarbor','1.0.0','../TaskHarbor/art/icon.svg','查看应用时长、流量与内存。授权 Shizuku 后可查看驻留进程并确认结束任务。'),
- ('courseflow','CourseFlow','1.3.1','courseflow.png','查看课表，管理日程、笔记和待办。'),
+ ('android','Android 软件','首次请直接安装 APK 或覆盖旧版。以后可在设置中检查更新，签名与包名匹配时由系统确认安装。请保留旧版和个人数据至升级成功。',[
+ ('inkrun','InkRun','1.3.1','../InkRun/art/inkrun.svg','读书和写 Markdown，按文件名排序。支持网页预览、多语言交互运行、自动补全和 AI 编程。'),
+ ('taskharbor','TaskHarbor','1.0.2','../TaskHarbor/art/icon.svg','查看应用时长、流量与内存。授权 Shizuku 后可查看驻留进程并确认结束任务。'),
+ ('courseflow','CourseFlow','1.3.3','courseflow.png','查看课表，管理日程、笔记和待办。'),
  ('insight','GuanlanInsight',insight,'guanlaninsight.png?v=book1','阅读体悟集、整理心得，按访问权限批量导出 Markdown，一键返回观澜。'),
- ('dimscreen','DimScreen','1.1.1','dimscreen.png','通过悬浮球、快捷开关或桌面图标锁屏。'),
- ('dimtap','DimTap','1.1.1','dimtap.png','轻触图标锁屏，长按调整显示设置。')]),
- ('cross','Windows 与 Android','Android 可直接下载 APK。Windows 请先完整解压 ZIP，再运行其中的程序。',[
- ('pocketarcade','PocketArcade','2.3.1','pocketarcade.png','101 款离线游戏和 38 个在线入口，可在应用内或默认浏览器打开。内置 Starbloom 等四款游戏，支持离线自由骑乘。'),
- ('orbitpix','OrbitPix','2.0','../OrbitPix/app/assets/icon-256.png','视频拆分拼接、章节页、变速、双语字幕与离线配音。可接入翻译服务，保留图片处理和多角度建模。'),
- ('sakura','SakuraRoute','1.0.0','sakuraroute.svg?v=2','管理网站分流规则，查询域名解析地址和 IP 属地。手机端可导入、合并、另存配置。'),
- ('streamharbor','StreamHarbor','1.0.1','../streamharbor/assets/mark.svg','解析网页中的视频链接并保存到本机。支持 Windows x64 和 Android 10 及以上。')]),
+ ('dimscreen','DimScreen','1.1.3','dimscreen.png','通过悬浮球、快捷开关或桌面图标锁屏。'),
+ ('dimtap','DimTap','1.1.3','dimtap.png','轻触图标锁屏，长按调整显示设置。')]),
+ ('cross','Windows 与 Android','安装后可在设置中检查更新。Android 可选本地 APK。Windows 请完整解压 ZIP，更新前保存工作并正常退出。',[
+ ('folionest','FolioNest','1.0.1','../FolioNest/art/icon.svg','建立个人书库，双开阅读电子书和课件。可在扫描页识别文字、手写白板和导出笔记，按记得的片段让 AI 找到原页。'),
+ ('pocketarcade','PocketArcade','2.4.1','pocketarcade.png','101 款离线游戏和 42 个在线入口，可在应用内或默认浏览器打开。内置新版 Starbloom 等四款游戏，可骑乘并导入导出星图存档。'),
+ ('orbitpix','OrbitPix','2.1.1','../OrbitPix/app/assets/icon-256.png','照片和视频画面离线识字，可提取字幕或接入语音转写。支持图像处理、多角度建模、剪辑、配音与双语字幕。'),
+ ('sakura','SakuraRoute','1.0.2','sakuraroute.svg?v=2','管理网站分流规则，查询域名解析地址和 IP 属地。手机端可导入、合并、另存配置。'),
+ ('streamharbor','StreamHarbor','1.0.3','../streamharbor/assets/mark.svg','解析网页中的视频链接并保存到本机。支持 Windows x64 和 Android 10 及以上。')]),
  ('windows','Windows 软件','便携程序解压后使用，保留同目录的运行库和资源。DshPetHud 需配合桌宠、DSH、.NET Framework 4.8 和 Node.js 24 或更高版本使用。',[
- ('starbloom','Starbloom','2.1.0','../starbloom/art/icon.svg','骑上青龙或凤凰，跟随动物或自由操控。双滑杆控制方向和速度，随时悬停，探访月宫与星环。'),
- ('field-drift','Field Drift','1.0.0','../field-drift/art/icon.svg','在七条航线和无尽模式中穿越磁场。保留九个物理实验和场景编辑功能。'),
- ('inkdeck','Inkdeck','','inkdeck.png','桌面画板，支持截屏、标注和导出。适用于 Windows x64。'),
- ('riftwing','Riftwing','','../riftwing/assets/riftwing.svg','太空射击游戏，含 Windows x64 程序与离线网页。'),
- ('codex','CodexSwitcher','','switch.png','桌面账号快切，切换前检查 IP 属地，查看余量与重置时间。设置中可选择默认首页。'),
- ('deploy','GitHub Deploy','','deploy.png','核对协作提交，按所选文件上传。含 Windows 程序和源码。'),
- ('dshpet','DshPetHud','1.1.2','dshpethud.png','在桌宠旁查看任务、提问和审批。可选择当前用户安装版，或解压便携版运行 PetHud.exe。'),
- ('deepseek','DeepSeekDSH','','deepseek.png','DeepSeek DSH 启动器，含源码与构建脚本，需自行构建。'),
- ('layerpin','LayerPin','','layers.png','将指定窗口保持在最前，解压后运行 LayerPin.exe。'),
- ('perm','PermElevationTool','','perm.png','管理 Windows 程序权限，含源码与构建脚本，需自行构建。')])]
-aliases={'field-drift':'FieldDrift-1.0.0','sakura':'SakuraRoute','orbitpix':'OrbitPix-2.0-Windows-Android','streamharbor':'StreamHarbor-1.0.1-Windows-Android','inkdeck':'Inkdeck-Windows-x64','riftwing':'Riftwing-Windows','codex':'CodexSwitcher_WinEXE_Builder','deepseek':'DeepSeekDSH_WinEXE_Builder','deploy':'deploy-to-github','layerpin':'LayerPin','perm':'PermElevationTool_WinEXE_Builder'}
+ ('starbloom','Starbloom','2.2.1','../starbloom/art/icon.svg','骑乘 15 种动物，跟随飞行或双滑杆自由操控。探访月宫与地球城市，导出进度继续旅程。'),
+ ('field-drift','Field Drift','1.0.2','../field-drift/art/icon.svg','在七条航线和无尽模式中穿越磁场。保留九个物理实验和场景编辑功能。'),
+ ('inkdeck','Inkdeck','1.0.2','inkdeck.png','桌面画板，支持截屏、标注和导出。适用于 Windows x64。'),
+ ('riftwing','Riftwing','1.0.2','../riftwing/assets/riftwing.svg','太空射击游戏，含 Windows x64 程序与离线网页。'),
+ ('codex','CodexSwitcher','1.0.1','switch.png','桌面账号快切，切换前检查 IP 属地，查看余量与重置时间。设置中可选择默认首页。'),
+ ('deploy','GitHub Deploy','1.0.1','deploy.png','核对协作提交，按所选文件上传。含 Windows 程序和源码。'),
+ ('dshpet','DshPetHud','1.1.4','dshpethud.png','在桌宠旁查看任务、提问和审批。可选择当前用户安装版，或解压便携版运行 PetHud.exe。'),
+ ('deepseek','DeepSeekDSH','1.0.1','deepseek.png','DeepSeek DSH 启动器，包含便携程序、源码和构建脚本。'),
+ ('layerpin','LayerPin','1.1.1','layers.png','保持任意窗口置顶。内嵌浏览器支持直接浏览、独立置顶、前进后退和系统浏览器打开。'),
+ ('perm','PermElevationTool','1.0.1','perm.png','管理 Windows 程序权限，包含便携程序、源码和构建脚本。')])]
+aliases={'field-drift':'FieldDrift-1.0.2','sakura':'SakuraRoute','orbitpix':'OrbitPix-2.1.1-Windows-Android','streamharbor':'StreamHarbor-1.0.3-Windows-Android','inkdeck':'Inkdeck-Windows-x64','riftwing':'Riftwing-Windows','codex':'CodexSwitcher_WinEXE_Builder','deepseek':'DeepSeekDSH_WinEXE_Builder','deploy':'deploy-to-github','layerpin':'LayerPin','perm':'PermElevationTool_WinEXE_Builder'}
 sections=[]
 listed=[]
 manifest=[]
@@ -49,7 +50,7 @@ readme=f"""# 实用工具
 
 [下载中心](../portal/downloads.html) · [返回首页](../index.html) · [ZIP 校验清单](SHA256SUMS)
 
-共 20 款软件，包括 6 款 Android 应用、4 款双端软件和 10 款 Windows 软件。下载中心另有 4 份数学竞赛练习卷。手机可直接安装 APK。Windows 请先完整解压 ZIP，保留程序旁的运行库和资源文件。
+共 21 款软件，包括 6 款 Android 应用、5 款双端软件和 10 款 Windows 软件。下载中心另有 3 个技能包和 4 份数学竞赛练习卷。手机可直接安装 APK。Windows 请先完整解压 ZIP，保留程序旁的运行库和资源文件。
 
 | 平台 | 软件包 | 用途 |
 | --- | --- | --- |
@@ -93,9 +94,10 @@ for section,heading,intro,apps in groups:
         if anchor=='orbitpix':
             buttons.append('          <a href="../OrbitPix/app/index.html#video" aria-label="打开 OrbitPix 视频剪辑">视频剪辑 ↗</a>')
             md+=' · [视频剪辑](../OrbitPix/app/index.html#video)'
-        if anchor in ['starbloom','field-drift']:
-            buttons.append(f'          <a href="../{anchor}/index.html" aria-label="在线体验 {name}">在线体验 ↗</a>')
-            md+=f' · [在线体验](../{anchor}/index.html)'
+        if anchor in ['starbloom','field-drift','folionest','inkrun']:
+            path={'folionest':'FolioNest','inkrun':'inkrun-online'}.get(anchor,anchor)
+            buttons.append(f'          <a href="../{path}/index.html" aria-label="在线体验 {name}">在线体验 ↗</a>')
+            md+=f' · [在线体验](../{path}/index.html)'
         buttons.append(link(name,'完整包 ZIP' if buttons else 'ZIP',f))
         buttons='\n'.join(buttons)
         sections.append(f'''      <li id="{anchor}">
@@ -107,15 +109,16 @@ for section,heading,intro,apps in groups:
       </li>''')
         readme+=f'| {heading.removesuffix(" 软件")} | {md} | {description} |\n'
     sections.append('    </ul>\n  </section>')
-assert len(listed)==20 and set(listed)==set(packs.glob('*.zip'))
-assert len(manifest)==12
+skills=[packs/n for n in ['analogic-skills.zip','game.zip','icon-palette.zip']]
+assert len(listed)==21 and set(listed+skills)==set(packs.glob('*.zip'))
+assert len(manifest)==13
 prefix=text[:text.index('  <section id="android"')]
-prefix=re.sub(r'\d+ 款软件 · 4 份练习卷','20 款软件 · 4 份练习卷',prefix)
-materials=text[text.index('  <section id="materials"'):text.index('  <details>')]
+prefix=re.sub(r'\d+ 款软件 · (?:\d+ 个技能包 · )?4 份练习卷','21 款软件 · 3 个技能包 · 4 份练习卷',prefix)
+materials=text[text.index('  <section id="skills"'):text.index('  <details>')]
 post=text[text.index('</main>'):]
 checks='\n'.join(f'      <dt>{name}</dt><dd><code>{digest(f)}</code></dd>' for name,f in manifest)
 details=f'''  <details>
-    <summary>查看 10 个 APK、DshPetHud 安装版和便携版的 SHA-256 校验值</summary>
+    <summary>查看 11 个 APK、DshPetHud 安装版和便携版的 SHA-256 校验值</summary>
     <p>DshPetHud 安装包与程序未做 Windows 代码签名，请在使用前核对下载文件。</p>
     <dl>
 {checks}
@@ -123,14 +126,27 @@ details=f'''  <details>
   </details>
 '''
 (stage/page).write_text(prefix+'\n'.join(sections)+'\n'+materials+details+post,encoding='utf8',newline='\n')
-(packs/'SHA256SUMS').write_text(''.join(digest(f)+'  '+f.name+'\n' for f in sorted(listed)),encoding='ascii',newline='\n')
+(packs/'SHA256SUMS').write_text(''.join(digest(f)+'  '+f.name+'\n' for f in sorted(listed+skills)),encoding='ascii',newline='\n')
 readme+="""
+## 检查更新
+
+各软件在「设置」「显示设置」「偏好设置」或游戏内的设置面板提供「检查更新」。第一次请直接覆盖安装带有此入口的新版。请先保存正在编辑的内容。
+
+- Android 和能安装 APK 的 HarmonyOS 支持下载新版或选择本地 APK。系统可能提示允许当前应用安装软件。更新器先核对包名、版本与签名，交给系统确认覆盖安装。签名或包名不同请保留原安装，不要卸载。
+- Windows 优先核对发布清单的签名和安装包摘要。便携版选择「退出后安装」，关闭原应用（包括托盘）后自动替换程序文件。DshPetHud 安装版使用 MSI 向导。程序以管理员身份运行时，请改用普通权限安装更新。
+- 桌面 Packages/updates 中有离线清单。下载过安装包时，可选择匹配的清单复用本地文件。网络不可用时显示本地版本，联网后请再检查。
+- 网页版会在确认后刷新当前页面。同一浏览器、同一站点下的本地存储继续保留。下载离线网页时，可通过下载中心获取新版本。
+
+## Codex 技能
+
+[技能合集](analogic-skills.zip) · [游戏开发](game.zip) · [图标与软件界面](icon-palette.zip)。合集已包含两个单项包。下载清单包含全部 24 个 ZIP。
+
 ## 校验下载
 
 在下载目录打开 PowerShell，运行以下命令，将结果与 [SHA256SUMS](SHA256SUMS) 中同名文件的一行比较。独立 APK、MSI 和便携版 ZIP 的校验值见[下载中心](../portal/downloads.html)页底。
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath .\\InkRun-1.2.0.zip
+Get-FileHash -Algorithm SHA256 -LiteralPath .\\InkRun-1.3.1.zip
 ```
 
 ## 作者信息
@@ -144,7 +160,10 @@ Get-FileHash -Algorithm SHA256 -LiteralPath .\\InkRun-1.2.0.zip
 | DshPetHud | 设置 → 外观 |
 | Inkdeck | 偏好设置、关于 |
 | PermElevationTool | 主窗口底部 |
-| TaskHarbor、SakuraRoute、CodexSwitcher | 设置 |
+| TaskHarbor、SakuraRoute、CodexSwitcher、LayerPin | 设置 |
+| FolioNest、InkRun、OrbitPix、StreamHarbor | 设置 |
+| Starbloom、Field Drift、PocketArcade、Riftwing | 游戏设置 |
+| GitHub Deploy、DeepSeekDSH | 设置或作者按钮 |
 """
 (packs/'README.md').write_text(readme,encoding='utf8',newline='\n')
 print(len(listed),'apps,',len(manifest),'individual checksums')

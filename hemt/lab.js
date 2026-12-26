@@ -1,5 +1,5 @@
 // Local coordinates: the face of each tool points along +Z. Distances in scene metres.
-function makeLab(canvas, onUse, onMove) {
+function makeLab(canvas, onUse, onMove, walker=entryWalker()) {
   const T = THREE, scene = new T.Scene(), camera = new T.PerspectiveCamera(63,1,.04,55)
   const renderer = new T.WebGLRenderer({canvas, antialias:true, powerPreference:'high-performance', alpha:false})
   const sky = 0xcbebff
@@ -29,18 +29,7 @@ function makeLab(canvas, onUse, onMove) {
   }
   function flush(){
     for(const [mat,list] of batches){
-      const pos=[],norm=[],colors=[],indices=[]
-      for(const {geo,transform,color} of list){
-        const g=geo.clone().applyMatrix4(transform), start=pos.length/3
-        pos.push(...g.attributes.position.array)
-        norm.push(...g.attributes.normal.array)
-        for(let i=0;i<g.attributes.position.count;i++)colors.push(color.r,color.g,color.b)
-        for(const i of g.index.array)indices.push(i+start)
-      }
-      const geometry=new T.BufferGeometry()
-      for(const [name,a] of Object.entries({position:pos,normal:norm,color:colors}))
-        geometry.setAttribute(name,new T.Float32BufferAttribute(a,3))
-      geometry.setIndex(indices)
+      const geometry=mergeStatic(T,list)
       const mesh=new T.Mesh(geometry,mat)
       if(mat===lit||mat===steel)finishes.push({mesh,mat})
       parent.add(mesh)
@@ -70,7 +59,7 @@ function makeLab(canvas, onUse, onMove) {
   function panel(x,y,z,w,h,map,ax=0,ay=0){
     const p=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map,transparent:true}))
     p.position.set(x,y,z);p.rotation.set(ax,ay,0);parent.add(p)
-    if(map===screen||map===port)electronics.push(p.material)
+    if(map===screen)electronics.push(p.material)
     else if(map!==shadow)panels.push(p.material)
     return p
   }
@@ -117,10 +106,6 @@ function makeLab(canvas, onUse, onMove) {
     grad.addColorStop(0,'#091526dc');grad.addColorStop(1,'#0d1d3000')
     g.fillStyle=grad;g.fillRect(0,0,128,128)
   })
-  const caution=texture(384,48,g=>{
-    g.fillStyle='#ffbd25';g.fillRect(0,0,384,48);g.fillStyle='#14283b'
-    for(let i=-48;i<384;i+=48){g.beginPath();g.moveTo(i,0);g.lineTo(i+24,0);g.lineTo(i+48,48);g.lineTo(i+24,48);g.fill()}
-  })
   const screen=signTexture(384,300,(g,w,h)=>{
     g.fillStyle='#071f36';g.fillRect(0,0,w,h)
     g.fillStyle='#34cedc';g.fillRect(0,0,w,45)
@@ -136,21 +121,6 @@ function makeLab(canvas, onUse, onMove) {
     g.font='20px sans-serif';g.fillStyle='#c9f8ff';g.fillText(ui.text('腔体稳定          真空正常          就绪'),17,230,352)
     for(let i=0;i<3;i++){g.fillStyle=i===0?'#13cfa4':'#15618a';g.fillRect(18+i*120,249,106,30)}
   })
-  const port=texture(512,512,(g,w,h)=>{
-    const grad=g.createLinearGradient(0,0,120,h)
-    ;['#041633','#0c498b','#321581','#fe7059','#ffcd68','#220f3e','#011329'].forEach((c,i)=>grad.addColorStop([0,.24,.45,.61,.65,.76,1][i],c))
-    g.beginPath();g.arc(256,256,255,0,7);g.clip();g.fillStyle=grad;g.fillRect(0,0,w,h)
-    for(let i=0;i<16;i++){
-      g.fillStyle='#f4baff20';g.fillRect(62+i*26,128,5,191)
-    }
-    for(let i=0;i<6;i++){
-      g.fillStyle=i===5?'#fff5a0':'#391134';g.strokeStyle='#ff8940';g.lineWidth=5
-      g.beginPath();g.ellipse(256,395-i*13,210,39,0,0,7);g.fill();g.stroke()
-    }
-    g.fillStyle='#d4edff35';g.rotate(.45);g.fillRect(140,-130,70,510);g.fillRect(222,-130,14,510)
-    let edge=g.createRadialGradient(256,256,175,256,256,257)
-    edge.addColorStop(0,'#08081800');edge.addColorStop(1,'#040921ed');g.fillStyle=edge;g.resetTransform();g.fillRect(0,0,w,h)
-  })
   const wafer=texture(512,512,g=>{
     const grad=g.createLinearGradient(0,0,380,510)
     ;['#51e0fe','#1752bd','#b873ff','#fdbd59','#62edee','#2452ae'].forEach((c,i)=>grad.addColorStop(i/5,c))
@@ -158,78 +128,49 @@ function makeLab(canvas, onUse, onMove) {
     g.strokeStyle='#eefaff64'
     for(let i=0;i<512;i+=11){g.strokeRect(i,0,11,512);g.strokeRect(0,i,512,11)}
   })
-  // Cleanroom envelope and modular fan-filter ceiling
-  box(3,4.6,-4,16,.15,23,rim)
-  for(let i=0;i<10;i++)for(let j=0;j<14;j++){
-    let x=-4.2+i*1.6,z=6.2-j*1.6
-    box(x,4.5,z,1.57,.065,1.57,white)
-    if(i%3===1||i===5){
-      box(x,4.44,z,.51,.08,1.55,rim)
-      box(x,4.39,z,.43,.04,1.49,0xfaffff,ceiling)
-    }else if(j%3===1){
-      box(x,4.454,z,1.17,.05,1.14,metal)
-      for(let k=0;k<12;k++)box(x,4.42,z-.51+k*.093,1.13,.03,.055,pale)
+  const labGroup=new T.Group(),monitors=[],tools=[],signs=[],segments=[]
+  let cabinet,section,turnWall,configured,readyRig,stockRig
+  const idleModels=new Map()
+  // One shared section per opposite pair of machines. The far wall follows
+  // the selected lesson. The clean bay stays unloaded on first entry.
+  function makeSection(){
+    parent=section=new T.Group()
+    box(3,4.6,0,16,.15,linePitch,rim)
+    for(let i=0;i<10;i++)for(let j=-1;j<=1;j++){
+      const x=-4.2+i*1.6,z=j*1.4
+      box(x,4.5,z,1.57,.065,1.37,white)
+      if(i===4||i===6){
+        box(x,4.44,z,.51,.08,1.36,rim)
+        box(x,4.39,z,.43,.04,1.32,0xfaffff,ceiling)
+      }else if(!j){
+        box(x,4.454,z,1.17,.05,1.14,metal)
+        for(let k=0;k<12;k++)box(x,4.42,z-.51+k*.093,1.13,.03,.055,pale)
+      }
     }
-  }
-  for(const x of [-5,11]){
-    box(x,2.25,-4,.15,4.5,23,white)
-    box(x,1.9,-4,.17,1.86,22,metal)
-    box(x,1.9,-4,.19,1.68,22,0x77bada)
-    for(let i=-15;i<8;i+=2)box(x,2.25,i,.25,4.48,.093,rim)
-    for(let i=-14;i<8;i+=4)box(x,1.88,i,.27,1.52,.08,0xcffaff,flat)
-    for(const y of [.14,.84,3.24])box(x,y,-4,.24,.12,23,blue)
-  }
-  for(const z of [-15]){
-    box(3,2.25,z,16,4.5,.18,pale)
-    for(let x=-4;x<11;x+=1.5)box(x,2.25,z,1.478,4.46,.2,white)
-    box(3,.2,z,16,.32,.24,metal)
-    box(3,3.38,z,16,.15,.24,blue)
-  }
-  label(6,3.4,-14.8,2.8,.54,'B   /   洁净加工区')
-  // A wafer carrier on a wheeled transfer cart beside the first bay.
-  for(const x of [2.36,3.02])for(const z of [-.88,-.16]){
-    cyl(x,.11,z,.102,.075,dark,lit,'x')
-    cyl(x,.63,z,.039,1.04,rim)
-  }
-  for(const y of [.26,.97])box(2.69,y,-.52,.8,.067,.9,metal)
-  box(2.69,.48,-.52,.64,.34,.72,blue)
-  box(2.69,1.07,-.52,.65,.12,.67,ink)
-  box(2.69,1.351,-.52,.62,.46,.62,0xbd7526)
-  for(let y=1.17;y<1.55;y+=.052)box(2.69,y,-.52,.64,.017,.64,0xffb236)
-  box(2.69,1.6,-.52,.67,.07,.67,dark)
-  label(2.69,1.38,-.18,.41,.18,'晶圆','#f8fbff','#124464')
-  panel(2.69,.016,-.52,1.77,1.84,shadow,-Math.PI/2)
-  for(let z=-11;z<=1;z+=4){
-    for(let side of [-1,1])box(6+side*.226,.012,z,.098,.01,.66,white,flat,0,-side*.75)
-  }
-  box(-1.25,2.25,-1.6,6.9,4.5,.23,pale)
-  for(let i=-4;i<2;i++)box(i,2.24,-1.47,.98,4.46,.04,white)
-  for(const x of [3.37,8.55]){
-    box(x,.006,-4,.072,.009,21,gold,flat)
-    box(x+.1,.006,-4,.023,.009,21,white,flat)
-    for(let z=-14;z<6;z+=2)box(x+.32,.008,z,.29,.01,.08,gold,flat)
-  }
-  box(-.78,.006,2.04,8.36,.009,.07,gold,flat)
-  for(const x of [2.84,9.31]){
-    for(const y of [3.58,3.81,4.04])cyl(x,y,-6,.078,17,y===3.81?blue:rim,steel,'z')
-    for(let z=-14;z<3;z+=2)box(x,3.81,z,.26,.74,.061,metal)
-  }
-  flush()
-  const bays=[],monitors=[],tools=[],signs=[],poses=stations
-  function chamber(x,y,z,r){
-    for(const [radius,depth,color] of [[1,.12,dark],[.96,.19,rim],[.89,.22,white],[.75,.26,metal],[.69,.28,ink]]){
-      cyl(x,y,z,r*radius,depth,color,steel,'z')
+    for(const x of [-5,11]){
+      box(x,2.25,0,.15,4.5,linePitch,white)
+      box(x,1.9,0,.19,1.68,linePitch,0x77bada)
+      box(x,2.25,0,.25,4.12,.093,rim)
+      for(const y of [.14,.84,3.24])box(x,y,0,.24,.12,linePitch,blue)
     }
-    panel(x,y,z+.145,r*1.26,r*1.26,port)
-    for(let k=0;k<16;k++){
-      const a=k*Math.PI/8
-      cyl(x+.83*r*Math.sin(a),y+.83*r*Math.cos(a),z+.12,.022,.04,metal,steel,'z')
+    for(const x of [.62,6.23]){
+      box(x,.006,0,.072,.009,linePitch,gold,flat)
+      box(x+.092,.006,0,.022,.009,linePitch,white,flat)
+      for(const y of [3.56,3.79,4.02])cyl(x,y,0,.067,linePitch,y===3.79?blue:rim,steel,'z')
+      box(x,3.81,0,.26,.74,.061,metal)
     }
-  }
-  poses.slice(0,8).forEach(([x,z,dir],i)=>{
-    parent=new T.Group()
-    parent.rotation.y=dir*Math.PI/2;parent.position.set(x,0,z)
-    scene.add(parent);tools.push(parent)
+    flush()
+    parent=turnWall=new T.Group()
+    box(3,2.25,0,16,4.5,.18,pale)
+    for(let x=-4;x<11;x+=1.5)box(x,2.24,.105,1.478,4.46,.045,white)
+    box(3,.2,.148,16,.32,.045,metal)
+    box(3,3.38,.148,16,.15,.045,blue)
+    label(3.42,3.4,.2,3.25,.55,'B   /   洁净加工区')
+    for(let i=0;i<4;i++)for(const s of [-1,1])
+      box(2.06+i*.8,1.65+s*.155,.17,.094,.52,.034,0x008e88,flat,0,0,s*.83)
+    flush()
+    labGroup.add(turnWall)
+    parent=cabinet=new T.Group()
     panel(0,.016,.15,6.6,4.6,shadow,-Math.PI/2)
     box(0,.19,0,3.52,.32,1.68,dark)
     box(0,1.48,-.26,3.77,2.5,1.78,metal)
@@ -252,9 +193,6 @@ function makeLab(canvas, onUse, onMove) {
     }
     box(0,.96,.72,3.77,.067,.18,blue)
     box(0,.27,.68,3.76,.079,.12,rim)
-    // One continuous header sits above the door hinges, including at oblique angles.
-    const header=texture(1900,120,()=>{})
-    signs.push(panel(0,2.657,.746,3.8,.24,header))
     for(let j=0;j<4;j++){
       const dx=-1.51+j*.33
       cyl(dx,3.56,-.58,.074,1.55,j===1?blue:pale)
@@ -266,7 +204,6 @@ function makeLab(canvas, onUse, onMove) {
     for(let j=0;j<3;j++)cyl(1.62,3.14+j*.13,.18,.075,.12,[0x24ffc1,0xba833d,0xab4331][j],j?lit:flat)
     // Instrument console, stop switch, inspection panels
     box(1.26,1.84,.76,.99,.86,.24,dark)
-    monitors.push(panel(1.26,1.84,.89,.88,.72,screen))
     box(1.26,1.29,.922,1.04,.075,.59,rim)
     box(1.26,1.34,.969,.78,.06,.29,dark)
     for(let k=0;k<6;k++)box(1.26,1.375,.86+k*.043,.73,.01,.024,metal)
@@ -276,40 +213,120 @@ function makeLab(canvas, onUse, onMove) {
       box(-1.3,1.96-.18*k,.7,.19,.042,.08,rim)
     }
     flush()
-    const bay=new T.Group()
-    parent.add(bay);bays.push(bay);parent=bay
-    box(-.34,1.77,.699,1.96,1.48,.105,dark)
-    if([0,3,4,6].includes(i)){
-      box(-.34,1.79,.77,1.87,1.35,.094,metal)
-      chamber(-.34,1.79,.85,.657)
-      for(let k of [-1,1]){
-        cyl(-.34+k*.799,1.79,.94,.037,.98,pale)
-        for(let y of [1.36,2.22])box(-.34+k*.799,y,.861,.13,.094,.23,rim)
+    parent=scene
+  }
+  function ensureBay(){
+    if(configured===line)return
+    if(!cabinet)makeSection()
+    if(readyRig){readyRig.rig.dispose();readyRig=null}
+    configured=line
+    turnWall.position.z=line.back
+    const end=line.rows+3
+    for(let j=0;j<Math.max(segments.length,end);j++){
+      if(!segments[j]){
+        const sectionCopy=section.clone()
+        sectionCopy.position.z=2-(j-1)*linePitch
+        labGroup.add(sectionCopy);segments.push(sectionCopy)
       }
-    }else{
-      box(-.34,1.8,.797,1.83,1.29,.126,i===7?0x215b79:0x96501a)
-      for(const dx of [-1.06,.38])cyl(dx,1.8,.93,.053,1.27,pale)
-      box(-.34,2.31,.953,1.5,.07,.36,rim)
-      for(let j=0;j<(i===7?3:1);j++){
-        const xx=-.34+(i===7?j-1:0)*.38
-        cyl(xx,2.12,.953,.14,.32,dark)
-        cyl(xx,1.89,.953,.081,.17,pale)
-        cyl(xx,1.75,.953,.022,.126,gold)
-      }
-      box(-.34,1.29,.922,1.58,.16,.66,rim)
-      cyl(-.34,1.432,.94,.51,.121,ink)
-      panel(-.34,1.499,.94,.92,.92,wafer,-Math.PI/2)
-      box(-.34,2.428,.893,1.68,.047,.12,i===7?0x5fffff:0xffc447,flat)
+      segments[j].visible=j<end
     }
-    box(-.34,1,.94,1.93,.13,.68,rim)
-    box(-.34,1.079,1.01,1.45,.043,.51,dark)
-    panel(-.34,1.103,1,.56,.56,wafer,-Math.PI/2)
-    panel(-.34,1,1.284,1.09,.065,caution)
-    flush()
-  })
-  parent=scene
+    for(const n of line.steps){
+      const i=n.station
+      if(!tools[i]){
+        // Share the chassis geometry and create only the station-specific
+        // screen and identifier. No replacement cabinet when operation starts.
+        parent=tools[i]=new T.Group()
+        const shell=cabinet.clone()
+        // Face incoming pedestrians on both legs of the U.
+        panel(-1.58,2.72,1.21,.93,.55,texture(186,110,g=>{
+          g.fillStyle='#10344e';g.fillRect(0,0,186,110)
+          g.fillStyle='#59ebcc';g.fillRect(0,102,186,8)
+          g.fillStyle='#efffff';g.font='bold 79px sans-serif';g.textAlign='center'
+          g.fillText(two(n.index+1),93,80)
+        }),0,-Math.PI/2)
+        parent.add(shell);labGroup.add(parent)
+        signs[i]=panel(0,2.657,.746,3.8,.24,texture(1024,66,()=>{}))
+        monitors[i]=panel(1.26,1.84,.89,.88,.72,screen)
+        parent=scene
+      }
+      const [x,z,d]=stations[i],unit=tools[i]
+      unit.position.set(x,0,z);unit.rotation.y=d*Math.PI/2
+      if(unit.idle){unit.remove(unit.idle);unit.idle=null}
+      unit.visible=true
+    }
+    for(let i=stations.length;i<tools.length;i++)if(tools[i])tools[i].visible=false
+    refreshSigns()
+    grid.update(performance.now(),true)
+  }
+  // Distant stations are compacted from the same mechanism, with closed
+  // glass and no sample. Repeated passes share geometry, not their positions.
+  function parkedModel(n){
+    if(!idleModels.has(n.key)){
+      const holder=new T.Group(),screenStub={material:{map:null}}
+      const rig=assembleMachine(machineCycle(n,state.p,0),holder,screenStub,wafer)
+      rig.park()
+      const opaque=[],glass=[]
+      holder.updateMatrixWorld(true)
+      rig.root.traverseVisible(o=>{
+        if(!o.isMesh||!o.geometry.index||o.material.opacity<.05)return
+        const group=o.material.transparent?glass:opaque
+        for(let j=0;j<(o.isInstancedMesh?o.count:1);j++){
+          const transform=o.matrixWorld.clone()
+          if(o.isInstancedMesh){
+            const local=new T.Matrix4()
+            o.getMatrixAt(j,local);transform.multiply(local)
+          }
+          group.push({geo:o.geometry,transform,color:o.material.color})
+        }
+      })
+      const model=new T.Group()
+      model.add(new T.Mesh(mergeStatic(T,opaque),lit))
+      if(glass.length)model.add(new T.Mesh(mergeStatic(T,glass),new T.MeshPhongMaterial({
+        vertexColors:true,transparent:true,opacity:.12,depthWrite:false,shininess:96
+      })))
+      idleModels.set(n.key,model)
+      rig.dispose()
+    }
+    return idleModels.get(n.key).clone()
+  }
+  function syncMachines(selected,eyeZ){
+    if(!labGroup.visible)return
+    ensureBay()
+    if(!stockRig){
+      const sample=journey.find(n=>n.key==='stock')
+      stockRig=assembleMachine(machineCycle(sample,state.p,0),tools[10],null,wafer)
+    }
+    stockRig.park()
+    const focused=isMachine(selected.station)?selected:null
+    if(readyRig&&readyRig.n!==focused){
+      readyRig.rig.dispose()
+      readyRig=null
+    }
+    for(const n of line.steps){
+      const i=n.station,unit=tools[i],distance=Math.abs(eyeZ-unit.position.z)
+      unit.visible=distance<37||n===focused
+      if(!unit.visible)continue
+      if(n===focused){
+        if(unit.idle)unit.idle.visible=false
+        if(!readyRig){
+          const rig=assembleMachine(machineCycle(n,state.p,0),unit,monitors[i],wafer)
+          readyRig={n,rig}
+        }
+        if(readyRig.power!==state.power.main){
+          readyRig.rig.park(true)
+          readyRig.power=state.power.main
+        }
+      }else{
+        if(!unit.idle&&distance<22){
+          unit.idle=parkedModel(n)
+          unit.add(unit.idle)
+        }
+        if(unit.idle)unit.idle.visible=distance<22
+      }
+    }
+  }
   const tailorKit=tailor(T)
-  const updateDoors=makeRooms({T,scene,box,cyl,panel,label,placards,flush,setParent:g=>parent=g,tools,wafer,screen,flat,ceiling,tailorKit,shadow})
+  const updateDoors=makeRooms({T,scene,labGroup,ensureBay,box,cyl,panel,label,placards,flush,setParent:g=>parent=g,tools,wafer,screen,flat,ceiling,tailorKit,shadow})
   const tint=new T.Color(0xffffff)
   const grid=installSupply({T,scene,box,cyl,placards,paint:lit,flush,setParent:g=>parent=g,ceiling,flat,fill,sun,panels,electronics,tint})
   let mascot
@@ -318,16 +335,9 @@ function makeLab(canvas, onUse, onMove) {
     if(visible&&!mascot)mascot=tailorKit.mascot(scene,shadow,tint)
     if(mascot)mascot.hero.visible=visible
   }
-  function makeWalker(){
-    const w=newWalker(node(),state.pose)
-    if(!state.pose&&node().key==='suit'&&canvas.clientWidth<canvas.clientHeight)
-      w.actor.yaw=state.power.main?.24:.042
-    return w
-  }
-  let walker=makeWalker()
   // Render a lower-resolution reflected view only when the camera moves.
   const mirror=new T.PerspectiveCamera(), target=new T.WebGLRenderTarget(512,320)
-  const floor=new T.Mesh(new T.PlaneGeometry(18,33),new T.ShaderMaterial({
+  const floor=new T.Mesh(new T.PlaneGeometry(18,120),new T.ShaderMaterial({
     uniforms:{tint:{value:tint},reflection:{value:target.texture},size:{value:new T.Vector2()},reflective:{value:true}},
     vertexShader:`varying vec2 coord;
       void main(){coord=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
@@ -349,12 +359,12 @@ function makeLab(canvas, onUse, onMove) {
         #include <encodings_fragment>
       }`
   }))
-  floor.rotation.x=-Math.PI/2;floor.position.set(3,0,.5);scene.add(floor)
+  floor.rotation.x=-Math.PI/2;floor.position.set(3,0,-43);scene.add(floor)
   let last=0,dirty=true,drag=null,walkX=0,walkY=0,inspection=null,hasReflected=false
   let lastStage=-1,lastActorHeading=.21,lastDistance=0,armLength=null,armTime=0
   const keys=new Set(),ray=new T.Raycaster(),plane=new T.Plane(new T.Vector3(0,1,0),0)
   const clamp=(v,min,max)=>Math.min(max,Math.max(min,v))
-  const breadcrumbs=new T.InstancedMesh(new T.BoxGeometry(),new T.MeshBasicMaterial({color:0x50ffdb}),88)
+  const breadcrumbs=new T.InstancedMesh(new T.BoxGeometry(),new T.MeshBasicMaterial({color:0x50ffdb}),256)
   breadcrumbs.frustumCulled=false
   const ring=new T.Mesh(new T.RingGeometry(.68,.74,64),new T.MeshBasicMaterial({color:0x55fce2,transparent:true,opacity:.9,side:T.DoubleSide}))
   ring.rotation.x=-Math.PI/2
@@ -366,7 +376,7 @@ function makeLab(canvas, onUse, onMove) {
     let start=walker.actor,count=0,left=.83
     for(const end of guide.path){
       const len=dist(start,end),ang=bearing(start,end)
-      for(;left<len&&count<88&&!atStation;left+=1.08){
+      for(;left<len&&count+2<=breadcrumbs.instanceMatrix.count&&!atStation;left+=1.08){
         const x=start.x-left*Math.sin(ang),z=start.z-left*Math.cos(ang)
         const y=z<9.66&&(z>shower.inner-.09&&Math.abs(x-shower.x)<1||z>6.86&&Math.abs(x-8.05)<1)?.122:.032
         for(const side of [-1,1]){
@@ -380,15 +390,17 @@ function makeLab(canvas, onUse, onMove) {
     breadcrumbs.count=count;breadcrumbs.instanceMatrix.needsUpdate=true
   }
   function refreshSigns(selected=null){
-    for(let i=0;i<8;i++){
-      const todo=selected?.station===i?selected:journey.find(n=>n.station===i&&n.index>=state.stage)||journey.find(n=>n.station===i)
+    if(configured!==line)return
+    for(const todo of line.steps){
+      const i=todo.station
       const obj=signs[i],active=i===(selected?.station??locationId())
       const name=ui.text(todo?.tool||toolNames[i])
       const number=todo?two(todo.index+1):'—'
       if(obj.userData.name===name&&obj.userData.number===number&&obj.userData.active===active)continue
       Object.assign(obj.userData,{name,number,active})
       const map=obj.material.map,c=map.image,g=c.getContext('2d')
-      g.clearRect(0,0,c.width,c.height)
+      g.save();g.scale(c.width/1900,c.height/120)
+      g.clearRect(0,0,1900,120)
       g.fillStyle=active?'#44e8d1':'#0b395b'
       g.fillRect(0,0,238,120)
       g.textBaseline='middle';g.textAlign='center'
@@ -398,6 +410,7 @@ function makeLab(canvas, onUse, onMove) {
       g.fillStyle='#f7ffff'
       g.font='bold 82px "Microsoft YaHei",sans-serif'
       g.fillText(name,1022,64,1460)
+      g.restore()
       map.needsUpdate=true
     }
   }
@@ -462,6 +475,7 @@ function makeLab(canvas, onUse, onMove) {
     camera.updateMatrixWorld()
     return extending
   }
+  let warmupQueued=false
   let lastReflection=0,baseRatio=1,previousDraw=0,pressure=0,fastFrames=0,matte=false
   // Adapt the expensive full-window pass while moving. The HUD and microscope keep
   // their own resolutions and a parked or paused scene always returns to full quality.
@@ -496,6 +510,8 @@ function makeLab(canvas, onUse, onMove) {
     const stop=navigationStop(i),guide=walker.guideTo(i,stop),atStation=walker.nearby(i,stop)
     const extending=placeCamera(now)
     updateDoors(walker.openness,walker.mask,a.z,camera.position)
+    syncMachines(node(),a.z)
+    scene.fog.density=.033+.031*T.MathUtils.smoothstep(a.z,1,6)
     paintTrail(guide,i,atStation)
     // Skip the second pass on low power devices. Do not redraw a static lab while a dialog is open.
     const reflective=state.quality!=='low'&&!(state.quality==='auto'&&moving&&pressure>=3)
@@ -514,23 +530,30 @@ function makeLab(canvas, onUse, onMove) {
     pt.project(camera)
     onMove({...a,nearby:atStation,dx:(pt.x+1)/2,dy:(1-pt.y)/2,visible,guide,moving:walker.moving,mask:walker.mask})
     dirty=extending
+    if(!warmupQueued&&!configured&&state.power.main){
+      warmupQueued=true
+      if(window.requestIdleCallback)requestIdleCallback(ensureBay)
+      else setTimeout(ensureBay,100)
+    }
   }
   function stop(){
     keys.clear();drag=null;walkX=walkY=0;dirty=true
     stick.firstChild.style.transform=''
   }
+  const standing=new T.Object3D()
   function inspect(cycle,f){
     tune(state.power.main&&!activeRun.paused&&!modal.open,performance.now())
     floor.material.uniforms.reflective.value=false
     if(!inspection){
       const i=cycle.station
-      if(i!==9){
+      if(i===9)updateDoors(walker.openness,walker.mask,walker.actor.z)
+      else{
         updateDoors(walker.openness,walker.mask,0)
         refreshSigns(cycle.n)
       }
-      const rig=buildMachine(cycle,tools[i],monitors[i],wafer)
+      syncMachines(cycle.n,stations[i][1])
+      const rig=buildMachine(cycle,tools[i],monitors[i],wafer,i===10?stockRig:readyRig?.rig)
       inspection={i,rig}
-      if(bays[i])bays[i].visible=false
       breadcrumbs.visible=ring.visible=false
       showCharacter(false)
       stop()
@@ -586,17 +609,28 @@ function makeLab(canvas, onUse, onMove) {
       camera.fov=T.MathUtils.radToDeg(2*Math.atan2(h,2*scale*eye.distanceTo(center)))
     }
     camera.clearViewOffset()
-    camera.setViewOffset(w,h,(w-viewW)/2,h/2-centerY,w,h)
+    const actor=walker.actor,stopPoint=approach[inspection.i]
+    const blend=isMachine(inspection.i)&&!motionReduced.matches&&state.camera!=='third'&&
+      dist(actor,stopPoint)<.35&&Math.cos(actor.yaw-stopPoint.yaw)>.96&&Math.abs(actor.pitch)<.35
+      ?T.MathUtils.smoothstep(Math.min(f.time,cycle.length-f.time),0,.48):1
+    if(blend<1)camera.fov=T.MathUtils.lerp(w<h?74:62,camera.fov,blend)
+    camera.setViewOffset(w,h,(w-viewW)/2*blend,(h/2-centerY)*blend,w,h)
     camera.position.copy(tool.localToWorld(eye))
     camera.lookAt(tool.localToWorld(center))
+    if(blend<1){
+      standing.position.set(actor.x,1.62,actor.z)
+      standing.rotation.set(actor.pitch,actor.yaw,0,'YXZ')
+      camera.position.lerp(standing.position,1-blend)
+      camera.quaternion.slerp(standing.quaternion,1-blend)
+    }
     inspection.rig.update(f)
     renderer.render(scene,camera)
   }
   function leaveMachine(){
     if(!inspection)return
     const {rig,i}=inspection
-    rig.dispose()
-    if(bays[i])bays[i].visible=true
+    if(rig.park)rig.park(true)
+    else rig.dispose()
     if(i===9&&activeRun?.elapsed>=activeRun?.cycle.length){walker.openness[0]=0;walker.openness[1]=1}
     breadcrumbs.visible=ring.visible=true
     inspection=null;lastStage=-1;camera.near=.04;camera.clearViewOffset()
@@ -626,21 +660,26 @@ function makeLab(canvas, onUse, onMove) {
     }
     requestAnimationFrame(frame)
   }
+  let viewportWidth=0,viewportHeight=0
   function resize(){
     const w=canvas.clientWidth,h=canvas.clientHeight
     if(!w||!h)return
     const low=state.quality==='low',high=state.quality==='high'
     const ratio=Math.min(high?2:low?1:1.5,devicePixelRatio,Math.sqrt((high?3200000:low?740000:1850000)/(w*h)))
+    viewportWidth=w;viewportHeight=h
     baseRatio=ratio;previousDraw=0
-    renderer.setPixelRatio(ratio)
-    renderer.setSize(w,h,false)
+    renderer.setDrawingBufferSize(w,h,ratio)
     renderer.getDrawingBufferSize(floor.material.uniforms.size.value)
     target.setSize(Math.max(1,Math.ceil(w*(low?.12:.34))),Math.max(1,Math.ceil(h*(low?.12:.34))))
     camera.aspect=w/h;camera.fov=w/h<1?74:62;camera.updateProjectionMatrix()
     hasReflected=false;dirty=true
     if(inspection&&activeRun&&!renderer.getContext().isContextLost())activeRun.render()
   }
-  new ResizeObserver(resize).observe(canvas)
+  // ResizeObserver also fires once at registration. Avoid clearing the new
+  // drawing buffer and drawing both passes again on the first frame.
+  new ResizeObserver(()=>{
+    if(canvas.clientWidth!==viewportWidth||canvas.clientHeight!==viewportHeight)resize()
+  }).observe(canvas)
   addEventListener('keydown',e=>{
     if(suspendedLab||activeRun||e.altKey||e.metaKey||e.ctrlKey||modal.open)return
     if(/^(Key[WASD]|Arrow(Up|Down|Left|Right))$/.test(e.code)){
@@ -672,7 +711,7 @@ function makeLab(canvas, onUse, onMove) {
         else powerPanel()
         return
       }
-      const hit=ray.intersectObjects(tools.filter((_,i)=>canVisit(i)),true).find(h=>h.point.y>.16)
+      const hit=ray.intersectObjects(tools.filter((t,i)=>t?.visible&&i<stations.length&&canVisit(i)),true).find(h=>h.point.y>.16)
       const point=ray.ray.intersectPlane(plane,new T.Vector3())
       if(hit&&(!point||hit.distance<camera.position.distanceTo(point))){
         let obj=hit.object
@@ -712,6 +751,7 @@ function makeLab(canvas, onUse, onMove) {
       hasReflected=false;dirty=true
     },
     refresh(){lastStage=-1;dirty=true},
-    reset(){stop();walker=makeWalker();lastStage=-1;lastActorHeading=.21;lastDistance=0;armLength=null;dirty=true},
+    reset(){stop();walker=entryWalker();lastStage=-1;lastActorHeading=.21;lastDistance=0;armLength=null;dirty=true},
+    get chamber(){return inspection?.rig||readyRig?.rig},
     stats(){return {...renderer.info.render,...renderer.info.memory,pixelRatio:renderer.getPixelRatio(),baseRatio}}}
 }

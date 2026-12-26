@@ -93,19 +93,29 @@ $('rename').onclick=()=>{
   $('newName').select()
 }
 $('settings').onclick=()=>{
+  const original={...prefs}
+  let saved=false
   modal('设置',select('theme','主题',{system:'跟随系统',light:'日间',dark:'夜间'},prefs.theme)
     +select('font','字体大小',{13:'小 · 13 px',14:'标准 · 14 px',16:'大 · 16 px',18:'特大 · 18 px'},prefs.size)
     +(window.OrbitAndroid
-      ? select('panel','工具面板宽度',{compact:'紧凑',auto:'标准',wide:'宽大'},prefs.panel)
-      : select('win','Windows 默认窗口（下次启动生效）',{'1024x680':'1024 × 680','1180x760':'1180 × 760','1320x860':'1320 × 860','1440x900':'1440 × 900','1600x1000':'1600 × 1000',maximized:'最大化'},prefs.window))
+      ? select('panel','默认窗口大小（工具面板宽度）',{compact:'紧凑',auto:'标准',wide:'宽大'},prefs.panel)
+      : select('win','默认窗口大小（Windows 下次启动生效）',{'1024x680':'1024 × 680','1180x760':'1180 × 760','1320x860':'1320 × 860','1440x900':'1440 × 900','1600x1000':'1600 × 1000',maximized:'最大化'},prefs.window))
     +input('cases','输出案例数（1–6）',prefs.count,1,6)
-    +'<a class="author" href="https://etherealnymph.github.io/web-projects/index.html" target="_blank" rel="noopener noreferrer">作者 · Etherealnymph ↗</a>'
+    +'<div class="orbitVersion"><span>版本号 2.1.1</span><span>更新日期 2026-12-26</span></div>'
+    +'<button type="button" data-eth-update="OrbitPix" data-installed="2.1.1" style="display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;line-height:1.4;width:100%;box-sizing:border-box;background:rgba(102,128,224,.15);color:inherit;padding:9px 14px;margin:10px auto;border:1px solid rgba(106,140,215,.5);border-radius:12px;font:inherit;cursor:pointer">检查更新</button><a class="author" href="https://etherealnymph.github.io/web-projects/index.html" target="_blank" rel="noopener noreferrer">作者 Etherealnymph ↗</a>'
     +'<div class="row"><label for="removeBg">离线时自动去除纯色背景</label><input type="checkbox" class="switch" id="removeBg" '+(prefs.remove?'checked':'')+'></div>','保存',()=>{
+    saved=true
     prefs={size:+$('font').value,theme:$('theme').value,window:$('win')?.value||prefs.window,panel:$('panel')?.value||prefs.panel,count:+$('cases').value,remove:$('removeBg').checked}
     applyPrefs(true)
     window.chrome?.webview?.postMessage('window-size:'+prefs.window)
     toast('设置已保存')
   })
+  const preview=()=>{
+    prefs={...prefs,size:+$('font').value,theme:$('theme').value,panel:$('panel')?.value||prefs.panel}
+    applyPrefs()
+  }
+  for(const id of ['theme','font','panel'])$(id)?.addEventListener('change',preview)
+  dialog.addEventListener('close',()=>{if(!saved){prefs=original;applyPrefs()}},{once:true})
 }
 $('less').onclick=()=>{prefs.count=Math.max(1,prefs.count-1);applyPrefs(true)}
 $('more').onclick=()=>{prefs.count=Math.min(6,prefs.count+1);applyPrefs(true)}
@@ -251,6 +261,7 @@ $('expand').onclick=()=>{
   $('expand').setAttribute('aria-label',$('expand').title)
 }
 window.onOrbitBack=()=>{
+  if(window.OrbitText?.back())return true
   if(ConversationList.cancelConfirmation())return true
   if(dialog.open){dismiss();return true}
   if(window.OrbitVideo?.isOpen())return window.OrbitVideo.back()

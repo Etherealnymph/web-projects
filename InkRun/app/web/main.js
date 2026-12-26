@@ -1,3 +1,6 @@
+import './check-updates.js';
+import {reader,canRead,byName,mdToolbar} from './reader.js';
+import {linkResources} from './links.js';
 import {typeShortcut} from './pairs.js';
 import {assistant} from './assistant.js';
 import {call,signal} from './bridge.js';
@@ -47,7 +50,7 @@ function syncCurrent(){
 function snapshot(tab){
   const {id,name,uri,hash,dirty,encoding,newline,protect,sample,scroll,left,stdin}=tab;
   const {head,anchor}=tab.state.selection.main;
-  return {id,name,uri,hash,dirty,encoding,newline,protect,sample,hint:!!tab.hint,scroll,left,stdin,
+  return {id,name,uri,hash,dirty,encoding,newline,protect,sample,read:tab.read||0,hint:!!tab.hint,scroll,left,stdin,
     text:tab.state.doc.toString(),marks:getMarks(tab.state),head,anchor};
 }
 function schedule(tab,immediate=false){
@@ -121,7 +124,7 @@ function revealTab(){
   else if(item.right>box.right)strip.scrollLeft+=item.right-box.right;
 }
 function renderTabs(){
-  $('#tabs').innerHTML=tabs.map(t=>'<div class="tab'+(t.id===active?' active':'')+(t.dirty?' dirty':'')+'">'+
+  $('#tabs').innerHTML=[...tabs].sort(byName).map(t=>'<div class="tab'+(t.id===active?' active':'')+(t.dirty?' dirty':'')+'">'+
     '<button role="tab" aria-selected="'+(t.id===active)+'" data-do="select" data-id="'+t.id+'">'+
     icon(fileIcon(t.name))+'<span class="label">'+esc(t.name)+'</span></button>'+
     '<button class="closeTab" data-do="close" data-id="'+t.id+'" aria-label="关闭 '+esc(t.name)+'">'+icon('close')+'</button></div>').join('');
@@ -142,6 +145,7 @@ function select(id,newly=false){
   $('.tabline').hidden=empty;
   $('.top [data-do=find]').disabled=empty;
   $('#empty').hidden=!empty;
+  $('#mdbar').hidden=!['md','markdown'].includes(ext(t?.name||''));
   $('#format').hidden=ext(t?.name||'')!=='docx';
   renderTabs();
   if(!t){
@@ -258,7 +262,7 @@ function openFiles(response){
   if(response.cancelled)return;
   const issues=[...(response.errors||[])];
   let focus=null,protectedDoc=false;
-  for(const file of response.files||[]){
+  for(const file of [...(response.files||[])].sort(byName)){
     try {
       const open=tabs.find(t=>t.uri===file.uri);
       if(open){focus=open;continue;}
@@ -272,6 +276,7 @@ function openFiles(response){
   if(focus)select(focus.id);
   if(issues.length)sheet('部分文件未能打开','<p>'+issues.map(esc).join('<br>')+'</p>');
   else if(protectedDoc)wordNotice();
+  return !!focus;
 }
 function wordNotice(){
   sheet('Word 文档编辑','<p>DOC 读取和保存正文。DOCX 还支持文字颜色、加粗、斜体和下划线。图片、表格布局、批注等复杂内容不会保留。</p><p>为保护原件，从手机打开的 Word 文档首次保存时会另存副本。</p><div class="buttons"><button class="primary" data-do="dismiss">知道了</button></div>');
@@ -307,7 +312,7 @@ async function save(t,as=false,chosen){
     const untouched=t.state.doc.eq(snap.doc)&&JSON.stringify(getMarks(t.state))===JSON.stringify(marks)&&
       (!example||t.hint);
     const newName=result.name||name, switchType=ext(newName)!==ext(t.name);
-    Object.assign(t,{name:newName,hash:result.hash,uri:result.uri,encoding:payload.encoding,newline,dirty:!untouched,protect:false,sample:false,hint:false});
+    Object.assign(t,{name:newName,hash:result.hash,uri:result.uri,encoding:result.encoding||payload.encoding,newline,dirty:!untouched,protect:false,sample:false,hint:false});
     if(switchType||(example&&untouched)){
       t.state=editorState({...snapshot(t),text:untouched?text:t.state.doc.toString(),marks:ext(newName)==='docx'?getMarks(t.state):[]},prefs,update,act);
       t.output=null;
@@ -318,9 +323,9 @@ async function save(t,as=false,chosen){
     return true;
   }finally{saving=false;updateActions();}
 }
-function saveAs(t){
+function saveAs(t,asMd=false){
   const dot=t.name.lastIndexOf('.');
-  const suggested=t.protect?t.name.slice(0,dot)+'_副本'+t.name.slice(dot):t.name;
+  const suggested=asMd?chooseName((dot>0?t.name.slice(0,dot):t.name)+'.md'):t.protect?t.name.slice(0,dot)+'_副本'+t.name.slice(dot):t.name;
   return new Promise(resolve=>{
     let submitted=false;
     sheet('另存为','<label>文件名和扩展名<input id="filename" class="name" autocomplete="off" value="'+esc(suggested)+'"></label>'+
@@ -402,31 +407,38 @@ function newDialog(){
   }
   $('#filename').oninput=refresh;refresh();
 }
+const reading=reader({tabs,current,select,sourceFor,schedule,icon,notice:toast,
+  editAs:()=>safely(()=>saveAs(current(),true)),
+  open:async()=>{flush();const opened=openFiles(await call('open'));return opened&&$('#shade').hidden;}
+});
 const ai=assistant({sheet,dismiss,esc,toast,current,newFile,chooseName,sourceFor});
 function menu(){
   const t=current();
   sheet('更多操作','<div class="tiles">'+tile('new','plus','新建')+tile('open','folder','打开')+tile('recent','clock','最近打开')+
     (t?tile('saveAs','saveAs','另存为')+tile('snippets','snippet','代码片段')+tile('info','info','文件信息'):'')+'</div>'+
+    row('read','book','读书','文档、章节目录与阅读进度')+
+    (t&&canRead(t.name)?row('md','text','另存为 Markdown','将正文写入 .md 文件'):'')+
     row('chat','code','AI 编程','提问、写代码、配置 API')+
     (t?row('convert','snippet','代码转换','C 转 Python、TypeScript 转 JavaScript 与 AI 转换'):'')+
     (t&&runner(t.name)?row('input','keyboard','运行输入','预先填写，或在程序运行中按提示逐行发送'):'')+
-    (t&&isHTML(t.name)?row('browser','globe','在浏览器中打开'):'')+
+    (t&&isHTML(t.name)?row('browser','globe','在浏览器中打开')+row('resources','folder','关联网页资源',t.assets?.length?'已关联 '+t.assets.length+' 个文件，点此替换或清除':'选择网页所用的 CSS、脚本、图片和字体'):'')+
     row('templates','code','示例文件')+row('settings','settings','编辑器设置')+row('help','info','使用说明与许可'),a=>{dismiss();act(a);});
 }
 function listTabs(){
-  sheet('已打开 · '+tabs.length,tabs.map(t=>'<div class="row">'+row('t'+t.id,fileIcon(t.name),t.name,t.dirty?'有未保存的更改':lang(t.name),t.id===active?'active':'')+
+  sheet('已打开 · '+tabs.length,[...tabs].sort(byName).map(t=>'<div class="row">'+row('t'+t.id,fileIcon(t.name),t.name,t.dirty?'有未保存的更改':lang(t.name),t.id===active?'active':'')+
     '<button data-a="c'+t.id+'" aria-label="关闭标签">'+icon('close')+'</button></div>').join(''),a=>{
       dismiss();
       if(a[0]==='t')select(a.slice(1));else close(a.slice(1));
     });
 }
 function listRecent(){
-  sheet('最近打开',recent.length?recent.map((t,i)=>row(String(i),fileIcon(t.name),t.name,lang(t.name))).join('')+divider+
+  const list=[...recent].sort(byName);
+  sheet('最近打开 · A–Z',list.length?list.map((t,i)=>row(String(i),fileIcon(t.name),t.name,lang(t.name))).join('')+divider+
     row('clear','trash','清空最近记录','保留手机中的文件和打开的标签','red'):'<p>打开或保存文件后，会在这里留下记录。</p>'+row('open','folder','从手机选择文件'),async a=>{
       dismiss();
       if(a==='clear'){recent=[];schedule(null,true);return;}
       if(a==='open')return act('open');
-      const item=recent[Number(a)],t=tabs.find(t=>t.uri===item.uri);
+      const item=list[Number(a)],t=tabs.find(t=>t.uri===item.uri);
       if(t){select(t.id);return;}
       openFiles(await call('recent',{uri:item.uri}));
     });
@@ -576,7 +588,7 @@ function customKeys(returnToSettings=false){
 function settings(){
   const check=(key,label)=>'<label class="setting">'+label+'<input type="checkbox" data-option="'+key+'" '+(prefs[key]?'checked':'')+'></label>';
   const range=(key,label,min,max)=>'<label class="setting">'+label+' <span id="size-'+key+'">'+prefs[key]+' px</span><input type="range" min="'+min+'" max="'+max+'" value="'+prefs[key]+'" data-option="'+key+'"></label>';
-  sheet('编辑器设置','<h3>主题</h3>'+chips('theme',[['system','跟随系统'],['light','日间'],['dark','夜间']],prefs.theme)+
+  sheet('编辑器设置','<div class="release-stamp"><span>版本号 1.3.1</span><span>更新日期 2026-12-26</span></div><button type="button" data-eth-update="InkRun" data-installed="1.3.1" style="display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;line-height:1.4;width:100%;box-sizing:border-box;background:rgba(102,128,224,.15);color:inherit;padding:9px 14px;margin:10px auto;border:1px solid rgba(106,140,215,.5);border-radius:12px;font:inherit;cursor:pointer">检查更新</button><h3>主题</h3>'+chips('theme',[['system','跟随系统'],['light','日间'],['dark','夜间']],prefs.theme)+
     '<h3>默认窗口宽度</h3>'+chips('width',[[0,'自适应'],[360,'360 dp'],[540,'540 dp'],[760,'760 dp']],prefs.width)+
     '<p class="note">工作区居中显示，宽度不会超过当前手机或分屏可用空间。</p>'+divider+
     range('font','编辑字号',11,28)+range('ui','界面字号',13,18)+
@@ -619,16 +631,16 @@ function color(){
     });
 }
 function help(){
-  sheet('关于 InkRun','<p>版本 1.2.0 · 本地文档与代码编辑器</p><h3>文件与草稿</h3><p>打开文件时可以长按多选。保存和另存为通过系统文件选择器指定位置。草稿、光标、片段和最近记录存储在本应用内。卸载或清除数据会移除这些记录，请先保存重要内容。</p>'+
+  sheet('关于 InkRun','<p>版本 1.3.1 · 本地文档与代码编辑器</p><h3>文件与草稿</h3><p>打开文件时可以长按多选。保存和另存为通过系统文件选择器指定位置。草稿、光标、片段和最近记录存储在本应用内。卸载或清除数据会移除这些记录，请先保存重要内容。</p>'+
     '<h3>快捷输入</h3><p>横滑底部快捷栏选字符。点左侧调节按钮，或在编写工具里点“自定义快捷栏”。输入 prin 后点候选项即可插入对应语言的输出语句，光标会停在引号内。也可输入 ret 补全 return，输入 fo 选择循环模板。模板内按 ⇥ 或 Tab 跳到下一个位置。外接键盘可按 Tab 或回车确认，Esc 收起。</p>'+
     '<h3>变量和函数</h3><p>写下变量 areaWidth 或函数 areaOf 后，再输入 area 即可看到带类别的候选项。选中函数会补上括号，光标放在中间。原来已有的参数会保留。补全只读取当前文件，可离线使用。</p>'+
     '<h3>括号和引号</h3><p>键盘和快捷栏都支持自动配对。选中文字后输入左括号或引号即可包住选区。输入已有的右半边会跳过它，空配对中按退格会同时删除两边。可在编辑器设置中分别开关代码补全与自动配对。</p>'+
     '<h3>脚本文件</h3><p>点＋，选择 SH 或 BAT。新建 Shell 脚本使用 LF，Windows 批处理使用 CRLF。原有文件保留原来的换行。脚本可编辑、补全和保存，请在对应的系统环境运行。</p><h3>离线运行</h3><p>可运行单文件 Python 3.12、C、C++、Java 基础子集、JavaScript、TypeScript 和 SQLite。输入可预先填写，也能按提示逐行发送，EOF 表示输入结束。Java 面向基础练习，并非完整 JDK。TypeScript 仅去除类型注解。SQLite 每次从空数据库开始。Python 只含内置标准库子集。C 与 C++ 使用 WebAssembly，无法调用手机本机接口。JavaScript 提供 console、readline() 和 stdin。只运行可信代码。</p>'+
-    '<h3>网页预览</h3><p>本地预览允许脚本执行，禁止联网。浏览器按钮把当前 HTML 的副本交给手机上可打开 HTML 的应用。联网内容由该应用处理。</p>'+
+    '<h3>网页预览</h3><p>在「更多操作」中关联样式、脚本、图片和字体后，预览会带上这些资源。应用内预览离线运行。浏览器预览可联网，Android 使用限时的本机只读地址，请只运行可信网页。</p>'+
     '<h3>文件限制</h3><p>单个文件最多 8 MiB、正文最多 2,097,152 个字符。支持 UTF-8、带标记的 UTF-16 和 GB18030 文本。每次最多保留 24 个标签。</p>'+
     row('word','doc','Word 格式说明')+row('licenses','info','开源许可与来源'),async a=>{
       if(a==='word')return wordNotice();
-      const terms=await fetch('/notices.txt').then(res=>res.text());
+      const terms=await fetch('./notices.txt').then(res=>res.text());
       sheet('开源许可与来源','<pre></pre>');$('#sheetBody pre').textContent=terms;
     });
 }
@@ -671,7 +683,7 @@ function acquireWorker(tab,type){
     clearTimeout(timer);warm=null;return worker;
   }
   releaseCompiler();
-  return new Worker('/worker.js');
+  return new Worker('./worker.js');
 }
 function stopRun(reason='已停止',success=false){
   if(!running)return;
@@ -713,7 +725,7 @@ async function run(){
     o.text+='\n运行超过 90 秒，程序已停止。';
     stopRun('已超时');
   },90000);
-  const session=window.Ink?.dark?identity():null;
+  const session=window.Ink?.web?window.Ink.interactive()?identity():null:window.Ink?.dark?identity():null;
   running={worker,timer,tab:t,type,session,lastStart:start,remaining:90000};
   displayOutput('output');updateActions();
   worker.onmessage=({data})=>{
@@ -754,7 +766,9 @@ async function run(){
 async function htmlAction(action){
   const t=current();if(!t||!isHTML(t.name))return;
   flush();
-  const result=await call(action,{name:t.name,html:sourceFor(t)});
+  const {html,missing}=linkResources(sourceFor(t),t.assets||[]);
+  if(missing.length)toast('未找到 '+missing.slice(0,3).join('、')+'，可用「更多操作 → 关联网页资源」补齐。',true);
+  const result=await call(action,{name:t.name,html});
   if(result.message)toast(result.message,true);
 }
 async function act(a,id=active){
@@ -777,6 +791,20 @@ async function act(a,id=active){
     case 'new':newDialog();break;
     case 'open':flush();openFiles(await call('open'));break;
     case 'recent':listRecent();break;
+    case 'read':reading.show();break;
+    case 'md':if(t)await saveAs(t,true);break;
+    case 'resources':{
+      sheet('关联网页资源','<p>多选当前网页引用的样式、脚本、图片和字体。只在本次打开期间用于预览。请只为可信网页授权需要的文件。</p>'+
+        (t.assets?.length?'<p>'+t.assets.map(a=>esc(a.name)).join('、')+'</p>':'')+
+        '<div class="buttons"><button data-a="unlink">清除</button><button data-a="link" class="primary">选择资源</button></div>',async a=>{
+        dismiss();
+        if(a==='unlink'){t.assets=[];return;}
+        const result=await call('open',{resources:true});
+        if(result.cancelled)return;
+        if(result.files?.length)t.assets=result.files;
+        toast((result.errors||[]).join('；')||'已关联 '+(t.assets?.length||0)+' 个文件，请再次预览。',true);
+      });break;
+    }
     case 'select':select(id);break;
     case 'tabs':listTabs();break;
     case 'close':close(id);break;
@@ -815,6 +843,7 @@ async function act(a,id=active){
     }
     case 'dismissOutput':if(running)stopRun();hideOutput();break;
     case 'back':
+      if(reading.open)return reading.back();
       if(globalThis.ConversationList.cancelConfirmation())return;
       if(!$('#shade').hidden){dismiss();return;}
       if(view&&closeAux(view))return;
@@ -830,7 +859,7 @@ function events(){
       if(next!==width){width=next;revealTab();}
     }).observe($('#tabs'));
   }else window.addEventListener('resize',revealTab);
-  decorate();
+  decorate();mdToolbar($('#mdbar'),()=>view);
   $('#hintCode').onclick=e=>{
     // The hint is a single plain text node, so its offset maps directly to CodeMirror.
     const caret=document.caretRangeFromPoint?.(e.clientX,e.clientY);

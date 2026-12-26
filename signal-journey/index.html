@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="color-scheme" content="dark light" />
+    <title>信号之旅 · Signal Journey</title>
+    <link rel="icon" href="assets/icon.ico" sizes="any" />
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="play.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <script src="release.js"></script>
+    <script src="preferences.js"></script>
+
+    <canvas id="world" aria-label="沿 PCB 走线前进，触摸或拖动视角" tabindex="-1"></canvas>
+    <div id="hud">
+      <div class="header glass">
+        <button id="routeBook" aria-label="选择章节">
+          <img src="assets/icon.svg" width="30" height="30" alt="" /><strong>信号之旅</strong>
+        </button>
+        <div class="steps" id="steps"></div>
+        <div class="utility">
+          <button id="details" aria-label="关卡目标">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M9 9a3 3 0 1 1 4 2.8q-1 .3-1 2M12 17h.01" /></svg
+            ><span>目标</span></button
+          ><button data-settings aria-label="设置">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7h8m5 0h3M4 17h3m5 0h8" />
+              <circle cx="14.5" cy="7" r="2.5" />
+              <circle cx="9.5" cy="17" r="2.5" />
+            </svg></button
+          ><button data-fullscreen aria-label="全屏">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 4H4v4m12-4h4v4m0 8v4h-4m-8 0H4v-4" />
+            </svg></button
+          ><button id="pause" aria-label="暂停">Ⅱ</button>
+        </div>
+      </div>
+      <section id="goal" class="glass">
+        <div class="row"><span id="domain"></span><span id="meters"></span></div>
+        <h1 id="destination"></h1>
+        <div id="progress"><i></i></div>
+        <p id="tips"></p>
+        <div class="row small">
+          <span>完整性</span><meter id="life" min="0" max="100" value="100"></meter><b id="hp"></b>
+        </div>
+      </section>
+      <section id="scope" class="glass">
+        <div class="row"><span id="channel">传感器</span><b id="snr">0 dB</b></div>
+        <canvas id="wave" width="496" height="124"></canvas>
+        <div class="row small">
+          <span id="voltage"></span><span id="delay"></span><span id="reflection"></span>
+        </div>
+      </section>
+      <div id="aim"><i></i></div>
+      <div id="arrival" hidden>
+        <div id="timeWindow" hidden><i></i></div>
+        <button class="primary" id="verify">验证链路</button>
+      </div>
+      <div id="messages" role="status"></div>
+      <div id="pursuit" hidden></div>
+      <div id="stick"><i></i></div>
+      <div class="touch compactPad">
+        <button data-key="Space">跳跃</button><button data-key="ShiftLeft">加速</button>
+      </div>
+      <div id="desk" data-interact>
+        <div id="traces" class="glass"></div>
+        <div id="toolbox" class="glass">
+          <div id="op">
+            <div id="active"><b id="name"></b><span id="mode"></span></div>
+            <div class="dial">
+              <button id="less" aria-label="减小参数">−</button><output id="value"></output
+              ><button id="more" aria-label="增大参数">＋</button>
+            </div>
+            <button id="remove" aria-label="移除器件">移除</button>
+            <button id="build" class="primary">放置 <kbd>E</kbd></button>
+          </div>
+          <div id="tray">
+            <button
+              class="scrollParts"
+              id="prevParts"
+              aria-label="向左浏览器件"
+              aria-controls="inventory"
+              hidden
+            >
+              ‹
+            </button>
+            <div id="inventory" aria-label="可配置器件"></div>
+            <button
+              class="scrollParts"
+              id="nextParts"
+              aria-label="向右浏览器件"
+              aria-controls="inventory"
+              hidden
+            >
+              ›
+            </button>
+          </div>
+        </div>
+        <div class="desktop helpbar">
+          WASD 移动　·　拖动视角　·　数字键选器件　·　[ ] 调参　·　Z 撤销　·　Enter 验证
+        </div>
+      </div>
+    </div>
+    <dialog class="sheet" id="guide">
+      <div class="top">
+        <h2 id="title"></h2>
+        <button data-close aria-label="关闭">×</button>
+      </div>
+      <p id="summary"></p>
+      <ul id="checklist"></ul>
+      <h3>器件手册</h3>
+      <div id="book"></div>
+      <p>
+        窄屏可横滑器件栏或用两侧箭头翻页。选好器件后，点击走线选择安装位置，可拖动器件到左、右两侧。按 E
+        快速放到前方。再次放置同类器件会移动原来的器件，＋ / − 可实时修改它的参数。按 W
+        前进或使用左摇杆，空格跳跃，Shift 加速。拖动视角，松开后回正。
+      </p>
+      <p>
+        橙色环标出两个串扰测点。电容、磁珠、电感或补偿电容越靠近你，局部滤噪越强。在测点前后 10
+        米内放置一种滤波器件，经过时保持信噪比至少 12 dB 且无自激，每处可多得 120 分。
+      </p>
+      <p>
+        沿途光环表示下一处判决门。侧向电弧有节奏，内层或绕行可减小推力。接近终点时点击验证。这里采用教学简化模型。
+      </p>
+      <form method="dialog" class="actions"><button class="primary">回到走线</button></form>
+    </dialog>
+    <dialog class="sheet" id="chapters">
+      <div class="top">
+        <h2>链路地图</h2>
+        <button data-close aria-label="关闭">×</button>
+      </div>
+      <p>从头挑战，或直接进入任意一段练习。每段会保留最高分。</p>
+      <div id="levels"></div>
+      <form method="dialog" class="actions"><button>返回</button></form>
+    </dialog>
+    <dialog class="sheet" id="menu">
+      <h2 id="menuTitle"></h2>
+      <p id="report"></p>
+      <div class="actions">
+        <button id="resume" class="primary">继续</button><button id="retry">重试本段</button
+        ><button id="map">链路地图</button><button data-settings>设置</button>
+      </div>
+    </dialog>
+    <script src="assets/three.min.js"></script>
+    <script src="kit.js"></script>
+    <script src="link.js"></script>
+    <script src="components.js"></script>
+    <script src="domains.js"></script>
+    <script src="view.js"></script>
+    <script src="main.js"></script>
+  </body>
+</html>

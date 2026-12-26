@@ -355,6 +355,7 @@ dialog button span{color:var(--tint)}
 #ui[data-ground]{background:linear-gradient(#0d254b60,transparent 25%,transparent 73%,#07132791)}
 #ui[data-ground] #location{text-shadow:0 2px 5px #102640}
 #ui[data-ground] .places{position:static;transform:none}
+#sheet .release-info{display:flex;flex-wrap:wrap;gap:.3em 1.4em;margin:.75em 0 .3em;color:var(--sub);font-variant-numeric:tabular-nums}
 #sheet .saveTools{display:flex;gap:8px;margin:4px 0}
 #sheet .saveTools button{font-size:.9rem;color:var(--tint)}
 #sheet .newAnimal{min-height:84px;place-content:center;padding:12px;background:linear-gradient(135deg,#a879ff24,#64e3f02b)}

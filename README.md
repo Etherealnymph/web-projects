@@ -2,9 +2,9 @@
 
 [简体中文](README_CN.md) · [English](README_EN.md) · [GitHub Pages](https://etherealnymph.github.io/web-projects/) · [AnalogIC · 模拟集成电路](https://etherealnymph.github.io/analogic/index.html) · [分区索引 / Sections](portal/docs/sections/README.md)
 
-**实验与造物** · 在观澜搭电路、做实验、复习课程，或用 InkRun 写代码。想换个节奏，可以在 Starbloom 骑青龙、访月宫、在 Field Drift 挑战磁场航线。
+**实验与造物** · 在观澜搭电路、做实验、复习课程，用 FolioNest 读书，或用 InkRun 在线写代码。想换个节奏，可以在 Starbloom 骑青龙、访月宫、在 Field Drift 挑战磁场航线。
 
-**Web Projects** · Build circuits, review coursework and write code with InkRun. Ride a dragon through Starbloom’s floating gardens or glide through magnetic fields in Field Drift.
+**Web Projects** · Build circuits, review coursework, read with FolioNest and write code in InkRun. Ride a dragon through Starbloom’s floating gardens or glide through magnetic fields in Field Drift.
 
 [![观澜首页 · Guanlan portal in light mode](portal/docs/guanlan-day.jpg)](https://etherealnymph.github.io/web-projects/)
 
@@ -22,6 +22,14 @@ python -m http.server 8123 --bind 127.0.0.1
 
 The homepage, AI directory, Perilune and Riftwing also open directly from their own `index.html` files. To manage courses and slides, use the [course server](courses/README_EN.md).
 
+四款游戏都可以直接打开各自的 `index.html`。前三款需要浏览器开启 WebGL。练习电路仿真可先看 [瞬态分析](simquest/index.html#tran)，再切到 [参数扫描](simquest/index.html#step) 比较三条曲线。还可以用 [联动扫描](simquest/index.html#steptran) 同时配置两条语句。查看 [128 关语句速查表](simquest/COMMANDS.md) 可按功能直接进入练习。
+
+Open each game’s `index.html` directly. The three 3D games require WebGL. Start SimQuest with [transient analysis](simquest/index.html#tran) and compare three curves in a [parameter sweep](simquest/index.html#step).
+
+《潮汐战线》的 25 对 25 房间需要单独启动 [Node.js 房间服务](breakwater/README.md)。在 `breakwater` 目录依次运行 `npm ci` 和 `npm start`，然后打开 [本机房间](http://127.0.0.1:8194/)。与其他设备联机时，将 `npm start` 换成 `npm run lan`，从终端列出的可信局域网地址进入，在暂停菜单复制邀请链接。
+
+For 25v25 in Breakwater, run `npm ci` and `npm start` in `breakwater`, then open the [room host](http://127.0.0.1:8194/). See the [LAN setup](breakwater/README.md) for other devices.
+
 ## 目录结构 · Project layout
 
 [首页 / Home](index.html) · [分区页面 / Sections](portal/docs/sections/README.md) · [部署说明 / Deployment](docs/DEPLOY.md)
@@ -34,21 +42,53 @@ Each project keeps its entry page, assets, source and tests together. The shared
 
 [打开下载中心 / Download Center](https://etherealnymph.github.io/web-projects/portal/downloads.html) · [本地页面 / Local page](portal/downloads.html) · [软件清单 / Packages](tools/README.md) · [SHA-256](tools/SHA256SUMS)
 
-20 款软件中，6 款为 Android 版，10 款为 Windows 版，4 款同时支持两个平台。另有 4 份数学竞赛练习卷。
+21 款软件中，6 款为 Android 版，10 款为 Windows 版，5 款同时支持两个平台。另有 3 个 Codex 技能包和 4 份数学竞赛练习卷。
 
-Choose from 6 Android apps, 10 Windows programs, 4 cross-platform packages and 4 math practice papers.
+Choose from 6 Android apps, 10 Windows programs, 5 cross-platform packages, 3 Codex skill bundles and 4 math practice papers.
 
-### OrbitPix 2.0 · Windows / Android / Web
+**保留数据更新**　21 款软件都可以从设置中「检查更新」。第一次请覆盖安装带有该按钮的版本。Android 或兼容 APK 的鸿蒙设备可在线下载，也可选本地 APK。确认应用、签名和版本匹配后按系统提示更新。遇到签名不符，请保留原安装和数据。Windows 便携版请先保存工作，点击「退出后安装」再正常关闭软件。网页端会在确认后刷新。
+
+**Keep your data when updating.** All 21 apps include **Check for updates** in Settings. Install this first release over the existing app. On Android and APK-compatible HarmonyOS devices, download the update in the app or select a local APK. Confirm the upgrade when the system asks. Keep the existing installation if its signing identity differs. On Windows, save your work, choose to install on exit and close the app normally. Web clients refresh after confirmation.
+
+[更新说明](SuiteKit/README.md) · [升级实测](SuiteKit/VERIFICATION.md) · [静态发布与容量检查](docs/PAGES.md) · [图标一览](SuiteKit/icons.png)
+
+### FolioNest 1.0.1 · Windows / Android / Web
+
+[图书馆 / Library](FolioNest/index.html) · [ZIP](tools/FolioNest-1.0.1.zip) · [APK](portal/assets/downloads/FolioNest-1.0.1.apk) · [操作指南](FolioNest/README.md) · [验证记录](FolioNest/VERIFICATION.md)
+
+忘了书名时，点「AI 找书」，输入“哪本书写到了灯塔和雾号？” 结果列出书名、目录、摘录和页码。点目录定位书架，点页码直接阅读。找书默认在本机完成。若要用模型理解模糊描述，点齿轮填写兼容接口的 HTTPS 地址、模型名和 API Key。可继续补充线索、跨书对读或把回答存为笔记。密钥和聊天只在本次会话中保留。
+
+支持 TXT、Markdown、EPUB、PDF、Word 和 PowerPoint。可以双开书籍、课件或白板，校对扫描件文字，导出带批注的 PDF。Windows 和安卓安装版默认在校验新文件并保存书库记录后才移除原件。可安装 APK 的鸿蒙平板使用安卓版。网页书库存于当前浏览器，保留原件。
+
+Search by a remembered passage, then open the exact page or follow the folder trail. Read two books side by side, annotate a PDF or sketch on a whiteboard. Installed apps verify the new copy before removing the original. The browser keeps a local copy and leaves the original in place.
+
+[部署后的网址 / URL after deployment](https://etherealnymph.github.io/web-projects/FolioNest/index.html)
+
+### LayerPin · Windows
+
+[LayerPin 1.1.1](portal/downloads.html#layerpin) 可以直接浏览网址。内嵌窗口有独立置顶开关，也能把当前页交给系统浏览器。
+
+[LayerPin 1.1.1](portal/downloads.html#layerpin) opens URLs in a pinnable WebView2 window. You can also send the current page to your default browser.
+
+### OrbitPix 2.1.1 · Windows / Android / Web
 
 [直接剪辑视频](OrbitPix/app/index.html#video) · [图片工作室](OrbitPix/app/index.html) · [使用说明](OrbitPix/使用说明.md) · [下载 / Download](portal/downloads.html#orbitpix)
 
+离线识别照片和视频画面中的中英文，按时间整理字幕，校对后导出 TXT、Markdown、SRT 或 VTT。语音转写需另接兼容接口。
+
 多视频剪辑、章节页、双语字幕和五种内置配音可以离线使用。语音识别和在线翻译需配置兼容接口。
+
+Extract Chinese and English text from photos and video frames locally. Review timed captions and export TXT, Markdown, SRT or VTT. Speech transcription requires a compatible service.
 
 Trim, split and join videos, add title cards and bilingual captions, and export with five built-in voice presets. Speech recognition and online translation use a compatible API.
 
-### InkRun 1.2.0 · Android
+### InkRun 1.3.1 · Android / Web
 
-[安装包 / APK](portal/assets/downloads/InkRun-1.2.0.apk) · [完整包与源码 / ZIP](tools/InkRun-1.2.0.zip) · [使用说明 / Guide](InkRun/README.md) · [补全预览 / Preview](SuiteKit/previews/symbols.png) · [新建脚本 / Script types](SuiteKit/previews/scripts.png)
+[在线运行](inkrun-online/index.html) · [部署后的网址](https://etherealnymph.github.io/web-projects/inkrun-online/index.html)
+
+标签、最近文件和书架按文件名自然排序。阅读时可按章节跳转、查找和恢复进度。切回编辑器就能写 Markdown。打开本地网页时，一并选择关联的样式、脚本和图片，保留相对目录。
+
+[安装包 / APK](portal/assets/downloads/InkRun-1.3.1.apk) · [完整包与源码 / ZIP](tools/InkRun-1.3.1.zip) · [使用说明 / Guide](InkRun/README.md) · [补全预览 / Preview](SuiteKit/previews/symbols.png) · [新建脚本 / Script types](SuiteKit/previews/scripts.png)
 
 定义 `areaWidth` 和 `areaOf` 后输入 `area`，即可选择变量或函数。选中函数会补上括号，光标停在中间。括号和引号也支持自动配对。点“＋”可新建 **SH** 与 **BAT** 脚本，分别使用 LF 和 CRLF 换行。
 
@@ -56,13 +96,23 @@ Type a prefix to complete variable names, parameters or functions in the current
 
 ## 重点项目 · Featured projects
 
+[四款网页游戏实测与复测方法 / Game tests and benchmarks](portal/docs/sections/games/verification.md) · [仿真语句速查 / Command reference](simquest/COMMANDS.md)
+
+从 [夜间抢滩](breakwater/index.html#beach)、[航母起飞](breakwater/index.html#carrier)、[炮车齐射](breakwater/index.html#barrage) 或 [纽约巡航](skyarc/index.html#manhattan) 开始。打开预设后可先改参数，再点主按钮进入。
+
 | 项目 · Project | 说明 · Guides | 预览 · Preview |
 | --- | --- | --- |
+| [潮汐战线 · Breakwater](breakwater/index.html) | 单机 100 对 100，局域网 25 对 25 / Combined arms · [说明 / Guide](breakwater/README.md) | [实机 / Screenshot](breakwater/assets/preview.jpg) |
+| [远空航线 · SkyArc](skyarc/index.html) | 149 座机场，5 种任务 / Global flight · [说明 / Guide](skyarc/README.md) | [实机 / Screenshot](skyarc/assets/preview.jpg) |
+| [信号之旅 · Signal Journey](signal-journey/index.html) | 第一人称走线与跨芯片传输 / Signal integrity · [说明 / Guide](signal-journey/README.md) | [实机 / Screenshot](signal-journey/assets/preview.jpg) |
+| [仿真闯关 · SimQuest](simquest/index.html) | 128 个双语仿真练习 / Simulation lab · [说明 / Guide](simquest/README.md) | [实机 / Screenshot](simquest/assets/preview.jpg) |
 | [WaferLab · 晶圆工坊](hemt/index.html) | 第一人称晶圆实验 / First-person GaN HEMT lab | [WaferLab](hemt/README.md) |
 | [HumanBench](humanbench/index.html) | 27 题人脑算力测试 / 27-question cognitive quiz | [打开 / Open](humanbench/index.html) |
-| [InkRun 1.2.0](InkRun/README.md) | 离线代码补全与脚本编辑 / Offline code completion and script editing | [下载 / Download](portal/downloads.html#inkrun) |
-| [Starbloom 2.1](starbloom/README.md) | 自由操控坐骑或跟随动物，探索星环与月宫 / Steer or follow your mount through planetary rings | [漫游 / Explore](starbloom/index.html) · [Windows](tools/Starbloom-2.1.0.zip) |
-| [PocketArcade 2.3.1](PocketArcade/README.md) | 内置 Starbloom 2.1，在线游戏可在应用内或浏览器打开 / Includes Starbloom 2.1 and two ways to launch online games | [游戏库 / Library](PocketArcade/web/index.html) · [下载 / Download](portal/downloads.html#pocketarcade) |
+| [FolioNest](FolioNest/README.md) | 双开阅读、白板与 AI 找书 / Split reading, notes and book search | [书库 / Library](FolioNest/index.html) |
+| [LayerPin](tools/LayerPin.zip) | 内嵌浏览器与窗口置顶 / Pin a window and browse the web | [下载 / Download](portal/downloads.html#layerpin) |
+| [InkRun 1.3.1](InkRun/README.md) | 读书、写作与在线编程 / Read, write and run code | [在线 / Web](inkrun-online/index.html) · [下载 / Download](portal/downloads.html#inkrun) |
+| [Starbloom 2.2.1](starbloom/README.md) | 自由操控坐骑或跟随动物，探索星环与月宫 / Steer or follow your mount through planetary rings | [漫游 / Explore](starbloom/index.html) · [Windows](tools/Starbloom-2.2.1.zip) |
+| [PocketArcade 2.4.1](PocketArcade/README.md) | 内置 Starbloom 2.2.1，在线游戏可在应用内或浏览器打开 / Includes Starbloom 2.2.1 and two ways to launch online games | [游戏库 / Library](PocketArcade/web/index.html) · [下载 / Download](portal/downloads.html#pocketarcade) |
 | [Field Drift](field-drift/README.md) | 七条磁场航线与无尽飞行 / Seven routes and endless flight | [起飞 / Fly](field-drift/index.html) |
 | [近月点 · Perilune](lunar-descent/README.md) | 月球着陆与故障回溯 / Lunar landing and rewind | [试飞 / Fly](lunar-descent/index.html) |
 | [Riftwing](riftwing/README.md) | 太空空战 / Space combat | [出击 / Play](riftwing/index.html) |
@@ -75,11 +125,13 @@ Type a prefix to complete variable names, parameters or functions in the current
 
 ## 最近收录 · Recent additions
 
-首页「项目目录」的 **最近收录** 汇集 28 个入口。页脚从北京时间 **2026-11-20 00:00** 起按秒显示本站运行时长。
+首页「项目目录」的 **最近收录** 汇集 34 个入口。页脚从北京时间 **2026-11-20 00:00** 起按秒显示本站运行时长。
 
-The **最近收录** filter lists 28 recent additions. The footer shows elapsed time since **2026-11-20 00:00 UTC+8** and updates every second.
+The **最近收录** filter lists 34 recent additions. The footer shows elapsed time since **2026-11-20 00:00 UTC+8** and updates every second.
 
-- [晶圆工坊](hemt/index.html) · [HumanBench](humanbench/index.html) · [InkRun 1.2.0](portal/downloads.html#inkrun) · [Starbloom](starbloom/index.html) · [Field Drift](field-drift/index.html)
+- [潮汐战线 / Breakwater](breakwater/index.html) · [远空航线 / SkyArc](skyarc/index.html) · [信号之旅 / Signal Journey](signal-journey/index.html) · [仿真闯关 / SimQuest](simquest/index.html)
+- [FolioNest](FolioNest/index.html) · [LayerPin](portal/downloads.html#layerpin)
+- [晶圆工坊](hemt/index.html) · [HumanBench](humanbench/index.html) · [InkRun 1.3.1](inkrun-online/index.html) · [Starbloom](starbloom/index.html) · [Field Drift](field-drift/index.html)
 - [AI 工具大全 / AI Directory](ai-tools/README.md) · [近月点 / Perilune](lunar-descent/README.md) · [Riftwing](riftwing/README.md)
 - [Rune Relay](PocketArcade/web/extra/runes.html) · [Hexbloom](PocketArcade/web/extra/hex.html)
 - [Cellarium · 生命游戏](cellarium/README.md) · [OrbitPix · 影像工作室](OrbitPix/README.md)
@@ -95,9 +147,9 @@ The **最近收录** filter lists 28 recent additions. The footer shows elapsed 
 
 ## 主题分区 · Sections
 
-11 个分区，129 张卡片，按主链接去重后共 110 个项目。
+11 个分区，137 张卡片，按主链接去重后共 116 个项目。
 
-11 sections with 129 cards and 110 distinct projects. Some projects appear in more than one section.
+11 sections with 137 cards and 116 distinct projects. Some projects appear in more than one section.
 
 | 分区 · Section | 卡片数 · Cards | 说明 · Guides | 网页与源码 · Page and source |
 | --- | --- | --- | --- |
@@ -106,9 +158,9 @@ The **最近收录** filter lists 28 recent additions. The footer shows elapsed 
 | [学习题库 · Study & Competitions](portal/docs/sections/learning-quiz/README.md) | 5 | [中文](portal/docs/sections/learning-quiz/README_CN.md) · [EN](portal/docs/sections/learning-quiz/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/portal/learning-quiz.html) · [`portal/learning-quiz.html`](portal/learning-quiz.html) |
 | [每日签到 · Daily Check-ins](portal/docs/sections/checkin/README.md) | 5 | [中文](portal/docs/sections/checkin/README_CN.md) · [EN](portal/docs/sections/checkin/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/portal/checkin.html) · [`portal/checkin.html`](portal/checkin.html) |
 | [论坛社区 · Engineering Community](portal/docs/sections/forum/README.md) | 6 | [中文](portal/docs/sections/forum/README_CN.md) · [EN](portal/docs/sections/forum/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/portal/forum.html) · [`portal/forum.html`](portal/forum.html) |
-| [本地项目 · Local Projects](portal/docs/sections/projects/README.md) | 47 | [中文](portal/docs/sections/projects/README_CN.md) · [EN](portal/docs/sections/projects/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/portal/projects.html) · [`portal/projects.html`](portal/projects.html) |
-| [游戏分区 · Games](portal/docs/sections/games/README.md) | 24 | [中文](portal/docs/sections/games/README_CN.md) · [EN](portal/docs/sections/games/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/portal/games.html) · [`portal/games.html`](portal/games.html) |
-| [书籍分区 · Books](portal/docs/sections/books/README.md) | 3 | [中文](portal/docs/sections/books/README_CN.md) · [EN](portal/docs/sections/books/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/portal/books.html) · [`portal/books.html`](portal/books.html) |
+| [本地项目 · Local Projects](portal/docs/sections/projects/README.md) | 49 | [中文](portal/docs/sections/projects/README_CN.md) · [EN](portal/docs/sections/projects/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/portal/projects.html) · [`portal/projects.html`](portal/projects.html) |
+| [游戏分区 · Games](portal/docs/sections/games/README.md) | 28 | [中文](portal/docs/sections/games/README_CN.md) · [EN](portal/docs/sections/games/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/portal/games.html) · [`portal/games.html`](portal/games.html) |
+| [书籍分区 · Books](portal/docs/sections/books/README.md) | 5 | [中文](portal/docs/sections/books/README_CN.md) · [EN](portal/docs/sections/books/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/portal/books.html) · [`portal/books.html`](portal/books.html) |
 | [AI 分区 · AI Tools & Services](portal/docs/sections/ai/README.md) | 17 | [中文](portal/docs/sections/ai/README_CN.md) · [EN](portal/docs/sections/ai/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/portal/ai.html) · [`portal/ai.html`](portal/ai.html) |
 | [电子设计 · Electronic Design](portal/docs/sections/eda/README.md) | 11 | [中文](portal/docs/sections/eda/README_CN.md) · [EN](portal/docs/sections/eda/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/portal/eda.html) · [`portal/eda.html`](portal/eda.html) |
 | [模块资料 · Board & Module Guides](portal/docs/sections/modules/README.md) | 3 | [中文](portal/docs/sections/modules/README_CN.md) · [EN](portal/docs/sections/modules/README_EN.md) | [打开 / Visit](https://etherealnymph.github.io/web-projects/portal/modules.html) · [`portal/modules.html`](portal/modules.html) |

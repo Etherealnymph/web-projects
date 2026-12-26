@@ -55,7 +55,7 @@ Object.assign(SB,(()=>{
             if(fin>.5){blue=mix(vec3(.14,.29,.52),vec3(.58,.87,.98),coords.y*.6+coords.x*.4);white=0.;}
             vec3 col=mix(blue,pearl,white)*(.67+.45*l)+vec3(.44,.8,.98)*rim;
             col+=vec3(.04,.09,.16)*pow(1.-abs(dot(v,n)),.7)+tint*.04;
-            gl_FragColor=vec4(mix(col,vec3(.52,.56,.81),.5*smoothstep(34.,93.,dist)),1.);
+            if(smoothstep(43.,80.,dist)>fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))))discard;gl_FragColor=vec4(mix(col,vec3(.52,.56,.81),.5*smoothstep(34.,93.,dist)),1.);
           }`
       });
     }
@@ -186,7 +186,7 @@ Object.assign(SB,(()=>{
         haze=smoothstep(26.,78.,length(mv.xyz));
         gl_Position=projectionMatrix*mv;
       }`,
-      fragmentShader:`varying vec3 rgb;varying float haze;void main(){gl_FragColor=vec4(mix(rgb,vec3(.64,.54,.78),haze),1.);}`
+      fragmentShader:`varying vec3 rgb;varying float haze;void main(){if(haze>fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))))discard;gl_FragColor=vec4(mix(rgb,vec3(.64,.54,.78),haze),1.);}`
     });
     const flock=new T.InstancedMesh(swarmGeometry(birds),mat,count);flock.frustumCulled=false;
     // Animation and markings belong to a member, even off its original path.
@@ -209,7 +209,7 @@ Object.assign(SB,(()=>{
     };
     return flock;
   }
-  function creatures(scene,compact){
+  function creatures(scene,compact,systems){
     const ocean=SB.group(scene),matrix=new T.Matrix4(),local=new V(),turn=new T.Quaternion(),scale=new V();
     const cetacean=whale(),calf=whale(),birds=swarm(true,compact?19:33,422),swifts=swarm(true,compact?11:22,954);
     const fish=swarm(false,compact?47:74,33),shoal=swarm(false,compact?36:63,200);
@@ -223,27 +223,25 @@ Object.assign(SB,(()=>{
     }));
     const targets=pods.concat(shoals.flat());
     let seedTime=0,previous=0,framing=1;
-    function update(pos,time,portrait,reset,zone,locked){
+    function update(pos,time,portrait,reset,locked,visibility=1){
+
       if(reset){
         center.copy(pos);seedTime=previous=time;
         // A screen rotation changes the lens, never a whale's size or route.
         framing=portrait?.49:1;
-        for(const a of targets)delete a.course;
+        for(const a of targets){delete a.course;delete a.flow;}
       }
+      SB.reveal(ocean,visibility);
+      if(!ocean.visible)return [];
       const dt=Math.min(.44,Math.max(0,time-previous));previous=time;
       const d=pos.distanceTo(center);
       if(!locked&&d>19)center.lerp(pos,(1-Math.exp(-dt*.82))*(1-19/d));
       const t=time-seedTime,b=t*.063;
-      const home=zone==='home',quiet=zone==='moon'||zone==='solar';
-      if(quiet){
-        ocean.visible=false;return [];
-      }
-      ocean.visible=true;
       function pose(object,x,y,z,size,angle,roll,tilt,phase){
         object.position.set(x,y,z);object.rotation.set(roll,angle,tilt,'YXZ');
         object.scale.setScalar(size);object.userData.animate(t+phase);
       }
-      const k=framing,extra=home?0:19;
+      const k=framing,extra=0;
       pose(cetacean,k*8.45-14*sin(b)+extra,9.33+1.06*sin(t*.39),-26+6*(1-cos(b))-extra,k*14.5,PI+.27+Math.atan2(.45*sin(b),cos(b)),-.34+.08*sin(t*.53),-.06+.14*sin(t*.37),0);
       pose(calf,k*17-12*sin(b+.13)+extra,7.12+.41*sin(t*.39),-25+4*(1-cos(b))-extra,k*6.6,PI+.1+Math.atan2(.41*sin(b+.13),cos(b+.13)),-.42,-.15+.16*sin(t*.41),2);
       pose(birds,-8.5*k,5.4,-20-extra*.41,1,0,0,0,0);
@@ -253,8 +251,9 @@ Object.assign(SB,(()=>{
       for(const [i,obj] of [cetacean,calf].entries()){
         const s=obj.scale.x,u=.325,a=t+i*2;
         const saddle=[.095,.213+.095*sin(a*1.47-5.2*u)*u*u,.022*sin(a*.82-4*u)*u];
-        pods[i].set(p.copy(obj.position).add(center),obj.quaternion,s,saddle,[.015,.082,0],.123,.348,.477,1.053,center,time);
-        if(pods[i].course)obj.position.copy(p).sub(center);
+        p.copy(obj.position).add(center);systems.transport(pods[i],p);
+        pods[i].set(p,obj.quaternion,s,saddle,[.015,.082,0],.123,.348,.477,1.053,center,time);
+        if(pods[i].course||pods[i].flow)obj.position.copy(p).sub(center);
       }
       for(let k=0;k<schools.length;k++){
         const obj=schools[k];
@@ -267,8 +266,9 @@ Object.assign(SB,(()=>{
           const s=scale.x*obj.scale.x,tick=t+[0,16,0,1.7][k]+.18*local.x;
           const perch=k<2?[.064,.067,0]:[.094,.157,.028*sin(tick*7+.564)];
           const a=shoals[k][i];
+          systems.transport(a,p);
           a.set(p,q,s,perch,[0,0,0],k<2?.249:.294,.354,1.02,k<2?2.46:2.13,center,time);
-          if(a.course){
+          if(a.course||a.flow){
             local.copy(p).sub(center).sub(obj.position).applyQuaternion(inverse).divideScalar(obj.scale.x);
             turn.copy(inverse).multiply(q);
             obj.setMatrixAt(i,matrix.compose(local,turn,scale));

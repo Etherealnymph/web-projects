@@ -287,7 +287,11 @@ MESSAGES = {
     'commit_first': ('请先提交已跟踪文件的改动，再切换已有分支。', 'Commit tracked changes before switching to an existing branch.'),
 }
 MESSAGES.update({
-    'app_author': ('作者 · Etherealnymph ↗', 'Author · Etherealnymph ↗'),
+    'check_updates': ('检查更新', 'Check for updates'),
+    'update_unavailable': ('请以普通权限运行并检查更新组件是否完整。', 'Run without administrator privileges and check that the update component is included.'),
+    'app_author': ('作者 Etherealnymph ↗', 'Author Etherealnymph ↗'),
+    'release_info': ('版本号  {0}      更新日期  {1}', 'Version  {0}      Last updated  {1}'),
+    'unconfirmed': ('待确认', 'Unconfirmed'),
     'preferences': ('设置', 'Settings'),
     'language': ('语言', 'Language'),
     'zh': ('简体中文', 'Simplified Chinese'),

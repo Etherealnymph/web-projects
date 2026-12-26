@@ -318,8 +318,8 @@ function sceneAvailable(ok){
   if(!ok){$('#target').hidden=true;$('#director').hidden=true}
   hud()
 }
-function showFloorPlan(source){
-  lab=makeFloorPlan(use,position,source)
+function showFloorPlan(source,walker){
+  lab=makeFloorPlan(use,position,source,walker)
   ui.write($('#fallback'),'二维俯视 · 三维渲染不可用')
   sceneAvailable(false)
 }
@@ -346,22 +346,55 @@ $('#view').addEventListener('webglcontextrestored',()=>{
     toast('三维渲染已恢复')
   })
 })
+function entryWalker(){
+  const w=newWalker(node(),state.pose),canvas=$('#view')
+  if(!state.pose&&node().key==='suit'&&canvas.clientWidth<canvas.clientHeight)
+    w.actor.yaw=state.power.main?.24:.042
+  return w
+}
+// The last deferred script supplies Three.js. The controls and the shared
+// walking simulation can already run on a slow connection or without WebGL.
+function enterScene(){
+  if(!window.THREE){
+    ui.write($('#fallback'),'二维俯视 · 三维渲染不可用')
+    return
+  }
+  if(lab.steering()){
+    requestAnimationFrame(enterScene)
+    return
+  }
+  const plan=lab
+  plan.dispose()
+  try{lab=makeLab($('#view'),use,position,plan.walker)}
+  catch(err){
+    console.warn('三维场景不可用',err)
+    showFloorPlan(null,plan.walker)
+    return
+  }
+  sceneAvailable(true)
+  upgradeMicroscope()
+  if(activeRun){activeRun.resetClock();activeRun.render()}
+  watch.stamp=0
+}
 async function boot(){
-  $('#room').inert=true
+  const engine=new Promise(resolve=>document.addEventListener('DOMContentLoaded',resolve,{once:true}))
+  // A resumed RF lesson may need both independent local data files.
+  const rfLoad=state.family==='mos'?ensureRF().catch(err=>err):null
   if(state.language!=='zh-CN'){
     try{await ui.change(state.language)}
     catch(err){state.language='zh-CN';toast(err.message)}
   }
   apply()
-  if(state.family==='mos'){
-    try{await ensureRF()}catch(e){toast(e.message);selectFamily('hemt')}
+  if(rfLoad){
+    const error=await rfLoad
+    if(error){toast(error.message);selectFamily('hemt')}
   }
-  try{lab=makeLab($('#view'),use,position)}
-  catch(err){
-    console.warn('三维场景不可用',err)
-    showFloorPlan()
-  }
-  hud();$('#room').inert=false
+  lab=makeFloorPlan(use,position)
+  near=lab.walker.nearby(locationId(),navigationStop(locationId()))
+  ui.write($('#fallback'),'三维场景加载中 · 可先操作')
+  sceneAvailable(false)
+  $('#room').inert=false
+  engine.then(enterScene)
   requestAnimationFrame(watchTick)
   if(!storage)toast('当前浏览器未开放本地存储，进度仅在本次会话中有效。')
 }

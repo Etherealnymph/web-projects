@@ -1,0 +1,5 @@
+playwright
+python-docx
+python-pptx
+Pillow
+PyMuPDF

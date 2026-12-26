@@ -503,5 +503,5 @@ export function language(w){
     if(id==='voice')loadVoices()
     if(id==='subs')cursor()
   }
-  return {render,choose,cursor,tab,clearSelection,stopLive}
+  return {render,choose,cursor,tab,clearSelection,stopLive,config,permission,setDialog}
 }

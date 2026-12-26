@@ -4,7 +4,7 @@ import hashlib,zipfile,json,os,tempfile,sys
 
 root=Path(__file__).resolve().parents[1]
 output=root/'release'
-version='1.0.1'
+version='1.0.3'
 target=output/f'StreamHarbor-{version}-Windows-Android.zip'
 def files():
     win=output/'StreamHarbor'

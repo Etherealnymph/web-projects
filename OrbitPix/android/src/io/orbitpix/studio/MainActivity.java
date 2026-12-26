@@ -242,6 +242,9 @@ public final class MainActivity extends Activity {
 
     /** Receive bounded chunks into private cache. The page never gets a system path or URI. */
     public final class SaveBridge {
+        @android.webkit.JavascriptInterface public void checkForUpdates() {
+            io.github.etherealnymph.updates.AppUpdateActivity.open(MainActivity.this);
+        }
         private static final long LIMIT = 256L * 1024 * 1024;
         private File temp;
         private FileOutputStream sink;
@@ -289,6 +292,8 @@ public final class MainActivity extends Activity {
                 case "audio/wav": ext = ".wav"; break;
                 case "application/x-subrip": ext = ".srt"; break;
                 case "text/vtt": ext = ".vtt"; break;
+                case "text/plain": ext = ".txt"; break;
+                case "text/markdown": ext = ".md"; break;
                 case "application/zip": ext = ".zip"; break;
                 default: return false;
             }

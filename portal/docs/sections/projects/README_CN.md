@@ -6,7 +6,7 @@
 
 [GitHub Pages](https://etherealnymph.github.io/web-projects/portal/projects.html) · [分区源码](../../../projects.html) · [本地打开](http://127.0.0.1:8123/portal/projects.html)
 
-## 项目清单 (47)
+## 项目清单 (49)
 
 部分项目含多个入口，每张卡片计数一次。知集、博客和行情服务需要单独启动，详见[本地启动指南](../../../local-services.html)。
 
@@ -16,9 +16,11 @@
 | Rune Relay | 切换符文规则，破解八道机关。 | [打开](../../../../PocketArcade/web/extra/runes.html) · [说明](../../../../PocketArcade/README.md) |
 | Hexbloom | 在六角花园布置种子，争夺花心。 | [打开](../../../../PocketArcade/web/extra/hex.html) · [说明](../../../../PocketArcade/README.md) |
 | Cellarium · 生命游戏 | 并排比较两种细胞演化规则，沿种群曲线回到任意一代。 | [打开](../../../../cellarium/index.html) · [说明](../../../../cellarium/README.md) |
-| OrbitPix · 影像工作室 | 剪辑、拼接视频，插入封面，生成双语字幕和离线配音。支持照片建模、抠图、修补和放大。 | [打开](../../../../OrbitPix/app/index.html) · [说明](../../../../OrbitPix/README.md) |
-| 下载中心 | 下载 20 款软件和 4 份数学竞赛练习卷，按平台选择安装包或源码。 | [打开](../../../../portal/downloads.html) · [说明](../../../../tools/README.md) |
-| InkRun · 文档与代码编辑器 | 离线补全变量、函数和参数，自动配对括号及引号。支持 SH 和 BAT 编辑、交互运行、转换和 AI 编程。 | [打开](../../../../portal/downloads.html#inkrun) · [说明](../../../../InkRun/README.md) |
+| OrbitPix · 影像工作室 | 离线提取照片、视频中的文字。剪辑、拼接视频，插入封面，生成双语字幕和离线配音。支持照片建模、抠图、修补和放大。 | [打开](../../../../OrbitPix/app/index.html) · [说明](../../../../OrbitPix/README.md) |
+| 下载中心 | 下载 21 款软件、3 个技能包和 4 份数学竞赛练习卷，按平台选择安装包或源码。 | [打开](../../../../portal/downloads.html) · [说明](../../../../tools/README.md) |
+| FolioNest | 描述片段找回原页，双开课件和白板，把笔记保存在书旁。 | [打开](../../../../FolioNest/index.html) · [说明](../../../../FolioNest/README.md) |
+| InkRun · 文档与代码编辑器 | 按章节阅读和查找，写 Markdown、预览网页，使用代码补全、交互运行和 AI 编程。 | [打开](../../../../inkrun-online/index.html) · [说明](../../../../InkRun/README.md) |
+| LayerPin | 固定任意窗口，在可独立置顶的内嵌浏览器中查看网页。 | [打开](../../../../portal/downloads.html#layerpin) · [说明](../../../../tools/README.md) |
 | StreamHarbor | 在 Windows 或 Android 上解析视频链接，下载到本机。 | [打开](../../../../portal/downloads.html#streamharbor) · [说明](../../../../streamharbor/README.md) |
 | 票匣 · 发票工作台 | 规范 PDF 发票名称、按限额凑票，用已报销金额查找可能遗漏的发票。 | [源码](../../../../invoice-studio/index.html) · [说明](../../../../invoice-studio/README.md) |
 | 数字滤波实验室 | 使用模拟信号或麦克风，实时对比 IIR、FIR 滤波前后的波形、频谱和幅频响应。 | [源码](../../../../digital-filter-lab/index.html) · [说明](../../../../digital-filter-lab/README.md) |

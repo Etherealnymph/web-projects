@@ -2,9 +2,13 @@
 from pathlib import Path
 from urllib.parse import urljoin,urlsplit,unquote
 from html.parser import HTMLParser
-import os,sys,subprocess,hashlib,json,re
+import os,sys,subprocess,hashlib,json,re,argparse
 from functools import lru_cache
 root=Path(__file__).resolve().parents[1]
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--root',type=Path,default=root,help='Check a separate static export')
+    root=parser.parse_args().root.resolve(strict=True)
 os.chdir(root)
 base='https://etherealnymph.github.io/web-projects/'
 seen=set()
@@ -48,7 +52,10 @@ class Page(HTMLParser):
         if tag in ('a','script','source','img','audio','video','link','iframe','track'):
             self.refs += [attrs.get(k) for k in ['href','src','poster'] if attrs.get(k)]
         if tag=='a' and 'download' in attrs:
-            self.downloads.append(attrs['href'])
+            if attrs.get('href'):
+                self.downloads.append(attrs['href'])
+            elif self.source=='portal/downloads.html':
+                errors.append((self.source,'download','missing href'))
 def sha(file):return hashlib.sha256(file.read_bytes()).hexdigest()
 def run():
     seen.add('.nojekyll')
@@ -56,20 +63,23 @@ def run():
     src=Path('portal/assets/catalog.js').read_text(encoding='utf8')
     groups,_=json.JSONDecoder().raw_decode(src[src.index('['):])
     for group in groups:assert len(group['cards'])==group['total']==sum(z['count'] for z in group['sub_categories']),group['id']
+    for group in groups:
+        for card in group['cards']:
+            for entry in card['entries']:expect(entry['href'],'index.html')
     games=next(g['cards'] for g in groups if g['id']=='games')
     online=Path('PocketArcade/web/links.txt').read_text(encoding='utf8').splitlines()[1:]
-    assert len(set(online))==len(online)==38
+    assert len(set(online))==len(online)==42
     for ref in online:expect(ref,'index.html')
     for card in games:
         key=urljoin(base,card['entries'][0]['href']).split('?')[0].rstrip('/')
         if key not in [x.split('?')[0].rstrip('/') for x in online]:errors.append(('games',key,'not in PocketArcade'))
     print(len(games),'portal games,',sum(s.startswith(base) for s in online),'hosted games,',len(online),'online entries')
-    for f in ['index.html','portal/games.html','portal/projects.html','portal/search.html','portal/downloads.html','PocketArcade/web/index.html','PocketArcade/web/extra/runes.html','PocketArcade/web/extra/hex.html','field-drift/index.html','field-drift/lab.html','starbloom/index.html','mini-world/index.html','OrbitPix/app/index.html','insight-space/index.html']:
+    for f in ['index.html','portal/games.html','portal/projects.html','portal/books.html','portal/search.html','FolioNest/index.html','inkrun-online/index.html','inkrun-online/preview.html','portal/downloads.html','PocketArcade/web/index.html','PocketArcade/web/extra/runes.html','PocketArcade/web/extra/hex.html','field-drift/index.html','field-drift/lab.html','starbloom/index.html','mini-world/index.html','OrbitPix/app/index.html','insight-space/index.html']:
         expect(f,'index.html')
         result=Page(f)
         if f=='portal/downloads.html':
             print('downloads',len(result.downloads))
-            assert len(result.downloads)==37
+            assert len(result.downloads)==42
             paths=[expect(ref,f) for ref in result.downloads]
             assert len(set(paths))==len(paths)
             for item in groups:
@@ -77,7 +87,7 @@ def run():
                     for entry in card['entries']:
                         if entry['href'].startswith(f+'#'):assert entry['href'][len(f)+1:] in result.ids
             checks=re.findall(r'<dt>(.*?)</dt><dd><code>([0-9a-f]{64})</code></dd>',Path(f).read_text(encoding='utf8'))
-            assert len(checks)==12
+            assert len(checks)==13
             for name,h in checks:
                 p=Path('portal/assets/downloads')/name.replace('-portable.zip','.zip')
                 assert p in paths and sha(p)==h,p
@@ -85,12 +95,35 @@ def run():
                 h,name=line.split('  ')
                 p=Path('tools')/name
                 assert p in paths and sha(p)==h,p
-    for d in ['starbloom','field-drift/flight','PocketArcade/web','OrbitPix/app','TaskHarbor/art','insight-space/src']:
+    feeds=sorted(Path('portal/updates').glob('*.json'))
+    assert len(feeds)==21
+    for feed in feeds:
+        data=json.loads(feed.read_text(encoding='utf8'))
+        assert data['app']==feed.stem and data['schema']==1
+        expect(feed.as_posix(),'index.html')
+        for key in ('android','installer','windows'):
+            if key in data:
+                target=Path('tools' if key=='windows' else 'portal/assets/downloads')/data[key]['file']
+                assert target in paths and sha(target)==data[key]['sha256'],target
+    for d in ['inkrun-online','FolioNest/public','starbloom','field-drift/flight','PocketArcade/web','OrbitPix/app','TaskHarbor/art','insight-space/src']:
         for f in Path(d).rglob('*'):
             if f.is_file() and '.work' not in f.parts and '__pycache__' not in f.parts:seen.add(f.as_posix())
-    for f in ['README.md','README_CN.md','README_EN.md','SuiteKit/README.md','OrbitPix/README.md','OrbitPix/使用说明.md','PocketArcade/README.md','InkRun/README.md','tools/README.md','starbloom/README.md']:
+    for f in ['README.md','README_CN.md','README_EN.md','SuiteKit/README.md','SuiteKit/updates/README.md','SuiteKit/VERIFICATION.md','docs/PAGES.md','OrbitPix/README.md','OrbitPix/使用说明.md','PocketArcade/README.md','InkRun/README.md','FolioNest/README.md','FolioNest/VERIFICATION.md','portal/docs/sections/projects/README_CN.md','portal/docs/sections/projects/README_EN.md','portal/docs/sections/books/README_CN.md','portal/docs/sections/books/README_EN.md','tools/README.md','starbloom/README.md']:
         for ref in re.findall(r'\]\(([^)]+)\)',Path(f).read_text(encoding='utf8')):
             expect(ref,f)
+    for script in ['portal/assets/home.js','portal/assets/frame.js']:
+        for asset in re.findall(r'"([\w./-]+\.(?:jpg|webp|png|svg)(?:\?[^"]*)?)"',Path(script).read_text(encoding='utf8')):
+            expect(asset,'index.html')
+    manifest='island-command/models/manifest.json'
+    models=json.loads(Path(manifest).read_text(encoding='utf8'))
+    assert models['count']==len(models['items']) and models['count']>0
+    for item in models['items']:
+        expect(item['file'],manifest)
+    if root!=Path(__file__).resolve().parents[1]:
+        pages=[p.relative_to(root).as_posix() for p in root.rglob('*.html') if p.is_file()]
+        for page in pages:
+            Page(page)
+        print(len(pages),'exported HTML documents,',len(seen),'referenced files')
     if (root/'.git').exists():
         r=subprocess.run(['git','check-ignore','-z','--stdin'],input=('\0'.join(sorted(seen))+'\0').encode('utf8'),capture_output=True)
         if r.returncode>1:raise RuntimeError(r.stderr.decode())

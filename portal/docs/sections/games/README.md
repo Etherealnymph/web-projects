@@ -2,13 +2,15 @@
 
 [简体中文](README_CN.md) · [English](README_EN.md) · [分区索引 / All sections](../README.md) · [观澜 / Guanlan](../../../../README.md)
 
-月球着陆、太空射击、水上竞速、夺旗演习和联机游戏。
+战场与环球飞行、电子实验、月球着陆、水上竞速和联机游戏。查看[四款网页游戏的实测与复测方法](verification.md)。
 
-Lunar landings, space combat, jet-boat racing, capture the flag and online games.
+Combined arms, global flight, electronic circuits, lunar landings, racing and online games.
 
-[GitHub Pages](https://etherealnymph.github.io/web-projects/portal/games.html) · [页面源码 / Source](../../../games.html) · **24** 个项目 / project cards
+[GitHub Pages](https://etherealnymph.github.io/web-projects/portal/games.html) · [页面源码 / Source](../../../games.html) · **28** 个项目 / project cards
 
 [![游戏分区 · Games](../../guanlan-games.jpg)](https://etherealnymph.github.io/web-projects/portal/games.html)
+
+[潮汐战线 / Breakwater](../../../../breakwater/index.html) · [远空航线 / SkyArc](../../../../skyarc/index.html) · [信号之旅 / Signal Journey](../../../../signal-journey/index.html) · [仿真闯关 / SimQuest](../../../../simquest/index.html)
 
 先在「逐潮」的自由航行模式练习跳台，或打开「群岛前线」，部署编队后开始计分。想快速玩一局跑酷，可以选择「霓虹疾驰」。
 

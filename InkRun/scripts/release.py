@@ -4,7 +4,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 from hashlib import sha256
 
 out=Path('dist')
-product='InkRun-1.2.0'
+product='InkRun-1.3.1'
 apk=out/(product+'.apk')
 src=out/(product+'-source.zip')
 assert apk.exists()

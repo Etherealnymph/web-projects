@@ -6,12 +6,19 @@ using System.Windows.Forms;
 [assembly:AssemblyTitle("StreamHarbor")]
 [assembly:AssemblyDescription("网页视频下载工具")]
 [assembly:AssemblyProduct("StreamHarbor")]
-[assembly:AssemblyVersion("1.0.1.0")]
+[assembly:AssemblyVersion("1.0.3.0")]
+[assembly:AssemblyFileVersion("1.0.3.0")]
+[assembly:AssemblyCompany("Etherealnymph")]
 
 internal static class Launcher {
     [STAThread]
-    static void Main() {
+    static void Main(string[] args) {
         Application.EnableVisualStyles();
+        int pid;
+        if (args.Length == 2 && args[0] == "--check-updates" && int.TryParse(args[1], out pid) && pid > 0) {
+            UpdateLauncher.Open("StreamHarbor", Assembly.GetExecutingAssembly().GetName().Version.ToString(3), pid);
+            return;
+        }
         string root = AppDomain.CurrentDomain.BaseDirectory;
         string exe = Path.Combine(root, "runtime", "bin", "javaw.exe");
         if (!File.Exists(exe) || !File.Exists(Path.Combine(root, "app", "StreamHarbor.jar"))) {

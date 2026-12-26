@@ -1,8 +1,21 @@
-# InkRun 1.2.0
+# InkRun 1.3.1
 
 作者：[Etherealnymph](https://etherealnymph.github.io/web-projects/index.html)
 
-中文界面的 Android 文档与代码编辑器。自定义名称补全和括号配对均可离线使用。[下载 APK](https://etherealnymph.github.io/web-projects/portal/assets/downloads/InkRun-1.2.0.apk) 或打开完整包中的 `dist/InkRun-1.2.0.apk`，图标源文件位于 [art/inkrun.svg](art/inkrun.svg)。
+中文界面的 Android 文档与代码编辑器。自定义名称补全和括号配对均可离线使用。[下载 APK](https://etherealnymph.github.io/web-projects/portal/assets/downloads/InkRun-1.3.1.apk) 或打开完整包中的 `dist/InkRun-1.3.1.apk`，图标源文件位于 [art/inkrun.svg](art/inkrun.svg)。
+
+## 软件更新
+
+在设置中点「检查更新」。Android 版会读取发布清单，确认下载后检查文件、签名、包名和版本，再打开系统安装面板。也可以用「选择本地 APK」导入已下载的包。首次更新时按系统提示允许此来源安装应用。先保存手头的工作，无需卸载旧版。更新不会上传个人数据。
+
+## 1.3.1 · 2026-12-26
+
+[在浏览器打开 InkRun](https://etherealnymph.github.io/web-projects/inkrun-online/) 或安装安卓包。网页端和安卓端共用编辑器。网页端草稿存放在当前浏览器，请把重要文件另存到设备。不同浏览器的“保存”会弹出系统对话框或下载副本。关闭网页后，重新读取设备上的原文件需要再次选择。网页端另存 GB18030 时会先询问是否转成 UTF-8。请只运行可信的代码。
+
+- 顶栏的书本按钮打开读书界面，可读 TXT、Markdown、Word 正文等。标签、书架和最近文件按 A–Z 自然排序。可选章节、搜正文、翻页、调纸色和字号，打开的草稿会记住阅读位置。点「写入 MD」保存 Markdown 副本，或直接新建 .md 文件使用排版工具栏。
+- 多文件网页先打开 HTML，再从「更多操作 → 关联网页资源」选取样式、脚本、字体和图片。按文件名关联，重名请先区分。只在当前标签本次打开期间使用关联文件。应用内预览会限制网络，外部浏览器预览允许联网。Android 优先使用仅本机可读的临时链接，十分钟失效。动态请求、本地服务端代码及需要完整目录结构的网站请使用原网站。
+- 网页版首次运行时按语言加载本地执行环境。实时输入需要 HTTPS 或 localhost 及允许 Service Worker。网页预览运行于独立沙盒。API 功能须使用允许跨域的 HTTPS 接口，留意发送的代码内容。
+- 在 InkRun 目录执行 `npm ci` 和 `npm run web` 可生成同级 `inkrun-online/` 站点。用静态服务器发布整个目录，保留 py、sql、clang 及许可清单。无须部署源码或签名文件。
 
 ## 开始使用
 

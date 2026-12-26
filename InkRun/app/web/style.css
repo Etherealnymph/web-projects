@@ -413,3 +413,48 @@ SOFTWARE.
   }
 }
 /* guanlan-ui:end */
+
+/* The reading view keeps its own position and type scale for each document. */
+#reading{position:fixed;inset:0;z-index:9;background:var(--chrome);color:var(--ink);display:flex;flex-direction:column;margin:auto;width:min(100%,var(--max));padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.read-head,#mdbar{display:flex;align-items:center;gap:4px;padding:4px 10px;flex:none;border-bottom:1px solid var(--line)}
+#bookTitle{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;text-align:center;font-size:1.04em}
+#reading button,#mdbar button{font-size:.91em;white-space:nowrap;min-height:39px;padding:6px 11px;flex-shrink:0}
+#reading :is(button,select,input):focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+#reading #toCode{color:var(--accent)}
+#reading #toCode svg{width:17px}
+#reading select,#readerFind input{min-width:0;flex:1;background:var(--paper);color:var(--ink);border-radius:10px;min-height:38px;padding:0 10px;font:inherit;border:1px solid var(--line)}
+#reading .progress{border-bottom:none;border-top:1px solid var(--line);font-size:.94em}
+.progress input{flex:1;min-width:30px;accent-color:var(--accent)}
+.progress output{font-size:.82em;min-width:3.1em;text-align:center;font-variant-numeric:tabular-nums}
+#books{position:absolute;z-index:2;right:9px;top:calc(52px + env(safe-area-inset-top));border:1px solid var(--line);border-radius:18px;padding:16px;background:var(--paper);width:min(370px,95%);max-height:calc(100% - 80px);box-shadow:0 22px 55px #0f274531;overflow:auto}
+#books div{margin:10px 0;display:grid;gap:5px}
+#reading #books button{display:block;overflow-wrap:anywhere;white-space:normal;text-align:left;width:100%;height:auto}
+#books button[aria-current=true]{background:var(--soft);color:var(--accent)}
+#bookPage{--page:var(--paper);--pen:var(--ink);flex:1;min-height:0;background:var(--page);color:var(--pen);overflow:auto;position:relative;overscroll-behavior:contain;user-select:text;-webkit-user-select:text}
+#reading[data-tone=warm] #bookPage{--page:#fbf2de;--pen:#48331a}
+#reading[data-tone=cool] #bookPage{--page:#e5f2ee;--pen:#183833}
+[data-theme=dark] #reading[data-tone=warm] #bookPage{--page:#262017;--pen:#f5e4c3}
+[data-theme=dark] #reading[data-tone=cool] #bookPage{--page:#112723;--pen:#d9efe5}
+#bookPage article{line-height:1.95;font-family:Georgia,"Noto Serif SC","Songti SC",serif;word-break:normal;overflow-wrap:anywhere;max-width:42em;margin:auto;padding:1.4em clamp(18px,5vw,52px) 4em}
+#bookPage article p{color:inherit;font-size:1em;line-height:inherit;margin:.75em 0;white-space:pre-wrap}
+#bookPage :is(h1,h2,h3,h4){color:inherit;margin:1.4em 0 .6em;line-height:1.4;font-weight:700}
+#bookPage h1{font-size:1.85em}#bookPage h2{font-size:1.42em}#bookPage h3{font-size:1.19em}
+#bookPage article>:first-child{margin-top:0}
+#bookPage blockquote{margin:1em 0;padding:0 1em;border-left:3px solid var(--accent)}
+#bookPage a{color:var(--accent);text-decoration:underline}
+#bookPage table{border-collapse:collapse;display:block;overflow:auto}
+#bookPage :is(th,td){border:1px solid var(--muted);padding:.2em .55em}
+#bookPage code{font:.9em/1.6 var(--mono)}
+#bookPage pre{background:var(--chrome);color:var(--text);padding:1em;border-radius:.8em;overflow:auto;white-space:pre}
+#bookPage mark{background:#ffe083;color:#382601}#bookPage mark.hit{background:#ee8832;color:#1a0f03}
+#mdbar{min-width:0;overflow-x:auto;gap:2px;padding:0 8px;background:var(--paper);scrollbar-width:thin}
+#workspace.expanded #mdbar{display:none}
+#mdbar button{font-size:.84em;min-height:36px}
+#workspace .top [data-do=read]{color:var(--accent)}
+#workspace .top .brand{min-width:0}
+#workspace .top .brand strong{overflow:hidden;text-overflow:ellipsis}
+#workspace .top .brand img{flex-shrink:0}
+#sheetBody .release-stamp{font-size:.85rem;padding:14px 2px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:var(--text)}
+@media(max-width:390px){#reading .read-head{padding-inline:5px}#reading button{min-width:36px;padding:5px 7px}#reading select{padding-inline:6px}}
+@media(max-width:342px){#workspace .top .brand strong{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}

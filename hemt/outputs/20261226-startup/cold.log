@@ -1,0 +1,21 @@
+Chrome 159.0.8154.113 · cache disabled · ms · 10 / 4 Mbps
+desktop previous {"gl": 1038, "context": 1289, "controls": 1570, "draw": 1835, "frame": 2299, "paint": 1280, "requests": 23, "bytes": 969342, "last": 990, "lastJS": "three.min.js"}
+desktop current {"controls": 497, "gl": 945, "context": 951, "draw": 1072, "frame": 1199, "paint": 260, "requests": 23, "bytes": 814602, "last": 934, "lastJS": "three.lab.min.js"}
+phone previous {"gl": 2502, "context": 2521, "controls": 3869, "draw": 4079, "frame": 4349, "paint": 564, "requests": 23, "bytes": 969342, "last": 2349, "lastJS": "three.min.js"}
+phone current {"controls": 1111, "gl": 2086, "context": 2103, "draw": 2671, "frame": 2889, "paint": 540, "requests": 23, "bytes": 814602, "last": 2048, "lastJS": "three.lab.min.js"}
+desktop current {"controls": 487, "gl": 936, "context": 942, "draw": 1063, "frame": 1202, "paint": 228, "requests": 23, "bytes": 814602, "last": 925, "lastJS": "three.lab.min.js"}
+desktop previous {"gl": 1041, "context": 1048, "controls": 1324, "draw": 1369, "frame": 1516, "paint": 232, "requests": 23, "bytes": 969342, "last": 1008, "lastJS": "three.min.js"}
+phone current {"controls": 1142, "gl": 2106, "context": 2122, "draw": 2707, "frame": 2958, "paint": 560, "requests": 23, "bytes": 814602, "last": 2061, "lastJS": "three.lab.min.js"}
+phone previous {"gl": 2455, "context": 2476, "controls": 4199, "draw": 4436, "frame": 4731, "paint": 528, "requests": 23, "bytes": 969342, "last": 2312, "lastJS": "three.min.js"}
+desktop previous {"gl": 1074, "context": 1083, "controls": 1395, "draw": 1442, "frame": 1573, "paint": 244, "requests": 23, "bytes": 969342, "last": 1013, "lastJS": "three.min.js"}
+desktop current {"controls": 489, "gl": 939, "context": 946, "draw": 1066, "frame": 1191, "paint": 236, "requests": 23, "bytes": 814602, "last": 927, "lastJS": "three.lab.min.js"}
+phone previous {"gl": 2473, "context": 2496, "controls": 4080, "draw": 4321, "frame": 4683, "paint": 524, "requests": 23, "bytes": 969342, "last": 2316, "lastJS": "three.min.js"}
+phone current {"controls": 1175, "gl": 2111, "context": 2128, "draw": 2718, "frame": 2946, "paint": 596, "requests": 23, "bytes": 814602, "last": 2065, "lastJS": "three.lab.min.js"}
+desktop current {"controls": 497, "gl": 941, "context": 949, "draw": 1086, "frame": 1229, "paint": 240, "requests": 23, "bytes": 814602, "last": 929, "lastJS": "three.lab.min.js"}
+desktop previous {"gl": 1047, "context": 1055, "controls": 1369, "draw": 1420, "frame": 1579, "paint": 240, "requests": 23, "bytes": 969342, "last": 1011, "lastJS": "three.min.js"}
+phone current {"controls": 1147, "gl": 2106, "context": 2122, "draw": 2680, "frame": 2904, "paint": 548, "requests": 23, "bytes": 814602, "last": 2064, "lastJS": "three.lab.min.js"}
+phone previous {"gl": 2487, "context": 2508, "controls": 3988, "draw": 4197, "frame": 4461, "paint": 516, "requests": 23, "bytes": 969342, "last": 2325, "lastJS": "three.min.js"}
+desktop previous median {'controls': 1382.0, 'frame': 1576.0, 'bytes': 969342.0}
+desktop current median {'controls': 493.0, 'frame': 1200.5, 'bytes': 814602.0}
+phone previous median {'controls': 4034.0, 'frame': 4572.0, 'bytes': 969342.0}
+phone current median {'controls': 1144.5, 'frame': 2925.0, 'bytes': 814602.0}

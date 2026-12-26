@@ -1,0 +1,1 @@
+(()=>{let t;try{t=JSON.parse(localStorage.folioLook||'{}').theme}catch{}document.documentElement.className=(t==='night'||(t!=='day'&&(window.FolioBridge?.night?.()??matchMedia('(prefers-color-scheme:dark)').matches)))?'night':'day';document.documentElement.style.background=document.documentElement.className==='night'?'#171b20':'#fbfaf7'})();

@@ -270,17 +270,27 @@ function loadSnapshot(text){
   if(sheet.open)sheet.close();
   move(0);popup('已恢复旅行进度');
 }
+const deviceJourney=window.parent!==window&&window.ArcadeStyle?.exportJourney&&window.ArcadeStyle?.importJourney?window.ArcadeStyle:null;
+function importFailed(){
+  const hint=$('saveHint');
+  if(hint)hint.textContent='无法读取该存档，请选择由 Starbloom 导出的 JSON 文件。';
+  else popup('存档无效');
+}
+if(deviceJourney)addEventListener('message',e=>{
+  if(e.source!==window.parent||e.origin!==location.origin||e.data?.type!=='starbloom-load')return;
+  try{
+    if(typeof e.data.bytes!=='string'||e.data.bytes.length>1333336)throw Error();
+    const bytes=Uint8Array.from(atob(e.data.bytes),c=>c.charCodeAt(0));
+    loadSnapshot(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
+  }catch{importFailed();}
+});
 $('loadJourney').addEventListener('change',async e=>{
   const file=e.target.files[0];e.target.value='';
   if(!file)return;
   try{
     if(file.size>1000000)throw Error();
     loadSnapshot(await file.text());
-  }catch{
-    const hint=$('saveHint');
-    if(hint)hint.textContent='无法读取该存档，请选择由 Starbloom 导出的 JSON 文件。';
-    else popup('存档无效');
-  }
+  }catch{importFailed();}
 });
 
 function travel(i,id,readNow=false){
@@ -563,10 +573,11 @@ function settings(){
   }
   const check=(k,n)=>'<label>'+n+'<input type="checkbox" data-key="'+k+'" '+(config[k]?'checked':'')+'></label>';
   modal('设置',select('avatar','骑乘主角',[['jade','青衣侠客 · 男'],['peach','桃花仙子 · 女'],['night','紫衣星使 · 女']])+
-    '<div class="saveTools"><button data-act="export">导出进度</button><button data-act="import">导入进度</button></div>'+
+    '<p class="release-info"><span>版本号 2.2.1</span><span>更新日期 <time datetime="2026-12-26">2026-12-26</time></span></p>'+
+    '<button type="button" data-eth-update="Starbloom" data-installed="2.2.1" style="display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;line-height:1.4;width:100%;box-sizing:border-box;background:rgba(102,128,224,.15);color:inherit;padding:9px 14px;margin:10px auto;border:1px solid rgba(106,140,215,.5);border-radius:12px;font:inherit;cursor:pointer">检查更新</button><div class="saveTools"><button data-act="export">导出进度</button><button data-act="import">导入进度</button></div>'+
     '<p id="saveHint">保存位置、角色、天气、时间、鹊桥、宫殿、地球旅行地点、守护印记与各星球建筑。骑乘、故事与未结束的战斗不会保存。</p>'+
     check('poetry','场景诗词')+select('mode','界面外观',[['auto','跟随系统'],['light','日间'],['dark','夜间']])+
-    select('font','字号',[['14','小'],['16','标准'],['18','大']])+select('width','窗口内容宽度',[['small','紧凑'],['regular','标准'],['wide','铺满']])+
+    select('font','字号',[['14','小'],['16','标准'],['18','大']])+select('width','默认窗口大小',[['small','紧凑'],['regular','标准'],['wide','铺满']])+
     select('quality','渲染画质',[['auto','自动'],['low','流畅'],['high','精细']])+
     speedControl('speed','第一人称前进速度',.25,8,.25)+speedControl('animal','动物与跟随速度',0,4,.1)+
     speedControl('people','人物动作速度',0,4,.1)+'<button data-act="resetSpeed">还原三项速度</button>'+
@@ -592,7 +603,8 @@ function warp(i,id,readNow=false){
 const actions={
   earth:itinerary,siege:enterSiege,leaveSiege:()=>leaveSiege(),fight:toggleFight,anchor:toggleAnchor,land:()=>land(),launch,build:buildMenu,place:placeBuilding,cancelBuild:()=>selectPlan(''),
   undoBuild:()=>{const ok=groundWorld.undo();sheet.close();popup(ok?'已撤销上次建设':'请先走下木桥');},
-  export:()=>SB.downloadJourney(snapshot()),import:()=>$('loadJourney').click(),
+  export:()=>deviceJourney?deviceJourney.exportJourney(JSON.stringify(snapshot())):SB.downloadJourney(snapshot()),
+  import:()=>deviceJourney?deviceJourney.importJourney():$('loadJourney').click(),
   close:()=>sheet.close(),places:choose,settings,clean,home:()=>warp(0),
   next:()=>warp(place+1),prev:()=>warp(place-1),auto:()=>setAuto(!auto),
   sound:()=>{config.sound=!config.sound;sound();remember();chime();},

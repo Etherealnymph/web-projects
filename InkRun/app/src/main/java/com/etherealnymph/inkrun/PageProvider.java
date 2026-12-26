@@ -55,6 +55,7 @@ public final class PageProvider extends ContentProvider {
     }
 
     static boolean browse(Activity activity, Uri uri) {
+        if(PageRelay.open(activity,uri))return true;
         Intent target=new Intent(Intent.ACTION_VIEW).setDataAndType(uri,"text/html")
             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         target.setClipData(ClipData.newRawUri("网页预览",uri));

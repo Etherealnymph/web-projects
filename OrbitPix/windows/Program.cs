@@ -14,7 +14,7 @@ using Microsoft.Web.WebView2.WinForms;
 [assembly: AssemblyTitle("OrbitPix")]
 [assembly: AssemblyProduct("OrbitPix")]
 [assembly: AssemblyDescription("OrbitPix 影像工作室")]
-[assembly: AssemblyVersion("2.0.0.0")]
+[assembly: AssemblyVersion("2.1.1.0")]
 
 internal static class Program
 {
@@ -239,6 +239,7 @@ internal sealed partial class Studio : Form
         string msg;
         try { msg = e.TryGetWebMessageAsString(); }
         catch (ArgumentException) { return; }
+        if (msg == "ethereal:updates") { UpdateLauncher.Open("OrbitPix"); return; }
         if (msg != null && msg.StartsWith("orbit-speech:", StringComparison.Ordinal))
         {
             VoiceRequest(msg.Substring("orbit-speech:".Length));
@@ -289,7 +290,8 @@ internal sealed partial class Studio : Form
         if (op.Uri == null || !op.Uri.StartsWith("blob:" + Origin, StringComparison.Ordinal)
             || (ext != ".gif" && ext != ".png" && ext != ".jpg" && ext != ".webp" && ext != ".html"
                 && ext != ".mp4" && ext != ".webm" && ext != ".mov" && ext != ".mkv"
-                && ext != ".mp3" && ext != ".wav" && ext != ".srt" && ext != ".vtt" && ext != ".zip"))
+                && ext != ".mp3" && ext != ".wav" && ext != ".srt" && ext != ".vtt" && ext != ".zip"
+                && ext != ".txt" && ext != ".md"))
         {
             e.Cancel = true;
             NotifyDownload("error");

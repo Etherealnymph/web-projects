@@ -250,3 +250,7 @@ progress::-webkit-progress-value{background:var(--grad)}
  #time,#total{font-size:.78rem}
  section{padding:12px}
 }
+
+#extractText{width:100%;margin-bottom:12px}
+@media(max-width:1120px){#extractTop span{display:none}}
+@media(max-width:670px){#extractTop{display:none}#subs .flex:has(#subText){flex-wrap:wrap}}

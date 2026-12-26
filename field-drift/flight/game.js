@@ -353,8 +353,9 @@ function settings(){
   }
   const check=(k,v)=>'<label>'+v+'<input type="checkbox" data-pref="'+k+'" '+(prefs[k]?'checked':'')+'></label>';
   modal('settings','设置',select('theme','外观',[['auto','跟随系统'],['dark','夜间'],['light','日间']])+select('font','字号',[['14','小'],['16','标准'],['18','大']])+
-    select('width','窗口内容宽度',[['small','紧凑'],['regular','标准'],['wide','宽屏']])+check('sound','飞行音效')+check('reduced','减少动态效果')+check('assist','辅助飞行（下次起飞生效）')+
-    '<a href="https://etherealnymph.github.io/web-projects/index.html" target="_blank" rel="noopener noreferrer">作者 Etherealnymph ↗</a>'+button('close','完成',true));
+    select('width','默认窗口大小',[['small','紧凑'],['regular','标准'],['wide','宽屏']])+check('sound','飞行音效')+check('reduced','减少动态效果')+check('assist','辅助飞行（下次起飞生效）')+
+    '<p class="release-info">版本号 1.0.2　 更新日期 <time datetime="2026-12-26">2026-12-26</time></p>'+
+    '<button type="button" data-eth-update="FieldDrift" data-installed="1.0.2" style="display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;line-height:1.4;width:100%;box-sizing:border-box;background:rgba(102,128,224,.15);color:inherit;padding:9px 14px;margin:10px auto;border:1px solid rgba(106,140,215,.5);border-radius:12px;font:inherit;cursor:pointer">检查更新</button><a href="https://etherealnymph.github.io/web-projects/index.html" target="_blank" rel="noopener noreferrer">作者 Etherealnymph ↗</a>'+button('close','完成',true));
 }
 function guide(){
   modal('guide','飞行指南','<p><b>01　保持高度</b><br>按住屏幕或空格上升，松开下滑。短按可以微调。每条航线需要穿过至少六成的磁环。</p>'+

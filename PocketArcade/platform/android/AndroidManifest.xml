@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="app.pocketarcade.offline"
-    android:versionCode="6" android:versionName="2.3.1">
+    android:versionCode="8" android:versionName="2.4.1">
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35" />
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
@@ -12,6 +12,7 @@
             <data android:scheme="https"/>
         </intent>
     </queries>
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <application android:label="PocketArcade"
         android:icon="@mipmap/launcher"
         android:allowBackup="false"
@@ -19,6 +20,10 @@
         android:usesCleartextTraffic="false"
         android:enableOnBackInvokedCallback="true"
         android:theme="@style/PocketTheme">
+        <activity android:name="io.github.etherealnymph.updates.AppUpdateActivity" android:exported="false"
+            android:theme="@android:style/Theme.Material.Light.NoActionBar"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden" />
+        <receiver android:name="io.github.etherealnymph.updates.AppUpdateActivity$Result" android:exported="false" />
         <activity android:name=".MainActivity"
             android:exported="true"
             android:resizeableActivity="true"

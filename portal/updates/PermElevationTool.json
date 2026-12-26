@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "app": "PermElevationTool",
+  "published": "2026-12-26",
+  "notes": "可在设置中检查更新。安装前请先保存工作。新版会保留个人数据和设置。",
+  "notesEn": "Check for updates in Settings. Save your work before installing. Personal data and preferences are retained.",
+  "windows": {
+    "version": "1.0.1",
+    "file": "PermElevationTool_WinEXE_Builder.zip",
+    "size": 303543,
+    "sha256": "832b4c7e95a4b504276beecbda5eee573c479d9310bb5046a8fceccffbbaa9e6",
+    "signature": "QSdNfMuGBn7X8jlebcFvIgjlTIKW6veEI+UFx/QC/mUTer+muNXheVn1i7XRWw+fLRZpNpFWRJI2faifpAuZqqTMEAYZCUDbz/W4GSiWHczKf1oixRwAijiTL4qTeiGvfVimm7iVT3DGnpc34DkY1E8+jPbI4oAtqoCri5kzbKkEUzavrcElY0zvzaKf4BYvSz0oXVcQ5D4wBI6IQZkLuYlyPfpyQGuhd8hSDHw7J94UtFYTRksMqLjClohbFF6WHBI523Uxrc0OIhisp8DlsZ65NQVNMlM99dHKo5ANpkvgpA9j8UhCPb56ABs1wdp4vSAODwQ1+f/5cV4yGiy/JHepqkxYtyxTnVt4vMfnh4ivFeUaD/X5yCcGiIAaJM57Ww/5rYBSUlxo6DY+DgOiNceKyb3eOBsWFcQ1vTTCPs4X56h+/uAHnCsmvKdOGkKuF8BFHyD/JYTS8peeW9b3HRtT12IrnrZoJa0+AS2hSiaAq14001qXhjOZl+vEX6fh"
+  }
+}

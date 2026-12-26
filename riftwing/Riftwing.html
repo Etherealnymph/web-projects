@@ -117,6 +117,8 @@ kbd{font:600 .96em Space,"Microsoft YaHei UI",sans-serif;color:var(--ink);border
 .boxhead button{background:none;border-color:transparent}
 .boxfoot{font-size:.9rem;color:var(--dim);margin-top:1.6rem}
 .boxfoot .secondary,#reload{width:auto;min-width:7rem;padding:0 1.2em;color:var(--accent);min-height:2.76rem}
+.release-info{display:flex;gap:.5rem 1.6rem;flex-wrap:wrap;margin-top:1rem;font-size:.875rem;color:var(--dim);font-variant-numeric:tabular-nums}
+.release-info span{white-space:nowrap}
 .author{display:inline-flex;align-items:center;min-height:2.5rem;margin-top:.75rem;padding:0 .85rem;border:1px solid currentColor;border-radius:.6rem;color:var(--accent);font-size:.9rem;text-decoration:none}
 .author:hover,.author:focus-visible{text-decoration:underline;text-underline-offset:.2em}
 .textbtn{color:var(--dim)}
@@ -472,7 +474,8 @@ SOFTWARE.
         <label>音乐音量<output for="music"></output><input id="music" type="range" min="0" max="100" step="5"></label>
         <div class="checks"><label><input type="checkbox" id="shake">镜头震动</label><label><input type="checkbox" id="cockpit">驾驶舱</label></div>
       </div>
-      <a class="author" href="https://etherealnymph.github.io/web-projects/index.html" target="_blank" rel="noopener noreferrer">作者 · Etherealnymph ↗</a>
+      <div class="release-info"><span>版本号 <bdi>1.0.2</bdi></span><span>更新日期 <time datetime="2026-12-26">2026-12-26</time></span></div>
+      <button type="button" data-eth-update="Riftwing" data-installed="1.0.2" style="display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;line-height:1.4;width:100%;box-sizing:border-box;background:rgba(102,128,224,.15);color:inherit;padding:9px 14px;margin:10px auto;border:1px solid rgba(106,140,215,.5);border-radius:12px;font:inherit;cursor:pointer">检查更新</button><a class="author" href="https://etherealnymph.github.io/web-projects/index.html" target="_blank" rel="noopener noreferrer">作者 Etherealnymph ↗</a>
       <p class="note" id="sizeNote">默认大小在下次启动桌面版时生效。</p>
       <p class="note" id="storageNote" hidden>无法保存设置，本次游戏中仍可使用。</p>
       <div class="boxfoot"><button class="textbtn" data-action="reset">恢复默认</button><button class="secondary" data-action="back">完成</button></div>
@@ -2813,6 +2816,106 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 
 </script>
   <script>
+/* Release checks are opt-in. The native bridge accepts no filenames, versions or URLs. */
+(() => {
+  'use strict';
+  const names = ['FolioNest','InkRun','OrbitPix','PocketArcade','Starbloom','FieldDrift','Riftwing'];
+  const project = 'https://etherealnymph.github.io/web-projects/';
+  function cmp(a,b) {
+    const right = b.split('.').map(Number);
+    for (const [i,v] of a.split('.').map(Number).entries()) if (v !== right[i]) return v-right[i];
+    return 0;
+  }
+  function check(app,version) {
+    if (!names.includes(app) || !/^\d+\.\d+\.\d+$/.test(version)) return;
+    if (window.parent !== window && /\/extra\/(starbloom|field-drift)\//.test(location.pathname)) {
+      parent.postMessage('pocket:check-updates', location.origin==='null'?'*':location.origin);
+      return;
+    }
+    // Chromium also defines window.Ink. Look up only the bridge for this app.
+    const bridge = ({InkRun:window.Ink,FolioNest:window.FolioBridge,
+      OrbitPix:window.OrbitAndroid,PocketArcade:window.ArcadeStyle})[app];
+    if (typeof bridge?.checkForUpdates === 'function') {bridge.checkForUpdates();return;}
+    if (window.chrome?.webview?.postMessage) {window.chrome.webview.postMessage('ethereal:updates');return;}
+    if (document.querySelector('dialog[data-release-check]')) return;
+    const dialog = document.createElement('dialog');
+    dialog.dataset.releaseCheck = app;
+    dialog.setAttribute('aria-label','软件更新');
+    dialog.style.cssText='position:fixed;inset:0;margin:auto;width:min(380px,calc(100vw - 28px));height:fit-content;max-height:88dvh;max-width:92vw;box-sizing:border-box;padding:0;overflow:auto;border-radius:20px;border:1px solid #94a3bb66;background:#182138;color:#f5f8ff;box-shadow:0 18px 70px #080e2255;text-align:left;line-height:1.6;font:16px/1.6 system-ui,sans-serif;z-index:2147483647';
+    dialog.innerHTML='<div style="display:grid;gap:14px;padding:22px"><span style="color:#c3cdf1;font:500 14px/1.6 system-ui"></span>'+
+      '<strong role="status" aria-live="polite" style="color:inherit;font:650 22px/1.4 system-ui">正在检查版本…</strong>'+
+      '<div style="color:#d6def6;font:400 15px/1.7 system-ui;white-space:pre-wrap;overflow-wrap:anywhere"></div>'+
+      '<div style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px"></div></div>';
+    const [caption,title,body,buttons] = dialog.firstElementChild.children;
+    if (matchMedia('(prefers-color-scheme: light)').matches) {
+      dialog.style.background='#fff';
+      dialog.style.color='#182138';
+      caption.style.color=body.style.color='#46557b';
+    }
+    caption.textContent = app+'   ·   当前版本 '+version;
+    const ctrl=new AbortController();
+    let timer;
+    const close=()=>{ctrl.abort();clearTimeout(timer);if(dialog.open)dialog.close();dialog.remove()};
+    const add=(text,action,primary=false)=>{
+      const b=document.createElement('button');
+      b.type='button';b.textContent=text;
+      b.style.cssText='display:inline-flex;align-items:center;justify-content:center;min-width:78px;width:auto;height:auto;max-width:100%;padding:9px 14px;min-height:44px;border:1px solid #8697cd77;cursor:pointer;border-radius:12px;font:600 15px/1.4 system-ui;position:static;'+(primary?'color:white;background:#4050b7':'background:transparent;color:inherit');
+      b.addEventListener('click',()=>{close();action?.()});
+      buttons.appendChild(b);
+      return b;
+    };
+    add('关闭');
+    dialog.addEventListener('close',close,{once:true});
+    document.body.appendChild(dialog);
+    if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');
+    const online=/^https?:$/.test(location.protocol);
+    const path=app==='PocketArcade'||app==='OrbitPix'?'../../':'../';
+    const base=online?new URL(path,location.href):new URL(project);
+    const manifest=new URL('portal/updates/'+app+'.json',base);
+    timer=setTimeout(()=>ctrl.abort(),12000);
+    fetch(manifest.href,{credentials:'omit',cache:'no-store',redirect:'error',signal:ctrl.signal})
+      .then(r=>{if(!r.ok)throw Error('unavailable');return r.json()})
+      .then(doc=>{
+        if(!dialog.isConnected)return;
+        const v=doc.web?.version;
+        if (doc.schema!==1 || doc.app!==app || typeof v!=='string' || !/^\d+\.\d+\.\d+$/.test(v)) throw Error('invalid');
+        if (cmp(v,version)<=0) {
+          title.textContent='暂无新版本';
+          body.textContent='发布版本 '+v+'。当前页面可以继续使用。';
+        } else {
+          title.textContent='发现新版本 '+v;
+          body.textContent=String(doc.notes||'').slice(0,360)+'\n请先保存正在编辑的内容。更新会重新载入网页。';
+          if (online) add('刷新到新版',()=>{
+            const url=new URL(location.href);
+            url.searchParams.set('release',v);
+            location.replace(url.href);
+          },true);
+          else add('打开下载中心',()=>window.open(project+'portal/downloads.html','_blank','noopener,noreferrer'),true);
+        }
+      })
+      .catch(()=>{
+        if(!dialog.isConnected)return;
+        title.textContent='暂时无法检查更新';
+        body.textContent=online?'网络不可用或发布清单尚未上线。当前页面可以继续使用。':'本地文件无法读取发布清单时，可以在下载中心查看新版。';
+        add('重试',()=>check(app,version),true);
+      }).finally(()=>clearTimeout(timer));
+  }
+  window.addEventListener('click',e=>{
+    const el=e.target.closest?.('[data-eth-update]');
+    if(!el || !e.isTrusted) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    check(el.dataset.ethUpdate,el.dataset.installed);
+  },true);
+  window.addEventListener('message',e=>{
+    if(e.data!=='pocket:check-updates'||e.source!==document.querySelector('#extra iframe')?.contentWindow || e.origin!==location.origin)return;
+    const version=document.documentElement.dataset.arcadeVersion;
+    if (version) check('PocketArcade',version);
+  });
+})();
+
+</script>
+<script>
 (function(){
   'use strict';
   const $=id=>document.getElementById(id),all=s=>Array.from(document.querySelectorAll(s));

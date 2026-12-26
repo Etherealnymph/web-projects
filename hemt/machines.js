@@ -210,8 +210,16 @@ function airJets(tool){
     rims.dispose();rims.geometry.dispose();rims.material.dispose()
   }}
 }
-function buildMachine(cycle,tool,monitor,wafer){
-  const {kind,n,p}=cycle,T=THREE
+// The operator approaches an assembled, parked machine. Starting the cycle
+// binds the current recipe to that exact mechanism, including both glass doors.
+function buildMachine(cycle,tool,monitor,wafer,parked){
+  const rig=parked||assembleMachine(cycle,tool,monitor,wafer)
+  rig.start?.(cycle)
+  return rig
+}
+function assembleMachine(cycle,tool,monitor,wafer){
+  const {kind,n}=cycle,T=THREE
+  let p=cycle.p
   if(kind==='air')return airJets(tool)
   const materials=new Map(),geometries=new Set(),cube=new T.BoxGeometry(),drum=new T.CylinderGeometry(1,1,1,44)
   function sub(parent,x=0,y=0,z=0){
@@ -274,7 +282,7 @@ function buildMachine(cycle,tool,monitor,wafer){
     mesh(cassette,new T.TorusGeometry(.244,.007,6,64),0xb6dfed,0,.115,0).rotation.x=-Math.PI/2
     box(cassette,0xf1f6fa,0,.028,.25,.171,.034,.012)
     repeat(cassette,cube,0x0f3448,15,j=>[(j-7)*.009,.028,.257,j%3?.003:.007,.023,.003])
-    return {update(f){
+    return {root:rack,park(){this.update(cycle.frame(0))},update(f){
       const travel=.62*f.drawer
       slide.position.z=travel
       for(const rail of rails){rail.position.z=travel/2;rail.scale.z=.51+travel}
@@ -622,9 +630,21 @@ function buildMachine(cycle,tool,monitor,wafer){
   }
   const display=document.createElement('canvas');display.width=512;display.height=400
   const map=new T.CanvasTexture(display),original=monitor.material.map
-  map.colorSpace=T.SRGBColorSpace;map.generateMipmaps=false;map.minFilter=T.LinearFilter;monitor.material.map=map
+  map.colorSpace=T.SRGBColorSpace;map.generateMipmaps=false;map.minFilter=T.LinearFilter
   let last=-1,powerCut=false
-  return {update(f){
+  return {root,carrier,gates,
+  start(next){
+    cycle=next;p=next.p;last=-1
+    monitor.material.map=map
+    lamp.visible=true;disk.visible=true
+  },
+  park(loaded=false){
+    monitor.material.map=original
+    this.update(cycle.frame(0))
+    lamp.visible=false
+    disk.visible=loaded
+  },
+  update(f){
     if(state.power.main&&powerCut)root.traverse(o=>{
       if(o.userData.restoreSupply){o.visible=true;delete o.userData.restoreSupply}
     })
@@ -649,7 +669,7 @@ function buildMachine(cycle,tool,monitor,wafer){
     const support=faceDown?.612:-.582,end=carrier.position.y+(faceDown?.104:-.104)
     base.visible=f.load>.97
     base.position.set(carrier.position.x,(support+end)*.5,0);base.scale.y=Math.max(.001,Math.abs(support-end))
-    if(Math.abs(f.time-last)>.085||f.ratio===1){
+    if(monitor.material.map===map&&(Math.abs(f.time-last)>.085||f.ratio===1)){
       machineDisplay(display.getContext('2d'),cycle,f);map.needsUpdate=true;last=f.time
     }
   },dispose(){

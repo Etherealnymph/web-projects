@@ -11,7 +11,7 @@ const onlineLibrary = (() => {
     ['Rune Relay','PocketArcade/web/extra/runes.html','解谜','移动符文，改写路径规则','Baba Is You 推箱子','runes'],
     ['Hexbloom','PocketArcade/web/extra/hex.html','棋类','六角领地 · 季节与花潮','Slay 策略','hex'],
     ['Field Drift','field-drift','竞技','磁场穿梭 · 收集星核','电磁场','field-drift/index'],
-    ['Starbloom','starbloom','漫游','自由骑乘 · 月宫传说','Etherealnymph 鲸鱼 青龙 凤凰 嫦娥 跟随动物 自由操控 飞行 滑杆 悬停','starbloom/index'],
+    ['Starbloom','starbloom','漫游','星球登陆 · 自由骑乘','Etherealnymph 鲸鱼 青龙 凤凰 嫦娥 跟随动物 自由操控 飞行 地球 城市 建设 攻城 月宫 存档 滑杆 悬停','starbloom/index'],
     ['Perilune','lunar-descent','竞技','近月点 · 驾驶登月舱'],
     ['Riftwing','riftwing','竞技','太空飞行射击'],
     ['Emberfall','emberfall','竞技','烽火山河 · 战场策略'],
@@ -40,7 +40,11 @@ const onlineLibrary = (() => {
     ['Shanghai','shanghai.kunkun1023.xyz/','漫游','漫游计划 · 上海陆家嘴'],
     ['Modu City','modu.city/','漫游','魔都漫游'],
     ['Baba Is You','hempuli.itch.io/baba','解谜','Hempuli · 官方下载页','规则解谜',null,true],
-    ['Slay','www.windowsgames.co.uk/slay.html','棋类','Sean O’Connor · 官方下载页','六角领地策略',null,true]
+    ['Slay','www.windowsgames.co.uk/slay.html','棋类','Sean O’Connor · 官方下载页','六角领地策略',null,true],
+    ['Breakwater','breakwater','竞技','潮汐战线 · 海陆协同','抢滩 战场 100v100'],
+    ['SkyArc','skyarc','漫游','远空航线 · 驾机巡航','飞机 飞行 模拟'],
+    ['Signal Journey','signal-journey','解谜','信号之旅 · 电路实验','信号完整性 波形'],
+    ['SimQuest','simquest','解谜','仿真闯关 · 芯片设计','模拟 数字电路 SPICE']
   ].map(([name,path,type,note,keys='',local,product])=>{
     const site=!path.split('/')[0].includes('.');
     return {name,type,note,local,site,product,search:[name,note,type,keys].join(' ').toLowerCase(),

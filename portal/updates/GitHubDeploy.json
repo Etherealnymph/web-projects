@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "app": "GitHubDeploy",
+  "published": "2026-12-26",
+  "notes": "可在设置中检查更新。安装前请先保存工作。新版会保留个人数据和设置。",
+  "notesEn": "Check for updates in Settings. Save your work before installing. Personal data and preferences are retained.",
+  "windows": {
+    "version": "1.0.1",
+    "file": "deploy-to-github.zip",
+    "size": 23488745,
+    "sha256": "52824089ca953a06cae46efdfbfe914b1f977b4876a2f428cb88f7b40db78be6",
+    "signature": "E2TN8nrolSNCeMfpf4whpfFnhbCgTS6x0hMfIwpLB8ADR4LUgL+Usfz8iCXG7xIP3H7HxsMjqUw57VEiCedEZz3z2hqgkv2GoMAyG6JVfcWiXII8h9kpW1G3hLz7YQT+rbMe6ja39Nk797yClpKU6XbpjMGseH4ind2kmpge34lILEsehxhP77c0vnPuubsk7XktTa93Sz/ND7GGdr3Ds/QHuhgl5c33bQo4P5t7W9UgBWdQJmmANB1p2INRNLt7Z5YUwb/v1f6+Ol722tpLVtIjVJ9+Zx0ulFPYZbrJraJB9lf4nu1tbnhd4fauruMfxk/U+D8qjhFsvWZplyZJpgDkzRCg7nk0JDkel3NfcLMEhEu2R3NJlTcDpODJuu3vLGfC+wdEY8rJ/kLxLJ1u8qk6jmE82H+PE072BAwIs5VLL3B0yWUTxK2qq1EKaxqNuASrZ6w1+vEcqTcw3d/6Q6rXJ+nKqzWV99I/Mx+UcS2DqBsRTKW6aDpx8aZwjkqn"
+  }
+}

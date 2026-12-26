@@ -295,13 +295,15 @@ public final class MainActivity extends Activity {
         setting(ui,"字体大小","font",sizes);
         setting(ui,"默认窗口宽度","width",widths);
         put(ui,text("实际窗口由系统管理，内容宽度会适应手机或平板。",12,false,muted),10);
-        put(panel,button("作者 · Etherealnymph ↗",false,()->{
+        put(panel,button("检查更新",false,()->io.github.etherealnymph.updates.AppUpdateActivity.open(this)),16);
+        put(panel,button("作者 Etherealnymph ↗",false,()->{
             try { startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(Harbor.AUTHOR_URL))); }
             catch (ActivityNotFoundException | SecurityException e) {
                 Toast.makeText(this,"没有可用的浏览器",Toast.LENGTH_SHORT).show();
             }
         }),16);
-        put(panel,text("StreamHarbor  "+Harbor.VERSION+"    ·    仅在设备本地处理",12,false,muted),19);
+        put(panel,text("版本号  "+Harbor.VERSION+"      更新日期  "+Harbor.RELEASE_DATE,13,false,ink),16);
+        put(panel,text("仅在设备本地处理",12,false,muted),6);
     }
     private void setting(LinearLayout parent,String title,String key,String[] labels) {
         put(parent,text(title+"  ▾",13,false,muted),14);

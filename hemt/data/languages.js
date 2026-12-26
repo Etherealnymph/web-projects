@@ -110,6 +110,7 @@ const labPhrases={
   "环境音效已开启":["Ambient sound on","環境音を有効にしました"],
   "音效已关闭":["Sound off","消音しました"],
   "当前浏览器无法切换全屏":["Fullscreen is unavailable in this browser","このブラウザーでは全画面にできません"],
+  "三维场景加载中 · 可先操作":["3D loading · Controls ready","3D 読込中 · 操作できます"],
   "二维俯视 · 三维渲染不可用":["2D plan · 3D unavailable","平面図 · 3D 使用不可"],
   "已切到二维俯视，可继续行走和实验":["Switched to the floor plan. You can keep walking and working","平面図に切り替えました。引き続き移動や実験ができます"],
   "三维渲染已恢复":["3D view restored","3D 表示を復元しました"],

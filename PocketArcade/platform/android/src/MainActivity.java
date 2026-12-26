@@ -152,7 +152,102 @@ public final class MainActivity extends Activity {
         positionGame();
         online.loadUrl(url);
     }
+    // Only the bundled, network-blocked WebView receives this bridge. The online
+    // WebView has no interfaces and cannot request a file or choose its target.
+    private static final int WRITE_JOURNEY = 7201, READ_JOURNEY = 7202, MAX_JOURNEY = 1000000;
+    private int pendingJourney;
+    private byte[] outgoing;
+    private void journeyNotice(String message) {
+        android.widget.Toast.makeText(this, message, android.widget.Toast.LENGTH_SHORT).show();
+    }
+    private static boolean isJourney(String raw) {
+        if (raw == null || raw.isEmpty() || raw.length() > MAX_JOURNEY) return false;
+        try {
+            org.json.JSONObject data = new org.json.JSONObject(raw);
+            return "starbloom-journey".equals(data.optString("format")) && data.optInt("version") == 1
+                    && data.optJSONArray("pos") != null && data.optJSONArray("angles") != null
+                    && data.optJSONObject("buildings") != null;
+        } catch (org.json.JSONException | StackOverflowError invalid) { return false; }
+    }
+    private void chooseJourney(int code, byte[] data) {
+        if (pendingJourney != 0 || page == null || game != null || isFinishing() || !ENTRY.equals(page.getUrl())) return;
+        boolean save = code == WRITE_JOURNEY;
+        Intent picker = new Intent(save ? Intent.ACTION_CREATE_DOCUMENT : Intent.ACTION_OPEN_DOCUMENT)
+                .addCategory(Intent.CATEGORY_OPENABLE).setType(save ? "application/json" : "*/*");
+        if (save) picker.putExtra(Intent.EXTRA_TITLE, "Starbloom-" + System.currentTimeMillis() + ".json");
+        else picker.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"application/json","text/plain","application/octet-stream"});
+        pendingJourney = code;
+        outgoing = data;
+        try { startActivityForResult(picker, code); }
+        catch (android.content.ActivityNotFoundException | SecurityException unavailable) {
+            pendingJourney = 0; outgoing = null;
+            journeyNotice("没有可用的系统文件选择器");
+        }
+    }
+    @Override protected void onActivityResult(int code, int result, Intent data) {
+        super.onActivityResult(code,result,data);
+        if (code != WRITE_JOURNEY && code != READ_JOURNEY) return;
+        if (code != pendingJourney) {
+            if (result == RESULT_OK) journeyNotice("游戏已重新载入，请重试存档操作");
+            return;
+        }
+        byte[] bytes = outgoing;
+        pendingJourney = 0;
+        outgoing = null;
+        if (result != RESULT_OK || data == null || data.getData() == null) return;
+        Uri target = data.getData();
+        if (!"content".equals(target.getScheme())) { journeyNotice("请选择文档目录中的文件"); return; }
+        new Thread(() -> {
+            try {
+                if (code == WRITE_JOURNEY) {
+                    try (java.io.OutputStream out = getContentResolver().openOutputStream(target, "wt")) {
+                        if (out == null || bytes == null) throw new IOException();
+                        out.write(bytes);
+                    }
+                    runOnUiThread(() -> journeyNotice("已导出 Starbloom 进度"));
+                    return;
+                }
+                java.io.ByteArrayOutputStream content = new java.io.ByteArrayOutputStream();
+                try (java.io.InputStream in = getContentResolver().openInputStream(target)) {
+                    if (in == null) throw new IOException();
+                    byte[] buffer = new byte[8192]; int n;
+                    while ((n = in.read(buffer)) > 0) {
+                        if (content.size() + n > MAX_JOURNEY) throw new IOException();
+                        content.write(buffer,0,n);
+                    }
+                }
+                String raw = content.toString("UTF-8");
+                if (!isJourney(raw)) throw new IOException();
+                // Deliver data only to the current local Starbloom frame. All world
+                // fields are validated in readJourney before modifying the scene.
+                String base64 = android.util.Base64.encodeToString(content.toByteArray(), android.util.Base64.NO_WRAP);
+                runOnUiThread(() -> {
+                    if (page == null || game != null || !ENTRY.equals(page.getUrl())) return;
+                    page.evaluateJavascript("(()=>{const f=document.querySelector('#extra:not([hidden]) iframe');"
+                            +"if(f?.getAttribute('src')!=='extra/starbloom/index.html')return false;"
+                            +"f.contentWindow.postMessage({type:'starbloom-load',bytes:'"+base64+"'},location.origin);return true})()",
+                            done -> { if (!"true".equals(done)) journeyNotice("请重新打开 Starbloom 后再导入"); });
+                });
+            } catch (IOException | SecurityException | IllegalArgumentException error) {
+                runOnUiThread(() -> journeyNotice(code == READ_JOURNEY ?
+                    "无法读取，请选择 1 MB 以内的 Starbloom JSON 存档" : "未写入存档，请更换位置重试"));
+            }
+        }, "Starbloom-file").start();
+    }
+
     public final class Style {
+        @android.webkit.JavascriptInterface public void checkForUpdates() {
+            io.github.etherealnymph.updates.AppUpdateActivity.open(MainActivity.this);
+        }
+        @android.webkit.JavascriptInterface public void exportJourney(String json) {
+            if (!isJourney(json)) { runOnUiThread(() -> journeyNotice("存档内容无效或过大")); return; }
+            byte[] bytes=json.getBytes(java.nio.charset.StandardCharsets.UTF_8);
+            if (bytes.length > MAX_JOURNEY) { runOnUiThread(() -> journeyNotice("存档超过 1 MB")); return; }
+            runOnUiThread(() -> chooseJourney(WRITE_JOURNEY,bytes));
+        }
+        @android.webkit.JavascriptInterface public void importJourney() {
+            runOnUiThread(() -> chooseJourney(READ_JOURNEY,null));
+        }
         @android.webkit.JavascriptInterface public void online(String action,int ticket,int index,int top){
             runOnUiThread(()->command(action,ticket,index,top));
         }

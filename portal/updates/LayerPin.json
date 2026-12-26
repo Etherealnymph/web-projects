@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "app": "LayerPin",
+  "published": "2026-12-26",
+  "notes": "可在设置中检查更新。安装前请先保存工作。新版会保留个人数据和设置。",
+  "notesEn": "Check for updates in Settings. Save your work before installing. Personal data and preferences are retained.",
+  "windows": {
+    "version": "1.1.1",
+    "file": "LayerPin.zip",
+    "size": 764634,
+    "sha256": "f36af5e4434eb6c1ccdadb9f87a0299fe7d5ff5f4625b5b470f105bcec3f09fa",
+    "signature": "YY/V0xWizyoqyMKfXKfngnizYMRzCRMR8CzqjSUY/GgxXQiFMNYpnzRfbKdAXsgJqKzZjKv52clY472mb6+PJ4ds37M5JUtyNP0fJjE6KO+w+4zsQyC4AWcmcnj9arbeNZ0fPJkvVFYW4qE15xNT+bpZN6B7nhSv/f2jF1k3HLtVvegodv3KfLhrzTUiau0MZsHDb6/EuBOsZ4ushStxTVaJ1kuh947C4FEOaWMaVo8/UsZPaJCdm3WCLxyqxcRT2UowqwRTY/wCYPrg2IpeJ42/QQJyKyc3hyD2b1yYemAn9bcVpwzT1aKmQmf9ryj6ibjPnAwxXLrUgQf+Wjkz73xZxyh0OKBIwu7c5fvy49nhF65+NTzdoCTLDGJiI31rJDTSi/tHUjPfm7zPOS2NdLn9J3MVGzyf2AgD7PpcruS8SaSiNr5yjUyzdXJ1XIuYtVnZNRdidSnku8jtPZAkyNE0Tc4nMkV3aYL9Le1e4t7XYDBM07ki2pxSum2fROEq"
+  }
+}

@@ -53,8 +53,9 @@ function position({x,z,yaw,nearby,dx,dy,visible,guide,moving,mask}){
   const mobile=$('#room').clientWidth<690
   marker.hidden=watch.on||!visible||dx<.09||dx>.91||dy<-.07||dy>.79||guide.distance>6||moving
   if(!marker.hidden){
-    marker.style.left=Math.max(.18,Math.min(.82,dx+(mobile?.21:.066)))*100+'%'
-    marker.style.top=Math.max(mobile?.264:.13,dy-.04)*100+'%'
+    // In the plan the marker sits on the floor ring, not next to a wall sign.
+    marker.style.left=(lab?.plan?dx:Math.max(.18,Math.min(.82,dx+(mobile?.21:.066))))*100+'%'
+    marker.style.top=(lab?.plan?dy:Math.max(mobile?.264:.13,dy-.04))*100+'%'
     ui.write($('#distance'),needsPanel()?'00 · 配电箱':two(Math.min(journey.length-1,state.stage+1))+' · '+n.tool)
   }
   pointer.hidden=nearby&&!moving
@@ -67,7 +68,8 @@ function position({x,z,yaw,nearby,dx,dy,visible,guide,moving,mask}){
 }
 function drawPlan(x,z,yaw,mask,path){
   const g=$('#map canvas').getContext('2d'),outside=z>=7||z>shower.inner&&Math.abs(x-shower.x)<1
-  const point=outside?(x,z)=>[17+(x+5)*18.5,21+(z-shower.inner)*24.6]:(x,z)=>[19+(x+5)*18,17+(z+15)*11.45]
+  const origin=Math.max(line.back,Math.min(-16,z-12))
+  const point=outside?(x,z)=>[17+(x+5)*18.5,21+(z-shower.inner)*24.6]:(x,z)=>[19+(x+5)*18,17+(z-origin)*10.7]
   g.clearRect(0,0,330,292);g.fillStyle='#16334b';g.fillRect(6,8,318,276)
   g.fillStyle='#223f53'
   for(const box of obstacles){
@@ -87,6 +89,7 @@ function drawPlan(x,z,yaw,mask,path){
     const n=journey.find(n=>n.station===id&&n.index>=state.stage)||journey.find(n=>n.station===id)
     if(!n)return
     let [a,b]=point(sx,sz)
+    if(!outside&&(b<13||b>278))return
     a=Math.max(33,Math.min(298,a));b=Math.max(25,Math.min(260,b))
     g.fillStyle=id===locationId()?'#65f3d4':'#45647e'
     g.fillRect(a-(outside?25:18),b-14,outside?50:36,28)

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "app": "TaskHarbor",
+  "published": "2026-12-26",
+  "notes": "新增手动更新。可下载新版或选择本地 APK，校验后由系统确认安装，保留现有数据。",
+  "notesEn": "Check for updates or choose a local APK. Verify and confirm the upgrade in Android without uninstalling.",
+  "android": {
+    "package": "com.etherealnymph.taskharbor",
+    "versionCode": 3,
+    "versionName": "1.0.2",
+    "certificateSHA256": "0fa5bc925891c1a5fd0b59e4436a5555fa6746c523512dd1a2719940b59d00f0",
+    "size": 123604,
+    "sha256": "e5a12c393fecc8db82d39956af2b6710ded90f32da2e820e7b4464c0eaed6c59",
+    "file": "TaskHarbor-1.0.2.apk"
+  }
+}

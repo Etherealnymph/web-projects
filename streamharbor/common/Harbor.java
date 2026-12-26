@@ -11,7 +11,8 @@ import java.util.zip.GZIPInputStream;
 /** The network and transfer core is shared by both clients. */
 public final class Harbor {
     private Harbor() {}
-    public static final String VERSION = "1.0.0";
+    public static final String VERSION = "1.0.3";
+    public static final String RELEASE_DATE = "2026-12-26";
     public static final String AUTHOR_URL = "https://etherealnymph.github.io/web-projects/index.html";
     static final String UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36";
     public static class Problem extends IOException {

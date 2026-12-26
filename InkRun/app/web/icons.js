@@ -1,5 +1,7 @@
 // All icons use the text colour of their control. The application mark uses the brand gradient.
 const paths={
+  book:'M12 6Q7 2 2 5v14q5-3 10 1 5-4 10-1V5q-5-3-10 1v14',
+  left:'M15 5l-7 7 7 7',
   search:'M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 1 1 13 0M15.3 15.3 21 21',
   plus:'M5 12h14M12 5v14',
   folder:'M3 17V6a2 2 0 0 1 2-2h5l2 2.6h7a2 2 0 0 1 2 2v1M3 18l2.8-8h16l-3 9H4a1 1 0 0 1-1-1',

@@ -2,8 +2,12 @@ param([string]$OutputDirectory = $PSScriptRoot)
 $ErrorActionPreference = 'Stop'
 $work = New-Item -ItemType Directory -Path (Join-Path ([System.IO.Path]::GetTempPath()) ('deploy-build-' + [guid]::NewGuid()))
 $dist = Join-Path $work.FullName 'dist'
+& "$PSScriptRoot\UpdateClient\build-client.cmd"
+if ($LASTEXITCODE) { throw 'Could not build update client' }
 $options = @(
+    '--add-data', "$(Join-Path $PSScriptRoot 'UpdateClient/UpdateAgent.exe');UpdateClient",
     '--onedir', '--windowed', '--contents-directory', 'deploy-to-github-runtime', '--log-level', 'WARN',
+    '--version-file', (Join-Path $PSScriptRoot 'version.txt'),
     '--name', 'deploy-to-github', '--icon', (Join-Path $PSScriptRoot 'icon.ico'),
     '--add-data', "$(Join-Path $PSScriptRoot 'icon.png');.",
     '--specpath', $work.FullName, '--workpath', $work.FullName, '--distpath', $dist,

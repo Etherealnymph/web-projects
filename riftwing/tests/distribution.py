@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 web = (ROOT / "Riftwing.html").read_bytes()
 page = web.decode("utf-8")
 exe = (ROOT / "windows/Riftwing.exe").read_bytes()
+assert "版本号 <bdi>1.0.2</bdi>".encode() in web and b'2026-12-26' in web
 assert web in exe, "Desktop must contain the latest web build."
 assert b'MZ' == exe[:2]
 for name in ("Microsoft.Web.WebView2.Core.dll", "Microsoft.Web.WebView2.WinForms.dll",

@@ -39,7 +39,7 @@ for(const name of ['worker','main']) {
     if(match)used.add(match[1]);
   }
 }
-const entries=['InkRun 1.2.0 · 开源许可与来源',
+const entries=['InkRun 1.3.1 · 开源许可与来源',
   'Pyodide 0.27.7 · MPL-2.0\nhttps://github.com/pyodide/pyodide/tree/0.27.7\nCPython 3.12.7\nhttps://github.com/python/cpython/tree/v3.12.7\n以上组件以原始构建形式分发，源代码见相应链接。'];
 if(existsSync('app/notices')) for(const file of readdirSync('app/notices')) entries.push(read('app/notices/'+file));
 const licenses=new Map();

@@ -111,8 +111,14 @@
   const pages = [
     [...posters.children],
     [
+      ["FolioNest/index.html","FolioNest","图书馆","用一句话找回读过的那一页","FolioNest/public/icon.svg","folio"],
+      ["inkrun-online/index.html","InkRun","在线运行","读书、写 Markdown 和代码","SuiteKit/previews/symbols.png","inkrun"],
+      ["hemt/index.html","晶圆工坊","第一人称实验","从更衣风淋到 GaN HEMT 测试","hemt/room.jpg","hemt"],
+      ["humanbench/index.html","HumanBench","人脑算力测试","用 27 道大模型评测题考考自己","portal/assets/covers/humanbench-640.webp","humanbench"]
+    ],
+    [
       ["field-drift/index.html","Field Drift","磁场飞行","切换极性，飞越七条磁场航线","portal/assets/covers/field-drift-864.jpg"],
-      ["OrbitPix/app/index.html","OrbitPix","影像工作室","剪视频、修照片，生成双语字幕","OrbitPix/app/assets/icon-256.png","orbitpix"],
+      ["OrbitPix/app/index.html","OrbitPix","影像工作室","从照片和视频提取文字","OrbitPix/app/assets/icon-256.png","orbitpix"],
       ["ai-tools/index.html","AI 工具大全","智能助手","按用途找代码、创作和办公助手","portal/assets/covers/ai.webp","ai"]
     ],
     [
@@ -141,6 +147,7 @@
     current = (current + direction + pages.length) % pages.length;
     const items = pages[current];
     if (Array.isArray(items[0])) pages[current] = items.map(poster);
+    posters.classList.toggle("promos-four", pages[current].length === 4);
     posters.replaceChildren(...pages[current]);
     nav.querySelector("span").textContent = (current+1)+" / "+pages.length;
     document.dispatchEvent(new Event("portal:cards-rendered"));

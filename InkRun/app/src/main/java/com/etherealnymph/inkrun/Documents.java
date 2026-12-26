@@ -54,6 +54,7 @@ final class Documents {
             case "doc": return "application/msword";
             case "docx": return "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
             case "txt": return "text/plain";
+            case "md": case "markdown": return "text/markdown";
             case "html": case "htm": return "text/html";
             case "json": return "application/json";
             case "css": return "text/css";

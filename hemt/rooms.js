@@ -1,8 +1,7 @@
 // The suite is south of the clean bay. No swapping or hiding one room to enter another.
-function makeRooms({T,scene,box,cyl,panel,label,placards,flush,setParent,tools,wafer,screen,flat,ceiling,tailorKit,shadow}){
+function makeRooms({T,scene,labGroup,ensureBay,box,cyl,panel,label,placards,flush,setParent,tools,wafer,screen,flat,ceiling,tailorKit,shadow}){
   const pale=0xb9cedc,metal=0x54738a,dark=0x102e49,blue=0x166ca3,white=0xe7f2fa,teal=0x008e88
-  const suite=new T.Group(),labGroup=new T.Group(),leaves=[],sensors=[]
-  for(const object of [...scene.children])if(!object.isLight)labGroup.add(object)
+  const suite=new T.Group(),leaves=[],sensors=[]
   scene.add(labGroup,suite)
   function station(id){
     const [x,z,turn]=stations[id],g=new T.Group()
@@ -181,6 +180,7 @@ function makeRooms({T,scene,box,cyl,panel,label,placards,flush,setParent,tools,w
     const y=.571+j*.566
     box(0,y,.71,2.11,.065,.57,pale)
     for(const x of [-.62,0,.62]){
+      if(j===1&&x===0)continue // The retractable cassette occupies this shelf.
       cyl(x,y+.091,.739,.244,.11,blue)
       panel(x,y+.15,.74,.447,.447,wafer,-Math.PI/2)
       cyl(x,y+.19,.739,.082,.035,metal)
@@ -210,6 +210,7 @@ function makeRooms({T,scene,box,cyl,panel,label,placards,flush,setParent,tools,w
   return (values,mask,z,eye)=>{
     // Cull the far side only when the shared opaque wall and closed doors occlude it.
     labGroup.visible=z<10.08||mask!==0
+    if(labGroup.visible)ensureBay()
     jets.visible=!hidden(eye,shower.x,lastJet,.98)
     for(let i=0;i<4;i++){
       const {x,z:depth}=doors[i],travel=.946*values[i]

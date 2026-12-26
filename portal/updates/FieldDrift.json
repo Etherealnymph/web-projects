@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "app": "FieldDrift",
+  "published": "2026-12-26",
+  "notes": "可在设置中检查更新。安装前请先保存工作。新版会保留个人数据和设置。",
+  "notesEn": "Check for updates in Settings. Save your work before installing. Personal data and preferences are retained.",
+  "windows": {
+    "version": "1.0.2",
+    "file": "FieldDrift-1.0.2.zip",
+    "size": 728444,
+    "sha256": "586163cf36832cd0dbe078ef380e7a851f03f812006649b592f65404fb9d964a",
+    "signature": "kqXo8JXB58icECIt6azHONX8mZMqzXdf232tbSKm66E8sMMOq7u4fW6e2kfK9YIgiuxEsve+R57TMnoF5jPbN0Z8CAlFcYIWN0vwjknAy3JPmc08morsj7Ua6KfJpwU94PDV6Oa4KVTD+bhtnxzGC10t5XBnsAxlVk9jKyP/IOG2vVXSdyfHRU4i6apBJMkC4y03bkvcOK4pyJP8jSJ1KCqM+IRvaIV0ov+t1czAvDb8/5bpWg43TQMyVcmuPS4PPTQ1CVbfCJzQ0c/vaV8OacPtMvZR+rTh7TgMd1+SMci4B9Xhn4/wDFYpvcOIj5L41gKYhttAaeXRzqGsyAAFIovosNnbknrc+8cEdJwrYGXdccSuG5OiqtyQl8yM+AftWxzIb1YVcbB3hK0gEZnl1z1RqKGxiHzFpvm2KjL7MUrwG4W3D1xiZHRUQj2AmTe0mZN1VeszhsfLXB4TXNWfPYlMIcD0o0zOPiuuo0WxOPTvPHYoX+g9mroq/B+43LuC"
+  },
+  "web": {
+    "version": "1.0.2"
+  }
+}

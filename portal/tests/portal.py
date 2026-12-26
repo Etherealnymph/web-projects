@@ -4,6 +4,7 @@ from hashlib import sha256
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 from zipfile import ZipFile
+import json
 
 from playwright.sync_api import sync_playwright
 
@@ -68,9 +69,30 @@ def check_portal(page):
     assert set(checksums) == archives
     listed = []
     android_apps = directory.locator("#android .packages li, #cross .packages li")
-    assert android_apps.count() == 10
-    assert directory.locator("#inkrun a[download][href$='.apk']").get_attribute("href").endswith("InkRun-1.2.0.apk")
-    assert directory.locator("#inkrun a[download][href$='.zip']").get_attribute("href").endswith("InkRun-1.2.0.zip")
+    assert android_apps.count() == 11
+    channels = ROOT / "portal/updates"
+    products = directory.locator("#android .packages li, #cross .packages li, #windows .packages li")
+    assert products.count() == 21
+    ids = set()
+    for product in products.all():
+        name = product.locator("strong").first.inner_text().replace(" ", "")
+        assert name not in ids
+        ids.add(name)
+        release = json.loads((channels / (name + ".json")).read_text(encoding="utf8"))
+        assert release["schema"] == 1 and release["app"] == name
+        published = product.locator(".release").inner_text()
+        if "android" in release:
+            a = release["android"]
+            assert "v"+a["versionName"] == published
+            assert product.locator("a[download][href$='.apk']").get_attribute("href") == "assets/downloads/" + a["file"]
+        if "windows" in release:
+            package = release["windows"]
+            assert published == "v" + package["version"] and package["sha256"] == checksums[package["file"]]
+            assert product.locator("a[download][href^='../tools/']").get_attribute("href") == "../tools/" + package["file"]
+        else:
+            filename = name + "-" + release["android"]["versionName"] + ".zip"
+            assert product.locator("a[download][href$='.zip']").get_attribute("href") == "../tools/" + filename
+    assert ids == {p.stem for p in channels.glob("*.json")}
     for app in android_apps.all():
         apk = app.locator('a[download][href$=".apk"]').get_attribute("href")
         bundle = app.locator('a[download][href$=".zip"]').get_attribute("href")
@@ -137,13 +159,18 @@ def check_portal(page):
     for promo in page.locator(".promos .promo").all():
         key = promo.get_attribute("data-key")
         assert key in primary and promo.locator("a.entry").get_attribute("href") == key, key
-        check_local_link(promo.locator("img").get_attribute("src"))
+        cover = promo.locator("img")
+        check_local_link(cover.get_attribute("src"))
+        assert cover.evaluate("async image => { await image.decode(); return image.naturalWidth > 0 }"), key
     for width in (320, 360, 390, 680, 681, 710, 984, 1080, 1200, 1440):
         page.set_viewport_size({"width": width, "height": 812})
         assert page.evaluate("""() => {
             const rect = node => node.getBoundingClientRect();
             if (document.body.scrollWidth > innerWidth) return false;
-            return [...document.querySelectorAll(".promos .promo")].every(card => {
+            const cards = [...document.querySelectorAll(".promos .promo")];
+            const columns = new Set(cards.map(card => Math.round(rect(card).left))).size;
+            if (columns !== (innerWidth <= 680 ? 1 : innerWidth <= 1040 ? 2 : 4)) return false;
+            return cards.every(card => {
                 const box = rect(card), title = rect(card.querySelector("h3"));
                 const detail = rect(card.querySelector("p")), pin = rect(card.querySelector(".pin-btn"));
                 return card.querySelector("img").naturalWidth && box.left >= 0 && box.right <= innerWidth + 1 &&
@@ -162,8 +189,9 @@ def check_portal(page):
         check_local_link(new)
     latest = page.locator("#recentAdditions a").evaluate_all(
         "links => links.map(link => link.getAttribute('href'))")
-    assert latest[:3] == page.locator(".promos .promo").evaluate_all("rows => rows.map(n => n.dataset.key)")
-    assert len(latest) == len(set(latest)) == 28
+    assert latest[:4] == ["breakwater/index.html", "skyarc/index.html", "signal-journey/index.html", "simquest/index.html"]
+    assert latest[:4] == page.locator(".promos .promo").evaluate_all("rows => rows.map(n => n.dataset.key)")
+    assert len(latest) == len(set(latest)) == 34
     page.locator('#filters [data-group="latest"]').click()
     visible = []
     next_page = page.locator('#paging [aria-label="下一页"]')
@@ -178,23 +206,29 @@ def check_portal(page):
             break
         next_page.click()
     assert visible == latest
-    for word in ("变量名", "函数名", "自动配对", ".bat", "Shell"):
+    for word in ("变量名", "函数名", "自动配对", ".bat", "Shell", "Markdown", "分章"):
         page.fill("#filter", word)
-        assert page.locator('#entries [data-key="portal/downloads.html#inkrun"]').count() == 1, word
-    for word, key in (("氮化镓", "hemt/index.html"), ("WaferLab", "hemt/index.html"),
+        assert page.locator('#entries [data-key="inkrun-online/index.html"]').count() == 1, word
+    for word, key in (("AI 找书", "FolioNest/index.html"), ("双开", "FolioNest/index.html"),
+                      ("内嵌浏览器", "portal/downloads.html#layerpin"), ("100v100", "breakwater/index.html"), ("进近", "skyarc/index.html"),
+                      ("信号完整性", "signal-journey/index.html"), (".step", "simquest/index.html"),
+                      ("氮化镓", "hemt/index.html"), ("WaferLab", "hemt/index.html"),
                       ("人脑算力", "humanbench/index.html"), ("HumanBench", "humanbench/index.html"),
                       ("青龙", "starbloom/index.html"), ("月宫", "starbloom/index.html"),
                       ("默认浏览器", "portal/downloads.html"), ("PocketArcade", "portal/downloads.html")):
         page.fill("#filter", word)
         assert page.locator(f'#entries [data-key="{key}"]').count() == 1, word
     assert page.locator('#entries a[href="portal/downloads.html#pocketarcade"]').count() == 1
-    for word in ("视频剪辑", "配音", "双语字幕", "OrbitPix"):
+    for word in ("视频剪辑", "配音", "双语字幕", "OrbitPix", "照片转文字", "视频转文字"):
         page.fill("#filter", word)
         movie = page.locator('#entries [data-key="OrbitPix/app/index.html"]')
         assert movie.count() == 1, word
         assert movie.locator('a[href="OrbitPix/app/index.html#video"]').count() == 1, word
     page.fill("#filter", "AnalogIC")
-    assert page.locator("#entries a.entry").get_attribute("href") == ANALOGIC
+    # The download directory also indexes its AnalogIC skill package.
+    analog_hits = page.locator("#entries a.entry").evaluate_all(
+        "links => links.map(link => link.getAttribute('href'))")
+    assert sorted(analog_hits) == sorted([ANALOGIC, "portal/downloads.html"])
     pages = ["index.html", "courses/index.html", "portal/search.html", "portal/local-services.html", "portal/downloads.html"]
     pages.extend("portal/" + g["id"] + ".html" for g in groups)
     for path in pages:

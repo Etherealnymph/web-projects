@@ -107,6 +107,8 @@ kbd{font:600 .96em Space,"Microsoft YaHei UI",sans-serif;color:var(--ink);border
 .boxhead button{background:none;border-color:transparent}
 .boxfoot{font-size:.9rem;color:var(--dim);margin-top:1.6rem}
 .boxfoot .secondary,#reload{width:auto;min-width:7rem;padding:0 1.2em;color:var(--accent);min-height:2.76rem}
+.release-info{display:flex;gap:.5rem 1.6rem;flex-wrap:wrap;margin-top:1rem;font-size:.875rem;color:var(--dim);font-variant-numeric:tabular-nums}
+.release-info span{white-space:nowrap}
 .author{display:inline-flex;align-items:center;min-height:2.5rem;margin-top:.75rem;padding:0 .85rem;border:1px solid currentColor;border-radius:.6rem;color:var(--accent);font-size:.9rem;text-decoration:none}
 .author:hover,.author:focus-visible{text-decoration:underline;text-underline-offset:.2em}
 .textbtn{color:var(--dim)}

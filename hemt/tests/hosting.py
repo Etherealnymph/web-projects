@@ -14,7 +14,7 @@ class LabRequest(SimpleHTTPRequestHandler):
 
     def send_head(self):
         path = urlsplit(self.path).path
-        allow = {"/hemt/", "/hemt/data/rf018-dc.js", "/hemt/data/languages.js", "/vendor/three.min.js"}
+        allow = {"/hemt/", "/hemt/data/rf018-dc.js", "/hemt/data/languages.js", "/hemt/three.lab.min.js"}
         allow.update('/hemt/' + f.name for f in ROOT.iterdir() if f.suffix in {'.js', '.css', '.html', '.ico', '.svg', '.jpg'})
         if path not in allow:
             self.send_error(404)
@@ -42,7 +42,7 @@ def verify_host(url):
         page.goto(url + '/hemt/')
         page.wait_for_function("lab && near && !lab.plan")
         dataset = '/hemt/data/rf018-dc.js'
-        assert dataset not in loads and '/vendor/three.min.js' in loads
+        assert dataset not in loads and '/hemt/three.lab.min.js' in loads
         page.click('#family')
         shot(page,'families')
         page.route('**/data/rf018-dc.js', lambda r:r.abort(), times=1)

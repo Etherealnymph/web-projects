@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "app": "OrbitPix",
+  "published": "2026-12-26",
+  "notes": "可在设置中检查更新。安装前请先保存工作。新版会保留个人数据和设置。",
+  "notesEn": "Check for updates in Settings. Save your work before installing. Personal data and preferences are retained.",
+  "android": {
+    "package": "io.orbitpix.studio",
+    "versionCode": 6,
+    "versionName": "2.1.1",
+    "certificateSHA256": "3b8b0f90285fed28ae4badcbd138cad281118b6f8c6358652144f3bcea219315",
+    "size": 32543266,
+    "sha256": "7f7e7f0659d935eac0018e11aefbbdc7b8069512ea4df8f918bb295234061e9a",
+    "file": "OrbitPix-2.1.1.apk"
+  },
+  "windows": {
+    "version": "2.1.1",
+    "file": "OrbitPix-2.1.1-Windows-Android.zip",
+    "size": 98085482,
+    "sha256": "1191c249ac42bac52a4ada9ac0ed6bad61437e2b4aa67c14ee1cf00d82ab138b",
+    "signature": "dDmRF8HMq93wlqESzQ+YQiUUkkh5huTFFWTuqZXswG38RLKBNGvmjTnCUVqqxWh3k9qV/qnkuD/Czq+iZPIofuSXJ0WJRe/GJgmnCsYdgxuJt7/ZmqgWvc3c1GzJCir5g94xSdjfEQrNLKKBaXi02NPaz60atgo/5kEfnLejFDud5PXiV+OZ/mjktaLvSdRqtNn9EylJogXpWitZz1/2qITn5xh5uU08oDsjxAem8QmWbrMjE7RddbLH4NqOon9c1TkJRHxNUcp/5iZkVxs2o8zPB3cUjMb/wcBQ0ceMfS16rVXTL47TPdI49cCXaVPlY2cs3PDph2CdZHeJWyA0C5BtSPzhlVcOKWtr+++Dm6P5qtEu8BJFGeBUC+cae9yt7xnFbGS/4n8MDICzCAyRCH5ExvIsB7sSkH2boJPQJWSlyS6RYjpfp4g1JhBjjHLnNiQ1qtxS3x8JPBSL7bxnjUaI652swBzZ6h3V6wvPzNiL9M+OpjnLqBVZTJZdp6Z8"
+  },
+  "web": {
+    "version": "2.1.1"
+  }
+}

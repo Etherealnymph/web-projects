@@ -63,6 +63,9 @@ public final class PreviewActivity extends Activity {
         setContentView(frame);theme();
         Appearance.webDefaults(web);
         web.getSettings().setBlockNetworkLoads(true);
+        web.getSettings().setSupportZoom(true);
+        web.getSettings().setTextZoom(100);
+        web.getSettings().setDomStorageEnabled(true);
         web.getSettings().setBuiltInZoomControls(true);
         web.getSettings().setDisplayZoomControls(false);
         web.getSettings().setUseWideViewPort(true);
@@ -81,6 +84,10 @@ public final class PreviewActivity extends Activity {
             }
             @Override public boolean shouldOverrideUrlLoading(WebView view,WebResourceRequest r){
                 Uri target=r.getUrl();
+                if ("preview.invalid".equals(target.getHost())&&!address.equals(target.buildUpon().fragment(null).build().toString())){
+                    Toast.makeText(PreviewActivity.this,"这是相对链接，打开对应的 HTML 文件即可继续。",Toast.LENGTH_SHORT).show();
+                    return true;
+                }
                 if(address.equals(target.buildUpon().fragment(null).build().toString()))return false;
                 if(r.isForMainFrame() && r.hasGesture() && ("https".equals(target.getScheme())||"http".equals(target.getScheme()))) {
                     try{startActivity(new Intent(Intent.ACTION_VIEW,target).addCategory(Intent.CATEGORY_BROWSABLE));}

@@ -48,9 +48,9 @@ function installSupply({T,scene,box,cyl,placards,paint,flush,setParent,ceiling,f
   let master=+state.power.main,lit=+(master&&state.power.lights)
   let first=true,prev=0,rocker=+state.power.lights
   const approach=(v,target,delta)=>v<target?Math.min(v+delta,target):Math.max(v-delta,target)
-  function update(now){
+  function update(now,force=false){
     const on=+state.power.main,light=+(on&&state.power.lights)
-    if(!first&&master===on&&lit===light&&rocker===+state.power.lights){prev=0;return false}
+    if(!force&&!first&&master===on&&lit===light&&rocker===+state.power.lights){prev=0;return false}
     const dt=prev?Math.max(.001,Math.min(.1,(now-prev)/1000)):1/60
     prev=now
     master=approach(master,on,motionReduced.matches?1:dt*4.7)

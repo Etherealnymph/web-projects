@@ -399,7 +399,43 @@ Object.assign(SB,(()=>{
       else tail.rotation.y=.416*sin(5.27*t);
     }};
   }
+  function woodland(id){
+    const fox=id==='fox',deer=id==='deer',fur=fox?0xff9745:deer?0xc18652:0xfbf1de;
+    const g=group(),b=new Sculpt(),legs=[],tails=[];
+    const h=deer?1.28:.8;
+    b.oval(fur,[0,.18,0],[.875,.45,.39],null,18,white)
+     .line(fur,[[.47,.15,0,.37],[.68,h*.67,0,.26],[.79,h,0,.22]],12,10,white)
+     .oval(fur,[.84,h,0],[.37,.365,.34],null,16,white)
+     .oval(white,[1.115,h-.103,0],[fox?.303:.198,.163,.211])
+     .dot(ink,[fox?1.38:1.285,h-.083,0],.066);
+    for(const s of pair){
+      const len=deer?.395:fox?.56:1.03;
+      b.line(fur,[[.73,h+.167,s*.196,.145],[.69,h+.2+len*.52,s*.324,.122],[.565,h+.17+len,s*.42,.015]],10,8,fox?ink:0xffacba);
+      eye(b,1.061,h+.034,.238*s,.073,s);
+      if(deer)horns(b,.78,h+.27,.12,.83,s,true);
+      for(let j=0;j<6;j++)b.dot(white,[-.65+j*.18,.39+.081*sin(j*4),s*.319],.046);
+      for(const front of [-1,1]){
+        const leg=group(g,[front*.49,.055,s*.206]);
+        new Sculpt().line(fur,[[0,0,0,.148],[.12*front,-.382,0,.094],[.024,-.741,0,.069]],9,7,white)
+          .oval(deer?ink:white,[.074,-.726,0],[.157,.102,.108]).mesh(leg);
+        legs.push([leg,s*front]);
+      }
+    }
+    b.mesh(g);
+    for(let i=0;i<(fox?9:1);i++){
+      const q=group(g,[-.65,.25,0]),a=(i-4)*.35;
+      const tail=new Sculpt();
+      if(fox)tail.line(0xf67426,[[0,0,0,.084],[-.57,.37*cos(a),.64*sin(a),.161],[-1.06,1.1*cos(a),1.25*sin(a),.25],[-1.56,1.44*cos(a),1.33*sin(a),.005]],18,9,white);
+      else tail.dot(white,[-.23,.07,0],.191);
+      tail.mesh(q);tails.push(q);
+    }
+    return {g,seat:[-.09,.63,0],tick(t){
+      for(const [leg,sign] of legs)leg.rotation.z=sign*.46*sin(t*3.5);
+      tails.forEach((tail,i)=>tail.rotation.z=.122*sin(t*1.48+i*.64));
+    }};
+  }
   function makeBeast(id){
+    if(['fox','deer','hare'].includes(id))return woodland(id);
     switch(id){
       case 'gold':return dragon(false);
       case 'azure':return dragon(true);

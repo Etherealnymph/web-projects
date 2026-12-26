@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "app": "SakuraRoute",
+  "published": "2026-12-26",
+  "notes": "可在设置中检查更新。安装前请先保存工作。新版会保留个人数据和设置。",
+  "notesEn": "Check for updates in Settings. Save your work before installing. Personal data and preferences are retained.",
+  "android": {
+    "package": "com.etherealnymph.sakuraroute",
+    "versionCode": 3,
+    "versionName": "1.0.2",
+    "certificateSHA256": "e90b68d5b27f6f4ef4361ca30e954c3373e91bffd285ea7f7dbbe7de4eb956ce",
+    "size": 107144,
+    "sha256": "a00b7fd297b88244263bce4de170cb24666b3182b3bfa04e78fb8e969f521a67",
+    "file": "SakuraRoute-1.0.2.apk"
+  },
+  "windows": {
+    "version": "1.0.2",
+    "file": "SakuraRoute.zip",
+    "size": 48721012,
+    "sha256": "56e1c2772864e1b688aa06aca53f180317719792003ea70c4bfc58fbee30312d",
+    "signature": "FZYsQ8IOjlsuFsRaJWKZmUSbZJawE0ydfuSBalSU0oe85R72wi4Tt2BA0Li/FccYG+9OVp23LHNpul4X0rAZJ6VcpdLvkE9R/kUXx+Us7Z3IVC8fb1EoPEVK9/0yZPKp8a4cybfFknP2CD4Dq2PG7soHk1g1+kcxgfFCyRCahZvoXy4tPoSk9cUy3+tBm4ogpEElaYQRM/sgA3EDgt2cfrAXvSg6Bws6a1TbUTiZ5KrGH28JNZv6qPKLC+Py+zB75RKkMdHCL23so6OZxChQexFtCBqFNyJyE+zVVVQAZPzmubTSUSf0ejVvZQylsAJl2DkC9D9yZWAf2PNBtLyaKM40EP9DkhhAaLL8wXeX/T0MfIhPtm926VIz3VC0pwbWGB+m+K1bZATGNymBEXq99jVJO7YV8LZhqoESZT6DOO4zQjRj8TaxMz80lHdZbuPBAdPnaINdmNpLfg0GHTEcdBU2Y9PxNngBWKzy00WX49fYNqHLsZNvLt6wy7UdagoB"
+  }
+}

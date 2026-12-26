@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "app": "DeepSeekDSH",
+  "published": "2026-12-26",
+  "notes": "可在设置中检查更新。安装前请先保存工作。新版会保留个人数据和设置。",
+  "notesEn": "Check for updates in Settings. Save your work before installing. Personal data and preferences are retained.",
+  "windows": {
+    "version": "1.0.1",
+    "file": "DeepSeekDSH_WinEXE_Builder.zip",
+    "size": 284275,
+    "sha256": "357a64021fe62131c696f82a276a0bd83c233a30ec6fe75c924c36cf7c6ececc",
+    "signature": "cbmZ9F7tanUVsXjgrNyKucq2FCHV7lSaP/0pYorc9U8KLInuC4pU0YDORAp67zV9CQYHHddo569FTRJIYxvru0ok+XL8k7RzLBrIa1kyKLU+Nxem/VJJgKICXERzoYYX+D+JZ6dUQ4Tsmh007riNW3erePK5fdauv0DE2EI8+0XaDLAo1VcObraE0Z8Aj8ds0/EvMeCNe5Z5jO5ziVxcWEKTHcQD2zdVmWAfDAi7UR2kzXwO5pT9Y9BV2PiStrTwnHPIsV97A993ZUq6ldX0Ivi05H1mfDo1QjVyrHHbhpY+Ye1vUyTj9rGE8AsqVWwC32p+IMpNbxJrVjv1EJMOY/jX0s3e8m5Qg7DKjkNwKjxrwiY7VBnynB3OaujfepNlIrV8UYZA1eY2D/zmCiPFlvj2oXU4YpZO8SwFG1L9VXgO54LDQGWbaSMm1o3FHGKzwxIy2LEXQEqDylqfx3snsbUaeGbAMI/opv9e3kwNGHIejmU5Kh9kgaeKerqd8ZUc"
+  }
+}

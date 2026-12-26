@@ -152,9 +152,21 @@ summary::-webkit-details-marker{display:none}
   position:absolute;inset:0;flex-direction:row;align-items:end;
   padding:clamp(15px,1.7vw,26px);color:#fff;
 }
+@media(min-width:1041px){
+  .promos.promos-four{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .promos.promos-four .card.promo{aspect-ratio:1.32;min-height:198px}
+  .promos.promos-four .entry{padding:clamp(15px,1.38vw,23px)}
+}
+@media(min-width:681px) and (max-width:1040px){
+  .promos.promos-four{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .promos.promos-four .card.promo{aspect-ratio:1.9}
+}
 .promo .entry:focus-visible{outline-offset:-4px;outline-color:white}
 .promo .entry::before,.promo img{content:"";position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .55s cubic-bezier(.17,.72,.23,1)}
 .promo .entry::before{z-index:-1;background:linear-gradient(0deg,rgba(3,16,34,.93),rgba(3,20,39,.52) 30%,transparent 66%,rgba(3,18,31,.18))}
+.promo-folio .entry{isolation:isolate;background:radial-gradient(ellipse at 88% 50%,#3d417c 0%,#15396a 40%,#09273c 90%)}
+.promo-folio .entry::before{background:linear-gradient(0deg,#051a2d 2%,#0419339c 26%,transparent 66%)}
+.promo-folio img{width:57%;height:69%;left:38%;top:6%;object-fit:contain;filter:brightness(1.34)}
 .promo-inkrun .entry{background:radial-gradient(110% 125% at 6% 65%,#6759af 0%,#285da3 41%,#102849 86%);isolation:isolate}
 .promo-inkrun .entry::before{background:linear-gradient(0deg,#081329 0%,#091b3ad9 20%,transparent 61%)}
 .promo-inkrun .entry::after{content:"";position:absolute;left:8%;top:43%;width:17%;aspect-ratio:1;transform:translateY(-50%) rotate(-7deg);border-radius:24%;background:#fff url("../../InkRun/art/inkrun.svg") center/77% no-repeat;box-shadow:0 9px 22px #07162e54;z-index:-1}

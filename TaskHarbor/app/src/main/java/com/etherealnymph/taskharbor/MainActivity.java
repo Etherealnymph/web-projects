@@ -333,7 +333,7 @@ public final class MainActivity extends StudioActivity {
     }
     void license(){
         LinearLayout p=sheet("license","数据与许可");
-        textBlock(p,"仅在本机处理","TaskHarbor 无网络权限。应用列表、进程和统计按需从系统读取，不会保存历史快照。当前进程按包名与用户匹配，驻留内存包含共享页，缓存不代表持续消耗 CPU。");
+        textBlock(p,"仅在本机处理","仅检查与下载更新时联网，不会上传应用列表或统计。应用列表、进程和统计按需从系统读取，不会保存历史快照。当前进程按包名与用户匹配，驻留内存包含共享页，缓存不代表持续消耗 CPU。");
         gap(p,16);
         try(BufferedReader r=new BufferedReader(new InputStreamReader(getAssets().open("Shizuku-API-LICENSE.txt")))){
             StringBuilder b=new StringBuilder("Shizuku API 13.1.5\n");

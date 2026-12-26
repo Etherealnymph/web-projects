@@ -8,6 +8,10 @@ try{
     python SuiteKit/gamepack.py $selection
     if($LASTEXITCODE){throw 'Failed to stage games'}
     $out='SuiteKit/.work/games'
+    $updates=(Resolve-Path -LiteralPath 'SuiteKit/updates').Path
+    $agent=Join-Path (Get-Location).Path 'SuiteKit\.work\games\UpdateAgent.exe'
+    & "$updates\build-client.cmd" $agent
+    if($LASTEXITCODE){throw 'Unable to build update client'}
     $core="PocketArcade/build/packages/webview/lib/net462/Microsoft.Web.WebView2.Core.dll"
     $forms="PocketArcade/build/packages/webview/lib/net462/Microsoft.Web.WebView2.WinForms.dll"
     $lib="PocketArcade/build/packages/webview"
@@ -16,7 +20,7 @@ try{
     $utf=[Text.UTF8Encoding]::new($false)
     foreach($app in @('Starbloom','FieldDrift')){
         if($StarbloomOnly -and $app -ne 'Starbloom'){continue}
-        $version=if($app -eq 'Starbloom'){'2.1.0.0'}else{'1.0.0.0'}
+        $version=if($app -eq 'Starbloom'){'2.2.1.0'}else{'1.0.2.0'}
         $sourceVer=[regex]::Match($entry,'AssemblyVersion\("([0-9.]+)"\)').Groups[1].Value
         if(!$sourceVer){throw 'Cannot read bootstrap version'}
         $dir=if($app -eq 'Starbloom'){'starbloom'}else{'field-drift'}
@@ -39,7 +43,7 @@ try{
         $cli=@('/nologo','/target:winexe','/platform:x64','/optimize+','/codepage:65001',"/win32icon:$dir/art/$app.ico",
         "/win32manifest:$out/$app.manifest","/resource:$zip,games.zip",
         '/r:System.IO.Compression.dll','/r:System.Windows.Forms.dll','/r:System.Drawing.dll',"/r:$core","/r:$forms",
-        "/out:$out/$app.exe","$out/$app.cs","SuiteKit/GameWindow.cs")
+        "/out:$out/$app.exe","/resource:$agent,Suite.Updates","$updates\UpdateLauncher.cs","$out/$app.cs","SuiteKit/GameWindow.cs")
         $cli=$cli|ForEach-Object {$_.Substring(0,1)+$_.Substring(1).Replace("/","\")}
         & $Compiler @cli
         if($LASTEXITCODE){throw "Could not compile $app"}

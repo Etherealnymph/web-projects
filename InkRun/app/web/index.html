@@ -16,6 +16,7 @@
 <main id="workspace">
   <header class="top">
     <div class="brand"><img src="inkrun.svg" alt=""><strong>InkRun</strong></div>
+    <button data-do="read" data-icon="book" aria-label="读书" title="读书"></button>
     <button data-do="find" data-icon="search" aria-label="查找替换"></button>
     <button data-do="new" data-icon="plus" aria-label="新建文件"></button>
     <button data-do="open" data-icon="folder" aria-label="打开文件"></button>
@@ -25,6 +26,7 @@
     <div id="tabs" role="tablist" aria-label="已打开的文件"></div>
     <button id="count" data-do="tabs" aria-label="标签列表"></button>
   </div>
+  <div id="mdbar" hidden aria-label="Markdown 写作工具"></div>
   <div id="format" hidden>
     <button data-do="bold" data-icon="bold" aria-label="加粗"></button>
     <button data-do="italic" data-icon="italic" aria-label="斜体"></button>
@@ -76,7 +78,7 @@
 <div id="shade" hidden><section id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
   <div class="sheet-head"><h2 id="sheetTitle"></h2><button data-do="dismiss" data-icon="close" aria-label="关闭"></button></div>
   <div id="sheetBody"></div>
-  <a class="author" href="https://etherealnymph.github.io/web-projects/index.html" rel="noopener noreferrer">作者 · Etherealnymph ↗</a>
+  <a class="author" href="https://etherealnymph.github.io/web-projects/index.html" rel="noopener noreferrer">作者 Etherealnymph ↗</a>
   <div class="buttons" id="sheetFooter" hidden></div>
 </section></div>
 <div id="toast" hidden role="status"></div>

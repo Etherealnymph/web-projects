@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="color-scheme" content="dark light" />
+    <title>远空航线 · SkyArc</title>
+    <link rel="icon" href="assets/icon.ico" sizes="any" />
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="play.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <script src="release.js"></script>
+    <script src="preferences.js"></script>
+
+    <canvas id="world" aria-label="三维飞行场景" tabindex="-1"></canvas>
+    <div id="preflight" role="status" hidden>
+      <div>
+        <span aria-hidden="true"></span><b id="preflightRoute"></b><small>正在准备空域与仪表</small>
+      </div>
+    </div>
+    <main id="home">
+      <header>
+        <div class="brand">
+          <svg viewBox="0 0 46 30">
+            <path d="M0 3h18l11 11L46 0 31 24 27 27 19 15H8zM6 18h10l4 6h-9z" fill="currentColor" />
+          </svg>
+          SkyArc
+        </div>
+        <div class="utility">
+          <button id="manual" aria-label="飞行手册">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M9 9a3 3 0 1 1 4 2.8q-1 .3-1 2M12 17h.01" /></svg
+            ><span>飞行手册</span></button
+          ><button data-settings aria-label="设置">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7h8m5 0h3M4 17h3m5 0h8" />
+              <circle cx="14.5" cy="7" r="2.5" />
+              <circle cx="9.5" cy="17" r="2.5" /></svg
+            ><span>设置</span></button
+          ><button data-fullscreen aria-label="全屏">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 4H4v4m12-4h4v4m0 8v4h-4m-8 0H4v-4" />
+            </svg>
+          </button>
+        </div>
+      </header>
+      <section id="manifest">
+        <div class="eyebrow"><i></i>全球飞行模拟</div>
+        <h1>远空航线</h1>
+        <div class="paper">
+          <div class="modes" id="startMode">
+            <button aria-pressed="true">跑道起飞</button><button aria-pressed="false">空中巡航</button>
+          </div>
+          <div class="route">
+            <button id="origin" title="选择出发机场"></button
+            ><button id="swap" aria-label="交换出发与目的机场">
+              <svg viewBox="0 0 24 24"><path d="M4 8h16l-4-4m4 12H4l4 4" /></svg></button
+            ><button id="arrival" title="选择目的机场"></button>
+          </div>
+          <button id="plan">
+            <svg viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15" /></svg>
+            <span></span
+            ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-7-7 7 7-7 7" /></svg>
+          </button>
+          <div class="choice">
+            <label>机型<select id="plane"></select></label>
+            <label>天气<select id="weather"></select></label>
+            <label>飞行任务<select id="mission"></select></label>
+          </div>
+          <p id="brief"></p>
+          <div class="actions">
+            <button class="primary" id="go">
+              准备起飞
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 12h15m-7-7 7 7-7 7" />
+              </svg></button
+            ><button id="hangarBtn">机库</button>
+          </div>
+          <button id="restore" hidden>继续上次飞行</button>
+        </div>
+      </section>
+      <footer>
+        <button id="log">飞行日志 <span id="total"></span></button><span>离线航图　·　149 座机场</span>
+      </footer>
+    </main>
+    <div id="hud" hidden>
+      <canvas id="gauges"></canvas>
+      <div class="flightbar">
+        <button id="pause" aria-label="暂停">Ⅱ</button>
+        <button id="toggleMap">航图 <small>M</small></button>
+        <button id="auto">领航 <small>P</small></button>
+        <button id="speed">1×</button>
+      </div>
+      <div class="rightbar">
+        <button id="camera" aria-label="切换视角">视角 <small>V</small></button>
+        <button id="gear">起落架 <small>G</small></button>
+        <button id="level">改平 <small>R</small></button>
+        <button id="capture" title="保存飞行照片" aria-label="保存飞行照片">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 7h4l2-3h6l2 3h4v13H3Z" />
+            <circle cx="12" cy="13" r="4" />
+          </svg>
+        </button>
+      </div>
+      <button class="desktop" id="mini" aria-label="打开航图"></button>
+      <div id="stick"><i></i></div>
+      <div class="touch flyPad">
+        <button data-key="KeyA">左转</button><button data-key="KeyD">右转</button
+        ><button data-key="KeyW">＋</button><button data-key="ShiftLeft">加力</button
+        ><button data-key="Space" id="fire">发射</button><button data-key="KeyS">－</button>
+      </div>
+    </div>
+    <dialog id="map" class="sheet">
+      <div class="top">
+        <h2 id="mapTitle">全球航图</h2>
+        <button data-close aria-label="关闭">×</button>
+      </div>
+      <div id="maptools">
+        <button id="fit">全航线</button><button id="global">全球</button
+        ><button id="regional">区域</button><button id="local">近地</button
+        ><button id="nearby">最近机场</button><button id="minus" aria-label="缩小">−</button
+        ><button id="plus" aria-label="放大">＋</button>
+      </div>
+      <section id="navbody">
+        <div>
+          <canvas
+            id="atlas"
+            width="1120"
+            height="620"
+            aria-label="拖动平移，滚轮缩放，点击机场设定目的地"
+          ></canvas>
+          <div id="routeDesc"></div>
+          <div class="key">
+            <span>计划航线</span><span id="trackKey">已飞航迹</span><span id="mapStats"></span>
+          </div>
+          <p class="sources">
+            拖动平移，滚轮或双指缩放。点击机场或从列表选择。海岸线由 Natural Earth 提供，机场坐标来自
+            OurAirports。仅供游戏。
+          </p>
+        </div>
+        <aside>
+          <input
+            type="search"
+            id="find"
+            autocomplete="off"
+            placeholder="查机场名或三字码"
+            aria-label="搜索机场"
+          />
+          <div id="locations"></div>
+        </aside>
+      </section>
+      <div class="actions">
+        <button id="apRoute" class="primary">自动飞往目的地</button
+        ><button id="mapDone" data-close>确定航线</button>
+      </div>
+    </dialog>
+    <dialog class="sheet" id="warning" aria-labelledby="failTitle">
+      <h2 id="failTitle">空域加载失败</h2>
+      <p>请检查浏览器的图形加速和项目资源。也可以从设置中选择低画质再试一次。</p>
+      <form method="dialog" class="actions"><button class="primary">返回机场</button></form>
+    </dialog>
+    <dialog class="sheet" id="guide">
+      <div class="top">
+        <h2>飞行手册</h2>
+        <button data-close aria-label="关闭">×</button>
+      </div>
+      <section id="presets" aria-label="航线预设">
+        <p>航线预设 · 选好后可继续调整</p>
+        <div>
+          <button data-scene="manhattan">纽约巡航</button>
+          <button data-scene="sunset">上海晚霞</button>
+          <button data-scene="pacific">跨洋速递</button>
+          <button data-scene="haneda">羽田着陆</button>
+        </div>
+      </section>
+      <p>
+        滑跑时默认全油门，达到离地速度后自动抬头。按 G 收轮，按 R
+        改平。移动端用左摇杆操纵，拖动机身外的画面环视。
+      </p>
+      <dl>
+        <dt>↑ / ↓</dt>
+        <dd>俯冲 / 拉起。倒飞时控制方向随姿态改变。</dd>
+        <dt>← / →</dt>
+        <dd>滚转，A / D 偏航。W / S 调油门，Shift 加力。</dd>
+        <dt>M / P</dt>
+        <dd>航图与自动驾驶。选择目的地后按 P 接管，操纵方向或油门可退出。</dd>
+        <dt>T</dt>
+        <dd>巡航阶段离地 180 米后切换倍速，接近目标自动减速。</dd>
+        <dt>V / R</dt>
+        <dd>切换四种视角或恢复水平。按 Esc 暂停。</dd>
+        <dt>进近训练</dt>
+        <dd>
+          直接出现在目的地南侧 4.75
+          公里。起落架已放下。让准星沿绿色引导环下降，用轻点拉起减小接地速度。自动示范不计分。
+        </dd>
+        <dt>空格</dt>
+        <dd>空域救援中对准无人机，锁定后发射追踪弹，未锁定时为航炮。</dd>
+      </dl>
+      <p>
+        手动进近请从南或北对准跑道，提前放轮，尽量保持水平，将下降率降至 10
+        米/秒以内。触地后自动刹车。游戏使用简化地形和统一朝向的虚拟跑道。
+      </p>
+    </dialog>
+    <dialog class="sheet" id="hangar">
+      <div class="top">
+        <h2>机库</h2>
+        <button data-close aria-label="关闭">×</button>
+      </div>
+      <div id="airList"></div>
+      <canvas id="preview" aria-label="拖动查看飞机"></canvas>
+      <div id="specs"></div>
+      <p id="balance"></p>
+      <div id="mods"></div>
+      <div class="actions"><button data-close class="primary">选用这架飞机</button></div>
+    </dialog>
+    <dialog class="sheet" id="journal">
+      <div class="top">
+        <h2>飞行日志</h2>
+        <button data-close aria-label="关闭">×</button>
+      </div>
+      <div id="records"></div>
+    </dialog>
+    <dialog id="replay" class="sheet">
+      <div class="top">
+        <h2 id="trackTitle">航迹回放</h2>
+        <button data-close aria-label="关闭回放">×</button>
+      </div>
+      <canvas id="trackMap" width="900" height="350" aria-label="已飞航迹、回放位置和机头方向"></canvas>
+      <div id="trackData"></div>
+      <div id="peak"></div>
+      <canvas
+        id="profile"
+        width="900"
+        height="126"
+        aria-label="按时间显示高度的剖面。可拖动定位"
+      ></canvas>
+      <div id="transport">
+        <button id="rollTape">重播</button
+        ><input aria-label="回放位置" type="range" id="scrub" min="0" max="1000" value="1000" /><output
+          id="trackTime"
+        ></output>
+      </div>
+    </dialog>
+    <dialog class="sheet" id="menu">
+      <h2 id="menuTitle">飞行暂停</h2>
+      <p id="report"></p>
+      <p id="flightInfo"></p>
+      <div class="actions">
+        <button id="resume" class="primary">继续飞行</button
+        ><button id="playback" hidden>航迹回放</button><button id="again">重新起飞</button
+        ><button id="help">飞行手册</button><button data-settings>设置</button
+        ><button id="quit">返回机场</button>
+      </div>
+    </dialog>
+    <script src="assets/three.min.js"></script>
+    <script src="kit.js"></script>
+    <script src="assets/airports.js"></script>
+    <script src="assets/land.js"></script>
+    <script src="flight.js"></script>
+    <script src="geography.js"></script>
+    <script src="replay.js"></script>
+    <script src="aircraft.js"></script>
+    <script src="metro.js"></script>
+    <script src="scenery.js"></script>
+    <script src="terrain.js"></script>
+    <script src="view.js"></script>
+    <script src="main.js"></script>
+  </body>
+</html>

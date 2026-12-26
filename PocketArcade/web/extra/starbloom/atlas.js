@@ -4,12 +4,12 @@ Object.assign(SB,(()=>{
   // World landmarks are expressed relative to a logical origin, never to a canvas size.
   const places=[
     ['星云花潮',0,0,0,.025,'home','星海里的花园'],
-    ['湛蓝星旋',-61,2.4,-87,.014,'home','冰蓝花弧与麒麟'],
-    ['琥珀流萤',224,2.2,-225,.01,'home','暖光中的朱雀'],
+    ['湛蓝星旋',-61,2.4,-87,.014,'home','冰蓝色的花弧'],
+    ['琥珀流萤',224,2.2,-225,.01,'home','流萤与暖光'],
     ['鲸歌星带',416,24,-384,-.044,'home','沿着鲸群飞行'],
-    ['极光之眼',-1412,107,830,-.067,'home','寻访北方玄武'],
-    ['星环群岛',-324,166,-689,-.016,'solar','恒星、行星与卫星'],
-    ['广寒月宫',865,-48,397,-.083,'moon','桂树下的三个故事'],
+    ['极光之眼',-1412,107,830,-.067,'home','极光里的花海'],
+    ['土星环',0,0,0,-.016,'solar','掠过土星与土卫六'],
+    ['广寒月宫',0,0,0,-.083,'moon','桂树下的三个故事'],
     ['灵兽星野',-559,39,805,-.086,'wild','靠近灵兽，结伴飞行'],
     ['上古天穹',-732,-128,254,.014,'myth','追日、射日与补天']
   ];
@@ -26,7 +26,10 @@ Object.assign(SB,(()=>{
     vermillion:['朱雀','南方赤焰',.219,2.225,7.372,7.217,.853],
     bird:['丹顶鹤','白羽掠过',.229,1.884,5.355,5.963,.64],
     fish:['锦鱼','浮光摇尾',.073,1.957,4.376,4.956,.953],
-    whale:['星鲸','鲸歌领航',.088,.461,1.128,1.235,.119]
+    whale:['星鲸','鲸歌领航',.088,.461,1.128,1.235,.119],
+    fox:['九尾狐','九尾流霞',.45,2.4,5.7,6.6,.88],
+    deer:['灵鹿','金角踏星',.68,2.35,5.4,6.2,.92],
+    hare:['雪兔','长耳追月',.49,2.22,4.7,5.1,.72]
   };
   const stories={
     kuafu:['夸父','夸父逐日',[
@@ -60,6 +63,11 @@ Object.assign(SB,(()=>{
       '传说那是天上的灵药。若在月圆时仔细望一望，或许能看见一双长耳朵在桂影里晃动。'
     ]]
   };
+  stories.qixi=['牛郎与织女','鹊桥相会',[
+    '银河的两岸，牛郎挑着担子，织女放下织梭。隔着万千星火，他们又看见了彼此。',
+    '七月初七，喜鹊衔来星光，一只挨着一只，在天河上架起一座桥。',
+    '两人沿着鹊背走到桥心。天快亮时，织女把一缕云霞系在牛郎的扁担上，约好来年再见。'
+  ]];
   function encounter(id,name,story=false){
     return {id,name,story,world:new V(),point:new V(),seat:new V(),q:new T.Quaternion(),forward:new V(),
       set(p,q,s,saddle,eye,rider,hit,reach,back,origin,time){
@@ -77,9 +85,18 @@ Object.assign(SB,(()=>{
       g.userData.animate(t);seat[1]=.213+.01*sin(t*1.47-1.69);seat[2]=.007*sin(t*.82-1.3);
     }};
   }
-  function atlas(scene,compact){
+  function atlas(scene,compact,systems){
     const stage=group(scene),center=new V(),p=new V(),shelved=new Map(),actors=[],targets=[];
-    let moon=null,beginAnimal=0,beginPeople=0,zone='home',focus=null;
+    let moon,focus;
+    const court=new V(),myth=new V().fromArray(places[8],1),wildSpot=new V().fromArray(places[7],1);
+    const lunar=[],seed=Math.random()*4294967296|0;
+    function prepareCourt(){
+      if(moon)return;
+      moon=SB.moonCourt(compact);scene.add(moon.g);
+      for(const {id,body} of moon.cast){
+        const a=encounter(id,stories[id][0],true);a.node=body.g;lunar.push(a);
+      }
+    }
     function use(id){
       if(!shelved.has(id)){
         const model=wild[id]?(id==='whale'?starWhale():SB.makeBeast(id)):SB.human(id);
@@ -104,41 +121,39 @@ Object.assign(SB,(()=>{
       entry.model.g.scale.setScalar(scale);
       actors.push({...entry,position,s:scale});return entry.a;
     }
+    const heroes=[];
+    function prepareMyth(){
+      if(heroes.length)return;
+      for(const [i,key] of ['kuafu','houyi','nuwa'].entries()){
+        const a=hero(key,myth.clone().add(new V([0,-18,18][i],0,[-6,-15,-16][i])).toArray());
+        heroes.push(a);
+      }
+    }
     function enter(mode,index,origin,id,portrait,animalTime,peopleTime){
-      beginAnimal=animalTime;beginPeople=peopleTime;zone=mode;
-      center.copy(origin);actors.length=targets.length=0;stage.clear();focus=null;
+      for(const entry of actors)if(!entry.a.story)entry.model.g.removeFromParent();
+      for(let i=actors.length-1;i>=0;i--)if(!actors[i].a.story)actors.splice(i,1);
+      targets.length=0;targets.push(...heroes);focus=null;
       const view=new V(),zoom=portrait?1.431:1;
       const angles={yaw:0,pitch:places[index][4]};
-      if(mode==='home'){
-        const other=['azure','qilin','vermillion','panda','turtle'][index];
-        animal(other,[23,-.59,-13],1.012,.082,.73,12.94);
-      }else if(mode==='wild'){
-        const key=wild[id]?id:'gold';
-        const s=key==='whale'?10.516:1.143;
+      if(mode==='wild'){
+        const key=wild[id]?id:'gold',s=key==='whale'?10.516:1.143;
         const [, ,y,,,dist]=wild[key],d=dist*s*zoom;
-        // At the start of the orbit the animal presents a three-quarter profile.
-        focus=animal(key,[-.134*d,-y*s,-d],s,key==='whale'?.043:.063,.558,Math.max(6.216,d*.871));
+        focus=animal(key,wildSpot.clone().add(new V(-.134*d,-y*s,-d)).toArray(),s,key==='whale'?.043:.063,.558,Math.max(6.216,d*.871));
+        actors.at(-1).born=animalTime;
         view.y=.126*d;angles.pitch=-.117;
-        if(!compact){
-          const companion=key==='bird'?'unicorn':'bird';
-          animal(companion,[-18.1,4.14,-23],.983,.093,-.49,7.78);
-        }
       }else if(mode==='myth'){
-        const key=['kuafu','houyi','nuwa'].includes(id)?id:'kuafu';
-        const d=(key==='houyi'?8.912:6.124)*zoom;
-        focus=hero(key,[key==='houyi'?-2.317:key==='kuafu'?-1.063:0,0,-d]);
-        angles.pitch=-.062;view.y=key==='nuwa'?2.871:2.834;
-        if(!compact){
-          const others=['kuafu','houyi','nuwa'].filter(k=>k!==key);
-          hero(others[0],[-17.63,-1.576,-19],1.545);
-          hero(others[1],[16.862,.769,-22],1.581);
+        prepareMyth();
+        focus=heroes.find(a=>a.id===id)||heroes[0];
+        const d=(focus.id==='houyi'?8.912:6.124)*zoom;
+        view.fromArray(actors.find(e=>e.a===focus).position).sub(origin);
+        if(focus.id==='kuafu'){
+          const angle=.416+.063*peopleTime;
+          view.x+=9.871*(sin(angle)-sin(.416));view.z+=9.871*(cos(.416)-cos(angle));
         }
+        view.x+=focus.id==='houyi'?2.317:focus.id==='kuafu'?1.063:0;
+        view.z+=d;view.y+=2.834;angles.pitch=-.062;
       }else if(mode==='moon'){
-        moon??=SB.moonCourt(compact);stage.add(moon.g);
-        for(const {id:key,body} of moon.cast){
-          const a=encounter(key,stories[key][0],true);a.node=body.g;targets.push(a);
-          if(id===key)focus=a;
-        }
+        prepareCourt();focus=lunar.find(a=>a.id===id);
         if(id==='orbit'){
           view.set(0,21.675,56*zoom);angles.pitch=-Math.atan2(42.773,view.z);
         }else if(focus){
@@ -158,29 +173,36 @@ Object.assign(SB,(()=>{
     const direction=new V(),visitor=new V();
     function migrate(pos,cam,locked,age,mount){
       if(locked)return;
-      let i=actors.findIndex(entry=>entry.visitor);
-      if(i>=0){
+      for(let i=actors.length-1;i>=0;i--){
+        if(!actors[i].visitor)continue;
         const {model,a}=actors[i];
-        if(a===mount||a.point.distanceTo(pos)<59)return;
+        if(a===mount||a.point.distanceTo(pos)<69)continue;
         model.g.removeFromParent();actors.splice(i,1);targets.splice(targets.indexOf(a),1);
       }
-      if(center.distanceTo(pos)<(zone==='moon'||zone==='solar'?107:57))return;
+      const present=actors.filter(e=>!e.a.story&&e.a.point.distanceTo(pos)<55);
+      if(present.length>=2||present.some(e=>e.age<2.3))return;
       const keys=Object.keys(wild).filter(k=>!actors.some(entry=>entry.a.id===k));
-      const seed=SB.unit(Math.floor(pos.x/39),Math.floor(pos.z/39))^Math.imul(Math.floor(pos.y/39),7919);
-      const gen=SB.R(seed),id=keys[Math.floor(gen()*keys.length)];
+      const cell=seed^SB.unit(Math.floor(pos.x/39),Math.floor(pos.z/39))^Math.imul(Math.floor(pos.y/39),7919);
+      const gen=SB.R(cell^Math.imul(present.length,835716)),id=keys[Math.floor(gen()*keys.length)];
       cam.getWorldDirection(direction);
-      visitor.set(gen()>.5?5:-5,gen()*5.4-2.7,-26.8).applyQuaternion(cam.quaternion);
+      visitor.set(present.length?(present[0].position[0]>pos.x?-11:11):gen()>.5?6:-6,gen()*8-4,-23-gen()*6).applyQuaternion(cam.quaternion);
       visitor.add(pos).sub(center);
+      if(systems.closest(visitor).gap<13)return;
       animal(id,visitor.toArray(),id==='whale'?9.363:1.228,.1,Math.atan2(direction.x,direction.z)+.41,7.41);
       const item=actors[actors.length-1];item.born=age;item.visitor=true;
     }
-    function update(time,people,pos,cam,locked,mount){
-      const pt=people-beginPeople;
-      migrate(pos,cam,locked,time,mount);
-      for(const {a,model,position,s,rate,facing,range,born=beginAnimal} of actors){
+    function update(time,people,pos,cam,locked,mount,dt,visibility=1){
+      const pt=people;
+      if(pos.distanceTo(myth)<145)prepareMyth();
+      court.copy(systems.moon.world);court.y+=SB.moonRadius;
+      if(pos.distanceTo(court)<140)prepareCourt();
+      if(visibility>0)migrate(pos,cam,locked,time,mount);
+      for(const entry of actors){
+        const {a,model,position,s,rate,facing,range,born=0}=entry;
         const at=time-born;
         const {g}=model,id=a.id;
         g.position.fromArray(position);
+        if(a.story&&pos.distanceTo(myth)>145){g.visible=false;continue;}
         if(!a.story){
           const angle=facing+at*rate;
           g.position.x+=range*(sin(angle)-sin(facing));
@@ -189,8 +211,9 @@ Object.assign(SB,(()=>{
           g.rotation.set(.083*sin(at*.852),-angle,.061*cos(at*.91),'YXZ');
           model.tick(at);
           const [, ,y,reach,back,,rider]=wild[id];
-          a.set(p.copy(g.position).add(center),g.quaternion,s,model.seat,[0,y,0],rider,reach*.77,reach,back,center,time);
-          if(a.course)g.position.copy(a.world).sub(center);
+          p.copy(g.position).add(center);systems.transport(a,p);
+          a.set(p,g.quaternion,s,model.seat,[0,y,0],rider,reach*.77,reach,back,center,time);
+          if(a.course||a.flow)g.position.copy(a.world).sub(center);
         }else{
           model.tick(pt);
           if(id==='kuafu'){
@@ -203,17 +226,29 @@ Object.assign(SB,(()=>{
           const point=[id==='houyi'?1.42:id==='kuafu'?.781:0,id==='nuwa'?1.95:1.693,0];
           a.set(p.copy(g.position).add(center),g.quaternion,s,point,point,0,1.684,id==='houyi'?7.082:5.176,0);
         }
+        entry.age=(entry.age||0)+dt;
+        const alpha=entry.visitor?T.MathUtils.smoothstep(entry.age,0,1.7):1;
+        const clearance=a.story?1:visibility*T.MathUtils.smoothstep(systems.closest(a.world).gap,5,14);
+        SB.reveal(g,a===mount?1:alpha*clearance*(1-T.MathUtils.smoothstep(pos.distanceTo(a.point),38,entry.visitor?68:96)));
       }
-      if(zone==='moon'){
-        moon.tick(pt,time-beginAnimal);
+      if(moon){
+        SB.reveal(moon.g,1-T.MathUtils.smoothstep(pos.distanceTo(court),80,134));
+      }
+      if(moon?.g.visible){
+        moon.tick(pt,time);
         for(const [i,{body,eye}] of moon.cast.entries()){
           const point=[0,eye,0];
-          targets[i].set(p.copy(body.g.position).add(center),body.g.quaternion,1,point,point,0,1.286,i===2?4.734:6.097,0);
+          lunar[i].set(p.copy(body.g.position).add(court),body.g.quaternion,1,point,point,0,1.286,i===2?4.734:6.097,0);
         }
       }
-      return targets;
+      const active=targets.filter(a=>a.node.visible);
+      if(moon?.g.visible)active.push(...lunar);
+      return active;
     }
-    return {enter,update,render(base){stage.position.copy(center).sub(base);},targets};
+    return {enter,update,render(base){
+      stage.position.copy(center).sub(base);
+      if(moon)moon.g.position.copy(court).sub(base);
+    },get targets(){return targets.filter(a=>a.node.visible).concat(moon?.g.visible?lunar:[]);}};
   }
   return {atlas,places,wild,stories,encounter};
 })());

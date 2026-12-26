@@ -1,0 +1,13 @@
+node_modules/
+build/
+# Only tools/ and portal/assets/downloads/ distribute these builds.
+/dist/
+.signing/
+*.user
+*.pfx
+*.jks
+*.keystore
+*.apk.idsig
+*.dpapi
+*.part
+__pycache__/

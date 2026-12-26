@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "app": "Starbloom",
+  "published": "2026-12-26",
+  "notes": "可在设置中检查更新。安装前请先保存工作。新版会保留个人数据和设置。",
+  "notesEn": "Check for updates in Settings. Save your work before installing. Personal data and preferences are retained.",
+  "windows": {
+    "version": "2.2.1",
+    "file": "Starbloom-2.2.1.zip",
+    "size": 10997846,
+    "sha256": "6d773cd9fc722cee7261940695936932c154f48120448eb542972a36858a5d2a",
+    "signature": "gmprtU3P7qzuQTMuxIOA0ENEde4cjVXYWQouhdvxkwMw+jSrbhFSwpBp5la0FVpBw66SQFqOZLW/rcGtwyTzhMZ8/IlvjEcaIEplwaYI+O7OK8hHUiqBBCZFZ6uzjNofXFSg4vXJCdw/FIzephRywj4pQurXJLafRVijzLi8mHx3zt6Kd+qZj4L/q6Q87ghQOn8QaQKHBJrD+WdzqiaNzPXPDOAzXaxbCuyOsYoJPR1R91WjbpFzrOmk8lG7C0X6XsyJFHDJ0jdIUCvNSqYJzrlFPYfR37M41lGrgnLjrHfdeCt+eS938rrpKoI1hYV2ijQXpf2xxqErdXTYfChEkIEhkKwGJMzB+6MggPpzKwW35ZcjwFIKa459JYCPwh9fseOZoqeCK8G0Z/RNAVUx1NULM4f+jXsLwsUxlT6xEjVKYyDQz2sJdO1PZcZzyds5iH1Hu/UaDM9wgvv3WtavqDHWcbFu3xc7HcRhSq5AVbKNg9v3qVykGWXEyWIWl1G/"
+  },
+  "web": {
+    "version": "2.2.1"
+  }
+}

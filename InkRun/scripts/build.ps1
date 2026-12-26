@@ -44,7 +44,7 @@ if($Unsigned){Write-Output "Unsigned $stage/aligned.apk";return}
 # DPAPI protects the per-project signing identity at rest. Never embed it or its password in source archives.
 $identity='.signing/InkRun.dpapi'
 $ephemeral=Join-Path $env:TEMP ("inkrun-"+[guid]::NewGuid().ToString('N')+'.p12')
-$apk='dist/InkRun-1.2.0.apk'
+$apk='dist/InkRun-1.3.1.apk'
 try {
     if(!(Test-Path -LiteralPath $identity)){
         if(Test-Path -LiteralPath $apk){throw 'The protected signing identity is missing. Refusing to overwrite the installed application build with another key.'}

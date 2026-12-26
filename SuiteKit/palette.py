@@ -7,6 +7,7 @@ import resvg_py
 from PIL import Image
 BASE=Path(__file__).resolve().parents[1]
 DRAW={
+'Update':'<path d="M81 31A36 36 0 1 0 85 63M83 12V34H61M49 26V68L32 51M49 68L66 51" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>',
 'FieldDrift':'<path d="M8 43L87 10Q95 7 91 16L67 86Q65 92 60 85L44 63L24 77L29 57L68 29L30 52L9 49Q2 46 8 43Z"/><path d="M9 69L22 61M16 89L39 75" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>',
 'Starbloom':'<path fill-rule="evenodd" d="M50 6C63 6 66 28 66 29C75 20 93 24 94 37C95 50 77 54 73 55C89 67 83 86 68 86C58 86 52 75 50 70C46 81 32 94 21 84C10 74 19 61 27 55C10 54 2 42 7 31C13 20 26 22 34 29C34 16 40 6 50 6Z M50 28Q47 44 31 47Q46 50 50 66Q54 50 69 47Q53 44 50 28Z"/>',
 'TaskHarbor':'<path fill-rule="evenodd" d="M50 5Q67 13 90 18V44Q90 76 50 95Q10 76 10 44V18Q32 13 50 5Z M16 46V54H34L40 44L51 72L63 46L68 54H84V46H73L62 28L51 51L41 24L29 46Z"/>',
@@ -29,5 +30,7 @@ def draw(name,out):
     im.save(out/(name+'.ico'),sizes=[(s,s)for s in (16,32,48,64,128,256)])
     assert len(Image.open(out/(name+'.ico')).ico.sizes())==6
 if __name__=='__main__':
-    for name,folder in zip(DRAW,['field-drift','starbloom','TaskHarbor','SakuraRoute']):
+    for name,folder in zip([n for n in DRAW if n!='Update'],['field-drift','starbloom','TaskHarbor','SakuraRoute']):
         draw(name,BASE/folder/'art')
+    draw('Update',BASE/'SuiteKit/.work/update-dev')
+    (BASE/'SuiteKit/updates/Update.ico').write_bytes((BASE/'SuiteKit/.work/update-dev/Update.ico').read_bytes())

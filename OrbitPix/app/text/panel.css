@@ -1,0 +1,101 @@
+.extract-shortcuts{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap}
+.extract-shortcuts button{flex:1;gap:5px;min-height:39px;background:var(--soft);color:var(--ink);border:1px solid var(--line);font-size:.93rem;padding:0 5px}
+.extract-shortcuts svg{width:1.23rem;height:1.23rem;color:var(--accent)}
+#labRead{margin:10px 14px 0;padding:8px;min-height:36px;gap:8px;background:var(--tint);color:var(--accent)}
+.orbitVersion{display:flex;flex-wrap:wrap;gap:5px 20px;color:var(--text);font-size:.9rem}
+#textDesk{width:min(1080px,96vw);max-width:none;max-height:none;border-radius:19px;padding:0;overflow:hidden;--low:color-mix(in srgb,var(--ink) 68%,var(--bg));--violet:#5341d7}
+[data-theme=dark] #textDesk{--violet:#bdb4ff}
+#textDesk .ot-frame{height:min(850px,94vh);height:min(850px,94dvh);display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#textDesk svg{stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#textDesk :is(input,select,textarea){max-width:100%;min-width:0;color:var(--ink);font:inherit}
+#textDesk :is(select,input[type=number],textarea){width:100%;background:var(--bg);border:1px solid var(--border);padding:7px 9px;border-radius:8px;font-size:1rem}
+#textDesk :is(select,input[type=number]){height:38px}
+#textDesk .ot-head,.ot-status,.ot-line{display:flex;align-items:center;gap:9px;min-width:0}
+#textDesk .ot-head{padding:14px 20px;border-bottom:1px solid var(--line)}
+.ot-head>div{min-width:0}
+#textTitle{font-size:1.18rem;color:var(--ink)}
+.ot-meta{font-size:.84rem;color:var(--low);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:72vw}
+.ot-glyph{width:41px;height:41px;background:var(--tint);color:var(--violet);display:grid;place-items:center;border-radius:12px;flex:none}
+.ot-glyph svg{width:26px;height:26px}
+.ot-body{min-height:0;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.ot-left,.ot-result{display:flex;flex-direction:column;min-width:0;min-height:0;padding:16px 20px;gap:12px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.ot-result{border-left:1px solid var(--line);background:var(--wash)}
+.ot-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:4px;background:var(--soft);border-radius:11px}
+.ot-modes button{padding:6px 2px;min-height:35px;font-size:.93rem;color:var(--text)}
+#textDesk .ot-modes button[aria-pressed=true]{background:var(--bg);color:var(--violet);font-weight:650;box-shadow:0 1px 6px #15152916}
+.ot-preview{position:relative;flex:1;min-height:155px;border-radius:12px;background:var(--soft);display:grid;place-items:center;overflow:hidden;isolation:isolate}
+.ot-picture{position:absolute;overflow:hidden;display:block;touch-action:none;cursor:crosshair;user-select:none}
+#otCanvas{display:block;width:100%;height:100%;pointer-events:none}
+#otBox{position:absolute;border:2px solid #86fff2;box-shadow:0 0 0 1px #183335,0 0 0 6000px #10142a80;pointer-events:none}
+#otAdd{color:var(--violet);flex-direction:column;gap:12px;padding:18px 36px;font-weight:600}
+#otAdd svg{height:42px;width:42px;stroke-width:1.2}
+#otPhoto{flex-wrap:wrap}
+#otChoose{width:auto!important;flex:1 1 80px}
+#textDesk .ot-btn,#textDesk .primary{min-height:39px;height:auto;padding:8px 13px;white-space:normal;border-radius:9px;font-weight:600;font-size:.94rem}
+#textDesk .ot-btn{color:var(--ink);background:var(--soft);border:1px solid var(--line)}
+#textDesk .primary{background:#5847d8;color:white}
+#textDesk .primary:hover:not(:disabled){background:#4633c2}
+#textDesk .link{color:var(--violet);padding:5px;font-size:.93rem}
+#otPlayhead{flex:1;margin:0;accent-color:var(--violet)}
+#otClock{font-variant-numeric:tabular-nums;font-size:.92rem;color:var(--low)}
+.ot-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:9px 12px}
+#textDesk label:not(#otMarked){display:grid;gap:5px;min-width:0;font-size:.9rem;font-weight:550;color:var(--text)}
+#textDesk p{color:var(--low);font-size:.9rem;line-height:1.6;margin:7px 0 0;overflow-wrap:anywhere}
+#otRange:not(:first-child){margin-top:8px}
+#otAsr{margin-top:14px}
+#otAsr .ot-line{align-items:end}
+#otAsr label{flex:1}
+.ot-total{align-self:end;font-size:.87rem;padding-bottom:7px;color:var(--low)}
+.ot-start{margin-top:auto}
+#otRead{flex:1}
+.ot-summary{color:var(--low);font-size:.9rem}
+.ot-summary b{font-size:1.04rem;color:var(--ink)}
+#otBlank{flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;min-height:176px;text-align:center;padding:14px}
+#otBlank svg{color:var(--accent);width:66px;height:66px;stroke-width:2.8;margin-bottom:6px}
+#otReview{flex:1;display:flex;flex-direction:column;gap:10px;min-height:330px}
+#otList{min-height:44px;max-height:28vh;overflow:auto;display:flex;flex-direction:column;gap:3px;scrollbar-width:thin}
+#otList button{justify-content:start;min-height:40px;width:100%;padding:7px 10px;gap:10px;line-height:1.5;text-align:left}
+#otList button[aria-pressed=true]{background:var(--tint);color:var(--violet);font-weight:600}
+#otList span{overflow:hidden;text-overflow:ellipsis}
+#otList time{font-size:.84rem;flex:none;font-variant-numeric:tabular-nums}
+#otFocus{min-width:0;overflow-wrap:anywhere}
+#textDesk #otDraft{flex:1;line-height:1.8;padding:13px 15px;resize:none;min-height:140px;user-select:text}
+#otMarked{display:flex;gap:6px;align-items:center;font-size:.88rem}
+#otMarked input{accent-color:var(--violet)}
+#otReview .ot-line{flex-wrap:wrap}
+#textDesk #otFormat{width:auto;flex:1;min-width:76px}
+#otSave{flex:1}
+.ot-status{border-top:1px solid var(--line);padding:10px 20px;color:var(--low);font-size:.93rem;min-height:44px}
+#otMsg{flex:1;line-height:1.45;overflow-wrap:anywhere;max-height:5.8em;overflow:auto}
+#otMsg[data-error=true]{color:#bc342d}
+[data-theme=dark] #otMsg[data-error=true]{color:#ffaba4}
+#otBar{width:25%;accent-color:var(--violet);height:9px}
+#otConfirm p{margin-bottom:20px}
+@media(max-width:760px){
+  #textDesk{width:100vw;margin:auto;border-radius:0;border:0}
+  #textDesk .ot-frame{height:100vh;height:100dvh}
+  #textDesk .ot-head{padding:9px 14px;gap:8px}
+  .ot-glyph{width:35px;height:35px}
+  .ot-meta{max-width:61vw}
+  .ot-body{display:block;overflow-y:auto;scrollbar-width:thin}
+  .ot-left,.ot-result{padding:13px 15px;gap:10px;overflow:visible}
+  .ot-result{border-left:0;border-top:1px solid var(--line)}
+  .ot-preview{height:clamp(158px,26dvh,340px);flex:none}
+  .ot-status{padding:10px 15px calc(10px + env(safe-area-inset-bottom))}
+  #otDraft{height:180px}
+  #otReview{min-height:340px}
+  #otBlank{min-height:120px}
+  #otBlank svg{width:40px;height:40px}
+  #textDesk .ot-btn,#textDesk .primary{padding:8px;min-height:42px}
+  #textDesk .ot-modes button{white-space:normal;min-height:38px}
+  #textDesk .ot-pair{gap:10px}
+  .ot-line.ot-save{flex-wrap:wrap}
+  #textDesk .ot-start{position:sticky;bottom:0;background:var(--bg);padding:7px 0 8px;z-index:1;border-top:1px solid var(--line)}
+  .ot-left{padding-bottom:2px}
+}
+@media(max-width:365px){
+  .ot-head .ot-glyph{display:none}
+  #otChoose{flex-basis:100%}
+  #textDesk .ot-pair{gap:8px}
+  #textDesk :is(input[type=number],select){padding-left:6px;padding-right:5px}
+}

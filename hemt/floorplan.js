@@ -1,11 +1,11 @@
 // Canvas fallback for browsers without WebGL. Uses the same world, interlocks and walk paths.
-function makeFloorPlan(onUse,onMove,source=null){
+function makeFloorPlan(onUse,onMove,source=null,walker=source?.walker||entryWalker()){
   const c=document.createElement('canvas'),g=c.getContext('2d')
   c.id='floorPlan'
   ui.attr(c,'aria-label','洁净室俯视图。点击地面、使用摇杆或方向键行走。')
   $('#view').after(c)
   $('#room').classList.add('plan')
-  let walker=source?.walker||newWalker(node(),state.pose),dirty=true,last=0,x0=0,z0=0,scale=1,lastWidth=0,lastHeight=0
+  let dirty=true,last=0,x0=0,z0=0,scale=1,lastWidth=0,lastHeight=0
   const stick=$('#stick'),keys=new Set()
   const events=new AbortController(),{signal}=events
   const thumb={onpointerdown:stick.onpointerdown,onpointermove:stick.onpointermove,onlostpointercapture:stick.onlostpointercapture}
@@ -34,10 +34,10 @@ function makeFloorPlan(onUse,onMove,source=null){
     x0=w*(small?.5:.63)-a.x*scale
     z0=h*(small?.569:.553)-a.z*scale
     g.fillStyle='#0d2034';g.fillRect(0,0,w,h)
-    shape(3,.5,16,31,'#23425b',0)
+    shape(3,(16+line.back)/2,16,16-line.back,'#23425b',0)
     shape(3,11.5,16,9,'#1d4052',0)
-    for(let x=-5;x<=11;x++)shape(x,.5,.021,31,'#aacce21e',0)
-    for(let z=-15;z<=16;z++)shape(3,z,16,.021,'#aacce21e',0)
+    for(let x=-5;x<=11;x++)shape(x,(16+line.back)/2,.021,16-line.back,'#aacce21e',0)
+    for(let z=Math.max(Math.ceil(line.back),Math.floor(a.z-h/scale));z<=Math.min(16,a.z+h/scale);z++)shape(3,z,16,.021,'#aacce21e',0)
     for(const [l,r,b,t] of obstacles){
       shape((l+r)/2,(b+t)/2,r-l,t-b,'#48637e')
       shape((l+r)/2,(b+t)/2-.04,r-l-.11,t-b-.11,'#27445e')
@@ -59,10 +59,10 @@ function makeFloorPlan(onUse,onMove,source=null){
       }
     }
     for(const [j,[x,z,turn]] of stations.entries()){
-      if(j===9||j===11)continue
+      if(j===9||j===11||Z(z)<-2*scale||Z(z)>h+2*scale)continue
       const next=journey.find(n=>n.index>=state.stage&&n.station===j)||journey.find(n=>n.station===j)
-      const key=j===i,fw=turn?2.46:3.38,fd=turn?3.52:2.09
-      const sx=x+(turn===1?.42:turn===-1?-.86:0),sz=z+(j>=8?.34:0)
+      const key=j===i,fw=turn?3.3:3.38,fd=j===10?2.4:turn?3.74:2.09
+      const sx=x+turn*.82,sz=z+(turn?0:.34)
       shape(sx,sz,fw,fd,key?'#79f5d9':'#98bccd',.16)
       shape(sx,sz,fw-.15,fd-.15,key?'#106b69':'#1b334b')
       shape(sx,sz-.51,1.04,.54,key?'#70f2d1':'#3c6385')
@@ -99,7 +99,7 @@ function makeFloorPlan(onUse,onMove,source=null){
     }
     if(kit>=2)shape(a.x,a.z+.02,.392,.147,'#e5ffff',.069)
     for(const s of [-1,1])disk(a.x+.307*s,a.z+.143-.101*s*step,.082,kit>=5?'#52eee0':'#ffa820')
-    onMove({...a,nearby,dx:X(target.x)/w,dy:Z(target.z)/h-.136,visible:true,
+    onMove({...a,nearby,dx:X(target.x)/w,dy:Z(target.z)/h,visible:true,
       guide:{...guide,angle:wrapAngle(guide.angle-a.yaw)},moving:walker.moving,mask:walker.mask})
     dirty=false
   }
@@ -126,7 +126,7 @@ function makeFloorPlan(onUse,onMove,source=null){
     if(activeRun||watch.on||modal.open)return
     const r=c.getBoundingClientRect(),x=(e.clientX-r.left-x0)/scale,z=(e.clientY-r.top-z0)/scale
     if(Math.abs(x-panelStop.x)<.55&&Math.abs(z-8.38)<.55){powerPanel();return}
-    const i=stations.findIndex(([sx,sz],j)=>Math.hypot(x-sx,z-sz)<1.49&&canVisit(j))
+    const i=stations.findIndex(([sx,sz,d],j)=>Math.abs(x-sx-d*.82)<1.65&&Math.abs(z-sz-(d?0:.34))<(j===10?1.2:d?1.87:1.05)&&canVisit(j))
     if(i===locationId())onUse(i)
     else if(i>=0)go(i)
     else if(!walker.walk({x,z}))toast('此处无法通行，请沿地面引导线行走。')
@@ -159,10 +159,10 @@ function makeFloorPlan(onUse,onMove,source=null){
     Object.assign(stick,thumb)
     c.remove();$('#room').classList.remove('plan')
   }
-  return {plan:true,get walker(){return walker},go,stop,refresh,resize:refresh,cancel(){walker.cancel();dirty=true},
+  return {plan:true,steering:()=>!!(lateral||forward||keys.size||stick.matches(':active')),get walker(){return walker},go,stop,refresh,resize:refresh,cancel(){walker.cancel();dirty=true},
     dispose,reset(){
       stop();source?.reset()
-      walker=source?.walker||newWalker(node(),state.pose)
+      walker=source?.walker||entryWalker()
     },inspect:schematic,leaveMachine(){
       source?.leaveMachine()
       if(activeRun?.cycle.kind==='air'&&activeRun.elapsed>=activeRun.cycle.length){

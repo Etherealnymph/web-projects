@@ -4,15 +4,20 @@ from zipfile import ZipFile
 from pathlib import Path, PurePosixPath
 base=Path(__file__).resolve().parent
 root=base.parent
-pack=Path(sys.argv[1]).resolve() if len(sys.argv)>1 else base/'.work'/'published'/'tools'
+pack=Path(sys.argv[1]).resolve() if len(sys.argv)>1 else base/'.work'/'release'/'tools'
 dl=pack.parent/'portal/assets/downloads'
 count=0
+skills={'analogic-skills.zip','game.zip','icon-palette.zip'}
 issues=[]
 received={}
 def check(source,trail=()):
     global count
     with ZipFile(source) as z:
         assert z.testzip() is None
+        if not trail and source.name in skills:
+            assert 'SKILL.md' in {Path(k).name for k in z.namelist()}
+            assert source.read_bytes()==(root/'tools'/source.name).read_bytes()
+            return
         if not trail:
             urls=[x for x in z.namelist() if Path(x).name=='Etherealnymph.url']
             assert urls and all(b'https://etherealnymph.github.io/web-projects/index.html' in z.read(n) for n in urls), source.name
@@ -40,5 +45,5 @@ for p in sorted(dl.glob('*')):
         digest=hashlib.sha256(p.read_bytes()).hexdigest()
         assert digest in received,p
         print('identical',p.name,digest[:12])
-assert len(archives)==20 and len(received)==11 and not issues, (len(archives),len(received),issues)
+assert len(archives)==24 and len(received)==12 and skills.issubset({p.name for p in archives}) and not issues, (len(archives),len(received),issues)
 print('PASS',len(archives),'packages',count,'files')

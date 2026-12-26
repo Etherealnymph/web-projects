@@ -1,0 +1,126 @@
+"""Prepare and verify per-product update documents without uploading anything.
+
+Requires Android SDK build-tools, a JDK, pefile, and the offline Windows signing identity
+on the release PC. Run after the actual ZIP/APK/MSI packages have been assembled.
+"""
+from argparse import ArgumentParser
+from base64 import b64decode
+from datetime import date
+from pathlib import Path
+import json, re, subprocess, tempfile, zipfile
+from apk_release import app_entry, digest, envelope, write_manifest
+from android_update import MODULES, REMOTE
+
+HERE = Path(__file__).resolve().parent
+WORK = HERE.parent / ".work"
+ROOT = HERE.parents[1]
+BUILT = WORK / "update-dev"
+WINDOWS = {
+    "CodexSwitcher": ("CodexSwitcher_WinEXE_Builder.zip", "CodexSwitcher_WinEXE_Builder/CodexSwitcher.exe"),
+    "DeepSeekDSH": ("DeepSeekDSH_WinEXE_Builder.zip", "Windows/DeepSeekDSH.exe"),
+    "PermElevationTool": ("PermElevationTool_WinEXE_Builder.zip", "Windows/PermElevationTool.exe"),
+    "DshPetHud": ("DshPetHud-*.zip", "Portable/PetHud.exe"),
+    "GitHubDeploy": ("deploy-to-github.zip", "deploy-to-github/deploy-to-github.exe"),
+    "Inkdeck": ("Inkdeck-Windows-x64.zip", "Inkdeck/Inkdeck.exe"),
+    "LayerPin": ("LayerPin.zip", "LayerPin/LayerPin.exe"),
+    "Riftwing": ("Riftwing-Windows.zip", "Riftwing/Riftwing.exe"),
+    "StreamHarbor": ("StreamHarbor-*-Windows-Android.zip", "Windows/StreamHarbor.exe"),
+    "OrbitPix": ("OrbitPix-*-Windows-Android.zip", "OrbitPix-Windows.exe"),
+    **{n: (n+"-*.zip", n+"/"+n+".exe") for n in ("FolioNest", "FieldDrift", "Starbloom", "PocketArcade")},
+    "SakuraRoute": ("SakuraRoute.zip", "SakuraRoute/SakuraRoute.exe"),
+}
+WEB = {"FolioNest", "InkRun", "OrbitPix", "PocketArcade", "Riftwing", "Starbloom", "FieldDrift"}
+ANDROID = set(MODULES) | set(REMOTE)
+
+def pe_version(data):
+    import pefile
+    with pefile.PE(data=data, fast_load=True) as pe:
+        pe.parse_data_directories(directories=[pefile.DIRECTORY_ENTRY['IMAGE_DIRECTORY_ENTRY_RESOURCE']])
+        ver, = pe.VS_FIXEDFILEINFO
+        if ver.FileVersionLS & 65535:
+            raise ValueError("Expected a three-part release version")
+        return f"{ver.FileVersionMS >> 16}.{ver.FileVersionMS & 65535}.{ver.FileVersionLS >> 16}"
+
+def sign(name, version, published, path):
+    entry = dict(version=version, file=path.name, size=path.stat().st_size, sha256=digest(path))
+    record = "\n".join(["Etherealnymph/Windows/v1", name, version, published, path.name,
+                        str(entry["size"]), entry["sha256"], ""])
+    with tempfile.TemporaryDirectory(dir=BUILT) as temp:
+        f = Path(temp) / "record.txt"
+        f.write_bytes(record.encode("ascii"))
+        proof = subprocess.check_output([BUILT/"ReleaseSigner.exe", "sign", f]).strip().decode("ascii")
+    if len(b64decode(proof, validate=True)) != 384:
+        raise ValueError("Unexpected signature size")
+    entry["signature"] = proof
+    return entry
+
+def windows(doc, package, exe, msi=None):
+    with zipfile.ZipFile(package) as z:
+        data = z.read(exe)
+        ver = pe_version(data)
+        if exe.endswith("SakuraRoute.exe") and "SakuraRoute/src/UpdateClient/UpdateAgent.exe" not in z.namelist():
+            raise ValueError("SakuraRoute script installer missing its update client")
+    if "android" in doc and ver != doc["android"]["versionName"]:
+        raise ValueError("Windows and Android releases must match for "+doc["app"])
+    doc["windows"] = sign(doc["app"], ver, doc["published"], package)
+    if msi:
+        if msi.stem != "DshPetHud-"+ver:
+            raise ValueError("Installer version mismatch")
+        doc["installer"] = sign(doc["app"], ver, doc["published"], msi)
+    doc.update(notes="可在设置中检查更新。安装前请先保存工作。新版会保留个人数据和设置。",
+               notesEn="Check for updates in Settings. Save your work before installing. Personal data and preferences are retained.")
+    return doc
+
+def single(folder, pattern):
+    files = sorted(folder.glob(pattern))
+    if len(files) != 1:
+        raise ValueError(f"Expected exactly one {pattern} in {folder}. Found {len(files)}.")
+    return files[0]
+
+def generate(name, stage, published, out):
+    dl = stage / "portal/assets/downloads"
+    doc = envelope(name, published)
+    if name in ANDROID:
+        apk = single(dl, name+"-*.apk")
+        a = app_entry(name, apk)
+        if a["file"] != apk.name:
+            raise ValueError("Invalid APK name "+apk.name)
+        old_path = ROOT / "portal/updates" / (name+".json")
+        if old_path.exists():
+            old = json.loads(old_path.read_text(encoding="utf-8"))["android"]
+            if any(old[k] != a[k] for k in ("package","certificateSHA256")) or (
+                old["sha256"] != a["sha256"] and old["versionCode"] >= a["versionCode"]):
+                raise ValueError("This release cannot update the previous APK: "+name)
+        doc["android"] = a
+    if name in WINDOWS:
+        glob, exe = WINDOWS[name]
+        windows(doc, single(stage/"tools", glob), exe,
+                single(dl, name+"-*.msi") if name=="DshPetHud" else None)
+    if name in WEB:
+        doc["web"] = {"version":doc["windows"]["version"] if "windows" in doc else doc["android"]["versionName"]}
+    if "web" in doc and "windows" not in doc:
+        doc.update(notes="设置中新增版本检查。刷新网页前请先保存工作。",
+                   notesEn="Check for updates from Settings. Save your work before refreshing the page.")
+    write_manifest(out/(name+".json"), doc)
+    return doc
+
+def main():
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--stage", type=Path, default=WORK/"release")
+    parser.add_argument("--date", type=date.fromisoformat, required=True)
+    parser.add_argument("--only", nargs="+", choices=sorted(ANDROID|WINDOWS.keys()))
+    parser.add_argument("--hud", type=Path, help="Instead, sign a standalone DshPetHud release ZIP next to its MSI")
+    args = parser.parse_args()
+    if args.hud:
+        doc = envelope("DshPetHud", str(args.date))
+        windows(doc, args.hud, "DshPetHud/PetHud.exe", args.hud.with_suffix(".msi"))
+        write_manifest(args.hud.parent/"update.json", doc)
+        print("DshPetHud", doc["windows"]["version"])
+        return
+    out = args.stage / "portal/updates"
+    for name in args.only or sorted(ANDROID|WINDOWS.keys()):
+        doc=generate(name, args.stage, str(args.date), out)
+        print(name, " ".join(c for c in ("android","web","windows","installer") if c in doc), flush=True)
+
+if __name__=="__main__":
+    main()

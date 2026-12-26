@@ -8,7 +8,9 @@
 
 [![游戏分区 · Games](../../guanlan-games.jpg)](https://etherealnymph.github.io/web-projects/portal/games.html)
 
-## 项目清单 (24)
+## 项目清单 (28)
+
+[四款网页游戏实测](verification.md) · [仿真语句速查](../../../../simquest/COMMANDS.md)
 
 《逐潮》和《群岛前线》都能从完整目录离线启动。点击或按键后启用声音，可在设置里分别调整配乐、事件音效、环境和移动声。联机站点需联网。
 
@@ -16,6 +18,10 @@
 
 | 项目 | 用途 | 资料或外站 |
 | --- | --- | --- |
+| 潮汐战线 · Breakwater | 从登陆艇跳上沙滩，呼叫火箭齐射，或从航母起飞。三张昼夜地图，单机 100 对 100，也可自建 25 对 25 房间。 | [打开](../../../../breakwater/index.html) · [说明](../../../../breakwater/README.md) |
+| 远空航线 · SkyArc | 飞过城市天际线，切换座舱查看仪表。用四款飞机练进近和穿环，完成速递与空域救援。 | [打开](../../../../skyarc/index.html) · [说明](../../../../skyarc/README.md) |
+| 信号之旅 · Signal Journey | 第一人称穿行 PCB，放置磁珠、运放与电阻抑制串扰。通过 ADC 判决，锁定频率，在射频窗口跃向接收芯片。 | [打开](../../../../signal-journey/index.html) · [说明](../../../../signal-journey/README.md) |
+| 仿真闯关 · SimQuest | 在波形上对照 .tran 瞬态分析和 .step 扫参。电路、模拟 IC、数字 IC 三组练习，支持中英切换和示例导出。 | [打开](../../../../simquest/index.html) · [说明](../../../../simquest/README.md) |
 | 近月点 · PERILUNE | 驾驶登月舱挑战危海救援，回到故障前调整推力再试。 | [打开](../../../../lunar-descent/index.html) · [说明](../../../../lunar-descent/README.md) |
 | Starbloom | 骑乘青龙、凤凰等十二种坐骑，可跟随动物或用双滑杆自由飞行，探访星环、月宫与六段神话。 | [打开](../../../../starbloom/index.html) · [说明](../../../../starbloom/README.md) |
 | Field Drift | 穿越七条磁场航线或挑战无尽飞行，也可进入原版实验室。 | [打开](../../../../field-drift/index.html) · [说明](../../../../field-drift/README.md) |

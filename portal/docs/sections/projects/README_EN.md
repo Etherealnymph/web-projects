@@ -6,7 +6,7 @@ Start with the digital oscilloscope to inspect a signal in time. Open its FFT ed
 
 [GitHub Pages](https://etherealnymph.github.io/web-projects/portal/projects.html) · [Section source](../../../projects.html) · [Local page](http://127.0.0.1:8123/portal/projects.html)
 
-## Directory (47)
+## Directory (49)
 
 Each card counts once even if it has multiple links. See [local setup](../../../local-services.html) for Campus Market, Blog Platform and Stock Quote API.
 
@@ -16,9 +16,11 @@ Each card counts once even if it has multiple links. See [local setup](../../../
 | Rune Relay | Switch rune rules to solve eight puzzles. | [Open](../../../../PocketArcade/web/extra/runes.html) · [Guide](../../../../PocketArcade/README.md) |
 | Hexbloom | Plant seeds on a hex grid and capture flower cores. | [Open](../../../../PocketArcade/web/extra/hex.html) · [Guide](../../../../PocketArcade/README.md) |
 | Cellarium | Compare cellular automata side by side and rewind their population history. | [Open](../../../../cellarium/index.html) · [Guide](../../../../cellarium/README.md) |
-| OrbitPix | Split and join videos, add title cards, bilingual subtitles and offline voiceovers. Edit images and build multi-angle views. | [Open](../../../../OrbitPix/app/index.html) · [Guide](../../../../OrbitPix/README.md) |
-| Download Center | Find 20 software packages and four math practice papers by platform and format. | [Open](../../../../portal/downloads.html) · [Guide](../../../../tools/README.md) |
-| InkRun | Complete names, pair brackets and quotes, edit SH and BAT scripts, run interactive examples or connect an AI assistant. | [Open](../../../../portal/downloads.html#inkrun) · [Guide](../../../../InkRun/README.md) |
+| OrbitPix | Extract text from images and video frames, split and join videos, add title cards, bilingual subtitles and offline voiceovers. Edit images and build multi-angle views. | [Open](../../../../OrbitPix/app/index.html) · [Guide](../../../../OrbitPix/README.md) |
+| Download Center | Find 21 software packages, three skill bundles and four math practice papers by platform and format. | [Open](../../../../portal/downloads.html) · [Guide](../../../../tools/README.md) |
+| FolioNest | Find a passage from memory, compare sources and keep handwritten notes next to a book. | [Open](../../../../FolioNest/index.html) · [Guide](../../../../FolioNest/README.md) |
+| InkRun | Read by chapter, edit Markdown, preview HTML and run code with input and completion. | [Open](../../../../inkrun-online/index.html) · [Guide](../../../../InkRun/README.md) |
+| LayerPin | Keep a window on top and browse in a separate pinnable WebView2 window. | [Open](../../../../portal/downloads.html#layerpin) · [Guide](../../../../tools/README.md) |
 | StreamHarbor | Download web videos on Windows and Android. | [Open](../../../../portal/downloads.html#streamharbor) · [Guide](../../../../streamharbor/README.md) |
 | Invoice Studio | Rename PDF invoices, split them by budget and find unreimbursed combinations. | [Source](../../../../invoice-studio/index.html) · [Guide](../../../../invoice-studio/README.md) |
 | Digital Filter Lab | Compare digital filters and inspect their responses. | [Source](../../../../digital-filter-lab/index.html) · [Guide](../../../../digital-filter-lab/README.md) |

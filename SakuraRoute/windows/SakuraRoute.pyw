@@ -11,12 +11,16 @@ from PySide6.QtGui import QDesktopServices, QKeySequence, QPixmap, QShortcut
 from PySide6.QtWidgets import (QApplication, QButtonGroup, QDialog, QFrame, QLabel, QLineEdit,
                                QMainWindow, QScrollArea, QSizePolicy, QWidget)
 
+import suite_update
 import apply_rules as cfg
 import sites
 import geo
 from appearance import (Appearance, Choices, SIZES, Switch, box, button, glyph, label, layout,
                         paint_icon, titlebar)
 from artwork import application_icon, brand, render, windows_icon
+
+APP_VERSION = "1.0.2"
+RELEASES = {"1.0.2": "2026-12-26"}
 
 
 def style(w, name):
@@ -147,8 +151,16 @@ class Settings(AdaptiveSheet):
         body.addWidget(self.detail)
         self.update_size()
         out.addWidget(card)
+        self.release_info = label(f"版本号  {APP_VERSION}      更新日期  {RELEASES.get(APP_VERSION, '待确认')}", "small")
+        self.release_info.setWordWrap(True)
+        version_row = layout(gap=10)
+        version_row.addWidget(self.release_info, 1)
+        self.check_updates = button("检查更新", name="outline")
+        self.check_updates.clicked.connect(self.open_updates)
+        version_row.addWidget(self.check_updates)
+        out.addLayout(version_row)
         controls = layout(gap=10)
-        author = button("作者 · Etherealnymph ↗", name="outline")
+        author = button("作者 Etherealnymph ↗", name="outline")
         author.clicked.connect(lambda: QDesktopServices.openUrl(QUrl("https://etherealnymph.github.io/web-projects/index.html")))
         controls.addWidget(author)
         controls.addStretch()
@@ -160,6 +172,13 @@ class Settings(AdaptiveSheet):
         controls.addWidget(self.commit)
         out.addLayout(controls)
         titlebar(self, self.theme.night)
+
+    def open_updates(self):
+        try:
+            suite_update.open_updates('SakuraRoute', APP_VERSION)
+        except OSError as exc:
+            style(self.detail, "dangerText")
+            self.detail.setText(str(exc))
 
     def update_size(self):
         w, h = SIZES[self.theme.prefs["size"]]
@@ -884,10 +903,13 @@ def main():
     if translator.load("qtbase_zh_CN", QLibraryInfo.path(QLibraryInfo.LibraryPath.TranslationsPath)):
         app.installTranslator(translator)
     app.setApplicationName("SakuraRoute")
+    app.setApplicationVersion(APP_VERSION)
     app.setWindowIcon(application_icon())
     if "--write-icon" in sys.argv:
         sites.STATE.mkdir(parents=True, exist_ok=True)
         (sites.STATE / "SakuraRoute.ico").write_bytes(windows_icon())
+        if getattr(sys, "frozen", False):
+            assert (Path(sys._MEIPASS) / "UpdateClient/UpdateAgent.exe").is_file()
         return 0
     theme = Appearance(app)
     if "--self-test" in sys.argv:

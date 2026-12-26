@@ -200,10 +200,19 @@ abstract class StudioActivity extends Activity {
         setting(p,"font","界面字号",new String[]{"小","标准","大"},88,100,114);
         setting(p,"width","默认窗口宽度",new String[]{"自适应","紧凑","宽屏"},0,360,680);
         extraSettings(p);
+        p.addView(button("检查更新",false,v->io.github.etherealnymph.updates.AppUpdateActivity.open(this)),M,W);
+        gap(p,6);
         p.addView(button("作者  Etherealnymph  ↗",false,v->browse(AUTHOR)),M,W);
         gap(p,10);
-        TextView version=tx("",12,faint,false);
-        version.setText(getApplicationInfo().loadLabel(getPackageManager())+"   1.0.0");
+        String name="待确认", date="待确认";
+        try{
+            android.content.pm.PackageInfo info=getPackageManager().getPackageInfo(
+                    getPackageName(),android.content.pm.PackageManager.GET_META_DATA);
+            if(info.versionName!=null) name=info.versionName;
+            android.os.Bundle data=info.applicationInfo.metaData;
+            if(data!=null) date=data.getString("release."+name,date);
+        }catch(android.content.pm.PackageManager.NameNotFoundException ignored){}
+        TextView version=tx("版本号  "+name+"      更新日期  "+date,13,faint,false);
         version.setGravity(Gravity.CENTER);p.addView(version,M,W);
     }
     void open(Intent in){

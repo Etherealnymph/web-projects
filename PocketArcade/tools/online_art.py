@@ -138,4 +138,30 @@ save('Baba Is You',violet,stars+group(box(15,21,30,30,6,'snow',N)+box(50,21,30,3
      line('M22 36H37 M32 30L38 36 32 42 M65 44V28',N,3)+path('M65 27L75 32 65 36Z','rose')+dot(47,71,7,'none',N,3),-4,0,-5))
 save('Slay','#335b51 #6ba053 #dbce6f',hexes(['jade','aqua','jade','sun','sun','jade','ivory'])+
      group(path('M-7 7V-21L0-35 7-21V7Z','snow',N,2)+line('M0 8V27',N,8)+line('M-13 9H13','sun',7)+dot(0,29,5,Y,N),50,47,34))
-assert len(names)==38 and all((folder/(str(i)+'.svg')).exists() for i in range(len(names)))
+# Local portal additions are appended to keep existing native indices stable.
+save('Breakwater','#232f62 #2e7596 #20bad2',
+     dot(69,24,15,'sun')+path('M-5 47L16 33 25 39 49 31 67 44 96 34V62H0','ink')+
+     box(0,45,96,51,0,'#116e91')+waves()+
+     path('M40 32H57V40H66L73 65 48 79 22 65 30 40H40Z','snow',N,3)+
+     box(37,34,22,11,2,'ink')+box(40,36,16,4,1,'aqua')+
+     path('M29 48L49 53 68 48 74 64 48 80 22 64Z','ink',N,2)+
+     path('M49 53L68 48 72 62 49 74Z','aqua')+line('M43 31V15',N,3)+path('M45 15H61L56 20 61 25H45Z','rose')+
+     line('M11 60Q30 66 39 76M57 76Q67 66 85 60','#dcffff',4)+jewel(19,24,6,Y))
+save('SkyArc','#18388a #369dee #9ee1ff',
+     dot(78,18,10,'sun')+path('M-5 82Q6 60 29 69Q47 42 67 69Q89 56 101 69V102H0','snow')+
+     line('M8 103Q13 65 47 49','#fffcf0',4)+
+     group(path('M0 -38Q5 -37 6 -29L7 -11 33 5V12L6 5 4 21 15 30V34L0 31 -15 34V30L-4 21 -6 5 -33 12V5L-7 -11 -6 -29Q-5 -37 0 -38','ivory',N,2.3)+
+     path('M0 -9L6 -5 5 6 3 22 0 26Z','#afcdf1')+path('M-5 -14Q0 -26 5 -14L4 -9H-4Z','ink')+
+     path('M-33 5L-24 0V10L-33 12Z M33 5L24 0V10L33 12Z M-3 27L0 10 3 27Z','rose'),47,44,38)+jewel(17,30,7,W))
+save('Signal Journey','#142749 #14516b #238c9f',
+     group(rep(6,lambda i:line(f'M{i*16+8} 0V96 M0 {i*16+8}H96','#cffffd',1)),op=.15)+
+     line('M0 30H18V15H32 M69 78H84V67H98','#3db7c1',3)+dot(32,15,3,T)+dot(69,78,3,T)+
+     box(11,23,74,49,10,'ink',T,2)+
+     line('M19 48H31L39 31 49 62 58 37 65 48H77','#56ffcb',4)+
+     dot(19,48,3.5,W)+dot(77,48,3.5,W)+jewel(74,21,9,Y)+line('M29 80H56','#b3fff9',3))
+save('SimQuest','#352169 #644cbc #cb88ff',
+     group(rep(3,lambda i:line(f'M{32+i*16} 15V81 M15 {32+i*16}H81','snow',6)),48,-20,45)+
+     group(box(-26,-26,52,52,7,'ink','#d4cdff',3)+box(-18,-18,36,36,6,'aqua',N),48,48,45)+
+     line('M36 48L45 57 61 39',N,7)+line('M36 46L45 55 61 37',W,5)+
+     jewel(75,19,10,Y)+jewel(18,75,6,'snow'))
+assert len(names)==42 and all((folder/(str(i)+'.svg')).exists() for i in range(len(names)))

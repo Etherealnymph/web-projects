@@ -63,9 +63,9 @@ Object.assign(SB,(()=>{
   }
   function human(id){
     const moon=id==='change',maker=id==='nuwa',runner=id==='kuafu',archer=id==='houyi',chop=id==='wugang';
-    const woman=moon||maker,skin=runner?0xac5638:woman?0xfebc98:0xd48255;
-    const base=moon?0x668ed2:maker?0x097d74:runner?0x8b3433:archer?0x273862:0x14657a;
-    const second=moon?0xb7edff:maker?0x8bfbcb:runner?0xf19a46:archer?0x4667a1:0x41b0a0;
+    const weaver=id==='weaver',woman=weaver||moon||maker,skin=runner?0xac5638:woman?0xfebc98:0xd48255;
+    const base=weaver?0xb34585:id==='cowherd'?0x28668d:moon?0x668ed2:maker?0x097d74:runner?0x8b3433:archer?0x273862:0x14657a;
+    const second=weaver?0xffbddf:moon?0xb7edff:maker?0x8bfbcb:runner?0xf19a46:archer?0x4667a1:0x41b0a0;
     const rim=moon?0xff91ab:maker?0x48eebe:scarlet;
     const g=group(),torso=group(g),head=group(torso,[0,2.21,0]);
     const dress=new Sculpt(),arms=[],legs=[],silk=[],stones=[];
@@ -219,7 +219,7 @@ Object.assign(SB,(()=>{
           elbow=[s*.47,1.326,-s*.458*sin(a)];
           palm=[s*.483,1.492+s*.236*cos(a),.443-s*.435*sin(a)];
           if(s>0){tool.position.set(...palm);tool.rotation.x=.18-.31*sin(a);}
-        }else if(moon){
+        }else if(moon||weaver){
           elbow=[s*.639,1.471+.17*s,.178];
           palm=[s*.93,1.706+s*.636+.154*cos(a),.262];
         }else{
@@ -300,11 +300,21 @@ Object.assign(SB,(()=>{
     }};
   }
   // Seat origin is at the hip, with the direction of travel along local +X.
-  function traveler(){
+  function traveler(style=config.avatar){
     const g=group(),b=new Sculpt(),cape=group(g,[-.097,.574,0]);
-    const ink=0x282054,teal=0x52e0d2;
+    const lady=style!=='jade',pink=style==='peach';
+    const ink=pink?0x582b57:0x282054,teal=lady?(pink?0xff9dc3:0xa896ff):0x52e0d2;
+    if(lady){
+      b.line(ink,[[-.15,1.03,0,.192],[-.245,.79,0,.182],[-.334,.5,.043,.132],[-.38,.36,0,.019]],14,12);
+      for(const s of pair){
+        b.oval(ink,[-.08,1.04,s*.185],[.124,.132,.113]);
+        for(let i=0;i<5;i++)b.dot(teal,[-.074+.059*cos(i*1.257),1.06+.059*sin(i*1.257),s*.292],.039);
+        b.dot(gold,[-.074,1.06,s*.305],.033);
+        b.plume(teal,light,[[.08,.27,.17*s,.116],[.125,.046,.342*s,.242],[-.1,-.184,.413*s,.33],[-.46,-.33,.49*s,.078]],[1,0,0]);
+      }
+    }
     b.oval(ink,[-.014,.099,0],[.19,.177,.22])
-      .line(0x2d3572,[[0,.026,0,.237],[0,.207,0,.181],[.042,.519,0,.243],[.051,.633,0,.137]],14,12,jade)
+      .line(lady?ink:0x2d3572,[[0,.026,0,.237],[0,.207,0,.181],[.042,.519,0,.243],[.051,.633,0,.137]],14,12,lady?teal:jade)
       .oval(gold,[0,.228,0],[.212,.044,.205])
       .oval(teal,[.036,.596,0],[.231,.085,.215])
       .oval(0xfbba87,[.06,.846,0],[.233,.257,.217],null,16,light)
@@ -316,11 +326,11 @@ Object.assign(SB,(()=>{
     for(const s of pair){
       b.line(ink,[[.001,.098,.115*s,.118],[.262,.021,.338*s,.123],[.193,-.366,.433*s,.083]],12,9,0x544570)
        .oval(ink,[.251,-.391,s*.426],[.152,.081,.085])
-       .line(0x29b9bc,[[.043,.502,.173*s,.101],[.135,.288,.277*s,.1],[.341,.303,.229*s,.079]],12,9,0xaeecd5)
+       .line(lady?teal:0x29b9bc,[[.043,.502,.173*s,.101],[.135,.288,.277*s,.1],[.341,.303,.229*s,.079]],12,9,0xaeecd5)
        .dot(0xffd9a9,[.368,.303,.229*s],.072).dot(ink,[.25,.877,.112*s],.019);
     }
     const c=new Sculpt();
-    for(const s of pair)c.plume(0x4dfad1,0x4a81d7,[[0,0,.09*s,.081],[-.428,-.19,.105*s,.163],[-.668,-.096,.198*s,.112],[-.989,-.262,.272*s,0]],[0,0,1],.16);
+    for(const s of pair)c.plume(teal,pink?0xcd416c:0x4a81d7,[[0,0,.09*s,.081],[-.428,-.19,.105*s,.163],[-.668,-.096,.198*s,.112],[-.989,-.262,.272*s,0]],[0,0,1],.16);
     b.mesh(g);c.mesh(cape);
     return {g,tick(t){cape.rotation.z=.22*sin(t*3);cape.rotation.x=.144*sin(t*4.08);}};
   }

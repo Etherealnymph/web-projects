@@ -59,11 +59,11 @@ Object.assign(SB,(()=>{
  }
  function floraMaterial(){
    return new T.ShaderMaterial({
-     uniforms:{clock:{value:0},breeze:{value:1},brush:{value:new T.Vector3(0,-100,0)},pulse:{value:-200}},
+     uniforms:{planet:{value:new T.Vector4()},clock:{value:0},breeze:{value:1},brush:{value:new T.Vector3(0,-100,0)},pulse:{value:-200}},
      side:T.DoubleSide,
      vertexShader:`
        uniform float clock,breeze,pulse;
-       uniform vec3 brush;
+       uniform vec3 brush;uniform vec4 planet;
        attribute vec4 loc,petal,axis;attribute float part;
        varying vec3 rgb;varying float fog;varying vec3 detail;
        void main(){
@@ -111,12 +111,16 @@ Object.assign(SB,(()=>{
          q.xz=mat2(cos(rot),sin(rot),-sin(rot),cos(rot))*q.xz;
          vec3 pos=root+(q.x*side+q.y*normal+q.z*tangent)*h;
          pos+=vec3(.11*cos(seed+clock*.32),.115*sin(seed+clock*.55),.12*cos(seed+clock*.41))*breeze;
-         float d=length(pos-cameraPosition);
-         fog=smoothstep(28.,74.,d);
+         fog=smoothstep(23.,42.,length(root-cameraPosition));
+         float clearance=length(root-planet.xyz)-planet.w;
+         fog=max(fog,1.-smoothstep(9.,30.,clearance));
+         fog=max(fog,1.-smoothstep(planet.w*.82+18.,planet.w*1.48+36.,length(cameraPosition-planet.xyz)-planet.w));
+         pos=mix(pos,root,fog);
          gl_Position=projectionMatrix*viewMatrix*vec4(pos,1.);
        }`,
      fragmentShader:`varying vec3 rgb;varying float fog;varying vec3 detail;
        void main(){
+         if(fog>=1.)discard;
          vec3 color=rgb;
          if(detail.z>.5&&detail.z<1.5){
            float line=.5+.5*sin(31.*detail.y+detail.x*4.+1.45*sin(2.*detail.x));
@@ -143,7 +147,7 @@ Object.assign(SB,(()=>{
        const normal=new V(rng()-.5,rng()-.5,rng()-.5).normalize();
        p.addScaledVector(normal,rng()*dispersion);
        if(hero)normal.z=.3+Math.abs(normal.z);
-       const size=(.52+rng()*.84+(i%9===0?.97:0))*clamp(radius*.6,.6,2.18);
+       const size=(i===0&&radius>4.6?2.7:1)*(.52+rng()*.84+(i%9===0?.97:0))*clamp(radius*.6,.6,2.18);
        points.push([p,normal.normalize(),size,palette[Math.floor(rng()*palette.length)],rng()*54]);
      }
      return points;
@@ -169,7 +173,7 @@ Object.assign(SB,(()=>{
    function clear(key){
      const {node}=atlas.get(key);scene.remove(node);node.geometry.dispose();atlas.delete(key);
    }
-   function garden(origin,biome,portrait){
+   function garden(key,origin,biome,portrait){
      const points=[],rng=R(151+biome*184),pal=palettes[biome],f=portrait?.52:1;
      // Foreground bouquets curve around the camera, leaving an open route into the stars.
      for(let arm=0;arm<5;arm++){
@@ -195,49 +199,55 @@ Object.assign(SB,(()=>{
          }
          const point=new V(x+(rng()-.5)*scatter*1.7,y,z+(rng()-.5)*scatter*2);
          const normal=new V(-x*.055+rng()-.5,rng()-.31,.35+rng()*.8).normalize();
-         const size=d*(i%6===1?1.18:.58+rng()*.48);
+         const size=d*(arm>1&&i%29===4?2.75:1)*(i%6===1?1.18:.58+rng()*.48);
          const hue=pal[Math.floor((a*7+rng()*3+arm*1.86)%pal.length)];
          points.push([point,normal,size,hue,rng()*41]);
        }
      }
-     return makeCluster('start',origin.clone(),points,true);
+     return makeCluster(key,origin.clone(),points,true);
    }
-   function ribbons(origin,biome){
+   function ribbons(key,origin,biome){
      const points=[],rng=R(7441+biome),count=low?13:27;
      for(let i=0;i<8;i++){
        const a=(i+.25)*.7854,r=12+7*rng();
        const center=new V(r*cos(a),i%2?6+rng()*3:-6-rng()*2.6,r*sin(a)-3.05);
        points.push(...tendril(rng,center,(biome+i)%5,count,1.73+1.11*rng()));
      }
-     return makeCluster('start',origin.clone(),points,true);
+     return makeCluster(key,origin.clone(),points,true);
    }
-   let lastHome='',home,high=0;
-   function tick(pos,base,time,biome,origin,zone='home'){
+   
+   function tick(pos,base,time,systems){
+     const {body}=systems.closest(pos);
+     const center=body.world.clone().sub(base);
+     flower.uniforms.planet.value.set(center.x,center.y,center.z,body.radius);
      flower.uniforms.clock.value=time;
      flower.uniforms.breeze.value=config.motion?1:.1;
      const cx=Math.floor(pos.x/edge),cy=Math.floor(pos.y/edge),cz=Math.floor(pos.z/edge);
      const needed=new Set();
      const portrait=innerWidth<innerHeight*.96;
-     const id=[origin.x,origin.y,origin.z,biome,portrait,zone].join('/');
-     if(['home','wild','myth'].includes(zone)&&pos.distanceTo(origin)<85){
-       if(!atlas.has('start')||lastHome!==id){
-         if(atlas.has('start'))clear('start');
-         lastHome=id;home=zone==='home'?garden(origin,biome,portrait):ribbons(origin,biome);
-       }
-       home.node.position.copy(origin).sub(base);needed.add('start');
-     }
-     const radius=low?56:70;
+     const gardens=[];
+     SB.places.forEach((place,i)=>{
+       const mode=place[5],biome=i%5;
+       if(mode==='moon'||mode==='solar')return;
+       const origin=new V().fromArray(place,1);
+       if(origin.distanceTo(pos)>95)return;
+       gardens.push(origin);
+       const key='garden'+i+portrait;
+       const home=atlas.get(key)||(mode==='home'?garden(key,origin,biome,portrait):ribbons(key,origin,biome));
+       home.node.position.copy(origin).sub(base);needed.add(key);
+     });
+     const radius=56;
      for(let dx=-3;dx<=3;dx++)for(let dz=-3;dz<=3;dz++)for(let dy=-3;dy<=3;dy++){
        const ix=cx+dx,iy=cy+dy,iz=cz+dz;
        const rnd=R(unit(ix+92,iz-5)^Math.imul(iy+84,26951));
        if(rnd()<.44)continue;
        const center=new V((ix+.22+rnd()*.56)*edge,(iy+.22+rnd()*.56)*edge,(iz+.22+rnd()*.56)*edge);
        const dist=pos.distanceTo(center);
-       if(dist>radius||origin.distanceTo(center)<(zone==='home'?21:zone==='solar'?48:32))continue;
-       if(zone==='moon'&&Math.hypot(center.x-origin.x,center.z-origin.z,center.y-origin.y+SB.moonRadius)<SB.moonRadius+11)continue;
+       if(dist>radius||gardens.some(g=>g.distanceTo(center)<21))continue;
+       if(center.distanceTo(body.world)<body.radius-10)continue;
        const key=ix+'/'+iy+'/'+iz;
        let group=atlas.get(key);
-       const near=dist<(group?.near?24:21);
+       const near=!low;
        if(group&&group.near!==near){clear(key);group=null;}
        if(!group){
          const size=rnd()*4+2.5;
@@ -249,7 +259,7 @@ Object.assign(SB,(()=>{
        needed.add(key);
      }
      for(const key of atlas.keys())if(!needed.has(key))clear(key);
-     high=Math.max(high,atlas.size);
+
    }
    function select(eye,ray,base){
      let closest=Infinity,hit=eye.clone().addScaledVector(ray,9);

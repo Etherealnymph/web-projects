@@ -41,7 +41,7 @@ internal sealed class ArcadeWindow : Form {
     }
     async Task TestStarbloom(CoreWebView2 core){
         await core.ExecuteScriptAsync("document.querySelector('[data-act=places]').click();document.querySelector('[data-act=tab-wild]').click()");
-        await WaitForScript(core,"document.querySelectorAll('.postcard').length===12","Mount atlas");
+        await WaitForScript(core,"document.querySelectorAll('.postcard').length===15","Mount atlas");
         await core.ExecuteScriptAsync("document.querySelector('[data-act=visit-azure]').click();document.querySelector('[data-act=meet]').click()");
         await WaitForScript(core,"document.querySelector('#ui').dataset.travel==='riding'&&document.querySelector('#who').textContent==='青龙'","Mount");
         await core.ExecuteScriptAsync("document.querySelector('[data-act=pilot]').click();const power=document.getElementById('throttle');power.value=14;power.dispatchEvent(new Event('input'))");
@@ -81,6 +81,7 @@ internal sealed class ArcadeWindow : Form {
             core.WebMessageReceived+=(s,a)=>{
                 if(a.Source!=Origin+"index.html")return;
                 string mode=a.TryGetWebMessageAsString();
+                if(mode=="ethereal:updates"){if(!Entry.Test)UpdateLauncher.Open(Assembly.GetExecutingAssembly().GetName().Name);return;}
                 if(new[]{"small","regular","wide"}.Contains(mode)&&!Entry.Test)try{File.WriteAllText(sizePath,mode);}catch(IOException){}
             };
             core.ContainsFullScreenElementChanged+=(s,a)=>{

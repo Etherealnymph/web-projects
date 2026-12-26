@@ -278,9 +278,10 @@ function settings(){
   modal('settings','设置',
     opts('外观','theme',[['light','日间','sun'],['dark','夜间','moon'],['auto','跟随系统','monitor']])+
     opts('字体大小','font',[['small','小'],['normal','标准'],['large','大']])+
-    opts(desktop?'默认窗口大小（下次启动生效）':'内容宽度','size',[['compact','紧凑'],['standard','标准'],['wide','宽大'],['max','铺满']])+
+    opts(desktop?'默认窗口大小（下次启动生效）':'默认窗口大小（内容宽度）','size',[['compact','紧凑'],['standard','标准'],['wide','宽大'],['max','铺满']])+
     opts('点击在线游戏封面时','webMode',[['inside','应用内打开','monitor'],['outside','默认浏览器','globe']])+
-    '<a class="author" href="https://etherealnymph.github.io/web-projects/index.html" target="_blank" rel="noopener noreferrer">作者 · Etherealnymph ↗</a>'+
+    '<div class="release-info"><span>版本号 2.4.1</span><span>更新日期 <time datetime="2026-12-26">2026-12-26</time></span></div>'+
+    '<button type="button" data-eth-update="PocketArcade" data-installed="2.4.1" style="display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;line-height:1.4;width:100%;box-sizing:border-box;background:rgba(102,128,224,.15);color:inherit;padding:9px 14px;margin:10px auto;border:1px solid rgba(106,140,215,.5);border-radius:12px;font:inherit;cursor:pointer">检查更新</button><a class="author" href="https://etherealnymph.github.io/web-projects/index.html" target="_blank" rel="noopener noreferrer">作者 Etherealnymph ↗</a>'+
     row(null,null,'close','完成'));
 }
 function result(win,detail){

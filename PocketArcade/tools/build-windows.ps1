@@ -38,10 +38,14 @@ try {
         if ($archive) { $archive.Dispose() }
         $file.Dispose()
     }
+    $updates=(Resolve-Path -LiteralPath 'platform/windows/UpdateClient').Path
+    $agent=Join-Path (Get-Location).Path 'build\windows\UpdateAgent.exe'
+    & "$updates\build-client.cmd" $agent
+    if($LASTEXITCODE){throw 'Unable to build update client'}
     $cli=@('/nologo','/target:winexe','/platform:x64','/optimize+','/codepage:65001','/win32icon:art/PocketArcade.ico',
         '/win32manifest:platform/windows/app.manifest',"/resource:$zip,games.zip",
         '/r:System.IO.Compression.dll','/r:System.Windows.Forms.dll','/r:System.Drawing.dll',"/r:$core","/r:$forms",
-        '/out:release/PocketArcade.exe','platform/windows/PocketArcade.cs')
+        '/out:release/PocketArcade.exe',"/resource:$agent,Suite.Updates","$updates\UpdateLauncher.cs",'platform/windows/PocketArcade.cs')
     $cli = $cli | ForEach-Object { $_.Substring(0,1)+$_.Substring(1).Replace("/","\") }
     & $Compiler @cli
     if($LASTEXITCODE -ne 0){throw 'Windows compilation failed'}

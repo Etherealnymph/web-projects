@@ -14,9 +14,10 @@ using Microsoft.Web.WebView2.WinForms;
 
 [assembly: AssemblyTitle("PocketArcade")]
 [assembly: AssemblyProduct("PocketArcade")]
+[assembly: AssemblyCompany("Etherealnymph")]
 [assembly: AssemblyDescription("离线与在线游戏合集")]
-[assembly: AssemblyVersion("2.3.1.0")]
-[assembly: AssemblyFileVersion("2.3.1.0")]
+[assembly: AssemblyVersion("2.4.1.0")]
+[assembly: AssemblyFileVersion("2.4.1.0")]
 
 internal static class Entry {
     internal static string Home, Bundle;
@@ -334,6 +335,10 @@ internal sealed class ArcadeWindow: Form {
     void Preferences(object sender, CoreWebView2WebMessageReceivedEventArgs e){
         if(!e.Source.StartsWith(Origin,StringComparison.Ordinal))return;
         string[] parts=e.TryGetWebMessageAsString().Split('|');
+        if(e.Source==Origin+"index.html"&&parts.Length==1&&parts[0]=="ethereal:updates"){
+            if(!Entry.Test)UpdateLauncher.Open("PocketArcade");
+            return;
+        }
         if(parts[0]=="online"&&e.Source==Origin+"index.html"){OnlineMessage(parts);return;}
         if(parts.Length!=4 || parts[0]!="preferences")return;
         if(!Entry.Test&&new[]{"auto","light","dark"}.Contains(parts[3])){

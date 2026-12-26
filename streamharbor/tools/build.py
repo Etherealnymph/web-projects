@@ -40,8 +40,12 @@ def desktop():
     shutil.copytree(runtime,out/'runtime')
     inp.rename(out/'app')
     compiler=Path(os.environ['WINDIR'])/'Microsoft.NET/Framework64/v4.0.30319/csc.exe'
+    update=root/'windows/UpdateClient'
+    agent=stage/'UpdateAgent.exe'
+    call(update/'build-client.cmd',agent)
     call(compiler,'/nologo','/target:winexe','/platform:x64','/codepage:65001','/optimize+','/r:System.Windows.Forms.dll',
-         '/win32icon:'+str(root/'assets/app.ico'),'/out:'+str(out/'StreamHarbor.exe'),root/'windows/Launcher.cs')
+         '/win32icon:'+str(root/'assets/app.ico'),'/out:'+str(out/'StreamHarbor.exe'),root/'windows/Launcher.cs',
+         '/resource:'+str(agent)+',Suite.Updates',update/'UpdateLauncher.cs')
     target=release/'StreamHarbor'
     if target.exists():
         assert target.resolve().parent==release.resolve() and not target.is_symlink()

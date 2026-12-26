@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "app": "InkRun",
+  "published": "2026-12-26",
+  "notes": "设置中新增版本检查。刷新网页前请先保存工作。",
+  "notesEn": "Check for updates from Settings. Save your work before refreshing the page.",
+  "android": {
+    "package": "com.etherealnymph.inkrun",
+    "versionCode": 7,
+    "versionName": "1.3.1",
+    "certificateSHA256": "d8ec1e8cfa9f07948f4257d3a2a1fac9eae68a167e327d45bf39051dddb35b7c",
+    "size": 43317730,
+    "sha256": "5268c7eeb593456f7a6ee2164f9f7b21e08bbffbe8edff9e0f637c63ce79ff6d",
+    "file": "InkRun-1.3.1.apk"
+  },
+  "web": {
+    "version": "1.3.1"
+  }
+}

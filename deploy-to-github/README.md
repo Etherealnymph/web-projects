@@ -1,4 +1,6 @@
-# Git 仓库协作与上传
+# GitHub Deploy
+
+1.0.1 于 2026-12-26 发布。中英文设置页显示版本号、更新日期和作者主页，切换界面语言后立即更新。在设置里选择「检查更新」。Windows 版会校验发布签名和安装包，点击「退出后安装」后请保存工作并正常退出。也可在「本地更新清单」中选择随桌面安装包提供的 JSON 文件。此操作不上传工作目录或 Git 仓库信息。
 
 作者：[Etherealnymph](https://etherealnymph.github.io/web-projects/index.html)
 

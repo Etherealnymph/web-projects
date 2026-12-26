@@ -4,6 +4,8 @@
 
 # Field Drift · 场海
 
+[Windows 与离线网页 1.0.2](../tools/FieldDrift-1.0.2.zip) · 2026-12-26 更新。设置中可查看版本、更新日期和作者主页。
+
 **[开始飞行](index.html)** · 七条航线、无尽飞行和辅助飞行。按住或按空格上升，松开下滑。Shift 换极，E 开脉冲，Esc 暂停。[原版实验室](lab.html) 继续保留。
 
 ![新版飞行画面](docs/flight.png)

@@ -10,7 +10,7 @@ for path in re.findall(r"^    \['[^']+','([^']+)'",body,re.M):
     if '.' not in path.split('/')[0]:
         path='etherealnymph.github.io/web-projects/'+path+('' if path.endswith('.html') else '/index.html')
     urls.append('https://'+path)
-assert len(urls)==39 and len(set(urls))==len(urls)
+assert len(urls)==43 and len(set(urls))==len(urls)
 (base/'links.txt').write_bytes(('\n'.join(urls)+'\n').encode('ascii'))
 
 # Explicit frame origins are only used by the browser build. Native online
@@ -19,5 +19,5 @@ hosts=sorted({'https://'+urlsplit(u).netloc for u in urls})
 html=base/'index.html'
 page=html.read_text(encoding='utf8')
 policy="frame-src 'self' "+' '.join(hosts)
-page=re.sub(r"(?:frame-src [^;]+; )?connect-src 'none'",policy+"; connect-src 'none'",page)
+page=re.sub(r"(?:frame-src [^;]+; )?connect-src 'self'",policy+"; connect-src 'self'",page)
 html.write_text(page,encoding='utf8',newline='\n')

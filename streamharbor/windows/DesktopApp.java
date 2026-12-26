@@ -414,8 +414,21 @@ public final class DesktopApp {
         block(panel,settingRow("字体大小",font),12,40);
         block(panel,settingRow("默认窗口大小",size),12,40);
         block(panel,label("窗口大小将在下次启动时生效。",-2,false,muted),7,25);
+        JPanel release=transparent(new BorderLayout(12,0));
+        release.add(label("版本号  "+VERSION+"      更新日期  "+RELEASE_DATE,-1,false,ink));
+        release.add(button("检查更新",false,()->{
+            Path launcher=Paths.get(System.getProperty("java.home")).getParent().resolve("StreamHarbor.exe");
+            try {
+                if (!Files.isRegularFile(launcher)) throw new IOException();
+                new ProcessBuilder(launcher.toString(),"--check-updates",Long.toString(ProcessHandle.current().pid()))
+                    .directory(launcher.getParent().toFile()).start();
+            } catch (IOException | SecurityException ex) {
+                JOptionPane.showMessageDialog(dlg,"无法打开更新窗口，请先完整解压 Windows 安装包。");
+            }
+        }),BorderLayout.EAST);
+        block(panel,release,8,Math.max(42,release.getPreferredSize().height+4));
         JPanel actions=transparent(new FlowLayout(FlowLayout.RIGHT,6,0));
-        actions.add(button("作者 · Etherealnymph ↗",false,()->{
+        actions.add(button("作者 Etherealnymph ↗",false,()->{
             try { Desktop.getDesktop().browse(java.net.URI.create(AUTHOR_URL)); }
             catch (IOException | UnsupportedOperationException | SecurityException e) {
                 JOptionPane.showMessageDialog(dlg,"无法打开浏览器，请访问 "+AUTHOR_URL);
@@ -439,8 +452,24 @@ public final class DesktopApp {
             dlg.dispose();refreshLook();
             if (!busy) info(stored?"设置已保存。":"设置仅在本次运行中有效，请检查配置目录权限。",stored?1:2,pct);
         }));
-        block(panel,actions,22,45);
-        dlg.setContentPane(panel);dlg.setSize(570,555);dlg.setLocationRelativeTo(window);
+        block(panel,actions,22,Math.max(48,actions.getPreferredSize().height+6));
+        // Size against the monitor containing the owner, including negative monitor coordinates.
+        GraphicsConfiguration monitor=window.getGraphicsConfiguration();
+        Rectangle work=new Rectangle(monitor.getBounds());
+        Insets safe=Toolkit.getDefaultToolkit().getScreenInsets(monitor);
+        work.x+=safe.left+10;work.y+=safe.top+10;
+        work.width-=safe.left+safe.right+20;work.height-=safe.top+safe.bottom+20;
+        Dimension bodySize=new Dimension(Math.max(566,config.font*34),panel.getPreferredSize().height);
+        panel.setPreferredSize(bodySize);
+        JScrollPane scroll=new JScrollPane(panel);
+        scroll.setBorder(null);scroll.getViewport().setBackground(surface);
+        scroll.getVerticalScrollBar().setUnitIncrement(18);
+        dlg.setContentPane(scroll);dlg.pack();
+        int width=Math.min(work.width,dlg.getWidth()+16),height=Math.min(work.height,dlg.getHeight()+6);
+        Rectangle anchor=window.getBounds();
+        int x=Math.max(work.x,Math.min(work.x+work.width-width,anchor.x+(anchor.width-width)/2));
+        int y=Math.max(work.y,Math.min(work.y+work.height-height,anchor.y+(anchor.height-height)/2));
+        dlg.setBounds(x,y,width,height);
         dlg.getRootPane().registerKeyboardAction(e->dlg.dispose(),KeyStroke.getKeyStroke(KeyEvent.VK_ESCAPE,0),JComponent.WHEN_IN_FOCUSED_WINDOW);
         return dlg;
     }

@@ -16,8 +16,8 @@ names = [
 ]
 offline = (ROOT / "Riftwing.html").read_bytes()
 assert offline in (ROOT / "windows/Riftwing.exe").read_bytes(), "Please rebuild the desktop version first."
-intro = """Riftwing
-作者：Etherealnymph  https://etherealnymph.github.io/web-projects/index.html
+intro = """Riftwing 1.0.2   2026-12-26
+作者 Etherealnymph  https://etherealnymph.github.io/web-projects/index.html
 
 请先完整解压到可写文件夹，再双击 Riftwing.exe。请把 DLL 放在程序旁边。
 需要 Windows x64、.NET Framework 4.6.2 或更高版本，以及 Edge WebView2 运行时。
@@ -33,11 +33,14 @@ out = ROOT / "Riftwing-Windows.zip"
 with ZipFile(out, "w", compression=ZIP_DEFLATED, compresslevel=9) as z:
     for name in names:
         z.write(ROOT / "windows" / name, "Riftwing/" + name)
+    home="https://etherealnymph.github.io/web-projects/index.html"
+    z.writestr("Riftwing/作者.txt", ("作者 Etherealnymph\r\n"+home+"\r\n").encode("utf-8-sig"))
+    z.writestr("Riftwing/Etherealnymph.url", ("[InternetShortcut]\r\nURL="+home+"\r\n").encode("ascii"))
     z.writestr("Riftwing/Riftwing.html", offline)
     z.writestr("Riftwing/开始游戏.txt", intro.replace("\n", "\r\n").encode("utf-8-sig"))
 with ZipFile(out) as z:
     assert z.testzip() is None
-    assert len(z.namelist()) == len(names) + 2
+    assert len(z.namelist()) == len(names) + 4
     for name in names:
         assert z.read("Riftwing/" + name) == (ROOT / "windows" / name).read_bytes()
     assert z.read("Riftwing/Riftwing.html") == offline
