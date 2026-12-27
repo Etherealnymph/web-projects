@@ -1,0 +1,9 @@
+普通话音节库
+Audio-CMN (CC BY-SA 4.0, 2015), Chen Wang, Hugo Pierre Lopez.
+https://github.com/hugolpz/audio-cmn/tree/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs
+https://creativecommons.org/licenses/by-sa/4.0/
+mandarin.bin is an adaptation by Etherealnymph. Selected tone 1–4 syllables were
+trimmed, time-compressed, normalized and encoded as 12 kHz IMA ADPCM. The audio
+bank remains licensed under Creative Commons Attribution-ShareAlike 4.0.
+Only this data file contains the adapted audio. See scripts/voicebank.py.
+Pronunciation lookup uses pinyin-pro, MIT. See the full notices.

@@ -1,6 +1,9 @@
+import {mediaCount,addMedia} from './media-store.js';
+import {basePaper,paperInfo} from './stationery.js';
+import {VoiceSettings,speakPage} from './listen.jsx';
 import './check-updates.js';
 import {Scan} from './scan.jsx';
-import {useState,useRef,useEffect} from 'preact/hooks';
+import {useState,useRef,useEffect,useLayoutEffect} from 'preact/hooks';
 import {I,Icon,Logo,Modal,Empty,Choice,useApp,useLive,sizeLabel} from './view.jsx';
 import {nameCheck,android,host,windows,native,external} from './host.js';
 import {allowed,INITIAL,SAMPLE,restoreDevice,exportCopy} from './library.js';
@@ -47,14 +50,67 @@ export function Papers({value,set}){
     {templates.map(([key,label])=><button type="button" aria-pressed={value===key} onClick={()=>set(key)}><span className={'sheet '+key}/>{label}</button>)}
   </div>
 }
+function Recipe({style,set,recipe,change,cover}){
+  const color=(key,title,colors)=><div className="field"><b>{title}</b>
+    <div className="paperColors">
+      <button type="button" onClick={()=>change({...recipe,[key]:'auto'})} aria-pressed={recipe[key]==='auto'}>自动</button>
+      {colors.map(v=><button type="button" key={v} style={{background:v}} title={title+' '+v} aria-pressed={recipe[key]===v} onClick={()=>change({...recipe,[key]:v})}/>)}
+      <input aria-label={'自定'+title} type="color" value={recipe[key]==='auto'?colors[0]:recipe[key]} onInput={e=>change({...recipe,[key]:e.target.value})}/>
+    </div>
+  </div>;
+  return <>
+    <div className="field"><b>页面尺寸</b>
+      <Choice label="页面尺寸" value={recipe.format} onChange={format=>change({...recipe,format})}
+        options={[['infinite','无边界'],['a4','A4 纵向'],['landscape','A4 横向'],['square','正方形']]}/>
+      {recipe.format!=='infinite'&&<small>灰色区域标记页外空间。可继续在页外书写，导出时会保留边注。</small>}
+    </div>
+    <div className="field"><b>纸张模板</b><Papers value={style} set={set}/></div>
+    {cover&&color('cover','封面颜色',['#326d68','#3b527a','#915243','#a77b3c','#745985'])}
+    {color('background','纸张颜色',['#fffefa','#fff4d6','#edfaef','#eef6fc','#202936'])}
+    {style!=='blank'&&<>
+      {color('rule','辅助线颜色',['#89aabc','#949796','#68a999','#ce8292','#b1a3ce'])}
+      <label className="field"><b>线条间距　{recipe.pitch} px</b>
+        <input type="range" min="12" max="60" value={recipe.pitch} onInput={e=>change({...recipe,pitch:+e.target.value})}/>
+      </label>
+    </>}
+  </>;
+}
 function Board(){
-  const {where,board}=useApp();
-  const [folder,choose]=useState(defaultFolder(where)),[style,set]=useState('dots'),[title,input]=useState('');
-  return <FormDialog title="新建白板" submit={()=>board(title.trim()||'随手记',folder,style)} confirm="开始书写">
-    <Entry label="白板名称" value={title} change={input} placeholder="随手记" focus max={70}/>
+  const {where,board,prefs,dialog}=useApp(),notebook=!!dialog.notebook;
+  const [folder,choose]=useState(defaultFolder(where)),[style,set]=useState(notebook?'lines':prefs.defaultPaper||'dots'),[title,input]=useState('');
+  const [recipe,change]=useState({...basePaper,format:notebook?'a4':'infinite',cover:notebook?'#326d68':'auto'});
+  return <FormDialog title={notebook?'新建笔记本':'新建白板'} submit={()=>board(title.trim()||'随手记',folder,style,recipe)} confirm="开始书写">
+    <Entry label={notebook?'笔记本名称':'白板名称'} value={title} change={input} placeholder="随手记" focus max={70}/>
     <ChooseFolder value={folder} onChange={choose}/>
-    <div className="field"><b>选择纸张</b><Papers value={style} set={set}/></div>
+    <Recipe {...{style,set,recipe,change}} cover/>
   </FormDialog>
+}
+function Quick(){
+  const {where,dialogFor,board,run}=useApp();
+  const parent=defaultFolder(where);
+  return <Modal title="快速新建"><div className="toolTiles">
+    <button onClick={()=>run(()=>board('速记 · '+new Date().toLocaleDateString('zh-CN').replaceAll('/','-'),parent,'lines',{...basePaper,format:'a4',cover:'#326d68'}))}><I i="PenLine"/>快速笔记</button>
+    <button onClick={()=>dialogFor('board',{notebook:true})}><I i="NotebookPen"/>新建笔记本</button>
+    <button onClick={()=>dialogFor('board')}><I i="PencilRuler"/>新建白板</button>
+    <button onClick={()=>dialogFor('folder',{parent})}><I i="FolderPlus"/>新建文件夹</button>
+    <button onClick={()=>dialogFor('import')}><I i="Upload"/>导入书籍</button>
+    <button onClick={()=>dialogFor('folder')}><I i="Library"/>新建图书馆</button>
+  </div></Modal>;
+}
+function Batch(){
+  const {dialog:{items,action,done},batch,where}=useApp();
+  const [value,set]=useState(action==='move'?defaultFolder(where):'');
+  const name={star:'收藏',unstar:'取消收藏',tag:'添加标签',move:'移动到文件夹',remove:'从书架移除'}[action];
+  return <FormDialog title={name+' · '+items.length+' 项'} confirm={name} submit={async()=>{
+    if(action==='tag'&&!value.trim())throw Error('请输入标签。');
+    await batch(items,action,value.trim());done();
+  }}>
+    <p className="minor">{items.slice(0,6).map(b=>'《'+b.title+'》').join('、')}{items.length>6?' 等':''}</p>
+    {action==='move'&&<ChooseFolder value={value} onChange={set}/>}
+    {action==='tag'&&<Entry label="添加标签" value={value} change={set} focus max={32}/>}
+    {action==='remove'&&<p className="warn">将移除所选条目的本机记录、缓存和随附的本地媒体。安装版图书目录中的书籍和笔记副本会保留，浏览器本地副本将被删除。请先另存重要资料。</p>}
+    {['remove','move'].includes(action)&&items.some(b=>b.origin==='sample')&&<small>随书示例会留在原来的位置。</small>}
+  </FormDialog>;
 }
 function ImportBooks(){
   const {where,addFiles,prefs,preference,dialog,run}=useApp();
@@ -92,7 +148,7 @@ function Options({b}){
     if(!title.trim())throw Error('标题不能为空。');
     return organize(b,{title:title.trim(),author:author.trim(),tags:tags.split(/[,，、]/).map(s=>s.trim()).filter(Boolean),folder,fav});
   }} confirm={remove?'确定移除':'保存更改'}>
-    {remove?<p>移除《{b.title}》在本机书架上的记录、索引与缓存。{b.origin==='device'?'目录中的书籍和已保存的笔记副本会保留。':'浏览器里的书籍和笔记也会移除，请先另存重要笔记。'}</p>:<>
+    {remove?<p>移除《{b.title}》在本机书架上的记录、索引、缓存和随页音视频。需要保留录音时请先用「笔记与附件 ZIP」备份。{b.origin==='device'?'目录中的书籍和已保存的笔记副本会保留。':'浏览器里的书籍和笔记也会移除，请先另存重要笔记。'}</p>:<>
       <div className="bookInfo">{b.kind!=='board'&&<BookCover book={b}/>}<div>
         <strong className="break">{b.name}</strong>
         <p className="minor">{b.kind.toUpperCase()} · {b.count} 页 {sizeLabel(b.bytes)}</p>
@@ -166,18 +222,49 @@ function Find({pair=false}){
 function Settings(){
   const {prefs,preference,rootPath,setRootPath,go,setBusy,dialogFor,setDialog,refresh,say,knownMode}=useApp();
   const [license,setLicense]=useState('');
-  if(license)return <Modal title="开源许可" close={()=>setLicense('')} wide><pre className="termsPage">{license}</pre></Modal>;
+  const focus=useRef();
+  useLayoutEffect(()=>{
+    const area=document.querySelector('.layout'),prev=document.activeElement;
+    area.inert=true;area.setAttribute('aria-hidden','true');
+    focus.current?.focus({preventScroll:true});
+    return ()=>{area.inert=false;area.removeAttribute('aria-hidden');prev?.focus({preventScroll:true})};
+  },[]);
   const restore=()=>{setDialog(null);go(async()=>{
     const report=await restoreDevice(setBusy);await refresh();
     if(report.length)dialogFor('report',{report});else say('没有可恢复的新记录。');
   })};
-  return <Modal title="设置">
-    <div className="stack">
+  const group=(icon,title)=> <h2><span><I i={icon} n={19}/></span>{title}</h2>;
+  return <main className="settingsPage" aria-label="设置">
+    <header><div><button className="textBtn" ref={focus} onClick={()=>setDialog(null)}><I i="ArrowLeft" n={18}/>返回</button>
+      <h1>设置</h1><button className="textBtn" onClick={()=>setDialog(null)}>完成</button></div></header>
+    <div className="settingsStream">
+      {group('Palette','显示与排版')}
+      <section className="stack">
       <div className="field"><b>主题</b><Choice label="主题" value={prefs.theme} options={[['system','跟随系统','Monitor'],['day','日间','Sun'],['night','夜间','Moon']]} onChange={theme=>preference({theme})}/></div>
       <label className="field"><b>界面字体大小　{prefs.size} px</b><input type="range" min="13" max="20" value={prefs.size} onInput={e=>preference({size:+e.target.value})}/></label>
       <label className="field"><b>默认窗口大小</b><select value={prefs.width} onChange={e=>preference({width:+e.target.value})}>
         {[[0,'自动适应屏幕'],[900,'紧凑 · 900 × 680'],[1160,'标准 · 1160 × 780'],[1440,'宽屏 · 1440 × 900']].map(([v,label])=><option value={v}>{label}</option>)}
       </select><small>{windows?'下次启动时按屏幕可用空间打开。':'控制工作区的最大宽度，手机和分屏下自动适配。'}</small></label>
+        <div className="field"><b>平板与电脑封面尺寸</b>
+          <Choice label="书架封面尺寸" value={prefs.coverSize||'normal'} onChange={coverSize=>preference({coverSize})}
+            options={[['small','紧凑'],['normal','标准'],['large','宽松']]}/></div>
+        <div className="field"><b>首页继续阅读</b>
+          <Choice label="首页横幅" value={prefs.banner!==false} onChange={banner=>preference({banner})}
+            options={[[true,'显示横幅'],[false,'仅显示书架']]}/></div>
+      </section>
+      {group('BookOpen','阅读与手写')}
+      <section className="stack">
+        <div className="field"><b>默认翻页方式</b><Choice label="默认翻页方式" value={prefs.flip}
+          options={[['curl','仿真'],['scroll','上下'],['cover','覆盖'],['plain','简约']]} onChange={flip=>preference({flip})}/></div>
+        <label className="settingToggle">仿真翻页时横屏双页<input type="checkbox" role="switch" checked={prefs.spread!==false} onChange={e=>preference({spread:e.target.checked})}/></label>
+        <label className="settingToggle">默认仅用手写笔书写<input type="checkbox" role="switch" checked={!!prefs.stylus} onChange={e=>preference({stylus:e.target.checked})}/></label>
+        <div className="field"><b>默认纸张</b><Papers value={prefs.defaultPaper||'dots'} set={defaultPaper=>preference({defaultPaper})}/></div>
+        <div className="field"><b>阅读侧栏</b><Choice label="默认侧栏位置" value={prefs.side||'right'} options={[['left','左侧'],['right','右侧']]} onChange={side=>preference({side})}/></div>
+      </section>
+      {group('Volume2','听读语音')}
+      <section className="stack"><VoiceSettings/><small>Audio-CMN (CC BY-SA 4.0, 2015), Chen Wang, Hugo Pierre Lopez. 音节经裁剪和压缩，详见开源许可。</small></section>
+      {group('HardDrive','书库与备份')}
+      <section className="stack">
       <div className="field"><b>书库存放位置</b><small className="break">{rootPath}</small>
         {native&&<div className="inline">
           {android&&<button className="btn pale" onClick={async()=>{
@@ -186,33 +273,42 @@ function Settings(){
           <button className="btn pale" onClick={restore}>从目录恢复</button>
         </div>}
       </div>
-      <button className="barLink" onClick={()=>dialogFor('api',{back:true})}><I i="Sparkles"/>AI 辅助设置 <span className="flow"/><I i="ChevronRight"/></button>
-      <div className="release">
+       {native&&<div className="field"><b>导入方式</b><Choice label="默认导入方式" value={prefs.move} onChange={move=>preference({move})} options={[[false,'保留原件'],[true,'移动原件']]}/></div>}
+       <small>书籍详情和笔记保存在本机。可从阅读工具导出可恢复的笔记副本。</small>
+      </section>
+      {group('Sparkles','AI 辅助设置')}
+      <section className="stack"><API inline/></section>
+      {group('Info','关于 FolioNest')}
+      <section className="stack"><div className="release">
         <Logo/><p className="versionLine"><span>{knownMode()}</span>　<span>版本号 {release.version}</span>　<span>更新日期 {release.date}</span></p>
         <button className="textBtn" type="button" data-eth-update="FolioNest" data-installed={release.version}>检查更新</button>
         <button className="textBtn" onClick={()=>external(release.home)}>作者 Etherealnymph <I i="ArrowUpRight" n={15}/></button>
         <button className="textBtn" onClick={async()=>{try{
+          if(license){setLicense('');return}
           const r=await fetch('./public/licenses.txt');if(!r.ok)throw Error();setLicense(await r.text());
-        }catch{say('暂时无法打开许可文件，请检查安装包或网络。',true)}}}>开源许可</button>
-      </div>
+        }catch{say('暂时无法打开许可文件，请检查安装包或网络。',true)}}}>{license?'收起许可':'开源许可'}</button>
+      </div>{license&&<pre className="termsPage">{license}</pre>}</section>
     </div>
-  </Modal>
+  </main>
 }
-function API(){
-  const {dialog,dialogFor,setDialog}=useApp();
+function API({inline=false}){
+  const {dialog,dialogFor,setDialog,say}=useApp();
   const [current,set]=useState(sessionConfig),[visible,show]=useState(false);
-  const close=()=>dialog.back?dialogFor('settings'):setDialog(null);
-  return <FormDialog title="AI 辅助设置" confirm="连接本次会话" cancel={close} submit={()=>{if(!current.key)throw Error('请填入 API Key。');configure(current);close()}}>
+  const close=()=>inline?set(sessionConfig()):dialog.back?dialogFor('settings'):setDialog(null);
+  const save=()=>{if(!current.key)throw Error('请填入 API Key。');configure(current);close()};
+  const form=<>
     <p className="minor">本地检索无需密钥。连接后，找书和跨书对读会发送问题、本次连接的近期提问，以及最多 12 条候选的书名、作者、章节和短摘录。问本页时发送所选文字或本页内容，最多 6000 字符。自动检索笔记只在本机进行。不会把匹配的笔记正文和目录路径发给接口。</p>
     <Entry label="兼容 Chat Completions 的 HTTPS 地址" value={current.endpoint} change={endpoint=>set({...current,endpoint})} max={520}/>
     <Entry label="模型名称" value={current.model} change={model=>set({...current,model})} placeholder="填写服务商提供的模型 ID"/>
     <div className="field"><b>API Key</b><div className="inputIcon">
-      <input data-focus type={visible?'text':'password'} value={current.key} onInput={e=>set({...current,key:e.target.value})} aria-label="API Key" autocomplete="off" spellcheck="false"/>
+      <input data-focus={!inline||undefined} type={visible?'text':'password'} value={current.key} onInput={e=>set({...current,key:e.target.value})} aria-label="API Key" autocomplete="off" spellcheck="false"/>
       <Icon i={visible?'EyeOff':'Eye'} label={visible?'隐藏密钥':'显示密钥'} onClick={()=>show(!visible)}/>
     </div></div>
     <small>密钥和对话只保留在当前会话，退出后清除。删除对话会移除本机的消息和草稿，服务商的记录需向服务商管理。主动保存的读书笔记独立保留。</small>
-    <button type="button" className="textBtn" onClick={()=>{forgetKey();close()}}>清除密钥并返回本地模式</button>
-  </FormDialog>
+    <button type="button" className="textBtn" onClick={()=>{forgetKey();close();say('已切换到本地模式')}}>清除密钥并返回本地模式</button>
+  </>;
+  return inline?<>{form}<button type="button" className="btn pale" onClick={()=>{try{save();say('本次会话已配置')}catch(e){say(e.message,true)}}}>连接本次会话</button></>:
+    <FormDialog title="AI 辅助设置" confirm="连接本次会话" cancel={close} submit={save}>{form}</FormDialog>;
 }
 function ConfirmDelete(){
   const {dialog:{id},setDialog,setPinQuote}=useApp();
@@ -231,7 +327,10 @@ export function Dialogs(){
   switch(dialog.type){
     case 'settings':return <Settings/>;
     case 'folder':return <Folder/>;
+    case 'quick':return <Quick/>;
+    case 'batch':return <Batch/>;
     case 'board':return <Board/>;
+    case 'newPage':return <NewPage/>;
     case 'import':return <ImportBooks/>;
     case 'book':return <Options b={dialog.b}/>;
     case 'find':return <Find/>;
@@ -249,29 +348,49 @@ export function Dialogs(){
   }
 }
 
-export function speakPage(b,pane,run,say){
-  return run(async()=>{
-    const {get}=await import('./db.js');
-    const text=await get('text',[b.id,pane.p]);
-    if(!text)return say('本页没有可朗读的文字。');
-    const {rate=1,pitch=1,system=false}=JSON.parse(localStorage.folioLook||'{}');
-    if(android){const result=await host('speech',{text,rate,pitch,system});return say(result.message)}
-    const service=window.speechSynthesis;if(!service)throw Error('当前设备没有可用的朗读引擎。');
-    if(service.speaking){service.cancel();say('朗读已停止');return}
-    const parts=text.match(/[^。！？!?\n]{1,140}[。！？!?]?/gu)||[];
-    let i=0;
-    function next(){
-    if(i>=parts.length)return;
-    const speech=new SpeechSynthesisUtterance(parts[i++]);
-    speech.rate=rate;speech.pitch=pitch;speech.onend=next;
-    speech.lang=/[\u3400-\u9fff]/.test(text)?'zh-CN':'en-US';
-    const local=service.getVoices().find(v=>v.localService&&v.lang.startsWith(speech.lang.slice(0,2)));
-    if(local)speech.voice=local;
-    speech.onerror=e=>{if(e.error!=='interrupted'&&e.error!=='canceled')say('请在系统中安装对应语言的语音。')};
-    service.speak(speech);
-    }
-    next();
-  });
+function NewPage(){
+  const {dialog,setDialog,run,notes,pane,book}=useApp(),picker=useRef();
+  const [file,setFile]=useState(null),[page,setPage]=useState(1);
+  function add(kind){
+    setDialog(null);
+    run(async()=>{
+      if(kind!=='source')return dialog.addPage(kind);
+      if(!file)return;
+      if(file.size>100*1024*1024)throw Error('文件大于 100 MB，请先分卷或压缩。');
+      let photo;
+      if(/\.pdf$/i.test(file.name))photo=await (await import('./pdf.js')).pagePhoto(file,page);
+      else{
+        const src=URL.createObjectURL(file);
+        try{
+          const image=new Image();image.src=src;await image.decode();
+          const canvas=document.createElement('canvas'),s=Math.min(1,1600/Math.max(image.width,image.height));
+          canvas.width=Math.max(1,Math.round(image.width*s));canvas.height=Math.max(1,Math.round(image.height*s));
+          const g=canvas.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,canvas.width,canvas.height);
+          g.drawImage(image,0,0,canvas.width,canvas.height);
+          photo={data:canvas.toDataURL('image/jpeg',.83),ratio:canvas.width/canvas.height};
+        }finally{URL.revokeObjectURL(src)}
+      }
+      if(photo.data.length>2500000)throw Error('页面内容过大，请缩小图片。');
+      const {pageSize}=await import('./stationery.js');
+      const [w,h]=pageSize(notes[book.id].papers?.[pane.p])||[760,972.8];
+      const width=Math.min(w,h*photo.ratio),height=width/photo.ratio;
+      const pos=t=>[(w+t*width)/1520,(h+t*height)/1945.6,.5];
+      return dialog.addPage('blank',{tool:'photo',layer:1,size:1,color:'auto',points:[pos(-1),pos(1)],photo:photo.data});
+    });
+  }
+  return <Modal title="添加页面"><div className="stack">
+    <div className="toolTiles">
+      {[[ 'same','当前模板','Notebook'],['blank','空白页','FilePlus2'],['duplicate','复制当前页','Copy']].map(([k,n,i])=>
+        <button onClick={()=>add(k)}><I i={i}/>{n}</button>)}
+      <button onClick={()=>picker.current.click()}><I i="ImagePlus"/>图片或 PDF</button>
+      <input hidden ref={picker} type="file" accept="image/*,application/pdf" onChange={e=>{setFile(e.target.files[0]);setPage(1)}}/>
+    </div>
+    {file&&<><b className="break">{file.name}</b>
+      {/\.pdf$/i.test(file.name)&&<label className="field">PDF 页码<input type="number" min="1" value={page} onInput={e=>setPage(+e.target.value)}/></label>}
+      <button className="btn main" onClick={()=>add('source')}>添加为新页面</button>
+    </>}
+    <small>新页面会放在末尾。导入的页面作为可移动的图片保留在底层。</small>
+  </div></Modal>
 }
 function TimerDialog(){
   const {dialog,setDialog}=useApp(),[mins,set]=useState(25);
@@ -281,11 +400,11 @@ function TimerDialog(){
   }}><label className="field">专注时长（分钟）<input type="number" min="1" max="180" value={mins} onInput={e=>set(+e.target.value)}/></label></FormDialog>;
 }
 function More(){
-  const {dialog,book:b,pane,panes,sidebar,dialogFor,setDialog,findPair,setQuiet,run,say,open,notes,prefs,preference}=useApp();
+  const {turn,active,dialog,book:b,pane,panes,sidebar,dialogFor,setDialog,findPair,setQuiet,run,say,open,notes,prefs,preference}=useApp();
   function cmd(label,i,fn){
     return <button onClick={()=>{setDialog(null);fn()}}><I i={i} n={21}/>{label}</button>;
   }
-  const read=()=>speakPage(b,pane,run,say);
+  const read=()=>speakPage(b,pane,turn,active,say);
   return <Modal title="阅读工具">
     <div className="toolTiles">
       {cmd(dialog.marked?'取消书签':'添加书签','Bookmark',dialog.flag)}
@@ -301,6 +420,7 @@ function More(){
         {cmd('侧栏移至'+(prefs.side==='left'?'右侧':'左侧'),'PanelLeft',()=>preference({side:prefs.side==='left'?'right':'left'}))}
       </>}
       {cmd('最小化工具栏','Minimize',dialog.minimize)}
+      {cmd('随页音视频','Headphones',dialog.listen)}
       {cmd('计时器','Timer',()=>dialogFor('timer',{timer:dialog.timer}))}
       {cmd('专注阅读','Maximize',()=>{sidebar('');setQuiet(true)})}
       {b.kind!=='board'&&cmd(dialog.writing?'结束手写':'手写批注','PenTool',dialog.draw)}
@@ -323,7 +443,8 @@ function Mark(){
   </FormDialog>
 }
 function MarkTools(){
-  const {dialog:d,setDialog,annotate}=useApp();
+  const {dialog:d,setDialog,annotate,notes}=useApp();
+  const [recipe,setRecipe]=useState(()=>paperInfo(notes[d.b?.id]?.papers?.[d.p]));
   const [text,set]=useState(''),[style,change]=useState(d.sheet);
   function accept(){
     if(d.type==='label'){
@@ -332,19 +453,25 @@ function MarkTools(){
     }
     if(d.type==='removeNote')annotate(d.b.id,n=>({...n,entries:n.entries.filter(e=>e.id!==d.e.id)}));
     if(d.type==='clear')d.apply();
-    if(d.type==='paper')annotate(d.b.id,n=>({...n,styles:{...n.styles,[d.p]:style}}));
+    if(d.type==='paper')annotate(d.b.id,n=>({...n,styles:{...n.styles,[d.p]:style},papers:{...n.papers,[d.p]:recipe}}));
     setDialog(null);
   }
-  return <FormDialog title={({label:'添加文字',removeNote:'删除笔记',clear:'清空本页笔迹',paper:'纸张样式'})[d.type]}
+  return <FormDialog title={({label:'添加文字',removeNote:'删除笔记',clear:d.layer?'清空当前层':'清空本页笔迹',paper:'纸张样式'})[d.type]}
     confirm={({label:'插入',removeNote:'删除',clear:'清空',paper:'应用到本页'})[d.type]} submit={accept}>
     {d.type==='label'?<><div className="presets">{['⭐','💡','📌','✅','❓','⚠️'].map(t=><button type="button" onClick={()=>set(text+t)}>{t}</button>)}</div><textarea data-focus rows="4" aria-label="文字内容" value={text} maxLength={1800} onInput={e=>set(e.target.value)}/></>:
-      d.type==='paper'?<Papers value={style} set={change}/>:
-        <p>{d.type==='clear'?'清空当前页的所有笔迹和文字标记？':'删除这条笔记及其对应的划线？'}</p>}
+      d.type==='paper'?<Recipe style={style} set={change} recipe={recipe} change={setRecipe} cover={!d.p}/>:
+        <p>{d.type==='clear'?(d.layer?'清空「'+d.layer+'」中的标记和笔迹？':'清空当前页的所有笔迹和文字标记？'):'删除这条笔记及其对应的划线？'}</p>}
   </FormDialog>
 }
 function ExportPanel(){
   const {dialog:{b},pane,notes,setDialog,go,flush,run,annotate,say,setBusy}=useApp();
-  const pick=useRef(),n=notes[b.id],p=pane?.id===b.id?pane.p:b.page;
+  const pick=useRef(),zipPick=useRef(),n=notes[b.id],p=pane?.id===b.id?pane.p:b.page;
+  const [attachments,count]=useState(0);
+  useEffect(()=>{
+    let alive=true;
+    mediaCount(b.id).then(total=>{if(alive)count(total)}).catch(()=>{});
+    return ()=>{alive=false};
+  },[b.id]);
   function send(kind){
     setDialog(null);
     go(async()=>{
@@ -353,16 +480,19 @@ function ExportPanel(){
       const done=await exportNotes(kind,b,n,p,setBusy);if(done)say('已导出笔记副本。');
     });
   }
-  async function restore(raw){
-    const {mergeBackup}=await import('./export.js');
-    const result=mergeBackup(raw,b,n);
+  async function restore(raw,zip=false){
+    await flush();
+    const result=zip?await (await import('./bundle.js')).unpackNotes(raw,b,n,setBusy):
+      (await import('./backup.js')).mergeBackup(raw,b,n);
+    const added=zip?await addMedia(b.id,result.rows):0;
     if(b.kind==='pdf'&&Object.keys(result.notes.ocr||{}).length)
       await compute('supplement',{id:b.id,edits:result.notes.ocr});
     annotate(b.id,()=>result.notes,{count:result.count});
-    await flush();setDialog(null);say('已合并笔记，已有条目保留。');
+    await flush();setDialog(null);say(zip?'已合并笔记和时间标记，新增 '+added+' 个附件。':'已合并笔记，已有条目保留。');
   }
   const items=[['md','Markdown','摘录、书签、手打笔记'],['txt','TXT','纯文本笔记'],['pdf','PDF','手写页和文字笔记'],
-    ['json','FolioNest 副本','保留笔迹与样式，可再次编辑'],['png','PNG','当前页的手写图层']];
+    ['json','FolioNest 副本','保留笔迹与样式，可再次编辑'],['png','PNG','当前页的手写图层'],
+    ['bundle','笔记与附件 ZIP',attachments?'可编辑笔记、'+attachments+' 个本机附件及时间标记':'笔记与随页音视频，不包含书籍原件']];
   if(b.kind==='pdf')items.unshift(['copy','带批注的 PDF','在 PDF 副本上叠加手写，文字笔记附在末尾']);
   const [error,fail]=useState('');
   const safely=async fn=>{try{await fn()}catch(e){fail(e.message)}};
@@ -375,6 +505,15 @@ function ExportPanel(){
       const data=await host('pickNotes');if(data.record)await restore(data.record);
     })}><I i="Upload"/>合并已有的 .folio.json 笔记副本</button>
     <input hidden type="file" accept=".json" ref={pick} onChange={e=>{const file=e.target.files[0];if(file)safely(async()=>restore(await file.text()));e.target.value=''}}/>
+    <button className="barLink" onClick={()=>zipPick.current.click()}><I i="Upload"/>恢复含附件的 .folio.zip 备份</button>
+    <input hidden type="file" accept=".zip,application/zip" ref={zipPick} onChange={e=>{
+      const file=e.target.files[0];e.target.value='';
+      if(file)safely(async()=>{
+        setBusy('正在检查备份…');fail('');
+        try{await restore(file,true)}finally{setBusy('')}
+      });
+    }}/>
+
     {error&&<p className="warn">{error}</p>}
   </Modal>
 }

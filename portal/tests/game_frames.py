@@ -1,4 +1,4 @@
-"""Open the four offline launches through the portal and sample frame intervals.
+"""Open the five offline launches through the portal and sample frame intervals.
 
 Run from any directory with Python Playwright and its Chromium browser installed.
 No pass/fail FPS target. Frame pacing depends on hardware and the display clock.
@@ -10,7 +10,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
-GAMES = ["breakwater", "skyarc", "signal-journey", "simquest"]
+GAMES = ["railvista", "breakwater", "skyarc", "signal-journey", "simquest"]
 
 SAMPLE = """async ms=>{
   const canvas = document.getElementById('world')
@@ -49,7 +49,18 @@ def launch(browser, game, args):
     page.goto((ROOT / "index.html").as_uri())
     page.locator(f'.promos a.entry[href="{game}/index.html"]').click()
     page.wait_for_url((ROOT / game / "index.html").as_uri())
+    if game == "railvista":
+        page.wait_for_function("!!window.railApp && document.getElementById('boot').hidden")
     if game == "simquest":
+        page.wait_for_function("!!window.Space && document.querySelector('#loading').hidden")
+        page.keyboard.down("w")
+        data = page.evaluate(SAMPLE, args.seconds * 1000)
+        page.keyboard.up("w")
+        print(game, json.dumps(data), flush=True)
+        assert not data["interrupted"] and data["frames"] > 1, data
+        page.keyboard.press("m")
+        page.locator('.labLink').click()
+        page.wait_for_url((ROOT / game / "lab.html").as_uri())
         page.locator('[data-lesson="steptran"]').click()
         assert ".step" in page.locator("#cmd").inner_text()
         assert ".tran" in page.locator("#cmd").inner_text()
@@ -57,9 +68,18 @@ def launch(browser, game, args):
         print("simquest: combined transient sweep ready", flush=True)
     else:
         if args.quality != "auto":
-            page.locator("[data-settings]:visible").first.click()
+            if game == "railvista":
+                page.keyboard.press(",")
+            else:
+                page.locator("[data-settings]:visible").first.click()
             page.locator("[data-pref=quality]").select_option(args.quality)
             page.keyboard.press("Escape")
+        if game == "railvista":
+            # First launch waits at the platform for a human departure.
+            page.wait_for_function("railApp.trip.open && !railApp.trip.auto")
+            page.keyboard.down("w")
+            page.wait_for_function("railApp.trip.effort===8 && railApp.trip.v>0.4")
+            page.keyboard.up("w")
         if game == "skyarc":
             page.locator("#startMode button").nth(1).click()
         if game in ("breakwater", "skyarc"):

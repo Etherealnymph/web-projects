@@ -36,7 +36,7 @@ internal static class CheckPackages
         Seed(sandbox, entry);
         h.Previous = Installer.SHA(h.Exe);
         if (id == "DshPetHud") Seed(sandbox, "bridge/bridge.js");
-        if (id == "Starbloom" || id == "FieldDrift") Seed(sandbox, "web/index.html");
+        if (id == "Starbloom" || id == "FieldDrift" || id == "SimQuest") Seed(sandbox, "web/index.html");
         if (id == "OrbitPix") Seed(sandbox, "OrbitPix.html");
         var personal = new[] { "settings.ini", "library/书架/随笔.md", "data/progress.json", "app/profile/user.db" };
         foreach (string file in personal) Seed(sandbox, file);
@@ -60,7 +60,7 @@ internal static class CheckPackages
             id=="Riftwing" ? new[] {"Riftwing.html","WebView2Loader.dll"} :
             id=="OrbitPix" ? new[] {"OrbitPix.html"} :
             id=="StreamHarbor" ? new[] {"app/StreamHarbor.jar","runtime/bin/javaw.exe"} :
-            (id=="Starbloom" || id=="FieldDrift") ? new[] {"web/index.html"} : new string[0];
+            (id=="Starbloom" || id=="FieldDrift" || id=="SimQuest") ? new[] {"web/index.html"} : new string[0];
         foreach (string name in required) Must(expected.Contains(name), id + " missing " + name);
         Must(!Directory.EnumerateDirectories(sandbox,".update-*").Any(),"Temp not removed");
         var files = Directory.GetFiles(sandbox,"*", SearchOption.AllDirectories).Select(

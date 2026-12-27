@@ -164,4 +164,5 @@ save('SimQuest','#352169 #644cbc #cb88ff',
      group(box(-26,-26,52,52,7,'ink','#d4cdff',3)+box(-18,-18,36,36,6,'aqua',N),48,48,45)+
      line('M36 48L45 57 61 39',N,7)+line('M36 46L45 55 61 37',W,5)+
      jewel(75,19,10,Y)+jewel(18,75,6,'snow'))
-assert len(names)==42 and all((folder/(str(i)+'.svg')).exists() for i in range(len(names)))
+(folder/(str(names.index('RailVista'))+'.svg')).write_bytes((root.parents[1]/'railvista/assets/icon.svg').read_bytes())
+assert len(names)==43 and all((folder/(str(i)+'.svg')).exists() for i in range(len(names)))

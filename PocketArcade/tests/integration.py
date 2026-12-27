@@ -17,8 +17,9 @@ with ZipFile('release/PocketArcade.apk') as apk, ZipFile('build/windows/games.zi
     for k,v in data.items():
         assert v==(Path('web')/k).read_bytes()==win.read('web/'+k), k
     assert len([k for k in data if k.endswith('.svg') and Path(k).parent==Path('covers')])==107
-    assert {k for k in data if k.startswith('covers/web/')}=={'covers/web/'+str(i)+'.svg' for i in range(42)}
-    assert len({data['covers/web/'+str(i)+'.svg'] for i in range(42)})==42
+    assert {k for k in data if k.startswith('covers/web/')}=={'covers/web/'+str(i)+'.svg' for i in range(43)}
+    assert len({data['covers/web/'+str(i)+'.svg'] for i in range(43)})==43
+    assert 'extra/simquest/assets/icon.svg' in data and 'extra/simquest/index.html' in data
     for folder in ('field-drift','starbloom'):
         assert 'extra/'+folder+'/art/icon.svg' in data and 'extra/'+folder+'/index.html' in data
     print('Both bundles match',len(data),'source assets',flush=True)

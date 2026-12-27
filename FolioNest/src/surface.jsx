@@ -53,22 +53,22 @@ function Markdown({text,done}){
     const link=e.target.closest('a');if(link){e.preventDefault();external(link.href)}
   }}/>;
 }
-function Pdf({book,p,width,done}){
+function Pdf({book,p,width,done,draft}){
   const ref=useRef(),[error,set]=useState('');
   useEffect(()=>{
     if(width<1)return;
     let cancel=new AbortController();const el=ref.current;
-    import('./pdf.js').then(m=>m.paintPdf(book,p,()=>payload(book),el,width,1,cancel.signal)).then(()=>{
+    import('./pdf.js').then(m=>m.paintPdf(book,p,()=>payload(book),el,width,1,cancel.signal,draft)).then(()=>{
       if(!cancel.signal.aborted)done();
     }).catch(e=>{if(!cancel.signal.aborted)set(e.message)});
     return ()=>cancel.abort();
-  },[book.id,p,width]);
+  },[book.id,p,width,draft]);
   if(error)return <p className="warn">{error}</p>;
   return <div className="pdfPage" ref={ref}/>;
 }
-export function PageContent({b,p,data,width,done}){
+export function PageContent({b,p,data,width,done,draft=false}){
   if(!data)return <p className="pageLoading">正在翻页…</p>;
-  if(b.kind==='pdf')return <Pdf book={b} p={p} width={width} done={done}/>;
+  if(b.kind==='pdf')return <Pdf book={b} p={p} width={width} done={done} draft={draft}/>;
   if(data.slide)return <><Slide b={b} data={data} width={width}/>{data.notes&&<div className="slideNotes"><b>演讲备注</b><p>{data.notes}</p></div>}</>;
   if(data.blocks)return <Blocks blocks={data.blocks} id={b.id}/>;
   if(['md','markdown'].includes(b.kind))return <Markdown text={data.text} done={done}/>;

@@ -38,14 +38,14 @@ EXCLUDE = (
     'campus-market/supabase/', 'insight-space/supabase/', 'insight-space/proxy/',
     'campus-market/src/', 'blog-platform/views/', 'stock-trading-simulator/backend/',
     'FolioNest/src/', 'InkRun/app/', 'PocketArcade/platform/', 'TaskHarbor/app/',
-    'FolioNest/windows/', 'FolioNest/android/', 'OrbitPix/android/', 'OrbitPix/windows/',
+    'PocketArcade/tablet/platform/', 'FolioNest/windows/', 'FolioNest/android/', 'OrbitPix/android/', 'OrbitPix/windows/',
     'SakuraRoute/android/', 'streamharbor/android/', 'streamharbor/windows/',
 )
 # Public files whose URL is used by the portal, an application or the release guides.
 REQUIRED = {
     'humanbench/outputs/20261222-humanbench/Humanbench.html',
     'humanbench/outputs/20261222-humanbench/00-项目概览.md',
-    'field-drift/docs/flight.png', 'campus-market/docs/desktop.png',
+    'field-drift/docs/spatial.jpg', 'simquest/assets/board.jpg', 'campus-market/docs/desktop.png',
     'SuiteKit/check-pages.py',
     'SuiteKit/check-published.py', 'SuiteKit/pages.py', 'starbloom/tests/journey.py',
     'starbloom/tests/earth.py', 'starbloom/tests/siege.py',

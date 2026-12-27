@@ -107,6 +107,7 @@ window.prefs = (() => {
       '</span><b>' +
       (app.releases[app.version]?.date || tr('待确认', 'Pending')) +
       '</b></div>' +
+      '<button class="checkRelease" data-eth-update="SimQuest" data-installed="'+app.version+'">'+tr('检查更新','Check for updates')+'</button>'+
       '<a href="https://etherealnymph.github.io/web-projects/index.html" target="_blank" rel="noopener noreferrer">' +
       tr('作者', 'Author') +
       ' Etherealnymph ↗</a>'

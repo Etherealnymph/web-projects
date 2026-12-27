@@ -21,18 +21,19 @@ PROBE = """() => {
   window.SkyView = (flight, cam, screen) => {
     const view = original(flight, cam, screen)
     const draw = view.draw
-    let pending = null
+    let pending = null, lastDrawn = flight.view
     function mark() {
       if (pending) throw Error('Previous camera change has not been drawn')
-      pending = {start:performance.now(), expected:(flight.view+1)%4}
+      pending = {start:performance.now(), expected:(lastDrawn+1)%4}
     }
     window.addEventListener('keydown', e => {
       if (e.code === 'KeyV' && !e.repeat) mark()
     }, true)
     document.getElementById('camera').addEventListener('pointerdown', mark, true)
-    view.draw = dt => {
+    view.draw = (dt, keys) => {
       const before = pending ? performance.now() : 0
-      draw(dt)
+      draw(dt, keys)
+      lastDrawn = flight.view
       if (launch !== undefined) {
         window.initialDraw = performance.now() - launch
         launch = undefined

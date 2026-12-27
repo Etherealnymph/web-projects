@@ -28,12 +28,12 @@ class Pages(SimpleHTTPRequestHandler):
         self.path='/'+rel
         return super().do_GET()
 @contextlib.contextmanager
-def browser():
+def browser(extra=()):
     os.chdir(project)
     with ThreadingHTTPServer(('127.0.0.1',0),Pages) as server,sync_playwright() as pw:
         t=threading.Thread(target=server.serve_forever,daemon=True);t.start()
         try:
-            with pw.chromium.launch(channel=os.environ.get('CHROME_CHANNEL','chrome') or None,headless=True,args=['--enable-unsafe-swiftshader','--disable-background-networking','--no-first-run','--disable-breakpad']) as b:
+            with pw.chromium.launch(channel=os.environ.get('CHROME_CHANNEL','chrome') or None,headless=True,args=['--enable-unsafe-swiftshader','--disable-background-networking','--no-first-run','--disable-breakpad',*extra]) as b:
                 yield b,'http://127.0.0.1:%d/web-projects/'%server.server_address[1]
         finally:server.shutdown()
 def page(b,w=1230,h=780,theme='dark',touch=False):

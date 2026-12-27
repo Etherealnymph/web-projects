@@ -66,13 +66,20 @@ def check_portal(page):
     checksums = {name: digest for digest, name in (
         line.split("  ", 1) for line in (tools / "SHA256SUMS").read_text().splitlines()
     )}
-    assert set(checksums) == archives
+    historic = {name: digest for digest, name in (
+        line.split("  ", 1) for line in (tools / "SHA256SUMS-archive").read_text().splitlines()
+    )}
+    assert not set(historic).intersection(checksums)
+    assert set(checksums) | set(historic) == archives
+    for name in historic:
+        assert sha256((tools / name).read_bytes()).hexdigest() == historic[name], name
+    assert len(checksums) == 26
     listed = []
     android_apps = directory.locator("#android .packages li, #cross .packages li")
     assert android_apps.count() == 11
     channels = ROOT / "portal/updates"
     products = directory.locator("#android .packages li, #cross .packages li, #windows .packages li")
-    assert products.count() == 21
+    assert products.count() == 22
     ids = set()
     for product in products.all():
         name = product.locator("strong").first.inner_text().replace(" ", "")
@@ -81,24 +88,39 @@ def check_portal(page):
         release = json.loads((channels / (name + ".json")).read_text(encoding="utf8"))
         assert release["schema"] == 1 and release["app"] == name
         published = product.locator(".release").inner_text()
+        if name == "PocketArcade":
+            tablet = json.loads((channels / "PocketArcadeTablet.json").read_text(encoding="utf8"))
+            assert tablet["schema"] == 1 and tablet["app"] == "PocketArcadeTablet"
+            ids.add(tablet['app'])
+            assert published == "平板版 v" + tablet["android"]["versionName"] + " · 通用版 v" + release["android"]["versionName"]
+            assert product.locator('#pocketarcade-tablet').get_attribute('href') == 'assets/downloads/' + tablet['android']['file']
+            assert product.locator('a[download][href$=".apk"]').count() == 2
         if "android" in release:
-            a = release["android"]
-            assert "v"+a["versionName"] == published
-            assert product.locator("a[download][href$='.apk']").get_attribute("href") == "assets/downloads/" + a["file"]
+            for doc in ([release, tablet] if name == "PocketArcade" else [release]):
+                a = doc["android"]
+                if name != "PocketArcade":
+                    assert "v"+a["versionName"] == published
+                apk = "assets/downloads/" + a["file"]
+                assert product.locator(f'a[download][href="{apk}"]').count() == 1
+                if "windows" in doc:
+                    bundle = doc["windows"]["file"]
+                else:
+                    bundle = doc["app"] + "-" + a["versionName"] + ".zip"
+                assert product.locator(f'a[download][href="../tools/{bundle}"]').count() == 1
+                with ZipFile(tools / bundle) as archive:
+                    member, = [n for n in archive.namelist() if n.endswith(".apk")]
+                    data = archive.read(member)
+                    assert data == (ROOT / "portal" / apk).read_bytes(), apk
+                    assert sha256(data).hexdigest() == a["sha256"] and len(data) == a["size"]
         if "windows" in release:
             package = release["windows"]
-            assert published == "v" + package["version"] and package["sha256"] == checksums[package["file"]]
-            assert product.locator("a[download][href^='../tools/']").get_attribute("href") == "../tools/" + package["file"]
-        else:
-            filename = name + "-" + release["android"]["versionName"] + ".zip"
-            assert product.locator("a[download][href$='.zip']").get_attribute("href") == "../tools/" + filename
+            if name != "PocketArcade":
+                assert published == "v" + package["version"]
+            else:
+                assert package["version"] == release["android"]["versionName"]
+            assert package["sha256"] == checksums[package["file"]]
+            assert product.locator('a[download][href="../tools/'+package['file']+'"]').count()==1
     assert ids == {p.stem for p in channels.glob("*.json")}
-    for app in android_apps.all():
-        apk = app.locator('a[download][href$=".apk"]').get_attribute("href")
-        bundle = app.locator('a[download][href$=".zip"]').get_attribute("href")
-        with ZipFile(ROOT / "portal" / bundle) as archive:
-            member, = [name for name in archive.namelist() if name.endswith(".apk")]
-            assert archive.read(member) == (ROOT / "portal" / apk).read_bytes(), apk
     assert directory.locator('#materials a[download][href$=".pdf"]').count() >= 4
     digests = directory.locator("details dt").evaluate_all(
         "rows => Object.fromEntries(rows.map(n => [n.textContent, n.nextElementSibling.textContent]))"
@@ -116,8 +138,8 @@ def check_portal(page):
             download_name = link.get_attribute("download") or file.name
             assert sha256(file.read_bytes()).hexdigest() == digests[download_name], file
             packages.add(download_name)
-    assert len(packages) == android_apps.count() + 2 and packages == set(digests)
-    assert sorted(listed) == sorted(archives)
+    assert len(packages) == android_apps.count() + 3 and packages == set(digests)
+    assert sorted(listed) == sorted(checksums)
     for card in primary:
         if card.startswith("portal/downloads.html#"):
             assert directory.locator("#" + urlsplit(card).fragment).count() == 1, card
@@ -169,7 +191,7 @@ def check_portal(page):
             if (document.body.scrollWidth > innerWidth) return false;
             const cards = [...document.querySelectorAll(".promos .promo")];
             const columns = new Set(cards.map(card => Math.round(rect(card).left))).size;
-            if (columns !== (innerWidth <= 680 ? 1 : innerWidth <= 1040 ? 2 : 4)) return false;
+            if (columns !== (innerWidth <= 680 ? 1 : innerWidth <= 1100 ? 2 : 5)) return false;
             return cards.every(card => {
                 const box = rect(card), title = rect(card.querySelector("h3"));
                 const detail = rect(card.querySelector("p")), pin = rect(card.querySelector(".pin-btn"));
@@ -189,9 +211,9 @@ def check_portal(page):
         check_local_link(new)
     latest = page.locator("#recentAdditions a").evaluate_all(
         "links => links.map(link => link.getAttribute('href'))")
-    assert latest[:4] == ["breakwater/index.html", "skyarc/index.html", "signal-journey/index.html", "simquest/index.html"]
-    assert latest[:4] == page.locator(".promos .promo").evaluate_all("rows => rows.map(n => n.dataset.key)")
-    assert len(latest) == len(set(latest)) == 34
+    assert latest[:5] == ["railvista/index.html", "breakwater/index.html", "skyarc/index.html", "signal-journey/index.html", "simquest/index.html"]
+    assert latest[:5] == page.locator(".promos .promo").evaluate_all("rows => rows.map(n => n.dataset.key)")
+    assert len(latest) == len(set(latest)) == 35
     page.locator('#filters [data-group="latest"]').click()
     visible = []
     next_page = page.locator('#paging [aria-label="下一页"]')
@@ -209,8 +231,11 @@ def check_portal(page):
     for word in ("变量名", "函数名", "自动配对", ".bat", "Shell", "Markdown", "分章"):
         page.fill("#filter", word)
         assert page.locator('#entries [data-key="inkrun-online/index.html"]').count() == 1, word
-    for word, key in (("AI 找书", "FolioNest/index.html"), ("双开", "FolioNest/index.html"),
-                      ("内嵌浏览器", "portal/downloads.html#layerpin"), ("100v100", "breakwater/index.html"), ("进近", "skyarc/index.html"),
+    for word, key in (("芯片漫游", "simquest/index.html"), ("电位移", "field-drift/index.html"),
+                      ("段落复制", "inkrun-online/index.html"), ("离线听书", "FolioNest/index.html"),
+                      ("AI 找书", "FolioNest/index.html"), ("双开", "FolioNest/index.html"),
+                      ("内嵌浏览器", "portal/downloads.html#layerpin"), ("蒸汽", "railvista/index.html"), ("敌机拦截", "skyarc/index.html"),
+                      ("100v100", "breakwater/index.html"), ("进近", "skyarc/index.html"),
                       ("信号完整性", "signal-journey/index.html"), (".step", "simquest/index.html"),
                       ("氮化镓", "hemt/index.html"), ("WaferLab", "hemt/index.html"),
                       ("人脑算力", "humanbench/index.html"), ("HumanBench", "humanbench/index.html"),

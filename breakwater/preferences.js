@@ -27,6 +27,85 @@ window.prefs = (() => {
     root.style.setProperty('--window', state.width ? Number(state.width) + 'px' : '100%')
     root.dataset.motion = state.motion
   }
+  let checking
+  const versionParts = (v) =>
+    typeof v === 'string' && /^\d{1,6}\.\d{1,6}(?:\.\d{1,6})?$/.test(v) ? v.split('.').map(Number) : null
+  function newer(a, b) {
+    for (let i = 0; i < 3; i++) {
+      const delta = (a[i] || 0) - (b[i] || 0)
+      if (delta) return delta > 0
+    }
+    return false
+  }
+  async function checkUpdate(button) {
+    if (checking) return
+    const status = dialog.querySelector('[data-result]'),
+      source = app.updateBase
+    status.replaceChildren()
+    if (!source) {
+      status.textContent = '尚未配置更新源。'
+      return
+    }
+    const abort = (checking = new AbortController())
+    button.disabled = true
+    button.textContent = '检查中…'
+    status.textContent = '正在读取网页稳定版信息…'
+    const timeout = setTimeout(() => abort.abort(), 7000)
+    try {
+      if (!navigator.onLine) throw Error('offline')
+      const response = await fetch(source + 'version.json', {
+        cache: 'no-store',
+        credentials: 'omit',
+        signal: abort.signal,
+      })
+      if (!response.ok) throw Error('http')
+      const info = await response.json(),
+        local = versionParts(app.version),
+        remote = versionParts(info.version)
+      if (
+        info.id !== app.id ||
+        info.platform !== 'web' ||
+        info.channel !== 'stable' ||
+        !remote ||
+        !local ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(info.date) ||
+        new Date(info.date).toISOString().slice(0, 10) !== info.date
+      )
+        throw Error('version')
+      if (!newer(remote, local)) {
+        status.textContent = '已是最新版本'
+        return
+      }
+      status.textContent =
+        '可更新至 ' +
+        info.version +
+        ' · ' +
+        info.date +
+        (typeof info.note === 'string' && info.note ? '　' + info.note.slice(0, 320) : '')
+      const link = document.createElement('a')
+      link.textContent = '前往更新 ↗'
+      link.href = source + 'index.html'
+      link.target = '_blank'
+      link.rel = 'noopener noreferrer'
+      status.append(link)
+    } catch {
+      status.textContent = !navigator.onLine
+        ? '当前离线，连接网络后可重试。'
+        : abort.signal.aborted
+          ? '检查超时，请重试。'
+          : '检查失败。请确认网络或稍后重试。'
+      button.textContent = '重试'
+    } finally {
+      if (button.disabled && button.textContent !== '重试') button.textContent = '检查更新'
+      button.disabled = false
+      clearTimeout(timeout)
+      if (checking === abort) checking = null
+    }
+  }
+  dialog.addEventListener('close', () => {
+    checking?.abort()
+    checking = null
+  })
   function contents() {
     const sel = (key, label, opts) =>
       '<label>' +
@@ -106,7 +185,7 @@ window.prefs = (() => {
       tr('更新日期', 'Last updated') +
       '</span><b>' +
       (app.releases[app.version]?.date || tr('待确认', 'Pending')) +
-      '</b></div>' +
+      '</b></div><button data-update>检查更新</button><p data-result role="status"></p>' +
       '<a href="https://etherealnymph.github.io/web-projects/index.html" target="_blank" rel="noopener noreferrer">' +
       tr('作者', 'Author') +
       ' Etherealnymph ↗</a>'
@@ -129,6 +208,7 @@ window.prefs = (() => {
   })
   dialog.onclick = (e) => {
     if (e.target.closest('[data-close]')) dialog.close()
+    if (e.target.closest('[data-update]')) checkUpdate(e.target.closest('[data-update]'))
   }
   system.addEventListener('change', () => {
     if (state.theme === 'system') {

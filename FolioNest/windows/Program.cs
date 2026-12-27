@@ -147,7 +147,12 @@ internal sealed class Reader:Form {
                 }
             };
             browser.LaunchingExternalUriScheme+=(s,e)=>e.Cancel=true;
-            browser.PermissionRequested+=(s,e)=>e.State=CoreWebView2PermissionState.Deny;
+            browser.PermissionRequested+=(s,e)=>{
+                // A local tap may invoke the WebView2 permission prompt for microphone access.
+                bool microphone=e.PermissionKind==CoreWebView2PermissionKind.Microphone&&InApp(browser.Source)
+                    &&(e.Uri==Origin||InApp(e.Uri));
+                e.State=microphone?CoreWebView2PermissionState.Default:CoreWebView2PermissionState.Deny;
+            };
             browser.AddWebResourceRequestedFilter(TransferOrigin+"__books/*",CoreWebView2WebResourceContext.All);
             browser.WebResourceRequested+=(s,e)=>{
                 const string prefix=TransferOrigin+"__books/";
@@ -328,8 +333,8 @@ internal sealed class Reader:Form {
         File.WriteAllText(invalid,"corrupt example");
         File.WriteAllText(invalid+".folio.json","{\"schema\":1,\"book\":null}");
         await Eval("document.querySelector('.railFoot button').click()");
-        await Until("document.querySelector('dialog button.btn.pale')");
-        await Eval("Array.from(document.querySelectorAll('dialog button')).find(x=>x.textContent.includes('从目录恢复')).click()");
+        await Until("document.querySelector('.settingsPage button.btn.pale')");
+        await Eval("Array.from(document.querySelectorAll('.settingsPage button')).find(x=>x.textContent.includes('从目录恢复')).click()");
         await Until("document.querySelector('dialog .warn')&&document.querySelector('.cardCore[title*=scan-library]')");
         await Eval("document.querySelector('dialog header button').click()");
         await Until("!document.querySelector('dialog')");

@@ -2,7 +2,7 @@
 export const supported=['txt','md','markdown','epub','doc','docx','ppt','pptx','pdf'];
 export const extension=n=>n.slice(n.lastIndexOf('.')+1).toLowerCase();
 export const basename=n=>n.replace(/\.[^.]+$/,'');
-export const blankNotes=()=>({entries:[],flags:[],ink:{},styles:{},titles:{}});
+export const blankNotes=()=>({entries:[],flags:[],ink:{},styles:{},titles:{},papers:{},layers:{}});
 export const norm=s=>String(s??'').normalize('NFKC').toLowerCase().replace(/\s+/gu,' ').trim();
 export const clip=(s,n=100)=>s.length>n?s.slice(0,n)+'…':s;
 export const crumb=book=>[...book.folder.split('/'),book.name].join(' › ');

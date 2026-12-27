@@ -27,7 +27,7 @@ try {
     $javac=Join-Path $javaBase 'bin/javac.exe'
     $jar=Join-Path $javaBase 'bin/jar.exe'
     $keytool=Join-Path $javaBase 'bin/keytool.exe'
-    $bt=Join-Path $sdk 'build-tools/35.0.0'
+    $bt=if($env:POCKET_BUILD_TOOLS){(Resolve-Path -LiteralPath $env:POCKET_BUILD_TOOLS).Path}else{Join-Path $sdk 'build-tools/35.0.0'}
     $aapt2=Join-Path $bt 'aapt2.exe'
     $aapt=Join-Path $bt 'aapt.exe'
     $zipalign=Join-Path $bt 'zipalign.exe'
@@ -67,8 +67,26 @@ try {
             '-keyalg','RSA','-keysize','3072','-validity','10958','-dname','CN=PocketArcade','-noprompt'))
     }
 
-    Copy-Item -LiteralPath 'platform/android/res/values','platform/android/res/values-night' -Destination "$out/res" -Recurse
-    Copy-Item -LiteralPath 'art/launcher.png' -Destination "$out/res/mipmap-xxxhdpi/launcher.png"
+    Get-ChildItem -LiteralPath 'platform/android/res' -Directory | ForEach-Object {
+        Copy-Item -LiteralPath $_.FullName -Destination "$out/res" -Recurse
+    }
+    [void][IO.Directory]::CreateDirectory((Join-Path (Get-Location).Path "$out/res/drawable-nodpi"))
+    Copy-Item -LiteralPath 'art/launcher.png' -Destination "$out/res/drawable-nodpi/gamepad.png"
+    # Render the same launcher on opaque white for legacy launchers and APK previews.
+    Add-Type -AssemblyName System.Drawing
+    $glyph=[Drawing.Image]::FromFile((Resolve-Path -LiteralPath 'art/launcher.png').Path)
+    $tile=[Drawing.Bitmap]::new(192,192,[Drawing.Imaging.PixelFormat]::Format24bppRgb)
+    $graphics=[Drawing.Graphics]::FromImage($tile)
+    try {
+        $graphics.Clear([Drawing.Color]::White)
+        $graphics.InterpolationMode=[Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+        $graphics.DrawImage($glyph,[Drawing.Rectangle]::new(12,12,168,168))
+        $tile.Save((Join-Path (Get-Location).Path "$out/res/mipmap-xxxhdpi/launcher.png"),[Drawing.Imaging.ImageFormat]::Png)
+    } finally {
+        $graphics.Dispose()
+        $glyph.Dispose()
+        $tile.Dispose()
+    }
     Invoke-PocketTool $aapt2 @('compile','--dir',"$out/res",'-o',"$out/resources.zip")
     Invoke-PocketTool $aapt2 @('link','-I',$android,'--manifest','platform/android/AndroidManifest.xml',
         '--min-sdk-version','26','--target-sdk-version','35','-o',"$out/base.apk","$out/resources.zip")
@@ -79,7 +97,16 @@ try {
         '--lib',$android,'--output',"$out/dex","$out/classes.jar"))
     # AAPT2 on Windows can create backslashes inside nested APK asset names.
     # jar normalizes all packed paths to Android's expected forward slashes.
-    Copy-Item -LiteralPath 'web' -Destination "$out/assets" -Recurse
+    $webPath=(Resolve-Path -LiteralPath 'web').Path
+    $files=Get-ChildItem -LiteralPath $webPath -File -Recurse | Where-Object {
+        $rel=$_.FullName.Substring($webPath.Length+1).Replace('\','/')
+        !$rel.StartsWith('extra/field-drift/flight/') -or $rel -eq 'extra/field-drift/flight/check-updates.js'
+    }
+    foreach ($file in $files) {
+        $destination=Join-Path (Join-Path (Get-Location).Path "$out/assets") $file.FullName.Substring($webPath.Length+1)
+        [void][System.IO.Directory]::CreateDirectory([System.IO.Path]::GetDirectoryName($destination))
+        Copy-Item -LiteralPath $file.FullName -Destination $destination
+    }
     Invoke-PocketTool $jar ($launcher+@('uf',"$out/base.apk",'-C',"$out/dex",'classes.dex','-C',$out,'assets'))
     Invoke-PocketTool $zipalign @('-f','4',"$out/base.apk","$out/aligned.apk")
     Invoke-PocketTool $java ($jvm+@('-jar',$apksigner,'sign','--ks',$store,'--ks-key-alias','pocketarcade',
@@ -92,8 +119,9 @@ try {
     $webPath=(Resolve-Path -LiteralPath 'web').Path
     $archive=[IO.Compression.ZipFile]::OpenRead((Resolve-Path -LiteralPath "$out/signed.apk").Path)
     try {
+        if (!$archive.GetEntry('res/mipmap-anydpi-v26/launcher.xml')) { throw 'Missing adaptive launcher resource' }
         if (!$archive.GetEntry('classes.dex')) { throw 'Missing classes.dex' }
-        $files=Get-ChildItem -LiteralPath $webPath -File -Recurse
+        if ($archive.GetEntry('assets/extra/field-drift/flight/game.js')) { throw 'Obsolete game files' }
         foreach ($file in $files) {
             $relative=$file.FullName.Substring($webPath.Length+1).Replace('\','/')
             $entry=$archive.GetEntry("assets/$relative")

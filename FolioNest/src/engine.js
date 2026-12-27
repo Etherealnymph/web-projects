@@ -1,3 +1,4 @@
+import './compat-app.js';
 import {db,get,storePages} from './db.js';
 import {indexTexts,joinIndexes,inventory,mayContain,rankedPages,terms,score,segments,plain,norm} from './core.js';
 

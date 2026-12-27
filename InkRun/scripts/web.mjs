@@ -5,7 +5,7 @@ const dest='../inkrun-online/';
 mkdirSync(dest,{recursive:true});
 const read=name=>readFileSync('.work/assets/'+name,'utf8');
 const write=(name,body)=>writeFileSync(dest+name,body);
-for(const name of ['clang','sql','py','notices.txt','worker.js','conversation-list.css','inkrun.svg'])
+for(const name of ['clang','sql','py','notices.txt','voice.js','mandarin.bin','worker.js','conversation-list.css','inkrun.svg'])
   cpSync('.work/assets/'+name,dest+name,{recursive:true});
 for(const name of ['terminal-sw.js','preview.html','preview.js'])
   copyFileSync('app/web/'+name,dest+name);

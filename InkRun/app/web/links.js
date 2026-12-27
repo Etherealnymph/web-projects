@@ -12,6 +12,7 @@ const basename=s=>{try{return decodeURIComponent(s.split(/[?#]/)[0].split('/').p
 // Browser content providers cannot resolve sibling files. Embed only resources
 // picked for this tab, including images/fonts referenced from a stylesheet.
 export function linkResources(source,files){
+  if(!source.trim())return {html:source,missing:[]};
   const missing=new Set(),seen=new Set(),memo=new Map(),assets=new Map();
   for(const file of files){
     if(assets.has(file.name))throw Error('关联资源有重名文件，请区分后重试。');
@@ -47,7 +48,8 @@ export function linkResources(source,files){
     return url+(value.includes('#')?value.slice(value.indexOf('#')):'');
   }
   const doc=new DOMParser().parseFromString(source,'text/html');
-  if(!doc.querySelector('meta[name=viewport i]')){
+  const needsViewport=!doc.querySelector('meta[name=viewport i]');
+  if(needsViewport){
     const tag=doc.createElement('meta');
     tag.name='viewport';tag.content='width=device-width,initial-scale=1,viewport-fit=cover';
     doc.head.prepend(tag);
@@ -70,7 +72,7 @@ export function linkResources(source,files){
     for(const el of doc.querySelectorAll('[style]'))el.setAttribute('style',css(el.getAttribute('style')));
     for(const el of doc.querySelectorAll('script[type=module]:not([src])'))el.textContent=modules(el.textContent);
   }
-  const html='<!doctype html>\n'+doc.documentElement.outerHTML;
+  const html=!needsViewport&&!memo.size?source:'<!doctype html>\n'+doc.documentElement.outerHTML;
   if(html.length>24*1024*1024)throw Error('页面过大。请减少关联资源。');
   return {html,missing:[...missing]};
 }

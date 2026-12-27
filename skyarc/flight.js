@@ -58,11 +58,13 @@
     },
   ]
   const tasks = [
-    { name: '自由探索', brief: '开阔天空中练习飞行。降落并停稳后结算里程。' },
+    { name: '自由探索', brief: '离地后可用机枪和投弹。按 E 开关敌机拦截，降落后结算。' },
     { name: '穿环挑战', brief: '沿航向穿过 6 座光环。越接近中心，积分越高。' },
     { name: '洲际速递', brief: '把观测样本安全送到目的机场。自动驾驶可协助着陆。' },
-    { name: '空域救援', brief: '赶走 5 架失控无人机，保护救援航线。对准目标锁定后发射。' },
+    { name: '空域救援', brief: '保护救援航线，击落 5 架失控无人机。空格机枪，锁定后按 F。' },
     { name: '进近训练', brief: '从目的地跑道南端开始。对齐引导环，轻柔接地。P 可观看自动着陆示范。' },
+    { name: '敌机拦截', brief: '迎击 3 波共 6 架敌机。按 P 辅助跟踪，空格机枪，F 追踪弹，X 干扰。' },
+    { name: '靶场投弹', brief: '让落点圆环对准橙色靶标后按 B，命中 4 次。飞过靶标可按 E 重新布设。' },
   ]
   const weather = ['晴空', '晚霞', '雨幕', '星夜', '雪境']
   const hubs = scope.airportData.map(([code, name, lat, lon, alt], idx) => ({
@@ -312,9 +314,12 @@
         levelTime: 0,
       })
       this.hp = this.maxHp
+      exercises.init(this)
       // In air, start south of the skyline so it fills the forward view.
       const start = cruise
-        ? move(move(city(home), -Math.PI * 0.5, 790), Math.PI, 4450)
+        ? o.task >= 5
+          ? move(home, Math.PI / 2, 5330)
+          : move(move(city(home), -Math.PI * 0.5, 790), Math.PI, 4450)
         : move(home, Math.PI, 1230)
       this.lat = start.lat
       this.lon = start.lon
@@ -383,6 +388,18 @@
       return true
     }
     toggleAP() {
+      if (this.exercise.intercept) {
+        this.exercise.assist = !this.exercise.assist
+        this.auto = false
+        this.rate = 1
+        this.say(this.exercise.assist ? '跟踪辅助开启 · 按方向键可接管' : '切回手动跟踪')
+        return
+      }
+      if (this.task === 6) {
+        this.level()
+        this.say('已改平 · 保持航向，在落点重合时投弹')
+        return
+      }
       this.auto = !this.auto
       this.autoLeg = 0
       this.rate = 1
@@ -403,7 +420,8 @@
         !this.auto ||
         this.alt - nearest(this).alt < 180 ||
         this.autoLeg > 0 ||
-        this.task === 3 ||
+        this.exercise.intercept ||
+        this.task === 6 ||
         this.task === 1
       ) {
         this.say('远航加速需要自动驾驶、离地 180 米以上且不在进近或救援中')
@@ -413,6 +431,7 @@
       this.say('航行速度 × ' + this.rate, 1.5)
     }
     level() {
+      this.exercise.assist = false
       this.roll = 0
       this.pitch = 0
       this.vs = 0
@@ -500,7 +519,7 @@
               this.finish(false, '降落机场与速递目的地不符')
               return
             }
-            if ((this.task === 1 && this.job < 6) || (this.task === 3 && this.job < 5)) {
+            if ((this.task === 1 && this.job < 6) || exercises.countNeeded(this) > this.job) {
               this.finish(false, '任务尚未完成')
               return
             }
@@ -610,118 +629,17 @@
         }
       }
     }
-    combat(dt, buttons) {
-      if (this.grounded || this.task !== 3) return
-      if (this.enemies.length < 2 && this.job + this.enemies.length < 5) {
-        const start = move(
-          this,
-          this.heading + (0.5 - Math.random()) * 0.43,
-          1500 + Math.random() * 1200,
-        )
-        const boss = this.nextID === 4
-        this.enemies.push({
-          ...start,
-          id: this.nextID++,
-          alt: this.alt + (Math.random() - 0.5) * 121,
-          angle: this.heading,
-          hp: boss ? 240 : 90,
-          interval: 5,
-          boss,
-        })
-      }
-      let min = Infinity,
-        best = null
-      for (const e of this.enemies) {
-        const d = distance(this, e),
-          a = Math.hypot(
-            wrap(bearing(this, e) - this.heading),
-            Math.atan2(e.alt - this.alt, d) - this.pitch,
-          )
-        if (d < 4600 && a < min) {
-          min = a
-          best = e
-        }
-        if (d > 4000) e.angle = bearing(e, this)
-        else if (d < 510) e.angle += dt * 0.51
-        Object.assign(e, move(e, e.angle, Math.max(this.speed * 0.61, 33) * dt))
-        e.alt = mix(e.alt, this.alt + Math.sin(this.time * 0.72 + e.id) * 125, 0.081 * dt)
-        e.interval -= dt
-        if (e.interval < 0 && d < 2100) {
-          e.interval = e.boss ? 3 : 6.5
-          this.shots.push({
-            ...move(e, 0, 0),
-            alt: e.alt,
-            heading: bearing(e, this),
-            speed: 480,
-            vs: (this.alt - e.alt) / Math.max(0.2, d / 480),
-            life: 6,
-            enemy: true,
-          })
-          this.say('来袭 · 转向或拉升躲避', 1.6)
-        }
-      }
-      this.lockID = best?.id ?? -1
-      this.lock = clamp(this.lock + dt * (min < 0.16 ? 1.5 : -4), 0, 1)
-      this.cooldown = Math.max(0, this.cooldown - dt)
-      if (buttons.fire && this.cooldown <= 0) {
-        const locked = this.lock >= 0.99
-        this.cooldown = locked ? 0.7 : 0.1
-        this.rev++
-        this.shots.push({
-          ...move(this, 0, 0),
-          alt: this.alt,
-          heading: this.heading,
-          vs: this.speed * Math.sin(this.pitch),
-          speed: 840,
-          life: 5,
-          enemy: false,
-          target: locked ? best?.id : null,
-          pitch: this.pitch,
-        })
-      }
-      for (const s of this.shots) {
-        s.life -= dt
-        const t = this.enemies.find((e) => e.id === s.target)
-        if (t) {
-          s.heading = bearing(s, t)
-          s.pitch = Math.atan2(t.alt - s.alt, distance(s, t))
-        }
-        const pt = move(s, s.heading, s.speed * Math.cos(s.pitch || 0) * dt)
-        s.lat = pt.lat
-        s.lon = pt.lon
-        s.alt += dt * (s.enemy ? s.vs : s.speed * Math.sin(s.pitch))
-        if (s.enemy) {
-          if (Math.hypot(distance(s, this), this.alt - s.alt) < 35) {
-            this.hp -= 21
-            this.heat = 0.57
-            s.life = 0
-          }
-        } else
-          for (const e of this.enemies) {
-            if (Math.hypot(distance(s, e), e.alt - s.alt) < (t ? 85 : 53)) {
-              e.hp -= t ? 100 : 28
-              s.life = 0
-              if (e.hp <= 0 && !e.down) {
-                e.down = true
-                this.explosions.push({ ...e, life: 1.3 })
-                this.job++
-                this.pending += 320
-                this.say('解除威胁 · ' + this.job + ' / 5')
-              }
-              break
-            }
-          }
-      }
-      this.enemies = this.enemies.filter((e) => !e.down)
-      this.shots = this.shots.filter((s) => s.life > 0)
-      this.heat = Math.max(0, this.heat - dt)
-      this.explosions = this.explosions.filter((e) => (e.life -= dt) > 0)
-      if (this.hp <= 0) this.finish(false, '机体受损 · 救援中断')
-      if (this.job >= 5) this.finish(true, '空域已安全，救援编队可以通行')
+    command(key, groundAt) {
+      exercises.command(this, key, groundAt)
     }
     tick(dt, keys, groundAt) {
       if (this.done) return
       this.elapsed += dt
+      if (this.exercise.assist && (keys.pitch || keys.roll || keys.yaw || keys.power)) {
+        this.exercise.assist = false
+        this.say('已切回手动跟踪')
+      }
+      if (keys.fire) this.rate = 1
       if (
         this.auto &&
         Math.abs(keys.pitch || 0) +
@@ -742,6 +660,7 @@
       while (remain > 0.00001 && !this.done) {
         const sub = Math.min(remain, this.rate > 16 ? 0.25 : this.rate > 1 ? 0.09 : 0.025)
         this.time += sub
+        exercises.guidance(this, sub, groundAt)
         this.move(sub, keys, groundAt)
         remain -= sub
         if (this.auto && this.rate > 4 && distance(this, this.guidance) < 14000) {
@@ -749,7 +668,7 @@
           break
         }
         if (this.done) break
-        this.combat(sub, keys)
+        exercises.step(this, sub, keys, groundAt)
         if (this.task === 1 && this.course[this.job]) {
           const ring = this.course[this.job],
             d = Math.hypot(distance(this, ring), this.alt - ring.alt)
@@ -793,6 +712,9 @@
     navigation,
     glideHeight,
   }
+  const exercises = (api.exercises = (
+    typeof module !== 'undefined' && module.exports ? require('./combat.js') : scope.AirExercises
+  )(api))
   if (typeof module !== 'undefined' && module.exports) module.exports = api
   else scope.Air = api
 })(globalThis)

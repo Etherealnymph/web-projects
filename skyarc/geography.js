@@ -1,57 +1,127 @@
 window.Globe = (() => {
   const { world, local, distance, nearest, hubs, city, rad, clamp } = Air,
     { mix, rng } = Kit
-  const vector = new Path2D(),
-    overview = new Path2D()
-  for (const ring of landData) {
-    const long = ring.length > 2500 ? 11 : ring.length > 250 ? 5 : 1
-    vector.moveTo(ring[0] / 1000, ring[1] / 1000)
-    overview.moveTo(ring[0] / 1000, ring[1] / 1000)
-    for (let i = 2; i < ring.length; i += 2) {
-      vector.lineTo(ring[i] / 1000, ring[i + 1] / 1000)
-      if (i % (long * 2) === 0) overview.lineTo(ring[i] / 1000, ring[i + 1] / 1000)
+  // Use only the edges that cross the sampled latitude. One enormous Path2D
+  // made Chromium spend several seconds repeatedly reallocating its contours.
+  let bands, globalMask
+  function indexLand() {
+    const bytes = atob(window.coastData)
+    let cursor = 0
+    function uint() {
+      let v = 0,
+        shift = 0,
+        b
+      do {
+        b = bytes.charCodeAt(cursor++)
+        v |= (b & 127) << shift
+        shift += 7
+      } while (b & 128)
+      return v
     }
-    vector.closePath()
-    overview.closePath()
+    const next = () => {
+      const v = uint()
+      return (v >>> 1) ^ -(v & 1)
+    }
+    bands = Array.from({ length: 1441 }, () => [])
+    function edge(x, y, u, v) {
+      if (y === v) return
+      const lo = Math.min(y, v),
+        hi = Math.max(y, v)
+      const slope = (u - x) / (v - y),
+        offset = x - slope * y
+      for (let b = Math.floor((lo + 90000) / 125); b <= Math.floor((hi + 90000) / 125); b++) {
+        bands[b].push(lo, hi, offset, slope)
+      }
+    }
+    while (cursor < bytes.length) {
+      const n = uint(),
+        firstX = next(),
+        firstY = next()
+      let x = firstX,
+        y = firstY
+      for (let i = 1; i < n; i++) {
+        const u = x + next(),
+          v = y + next()
+        edge(x, y, u, v)
+        x = u
+        y = v
+      }
+      edge(x, y, firstX, firstY)
+    }
+    bands = bands.map((b) => Float64Array.from(b))
   }
-  const globe = document.createElement('canvas')
-  globe.width = 2048
-  globe.height = 1024
-  const gl = globe.getContext('2d', { willReadFrequently: true })
-  gl.translate(1024, 512)
-  gl.scale(1024 / 180, -1024 / 180)
-  gl.fillStyle = '#fff'
-  gl.fill(overview)
-  gl.fillRect(-180, -90, 360, 22)
-  const pixels = gl.getImageData(0, 0, 2048, 1024).data
+  const ascending = (a, b) => a - b
+  function raster(centre, width, height, spanX, spanY, polar = true) {
+    if (!bands) indexLand()
+    const result = new Uint8Array(width * height),
+      hits = []
+    const west = centre.lon * 1000 - spanX * 500,
+      step = width / (spanX * 1000)
+    const wraps = west < -180000 ? -1 : west + spanX * 1000 > 180000 ? 1 : 0
+    for (let row = 0; row < height; row++) {
+      const y = 1000 * (centre.lat + spanY * (0.5 - (row + 0.5) / height))
+      const edges = bands[Math.floor((y + 90000) / 125)]
+      if (!edges) continue
+      const at = row * width
+      if (polar && y <= -68000) {
+        result.fill(1, at, at + width)
+        continue
+      }
+      hits.length = 0
+      for (let i = 0; i < edges.length; i += 4) {
+        if (y >= edges[i] && y < edges[i + 1]) hits.push(edges[i + 2] + y * edges[i + 3])
+      }
+      hits.sort(ascending)
+      for (let pass = 0; pass <= (wraps ? 1 : 0); pass++) {
+        const x0 = west - pass * wraps * 360000
+        for (let j = 1; j < hits.length; j += 2) {
+          if (hits[j] < x0) continue
+          const left = Math.max(0, Math.round((hits[j - 1] - x0) * step))
+          if (left >= width) break
+          const right = Math.min(width, Math.round((hits[j] - x0) * step))
+          result.fill(1, at + left, at + right)
+        }
+      }
+    }
+    return result
+  }
   function continent(point) {
-    const x = Math.floor(((point.lon + 180) * 2048) / 360) % 2048,
-      y = clamp(Math.floor(((90 - point.lat) * 1024) / 180), 0, 1023)
-    return pixels[(x + y * 2048) * 4 + 3] > 120
+    if (!globalMask) globalMask = raster({ lat: 0, lon: 0 }, 4096, 2048, 360, 180)
+    const x = Math.floor(((point.lon + 180) * 4096) / 360) & 4095
+    const y = clamp(Math.floor(((90 - point.lat) * 2048) / 180), 0, 2047)
+    return !!globalMask[x + y * 4096]
   }
   function mask(origin, span = 90000, n = 768) {
-    const tile = document.createElement('canvas')
-    tile.width = tile.height = n
-    const c = tile.getContext('2d', { willReadFrequently: true }),
-      step = (6371008.8 * rad * n) / span
-    c.translate(n / 2, n / 2)
-    c.scale(step * Math.cos(origin.lat * rad), -step)
-    c.translate(-origin.lon, -origin.lat)
-    c.fillStyle = 'white'
-    c.fill(vector)
-    c.fillRect(-180, -90, 360, 22)
-    if (origin.lon > 177 || origin.lon < -177) {
-      c.translate(origin.lon > 0 ? 360 : -360, 0)
-      c.fill(vector)
-    }
-    const data = c.getImageData(0, 0, n, n).data
+    const spanY = span / (6371008.8 * rad)
+    const data = raster(origin, n, n, spanY / Math.max(0.002, Math.cos(origin.lat * rad)), spanY)
     return (x, z) => {
       const i = Math.floor(n * (x / span + 0.5)),
         j = Math.floor(n * (z / span + 0.5))
-      return i < 0 || i >= n || j < 0 || j >= n
-        ? continent(world(origin, x, z))
-        : data[(i + n * j) * 4 + 3] > 125
+      return i < 0 || i >= n || j < 0 || j >= n ? continent(world(origin, x, z)) : !!data[i + n * j]
     }
+  }
+  // Cache coastlines independently from the overlay; replay and moving aircraft
+  // can repaint their track without processing any geometry a second time.
+  const backgrounds = new WeakMap()
+  function drawCoast(c, centre, w, h, radius, half, dark) {
+    const key = [centre.lon, centre.lat, w, h, radius, dark].join(',')
+    let entry = backgrounds.get(c)
+    if (entry?.key !== key) {
+      const mask = raster(centre, w, h, 2 * radius, 2 * half, false)
+      const image = c.createImageData(w, h)
+      const ocean = dark ? [17, 38, 60] : [213, 233, 243],
+        land = dark ? [49, 86, 107] : [156, 191, 174]
+      for (let i = 0, j = 0; i < mask.length; i++, j += 4) {
+        const col = mask[i] ? land : ocean
+        image.data[j] = col[0]
+        image.data[j + 1] = col[1]
+        image.data[j + 2] = col[2]
+        image.data[j + 3] = 255
+      }
+      entry = { key, image }
+      backgrounds.set(c, entry)
+    }
+    c.putImageData(entry.image, 0, 0)
   }
   function elevation(origin, cruise = false) {
     let nearby = hubs
@@ -101,7 +171,9 @@ window.Globe = (() => {
         }
         distCity = Math.min(distCity, Math.hypot(x - a.center.x, z - a.center.z))
       }
-      if (!land(x, z) && d > 640 && distCity > 1150) return -10
+      // Reclaimed apron, service roads and satellite districts at coastal
+      // airports. Keep their footprint stable when the floating origin moves.
+      if (!land(x, z) && d > 2840 + 440 * Math.sin((z + offsetZ) * 0.0017) && distCity > 1150) return -10
       const lon = longitude + x * eastScale,
         pz = z + offsetZ
       const urban = Math.min(distCity, d)
@@ -133,23 +205,9 @@ window.Globe = (() => {
       scale = (w * k) / 360
     const x = (lon) => w / 2 + Air.wrap((lon - centre.lon) * rad) * Air.deg * scale,
       y = (lat) => h / 2 + (centre.lat - lat) * scale
-    c.fillStyle = style ? '#11263c' : '#d5e9f3'
-    c.fillRect(0, 0, w, h)
-    c.save()
-    c.translate(w / 2, h / 2)
-    c.scale(scale, -scale)
-    c.translate(-centre.lon, -centre.lat)
-    c.fillStyle = style ? '#31566b' : '#9cbfae'
     const radius = w / (2 * scale),
       half = h / (2 * scale)
-    for (let i = -1; i <= 1; i++) {
-      if (Math.abs(i * 360 - centre.lon) > 180 + radius) continue
-      c.save()
-      c.translate(i * 360, 0)
-      c.fill(k > 9 ? vector : overview)
-      c.restore()
-    }
-    c.restore()
+    drawCoast(c, centre, w, h, radius, half, style)
     c.strokeStyle = style ? '#97c5dc26' : '#26718d29'
     c.lineWidth = 1
     const gap = k <= 3 ? 30 : k <= 8 ? 10 : k <= 24 ? 5 : k <= 100 ? 1 : 0.1

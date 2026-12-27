@@ -27,6 +27,7 @@ namespace Etherealnymph.Updates
             { "Riftwing", "Riftwing/Riftwing.exe" },
             { "StreamHarbor", "Windows/StreamHarbor.exe" },
             { "FieldDrift", "FieldDrift/FieldDrift.exe" },
+            { "SimQuest", "SimQuest/SimQuest.exe" },
             { "Starbloom", "Starbloom/Starbloom.exe" },
             { "SakuraRoute", "SakuraRoute/SakuraRoute.exe" }
         };
@@ -118,6 +119,7 @@ namespace Etherealnymph.Updates
                     break;
                 case "Starbloom":
                 case "FieldDrift":
+                case "SimQuest":
                     if (rel.StartsWith("web/", StringComparison.Ordinal) && File.Exists(Path.Combine(Root, "web", "index.html"))) return rel;
                     break;
                 case "OrbitPix":

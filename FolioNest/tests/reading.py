@@ -99,7 +99,7 @@ def board(p,url):
     assert len(actions)==3 and actions[1]['points'][0][0]<-1 and actions[2]['points'][0][1]>1,actions
     button(p,'清空本页笔迹');p.click('dialog .actions .main')
     button(p,'阅读工具');p.locator('.toolTiles button').filter(has_text='导出笔记').click()
-    with p.expect_file_chooser() as fc:p.locator('dialog .barLink').click()
+    with p.expect_file_chooser() as fc:p.get_by_role('button',name='合并已有的 .folio.json 笔记副本',exact=True).click()
     fc.value.set_files(path)
     p.wait_for_selector('dialog',state='detached')
     assert len(json.loads(download(p,3).read_text('utf8'))['notes']['ink']['0'])==3

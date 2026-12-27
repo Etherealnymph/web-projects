@@ -34,13 +34,15 @@ export function Nav(){
     <div className="railFoot"><button onClick={()=>dialogFor('settings')}><I i="Settings"/>设置</button><span>FolioNest</span></div>
   </aside>
 }
-function Card({b,list,board,found}){
+function Card({b,list,board,found,selected,toggle}){
   const {open,edit,dialogFor,notes}=useApp();
+  const choosing=!!selected,checked=selected?.has(b.id);
   const read=b.last?(b.page+1)/b.count:0;
-  const sheet=notes[b.id]?.styles?.[0]||'dots';
-  return <article className={'bookCard '+(found?'located ':'')+(list?'listCard':'')+(board?' boardCard':'')}>
-    <button className="cardCore" onClick={()=>open(b)} title={'打开 '+b.title}>
-      {b.kind==='board'?<div className={'miniBoard sheet '+sheet}><I i="PenLine" n={31}/><b>{b.title}</b></div>:<BookCover book={b}/>}
+  const sheet=notes[b.id]?.styles?.[0]||'dots',cover=notes[b.id]?.papers?.[0]?.cover;
+  return <article className={'bookCard '+(found?'located ':'')+(list?'listCard':'')+(board?' boardCard':'')+(choosing?' selecting':'')+(checked?' checked':'')}>
+    <button className="cardCore" onClick={()=>choosing?toggle(b.id):open(b)} aria-pressed={checked} title={(choosing?'选择 ':'打开 ')+b.title}>
+      {choosing&&<span className="tickBook">{checked&&<I i="Check" n={15}/>}</span>}
+      {b.kind==='board'?<div className={'miniBoard sheet '+sheet} style={cover&&cover!=='auto'?{backgroundColor:cover,color:'#fff',textShadow:'0 1px 4px #122e4290'}:{}}><I i="PenLine" n={31}/><b>{b.title}</b></div>:<BookCover book={b}/>}
       <div className="cardTitle">
         <strong className="cut">{b.title}</strong>
         <span className="cut">{b.author||b.name}</span>
@@ -51,8 +53,8 @@ function Card({b,list,board,found}){
       <span className="format">{b.kind==='board'?b.count+' 张':b.kind.toUpperCase()}</span>
       {b.kind!=='board'&&<span className="status">{read?Math.round(read*100)+'%':'未读'}</span>}
       <div className="flow"/>
-      {list&&<Icon i="Star" active={!!b.fav} label={b.fav?'取消收藏':'收藏'} onClick={()=>edit(b.id,{fav:!b.fav})}/>}
-      <Icon i="MoreHorizontal" label={b.title+' · 更多'} onClick={()=>dialogFor('book',{b})}/>
+      {!choosing&&list&&<Icon i="Star" active={!!b.fav} label={b.fav?'取消收藏':'收藏'} onClick={()=>edit(b.id,{fav:!b.fav})}/>}
+      {!choosing&&<Icon i="MoreHorizontal" label={b.title+' · 更多'} onClick={()=>dialogFor('book',{b})}/>}
     </div>
     {b.fav&&!list&&<span className="fav"><I i="Star" fill="currentColor" n={12}/></span>}
   </article>
@@ -70,7 +72,10 @@ export function Shelf(){
   const {books,notes,where,home,prefs,preference,dialogFor,open,sidebar,folders,setDrawer}=useApp();
   const {kind,folder}=where;
   const view=kind==='folder'?folder.split('/').at(-1):pages.find(a=>a[0]===kind)?.[1];
-  const [visible,limit]=useState(40);
+  const [visible,limit]=useState(40),[selected,mark]=useState(null);
+  const toggle=id=>mark(prev=>{const ids=new Set(prev);ids.has(id)?ids.delete(id):ids.add(id);return ids});
+  useEffect(()=>{mark(null)},[kind,folder]);
+  const batch=(action,items)=>dialogFor('batch',{items,action,done:()=>mark(null)});
   const scroll=useRef();
   useEffect(()=>{limit(40);if(scroll.current)scroll.current.scrollTop=0},[kind,folder,prefs.sort,where.focus]);
   const owned=books.some(b=>personal(b)&&b.kind!=='board');
@@ -83,30 +88,40 @@ export function Shelf(){
       case 'notes':return notes[b.id]?.entries?.length;
       default:return b.kind!=='board'&&(!owned||personal(b));
     }
-  }).sort((a,b)=>kind==='recent'?b.last-a.last:
+  }).sort((a,b)=>(prefs.reverse&&kind!=='recent'?-1:1)*(kind==='recent'?b.last-a.last:
     prefs.sort==='filename'?alpha.compare(a.name,b.name):
     prefs.sort==='name'?alpha.compare(a.title,b.title):
+    prefs.sort==='updated'?(b.updated||b.added)-(a.updated||a.added):
     prefs.sort==='added'?b.added-a.added:
     prefs.sort==='author'?alpha.compare(a.author,b.author):
-    b.last-a.last||b.added-a.added),[books,notes,kind,folder,prefs.sort]);
+    b.last-a.last||b.added-a.added)),[books,notes,kind,folder,prefs.sort,prefs.reverse]);
   const found=where.focus&&list.find(b=>b.id===where.focus.id);
   const recent=kind==='home'&&[...list].sort((a,b)=>b.last-a.last||b.added-a.added)[0];
   const entries=kind==='notes'?list.flatMap(b=>notes[b.id].entries.map(e=>({b,e}))).sort((a,b)=>b.e.at-a.e.at):[];
+  const picked=selected?list.filter(b=>selected.has(b.id)):[];
   const count=kind==='notes'?entries.length:list.length;
   const board=kind==='boards';
   const folderView=kind==='folder'&&folder!==SAMPLE;
   const groups=folderView?folders.filter(f=>f.startsWith(folder+'/')&&!f.slice(folder.length+1).includes('/')):[];
-  return <main className="shelf">
+  return <main className="shelf" style={{'--book-min':prefs.coverSize==='small'?'93px':prefs.coverSize==='large'?'147px':null}}>
     <header className="shelfTop">
       <Icon i="Menu" label="展开导航" className="mobileMenu" onClick={()=>setDrawer(true)}/>
       <h1 className="cut">{kind==='home'?'我的书架':view}</h1>
       <div className="flow"/>
       <button className="searchBox" aria-label="搜索书库" onClick={()=>dialogFor('find')}><I i="Search" n={18}/><span>搜索书名、作者或正文</span><kbd>Ctrl K</kbd></button>
       <button className="btn main" onClick={()=>dialogFor(board?'board':'import')}><I i="Plus" n={19}/>{board?'新白板':'导入书籍'}</button>
+      <Icon className="quickAdd" i="ChevronDown" label="快速新建" onClick={()=>dialogFor('quick')}/>
     </header>
+    {selected&&<div className="batchBar">
+      <button onClick={()=>mark(picked.length===list.length?new Set():new Set(list.map(b=>b.id)))}>{picked.length===list.length?'取消全选':'全选'}</button>
+      <strong>已选 {picked.length}</strong>
+      <div className="flow"/>
+      {[[picked.every(b=>b.fav)?'unstar':'star',picked.length&&picked.every(b=>b.fav)?'取消收藏':'收藏','Star'],['move','移动','Folder'],['tag','标签','Hash'],['remove','移除','Trash2']].map(([action,label,i])=><button disabled={!picked.length} className={action==='remove'?'warn':''} onClick={()=>batch(action,picked)}><I i={i} n={16}/>{label}</button>)}
+      <button onClick={()=>mark(null)}>完成</button>
+    </div>}
     <div className="shelfScroll" ref={scroll} onScroll={e=>{const s=e.currentTarget;if(s.scrollHeight-s.clientHeight-s.scrollTop<380&&count>visible)limit(n=>n+32)}}>
       <div className="wrap">
-        {recent&&<section className="readingHero">
+        {!selected&&recent&&prefs.banner!==false&&<section className="readingHero">
           <Panorama/>
           <div className="poster" aria-hidden="true"><BookCover book={recent} hero/></div>
           <div className="heroWords">
@@ -137,14 +152,15 @@ export function Shelf(){
           <h2>{kind==='home'&&!owned?'随书示例':kind==='notes'?'全部摘录':kind==='boards'?'我的白板':kind==='fav'?'已收藏':kind==='recent'?'阅读记录':'全部书籍'}<small>{count}</small></h2>
           <div className="flow"/>
           {kind!=='notes'&&<>
-            {kind!=='recent'&&<label className="sort"><I i="ArrowUpDown" n={15}/><select aria-label="排列顺序" value={prefs.sort} onChange={e=>preference({sort:e.target.value})}>
-              <option value="recent">最近阅读</option><option value="name">按书名</option><option value="filename">按文件名</option><option value="author">按作者</option><option value="added">最新导入</option>
-            </select><I i="ChevronDown" n={14}/></label>}
+            {!selected&&list.length>0&&<Icon i="SquareCheck" className="selectMany" label="批量管理" onClick={()=>mark(new Set())}/>}
+            {kind!=='recent'&&<><Icon i="ArrowUpDown" className="sortDirection" active={prefs.reverse} label="反转排序" onClick={()=>preference({reverse:!prefs.reverse})} n={16}/><label className="sort"><I i="ArrowUpDown" n={15}/><select aria-label="排列顺序" value={prefs.sort} onChange={e=>preference({sort:e.target.value})}>
+              <option value="recent">最近阅读</option><option value="name">按书名</option><option value="filename">按文件名</option><option value="author">按作者</option><option value="added">导入时间</option><option value="updated">最近修改</option>
+            </select><I i="ChevronDown" n={14}/></label></>}
             <div className="viewSwap"><Icon i="LayoutGrid" label="封面网格" active={prefs.layout==='grid'} onClick={()=>preference({layout:'grid'})} n={17}/>
               <Icon i="Rows3" label="列表" active={prefs.layout==='list'} onClick={()=>preference({layout:'list'})} n={17}/></div>
           </>}
         </div>
-        {kind==='notes'?<NoteList items={entries.slice(0,visible)}/>:<div className={'books '+prefs.layout}>{list.slice(0,visible).map(b=><Card key={b.id} b={b} found={found===b} board={board} list={prefs.layout==='list'}/>)}</div>}
+        {kind==='notes'?<NoteList items={entries.slice(0,visible)}/>:<div className={'books '+prefs.layout}>{list.slice(0,visible).map(b=><Card key={b.id} b={b} {...{selected,toggle}} found={found===b} board={board} list={prefs.layout==='list'}/>)}</div>}
         {!count&&<Empty title={kind==='notes'?'还没有读书笔记':kind==='fav'?'还没有收藏':board?'新建第一张白板':kind==='recent'?'还没有阅读记录':'这个位置还没有书'} icon={board?'PenLine':kind==='notes'?'StickyNote':'BookOpen'}>
           <p>{kind==='notes'?'阅读时选中文字，保存摘录或写下想法。':kind==='fav'?'在书籍菜单里点「收藏」。':board?'从空白、点阵、横线、方格和康奈尔纸张中挑选。':'在这里打开你的第一本书。'}</p>
           {['fav','notes','recent'].includes(kind)?<button className="btn pale" onClick={()=>home({kind:'home'})}>回到书架</button>:

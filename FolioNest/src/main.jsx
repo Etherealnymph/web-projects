@@ -1,3 +1,5 @@
+import './compat-app.js';
+import {stopVoice} from './voice/voice.js';
 import {render} from 'preact';
 import {useState,useEffect,useLayoutEffect,useRef,useCallback} from 'preact/hooks';
 import {Context,Icon,Empty,I} from './view.jsx';
@@ -13,6 +15,7 @@ import {Panel,FoundNotice} from './panels.jsx';
 import {modifyChat} from './assistant.js';
 import './ui.css';
 import './reader.css';
+import './study.css';
 
 const base={theme:'system',size:15,width:0,font:innerWidth<=660?21:19,line:1.92,face:innerWidth<=660?'sans':'serif',paper:'auto',measure:730,sort:'recent',layout:'grid',move:true,clock:false,flip:'scroll',brightness:100,systemLight:true,speed:25};
 function appearance(){try{return {...base,...JSON.parse(localStorage.folioLook||'{}')}}catch{return base}}
@@ -94,7 +97,7 @@ function App(){
     pending.current.delete(id);
     const b=ref.current.books.find(b=>b.id===id);if(!b)return;
     try{
-      await persist(b,ref.current.notes[id]||blankNotes(),mirror);
+      await persist(b,ref.current.notes[id]||blankNotes(),mirror,!mirror);
       messenger?.postMessage({by:session,type:'mark',id});
       if(mirror){
         saved('已保存');clearTimeout(savedTimer.current);savedTimer.current=setTimeout(()=>saved(''),2100);
@@ -170,8 +173,7 @@ function App(){
   function home(section){
     setPanes([]);setActive(0);select(null);setPinQuote('');setPanel('');setDrawer(false);setDialog(null);setQuiet(false);splitSet(false);
     if(section)setWhere(section);
-    window.speechSynthesis?.cancel();
-    if(android)host('stopSpeech').catch(()=>{});
+    stopVoice();
     flush().catch(()=>{});
   }
   function sidebar(type,quote=''){
@@ -217,10 +219,10 @@ function App(){
       else dialogFor('report',{report});
     });
   }
-  async function board(title,folder,style){
+  async function board(title,folder,style,recipe){
     if(busy)return;
     await flush();
-    const {book,notes}=await makeBoard(title,folder,style);
+    const {book,notes}=await makeBoard(title,folder,style,recipe);
     update({books:[book,...ref.current.books],notes:{...ref.current.notes,[book.id]:notes}});
     messenger?.postMessage({by:session,type:'refresh'});open(book);
   }
@@ -234,6 +236,29 @@ function App(){
     const next=await relocate(b,ref.current.notes[b.id],change.folder);
     await persist({...next,...change},ref.current.notes[b.id]);
     await refresh();setDialog(null);say(next.warning||'书籍信息已保存');
+  }
+  async function batch(items,action,value){
+    await flush();
+    const report=[];
+    for(const {id} of items){
+      const b=ref.current.books.find(book=>book.id===id);
+      if(!b)continue;
+      const n=ref.current.notes[id];
+      try{
+        if(['remove','move'].includes(action)&&b.origin==='sample')throw Error('随书示例保留在原位置。');
+        if(action==='remove')await removeFromShelf(b);
+        else if(action==='move'){
+          const dest=await relocate(b,n,value);
+          if(dest.warning)report.push({name:b.title,message:dest.warning,ok:false});
+        }else{
+          const delta=action==='tag'?{tags:[...new Set([...(b.tags||[]),value])]}:{fav:action==='star'};
+          await persist({...b,...delta,updated:Date.now()},n);
+        }
+      }catch(e){report.push({name:b.title,message:e.message,ok:false})}
+    }
+    await refresh();
+    if(report.length)dialogFor('report',{report});
+    else{setDialog(null);say('已处理 '+items.length+' 项')}
   }
   async function forget(b){
     await flush();await removeFromShelf(b);await refresh();setDialog(null);
@@ -278,7 +303,7 @@ function App(){
   const value={prefs,preference,...state,where,home,open,readPair,turn,track,closePane,active,setActive,panes,pane,book,reading,split,findPair,
     ratio,markRatio,drawer,setDrawer,selection,select,quiet,setQuiet,panel,setPanel,sidebar,pinQuote,setPinQuote,dialog,dialogFor,
     setDialog:d=>{setDialog(d);if(!d)splitSet(false)},edit,annotate,noteFor,rootPath,setRootPath,say,run,go,flush,refresh,board,directory,
-    addFiles,organize,forget,busy,setBusy,saveState,knownMode};
+    addFiles,organize,forget,batch,busy,setBusy,saveState,knownMode};
   return <Context.Provider value={value}>
     <div className={'layout '+(reading?'isReader ':'')+(prefs.side==='left'?'leftPanel ':'')+(panel?'withPanel ':'')+(quiet?'quiet ':'')+(drawer?'navOpen ':'')+(prefs.width?'constrained ':'')} onDragOver={e=>{if(e.dataTransfer?.types.includes('Files'))e.preventDefault()}}
       onDrop={e=>{e.preventDefault();if(!dialog&&!native&&!busy&&e.dataTransfer?.files.length)dialogFor('import',{files:[...e.dataTransfer.files]})}}>

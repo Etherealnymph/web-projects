@@ -17,9 +17,9 @@ Each card counts once even if it has multiple links. See [local setup](../../../
 | Hexbloom | Plant seeds on a hex grid and capture flower cores. | [Open](../../../../PocketArcade/web/extra/hex.html) · [Guide](../../../../PocketArcade/README.md) |
 | Cellarium | Compare cellular automata side by side and rewind their population history. | [Open](../../../../cellarium/index.html) · [Guide](../../../../cellarium/README.md) |
 | OrbitPix | Extract text from images and video frames, split and join videos, add title cards, bilingual subtitles and offline voiceovers. Edit images and build multi-angle views. | [Open](../../../../OrbitPix/app/index.html) · [Guide](../../../../OrbitPix/README.md) |
-| Download Center | Find 21 software packages, three skill bundles and four math practice papers by platform and format. | [Open](../../../../portal/downloads.html) · [Guide](../../../../tools/README.md) |
-| FolioNest | Find a passage from memory, compare sources and keep handwritten notes next to a book. | [Open](../../../../FolioNest/index.html) · [Guide](../../../../FolioNest/README.md) |
-| InkRun | Read by chapter, edit Markdown, preview HTML and run code with input and completion. | [Open](../../../../inkrun-online/index.html) · [Guide](../../../../InkRun/README.md) |
+| Download Center | Find 22 software packages, three skill bundles and four math practice papers by platform and format. | [Open](../../../../portal/downloads.html) · [Guide](../../../../tools/README.md) |
+| FolioNest | Listen offline, drag to turn pages, compare sources and add handwritten notes or audio. | [Open](../../../../FolioNest/index.html) · [Guide](../../../../FolioNest/README.md) |
+| InkRun | Copy whole documents or paragraphs, listen offline, edit Markdown and run code. | [Open](../../../../inkrun-online/index.html) · [Guide](../../../../InkRun/README.md) |
 | LayerPin | Keep a window on top and browse in a separate pinnable WebView2 window. | [Open](../../../../portal/downloads.html#layerpin) · [Guide](../../../../tools/README.md) |
 | StreamHarbor | Download web videos on Windows and Android. | [Open](../../../../portal/downloads.html#streamharbor) · [Guide](../../../../streamharbor/README.md) |
 | Invoice Studio | Rename PDF invoices, split them by budget and find unreimbursed combinations. | [Source](../../../../invoice-studio/index.html) · [Guide](../../../../invoice-studio/README.md) |
@@ -47,7 +47,7 @@ Each card counts once even if it has multiple links. See [local setup](../../../
 | SPICE RF Calculator | Examine RF device parameters. | [Source](../../../../spice-rf-calculator/spice-rf-calculator.html) · [Guide](../../../../spice-rf-calculator/README_EN.md) |
 | ESP32C3 Panel | Explore the board control interface. | [Source](../../../../esp32c3-panel/index.html) · [Guide](../../../../esp32c3-panel/README.md) |
 | AI Tools Directory | Open 9 Chinese and 4 international AI services by logo, including MiniMax China and GLM. | [Open](../../../../ai-tools/index.html) · [Guide](../../../../ai-tools/README.md) |
-| Field Drift | Ride seven magnetic routes, fly in endless mode or explore nine physics labs. | [Source](../../../../field-drift/index.html) · [Guide](../../../../field-drift/README_EN.md) |
+| Field Drift | Fly through E, D, B and H fields, compare slices and tackle seven missions. | [Source](../../../../field-drift/index.html) · [Guide](../../../../field-drift/README_EN.md) |
 | Sea War | Real-time territory play with optional multiplayer. | [Source](../../../../seawar/index.html) · [Guide (中文)](../../../../seawar/README.md) |
 | War Simulator | A browser strategy simulation. | [Source](../../../../war-simulator/index.html) · [Guide](../../../../war-simulator/README.md) |
 | Lucky Slots | A lightweight reel game. | [Source](../../../../lucky-slots/index.html) · [Guide](../../../../lucky-slots/README.md) |

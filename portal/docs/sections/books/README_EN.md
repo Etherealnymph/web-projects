@@ -12,8 +12,8 @@ Use FolioNest and InkRun to read your files in this browser. The remaining links
 
 | Project | Purpose | Files or external site |
 | --- | --- | --- |
-| FolioNest | Find a passage from memory, compare sources and keep handwritten notes next to a book. | [Open](../../../../FolioNest/index.html) · [Guide](../../../../FolioNest/README.md) |
-| InkRun | Read by chapter, edit Markdown, preview HTML and run code with input and completion. | [Open](../../../../inkrun-online/index.html) · [Guide](../../../../InkRun/README.md) |
+| FolioNest | Listen offline, drag to turn pages, compare sources and add handwritten notes or audio. | [Open](../../../../FolioNest/index.html) · [Guide](../../../../FolioNest/README.md) |
+| InkRun | Copy whole documents or paragraphs, listen offline, edit Markdown and run code. | [Open](../../../../inkrun-online/index.html) · [Guide](../../../../InkRun/README.md) |
 | Sudugu | Read Chinese fiction in the browser. | [www.suduguu.com](https://www.suduguu.com/) |
 | Zhixuan Library | Search a catalog of TXT editions. | [zxcs.zip](https://zxcs.zip/) |
 | Chinese E-book Library | Search titles and inspect available editions. | [zh.zchongqing.ru](https://zh.zchongqing.ru/) |

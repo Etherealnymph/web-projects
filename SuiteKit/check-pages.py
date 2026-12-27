@@ -68,18 +68,18 @@ def run():
             for entry in card['entries']:expect(entry['href'],'index.html')
     games=next(g['cards'] for g in groups if g['id']=='games')
     online=Path('PocketArcade/web/links.txt').read_text(encoding='utf8').splitlines()[1:]
-    assert len(set(online))==len(online)==42
+    assert len(set(online))==len(online)==43
     for ref in online:expect(ref,'index.html')
     for card in games:
         key=urljoin(base,card['entries'][0]['href']).split('?')[0].rstrip('/')
         if key not in [x.split('?')[0].rstrip('/') for x in online]:errors.append(('games',key,'not in PocketArcade'))
     print(len(games),'portal games,',sum(s.startswith(base) for s in online),'hosted games,',len(online),'online entries')
-    for f in ['index.html','portal/games.html','portal/projects.html','portal/books.html','portal/search.html','FolioNest/index.html','inkrun-online/index.html','inkrun-online/preview.html','portal/downloads.html','PocketArcade/web/index.html','PocketArcade/web/extra/runes.html','PocketArcade/web/extra/hex.html','field-drift/index.html','field-drift/lab.html','starbloom/index.html','mini-world/index.html','OrbitPix/app/index.html','insight-space/index.html']:
+    for f in ['index.html','portal/games.html','portal/projects.html','portal/books.html','portal/search.html','FolioNest/index.html','inkrun-online/index.html','inkrun-online/preview.html','portal/downloads.html','PocketArcade/web/index.html','PocketArcade/web/extra/runes.html','PocketArcade/web/extra/hex.html','field-drift/index.html','field-drift/lab.html','simquest/index.html','simquest/lab.html','starbloom/index.html','mini-world/index.html','OrbitPix/app/index.html','insight-space/index.html']:
         expect(f,'index.html')
         result=Page(f)
         if f=='portal/downloads.html':
             print('downloads',len(result.downloads))
-            assert len(result.downloads)==42
+            assert len(result.downloads)==45
             paths=[expect(ref,f) for ref in result.downloads]
             assert len(set(paths))==len(paths)
             for item in groups:
@@ -87,16 +87,20 @@ def run():
                     for entry in card['entries']:
                         if entry['href'].startswith(f+'#'):assert entry['href'][len(f)+1:] in result.ids
             checks=re.findall(r'<dt>(.*?)</dt><dd><code>([0-9a-f]{64})</code></dd>',Path(f).read_text(encoding='utf8'))
-            assert len(checks)==13
+            assert len(checks)==14
             for name,h in checks:
                 p=Path('portal/assets/downloads')/name.replace('-portable.zip','.zip')
                 assert p in paths and sha(p)==h,p
-            for line in Path('tools/SHA256SUMS').read_text(encoding='utf8').splitlines():
+            archives=Path('tools/SHA256SUMS').read_text(encoding='utf8').splitlines()
+            assert len(archives)==26
+            direct=Path('portal/assets/downloads/SHA256SUMS').read_text(encoding='utf8').splitlines()
+            assert len(direct)==14 and {tuple(v.split('  ')) for v in direct}=={(h,k.replace('-portable.zip','.zip')) for k,h in checks}
+            for line in archives:
                 h,name=line.split('  ')
                 p=Path('tools')/name
                 assert p in paths and sha(p)==h,p
     feeds=sorted(Path('portal/updates').glob('*.json'))
-    assert len(feeds)==21
+    assert len(feeds)==23
     for feed in feeds:
         data=json.loads(feed.read_text(encoding='utf8'))
         assert data['app']==feed.stem and data['schema']==1
@@ -105,7 +109,7 @@ def run():
             if key in data:
                 target=Path('tools' if key=='windows' else 'portal/assets/downloads')/data[key]['file']
                 assert target in paths and sha(target)==data[key]['sha256'],target
-    for d in ['inkrun-online','FolioNest/public','starbloom','field-drift/flight','PocketArcade/web','OrbitPix/app','TaskHarbor/art','insight-space/src']:
+    for d in ['inkrun-online','FolioNest/public','starbloom','field-drift/shared','simquest/shared','PocketArcade/web','OrbitPix/app','TaskHarbor/art','insight-space/src']:
         for f in Path(d).rglob('*'):
             if f.is_file() and '.work' not in f.parts and '__pycache__' not in f.parts:seen.add(f.as_posix())
     for f in ['README.md','README_CN.md','README_EN.md','SuiteKit/README.md','SuiteKit/updates/README.md','SuiteKit/VERIFICATION.md','docs/PAGES.md','OrbitPix/README.md','OrbitPix/使用说明.md','PocketArcade/README.md','InkRun/README.md','FolioNest/README.md','FolioNest/VERIFICATION.md','portal/docs/sections/projects/README_CN.md','portal/docs/sections/projects/README_EN.md','portal/docs/sections/books/README_CN.md','portal/docs/sections/books/README_EN.md','tools/README.md','starbloom/README.md']:

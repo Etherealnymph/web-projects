@@ -46,9 +46,54 @@
       localStorage.setItem('skyarc.' + key, JSON.stringify(data))
     } catch {}
   }
-  const canvas = $('world'),
-    cam = new THREE.PerspectiveCamera(60, 1, 0.7, 205000)
-  let screen,
+  // Keep the menu usable before the renderer and geographic data arrive. A failed
+  // local load can be retried without navigating away or discarding the flight.
+  const libraries = new Map()
+  function getLibrary(name) {
+    if (libraries.has(name)) return libraries.get(name)
+    const result = new Promise((resolve, reject) => {
+      const src = document.createElement('script')
+      src.src = name === 'gl' ? 'assets/three.min.js' : 'assets/land.js'
+      src.onload = () => {
+        if (name === 'gl') Kit.bindThree()
+        if (name === 'gl' ? window.THREE : window.coastData) resolve()
+        else src.onerror()
+      }
+      src.onerror = () => {
+        libraries.delete(name)
+        src.remove()
+        reject(new Error('未能读取 ' + src.src.split('/').pop()))
+      }
+      document.body.append(src)
+    })
+    libraries.set(name, result)
+    return result
+  }
+  async function ready(...names) {
+    $('loadError').hidden = true
+    try {
+      await Promise.all(names.map(getLibrary))
+      return true
+    } catch (error) {
+      $('loadError').textContent = error.message + '。请检查游戏文件或网络连接后重试。'
+      $('loadError').hidden = false
+      return false
+    }
+  }
+  addEventListener(
+    'load',
+    () =>
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          if (!navigator.connection?.saveData)
+            for (const lib of ['gl', 'coast']) getLibrary(lib).catch(() => {})
+        }),
+      ),
+    { once: true },
+  )
+  const canvas = $('world')
+  let cam,
+    screen,
     s,
     view,
     paused = false,
@@ -80,7 +125,7 @@
   }
   function routeLabel(flight) {
     if (flight.task === 4) return '着陆 ' + flight.target.code
-    if (flight.task === 1 || flight.task === 3) return flight.home.code + ' 空域'
+    if (flight.task === 1 || flight.task === 3 || flight.task >= 5) return flight.home.code + ' 空域'
     return flight.home.code + ' → ' + flight.target.code
   }
   function refresh(persist = true) {
@@ -93,9 +138,20 @@
     $('weather').selectedIndex = config.weather
     $('mission').selectedIndex = config.task
     $('brief').textContent = tasks[config.task].brief
+    for (const b of $('drills').querySelectorAll('button')) {
+      b.setAttribute('aria-pressed', config.task === (b.dataset.scene === 'intercept' ? 5 : 6))
+    }
     $('startMode').hidden = config.task === 4
     $('go').firstChild.textContent =
-      config.task === 4 ? '练习着陆 ' : config.start ? '开始巡航 ' : '跑道起飞 '
+      config.task === 4
+        ? '练习着陆 '
+        : config.start
+          ? config.task === 5
+            ? '开始拦截 '
+            : config.task === 6
+              ? '进入靶场 '
+              : '开始巡航 '
+          : '跑道起飞 '
     Array.from($('startMode').children).forEach((b, i) =>
       b.setAttribute('aria-pressed', i === config.start),
     )
@@ -106,6 +162,8 @@
   }
   // A shared link only pre-fills the form. It must not replace a saved flight.
   const scenes = new Map([
+    ['intercept', { from: 'PVG', to: 'SHA', plane: 2, weather: 0, task: 5, start: 1 }],
+    ['strike', { from: 'HND', to: 'NRT', plane: 0, weather: 1, task: 6, start: 1 }],
     ['manhattan', { from: 'JFK', to: 'LGA', plane: 0, weather: 0, task: 0, start: 1 }],
     ['sunset', { from: 'PVG', to: 'SHA', plane: 0, weather: 1, task: 0, start: 1 }],
     ['pacific', { from: 'SFO', to: 'HND', plane: 2, weather: 0, task: 2, start: 1 }],
@@ -136,6 +194,21 @@
   document
     .querySelectorAll('[data-close]')
     .forEach((b) => (b.onclick = () => b.closest('dialog').close()))
+  $('drills')
+    .querySelectorAll('button')
+    .forEach((button) => {
+      button.onclick = () => {
+        const task = button.dataset.scene === 'intercept' ? 5 : 6
+        const exit = config.task === task
+        config.task = exit ? 0 : task
+        if (!exit) {
+          config.start = 1
+          if (task === 5) config.plane = 2
+        }
+        refresh()
+        $('go').focus({ preventScroll: true })
+      }
+    })
   document.querySelectorAll('#presets button').forEach((button) => {
     button.onclick = () => {
       if (!preset(button.dataset.scene)) return
@@ -234,7 +307,9 @@
     drawChart()
     fx(390, 0.12)
   }
-  function openMap(mode) {
+  async function openMap(mode) {
+    if (!playing && !(await ready('coast'))) return
+    if ($('map').open || $('home').inert) return
     purpose = mode
     if (playing) {
       paused = true
@@ -252,7 +327,7 @@
         ? '选择出发机场'
         : '选择目的机场'
     $('mapDone').textContent = playing ? '返回飞行' : '确定航线'
-    $('apRoute').hidden = !playing
+    $('apRoute').hidden = !playing || s.exercise.intercept || s.task === 6
     $('find').value = ''
     listAirports()
     drawChart()
@@ -435,7 +510,8 @@
     preview.air.scale.setScalar(0.95)
     preview.scene.add(p.root)
   }
-  $('hangarBtn').onclick = () => {
+  $('hangarBtn').onclick = async () => {
+    if (!(await ready('gl')) || $('hangar').open || $('home').inert) return
     $('hangar').showModal()
     showPlane(config.plane)
     const tick = () => {
@@ -470,7 +546,11 @@
         const clickable = a?.trail?.length > 1
         const p = document.createElement(clickable ? 'button' : 'p')
         p.textContent = typeof a === 'string' ? a : a.title
-        if (clickable) p.onclick = () => FlightLog.open(a)
+        if (clickable)
+          p.onclick = async () => {
+            if (await ready('coast')) FlightLog.open(a)
+            else $('journal').close()
+          }
         return p
       }),
     )
@@ -518,6 +598,15 @@
     } else {
       store('flight', s)
       $('report').textContent = tasks[s.task].brief
+      if (s.exercise.guns || s.exercise.drops || s.exercise.kills)
+        $('report').textContent +=
+          '　机枪 ' +
+          s.exercise.guns +
+          ' 发 · 投弹 ' +
+          s.exercise.drops +
+          ' 次 · 拦截 ' +
+          s.exercise.kills +
+          ' 架'
     }
     $('menuTitle').textContent = !ready ? '飞行暂停' : s.winner ? '任务完成' : '飞行中断'
     $('flightInfo').textContent =
@@ -550,6 +639,8 @@
   }
   function press(key) {
     if (key === 'Escape') pause()
+    if (key === 'KeyH') $('keystrip').hidden = !$('keystrip').hidden
+    if (['KeyB', 'KeyC', 'KeyE', 'KeyF', 'KeyX'].includes(key)) s.command(key, view.groundAt)
     if (key === 'KeyG') {
       if (s.grounded || s.auto) s.say('自动驾驶或地面滑行时由系统管理')
       else {
@@ -558,7 +649,14 @@
         fx(130, 0.52, 0.23, true)
       }
     }
+    if (key === 'KeyZ' || (key === 'KeyP' && s.task === 6)) {
+      if (s.exercise.follow) s.exercise.follow = false
+      else if (s.shots.some((p) => p.bomb)) s.exercise.follow = true
+      else s.say('投弹后按 Z 跟随炸弹', 1.65)
+      return
+    }
     if (key === 'KeyV') {
+      s.exercise.follow = false
       s.view = (s.view + 1) % 4
       s.say(['追尾视角', '驾驶舱', '侧后视角', '机背俯视'][s.view], 1.45)
     }
@@ -607,12 +705,11 @@
   })
   async function start(saved) {
     if (!$('preflight').hidden || playing) return
-    screen ??= display(canvas, cam)
-    if (!screen) return
     if (!saved) store('options', config)
     s = new Flight({ ...config, upgrades: [...book.upgrades[config.plane]] })
     if (saved) {
       Object.assign(s, save)
+      if (!save.exercise) Air.exercises.init(s)
       if (!Array.isArray(save.trail)) s.trail = [Air.sample(s)]
       s.rate = 1
     }
@@ -623,6 +720,16 @@
     // Show the flight's route before the initial GPU upload and shader warm-up.
     await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
     try {
+      if (!(await ready('gl', 'coast'))) {
+        engine(false)
+        return
+      }
+      cam ??= new THREE.PerspectiveCamera(60, 1, 0.7, 205000)
+      screen ??= display(canvas, cam)
+      if (!screen) {
+        engine(false)
+        return
+      }
       view = SkyView(s, cam, screen)
       screen.resize()
       view.draw(0)
@@ -639,11 +746,11 @@
     }
     $('home').hidden = true
     $('hud').hidden = false
-    $('fire').disabled = s.task !== 3
+    $('keystrip').hidden = false
     input.clear()
     paused = false
     playing = true
-    canvas.focus()
+    canvas.focus({ preventScroll: true })
     prev = performance.now()
     elapsed = 0
     const token = ++run
@@ -653,21 +760,21 @@
       prev = now
       if (!paused) {
         const { axis, stick, has } = input,
+          gain = clamp((Number(prefs.state.sensitivity) || 100) / 100, 0.5, 1.25),
+          pull = prefs.state.pitch === 'push' ? -1 : 1,
           dt = Math.min(raw, 0.13)
-        s.tick(
-          dt,
-          {
-            pitch: axis('ArrowDown', 'ArrowUp') + stick.y,
-            roll: axis('ArrowRight', 'ArrowLeft') + stick.x,
-            yaw: axis('KeyD', 'KeyA'),
-            power: axis('KeyW', 'KeyS'),
-            boost: has('ShiftLeft'),
-            fire: has('Space'),
-          },
-          view.groundAt,
-        )
+        const keys = {
+          pitch: clamp(axis('ArrowDown', 'ArrowUp') + stick.y, -1, 1) * gain * pull,
+          roll: clamp(axis('ArrowRight', 'ArrowLeft') + stick.x, -1, 1) * gain,
+          yaw: axis('KeyD', 'KeyA') * gain,
+          power: axis('KeyW', 'KeyS'),
+          boost: has('ShiftLeft'),
+          fire: has('Space'),
+        }
+        s.tick(dt, keys, view.groundAt)
+        input.advance(dt)
         screen.frame(raw)
-        view.draw(dt)
+        view.draw(dt, keys)
         engine(true)
         elapsed += dt
         if (elapsed > 7 && !s.done) {

@@ -1,6 +1,7 @@
 import {uuid} from './host.js';
 import {extension,basename,supported,clip} from './core.js';
-const tools=['pen','marker','text','rect','circle','line','arrow','photo'];
+import {paperInfo,safeLayers} from './stationery.js';
+const tools=['tape','stamp','pen','marker','text','rect','circle','line','arrow','photo'];
 export function mergeBackup(raw,b,previous){
   if(raw.length>48000000)throw Error('副本超过 48 MB。');
   const {schema,book,notes}=JSON.parse(raw);
@@ -17,8 +18,12 @@ export function mergeBackup(raw,b,previous){
       at:Number.isFinite(e.at)?e.at:Date.now(),hue:['gold','sky','rose','sage'].includes(e.hue)?e.hue:'gold'});
   }
   const flags=[...new Set([...previous.flags,...notes.flags.filter(valid)])].sort((x,y)=>x-y);
+  // A new blank notebook may already have a default cover and paper.
+  // Import the source template there, but keep the paper behind existing notes.
+  const occupied=new Set([...previous.entries.map(e=>e.p),...previous.flags]);
+  for(const [p,strokes] of Object.entries(previous.ink||{}))if(strokes?.length)occupied.add(+p);
   const ink={...previous.ink},styles={...previous.styles};
-  for(const [k,v] of Object.entries(notes.styles||{}))if(valid(+k)&&['blank','dots','lines','grid','cornell'].includes(v))styles[+k]=v;
+  for(const [k,v] of Object.entries(notes.styles||{}))if(valid(+k)&&!occupied.has(+k)&&['blank','dots','lines','grid','cornell'].includes(v))styles[+k]=v;
   for(const [k,list]of Object.entries(notes.ink||{})){
     if(!valid(+k)||!Array.isArray(list))continue;
     const target=[...(ink[+k]||[])],seen=new Set(target.map(a=>JSON.stringify([a.points,a.text,a.tool,a.photo])));
@@ -28,7 +33,7 @@ export function mergeBackup(raw,b,previous){
       if(a.tool==='photo'&&(b.kind!=='board'||typeof a.photo!=='string'||a.photo.length>2500000||!/^data:image\/jpeg;base64,[a-zA-Z0-9+/]+=*$/.test(a.photo)))continue;
       const key=JSON.stringify([a.points,a.text,a.tool,a.photo]);if(seen.has(key))continue;
       seen.add(key);target.push({points:a.points,tool:a.tool,photo:a.tool==='photo'?a.photo:undefined,color:/^#[\da-f]{6}$/i.test(a.color)?a.color:'auto',
-        layer:[2,3].includes(a.layer)?a.layer:1,opacity:Math.min(100,Math.max(5,+a.opacity||100)),pattern:["wave","double","dash"].includes(a.pattern)?a.pattern:"solid",nib:["ball","pencil"].includes(a.nib)?a.nib:"steel",size:Math.min(12,Math.max(1,+a.size||3)),text:a.tool==='text'?String(a.text||'').slice(0,2000):undefined,pressure:!!a.pressure,tip:Math.min(100,Math.max(0,+a.tip||0)),sensitivity:Math.min(100,Math.max(0,Number.isFinite(a.sensitivity)?a.sensitivity:70))});
+        layer:Number.isInteger(a.layer)&&a.layer>0&&a.layer<=12?a.layer:1,stamp:Math.max(0,Math.min(7,Number(a.stamp)|0)),waveHeight:Math.min(8,Math.max(.5,+a.waveHeight||1.3)),opacity:Math.min(100,Math.max(5,+a.opacity||100)),pattern:["zigzag","dotted","wave","double","dash"].includes(a.pattern)?a.pattern:"solid",nib:["ball","pencil"].includes(a.nib)?a.nib:"steel",size:Math.min(12,Math.max(1,+a.size||3)),text:a.tool==='text'?String(a.text||'').slice(0,2000):undefined,pressure:!!a.pressure,tip:Math.min(100,Math.max(0,+a.tip||0)),sensitivity:Math.min(100,Math.max(0,Number.isFinite(a.sensitivity)?a.sensitivity:70))});
     }
     ink[+k]=target;
   }
@@ -42,7 +47,10 @@ export function mergeBackup(raw,b,previous){
     }
     if(Object.values(ocr).reduce((n,s)=>n+s.length,0)>4500000)throw Error('副本中的识别文字过多，请分开导入。');
   }
-  return {notes:{entries,flags,ink,styles,titles,ocr},count};
+  const papers={...previous.papers},layers={...previous.layers};
+  for(const [key,value]of Object.entries(notes.papers||{}))if(valid(+key)&&(!papers[+key]||!occupied.has(+key)))papers[+key]=paperInfo(value);
+  for(const [key,value]of Object.entries(notes.layers||{}))if(valid(+key)&&!layers[+key])layers[+key]=safeLayers(value);
+  return {notes:{entries,flags,ink,styles,titles,ocr,papers,layers},count};
 }
 
 export function checkRecord(input,file){

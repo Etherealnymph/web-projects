@@ -26,7 +26,7 @@ def test(p,url):
     data=save(p,'fnnote.json',3);assert len(json.loads(data.read_text('utf8'))['notes']['entries'])==1
     action(p,'读书笔记');action(p,'删除笔记');p.click('dialog .actions .main');action(p,'关闭侧栏')
     action(p,'阅读工具');p.locator('.toolTiles button').filter(has_text='导出笔记').click()
-    with p.expect_file_chooser() as fc:p.locator('dialog .barLink').click()
+    with p.expect_file_chooser() as fc:p.get_by_role('button',name='合并已有的 .folio.json 笔记副本',exact=True).click()
     fc.value.set_files(data)
     p.wait_for_selector('dialog',state='detached')
     p.reload();p.click('.heroActions .btn')

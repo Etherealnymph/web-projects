@@ -56,6 +56,7 @@ window.Scape = (scene, s) => {
       dusk: { value: dusk ? 1 : 0 },
     },
     side: T.BackSide,
+    depthTest: false,
     depthWrite: false,
     vertexShader: `varying vec3 dir;void main(){dir=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
     fragmentShader: `uniform vec3 sky,haze,sun;uniform float t,night,overcast,dusk;varying vec3 dir;
@@ -79,6 +80,7 @@ window.Scape = (scene, s) => {
   }`,
   })
   const sky = mesh(scene, new T.SphereGeometry(149000, 32, 20), shader)
+  sky.renderOrder = -1000
   let tile,
     origin,
     terrain,
@@ -145,21 +147,37 @@ window.Scape = (scene, s) => {
         sun: shader.uniforms.sun,
         night: shader.uniforms.night,
       },
+      extensions: { derivatives: true },
       vertexShader: `varying vec3 point;
-    void main(){point=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(point,1.);}`,
-      fragmentShader: `uniform float t,night;uniform vec3 deep,haze,sun;varying vec3 point;
+    #include <common>
+    #include <logdepthbuf_pars_vertex>
     void main(){
+      point=(modelMatrix*vec4(position,1.)).xyz;
+      gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+      #include <logdepthbuf_vertex>
+    }`,
+      fragmentShader: `uniform float t,night;uniform vec3 deep,haze,sun;varying vec3 point;
+    #include <logdepthbuf_pars_fragment>
+    void main(){
+     #include <logdepthbuf_fragment>
      vec2 q=point.xz;vec3 v=cameraPosition-point;float r=length(v);v/=max(1.,r);
-     float shade=.5+.23*sin(q.x*.013+sin(q.y*.011-t*.23))+.21*sin(q.y*.036+q.x*.0015+t*.4);
+     // Suppress subpixel glints, especially across a grazing horizon.
+     float footprint=length(fwidth(q));
+     float swell=1.-smoothstep(22.,97.,footprint);
+     float shade=.5+swell*(.23*sin(q.x*.013+sin(q.y*.011-t*.23))+.21*sin(q.y*.036+q.x*.0015+t*.4));
      float a=sin(q.y*.1-q.x*.019+sin(q.x*.05+t*.22)+t*.62);
-     float detail=1.-smoothstep(700.,6200.,r);
+     float ripple=1.-smoothstep(4.,23.,footprint);
+     float detail=(1.-smoothstep(700.,6200.,r))*(1.-smoothstep(1.,7.,footprint));
      float b=cos(q.x*.17+q.y*.38+2.*a+t*.71)*.58*detail+sin(q.y*.081-q.x*.053+shade*4.+t*.86)*.46;
-     vec3 n=normalize(vec3(.05*a,1.,b*.064));
+     b*=ripple;
+     vec3 n=normalize(vec3(.05*a*ripple,1.,b*.064));
      vec3 reflected=reflect(-v,n);
      float gloss=pow(max(0.,dot(normalize(vec3(.579,.31,-1.)),reflected)),94.);
-     vec3 col=deep*(.72+.56*shade)*(.96+.11*b);
-     col=mix(col,haze,(.05+.37*pow(1.-max(0.,dot(n,v)),3.)));
-     col+=sun*(.25*gloss+.012*smoothstep(.9,1.14,b))*(1.-.79*night);
+     float swash=.08*sin(q.x*.0018+1.7*sin(q.y*.0012))-.05*cos(q.y*.0023-q.x*.00198);
+     vec3 lagoon=mix(deep,deep*vec3(.55,1.26,1.11),smoothstep(-.14,.14,swash));
+     vec3 col=lagoon*(.72+.56*shade)*(.96+.11*b);
+     col=mix(col,haze,(.04+.26*pow(1.-clamp(dot(n,v),0.,1.),3.)));
+     col+=sun*(.13*gloss+.009*smoothstep(.9,1.14,b))*(1.-.79*night);
      col=mix(col,haze,1.-exp(-r*r*1.7e-9));
      gl_FragColor=vec4(col,1.);
      #include <encodings_fragment>
@@ -245,6 +263,19 @@ window.Scape = (scene, s) => {
     const g = new T.PlaneGeometry(span, span, n, n)
     g.rotateX(-Math.PI / 2)
     const count = g.attributes.position.count
+    // Resolve coastal inlets and airport boundaries without increasing the
+    // triangle count. The inner third is more finely sampled than the skyline.
+    if (!fast && !far) {
+      const p = g.attributes.position,
+        u = g.attributes.uv
+      const warp = (x) => x * (0.33 + 0.67 * ((2 * x) / span) ** 2)
+      for (let i = 0; i < count; i++) {
+        const x = warp(p.getX(i)),
+          z = warp(p.getZ(i))
+        p.setXYZ(i, x, 0, z)
+        u.setXY(i, 0.5 + x / span, 0.5 - z / span)
+      }
+    }
     g.setAttribute('color', new T.BufferAttribute(new Float32Array(3 * count), 3))
     if (fast) {
       region.cruiseGeometry = g
@@ -268,7 +299,7 @@ window.Scape = (scene, s) => {
       const h = terrain.height(x, z)
       const dist = Math.max(Math.abs(x), Math.abs(z))
       let y =
-        h - (far && dist < 37500 ? 300 + Math.min(h, 0) : 0) - Math.max(0, d - 35000) ** 2 / 12400000
+        h - (far && dist < 37500 ? 4300 + Math.min(h, 0) : 0) - Math.max(0, d - 35000) ** 2 / 12400000
       v.setY(i, y)
       let mountain = h - Math.max(0, terrain.base.alt)
       const cc = h < 0 ? 0x9dc7bb : mountain > 1200 ? 0xe4ebed : mountain > 270 ? 0x8a9484 : ground
@@ -277,9 +308,79 @@ window.Scape = (scene, s) => {
       tone.set(cc).multiplyScalar(f)
       colors.setXYZ(i, tone.r, tone.g, tone.b)
     }
+    if (!far && g.parameters.width === 76000) {
+      // Interpolate the shoreline instead of exposing the grid's diagonals.
+      const stride = g.parameters.widthSegments + 1
+      const copy = v.array.slice()
+      for (let i = stride + 1; i < v.count - stride - 1; i++) {
+        const a = i % stride
+        if (a === 0 || a === stride - 1) continue
+        const index = i * 3 + 1,
+          center = copy[index]
+        let adjoining = 0,
+          coast = false
+        for (let dz = -1; dz <= 1; dz++)
+          for (let dx = -1; dx <= 1; dx++) {
+            if (!dx && !dz) continue
+            const neighbor = copy[index + 3 * (dx + dz * stride)]
+            if (neighbor < 0 !== center < 0) coast = true
+            adjoining += neighbor * (dx * dz ? 1 : 2)
+          }
+        if (!coast) continue
+        const smoothed = (center * 6 + adjoining) / 18
+        v.setY(i, center > 0 ? Math.min(center, smoothed) : Math.min(-2, smoothed))
+        colors.setXYZ(i, 0.63, 0.64, 0.39)
+      }
+    }
     v.needsUpdate = colors.needsUpdate = true
     g.computeVertexNormals()
     g.boundingSphere = null
+  }
+  function facades() {
+    // Window coverage fades towards its mean below a pixel, which keeps distant
+    // facades stable while the aircraft banks. Roof seams use a separate UV scale.
+    const matB = new T.MeshLambertMaterial({ color: 0xf1f5ff })
+    matB.onBeforeCompile = (shader) => {
+      shader.vertexShader =
+        'varying vec2 face;varying vec3 style;varying float storey;\n' +
+        shader.vertexShader.replace(
+          '#include <begin_vertex>',
+          `#include <begin_vertex>
+     storey=position.y+.5;
+     vec3 sz=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));
+     style=vec3(1.-abs(normal.y),smoothstep(46.,175.,sz.y),fract(dot(sz,vec3(.394,.628,.756))));
+     face=vec2(uv.x*mix(sz.x,sz.z,abs(normal.x)),uv.y*mix(sz.y,sz.z,abs(normal.y)));
+   `,
+        )
+      shader.fragmentShader =
+        'varying vec2 face;varying vec3 style;varying float storey;\n' +
+        shader.fragmentShader.replace(
+          '#include <color_fragment>',
+          `#include <color_fragment>
+    vec2 pane=face/mix(vec2(7.4,7.5),vec2(5.8,6.9),style.y);
+    vec2 deriv=fwidth(pane);
+    float fade=smoothstep(.78,2.1,max(deriv.x,deriv.y));
+    vec2 dist=abs(fract(pane)-.5);
+    vec2 coverage=1.-smoothstep(vec2(.31,.32)+style.y*.095-deriv*.22,vec2(.31,.32)+style.y*.095+max(deriv*.22,vec2(.002)),dist);
+    float mask=mix(coverage.x*coverage.y,.41+.38*style.y,fade);
+    vec3 glazing=mix(vec3(.047,.093,.14),vec3(.24,.43,.61),.29*style.z+storey*.65);
+    if(style.x>.5){
+     float sections=step(.89,fract(face.y/42.+style.z*.5));
+     float stripes=step(.9,fract(face.x/28.));
+     float warm=${night ? '.37' : dusk ? '.57' : '.93'};
+     diffuseColor.rgb=mix(diffuseColor.rgb,glazing,mask)*mix(.35,1.26,storey)*warm*(1.-.26*sections-.17*stripes);
+     float lamp=fract(sin(dot(floor(pane),vec2(31.05,87.3))+style.z)*2834.);
+     float lit=mix(step(.69,lamp),.16,fade);
+     float energy=${night ? '7.1' : dusk ? '.39' : '.0'};
+     diffuseColor.rgb+=mix(vec3(1.28,.63,.26),vec3(.55,.95,1.29),pow(style.z,4.))*energy*mask*lit;
+    }else{
+     float value=step(.87,fract(face.x/17.))*step(.2,fract(face.y/21.));
+     diffuseColor.rgb*=${night ? '.29' : '.8'}-.09*value;
+    }
+   `,
+        )
+    }
+    return matB
   }
   function* cityscape(a, index, { tile, terrain, buildings, labels }) {
     const h = a.hub
@@ -374,49 +475,7 @@ window.Scape = (scene, s) => {
     const district = pave()
     district.repeat.set(10, 10)
     mesh(tile, slab, new T.MeshLambertMaterial({ color: 0x98a19c, map: district })).receiveShadow = true
-    // Window coverage fades towards its mean below a pixel, which keeps distant
-    // facades stable while the aircraft banks. Roof seams use a separate UV scale.
-    const matB = new T.MeshLambertMaterial({ color: 0xf1f5ff })
-    matB.onBeforeCompile = (shader) => {
-      shader.vertexShader =
-        'varying vec2 face;varying vec3 style;varying float storey;\n' +
-        shader.vertexShader.replace(
-          '#include <begin_vertex>',
-          `#include <begin_vertex>
-     storey=position.y+.5;
-     vec3 sz=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));
-     style=vec3(1.-abs(normal.y),smoothstep(46.,175.,sz.y),fract(dot(sz,vec3(.394,.628,.756))));
-     face=vec2(uv.x*mix(sz.x,sz.z,abs(normal.x)),uv.y*mix(sz.y,sz.z,abs(normal.y)));
-   `,
-        )
-      shader.fragmentShader =
-        'varying vec2 face;varying vec3 style;varying float storey;\n' +
-        shader.fragmentShader.replace(
-          '#include <color_fragment>',
-          `#include <color_fragment>
-    vec2 pane=face/mix(vec2(7.4,7.5),vec2(5.8,6.9),style.y);
-    vec2 deriv=fwidth(pane);
-    float fade=smoothstep(.78,2.1,max(deriv.x,deriv.y));
-    vec2 dist=abs(fract(pane)-.5);
-    vec2 coverage=1.-smoothstep(vec2(.31,.32)+style.y*.095-deriv*.22,vec2(.31,.32)+style.y*.095+max(deriv*.22,vec2(.002)),dist);
-    float mask=mix(coverage.x*coverage.y,.41+.38*style.y,fade);
-    vec3 glazing=mix(vec3(.047,.093,.14),vec3(.24,.43,.61),.29*style.z+storey*.65);
-    if(style.x>.5){
-     float sections=step(.89,fract(face.y/42.+style.z*.5));
-     float stripes=step(.9,fract(face.x/28.));
-     float warm=${night ? '.37' : dusk ? '.57' : '.93'};
-     diffuseColor.rgb=mix(diffuseColor.rgb,glazing,mask)*mix(.35,1.26,storey)*warm*(1.-.26*sections-.17*stripes);
-     float lamp=fract(sin(dot(floor(pane),vec2(31.05,87.3))+style.z)*2834.);
-     float lit=mix(step(.69,lamp),.16,fade);
-     float energy=${night ? '7.1' : dusk ? '.39' : '.0'};
-     diffuseColor.rgb+=mix(vec3(1.28,.63,.26),vec3(.55,.95,1.29),pow(style.z,4.))*energy*mask*lit;
-    }else{
-     float value=step(.87,fract(face.x/17.))*step(.2,fract(face.y/21.));
-     diffuseColor.rgb*=${night ? '.29' : '.8'}-.09*value;
-    }
-   `,
-        )
-    }
+    const matB = facades()
     const qty = index < 2 ? 6000 : 1650,
       blocks = new T.InstancedMesh(prototype, matB, qty * 2)
     const o = new T.Object3D(),
@@ -565,18 +624,24 @@ window.Scape = (scene, s) => {
     if (!fast) yield* terrainMesh(region, 76000, quality === 'low' ? 134 : 258, false)
     yield* terrainMesh(region, 265000, fast ? 80 : 106, !fast)
     if (fast) return region
+    yield* Outskirts(region, night, dusk, snow, facades)
     const near = [...terrain.nearby].sort(
       (a, b) => Math.hypot(a.center.x, a.center.z) - Math.hypot(b.center.x, b.center.z),
     )
     const main = near[0]
-    const sx = main?.center?.x || 0,
-      sz = main?.center?.z || 0,
+    const focus = main && Math.hypot(main.x, main.z) < 6200 ? main : main?.center
+    const sx = focus?.x || 0,
+      sz = focus?.z || 0,
       sy = main?.hub?.alt || 0
     region.light = [sx, sy, sz]
     for (const h of near) {
       if (Math.hypot(h.x, h.z) < 38000) {
         yield
         runway(h, region)
+        if (Math.hypot(h.x, h.z) < 16600) {
+          yield
+          yield* Airside(region, h, facades, pave, night, dusk, snow)
+        }
         labels.push({
           x: h.x,
           y: h.hub.alt + 105,
@@ -655,6 +720,7 @@ window.Scape = (scene, s) => {
     scene.fog.density =
       (night ? 0.000049 : wet ? 0.000116 : snow ? 0.000087 : 0.000061) / (1 + s.alt / 9300)
     art.update(s.time)
+    if (tile?.userData.animate) tile.userData.animate(s.time)
     shader.uniforms.t.value = s.time
     sky.position.copy(cam.position)
     clouds.position.set(pos.x * 0.56, 0, pos.z * 0.56)

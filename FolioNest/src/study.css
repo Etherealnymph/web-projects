@@ -1,0 +1,179 @@
+/* Layout always has a px fallback, including WebViews without cqw/dvh. */
+@media(min-width: 680px){
+ .shelfTop{height:72px}
+ .wrap{padding-top:2px}
+ .sectionHead{margin:18px 0 13px}
+ .readingHero{min-height:155px;padding:15px 28px;gap:23px}
+ .readingHero .poster{width:88px}
+ .heroWords h2{font-size:1.65rem}
+ .heroActions{margin-top:6px}
+ .books.grid .cardCore{gap:8px}
+ .books.grid .cardTitle{gap:2px}
+ .books.grid .cardTitle strong{font-size:.94rem}
+ .books.grid .cardTitle span{font-size:.79rem}
+ .books.grid .bookMeta{margin-top:1px}
+ .books.grid .bookCard{content-visibility:auto;contain-intrinsic-size:auto 247px}
+ .books.grid .bookMeta .icon{width:32px;height:32px}
+ .books.grid .bookMeta{gap:5px}
+}
+@media(min-width:1550px){.shelf{--book-min:133px}}
+@media(min-width:680px) and (max-height:820px){
+ .readingHero{min-height:136px;padding-block:12px}
+ .readingHero .poster{width:80px}
+ .heroWords{gap:3px}
+ .sectionHead{margin-block:14px 10px}
+ .books.grid{row-gap:12px}
+}
+@supports not (width:1cqw){
+ .coverTitle{font-size:15px}
+ .coverFoot{font-size:9px}
+ .readingHero{gap:18px;padding:18px}
+ .poster{width:88px}
+ .heroWords h2{font-size:24px}
+ .shelfTop,.wrap{padding-inline:20px}
+ .prose{padding:24px}
+ .leafInfo,.paged .leafWidth,.flowPage{padding-inline:24px}
+ .paged .flowPage{padding:0}
+ .paged .flowPage img{max-height:72vh}
+ .continuous .finalPage{min-height:90vh}
+ .penSettings{width:min(320px,88vw);max-height:60vh}
+ .reader .sketch .penSettings{max-height:58vh}
+ .leafOptions{max-height:calc(100vh - 160px)}
+ .sort select{max-width:120px}
+ @media(max-width:680px){
+   .shelfTop,.wrap{padding-inline:14px}
+   .shelfTop{height:64px;gap:6px}
+   .shelfTop h1{font-size:1.22rem}
+   .shelfTop .btn{font-size:.85rem;padding:0 10px}
+   .searchBox{width:38px;padding:0;justify-content:center}
+   .searchBox span,.searchBox kbd,.smallDesc,.sectionHead h2 small,.readerTop .medium{display:none}
+   .readingHero{min-height:148px;padding:15px}
+   .heroWords{flex:1}
+   .books.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 12px}
+   .sectionHead{gap:5px}
+   .sectionHead h2{font-size:1.05rem}
+   .viewSwap{padding-left:3px}
+   .readerTop{gap:3px;padding-inline:5px}
+   .readerTop .assistantButton,.turnBar .cutline{display:none}
+   .leafInfo,.paged .leafWidth,.flowPage{padding-inline:18px}
+ }
+ @media(max-width:350px){.books.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+}
+
+.foldRange{position:absolute;z-index:5;pointer-events:none;overflow:hidden}
+.foldRange .paperCast{filter:blur(3px)}
+.paged .leafStage.pulling,.paged .pulling .words{user-select:none;-webkit-user-select:none}
+.paged .leafStage{overscroll-behavior:none;touch-action:pan-y;overflow-anchor:none}
+.turnFx .turnCopy{margin:0!important;line-break:strict;overflow-wrap:anywhere;pointer-events:none}
+.paged .flowBody,.turnFx{scroll-behavior:auto}
+.turnFx{contain:layout paint;visibility:hidden;user-select:none;-webkit-user-select:none}
+.paged .leafWidth{isolation:isolate}
+.tone-warm .leaf.spread,.tone-sand .leaf.spread{
+ background-image:radial-gradient(#986e3611 .55px,transparent .7px),linear-gradient(90deg,#8f5d1018,transparent 3% 97%,#8f5d1018);
+ background-size:3px 3px,100% 100%;
+}
+.spread .leafBottom{flex-direction:row-reverse}
+.spread .flowPage p{margin-bottom:.54em}
+@media(prefers-reduced-motion:reduce){.bookCard .cover,.bookCard .miniBoard{transition:none!important}}
+
+.settingsPage{position:absolute;inset:0;z-index:50;overflow:auto;background:var(--rail);overscroll-behavior:contain}
+.settingsPage>header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+.settingsPage>header>div,.settingsStream{max-width:760px;margin:auto;padding:10px clamp(12px,3vw,30px)}
+.settingsPage>header>div{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
+.settingsPage>header button{justify-self:start;min-height:40px}
+.settingsPage>header button:last-child{justify-self:end;font-weight:650}
+.settingsPage h1{font-size:1.13rem}
+.settingsPage h2{display:flex;align-items:center;gap:10px;font-size:.99rem;color:var(--deep);margin:1.45em 0 .65em 3px}
+.settingsPage h2:first-child{margin-top:.7em}
+.settingsPage section{padding:clamp(15px,3vw,26px);background:var(--surface);border:1px solid var(--line);border-radius:18px}
+.settingsStream{padding-bottom:60px;overflow-wrap:anywhere}
+.settingsStream :is(input,select,button){scroll-margin-block:86px}
+.settingsStream input[type=range]{margin:0;min-height:30px}
+.settingToggle{display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:.94rem}
+.settingToggle input{flex:none;width:21px;height:21px;cursor:pointer}
+.voiceOptions{gap:14px}
+.voiceOptions label{display:flex;align-items:center;gap:15px;white-space:nowrap;font-size:.88rem;font-variant-numeric:tabular-nums}
+.voiceOptions label input{min-width:55px;flex:1}
+.speechBar{position:absolute;bottom:75px;left:50%;transform:translateX(-50%);z-index:21;display:flex;gap:10px;align-items:center;max-width:97%;background:var(--surface);color:var(--deep);padding:6px 8px 6px 15px;border-radius:30px;box-shadow:var(--shadow);border:1px solid var(--line);font-size:.9rem;white-space:nowrap}
+.speechBar button{background:var(--soft);padding:6px 12px;border-radius:25px;min-height:36px}
+@media(max-width:385px){
+ .settingsStream .choice button{font-size:min(.88rem,14px);padding:5px 3px;min-height:36px}
+ .settingsStream .btn{white-space:normal}
+ .speechBar{bottom:84px;gap:6px}
+}
+
+.reader.menuOpen .speechBar{top:69px;bottom:auto}
+.sketch{display:flex;align-items:center}
+.sketch .foldPens{margin-left:6px;color:var(--accent);background:var(--soft);flex:none;border-radius:50%}
+.sketch.tucked{gap:3px;padding:4px}
+.readerPane .sketch .penLine{min-width:0;flex:1;overscroll-behavior-x:contain;touch-action:pan-x;scrollbar-width:thin}
+.readerPane .sketch .penLine>.icon{flex-shrink:0}
+.readerPane .penSettings{overscroll-behavior:contain;min-width:0;max-width:calc(100% - 4px);padding:12px 15px 18px}
+.planePane .sketch.tucked{left:auto;right:10px;transform:none}
+.penSettings header{position:sticky;top:-12px;z-index:1;background:var(--surface);padding-block:4px}
+.penSettings .btn,.penSettings .choice,.penSettings small{margin-top:12px}
+.penSettings small{display:block}.penSettings .swatches{margin-top:13px}
+.stampGrid{display:grid;grid-template-columns:repeat(4,1fr);margin-top:8px;gap:6px}
+.stampGrid button{font-size:1.4rem;background:var(--field);min-height:35px}
+.stampGrid [aria-pressed=true]{background:var(--accent);color:var(--on)}
+.layerList>div{display:flex;align-items:center;gap:6px;border-radius:12px;padding:5px;margin-top:7px;background:var(--field)}
+.layerList>div.on{background:var(--light);color:var(--deep)}
+.layerList input{width:0;flex:1;font-size:14px}
+.layerList>div input:not([type=range],[type=checkbox],[type=color]){border:none;background:none;padding:7px 5px}
+.paperColors{display:flex;gap:clamp(5px,1.5vw,11px);flex-wrap:wrap;align-items:center}
+.paperColors button,.paperColors input{height:29px;min-width:29px;border-radius:20px;box-shadow:inset 0 0 0 1px #9baaa966;padding:2px 6px;font-size:.82rem}
+.paperColors [aria-pressed=true]{outline:2px solid var(--accent);outline-offset:2px}
+.paperColors input{width:35px;border:none;overflow:hidden}
+@media(max-width:450px){.sketch .penLine .icon,.sketch .foldPens{min-height:36px;min-width:36px}.turnBar{overflow-x:auto}.stack .choice[aria-label="页面尺寸"]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.shelfTop .quickAdd{margin-left:-10px;width:33px;border-radius:0 10px 10px 0;flex:none;background:var(--accent);color:var(--on);min-height:39px}
+.shelfTop .main{border-radius:10px 0 0 10px}
+.shelf .selectMany,.shelf .sortDirection{width:31px;height:34px}
+.shelf .sortDirection{margin-right:-7px}
+.shelf .sort svg:first-child{display:none}
+.shelf .sort select{padding-left:3px}
+.batchBar{display:flex;gap:12px;align-items:center;flex:none;padding:7px var(--pad);font-size:.9rem;flex-wrap:wrap;color:var(--deep);background:var(--soft);border-block:1px solid var(--line)}
+.batchBar button{padding:5px;min-height:32px}
+.batchBar button:last-child{padding:5px 12px;background:var(--accent);color:var(--on)}
+.bookCard.selecting .cardCore{position:relative;overflow:visible}
+.tickBook{position:absolute;left:6px;top:6px;height:24px;width:24px;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);border-radius:50%;z-index:2;box-shadow:0 2px 8px #14232426}
+.bookCard.checked .tickBook{background:var(--accent);color:var(--on);border-color:var(--accent)}
+.bookCard.checked .cardCore{outline:2px solid var(--accent);outline-offset:3px}
+.bookCard.checked .cardTitle strong{color:var(--accent)}
+@media(max-width:990px){.shelfTop .quickAdd{margin-left:-6px}}
+@media(max-width:680px){
+ .shelfTop .quickAdd{margin-left:-3px;min-height:36px;width:28px}
+ .shelfTop{gap:5px}
+ .batchBar{gap:3px;padding:6px 10px;font-size:.8rem}
+ .batchBar svg{display:none}
+ .sectionHead{flex-wrap:wrap}
+ .sectionHead h2{font-size:.98rem}
+}
+@media(max-width:390px){
+ .shelfTop .quickAdd{margin-left:0}
+ .sectionHead{gap:2px}
+ .sectionHead h2{font-size:min(15px,.98rem)}
+ .shelf .sort select{font-size:13px}
+ .shelf .selectMany,.shelf .sortDirection{width:28px}
+}
+
+.mediaDock{position:absolute;right:14px;bottom:67px;background:var(--surface);color:var(--ink);box-shadow:var(--shadow);z-index:23;width:min(344px,calc(100% - 28px));max-height:75%;overflow:auto;border:1px solid var(--line);border-radius:19px;padding:9px 14px 15px;display:flex;flex-direction:column;gap:8px;font-size:.91rem}
+.mediaDock :is(header,.pinRow,.pinList){display:flex;gap:6px;align-items:center}
+.mediaDock>header{flex:none;color:var(--deep);font-variant-numeric:tabular-nums}
+.mediaDock .mediaOptions{display:flex;flex-direction:column;gap:10px;flex:none}
+.mediaDock select{width:100%;font-size:.86rem}
+.mediaDock :is(audio,video){width:100%;border-radius:12px;flex:none;max-height:32vh}
+.mediaDock .pinRow .textBtn{margin-right:auto}
+.mediaDock .pinList{flex-wrap:wrap;flex:none}
+.mediaDock .pinList button{background:var(--field);font-size:.85rem;padding:7px 9px}
+.mediaDock .recording{color:var(--warn);font-size:.85rem;min-height:36px;background:var(--alert);padding-inline:8px}
+.mediaDock.miniMedia{width:min(294px,calc(100% - 24px));gap:3px;padding:4px 8px 8px}
+.miniMedia video{max-height:17vh}
+@media(max-width:680px){.mediaDock{right:8px;bottom:59px;max-height:67%}.mediaDock .btn{font-size:.8rem;padding-inline:9px}}
+
+.pageGrid .thumbBoard{width:min(112px,100%);height:auto;max-height:166px;object-fit:contain}
+.pageGrid button{min-width:0}
+.shelfTop .quickAdd{margin-left:calc(1px - var(--topGap,14px))}
+@media(max-width:990px){.shelfTop{--topGap:10px}}
+@media(max-width:680px){.shelfTop{--topGap:5px}}
+@media(max-width:390px){.shelfTop{--topGap:2px}}

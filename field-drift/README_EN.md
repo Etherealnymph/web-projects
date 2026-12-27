@@ -1,14 +1,24 @@
 <div align="center">
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-Open-2f6feb?style=flat-square)](https://etherealnymph.github.io/web-projects/field-drift/) [![Portal](https://img.shields.io/badge/Portal-All_Projects-6e7781?style=flat-square)](https://etherealnymph.github.io/web-projects/index.html#projects) ![Stack](https://img.shields.io/badge/Stack-JavaScript%20%7C%20Canvas-f1e05a?style=flat-square)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Open-2f6feb?style=flat-square)](https://etherealnymph.github.io/web-projects/field-drift/) [![Portal](https://img.shields.io/badge/Portal-All_Projects-6e7781?style=flat-square)](https://etherealnymph.github.io/web-projects/index.html#projects) ![Stack](https://img.shields.io/badge/Stack-JavaScript%20%7C%20WebGL-f1e05a?style=flat-square)
 
 # Field Drift
 
-[Windows & offline web 1.0.2](../tools/FieldDrift-1.0.2.zip) · Updated 2026-12-26. Settings show the release date, version and author link.
+[Explore the 3D field](index.html) · [Windows and offline web 2.0.0](../tools/FieldDrift-2.0.0.zip) · [Physics lab](lab.html)
 
-**[Flight](index.html)** · Seven routes, polarity switching, pulse shields, endless flight and assisted controls. [The original physics lab](lab.html) remains available.
+![Probe, field lines, dipole, coil and intensity slice](docs/spatial.jpg)
 
-![Flight preview](docs/flight.png)
+Updated 2026-12-27. The probe stays still until you move it. Drag to look around, scroll to zoom, use WASD to move and Q/E to descend or climb. Hold Shift to accelerate. Press V for overview, follow or first-person mode. On a touchscreen use the left joystick and right altitude buttons, drag to look and pinch to zoom.
+
+**Take a measurement.** Select a gold beacon to approach it. Choose E, D, B or H and press F to perform the current action. Record up to three locations in the measurement panel. Return to a location by choosing its reading. Use XZ, XY and YZ slices to inspect the distribution on a fixed plane or follow the probe.
+
+**Compare charged particles.** Press J to fire a red positive and a blue negative particle. Open the particle panel to set their initial speed or replay from the same point. With only the magnetic force enabled they bend in opposite directions and retain their speeds. Press T for slow motion.
+
+**Try seven missions.** Tune the medium and coil, aim charged particles through a receiver, catch field peaks and track moving targets. Press M to choose a mission or a sandbox, C to restore the overview, H to hide controls and R to retry.
+
+**Units and scope.** The displays give magnitudes of electric field E (V/m), displacement D (nC/m²), magnetic flux density B (μT) and magnetic field H (A/m). D = ε₀εᵣE and B = μ₀μᵣH in a linear, homogeneous, isotropic material. Fields near source centers are bounded. Intensity colors are nonlinear. Wave and trajectory time are scaled for interaction. The game loads Three.js locally and requires WebGL.
+
+[Paired particles](docs/beam.jpg) · [Wave and slice](docs/wave.jpg) · [Phone](docs/mobile.jpg) · [Model notes](DESIGN.md)
 
 ## Physics lab
 
@@ -25,7 +35,7 @@
 
 ## Overview
 
-Field Drift turns the Lorentz force into something you can steer. The same page hosts a seven-level drifting campaign, nine guided physics labs with explicit model boundaries, and a field studio where you place charges and currents and inspect the resulting potentials.
+The [3D field](index.html) contains seven missions and a sandbox. The [original lab](lab.html) retains nine guided experiments, a field studio with charge and current sources and the earlier campaign.
 
 ## Features
 
@@ -47,7 +57,10 @@ Field Drift turns the Lorentz force into something you can steer. The same page 
 
 ```text
 field-drift/
-├─ index.html              # menu, labs, campaign and field studio
+├─ index.html              # 3D exploration and missions
+├─ model.js, world.js, game.js
+├─ shared/                 # controls, camera and progress
+├─ lab.html                # original experiments and field studio
 ├─ css/
 ├─ js/                     # integrators, field sources, rendering, UI
 ├─ docs/screenshot.png

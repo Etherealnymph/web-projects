@@ -10,10 +10,16 @@ for(const name of ['iccs','cmaps','standard_fonts','wasm'])cpSync(pdf+name,dir+n
 cpSync('art/icon.svg',dir+'icon.svg');
 cpSync('art/icon.png',dir+'icon.png');
 cpSync('src/theme.js',dir+'theme.js');
-const common={bundle:true,platform:'browser',format:'esm',target:'chrome105',minify:true,legalComments:'inline',metafile:true};
+const common={bundle:true,platform:'browser',format:'esm',target:'chrome86',minify:true,legalComments:'inline',metafile:true};
 const result=await build({...common,entryPoints:['src/main.jsx','src/engine.js','src/pdf.js'],outdir:dir,splitting:true,chunkNames:'chunks/[name]-[hash]',jsx:'automatic',jsxImportSource:'preact',define:{'process.env.NODE_ENV':'"production"'}});
 await build({...common,entryPoints:['src/pdf-worker.js'],outfile:dir+'pdf.worker.js'});
-const used=new Set(['node_modules/pdfjs-dist']);
+// Android tablets with Chromium 92 reject static class blocks with
+// Unexpected token '{'. All lazy dependencies and workers use the same floor.
+const voice=readFileSync('src/voice/mandarin.bin');
+if(createHash('sha256').update(voice).digest('hex')!=='808d91edd3c2a651f1e675bbfaa1f53309ebb74dcee45594bf9766b8b6316708')throw Error('Mandarin bank checksum mismatch');
+writeFileSync(dir+'mandarin.bin',voice);
+await build({...common,entryPoints:['src/voice/worker.js'],format:'iife',outfile:dir+'voice.js'});
+const used=new Set(['node_modules/pdfjs-dist','node_modules/pinyin-pro']);
 for(const file of Object.keys(result.metafile.inputs)){
   const m=file.match(/^(.*node_modules\/(?:@[^/]+\/)?[^/]+)/);
   if(m)used.add(m[1]);
@@ -35,7 +41,7 @@ for(const [name,file,digest] of [
 await build({...common,entryPoints:['src/ocr-worker.js'],format:'iife',outfile:ocrDir+'recognize.js',
   banner:{js:read('node_modules/tesseract.js-core/tesseract-core-lstm.js')+'\n;'}});
 for(const name of ['tesseract.js-core','@tesseract.js-data/eng','@tesseract.js-data/chi_sim'])used.add('node_modules/'+name);
-const notices=['Tesseract English and Chinese Simplified language models · tessdata_fast, Apache-2.0\nhttps://github.com/tesseract-ocr/tessdata_fast\nThe full Apache-2.0 license follows with tesseract.js-core.'];
+const notices=[read('src/voice/NOTICE.txt'),'Tesseract English and Chinese Simplified language models · tessdata_fast, Apache-2.0\nhttps://github.com/tesseract-ocr/tessdata_fast\nThe full Apache-2.0 license follows with tesseract.js-core.'];
 for(const mod of [...used].sort()){
   const lib=JSON.parse(read(mod+'/package.json'));
   const terms=readdirSync(mod).filter(f=>/^(copying|license|notice)(\.|$)/i.test(f)&&statSync(mod+'/'+f).isFile()).map(f=>read(mod+'/'+f));
@@ -44,7 +50,7 @@ for(const mod of [...used].sort()){
 writeFileSync(dir+'licenses.txt',notices.join('\n\n'));
 writeFileSync('index.html',read('src/shell.html').replaceAll('@VERSION@',meta.version));
 // Include only dependencies used by this build. Stale development chunks stay out of releases.
-const files=[...ocr,'index.html','public/pdf.worker.js','public/icon.png','public/icon.svg','public/licenses.txt','public/theme.js',...Object.keys(result.metafile.outputs)];
+const files=[...ocr,dir+'mandarin.bin',dir+'voice.js','index.html','public/pdf.worker.js','public/icon.png','public/icon.svg','public/licenses.txt','public/theme.js',...Object.keys(result.metafile.outputs)];
 for(const name of ['iccs','cmaps','standard_fonts','wasm'])
   for(const file of readdirSync(dir+name,{recursive:true})){
     const path=dir+name+'/'+file.replaceAll('\\','/');

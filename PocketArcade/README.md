@@ -1,6 +1,11 @@
-# PocketArcade 2.4.1
+# PocketArcade · 平板版 2.4.4 与通用版 2.4.1
 
-2026-12-26 更新。本机游戏包含 Starbloom 2.2.1 与 Field Drift 1.0.2。设置页显示当前版本与更新日期。
+[平板 APK](../portal/assets/downloads/PocketArcadeTablet-2.4.4.apk) · [平板 ZIP](../tools/PocketArcadeTablet-2.4.4.zip) · [平板说明](tablet/README.md) · [所有版本](../portal/downloads.html#pocketarcade)
+
+2026-12-27 更新平板版。桌面图标使用白色底板，新增两款本地三维漫游游戏。点「漫游」进入 Field Drift 2.0.0 探索 E、D、B、H 场，或在 SimQuest 2.0.0 中进入芯片检查信号。网页版同步提供这两个入口。
+
+下文介绍通用版 2.4.1 安装包，发布于 2026-12-26，包含 Starbloom 2.2.1 与 Field Drift 1.0.2。设置页显示当前版本与更新日期。
+
 作者 [Etherealnymph](https://etherealnymph.github.io/web-projects/index.html)
 
 Windows 与 Android 共享 101 款离线游戏及 42 个在线入口。本站入口包括 Breakwater、SkyArc、Signal Journey 和 SimQuest。贪吃蛇可拖动滑杆转向，松手回中。可按游戏选择应用内打开或默认浏览器打开。本机可直接玩 Rune Relay、Hexbloom、Field Drift 和 Starbloom。原作下载页与原创游戏分开标注。

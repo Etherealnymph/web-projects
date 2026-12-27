@@ -861,7 +861,7 @@ window.PORTAL_DATA = [
         "preview": [
           {
             "title": "Field Drift",
-            "icon": "航"
+            "icon": "场"
           },
           {
             "title": "Rune Relay",
@@ -967,19 +967,33 @@ window.PORTAL_DATA = [
       },
       {
         "title": "Field Drift",
-        "icon": "航",
+        "icon": "场",
         "tag": "游戏娱乐",
-        "desc": "穿越七条磁场航线，切换极性、收集光点并挑战无尽飞行。保留原版物理实验室。",
+        "desc": "自由穿行于 E、D、B、H 场中，叠加矢量、固定切面，在同一点发射正负粒子对比轨迹。",
         "entries": [
           {
             "href": "field-drift/index.html",
             "target": "",
             "rel": "",
             "span": "field-drift/index.html",
-            "label": "打开 →"
+            "label": "进入场海 →"
+          },
+          {
+            "href": "field-drift/lab.html",
+            "target": "",
+            "rel": "",
+            "span": "field-drift/lab.html",
+            "label": "物理实验室"
+          },
+          {
+            "href": "portal/downloads.html#field-drift",
+            "target": "",
+            "rel": "",
+            "span": "portal/downloads.html#field-drift",
+            "label": "Windows 下载"
           }
         ],
-        "search": "场海 电磁场 飞行 物理 实验室 漂移 过关",
+        "search": "Field Drift 2.0.0 场海 电磁场 电场 电位移 磁场 磁感应强度 E D B H 矢量 场线 截面 场强 热力图 三维 第一人称 飞行 物理 实验室 波峰 介质 洛伦兹力 正负粒子对照 粒子束 过关 Windows",
         "section": "projects",
         "sectionTitle": "本地项目"
       },
@@ -1041,7 +1055,7 @@ window.PORTAL_DATA = [
         "title": "FolioNest · 图书馆",
         "icon": "阅",
         "tag": "应用工具",
-        "desc": "横屏双页看书，双开对照课件。工具栏可收起为悬浮岛，白板支持长按拉直、套索移动和分层书写。",
+        "desc": "内置离线普通话朗读，手指拖动仿真翻页。平板书架可批量整理，白板工具可收起，笔记、图层和随页录音可一起备份。",
         "entries": [
           {
             "href": "FolioNest/index.html",
@@ -1058,7 +1072,7 @@ window.PORTAL_DATA = [
             "label": "Windows 与 Android 下载"
           }
         ],
-        "search": "FolioNest 1.0.4 悬浮岛 套索 MeloTTS 无限白板 仿真翻页 连续阅读 读书 阅读器 阅读 笔记 书架 图书馆 书库 白板 手写 课件 AI 找书 搜书 目录 全文搜索 书签 扫描件 图文识别 OCR 离线 双开 分屏 对照 PDF PPT PPTX EPUB DOC DOCX Word PowerPoint TXT Markdown 鸿蒙 HarmonyOS 平板 安卓 APK Windows 移动 复制",
+        "search": "FolioNest 1.1.0 悬浮岛 套索 离线听书 普通话 朗读 跨章 录音 插入音视频 白板最小化 分层 笔记本 多选 无限白板 仿真翻页 连续阅读 读书 阅读器 阅读 笔记 书架 图书馆 书库 白板 手写 课件 AI 找书 搜书 目录 全文搜索 书签 扫描件 图文识别 OCR 离线 双开 分屏 对照 PDF PPT PPTX EPUB DOC DOCX Word PowerPoint TXT Markdown 鸿蒙 HarmonyOS 平板 安卓 APK Windows 移动 复制",
         "section": "projects",
         "sectionTitle": "本地项目"
       },
@@ -1098,7 +1112,7 @@ window.PORTAL_DATA = [
         "title": "下载中心",
         "icon": "↓",
         "tag": "应用工具",
-        "desc": "21 款软件支持在设置中检查更新。另有 3 个 Codex 技能包和 4 份数学竞赛练习卷。",
+        "desc": "22 款软件支持在设置中检查更新。另有 3 个 Codex 技能包和 4 份数学竞赛练习卷。",
         "entries": [
           {
             "href": "portal/downloads.html",
@@ -1112,10 +1126,17 @@ window.PORTAL_DATA = [
             "target": "",
             "rel": "",
             "span": "portal/downloads.html#pocketarcade",
-            "label": "PocketArcade 2.4.1 →"
+            "label": "PocketArcade 通用版 2.4.1 →"
+          },
+          {
+            "href": "portal/downloads.html#pocketarcade-tablet",
+            "target": "",
+            "rel": "",
+            "span": "portal/downloads.html#pocketarcade-tablet",
+            "label": "鸿蒙平板版 2.4.4 →"
           }
         ],
-        "search": "tools 检查更新 软件升级 下载 更新 保留数据 覆盖安装 Codex 技能 game icon-palette AnalogIC APK ZIP MSI PDF Windows Android 时屿 息屏 体悟集 CourseFlow DimScreen DimTap GuanlanInsight DSH 桌宠 DshPetHud CodexSwitcher DeepSeekDSH Deploy GitHub LayerPin PermElevationTool Inkdeck PocketArcade 在线游戏 应用内 默认浏览器 SakuraRoute IP 属地 分流 后台 进程 管家 TaskHarbor InkRun OrbitPix StreamHarbor Starbloom Field Drift FolioNest 阅读器",
+        "search": "tools 检查更新 软件升级 下载 更新 保留数据 覆盖安装 Codex 技能 game icon-palette AnalogIC APK ZIP MSI PDF Windows Android 时屿 息屏 体悟集 CourseFlow DimScreen DimTap GuanlanInsight DSH 桌宠 DshPetHud CodexSwitcher DeepSeekDSH Deploy GitHub LayerPin PermElevationTool Inkdeck PocketArcade 鸿蒙平板 HarmonyOS 2.4.4 通用版 2.4.1 在线游戏 应用内 默认浏览器 SakuraRoute IP 属地 分流 后台 进程 管家 TaskHarbor InkRun OrbitPix StreamHarbor Starbloom Field Drift FolioNest 阅读器 SimQuest 芯片漫游 Field Drift 场海 平板白底 离线朗读",
         "section": "projects",
         "sectionTitle": "本地项目"
       },
@@ -1123,7 +1144,7 @@ window.PORTAL_DATA = [
         "title": "InkRun · 文档与代码编辑器",
         "icon": "墨",
         "tag": "应用工具",
-        "desc": "在网页或 Android 上写代码、运行示例。按文件名找书，分章阅读，编辑 Markdown，也能预览带图片和样式的网页。",
+        "desc": "按文件名 A–Z 整理文档，一键复制全文或段落，离线朗读。也能写 Markdown、预览网页和运行代码。",
         "entries": [
           {
             "href": "inkrun-online/index.html",
@@ -1140,7 +1161,7 @@ window.PORTAL_DATA = [
             "label": "Android 下载"
           }
         ],
-        "search": "Android 下载 APK Python 输入输出 Java JavaScript C++ 编译 转换 编程 AI 对话 代码补全 自动补全 快捷字符 快捷栏 关键字 关键词 自定义变量名 函数名 参数 中文标识符 括号配对 自动配对 引号 脚本 .sh Shell Bash .bat Batch CMD 批处理 Windows 1.3.1 在线运行 网页版 读书 分章 TXT Markdown MD 写作 笔记 预览 CSS 排序 交互输入运行 浏览器",
+        "search": "Android 下载 APK Python 输入输出 Java JavaScript C++ 编译 转换 编程 AI 对话 代码补全 自动补全 快捷字符 快捷栏 关键字 关键词 自定义变量名 函数名 参数 中文标识符 括号配对 自动配对 引号 脚本 .sh Shell Bash .bat Batch CMD 批处理 Windows 1.4.0 在线运行 网页版 读书 分章 TXT Markdown MD 写作 笔记 预览 CSS 排序 交互输入运行 浏览器 按字母 文件名 一键复制 全文复制 段落复制 离线朗读 听书",
         "section": "projects",
         "sectionTitle": "本地项目"
       },
@@ -1895,10 +1916,10 @@ window.PORTAL_DATA = [
     "id": "games",
     "title": "游戏分区",
     "subtitle": "在线对战",
-    "desc": "飞行、战场、电子实验、解谜与在线游戏。",
+    "desc": "铁路观景、环球飞行、战场、电子实验与解谜。",
     "accent": "#8b5cf6",
     "icon": "◆",
-    "total": 28,
+    "total": 29,
     "sub_categories": [
       {
         "tag": "在线游戏",
@@ -1938,8 +1959,12 @@ window.PORTAL_DATA = [
       },
       {
         "tag": "3D 游戏",
-        "count": 9,
+        "count": 10,
         "preview": [
+          {
+            "title": "云岫列车 · RailVista",
+            "icon": "轨"
+          },
           {
             "title": "潮汐战线 · Breakwater",
             "icon": "战"
@@ -1983,8 +2008,8 @@ window.PORTAL_DATA = [
         "count": 1,
         "preview": [
           {
-            "title": "仿真闯关 · SimQuest",
-            "icon": "仿"
+            "title": "芯片漫游 · SimQuest",
+            "icon": "芯"
           }
         ]
       },
@@ -1994,7 +2019,7 @@ window.PORTAL_DATA = [
         "preview": [
           {
             "title": "Field Drift",
-            "icon": "航"
+            "icon": "场"
           },
           {
             "title": "Rune Relay",
@@ -2051,10 +2076,28 @@ window.PORTAL_DATA = [
     ],
     "cards": [
       {
+        "title": "云岫列车 · RailVista",
+        "icon": "轨",
+        "tag": "3D 游戏",
+        "desc": "在 20 条中国大陆铁路上选择 40 套编组。手动发车，回中惰行或按 E 定速，进站后可下车走走。沿线可收集 264 枚车站印章。",
+        "entries": [
+          {
+            "href": "railvista/index.html",
+            "target": "",
+            "rel": "",
+            "span": "railvista/index.html",
+            "label": "打开 →"
+          }
+        ],
+        "search": "火车模拟 铁路 列车 观景 驾驶室 乘客 全线值乘 牵引杆 操纵台 时刻表 精准停靠 机车 动车 高铁 蒸汽 内燃 电力 货运 火车站 铁道 车厢 车窗 站台 停车 摄影 旅行 铁桥 导演 风景 模拟驾驶 蒸汽司炉 行车仪 复兴号 CR400AF CR400BF 和谐号 东风 韶山 人民型 CRH380A 手动发车 档位 零位 定速 惰行 制动 站台漫步 过道 贵广高铁 桂林西 阳朔 恭城 钟山西 贺州 怀集 广宁 肇庆东 三水南 佛山西 广州南 福厦高铁 福州南 福清西 莆田 泉港 泉州东 泉州南 厦门北 漳州 牡佳高铁 牡丹江 林口南 鸡西西 七台河西 桦南东 佳木斯 沪苏湖高铁 上海虹桥 上海松江 练塘 苏州南 盛泽 湖州南浔 湖州东 湖州 杭黄高铁 杭州南 富阳 桐庐 建德 千岛湖 三阳 绩溪北 歙县北 黄山北 兰新高铁 张掖西 临泽南 高台南 清水北 酒泉南 嘉峪关南 玉门 柳园南 哈密 吐哈 鄯善北 吐鲁番北 乌鲁木齐南 乌鲁木齐 青藏铁路 西宁 湟源 海晏 刚察 天峻 乌兰 德令哈 格尔木 京沪高铁 北京南 廊坊 天津南 沧州西 德州东 济南西 泰安 曲阜东 滕州东 枣庄 徐州东 宿州东 蚌埠南 定远 滁州 南京南 镇江南 丹阳北 常州北 无锡东 苏州北 昆山南 上海虹桥 成昆铁路 峨眉 沙湾 峨边 金口河 关村坝 汉源 甘洛 乃托 铁西 普雄 海南东环铁路 海口东 美兰 文昌 琼海 博鳌 万宁 神州 陵水 亚龙湾 三亚 京张高铁 北京北 清河 昌平 八达岭长城 东花园北 怀来 下花园北 宣化北 张家口 京广高铁 武汉 咸宁北 赤壁北 岳阳东 汨罗东 长沙南 株洲西 衡山西 衡阳东 耒阳西 郴州西 乐昌东 韶关 英德西 清远 广州北 广州南 哈大高铁 铁岭西 开原西 昌图西 四平东 公主岭南 长春西 德惠西 扶余北 双城北 哈尔滨西 合福高铁 黄山北 婺源 上饶 五府山 武夷山北 南平市 建瓯西 延平 古田北 闽清北 福州 西成高铁 西安北 西安西 鄠邑 佛坪 洋县西 城固北 汉中 宁强南 朝天 广元 剑门关 青川 江油北 江油 青莲 绵阳 罗江东 德阳 广汉北 青白江东 新都东 成都东 广深港高铁 广州南 庆盛 虎门 光明城 深圳北 福田 京哈高铁 北京朝阳 顺义西 怀柔南 密云 兴隆县西 安匠 承德南 承德县北 平泉北 牛河梁 喀左 奈林皋 辽宁朝阳 北票 阜新 黑山北 新民北 沈阳 沈阳北 郑渝高铁 郑州东 长葛北 禹州 郏县 平顶山西 方城 南阳东 邓州东 襄阳东 南漳 保康县 神农架 兴山 巴东 巫山 奉节 云阳 万州北 梁平南 垫江 长寿湖 长寿北 复盛 重庆北 沪昆高铁 长沙南 湘潭北 韶山南 娄底南 邵阳北 新化南 溆浦南 怀化南 芷江 新晃西 铜仁南 三穗 凯里南 贵定北 贵阳东 贵阳北 贵安 平坝南 安顺西 关岭 普安县 盘州 富源北 曲靖北 嵩明 昆明南 贵南高铁 贵阳北 龙里北 贵定县 都匀东 独山东 荔波 环江 河池西 永安镇 都安 马山县 南宁北 南宁东 上游型 SY SY 东风4B型 DF4B DF4B 韶山8型 SS8 SS8 复兴号 CR400AF CR400AF 东风8B型 DF8B DF8B 韶山9型 SS9 SS9 人民型 RM RM 和谐号 CRH6A CRH6A 前进型 QJ QJ 建设型 JS JS 东风4D型 DF4D DF4D 东风11型 DF11 DF11 东风11G型 DF11G DF11G 和谐型 HXN5 HXN5 和谐型 HXN3 HXN3 韶山4改型 SS4G SS4G 韶山7C型 SS7C SS7C 韶山9改型 SS9G SS9G 和谐型 HXD1D HXD1D 和谐型 HXD3C HXD3C 和谐型 HXD3D HXD3D 和谐号 CRH5A CRH5A 和谐号 CRH2A CRH2A 和谐号 CRH1A CRH1A 和谐号 CRH380A CRH380A 和谐号 CRH380B CRH380B 和谐号 CRH3C CRH3C 复兴号 CR400BF CR400BF 复兴号 CR300AF CR300AF 复兴号 CR300BF CR300BF 复兴号 CR400BF-C CR400BF-C 复兴号 CR200J CR200J 复兴号 CR400AF-Z CR400AF-Z 复兴号 CR400BF-Z CR400BF-Z 和谐型 HXD1 HXD1 韶山7D型 SS7D SS7D 和谐号 CRH2E CRH2E 复兴号 CR400AF-A CR400AF-A 复兴号 CR400BF-B CR400BF-B",
+        "section": "games",
+        "sectionTitle": "游戏分区"
+      },
+      {
         "title": "潮汐战线 · Breakwater",
         "icon": "战",
         "tag": "3D 游戏",
-        "desc": "从登陆艇跳上沙滩，呼叫火箭齐射，或从航母起飞。三张昼夜地图，单机 100 对 100，也可自建 25 对 25 房间。",
+        "desc": "从四档难度中选择，登陆夺点，驾驶坦克或从航母起飞。三张昼夜地图，单机 100 对 100，也可自建 25 对 25 房间。",
         "entries": [
           {
             "href": "breakwater/index.html",
@@ -2064,7 +2107,7 @@ window.PORTAL_DATA = [
             "label": "打开 →"
           }
         ],
-        "search": "二战 大战场 海陆空 大地图 步兵 坦克 战机 飞碟 FPS 第一人称射击 载具 联机 100v100 25v25 破坏建筑 夺旗 试验飞碟 火箭炮车 越肩 航母 登陆艇",
+        "search": "二战 大战场 难度 新手 休闲 海陆空 大地图 步兵 坦克 战机 飞碟 FPS 第一人称射击 载具 联机 100v100 25v25 破坏建筑 夺旗 试验飞碟 火箭炮车 越肩 航母 登陆艇",
         "section": "games",
         "sectionTitle": "游戏分区"
       },
@@ -2072,7 +2115,7 @@ window.PORTAL_DATA = [
         "title": "远空航线 · SkyArc",
         "icon": "航",
         "tag": "3D 游戏",
-        "desc": "飞过城市天际线，切换座舱查看仪表。用四款飞机练进近和穿环，完成速递与空域救援。",
+        "desc": "从 149 座机场起飞，观察地面城镇，练习进近与穿环。也能加入敌机拦截，用机枪、导弹和炸弹完成演练。",
         "entries": [
           {
             "href": "skyarc/index.html",
@@ -2082,7 +2125,7 @@ window.PORTAL_DATA = [
             "label": "打开 →"
           }
         ],
-        "search": "全球模拟飞行 飞机 航线 航图 座舱 自动驾驶 航班 自由探索 上海 纽约 机场 模拟器 降落 进近 航迹回放 航线规划 穿环 救援",
+        "search": "全球模拟飞行 飞机 航线 航图 座舱 自动驾驶 航班 自由探索 上海 纽约 机场 模拟器 降落 进近 航迹回放 航线规划 穿环 救援 敌机拦截 靶场投弹 机枪 导弹 干扰弹 目标锁定 空战 键盘",
         "section": "games",
         "sectionTitle": "游戏分区"
       },
@@ -2105,20 +2148,34 @@ window.PORTAL_DATA = [
         "sectionTitle": "游戏分区"
       },
       {
-        "title": "仿真闯关 · SimQuest",
-        "icon": "仿",
+        "title": "芯片漫游 · SimQuest",
+        "icon": "芯",
         "tag": "仿真实验",
-        "desc": "在波形上对照 .tran 瞬态分析和 .step 扫参。电路、模拟 IC、数字 IC 三组练习，支持中英切换和示例导出。",
+        "desc": "从整板下潜到芯片内部。沿铜线追踪信号、修复过热与断线，再打开 128 个中英双语仿真实验。",
         "entries": [
           {
             "href": "simquest/index.html",
             "target": "",
             "rel": "",
             "span": "simquest/index.html",
-            "label": "打开 →"
+            "label": "进入电路板 →"
+          },
+          {
+            "href": "simquest/lab.html",
+            "target": "",
+            "rel": "",
+            "span": "simquest/lab.html",
+            "label": "仿真实验室"
+          },
+          {
+            "href": "portal/downloads.html#simquest",
+            "target": "",
+            "rel": "",
+            "span": "portal/downloads.html#simquest",
+            "label": "Windows 下载"
           }
         ],
-        "search": "电路仿真 梯度仿真 语句 SPICE LTspice LT spice Cadence Spectre SystemVerilog ModelSim Verilog .trans .step .tran .dc .ac 参数扫描 模拟IC 数字IC 网表 时序 信号 语法 教学 电子设计 EDA",
+        "search": "电路仿真 梯度仿真 语句 SPICE LTspice LT spice Cadence Spectre SystemVerilog ModelSim Verilog .trans .step .tran .dc .ac 参数扫描 模拟IC 数字IC 网表 时序 信号 语法 教学 电子设计 EDA 仿真闯关 芯片漫游 2.0.0 PCB 第一人称 热成像 信号 断线 裸片 感应 PLL SRAM 电源 时钟 第一视角 三维 Windows",
         "section": "games",
         "sectionTitle": "游戏分区"
       },
@@ -2142,19 +2199,33 @@ window.PORTAL_DATA = [
       },
       {
         "title": "Field Drift",
-        "icon": "航",
+        "icon": "场",
         "tag": "游戏娱乐",
-        "desc": "穿越七条磁场航线，切换极性、收集光点并挑战无尽飞行。保留原版物理实验室。",
+        "desc": "自由穿行于 E、D、B、H 场中，叠加矢量、固定切面，在同一点发射正负粒子对比轨迹。",
         "entries": [
           {
             "href": "field-drift/index.html",
             "target": "",
             "rel": "",
             "span": "field-drift/index.html",
-            "label": "打开 →"
+            "label": "进入场海 →"
+          },
+          {
+            "href": "field-drift/lab.html",
+            "target": "",
+            "rel": "",
+            "span": "field-drift/lab.html",
+            "label": "物理实验室"
+          },
+          {
+            "href": "portal/downloads.html#field-drift",
+            "target": "",
+            "rel": "",
+            "span": "portal/downloads.html#field-drift",
+            "label": "Windows 下载"
           }
         ],
-        "search": "场海 电磁场 飞行 物理 实验室 漂移 过关",
+        "search": "Field Drift 2.0.0 场海 电磁场 电场 电位移 磁场 磁感应强度 E D B H 矢量 场线 截面 场强 热力图 三维 第一人称 飞行 物理 实验室 波峰 介质 洛伦兹力 正负粒子对照 粒子束 过关 Windows",
         "section": "games",
         "sectionTitle": "游戏分区"
       },
@@ -2612,7 +2683,7 @@ window.PORTAL_DATA = [
         "title": "FolioNest · 图书馆",
         "icon": "阅",
         "tag": "阅读工具",
-        "desc": "横屏双页看书，双开对照课件。工具栏可收起为悬浮岛，白板支持长按拉直、套索移动和分层书写。",
+        "desc": "内置离线普通话朗读，手指拖动仿真翻页。平板书架可批量整理，白板工具可收起，笔记、图层和随页录音可一起备份。",
         "entries": [
           {
             "href": "FolioNest/index.html",
@@ -2629,7 +2700,7 @@ window.PORTAL_DATA = [
             "label": "Windows 与 Android 下载"
           }
         ],
-        "search": "FolioNest 1.0.4 悬浮岛 套索 MeloTTS 无限白板 仿真翻页 连续阅读 读书 阅读器 阅读 笔记 书架 图书馆 书库 白板 手写 课件 AI 找书 搜书 目录 全文搜索 书签 扫描件 图文识别 OCR 离线 双开 分屏 对照 PDF PPT PPTX EPUB DOC DOCX Word PowerPoint TXT Markdown 鸿蒙 HarmonyOS 平板 安卓 APK Windows 移动 复制",
+        "search": "FolioNest 1.1.0 悬浮岛 套索 离线听书 普通话 朗读 跨章 录音 插入音视频 白板最小化 分层 笔记本 多选 无限白板 仿真翻页 连续阅读 读书 阅读器 阅读 笔记 书架 图书馆 书库 白板 手写 课件 AI 找书 搜书 目录 全文搜索 书签 扫描件 图文识别 OCR 离线 双开 分屏 对照 PDF PPT PPTX EPUB DOC DOCX Word PowerPoint TXT Markdown 鸿蒙 HarmonyOS 平板 安卓 APK Windows 移动 复制",
         "section": "books",
         "sectionTitle": "书籍分区"
       },
@@ -2637,7 +2708,7 @@ window.PORTAL_DATA = [
         "title": "InkRun · 文档与代码编辑器",
         "icon": "墨",
         "tag": "阅读工具",
-        "desc": "在网页或 Android 上写代码、运行示例。按文件名找书，分章阅读，编辑 Markdown，也能预览带图片和样式的网页。",
+        "desc": "按文件名 A–Z 整理文档，一键复制全文或段落，离线朗读。也能写 Markdown、预览网页和运行代码。",
         "entries": [
           {
             "href": "inkrun-online/index.html",
@@ -2654,7 +2725,7 @@ window.PORTAL_DATA = [
             "label": "Android 下载"
           }
         ],
-        "search": "Android 下载 APK Python 输入输出 Java JavaScript C++ 编译 转换 编程 AI 对话 代码补全 自动补全 快捷字符 快捷栏 关键字 关键词 自定义变量名 函数名 参数 中文标识符 括号配对 自动配对 引号 脚本 .sh Shell Bash .bat Batch CMD 批处理 Windows 1.3.1 在线运行 网页版 读书 分章 TXT Markdown MD 写作 笔记 预览 CSS 排序 交互输入运行 浏览器",
+        "search": "Android 下载 APK Python 输入输出 Java JavaScript C++ 编译 转换 编程 AI 对话 代码补全 自动补全 快捷字符 快捷栏 关键字 关键词 自定义变量名 函数名 参数 中文标识符 括号配对 自动配对 引号 脚本 .sh Shell Bash .bat Batch CMD 批处理 Windows 1.4.0 在线运行 网页版 读书 分章 TXT Markdown MD 写作 笔记 预览 CSS 排序 交互输入运行 浏览器 按字母 文件名 一键复制 全文复制 段落复制 离线朗读 听书",
         "section": "books",
         "sectionTitle": "书籍分区"
       },
@@ -3565,7 +3636,7 @@ window.PORTAL_SECTIONS = [
     "id": "games",
     "title": "游戏分区",
     "subtitle": "在线对战",
-    "desc": "飞行、战场、电子实验、解谜与在线游戏。",
+    "desc": "铁路观景、环球飞行、战场、电子实验与解谜。",
     "accent": "#8b5cf6",
     "icon": "◆"
   },

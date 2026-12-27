@@ -1,0 +1,8 @@
+{
+  "id": "skyarc",
+  "platform": "web",
+  "channel": "stable",
+  "version": "1.1.0",
+  "date": "2026-12-27",
+  "note": "新增空中拦截与对地演练，改进地景、启动速度和连续操纵"
+}

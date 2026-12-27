@@ -7,14 +7,28 @@
     <title>远空航线 · SkyArc</title>
     <link rel="icon" href="assets/icon.ico" sizes="any" />
     <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <link rel="preload" as="image" href="assets/cover.webp" />
     <link rel="stylesheet" href="base.css" />
     <link rel="stylesheet" href="play.css" />
     <link rel="stylesheet" href="style.css" />
+    <script defer src="release.js"></script>
+    <script defer src="preferences.js"></script>
+    <script defer src="kit.js"></script>
+    <script defer src="assets/airports.js"></script>
+    <script defer src="combat.js"></script>
+    <script defer src="flight.js"></script>
+    <script defer src="geography.js"></script>
+    <script defer src="replay.js"></script>
+    <script defer src="aircraft.js"></script>
+    <script defer src="metro.js"></script>
+    <script defer src="scenery.js"></script>
+    <script defer src="airside.js"></script>
+    <script defer src="terrain.js"></script>
+    <script defer src="weapons.js"></script>
+    <script defer src="view.js"></script>
+    <script defer src="main.js"></script>
   </head>
   <body>
-    <script src="release.js"></script>
-    <script src="preferences.js"></script>
-
     <canvas id="world" aria-label="三维飞行场景" tabindex="-1"></canvas>
     <div id="preflight" role="status" hidden>
       <div>
@@ -71,7 +85,20 @@
             <label>天气<select id="weather"></select></label>
             <label>飞行任务<select id="mission"></select></label>
           </div>
+          <div id="drills" aria-label="演练预设">
+            <span>快速演练</span
+            ><button data-scene="intercept">
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="7" />
+                <path d="M12 1v6m0 10v6M1 12h6m10 0h6" /></svg
+              >敌机拦截
+            </button>
+            <button data-scene="strike">
+              <svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 17v4h18v-4" /></svg>靶场投弹
+            </button>
+          </div>
           <p id="brief"></p>
+          <p role="alert" id="loadError" hidden></p>
           <div class="actions">
             <button class="primary" id="go">
               准备起飞
@@ -108,10 +135,33 @@
       </div>
       <button class="desktop" id="mini" aria-label="打开航图"></button>
       <div id="stick"><i></i></div>
-      <div class="touch flyPad">
-        <button data-key="KeyA">左转</button><button data-key="KeyD">右转</button
-        ><button data-key="KeyW">＋</button><button data-key="ShiftLeft">加力</button
-        ><button data-key="Space" id="fire">发射</button><button data-key="KeyS">－</button>
+      <div class="desktop keystrip" id="keystrip">
+        <div><b>W S</b>油门　<b>A D</b>转向　<b>↑ ↓</b>俯仰</div>
+        <div><b>← →</b>滚转　<b>Shift</b>加力　<b>H</b>收起</div>
+      </div>
+      <div class="flyPad" aria-label="飞行与演练操作">
+        <button data-key="KeyE" id="encounter" title="开关拦截演练 · E">
+          <span>拦截</span><small>E</small>
+        </button>
+        <button data-key="KeyX" id="flares" title="释放干扰弹 · X">
+          <span>干扰</span><small>X</small>
+        </button>
+        <button data-key="KeyC" id="sight" title="开关投弹准星 · C">
+          <span>瞄具</span><small>C</small>
+        </button>
+        <button data-key="Space" id="fire" title="按住空格、J 或鼠标右键连续射击">
+          <span>机枪</span><small>空格</small>
+        </button>
+        <button data-key="KeyF" id="missile" title="锁定后发射追踪弹 · F">
+          <span>追踪</span><small>F</small>
+        </button>
+        <button data-key="KeyB" id="bomb" title="投弹 · B"><span>投弹</span><small>B</small></button>
+        <button class="touch" data-key="KeyA">左转</button>
+        <button class="touch" data-key="KeyD">右转</button>
+        <button class="touch" data-key="KeyW" aria-label="加油门">＋</button>
+        <button class="touch" data-key="ShiftLeft">加力</button>
+        <button class="touch" data-key="KeyR">改平</button>
+        <button class="touch" data-key="KeyS" aria-label="减油门">－</button>
       </div>
     </div>
     <dialog id="map" class="sheet">
@@ -179,10 +229,10 @@
       </section>
       <p>
         滑跑时默认全油门，达到离地速度后自动抬头。按 G 收轮，按 R
-        改平。移动端用左摇杆操纵，拖动机身外的画面环视。
+        改平。移动端用左摇杆操纵，拖动机身外的画面环视。在设置中可开关摇杆和左右转按钮，调整转向灵敏度或改变抬头方向。
       </p>
       <dl>
-        <dt>↑ / ↓</dt>
+        <dt id="pitchLabel">↑ / ↓</dt>
         <dd>俯冲 / 拉起。倒飞时控制方向随姿态改变。</dd>
         <dt>← / →</dt>
         <dd>滚转，A / D 偏航。W / S 调油门，Shift 加力。</dd>
@@ -197,8 +247,20 @@
           直接出现在目的地南侧 4.75
           公里。起落架已放下。让准星沿绿色引导环下降，用轻点拉起减小接地速度。自动示范不计分。
         </dd>
-        <dt>空格</dt>
-        <dd>空域救援中对准无人机，锁定后发射追踪弹，未锁定时为航炮。</dd>
+        <dt>空格 / J</dt>
+        <dd>按住机枪连射，也可按住鼠标右键。温度满后自动冷却。H 隐藏电脑按键提示。</dd>
+        <dt>E / P</dt>
+        <dd>
+          自由飞行按 E 开关敌机拦截。敌机入场后按 P 辅助跟踪，手动转向可接管。拦截和救援任务中 E
+          切换目标。
+        </dd>
+        <dt>F / X</dt>
+        <dd>对准敌机，等红色锁定条充满后按 F 发射追踪弹。收到来袭提示后按 X 释放干扰弹。</dd>
+        <dt>B / C</dt>
+        <dd>
+          按 B 投弹，按 C 开关落点瞄具。圆环与靶心重合变绿时释放。靶场按 E 可重排未命中目标。投弹后按 Z
+          跟随最后一枚炸弹，落地后自动返回。
+        </dd>
       </dl>
       <p>
         手动进近请从南或北对准跑道，提前放轮，尽量保持水平，将下降率降至 10
@@ -256,18 +318,5 @@
         ><button id="quit">返回机场</button>
       </div>
     </dialog>
-    <script src="assets/three.min.js"></script>
-    <script src="kit.js"></script>
-    <script src="assets/airports.js"></script>
-    <script src="assets/land.js"></script>
-    <script src="flight.js"></script>
-    <script src="geography.js"></script>
-    <script src="replay.js"></script>
-    <script src="aircraft.js"></script>
-    <script src="metro.js"></script>
-    <script src="scenery.js"></script>
-    <script src="terrain.js"></script>
-    <script src="view.js"></script>
-    <script src="main.js"></script>
   </body>
 </html>

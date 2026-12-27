@@ -17,9 +17,9 @@
 | Hexbloom | 在六角花园布置种子，争夺花心。 | [打开](../../../../PocketArcade/web/extra/hex.html) · [说明](../../../../PocketArcade/README.md) |
 | Cellarium · 生命游戏 | 并排比较两种细胞演化规则，沿种群曲线回到任意一代。 | [打开](../../../../cellarium/index.html) · [说明](../../../../cellarium/README.md) |
 | OrbitPix · 影像工作室 | 离线提取照片、视频中的文字。剪辑、拼接视频，插入封面，生成双语字幕和离线配音。支持照片建模、抠图、修补和放大。 | [打开](../../../../OrbitPix/app/index.html) · [说明](../../../../OrbitPix/README.md) |
-| 下载中心 | 下载 21 款软件、3 个技能包和 4 份数学竞赛练习卷，按平台选择安装包或源码。 | [打开](../../../../portal/downloads.html) · [说明](../../../../tools/README.md) |
-| FolioNest | 描述片段找回原页，双开课件和白板，把笔记保存在书旁。 | [打开](../../../../FolioNest/index.html) · [说明](../../../../FolioNest/README.md) |
-| InkRun · 文档与代码编辑器 | 按章节阅读和查找，写 Markdown、预览网页，使用代码补全、交互运行和 AI 编程。 | [打开](../../../../inkrun-online/index.html) · [说明](../../../../InkRun/README.md) |
+| 下载中心 | 下载 22 款软件、3 个技能包和 4 份数学竞赛练习卷，按平台选择安装包或源码。 | [打开](../../../../portal/downloads.html) · [说明](../../../../tools/README.md) |
+| FolioNest | 离线听书、跟手翻页和 AI 找书。支持紧凑书架、分层白板与随页录音。 | [打开](../../../../FolioNest/index.html) · [说明](../../../../FolioNest/README.md) |
+| InkRun · 文档与代码编辑器 | 按文件名 A–Z 排序，一键复制全文或段落，离线朗读、写 Markdown、预览网页和运行代码。 | [打开](../../../../inkrun-online/index.html) · [说明](../../../../InkRun/README.md) |
 | LayerPin | 固定任意窗口，在可独立置顶的内嵌浏览器中查看网页。 | [打开](../../../../portal/downloads.html#layerpin) · [说明](../../../../tools/README.md) |
 | StreamHarbor | 在 Windows 或 Android 上解析视频链接，下载到本机。 | [打开](../../../../portal/downloads.html#streamharbor) · [说明](../../../../streamharbor/README.md) |
 | 票匣 · 发票工作台 | 规范 PDF 发票名称、按限额凑票，用已报销金额查找可能遗漏的发票。 | [源码](../../../../invoice-studio/index.html) · [说明](../../../../invoice-studio/README.md) |
@@ -47,7 +47,7 @@
 | TSMC RF 器件计算器 | 基于 0.18µm 工艺参数的 RF 器件和 BSIM3v3 计算工具。 | [源码](../../../../spice-rf-calculator/spice-rf-calculator.html) · [说明](../../../../spice-rf-calculator/README_CN.md) |
 | ESP32C3 控制面板 | 面向 ESP32C3 的交互式控制和硬件实验页面。 | [源码](../../../../esp32c3-panel/index.html) · [说明](../../../../esp32c3-panel/README.md) |
 | AI 工具大全 | 点击品牌图标直达 9 款国内、4 款国际 AI，含 MiniMax 国内版和 GLM。 | [打开](../../../../ai-tools/index.html) · [说明](../../../../ai-tools/README.md) |
-| Field Drift | 穿越七条磁场航线或挑战无尽飞行，也可进入原版实验室。 | [源码](../../../../field-drift/index.html) · [说明](../../../../field-drift/README_CN.md) |
+| Field Drift | 三维探测 E、D、B、H 矢量场、记录截面读数，挑战七组电磁任务。 | [源码](../../../../field-drift/index.html) · [说明](../../../../field-drift/README_CN.md) |
 | 怒海争锋 | 即时海域策略游戏，支持鼠标与触屏操作。 | [源码](../../../../seawar/index.html) · [说明](../../../../seawar/README.md) |
 | 铁血战线 | 战争模拟和策略对抗游戏，体验部队部署与战局推进。 | [源码](../../../../war-simulator/index.html) · [说明](../../../../war-simulator/README.md) |
 | 幸运老虎机 | 轻量化老虎机小游戏，适合短时间休闲娱乐。 | [源码](../../../../lucky-slots/index.html) · [说明](../../../../lucky-slots/README.md) |

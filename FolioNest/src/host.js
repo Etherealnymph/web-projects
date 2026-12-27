@@ -17,7 +17,8 @@ if(android)window.folioReturn=(b64,last)=>{
   const raw=chunk;chunk='';
   reply(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(raw),c=>c.charCodeAt(0)))));
 };
-export function host(op,payload={},signal){
+window.folioSpeaking=id=>calls.get(id)?.started?.();
+export function host(op,payload={},signal,started){
   return new Promise((resolve,reject)=>{
     if(!native)return reject(Error('当前操作需要安装版。'));
     const id=++request;
@@ -28,7 +29,7 @@ export function host(op,payload={},signal){
     }
     if(signal?.aborted)return cancel();
     const clear=fn=>v=>{signal?.removeEventListener('abort',cancel);fn(v)};
-    calls.set(id,{resolve:clear(resolve),reject:clear(reject)});
+    calls.set(id,{resolve:clear(resolve),reject:clear(reject),started});
     signal?.addEventListener('abort',cancel,{once:true});
     try{send({...payload,id,op})}catch(e){calls.delete(id);reject(e)}
   });

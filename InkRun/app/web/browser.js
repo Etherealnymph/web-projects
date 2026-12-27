@@ -156,7 +156,22 @@ async function handle(m){
     case 'chat':return chat(m);
     case 'cancelChat':requests.get(m.request)?.abort();break;
     case 'gbSize':return {size:new TextEncoder().encode(m.text).length};
-    case 'copy':await navigator.clipboard.writeText(m.text);break;
+    case 'copy':{
+      try{
+        if(!navigator.clipboard?.writeText)throw Error();
+        await navigator.clipboard.writeText(m.text);
+      }catch{
+        const focus=document.activeElement,area=document.createElement('textarea');
+        area.value=m.text;area.readOnly=true;
+        area.style.cssText='position:fixed;left:0;top:0;opacity:0;pointer-events:none';
+        document.body.append(area);
+        try{
+          area.select();
+          if(!document.execCommand('copy'))throw Error('浏览器未允许复制，请检查剪贴板权限。');
+        }finally{area.remove();focus?.focus({preventScroll:true})}
+      }
+      break;
+    }
     case 'theme':try{localStorage.setItem('inkrun-web-theme',m.mode)}catch{}break;
     case 'startInput':terminal={run:m.run,rows:[]};break;
     case 'input':{

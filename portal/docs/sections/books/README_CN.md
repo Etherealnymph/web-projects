@@ -12,8 +12,8 @@
 
 | 项目 | 用途 | 资料或外站 |
 | --- | --- | --- |
-| FolioNest | 描述片段找回原页，双开课件和白板，把笔记保存在书旁。 | [打开](../../../../FolioNest/index.html) · [说明](../../../../FolioNest/README.md) |
-| InkRun · 文档与代码编辑器 | 按章节阅读和查找，写 Markdown、预览网页，使用代码补全、交互运行和 AI 编程。 | [打开](../../../../inkrun-online/index.html) · [说明](../../../../InkRun/README.md) |
+| FolioNest | 离线听书、跟手翻页和 AI 找书。支持紧凑书架、分层白板与随页录音。 | [打开](../../../../FolioNest/index.html) · [说明](../../../../FolioNest/README.md) |
+| InkRun · 文档与代码编辑器 | 按文件名 A–Z 排序，一键复制全文或段落，离线朗读、写 Markdown、预览网页和运行代码。 | [打开](../../../../inkrun-online/index.html) · [说明](../../../../InkRun/README.md) |
 | 速读谷 | 在线小说与电子书阅读站，可直接在网页里连续阅读全本。 | [www.suduguu.com](https://www.suduguu.com/) |
 | 知轩藏书 | 知轩藏书镜像站，提供 TXT 电子书检索、排版校对与下载。 | [zxcs.zip](https://zxcs.zip/) |
 | 中文电子书库 | 中文电子书资源站，可在线检索书名并获取下载入口。 | [zh.zchongqing.ru](https://zh.zchongqing.ru/) |

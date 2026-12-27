@@ -1,4 +1,4 @@
-import {curlPage} from './turn.js';
+import {beginTurn,primePage,dragOrigin,pullTurn,finishPull} from './turn.js';
 import {memo} from 'preact/compat';
 import {useEffect,useLayoutEffect,useRef,useState} from 'preact/hooks';
 import {useApp,I,Icon,Choice} from './view.jsx';
@@ -6,7 +6,7 @@ import {PageContent,rangesFor} from './surface.jsx';
 import {android,host} from './host.js';
 import {readPage} from './db.js';
 import {InkLayer} from './ink.jsx';
-import {speakPage} from './dialogs.jsx';
+import {speakPage} from './listen.jsx';
 import {titleAt} from './core.js';
 
 const TextPage=memo(PageContent,(old,next)=>old.data===next.data&&old.width===next.width&&old.p===next.p);
@@ -78,7 +78,7 @@ function Menu({menu,setMenu,controls,progress,seek,auto,setAuto,dark}){
         <div><I i="Lightbulb" n={17}/><input aria-label="阅读亮度" type="range" min="30" max="100" value={prefs.systemLight?100:prefs.brightness} onInput={e=>preference({brightness:+e.target.value,systemLight:false})}/><I i="Lightbulb" n={24}/></div>
         <label>跟随系统<input type="checkbox" role="switch" checked={prefs.systemLight} onChange={e=>preference({systemLight:e.target.checked})}/></label>
       </div>:<>
-        <button className="listen" aria-label="朗读或停止" onClick={()=>speakPage(b,pane,run,say)}>听</button>
+        <button className="listen" aria-label="朗读或停止" onClick={()=>{setMenu("");speakPage(b,pane,turn,active,say)}}>听</button>
         <div className="chapterSeek">
           <button disabled={prev==null} onClick={()=>go(prev)}>上一章</button>
           <input aria-label="全书进度" type="range" min="0" max="10000" value={drag??Math.round(progress*10000)}
@@ -101,7 +101,7 @@ export function Flow({b,index,item,width,height,scale,zoom,mobile,menu,setMenu,c
   const [rows,load]=useState([]),[ready,refresh]=useState(0),[auto,setAuto]=useState(false);
   const [status,report]=useState({progress:0,start:p===0,end:false,col:0,count:1});
   const stage=useRef(),body=useRef(),touch=useRef(),lock=useRef(0),lastHit=useRef('');
-  const reposition=useRef(false),position=useRef(null),pending=useRef(null),latest=useRef(),fx=useRef();
+  const reposition=useRef(false),position=useRef(null),latest=useRef(),fx=useRef(),buffers=useRef(),scrollFrame=useRef(0);
   if(!position.current)position.current={p,part:savedPosition(b,item)};
   const dark=prefs.paper==='night'||prefs.paper==='slate'||prefs.paper==='auto'&&document.documentElement.classList.contains('night');
   useEffect(()=>{
@@ -111,7 +111,13 @@ export function Flow({b,index,item,width,height,scale,zoom,mobile,menu,setMenu,c
   },[active,index,prefs.brightness,prefs.systemLight]);
   const spread=prefs.flip==='curl'&&width>=850&&width>height*1.1&&prefs.spread!==false;
   const bend=useRef(.85),cancelTurn=useRef();
-  useLayoutEffect(()=>()=>cancelTurn.current?.(),[width,height,prefs.flip]);
+  function resetTurn(){
+    cancelTurn.current?.();cancelTurn.current=null;
+    touch.current=null;
+    stage.current?.classList.remove('pulling');
+  }
+  useLayoutEffect(()=>()=>{resetTurn();cancelAnimationFrame(scrollFrame.current);scrollFrame.current=0},
+    [width,height,prefs.flip,prefs.font,prefs.face,prefs.line,prefs.measure,scale,p,jump,spread]);
   const w=Math.min((prefs.measure+108)*(spread?2:1),Math.max(1,width)),readyHere=rows.some(r=>r.p===p);
   const getNode=n=>body.current?.querySelector('[data-page="'+n+'"]');
   const stride=()=>body.current.clientWidth+(spread?64:0);
@@ -190,7 +196,7 @@ export function Flow({b,index,item,width,height,scale,zoom,mobile,menu,setMenu,c
       el.scrollTop+=row.getBoundingClientRect().top-el.getBoundingClientRect().top+part*row.offsetHeight;
       measure();
     }else column(Math.floor(part*pages()+.000001));
-    if(pending.current){animate(pending.current);pending.current=null}
+
   }
   useLayoutEffect(()=>{if(reposition.current)restore()},[p]);
   useLayoutEffect(restore,[rows,width,height,prefs.font,prefs.line,prefs.face,prefs.measure,prefs.flip,spread,scale,ready,jump,mobile,readyHere]);
@@ -203,7 +209,9 @@ export function Flow({b,index,item,width,height,scale,zoom,mobile,menu,setMenu,c
   useLayoutEffect(()=>{
     if(!readyHere)return;
     const keys=[],groups={gold:[],sky:[],rose:[],sage:[]};
-    for(const e of m.entries)if(e.quote&&groups[e.hue])groups[e.hue].push(...rangesFor(getNode(e.p),e.quote));
+    const mounted=new Map(Array.from(body.current?.children||[],el=>[+el.dataset.page,el]));
+    for(const e of m.entries)if(e.quote&&groups[e.hue]&&mounted.has(e.p))
+      groups[e.hue].push(...rangesFor(mounted.get(e.p),e.quote));
     groups.query=rangesFor(getNode(p),hit,true);
     if(window.Highlight&&CSS.highlights)for(const [hue,ranges] of Object.entries(groups)){
       if(!ranges.length)continue;
@@ -219,29 +227,49 @@ export function Flow({b,index,item,width,height,scale,zoom,mobile,menu,setMenu,c
     return ()=>keys.forEach(k=>CSS.highlights.delete(k));
   },[rows,p,hit,ready,m.entries,index,scrolling,width,height,jump]);
 
-  function snapshot(){
-    cancelTurn.current?.();cancelTurn.current=null;
-    if(prefs.flip==='plain'||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-    const el=body.current,copy=el.cloneNode(true);
-    copy.classList.remove('words');copy.classList.add('turnCopy');copy.setAttribute('aria-hidden','true');copy.inert=true;
-    fx.current.replaceChildren(copy);copy.scrollLeft=el.scrollLeft;
-  }
-  function animate(dir){
-    const copy=fx.current.firstElementChild;
-    if(!copy)return;
-    const el=dir>0?copy:body.current;
-    const curl=prefs.flip==='curl';
-    const frames=[{transform:'translateX(0)'},{transform:'translateX(-103%)'}];
-    if(dir<0)fx.current.style.zIndex='0';else fx.current.style.zIndex='3';
-    el.getAnimations().forEach(a=>a.cancel());
-    if(curl){
-      cancelTurn.current=curlPage(el,dir<0,bend.current,()=>copy.remove());
-      return;
+  useLayoutEffect(()=>{
+    const frame=fx.current;
+    if(scrolling||!readyHere||!width||!height||prefs.flip==='plain'||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+    // Prime at most one clone outside the touch handler. Multi-column chapters
+    // reuse this layout for both directions. A single-column page warms its successor.
+    const warm=()=>{
+      const live=body.current;
+      if(!live||!frame||touch.current||frame.style.visibility==='visible')return;
+      const next=pages()>1?live:buffers.current?.querySelector('[data-buffer="'+(p+1)+'"]');
+      if(next?.firstElementChild&&!next.querySelector('.md:empty'))primePage(live,frame,next.firstElementChild);
+    };
+    const idle=typeof requestIdleCallback==='function';
+    const id=idle?requestIdleCallback(warm,{timeout:600}):setTimeout(warm,95);
+    return ()=>{
+      if(idle)cancelIdleCallback(id);else clearTimeout(id);
+      if(frame?.style.visibility!=='visible')frame?.replaceChildren();
+    };
+  },[p,b.id,rows,width,height,ready,spread,prefs.flip,prefs.font,prefs.face,prefs.line,prefs.measure,scale]);
+  function prepare(dir){
+    if(!readyHere||scrolling)return;
+    const live=body.current,gap=spread?64:0,stepWidth=live.clientWidth+gap;
+    const current=Math.round(live.scrollLeft/stepWidth);
+    const count=pages(),dest=current+dir,cross=dest<0||dest>=count;
+    if(cross&&(p+dir<0||p+dir>=b.count)){setAuto(false);return}
+    const finish=()=>{
+      cancelTurn.current=null;
+      if(cross)goto(p+dir,dir<0?.99999:0);
+      else column(dest);
+    };
+    const fallback={update(){},settle(commit){if(commit)finish()}};
+    if(prefs.flip==='plain'||matchMedia('(prefers-reduced-motion:reduce)').matches)return fallback;
+    const next=cross?buffers.current?.querySelector('[data-buffer="'+(p+dir)+'"]'):live;
+    if(!next||next.querySelector('.md:empty'))return fallback;
+    const copy=primePage(live,fx.current,next.firstElementChild);
+    if(!copy)return fallback;
+    if(spread){
+      const cols=Math.round(2*(copy.scrollWidth+gap)/stepWidth);
+      copy.classList.toggle('oddLeaf',cols%2===1&&cols>1);
     }
-    el.classList.add('turning');
-    const animation=el.animate(frames,{duration:225,direction:dir>0?'normal':'reverse',easing:'cubic-bezier(.25,.62,.24,1)'});
-    const done=()=>{copy.remove();el.classList.remove('turning')};
-    animation.onfinish=animation.oncancel=done;
+    copy.scrollLeft=cross?(dir<0?copy.scrollWidth:0):dest*stepWidth;
+    const effect=beginTurn(live,fx.current,copy,dir,prefs.flip,bend.current);
+    cancelTurn.current=effect.clear;
+    return {update:effect.update,follow:effect.follow,settle(commit,tap){effect.settle(commit,finish,tap)}};
   }
   function goto(n,part){
     reposition.current=true;position.current={p:n,part};
@@ -255,11 +283,8 @@ export function Flow({b,index,item,width,height,scale,zoom,mobile,menu,setMenu,c
       el.scrollBy({top:dir*Math.max(50,el.clientHeight-prefs.font*prefs.line*scale),behavior:'smooth'});
       return;
     }
-    const next=status.col+dir;
-    if(next<0&&p===0||next>=pages()&&p===b.count-1){setAuto(false);return}
-    snapshot();
-    if(next>=0&&next<pages()){column(next);animate(dir)}
-    else{pending.current=dir;goto(p+dir,dir<0?.99999:0)}
+    resetTurn();
+    prepare(dir)?.settle(true,true);
   }
   function seek(v){
     const n=clamp(v*b.count,0,b.count-.00001);
@@ -309,27 +334,45 @@ export function Flow({b,index,item,width,height,scale,zoom,mobile,menu,setMenu,c
     return ()=>{clearTimeout(timer);document.removeEventListener('selectionchange',changed)};
   },[p,index]);
   function start(e){
+    if(e.isPrimary===false){resetTurn();return}
     if(e.button!==0||e.target.closest('a,button,input,.tableBox'))return;
-    bend.current=(e.clientY-stage.current.getBoundingClientRect().top)/stage.current.clientHeight;
-    touch.current={x:e.clientX,y:e.clientY,t:performance.now()};
+    resetTurn();
+    touch.current=dragOrigin(e,stage.current);
+    bend.current=touch.current.anchor;
+  }
+  function drag(e){
+    if(scrolling||menu)return;
+    pullTurn(touch.current,e,stage.current,dir=>{
+      const fx=prepare(dir);
+      if(fx)setAuto(false);
+      return fx;
+    });
   }
   function end(e){
-    const a=touch.current;touch.current=null;
-    if(!a||getSelection()?.toString()||performance.now()-a.t>600)return;
-    const dx=e.clientX-a.x,dy=e.clientY-a.y;
-    if(!scrolling&&Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.25){step(dx<0?1:-1);return}
+    const a=touch.current;
+    if(!a||e.pointerId!==a.id)return;
+    touch.current=null;stage.current.classList.remove('pulling');
+    const dx=e.clientX-a.x,dy=e.clientY-a.y,now=performance.now();
+    if(a.dir){finishPull(a,e);return}
+    if(a.vertical||getSelection()?.toString()||now-a.t>650)return;
+    if(!scrolling&&Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.25){step(dx<0?1:-1);return}
     if(Math.hypot(dx,dy)>9)return;
     if(menu){setMenu('');return}
-    const box=stage.current.getBoundingClientRect(),x=(e.clientX-box.left)/box.width;
+    const x=(e.clientX-a.rect.left)/a.rect.width;
     if(!scrolling&&(x<.3||x>.7)){step(x<.3?-1:1);return}
     if(mobile)setMenu('main');else if(panes.length===1)setQuiet(true);
+  }
+  function scrollPosition(){
+    if(selection)select(null);
+    if(scrollFrame.current||!scrolling)return;
+    scrollFrame.current=requestAnimationFrame(()=>{scrollFrame.current=0;latest.current.measure()});
   }
   const percentage=(status.progress*100).toFixed(2)+'%';
   const paperStyle={'--readfont':scale*prefs.font+'px','--leading':prefs.line,'--face':'var(--'+prefs.face+')','--leafWidth':w+'px'};
   return <>
     <div className={'leaf '+(scrolling?'continuous':'paged')+(spread?' spread':'')} style={{...paperStyle,filter:android||prefs.systemLight?'none':'brightness('+prefs.brightness+'%)'}}>
       <div className="leafInfo"><span className="cut">{titleAt(b,p)||b.title}</span>{!scrolling&&active===index&&m.ink[p]?.length>0&&<button onClick={controls.draw}><I i="PenTool" n={14}/>查看手写</button>}{m.flags.includes(p)&&<I i="Bookmark" fill="currentColor" n={15}/>}</div>
-      <div ref={stage} className="leafStage" tabIndex="0" onScroll={()=>{if(selection)select(null);measure()}} onPointerDown={start} onPointerUp={end} onPointerCancel={()=>touch.current=null}
+      <div ref={stage} className="leafStage" tabIndex="0" onScroll={scrollPosition} onPointerDown={start} onPointerMove={drag} onPointerUp={end} onPointerCancel={resetTurn} onLostPointerCapture={e=>{if(e.target===e.currentTarget&&touch.current?.dir)resetTurn()}}
         onWheel={e=>{if(!scrolling&&Math.abs(e.deltaY)>4&&performance.now()>lock.current){lock.current=performance.now()+380;step(Math.sign(e.deltaY))}}}>
         <div className="leafWidth">
           <div ref={body} className="words prose flowBody" onLoadCapture={()=>refresh(i=>i+1)}>
@@ -338,7 +381,10 @@ export function Flow({b,index,item,width,height,scale,zoom,mobile,menu,setMenu,c
               {scrolling&&m.ink[n]?.length>0&&<InkLayer p={n} list={m.ink[n]} dark={dark}/>}
             </article>)}
           </div>
-          <div className="turnFx" ref={fx}/>
+          <div className="turnFx" ref={fx} aria-hidden="true"/>
+          {!scrolling&&<div hidden ref={buffers} aria-hidden="true">{rows.filter(r=>r.p!==p).map(r=>
+            <div key={r.p} data-buffer={r.p}><article>{r.error?<p>{r.error}</p>:<TextPage b={b} p={r.p} width={w} data={r.data} done={()=>{}}/>}</article></div>
+          )}</div>}
         </div>
       </div>
       <div className="leafInfo leafBottom"><Clock/>{!scrolling&&<span>{status.col+1} / {status.count}</span>}<span>{percentage}</span></div>

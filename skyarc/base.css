@@ -184,6 +184,24 @@ dialog[open] {
   font-size: 0.9em;
   margin-top: 1em;
 }
+#preferences [data-update] {
+  width: 100%;
+  font-size: 0.92em;
+  padding: 0.6em;
+}
+#preferences [data-update]:disabled {
+  opacity: 0.65;
+  cursor: progress;
+}
+#preferences [data-result] {
+  margin: 0.5em 0 1.1em;
+  overflow-wrap: anywhere;
+}
+#preferences [data-result] a {
+  margin-top: 0.55em;
+  background: var(--brand);
+  color: var(--onBrand);
+}
 #preferences b {
   text-align: right;
   color: var(--fg);

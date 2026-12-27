@@ -79,7 +79,7 @@ internal sealed class ArcadeWindow : Form {
                 }
             };
             core.WebMessageReceived+=(s,a)=>{
-                if(a.Source!=Origin+"index.html")return;
+                if(a.Source!=Origin+"index.html"&&a.Source!=Origin+"lab.html")return;
                 string mode=a.TryGetWebMessageAsString();
                 if(mode=="ethereal:updates"){if(!Entry.Test)UpdateLauncher.Open(Assembly.GetExecutingAssembly().GetName().Name);return;}
                 if(new[]{"small","regular","wide"}.Contains(mode)&&!Entry.Test)try{File.WriteAllText(sizePath,mode);}catch(IOException){}
@@ -105,6 +105,19 @@ internal sealed class ArcadeWindow : Form {
                     using(var stream=File.Create(Path.Combine(Entry.Home,"preview.png")))
                         await core.CapturePreviewAsync(CoreWebView2CapturePreviewImageFormat.Png,stream);
                     if(output.Contains("Starbloom"))await TestStarbloom(core);
+                    else {
+                        await WaitForScript(core,"document.documentElement.dataset.ready==='true'&&Space.current.levels.length>=7","Spatial view");
+                        await core.ExecuteScriptAsync("Space.act('view-1'); Space.act('view-2')");
+                        await WaitForScript(core,"Space.ctl.mode===2&&Space.renderer.info.render.triangles>0","First person");
+                        if(output.Contains("SimQuest")){
+                            await core.ExecuteScriptAsync("Space.act('change-scale')");
+                            await WaitForScript(core,"Space.current.die===true","Die view");
+                        }
+                        await core.ExecuteScriptAsync("Space.act('view-0'); Space.act('map')");
+                        await WaitForScript(core,"document.getElementById('dialog').open","Task map");
+                        await core.ExecuteScriptAsync("Space.act('close'); Space.act('level-0')");
+                        File.WriteAllText(Path.Combine(Entry.Home,"spatial.txt"),"PASS WebGL camera, task map and reset");
+                    }
                 }catch(Exception error){Entry.Fail(error);}
                 Close();
             };

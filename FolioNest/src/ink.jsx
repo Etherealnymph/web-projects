@@ -1,59 +1,18 @@
 import {useRef,useLayoutEffect,useState,useEffect} from 'preact/hooks';
 import {paint,touches,grid,boxFor,boardFrame,W,H,decodePhoto} from './draw.js';
 import {android,host,download} from './host.js';
-import {I,Icon,useApp} from './view.jsx';
+import {useApp} from './view.jsx';
 import {regularize} from './geometry.js';
-const palette=['auto','#2361bc','#16836b','#cc543c','#ac5691','#e3af36'];
-const tools=[['hand','Hand','拖动页面'],['pen','PenTool','钢笔'],['marker','Highlighter','荧光笔'],['erase','Eraser','整笔擦除'],['lasso','Lasso','套索移动'],['line','Minus','直线'],['arrow','ArrowUpRight','箭头'],['rect','Square','矩形'],['circle','Circle','椭圆'],['text','Type','文字']];
-export const firstPen={tool:'pen',size:3,color:'auto',stylus:false,stability:1,tip:5,sensitivity:67,layer:1,hold:true,opacity:100,pattern:"solid",nib:"steel"};
-export function InkTools({pen,onChange,undo,redo,canUndo,canRedo,clear,close,board,p,style,onPaper,onImage}){
-  const [options,set]=useState(false);
-  return <div className="sketch"><div className="penLine">
-    {tools.map(([k,i,label])=><Icon i={i} label={label} n={17} active={pen.tool===k} onClick={()=>{set(k==='pen'&&k===pen.tool&&!options);onChange({...pen,tool:k})}}/>)}
-    <button aria-label="笔色和粗细" title="笔色和粗细" className="icon color" onClick={()=>set(!options)}><span style={{background:pen.color==='auto'?'currentColor':pen.color}}/></button>
-    {board&&<Icon i="ImagePlus" label="插入图片" onClick={()=>onImage('picture')}/>}
-    <div className="cutline"/>
-    <Icon i="Undo2" label="撤销笔迹" disabled={!canUndo} onClick={undo}/>
-    <Icon i="Redo2" label="重做笔迹" disabled={!canRedo} onClick={redo}/>
-    {board&&<Icon i="Notebook" label="切换当前纸张" onClick={onPaper}/>}
-    <Icon i="Trash2" label="清空本页笔迹" onClick={clear}/>
-    {!board&&<Icon i="Check" label="结束手写" onClick={close}/>}
-  </div>
-  {options&&<div className="penSettings">
-    <header><button onClick={()=>onChange({...firstPen,stylus:pen.stylus})}>重置</button><b>书写设置</b><Icon label="关闭书写设置" i="X" onClick={()=>set(false)}/></header>
-    <Preview pen={pen}/>
-    <div className="presets">{[['速记',2,1,5,35],['流畅',3,5,20,60],['书法',6,3,80,95]].map(([name,size,stability,tip,sensitivity])=>
-      <button onClick={()=>onChange({...pen,tool:'pen',size,stability,tip,sensitivity})}>{name}</button>)}</div>
-    <div className="swatches">{palette.map((color,i)=><button title={['跟随纸色','蓝色','绿色','红色','紫色','金色'][i]} style={{background:color==='auto'?'currentColor':color}} aria-pressed={color===pen.color} onClick={()=>onChange({...pen,color})}/>)}</div>
-    <label>当前图层<select value={pen.layer} onChange={e=>onChange({...pen,layer:+e.target.value})}>{[1,2,3].map(i=><option value={i}>图层 {i}</option>)}</select></label>
-    <label>仅编辑当前层<input type="checkbox" checked={!!pen.isolate} onChange={e=>onChange({...pen,isolate:e.target.checked})}/></label>
-    <label>矩形套索<input type="checkbox" checked={!!pen.box} onChange={e=>onChange({...pen,box:e.target.checked})}/></label>
-    <label>停笔规整<input type="checkbox" checked={pen.hold} onChange={e=>onChange({...pen,hold:e.target.checked})}/></label>
-    <label>仅擦荧光笔<input type="checkbox" checked={!!pen.markerOnly} onChange={e=>onChange({...pen,markerOnly:e.target.checked})}/></label>
-    <label>自定义笔色<input type="color" value={pen.color==='auto'?'#24403b':pen.color} onInput={e=>onChange({...pen,color:e.target.value})}/></label>
-    {[['nib','笔尖',{steel:'钢笔',ball:'圆珠笔',pencil:'铅笔'}],['pattern','直线样式',{solid:'实线',dash:'虚线',wave:'波浪线',double:'双线'}]].map(([k,title,opts])=><label>{title}<select value={pen[k]} onChange={e=>onChange({...pen,[k]:e.target.value})}>{Object.entries(opts).map(([v,n])=><option value={v}>{n}</option>)}</select></label>)}
-    {[['opacity','不透明度',5,100],['size','笔画粗细',1,11],['stability','稳定性',0,10],['tip','笔头尖度',0,100],['sensitivity','压力灵敏度',0,100]].map(([k,title,min,max])=>
-      <label>{title}<span>{pen[k]}{max===100?'%':''}</span><input aria-label={title} type="range" min={min} max={max} value={pen[k]} onInput={e=>onChange({...pen,[k]:+e.target.value})}/></label>)}
-    <label>只用笔写<input type="checkbox" checked={pen.stylus} onChange={e=>onChange({...pen,stylus:e.target.checked})}/></label>
-  </div>}
-  </div>
-}
-function Preview({pen}){
-  const ref=useRef();
-  useLayoutEffect(()=>{
-    const g=ref.current.getContext('2d');g.clearRect(0,0,760,180);
-    const points=Array.from({length:80},(_,i)=>[.06+i/90,.5-.29*Math.sin(i/12.55),.5+.45*Math.sin(i/21-.6)]);
-    paint(g,{...pen,points,pressure:true,tool:'pen',size:pen.size*2.5},760,180,document.documentElement.classList.contains('night')?'dark':'light');
-  },[pen]);
-  return <canvas ref={ref} width="760" height="180"/>;
-}
+import {cutStroke,hidden,filterInk,sheetFrame} from './stationery.js';
+export {InkTools,firstPen} from './pen-tools.jsx';
 
-export function Plane({id,p,list,pen,onCommit,dark,sheet,controls,onScale}){
+export function Plane({id,p,list,pen,onCommit,dark,sheet,controls,onScale,recipe,layers,hideTape}){
   const {run,say}=useApp();
   const insert=useRef();
   const key='folioView:'+id+':'+p;
+  const init=useRef(true);
   const [view,change]=useState(()=>{
-    try{const a=JSON.parse(localStorage.getItem(key));if([a.x,a.y,a.s].every(Number.isFinite)&&a.s>0)return a}catch{}
+    try{const a=JSON.parse(localStorage.getItem(key));if([a.x,a.y,a.s].every(Number.isFinite)&&a.s>0){init.current=false;return a}}catch{}
     return {x:0,y:0,s:1};
   });
   const el=useRef(),points=useRef(new Map()),cancel=useRef(),moving=useRef(false);
@@ -95,10 +54,34 @@ export function Plane({id,p,list,pen,onCommit,dark,sheet,controls,onScale}){
     const blob=await new Promise(ok=>out.toBlob(ok));
     if(blob&&await download(blob,'白板截图-'+Date.now()+'.png'))say('已导出当前白板视图');
   }
-  const apply=v=>{change(v);onScale(v.s)};
+  const latest=useRef(view),paintFrame=useRef(0),dirty=useRef(false);
+  function saveView(){
+    if(!dirty.current)return;
+    dirty.current=false;
+    try{localStorage.setItem(key,JSON.stringify(latest.current))}catch{}
+  }
+  const apply=v=>{
+    latest.current=v;dirty.current=true;
+    if(!paintFrame.current)paintFrame.current=requestAnimationFrame(()=>{
+      paintFrame.current=0;change(latest.current);onScale(latest.current.s);
+    });
+  };
+  useLayoutEffect(()=>{
+    const node=el.current;
+    if(init.current){
+      const start=sheetFrame(recipe,node.clientWidth,node.clientHeight,62);
+      if(start)apply(start);
+    }
+    init.current=true;
+    const save=()=>saveView();
+    window.addEventListener('pagehide',save);
+    return ()=>{window.removeEventListener('pagehide',save);cancelAnimationFrame(paintFrame.current);paintFrame.current=0;save()};
+  },[key,recipe?.format]);
+  useEffect(()=>{const timer=setTimeout(saveView,350);return ()=>clearTimeout(timer)},[view,key]);
+
   const zoom=(s,x,y,dx=0,dy=0)=>{
-    const k=Math.max(.02,Math.min(12,s))/view.s;
-    apply({s:k*view.s,x:x+(view.x-x)*k+dx,y:y+(view.y-y)*k+dy});
+    const v=latest.current,k=Math.max(.02,Math.min(12,s))/v.s;
+    apply({s:k*v.s,x:x+(v.x-x)*k+dx,y:y+(v.y-y)*k+dy});
   };
   useLayoutEffect(()=>{
     onScale(view.s);
@@ -107,26 +90,21 @@ export function Plane({id,p,list,pen,onCommit,dark,sheet,controls,onScale}){
       if(action==='picture'||action==='camera')return run(()=>image(action));
       if(action==='capture')return run(screenshot);
       if(action==='fit'){
-        const frame=boardFrame(list,w,Math.max(40,h-72));apply({...frame,y:frame.y+72});
+        const frame=boardFrame(list.filter(a=>!hidden(layers,a)),w,Math.max(40,h-72));apply({...frame,y:frame.y+72});
       }
-      else if(action==='home')apply({x:0,y:0,s:1});
-      else zoom(view.s*action,w/2,h/2);
+      else if(action==='home')apply(sheetFrame(recipe,w,h,62)||{x:0,y:0,s:1});
+      else zoom(latest.current.s*action,w/2,h/2);
     };
     const wheel=e=>{
       e.preventDefault();
       if(e.ctrlKey||e.metaKey){
         const box=el.current.getBoundingClientRect();
-        zoom(view.s*Math.exp(-e.deltaY*.002),e.clientX-box.left,e.clientY-box.top);
-      }else apply({...view,x:view.x-(e.shiftKey?e.deltaY:e.deltaX),y:view.y-(e.shiftKey?0:e.deltaY)});
+        zoom(latest.current.s*Math.exp(-e.deltaY*.002),e.clientX-box.left,e.clientY-box.top);
+      }else {const v=latest.current;apply({...v,x:v.x-(e.shiftKey?e.deltaY:e.deltaX),y:v.y-(e.shiftKey?0:e.deltaY)})}
     };
     const node=el.current;node.addEventListener('wheel',wheel,{passive:false});
     return ()=>node.removeEventListener('wheel',wheel);
   });
-  useEffect(()=>{
-    const save=()=>{try{localStorage.setItem(key,JSON.stringify(view))}catch{}};
-    const timer=setTimeout(save,200);
-    return ()=>{clearTimeout(timer);save()};
-  },[view,key]);
   function down(e){
     const ptr=points.current;
     ptr.set(e.pointerId,[e.clientX,e.clientY]);
@@ -145,21 +123,21 @@ export function Plane({id,p,list,pen,onCommit,dark,sheet,controls,onScale}){
     points.current.set(e.pointerId,[e.clientX,e.clientY]);
     if(!moving.current)return;
     const [u,v,f]=center();
-    zoom(view.s*f/d,x,y,u-x,v-y);e.stopPropagation();
+    zoom(latest.current.s*f/d,x,y,u-x,v-y);e.stopPropagation();
   }
   function up(e){
     points.current.delete(e.pointerId);
     if(!points.current.size)moving.current=false;
   }
   return <article className={'paperContent boardPaper '+sheet} ref={el}
-    style={{touchAction:'none',cursor:pen.tool==='hand'?'grab':'crosshair'}}
+    style={{backgroundColor:recipe?.background!=='auto'?recipe?.background:undefined,touchAction:'none',cursor:pen.tool==='hand'?'grab':'crosshair'}}
     onPointerDownCapture={down} onPointerMoveCapture={move} onPointerUpCapture={up} onPointerCancelCapture={up} onLostPointerCapture={up}>
-    <InkLayer {...{list,pen,onCommit,dark,p,view,sheet,cancel}}/>
+    <InkLayer {...{list,pen,onCommit,dark,p,view,sheet,cancel,recipe,layers,hideTape}}/>
   </article>
 }
-export function InkLayer({list,pen,onCommit,dark,p,view,sheet,cancel}){
+export function InkLayer({list,pen,onCommit,dark,p,view,sheet,cancel,recipe,layers,hideTape}){
   const stable=useRef(),live=useRef(),drag=useRef(null),raf=useRef(0);
-  const [loaded,redraw]=useState(0);
+  const [loaded,redraw]=useState(0),laser=useRef(0);
   useEffect(()=>{
     let live=true;
     const photos=list.filter(a=>a.tool==='photo');
@@ -167,16 +145,18 @@ export function InkLayer({list,pen,onCommit,dark,p,view,sheet,cancel}){
     return ()=>{live=false};
   },[list]);
   const selection=useRef(),{dialogFor,say}=useApp(),theme=dark?'dark':'light';
-  const draw=(el,actions)=>{
+  const shown=a=>!hidden(layers,a)&&!(hideTape&&a.tool==='tape');
+  const draw=(el,actions,append=false)=>{
     if(!el)return;
-    const g=el.getContext('2d');g.clearRect(0,0,el.width,el.height);
-    if(!view){for(const a of actions)paint(g,a,el.width,el.height,theme);return}
+    const g=el.getContext('2d');if(!append)g.clearRect(0,0,el.width,el.height);
+    if(!view){for(const a of actions)if(shown(a))paint(g,a,el.width,el.height,theme);return}
     const w=el.clientWidth,h=el.clientHeight,{x,y,s}=view;
     if(!w||!h)return;
     g.save();g.scale(el.width/w,el.height/h);
-    if(el===stable.current)grid(g,sheet,w,h,view,dark);
+    if(!append&&el===stable.current)grid(g,sheet,w,h,view,dark,recipe);
     g.translate(x,y);g.scale(s,s);
     for(const a of actions){
+      if(!shown(a))continue;
       if(el===stable.current){
         const [l,t,r,b]=boxFor(a);
         if(l*s+x>w||t*s+y>h||r*s+x<0||b*s+y<0)continue;
@@ -185,28 +165,42 @@ export function InkLayer({list,pen,onCommit,dark,p,view,sheet,cancel}){
     }
     g.restore();
   };
+  const redrawPage=useRef(),last=useRef({});
+  redrawPage.current=()=>{
+    const rect=stable.current?.parentElement?.getBoundingClientRect();if(!rect?.width||!rect.height)return;
+    const ratio=Math.min(2.6,window.devicePixelRatio||1,Math.sqrt(6200000/(rect.height*rect.width)),14500/rect.height);
+    let resized=false;
+    for(const c of [stable.current,live.current]){
+      if(c.width!==Math.floor(rect.width*ratio)){c.width=rect.width*ratio;resized=true}
+      if(c.height!==Math.floor(rect.height*ratio)){c.height=rect.height*ratio;resized=true}
+    }
+    const old=last.current;
+    const same=!resized&&old.p===p&&old.dark===dark&&old.view===view&&old.sheet===sheet&&
+      old.recipe===recipe&&old.layers===layers&&old.loaded===loaded&&old.hideTape===hideTape;
+    if(same&&old.list===list)return;
+    const append=same&&old.list&&list.length===old.list.length+1&&old.list.every((a,i)=>list[i]===a);
+    draw(stable.current,append?[list.at(-1)]:list,append);
+    last.current={p,list,dark,view,sheet,recipe,layers,loaded,hideTape};
+  };
   useLayoutEffect(()=>{
-    const resize=()=>{
-      const rect=stable.current?.parentElement?.getBoundingClientRect();if(!rect?.width||!rect.height)return;
-      const ratio=Math.min(2.6,window.devicePixelRatio||1,Math.sqrt(6200000/(rect.height*rect.width)),14500/rect.height);
-      for(const c of [stable.current,live.current]){
-        if(c.width!==Math.floor(rect.width*ratio))c.width=rect.width*ratio;
-        if(c.height!==Math.floor(rect.height*ratio))c.height=rect.height*ratio;
-      }
-      draw(stable.current,list);
-    };
-    const ro=new ResizeObserver(resize);ro.observe(stable.current.parentElement);resize();
-    return ()=>{ro.disconnect();cancelAnimationFrame(raf.current)};
-  },[p,list,dark,view,sheet,loaded]);
+    const ro=new ResizeObserver(()=>redrawPage.current());
+    ro.observe(stable.current.parentElement);
+    return ()=>{ro.disconnect();cancelAnimationFrame(raf.current);clearTimeout(laser.current)};
+  },[]);
+  useLayoutEffect(()=>{redrawPage.current()},[p,list,dark,view,sheet,recipe,layers,loaded,hideTape]);
   useLayoutEffect(()=>()=>{clearTimeout(drag.current?.timer);drag.current=null},[p]);
   const point=(e,box)=>view?[(e.clientX-box.left-view.x)/(W*view.s),(e.clientY-box.top-view.y)/(H*view.s),e.pressure||.5]:[Math.min(1,Math.max(0,(e.clientX-box.left)/box.width)),Math.min(1,Math.max(0,(e.clientY-box.top)/box.height)),e.pressure||.5];
-  useLayoutEffect(()=>{selection.current=null;draw(live.current,[])},[list,p,pen?.tool,pen?.layer,pen?.isolate,view]);
+  useLayoutEffect(()=>{selection.current=null;draw(live.current,[])},[list,p,pen?.tool,pen?.layer,pen?.isolate,pen?.include,view,layers,hideTape]);
   function start(e){
     if(!pen||pen.tool==='hand'||drag.current||pen.stylus&&e.pointerType==='touch')return;
     if(e.button!==0&&e.button!==5)return;
     e.preventDefault();
+    clearTimeout(laser.current);
+    if(!['erase','lasso','laser'].includes(pen.tool)&&hidden(layers,pen)){say('当前图层已隐藏，请在图层菜单中显示后再写入。');return}
+    if(pen.tool==='tape'&&hideTape){say('请先在胶带选项中选择「遮住答案」。');return}
     const rect=e.currentTarget.getBoundingClientRect(),xy=point(e,rect);
     const stroke={...pen,tool:e.button===5?'erase':pen.tool,points:[xy],pressure:e.pointerType==='pen'};
+    if(stroke.tool==='stamp'){onCommit([...list,stroke]);return}
     if(stroke.tool==='text'){
       dialogFor('label',{apply:text=>onCommit([...list,{...stroke,text}])});return;
     }
@@ -227,7 +221,18 @@ export function InkLayer({list,pen,onCommit,dark,p,view,sheet,cancel}){
       const [x,y,f]=point(raw,rect),prev=stroke.points.at(-1);
       if(stroke.tool==='erase'){
         const w=view?W:rect.width,h=view?H:rect.height;
-        d.filtered=d.filtered.filter(a=>(stroke.isolate&&(a.layer||1)!==stroke.layer)||(stroke.markerOnly&&a.tool!=="marker")||!touches(a,x*w,y*h,w,h,9/(view?.s||1)));continue;
+        const size=(stroke.eraseRadius||11)*(stroke.forceErase&&stroke.pressure?Math.max(.35,f*1.8):1)/(view?.s||1);
+        const u=prev[0]*w,v=prev[1]*h,X=x*w-u,Y=y*h-v,steps=Math.min(256,Math.max(1,Math.ceil(Math.hypot(X,Y)/size)));
+        for(let j=1;j<=steps;j++){
+          const px=u+X*j/steps,py=v+Y*j/steps;
+          d.filtered=d.filtered.flatMap(a=>{
+            if(!shown(a)||(stroke.isolate&&(a.layer||1)!==stroke.layer)||(stroke.markerOnly&&a.tool!=='marker'))return [a];
+            if(view){const [l,t,r,b]=boxFor(a);if(px+size<l||px-size>r||py+size<t||py-size>b)return [a]}
+            if(!touches(a,px,py,w,h,size))return [a];
+            return stroke.precise?cutStroke(a,px,py,w,h,size):[];
+          });
+        }
+        stroke.points[0]=[x,y,f];d.radius=size;continue;
       }
       if(Math.hypot((prev[0]-x)*(view?W*view.s:rect.width),(prev[1]-y)*(view?H*view.s:rect.height))<.65)continue;
       const coords=[+x.toFixed(5),+y.toFixed(5),+f.toFixed(3)];
@@ -238,11 +243,16 @@ export function InkLayer({list,pen,onCommit,dark,p,view,sheet,cancel}){
           d.filtered=list.map(a=>!d.group.has(a)?a:{...a,points:a.points.map(([i,j,f])=>[clamp(i+x-u),clamp(j+y-v),f])});
         }else if(stroke.box)stroke.points=[[u,v],[x,v],[x,y],[u,y],[u,v]];
         else stroke.points.push(coords);
+      }else if(stroke.tool==='laser'){
+        stroke.points.push(coords);if(stroke.points.length>36)stroke.points.shift();
       }else if(['pen','marker'].includes(stroke.tool)){
         const k=raw.type==='pointerup'?1:1/(1+stroke.stability*.28);
         stroke.points.push(coords.map((v,i)=>i===2?v:+(prev[i]+k*(v-prev[i])).toFixed(6)));
       }
-      else stroke.points[1]=coords;
+      else{
+        if(stroke.horizontal&&['line','arrow'].includes(stroke.tool))coords[1]=stroke.points[0][1];
+        stroke.points[1]=coords;
+      }
     }
     if(stroke.hold&&['pen','marker'].includes(stroke.tool)&&stroke.points.length>1&&
        (!d.anchor||Math.hypot(e.clientX-d.anchor[0],e.clientY-d.anchor[1])>3)){
@@ -256,7 +266,14 @@ export function InkLayer({list,pen,onCommit,dark,p,view,sheet,cancel}){
     if(!raf.current)raf.current=requestAnimationFrame(()=>{
       raf.current=0;
       if(d!==drag.current)return;
-      if(stroke.tool==='erase'||d.group)draw(stable.current,d.filtered);
+      if(stroke.tool==='erase'||d.group){
+        draw(stable.current,d.filtered);
+        if(stroke.tool==='erase'){
+          const el=live.current,g=el.getContext('2d'),[tx,ty]=stroke.points[0],k=el.width/rect.width;
+          g.clearRect(0,0,el.width,el.height);g.save();g.scale(k,k);g.strokeStyle='#478579';g.fillStyle='#55988424';
+          g.beginPath();g.arc(view?tx*W*view.s+view.x:tx*rect.width,view?ty*H*view.s+view.y:ty*rect.height,d.radius*(view?.s||1),0,Math.PI*2);g.fill();g.stroke();g.restore();
+        }
+      }
       else draw(live.current,[stroke]);
     });
   }
@@ -264,6 +281,9 @@ export function InkLayer({list,pen,onCommit,dark,p,view,sheet,cancel}){
     const d=drag.current;if(!d||d.id!==e.pointerId)return;
     if(!cancelled)move(e);clearTimeout(d.timer);
     cancelAnimationFrame(raf.current);raf.current=0;drag.current=null;
+    if(!cancelled&&d.stroke.tool==='laser'){
+      draw(live.current,[d.stroke]);laser.current=setTimeout(()=>draw(live.current,[]),380);return;
+    }
     draw(live.current,[]);
     if(cancelled){draw(stable.current,list);return}
     if(d.stroke.tool==='lasso'){
@@ -278,12 +298,13 @@ export function InkLayer({list,pen,onCommit,dark,p,view,sheet,cancel}){
         }
         return odd;
       }
-      const group=new Set(list.filter(a=>(!pen.isolate||(a.layer||1)===pen.layer)&&a.points.some(inside)));
+      const group=new Set(list.filter(a=>shown(a)&&filterInk(a,pen.include)&&(!pen.isolate||(a.layer||1)===pen.layer)&&a.points.some(inside)));
       if(group.size){
         selection.current={group,inside};draw(live.current,[d.stroke]);say('已选 '+group.size+' 项，在选区内拖动');
       }else say('没有选中笔迹');
       return;
     }
+    if(d.stroke.tool==='erase'&&list.length===d.filtered.length&&list.every((a,i)=>a===d.filtered[i]))return;
     onCommit(d.stroke.tool==='erase'?d.filtered:[...list,d.stroke]);
   }
   if(cancel)cancel.current=()=>{if(drag.current)finish({pointerId:drag.current.id},true)};

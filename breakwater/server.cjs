@@ -70,7 +70,11 @@ function host() {
         const opts = sanitize(v.options)
         if (!rooms.has(key)) {
           if (rooms.size >= 12) return reject('房间已满，请稍后再试。')
-          rooms.set(key, { battle: new Battle({ ...opts, size: 25 }), clients: new Map(), inputs: {} })
+          rooms.set(key, {
+            battle: new Battle({ ...opts, size: 25, level: 2 }),
+            clients: new Map(),
+            inputs: {},
+          })
         }
         const target = rooms.get(key)
         if (target.battle.winner >= 0) return reject('这场战斗已结束，请换一个房间号。')

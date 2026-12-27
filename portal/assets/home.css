@@ -161,6 +161,23 @@ summary::-webkit-details-marker{display:none}
   .promos.promos-four{grid-template-columns:repeat(2,minmax(0,1fr))}
   .promos.promos-four .card.promo{aspect-ratio:1.9}
 }
+/* Five game entrances stay together on the first page of the carousel. */
+.promos.promos-five .promo:first-child img{object-position:44% 50%}
+@media(min-width:1101px){
+  .promos.promos-five{grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.21vw,19px)}
+  .promos.promos-five .card.promo{aspect-ratio:1.12;min-height:199px}
+  .promos.promos-five .entry{padding:clamp(13px,1.1vw,20px)}
+  .promos.promos-five .entry h3{font-size:clamp(20px,1.62vw,28px)}
+  .promos.promos-five .entry p{font-size:clamp(12px,.94vw,14px);line-height:1.5}
+  .promos.promos-five .cover-tag{left:13px;padding-inline:8px}
+  .promos.promos-five .promo .pin-btn{right:12px}
+  .promos.promos-five .open{display:none}
+}
+@media(min-width:681px) and (max-width:1100px){
+  .promos.promos-five{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .promos.promos-five .card.promo{aspect-ratio:1.89;min-height:168px}
+  .promos.promos-five .card.promo:first-child{grid-column:1/-1;aspect-ratio:3.69}
+}
 .promo .entry:focus-visible{outline-offset:-4px;outline-color:white}
 .promo .entry::before,.promo img{content:"";position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .55s cubic-bezier(.17,.72,.23,1)}
 .promo .entry::before{z-index:-1;background:linear-gradient(0deg,rgba(3,16,34,.93),rgba(3,20,39,.52) 30%,transparent 66%,rgba(3,18,31,.18))}

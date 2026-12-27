@@ -1,14 +1,22 @@
-# InkRun 1.3.1
+# InkRun 1.4.0
 
-作者：[Etherealnymph](https://etherealnymph.github.io/web-projects/index.html)
+作者 [Etherealnymph](https://etherealnymph.github.io/web-projects/index.html)
 
-中文界面的 Android 文档与代码编辑器。自定义名称补全和括号配对均可离线使用。[下载 APK](https://etherealnymph.github.io/web-projects/portal/assets/downloads/InkRun-1.3.1.apk) 或打开完整包中的 `dist/InkRun-1.3.1.apk`，图标源文件位于 [art/inkrun.svg](art/inkrun.svg)。
+中文界面的 Android 文档与代码编辑器。自定义名称补全和括号配对均可离线使用。[下载 APK](https://etherealnymph.github.io/web-projects/portal/assets/downloads/InkRun-1.4.0.apk) 或打开完整包中的 `dist/InkRun-1.4.0.apk`，图标源文件位于 [art/inkrun.svg](art/inkrun.svg)。
+
+## 复制和朗读
+
+- 顶栏的双页图标复制全文。点 ¶ 复制光标所在段落，标题、列表、引用和代码按实际内容处理。阅读模式也有全文复制与段落复制入口。
+- 点扬声器读出当前文件或所选文字。阅读模式可以从当前段落向后读，播放时可暂停、继续和停止。切到后台会停止。
+- 文件标签、最近文件、书架按文件名自然排序。例如 A2 排在 A10 前。重命名后会重新排序，当前文件和编辑状态保持不变。
+- 普通话音节库随安装包提供，约 2.6 MB，无需另装插件。内置读音通过音节拼接，长句和部分多音字可能不够自然。无本地英语语音时会拼读字母。
+- 音节来自 Chen Wang 与 Hugo Pierre Lopez 的 [Audio-CMN](https://github.com/hugolpz/audio-cmn)。音频经裁剪、调速和 ADPCM 压缩，沿用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 许可。读音查询使用 [pinyin-pro](https://github.com/zh-lx/pinyin-pro)。
 
 ## 软件更新
 
 在设置中点「检查更新」。Android 版会读取发布清单，确认下载后检查文件、签名、包名和版本，再打开系统安装面板。也可以用「选择本地 APK」导入已下载的包。首次更新时按系统提示允许此来源安装应用。先保存手头的工作，无需卸载旧版。更新不会上传个人数据。
 
-## 1.3.1 · 2026-12-26
+## 1.4.0 · 2026-12-27
 
 [在浏览器打开 InkRun](https://etherealnymph.github.io/web-projects/inkrun-online/) 或安装安卓包。网页端和安卓端共用编辑器。网页端草稿存放在当前浏览器，请把重要文件另存到设备。不同浏览器的“保存”会弹出系统对话框或下载副本。关闭网页后，重新读取设备上的原文件需要再次选择。网页端另存 GB18030 时会先询问是否转成 UTF-8。请只运行可信的代码。
 

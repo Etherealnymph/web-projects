@@ -55,16 +55,17 @@ export async function makeFolder(name,parent=''){
 export const jsonCopy=(book,notes)=>JSON.stringify({schema:1,book,notes});
 const queues=new Map();
 export const pendingWrites=()=>Promise.all([...queues.values()]);
-export function persist(book,notes,mirror=true){
+export function persist(book,notes,mirror=true,progressOnly=false){
   const task=(queues.get(book.id)||Promise.resolve()).catch(()=>{}).then(async()=>{
-    const tx=(await db).transaction(['books','marks','records'],'readwrite');
+    const tx=(await db).transaction(progressOnly?['books']:['books','marks','records'],'readwrite');
     tx.objectStore('books').put(book,book.id);
+    if(progressOnly){await tx.done;return}
     tx.objectStore('marks').put(notes,book.id);
-    const serial=mirror?jsonCopy(book,notes):null;
-    if(mirror)tx.objectStore('records').put({folder:book.folder,name:book.name,record:serial,memo:notesText(book,notes)},book.id);
+    const serial=mirror?jsonCopy(book,notes):null,memo=mirror?notesText(book,notes):null;
+    if(mirror)tx.objectStore('records').put({folder:book.folder,name:book.name,record:serial,memo},book.id);
     await tx.done;
     if(mirror&&localBook(book)){
-      await host('write',{idBook:book.id,folder:book.folder,name:book.name,record:serial,memo:notesText(book,notes)});
+      await host('write',{idBook:book.id,folder:book.folder,name:book.name,record:serial,memo});
       const check=await get('books',book.id);
       if(!check||check.hash!==book.hash)throw Error('书库记录未验证。');
     }
@@ -171,9 +172,10 @@ export async function relocate(book,notes,folder){
   const next={...book,folder,name:await duplicateName(book.name,folder)};
   await persist(next,notes);return next;
 }
-export async function makeBoard(title,folder,style){
+export async function makeBoard(title,folder,style,recipe){
   const id=uuid(),name=await duplicateName(nameCheck(title)+'.board',folder),notes=blankNotes();
   notes.styles[0]=style;
+  if(recipe)notes.papers={0:recipe};
   const b={id,name,kind:'board',title,author:'',tags:[],folder,count:1,outline:[],origin:native?'device':'browser',
     page:0,last:Date.now(),added:Date.now()};
   if(native){

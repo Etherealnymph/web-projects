@@ -458,3 +458,34 @@ SOFTWARE.
 @media(max-width:390px){#reading .read-head{padding-inline:5px}#reading button{min-width:36px;padding:5px 7px}#reading select{padding-inline:6px}}
 @media(max-width:342px){#workspace .top .brand strong{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* The active paragraph is identified without putting controls in copied text. */
+.tabline>button:not(#count){padding:0 8px;min-width:37px;color:var(--accent)}
+.tabline>button[data-do=copyParagraph]{border-left:1px solid var(--line);border-radius:0}
+#talkBar,.readerActions{display:flex;align-items:center;gap:4px;flex:none;background:var(--paper);padding:3px 9px;border-bottom:1px solid var(--line)}
+#talkBar span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-left:8px;color:var(--accent);font-size:.92em}
+#talkBar button,.readerActions button{color:var(--accent);background:var(--soft)}
+#talkStop{color:var(--danger)}
+#reading .readerActions button{flex:1;min-width:0;min-height:36px;padding:6px;gap:5px;font-size:.89em}
+.readerActions .ico{width:17px;height:17px}
+#bookPage article .activePart{background:var(--soft);color:var(--ink);box-shadow:-3px 0 var(--accent);border-radius:3px}
+#bookPage article p{margin:.42em 0}
+#workspace .top [data-do=copyAll]{color:var(--accent)}
+#workspace[style] .top{min-width:0}
+@media(max-width:445px){
+ #workspace .top{padding-inline:7px}
+ #workspace .top button{padding:0 7px;min-width:40px}
+ #workspace .top .brand{font-size:18px;gap:5px}
+}
+@media(max-width:372px){
+ #workspace .top .brand strong{display:none}
+ .tab .label{max-width:36vw}
+}
+@media(max-width:405px){
+ #reading .readerActions button{padding-inline:3px;font-size:13px}
+ #reading .readerActions button .ico{display:none}
+}
+@media(max-height:460px){
+ #reading .read-head{padding-block:0}
+ #reading button,#reading select,#reading .readerActions button{min-height:32px}
+}

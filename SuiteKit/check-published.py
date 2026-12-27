@@ -57,13 +57,18 @@ def targets():
       insight-space/index.html insight-space/src/views/home.js
       insight-space/src/components/content-export.js insight-space/src/core/markdown-export.js
       tools/SHA256SUMS SuiteKit/icons.png PocketArcade/web/check-updates.js
-      field-drift/flight/game.js field-drift/flight/check-updates.js
+      field-drift/flight/check-updates.js simquest/check-updates.js
+      portal/assets/covers/field-drift-864.jpg simquest/assets/cover.jpg portal/assets/downloads/SHA256SUMS
       OrbitPix/app/check-updates.js OrbitPix/app/studio.js
       riftwing/index.html riftwing/src/check-updates.js
     '''.split())
     for file in ('index.html','bloom.css','art/atlas.webp','art/icon.svg','vendor/three.min.js',
                  *(p.name for p in (ROOT/'starbloom').glob('*.js'))):
         changed.update(('starbloom/'+file,'PocketArcade/web/extra/starbloom/'+file))
+    for game in ('field-drift','simquest'):
+        for leaf in ('index.html','lab.html','release.js','shared/space.js','shared/mesh.js','shared/cockpit.css',
+                     'game.js','world.js','world.css','model.js','vendor/three.min.js'):
+            changed.update((game+'/'+leaf,'PocketArcade/web/extra/'+game+'/'+leaf))
     for folder in ('inkrun-online','FolioNest/public','portal/updates'):
         changed.update(file.relative_to(ROOT).as_posix() for file in (ROOT/folder).rglob('*')
                        if file.is_file() and not any(p.startswith('.') for p in file.relative_to(ROOT).parts))

@@ -16,6 +16,7 @@
 <main id="workspace">
   <header class="top">
     <div class="brand"><img src="inkrun.svg" alt=""><strong>InkRun</strong></div>
+    <button data-do="copyAll" data-icon="copy" aria-label="复制全文" title="一键复制全文"></button>
     <button data-do="read" data-icon="book" aria-label="读书" title="读书"></button>
     <button data-do="find" data-icon="search" aria-label="查找替换"></button>
     <button data-do="new" data-icon="plus" aria-label="新建文件"></button>
@@ -24,7 +25,12 @@
   </header>
   <div class="tabline">
     <div id="tabs" role="tablist" aria-label="已打开的文件"></div>
+    <button data-do="copyParagraph" data-icon="paragraph" aria-label="复制当前段落" title="复制光标所在段落"></button>
+    <button data-do="speak" data-icon="speaker" aria-label="朗读" title="朗读选中内容或全文"></button>
     <button id="count" data-do="tabs" aria-label="标签列表"></button>
+  </div>
+  <div id="talkBar" hidden>
+    <span role="status"></span><button id="talkPause">暂停</button><button id="talkStop">停止</button>
   </div>
   <div id="mdbar" hidden aria-label="Markdown 写作工具"></div>
   <div id="format" hidden>

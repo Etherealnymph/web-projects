@@ -28,7 +28,10 @@ const stdio={name:'wasm-stdio',setup(build){
   });
 }};
 for(const name of ['sql-wasm.js','sql-wasm.wasm'])copy('node_modules/sql.js/dist/'+name,'sql/'+name);
-const used=new Set(['node_modules/sql.js']);
+copy('app/web/voice/mandarin.bin','mandarin.bin');
+await build({entryPoints:['app/web/voice/worker.js'],bundle:true,outfile:dest+'voice.js',
+  minify:true,target:'chrome93',platform:'browser',format:'iife',legalComments:'inline'});
+const used=new Set(['node_modules/sql.js','node_modules/pinyin-pro']);
 for(const name of ['worker','main']) {
   const input='app/web/'+name+'.js';
   if(!existsSync(input)) continue;
@@ -39,9 +42,10 @@ for(const name of ['worker','main']) {
     if(match)used.add(match[1]);
   }
 }
-const entries=['InkRun 1.3.1 · 开源许可与来源',
+const entries=['InkRun 1.4.0 · 开源许可与来源',
   'Pyodide 0.27.7 · MPL-2.0\nhttps://github.com/pyodide/pyodide/tree/0.27.7\nCPython 3.12.7\nhttps://github.com/python/cpython/tree/v3.12.7\n以上组件以原始构建形式分发，源代码见相应链接。'];
 if(existsSync('app/notices')) for(const file of readdirSync('app/notices')) entries.push(read('app/notices/'+file));
+entries.push(read('app/web/voice/NOTICE.txt'));
 const licenses=new Map();
 for(const dir of [...used].sort()) {
   const pkg=JSON.parse(read(dir+'/package.json'));

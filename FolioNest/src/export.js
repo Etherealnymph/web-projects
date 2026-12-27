@@ -1,3 +1,4 @@
+import {pageSize,visibleInk} from './stationery.js';
 import {download,frame} from './host.js';
 import {notesText,pageLabel,clip} from './core.js';
 import {payload,jsonCopy} from './library.js';
@@ -5,19 +6,30 @@ import {paint,paper,boardFrame,W,H,grid,decodePhoto} from './draw.js';
 import {PDFDocument,degrees} from 'pdf-lib';
 const safeName=s=>s.replace(/[\\/:*?"<>|\x00-\x1f]/g,'_').slice(0,90);
 const blob=(canvas,type='image/png')=>new Promise((ok,no)=>canvas.toBlob(b=>b?ok(b):no(Error('图像导出失败。')),type,.92));
-function inkPage(b,n,p,w,h,transparent=false){
+export function inkPage(b,n,p,w,h,transparent=false){
+  const recipe=n.papers?.[p],size=pageSize(recipe);
+  if(size)h=Math.round(w*size[1]/size[0]);
   const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
   const g=canvas.getContext('2d');
   if(b.kind==='board'){
-    const actions=n.ink[p]||[],{x,y,s}=boardFrame(actions,w,h,true);
-    g.fillStyle='#fffefa';g.fillRect(0,0,w,h);
-    grid(g,n.styles[p]||n.styles[0],w,h,{x,y,s},false);
+    const actions=visibleInk(n,p);
+    const frame=size?{x:0,y:0,s:w/size[0]}:boardFrame(actions,w,h,true);
+    if(size){
+      const guide={tool:'rect',size:1,points:[[0,0],[size[0]/W,size[1]/H]]};
+      const fit=boardFrame([...actions,guide],w,h);
+      if(actions.some(a=>a.points.some(([x,y])=>x*W<0||x*W>size[0]||y*H<0||y*H>size[1])))Object.assign(frame,fit);
+    }
+    const {x,y,s}=frame;
+    const bg=recipe?.background&&recipe.background!=='auto'?recipe.background:'#fffefa',d=parseInt(bg.slice(1),16);
+    const dark=(d>>16)*299+(d>>8&255)*587+(d&255)*114<128000;
+    g.fillStyle=bg;g.fillRect(0,0,w,h);
+    grid(g,n.styles[p]||n.styles[0],w,h,frame,dark,recipe);
     g.translate(x,y);g.scale(s,s);
-    for(const a of actions)paint(g,a,W,H);
+    for(const a of actions)paint(g,a,W,H,dark?'dark':'light');
     return canvas;
   }
   if(!transparent)paper(g,'blank',w,h);
-  for(const stroke of n.ink[p]||[])paint(g,stroke,w,h);
+  for(const stroke of visibleInk(n,p))paint(g,stroke,w,h);
   return canvas;
 }
 async function addRaster(doc,canvas,width=595){
@@ -87,7 +99,7 @@ async function makePDF(b,n,annotated,notify){
         const g=page.getContext('2d');g.font='24px sans-serif';g.fillStyle='#24524a';
         g.fillText(clip(b.title,45)+' · '+pageLabel(b,i),25,1762);
       }
-      await addRaster(doc,page);await frame();
+      await addRaster(doc,page,n.papers?.[i]?.format==='landscape'?842:595);await frame();
     }
   }
   if(n.entries.length||n.flags.length||!doc.getPageCount())await addNotes(doc,b,n);
@@ -101,6 +113,12 @@ export async function exportNotes(kind,b,n,p,progress){
   if(kind==='md')return download(new Blob([notesText(b,n)],{type:'text/markdown;charset=utf-8'}),name+'.md');
   if(kind==='txt')return download(notesText(b,n).replace(/^(?:##?|>) /gm,''),name+'.txt');
   if(kind==='json')return download(new Blob([jsonCopy({...b,cover:undefined},n)],{type:'application/json'}),name+'.folio.json');
+  if(kind==='bundle'){
+    const {packNotes}=await import('./bundle.js');
+    const archive=await packNotes(b,n,progress);
+    progress('正在保存笔记与附件…');
+    return download(archive,name+'.folio.zip');
+  }
   if(kind==='png')await preparePhotos(n,p);
   if(kind==='png')return download(await blob(inkPage(b,n,p,1800,2304)),name+'-'+(p+1)+'.png');
   if(kind==='pdf'||kind==='copy')return download(await makePDF(b,n,kind==='copy',progress),name+(kind==='copy'?' · 批注副本':'')+'.pdf');

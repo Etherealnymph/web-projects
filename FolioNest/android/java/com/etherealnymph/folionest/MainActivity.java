@@ -8,6 +8,7 @@ import android.content.res.Configuration;
 import android.net.Uri;
 import android.provider.DocumentsContract;
 import android.speech.tts.TextToSpeech;
+import android.speech.tts.UtteranceProgressListener;
 import android.util.Base64;
 import android.view.*;
 import android.webkit.*;
@@ -23,7 +24,7 @@ import javax.net.ssl.HttpsURLConnection;
 import static com.etherealnymph.folionest.Library.obj;
 
 public final class MainActivity extends Activity {
-    static final int DIRECTORY=40,IMPORT=41,EXPORT=42,RESTORE=43,CAMERA=44,PICTURE=45;
+    static final int DIRECTORY=40,IMPORT=41,EXPORT=42,RESTORE=43,CAMERA=44,PICTURE=45,ATTACHMENT=46,MIC_ACCESS=47;
     static final String HOME="https://folio.local/index.html";
     final ExecutorService files=Executors.newSingleThreadExecutor();
     final ExecutorService network=Executors.newFixedThreadPool(2);
@@ -32,8 +33,24 @@ public final class MainActivity extends Activity {
     final Handler ui=new Handler(Looper.getMainLooper());
     WebView browser;Library library;
     JSONObject pending;
+    ValueCallback<Uri[]> attachment;
+    PermissionRequest microphone;
+    boolean trustedAudio(PermissionRequest request){
+        return !dead&&browser!=null&&HOME.equals(browser.getUrl())
+            &&"https://folio.local".equals(request.getOrigin().toString().replaceFirst("/$",""))
+            &&request.getResources().length==1
+            &&PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(request.getResources()[0]);
+    }
+    @Override public void onRequestPermissionsResult(int requestCode,String[] permissions,int[] results){
+        super.onRequestPermissionsResult(requestCode,permissions,results);
+        if(requestCode!=MIC_ACCESS||microphone==null)return;
+        PermissionRequest request=microphone;microphone=null;
+        if(trustedAudio(request)&&results.length==1&&results[0]==android.content.pm.PackageManager.PERMISSION_GRANTED)
+            request.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});
+        else request.deny();
+    }
     volatile boolean dead;
-    TextToSpeech voice;String waiting;
+    TextToSpeech voice;JSONObject waiting;
     boolean voiceReady;
     @Override public void onCreate(Bundle state){
         super.onCreate(state);
@@ -47,6 +64,35 @@ public final class MainActivity extends Activity {
         s.setSupportZoom(false);s.setTextZoom(100);s.setDefaultTextEncodingName("UTF-8");
         s.setJavaScriptCanOpenWindowsAutomatically(false);s.setSupportMultipleWindows(false);
         browser.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS);
+        browser.setWebChromeClient(new WebChromeClient(){
+            @Override public boolean onShowFileChooser(WebView view,ValueCallback<Uri[]> callback,FileChooserParams options){
+                if(!HOME.equals(view.getUrl())||pending!=null||attachment!=null)return false;
+                String types=String.join(",",options.getAcceptTypes());
+                boolean media=types.contains("audio/")||types.contains("video/");
+                String[] accept=media?new String[]{"audio/*","video/*"}:
+                    types.contains("zip")?new String[]{"application/zip","application/x-zip-compressed","application/octet-stream"}:
+                    new String[]{"image/*","application/pdf"};
+                Intent intent=new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
+                    .setType("*/*").putExtra(Intent.EXTRA_MIME_TYPES,accept);
+                attachment=callback;
+                try{startActivityForResult(intent,ATTACHMENT);}
+                catch(Exception e){attachment=null;callback.onReceiveValue(null);}
+                return true;
+            }
+            @Override public void onPermissionRequest(PermissionRequest request){
+                if(!trustedAudio(request)||microphone!=null){request.deny();return;}
+                String permission=android.Manifest.permission.RECORD_AUDIO;
+                if(checkSelfPermission(permission)==android.content.pm.PackageManager.PERMISSION_GRANTED)
+                    request.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});
+                else{
+                    microphone=request;
+                    requestPermissions(new String[]{permission},MIC_ACCESS);
+                }
+            }
+            @Override public void onPermissionRequestCanceled(PermissionRequest request){
+                if(microphone==request)microphone=null;
+            }
+        });
         browser.setWebViewClient(new WebViewClient(){
             @Override public WebResourceResponse shouldInterceptRequest(WebView view,WebResourceRequest request){
                 Uri u=request.getUrl();
@@ -203,7 +249,7 @@ public final class MainActivity extends Activity {
                   attrs.screenBrightness=(float)m.optDouble("value",-1);
                   getWindow().setAttributes(attrs);reply(m,obj(),null);return;
               }
-              case "stopSpeech":waiting=null;if(voice!=null)voice.stop();reply(m,obj(),null);return;
+              case "stopSpeech":stopVoice();reply(m,obj(),null);return;
               case "speech":speech(m);return;
               case "minimize":moveTaskToBack(true);reply(m,obj(),null);return;
               case "quit":finish();return;
@@ -218,6 +264,13 @@ public final class MainActivity extends Activity {
     }
     @Override protected void onActivityResult(int code,int result,Intent data){
         super.onActivityResult(code,result,data);
+        if(code==ATTACHMENT){
+            ValueCallback<Uri[]> callback=attachment;attachment=null;
+            Uri file=result==RESULT_OK&&data!=null?data.getData():null;
+            boolean ok=!dead&&browser!=null&&HOME.equals(browser.getUrl())&&file!=null&&"content".equals(file.getScheme());
+            if(callback!=null)callback.onReceiveValue(ok?new Uri[]{file}:null);
+            return;
+        }
         JSONObject m=pending;pending=null;
         if(m==null||dead)return;
         if(result!=RESULT_OK||data==null){
@@ -293,58 +346,66 @@ public final class MainActivity extends Activity {
         }catch(Exception e){reply(m,null,"接口未响应或返回格式不兼容。");}
         finally{if(link!=null)link.disconnect();requests.remove(id);cancelled.remove(id);}
     }
-    static final String MELO="com.k2fsa.sherpa.onnx.tts.engine";
-    String engine;
+    // Optional system voice. A request completes on the engine callback, never
+    // on queue acceptance. The WebView falls back to its embedded voice.
     int generation;
-    float rate,pitch;
-    boolean hasMelo(){
-        Intent intent=new Intent(TextToSpeech.Engine.INTENT_ACTION_TTS_SERVICE).setPackage(MELO);
-        return !getPackageManager().queryIntentServices(intent,0).isEmpty();
+    void stopVoice(){
+        if(voice!=null)voice.stop();
+        if(waiting!=null)reply(waiting,null,"朗读已停止");
+        waiting=null;
+    }
+    void progress(String key,int state){
+        ui.post(()->{
+            if(dead||waiting==null||!key.equals(String.valueOf(waiting.optInt("id"))))return;
+            if(state==0){
+                browser.evaluateJavascript("window.folioSpeaking?.("+waiting.optInt("id")+")",null);
+                return;
+            }
+            try{reply(waiting,obj("done",state==1),null);}catch(Exception e){fail(waiting,e);}
+            waiting=null;
+        });
     }
     void speak(){
-        if(!voiceReady||waiting==null)return;
-        String text=waiting;waiting=null;
-        if(voice.setLanguage(text.matches("(?s).*[一-鿿].*")?Locale.SIMPLIFIED_CHINESE:Locale.ENGLISH)<0){
-            Toast.makeText(this,"当前引擎缺少对应语音，请切换引擎。",Toast.LENGTH_LONG).show();return;
-        }
-        voice.setSpeechRate(rate);voice.setPitch(pitch);voice.stop();
-        for(int i=0,start=0;i<text.length();i++){
-            char c=text.charAt(i);
-            if(i+1<text.length()&&(Character.isHighSurrogate(c)||i-start<139&&"。！？!?；\n".indexOf(c)<0&&(i-start<72||"、，,：.".indexOf(c)<0)))continue;
-            String part=text.substring(start,i+1).trim();start=i+1;
-            if(part.isEmpty())continue;
-            if(voice.speak(part,TextToSpeech.QUEUE_ADD,null,"folio"+i)==TextToSpeech.ERROR){
-                Toast.makeText(this,"语音服务不可用，请切换引擎。",Toast.LENGTH_LONG).show();break;
+        if(waiting==null||voice==null)return;
+        final String key=String.valueOf(waiting.optInt("id"));
+        try{
+            String text=waiting.optString("text");
+            Locale locale=text.matches("(?s).*[一-鿿].*")?Locale.SIMPLIFIED_CHINESE:Locale.ENGLISH;
+            if(!voiceReady||voice.setLanguage(locale)<0||voice.getVoice()==null||voice.getVoice().isNetworkConnectionRequired()){
+                progress(key,-1);return;
             }
-        }
+            voice.setSpeechRate((float)waiting.optDouble("rate",1));
+            voice.setPitch((float)waiting.optDouble("pitch",1));
+            if(voice.speak(text,TextToSpeech.QUEUE_FLUSH,null,key)==TextToSpeech.ERROR)progress(key,-1);
+        }catch(Exception e){progress(key,-1);}
     }
     void speech(JSONObject m)throws Exception{
-        if(waiting!=null||voice!=null&&voice.isSpeaking()){
-            voice.stop();waiting=null;reply(m,obj("message","已停止朗读。"),null);return;
-        }
-        String next=!m.optBoolean("system")&&hasMelo()?MELO:null;
-        waiting=m.optString("text");
-        rate=(float)m.optDouble("rate",1);pitch=(float)m.optDouble("pitch",1);
-        if(voice==null||!voiceReady||!java.util.Objects.equals(next,engine)){
-            if(voice!=null)voice.shutdown();
-            int token=++generation;engine=next;voiceReady=false;
-            voice=new TextToSpeech(this,status->runOnUiThread(()->{
-                if(dead||token!=generation)return;
-                voiceReady=status==TextToSpeech.SUCCESS;
-                if(!voiceReady){
-                    waiting=null;Toast.makeText(this,"语音初始化失败，请切换引擎。",Toast.LENGTH_LONG).show();
-                }else speak();
-            }),engine);
-        }else speak();
-        reply(m,obj("message",engine==null?"已请求系统朗读。":"已请求 MeloTTS 离线朗读。"),null);
+        if(m.optString("text").length()>400)throw new IOException("朗读片段过长");
+        stopVoice();
+        waiting=m;
+        if(voiceReady&&voice!=null){speak();return;}
+        if(voice!=null)voice.shutdown();
+        final int token=++generation;
+        voice=new TextToSpeech(this,status->ui.post(()->{
+            if(dead||token!=generation)return;
+            voiceReady=status==TextToSpeech.SUCCESS;
+            if(voiceReady)voice.setOnUtteranceProgressListener(new UtteranceProgressListener(){
+                public void onStart(String id){progress(id,0);}
+                public void onDone(String id){progress(id,1);}
+                public void onError(String id){progress(id,-1);}
+            });
+            speak();
+        }));
     }
     @Override public void onBackPressed(){
         if(browser!=null)browser.evaluateJavascript("if(window.folioBack)window.folioBack();",null);
         else super.onBackPressed();
     }
-    @Override protected void onPause(){super.onPause();waiting=null;if(voice!=null)voice.stop();}
+    @Override protected void onPause(){super.onPause();stopVoice();}
     @Override protected void onDestroy(){
         dead=true;
+        if(attachment!=null){attachment.onReceiveValue(null);attachment=null;}
+        if(microphone!=null){microphone.deny();microphone=null;}
         for(HttpsURLConnection link:requests.values())link.disconnect();
         requests.clear();files.shutdown();network.shutdownNow();
         if(voice!=null)voice.shutdown();

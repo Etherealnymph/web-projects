@@ -1,3 +1,4 @@
+import {narrate,pauseVoice,speaking,stopVoice} from './voice/voice.js';
 import './check-updates.js';
 import {reader,canRead,byName,mdToolbar} from './reader.js';
 import {linkResources} from './links.js';
@@ -13,7 +14,7 @@ const $=s=>document.querySelector(s);
 const all=s=>[...document.querySelectorAll(s)];
 const root=document.documentElement;
 const tabs=[],dirtySessions=new Set();
-const defaults={theme:'system',font:15,ui:15,width:0,tab:4,wrap:true,numbers:true,suggest:true,autoPair:true,keys:true,
+const defaults={speed:100,theme:'system',font:15,ui:15,width:0,tab:4,wrap:true,numbers:true,suggest:true,autoPair:true,keys:true,
   symbols:"{}:+-*&/\\()[];\"'=<>_#!|$%@\x60~^,?.",combos:''};
 let prefs={...defaults},night=false,view=null,active=null,ready=false,saving=false;
 let recent=[],snippets=[],running=null,warm=null,toastTimer,flushTimer,deadlineTimer,scrollTimer,dialogAction=null;
@@ -80,6 +81,7 @@ function update(u){
   tab.state=u.state;
   if(hasNextSnippetField(u.startState)!==hasNextSnippetField(u.state))syncFieldButton();
   if(changed(u)){
+    if(speaking())stopVoice();
     tab.dirty=true;
     tab.sample=false;tab.hint=false;
     if(tab.output)tab.output.stale=true;
@@ -124,6 +126,7 @@ function revealTab(){
   else if(item.right>box.right)strip.scrollLeft+=item.right-box.right;
 }
 function renderTabs(){
+  tabs.sort(byName);
   $('#tabs').innerHTML=[...tabs].sort(byName).map(t=>'<div class="tab'+(t.id===active?' active':'')+(t.dirty?' dirty':'')+'">'+
     '<button role="tab" aria-selected="'+(t.id===active)+'" data-do="select" data-id="'+t.id+'">'+
     icon(fileIcon(t.name))+'<span class="label">'+esc(t.name)+'</span></button>'+
@@ -132,6 +135,7 @@ function renderTabs(){
   revealTab();
 }
 function select(id,newly=false){
+  if(id!==active)stopVoice();
   if(warm&&warm.id!==id)releaseCompiler();
   if(id!==active&&running)stopRun('已切换文件，停止运行');
   if(active&&current()){
@@ -144,6 +148,7 @@ function select(id,newly=false){
   $('footer').hidden=empty;
   $('.tabline').hidden=empty;
   $('.top [data-do=find]').disabled=empty;
+  $('.top [data-do=copyAll]').disabled=empty;
   $('#empty').hidden=!empty;
   $('#mdbar').hidden=!['md','markdown'].includes(ext(t?.name||''));
   $('#format').hidden=ext(t?.name||'')!=='docx';
@@ -407,7 +412,39 @@ function newDialog(){
   }
   $('#filename').oninput=refresh;refresh();
 }
-const reading=reader({tabs,current,select,sourceFor,schedule,icon,notice:toast,
+async function copyWriting(text,part=false){
+  if(!text?.trim())return toast(part?'当前段落为空，请点选有文字的段落。':'当前文件为空。');
+  await call('copy',{text});
+  toast(part?'已复制当前段落':'已复制全文');
+}
+function editorParagraph(t){
+  const source=sourceFor(t),at=t.state.selection.main.head;
+  const head=source.lastIndexOf('\n',at-1)+1,tail=source.indexOf('\n',at);
+  if(!['md','markdown','rst'].includes(ext(t.name)))return source.slice(head,tail<0?undefined:tail);
+  const line=source.slice(head,tail<0?undefined:tail);
+  if(!line.trim()||/^\s*(?:#|[-*+] |\d+\. |>|\x60\x60\x60)/.test(line))return line;
+  const lines=source.split('\n'),pos=t.state.doc.lineAt(at).number-1;
+  const normal=i=>lines[i]?.trim()&&!/^\s*(?:#|[-*+] |\d+\. |>|\x60\x60\x60)/.test(lines[i]);
+  let a=pos,b=pos;while(normal(a-1))a--;while(normal(b+1))b++;
+  return lines.slice(a,b+1).join('\n');
+}
+function speakEditor(t){
+  if(speaking()){stopVoice();return}
+  const text=selected()||sourceFor(t);
+  const button=$('[data-do=speak]'),bar=$('#talkBar');
+  narrate(text,{rate:prefs.speed/100,notice:toast,change(state){
+    bar.hidden=state==='idle';
+    $('#talkPause').disabled=state==='loading';
+    $('#talkPause').textContent=state==='paused'?'继续':'暂停';
+    button.setAttribute('aria-label',bar.hidden?'朗读':'停止朗读');
+    button.setAttribute('aria-pressed',String(!bar.hidden));
+    button.innerHTML=icon(bar.hidden?'speaker':'stop');
+    if(!bar.hidden)$('#talkBar span').textContent=({loading:'准备语音…',playing:'正在朗读',paused:'已暂停'})[state]+' · '+t.name;
+  }});
+}
+$('#talkPause').onclick=pauseVoice;
+$('#talkStop').onclick=stopVoice;
+const reading=reader({copy:(text,part)=>safely(()=>copyWriting(text,part)),speed:()=>prefs.speed/100,tabs,current,select,sourceFor,schedule,icon,notice:toast,
   editAs:()=>safely(()=>saveAs(current(),true)),
   open:async()=>{flush();const opened=openFiles(await call('open'));return opened&&$('#shade').hidden;}
 });
@@ -417,6 +454,7 @@ function menu(){
   sheet('更多操作','<div class="tiles">'+tile('new','plus','新建')+tile('open','folder','打开')+tile('recent','clock','最近打开')+
     (t?tile('saveAs','saveAs','另存为')+tile('snippets','snippet','代码片段')+tile('info','info','文件信息'):'')+'</div>'+
     row('read','book','读书','文档、章节目录与阅读进度')+
+    (t?row('copyAll','copy','一键复制全文')+row('copyParagraph','paragraph','复制当前段落')+row('speak','speaker',speaking()?'停止朗读':'朗读选区或全文'):'')+
     (t&&canRead(t.name)?row('md','text','另存为 Markdown','将正文写入 .md 文件'):'')+
     row('chat','code','AI 编程','提问、写代码、配置 API')+
     (t?row('convert','snippet','代码转换','C 转 Python、TypeScript 转 JavaScript 与 AI 转换'):'')+
@@ -588,10 +626,12 @@ function customKeys(returnToSettings=false){
 function settings(){
   const check=(key,label)=>'<label class="setting">'+label+'<input type="checkbox" data-option="'+key+'" '+(prefs[key]?'checked':'')+'></label>';
   const range=(key,label,min,max)=>'<label class="setting">'+label+' <span id="size-'+key+'">'+prefs[key]+' px</span><input type="range" min="'+min+'" max="'+max+'" value="'+prefs[key]+'" data-option="'+key+'"></label>';
-  sheet('编辑器设置','<div class="release-stamp"><span>版本号 1.3.1</span><span>更新日期 2026-12-26</span></div><button type="button" data-eth-update="InkRun" data-installed="1.3.1" style="display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;line-height:1.4;width:100%;box-sizing:border-box;background:rgba(102,128,224,.15);color:inherit;padding:9px 14px;margin:10px auto;border:1px solid rgba(106,140,215,.5);border-radius:12px;font:inherit;cursor:pointer">检查更新</button><h3>主题</h3>'+chips('theme',[['system','跟随系统'],['light','日间'],['dark','夜间']],prefs.theme)+
+  sheet('编辑器设置','<div class="release-stamp"><span>版本号 1.4.0</span><span>更新日期 2026-12-27</span></div><button type="button" data-eth-update="InkRun" data-installed="1.4.0" style="display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;line-height:1.4;width:100%;box-sizing:border-box;background:rgba(102,128,224,.15);color:inherit;padding:9px 14px;margin:10px auto;border:1px solid rgba(106,140,215,.5);border-radius:12px;font:inherit;cursor:pointer">检查更新</button><h3>主题</h3>'+chips('theme',[['system','跟随系统'],['light','日间'],['dark','夜间']],prefs.theme)+
     '<h3>默认窗口宽度</h3>'+chips('width',[[0,'自适应'],[360,'360 dp'],[540,'540 dp'],[760,'760 dp']],prefs.width)+
     '<p class="note">工作区居中显示，宽度不会超过当前手机或分屏可用空间。</p>'+divider+
     range('font','编辑字号',11,28)+range('ui','界面字号',13,18)+
+    range('speed','朗读速度',65,155).replace(' px','%')+
+    '<p class="note">内置普通话 · Audio-CMN (CC BY-SA 4.0, 2015), Chen Wang, Hugo Pierre Lopez. 录音经裁剪和压缩，详见开源许可。</p>'+
     '<h3>缩进空格数</h3>'+chips('tab',[[2,'2 格'],[4,'4 格'],[8,'8 格']],prefs.tab)+
     check('wrap','代码自动换行')+check('numbers','显示行号与折叠')+check('suggest','代码补全')+
     check('autoPair','自动配对括号和引号')+check('keys','显示快捷字符栏')+
@@ -609,7 +649,7 @@ function settings(){
   all('[data-option]').forEach(e=>e.oninput=()=>{
     const key=e.dataset.option;
     prefs[key]=e.type==='checkbox'?e.checked:Number(e.value);
-    if(e.type==='range')$('#size-'+key).textContent=e.value+' px';
+    if(e.type==='range')$('#size-'+key).textContent=e.value+(key==='speed'?'%':' px');
     applySettings();
   });
 }
@@ -631,7 +671,7 @@ function color(){
     });
 }
 function help(){
-  sheet('关于 InkRun','<p>版本 1.3.1 · 本地文档与代码编辑器</p><h3>文件与草稿</h3><p>打开文件时可以长按多选。保存和另存为通过系统文件选择器指定位置。草稿、光标、片段和最近记录存储在本应用内。卸载或清除数据会移除这些记录，请先保存重要内容。</p>'+
+  sheet('关于 InkRun','<p>版本 1.4.0 · 本地文档与代码编辑器</p><h3>复制与朗读</h3><p>顶部双页图标复制全文。文件名旁的段落图标复制光标所在段，扬声器朗读选区或全文。读书时点选段落可复制或从该处开始听。语速可在编辑器设置中调整。</p><h3>文件与草稿</h3><p>打开文件时可以长按多选。保存和另存为通过系统文件选择器指定位置。草稿、光标、片段和最近记录存储在本应用内。卸载或清除数据会移除这些记录，请先保存重要内容。</p>'+
     '<h3>快捷输入</h3><p>横滑底部快捷栏选字符。点左侧调节按钮，或在编写工具里点“自定义快捷栏”。输入 prin 后点候选项即可插入对应语言的输出语句，光标会停在引号内。也可输入 ret 补全 return，输入 fo 选择循环模板。模板内按 ⇥ 或 Tab 跳到下一个位置。外接键盘可按 Tab 或回车确认，Esc 收起。</p>'+
     '<h3>变量和函数</h3><p>写下变量 areaWidth 或函数 areaOf 后，再输入 area 即可看到带类别的候选项。选中函数会补上括号，光标放在中间。原来已有的参数会保留。补全只读取当前文件，可离线使用。</p>'+
     '<h3>括号和引号</h3><p>键盘和快捷栏都支持自动配对。选中文字后输入左括号或引号即可包住选区。输入已有的右半边会跳过它，空配对中按退格会同时删除两边。可在编辑器设置中分别开关代码补全与自动配对。</p>'+
@@ -792,6 +832,9 @@ async function act(a,id=active){
     case 'open':flush();openFiles(await call('open'));break;
     case 'recent':listRecent();break;
     case 'read':reading.show();break;
+    case 'copyAll':if(t)await copyWriting(sourceFor(t));break;
+    case 'copyParagraph':if(t)await copyWriting(editorParagraph(t),true);break;
+    case 'speak':if(t)speakEditor(t);break;
     case 'md':if(t)await saveAs(t,true);break;
     case 'resources':{
       sheet('关联网页资源','<p>多选当前网页引用的样式、脚本、图片和字体。只在本次打开期间用于预览。请只为可信网页授权需要的文件。</p>'+

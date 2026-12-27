@@ -100,7 +100,7 @@ kbd{margin-left:auto;background:var(--field);border:1px solid var(--line);color:
 .sort option{background:var(--surface)}
 .viewSwap{border-left:1px solid var(--line);padding-left:12px;display:flex;gap:2px;height:23px;align-items:center}
 .viewSwap .icon{height:33px;width:33px}
-.books.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(146px,15.4cqw,184px),1fr));gap:22px clamp(18px,2.8cqw,38px)}
+.books.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--book-min,114px),1fr));gap:18px 19px}
 .bookCard{min-width:0;position:relative;isolation:isolate}
 .cardCore{display:flex;align-items:stretch;flex-direction:column;width:100%;min-width:0;text-align:left;gap:13px}
 .cover,.miniBoard{display:flex;flex:none;position:relative;isolation:isolate;aspect-ratio:.71;background:#d6dfda;overflow:hidden;container-type:inline-size;color:white;width:100%;border-radius:4px 9px 9px 4px;box-shadow:0 4px 7px #20352e16,0 1px 2px #0b282321,inset 1px 1px #fff4;transition:transform .23s ease,box-shadow .23s ease;pointer-events:none}
@@ -233,7 +233,7 @@ dialog::backdrop,.scrim{background:rgba(17,30,30,.36);backdrop-filter:blur(2px)}
 }
 @container shelf (max-width:780px){
  .searchBox kbd{display:none}.searchBox{width:205px;max-width:33%}
- .books.grid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:19px 20px}
+ .books.grid{grid-template-columns:repeat(auto-fill,minmax(var(--book-min,111px),1fr));gap:17px 15px}
  .wrap{padding-inline:22px}
  .readingHero{min-height:180px;padding:20px;gap:20px}
  .poster{width:99px}.panorama{left:3%}

@@ -1,16 +1,42 @@
-# SimQuest · 仿真闯关
+# SimQuest · 芯片漫游 2.0.0
 
-[开始练习](index.html) · [语句速查](COMMANDS.md) · [联动扫描](index.html#steptran) · [手机示波器](assets/mobile.jpg) · [版本记录](release.js)
+[进入电路板](index.html) · [Windows 与离线网页](../tools/SimQuest-2.0.0.zip) · [双语仿真实验室](lab.html) · [语句速查](COMMANDS.md) · [手机画面](assets/mobile.jpg)
 
-直接打开 `index.html`，无需安装仿真器。初始界面为中文、深色。右上角设置可切换 English、浅色或跟随系统，也可调整字号与窗口宽度。进度、收藏、草稿和闪电挑战最佳成绩保存在当前浏览器。
+![整板与巡检探针](assets/board.jpg)
 
-![瞬态分析、RC 电路、生成语句与波形预览](assets/preview.jpg)
+2026-12-27 更新。点发光的元件标记，探针会自动靠近。按 F 检查所选器件，或在整块 PCB、局部跟随和第一视角之间切换。进入 U1 后可以在逻辑单元、时钟电路和存储阵列之间移动。
+
+- 拖动环视，滚轮缩放。WASD 或方向键移动，Q 下降，E 上升，Shift 加速。移动会取消自动导航。触屏使用左侧摇杆、右侧升降按钮和双指缩放。
+- 按 V 切换相机，C 回全局，M 打开任务图谱，H 隐藏操作区，R 重新挑战。点「进入芯片」下潜到芯片内部，点「返回 PCB」回到主板。
+- 点亮「走线」后直接点铜线，或按 B 从 11 条板上网络、5 条片内网络中选一条。拖动滑杆巡线，按 V 换第一视角。可随时移动探针接管操作。[查看巡线画面](assets/wire.jpg)。示波器显示较近端点的模型读数，进度表示沿线距离，动画速度没有电路传播时延含义。
+- 自由探索可以测点、观察各层走线、切换热成像、模拟故障。波形和温度由用于教学的简化电路模型驱动，芯片布局为示意。三维渲染需要 WebGL，资源随包提供。
+
+| 任务 | 可观察的变化 |
+| --- | --- |
+| 唤醒主板 | 修复 F1，调整主控供电至 3.30 V |
+| 异常热斑 | 切到热成像，用读数找出短路的电容 |
+| 三线交叉 | 在 J2 恢复时钟、数据、片选连接 |
+| 八十兆节拍 | 从 24 MHz 基准调出 80 MHz 时钟 |
+| 硅片加法器 | 选择两个逻辑门，对照四组输入的结果 |
+| 翻转的比特 | 用行列奇偶校验定位 SRAM 中的坏位 |
+| 全链路上线 | 联合检修电源、信号和片内电路 |
+| 断线追踪 | 根据方向、距离和探测脉冲找出主板、芯片内的三处断线 |
+
+![芯片内部的时钟、运算核心和存储阵列](assets/die.jpg)
+
+[断线追踪](assets/trace.jpg) · [分层走线](assets/preview.jpg) · [版本记录](release.js)
+
+在 simquest 目录运行 node tests/board.test.cjs 检查电路模型和 128 组初始状态。运行 python tests/spatial.py 以实际浏览器操作完成八组任务。
+
+## 双语仿真实验室
+
+打开[仿真实验室](lab.html)，或在三维场景中按 M 后点「电路与 IC 实验室」。已有实验书签仍能跳到相应练习。设置可切换英文、日间、夜间或跟随系统，也能调整字号与窗口宽度。进度、收藏、草稿和闪电挑战记录保存在当前浏览器。
 
 ## 从瞬态到扫参
 
-1. 打开 [瞬态分析](index.html#tran)，将停止时间改为 12 ms，最大步长改为 5 µs，观察三个充放电周期。也可以点铅笔输入 `.tran 0 12m 0 5u`。
-2. 切到 [参数扫描](index.html#step)，改变三个电阻值。各条曲线使用相同的电源和电容。点图例可逐条隐藏曲线，移动游标读出同一时刻的电压。
-3. 在 [联动扫描](index.html#steptran) 里一次配置两条语句。`.tran` 决定时间响应的计算范围与步长上限，`.step` 让同一分析对不同参数值重复执行。下面的例子对三个电阻值各算 12 ms。
+1. 打开 [瞬态分析](lab.html#tran)，将停止时间改为 12 ms，最大步长改为 5 µs，观察三个充放电周期。也可以点铅笔输入 `.tran 0 12m 0 5u`。
+2. 切到 [参数扫描](lab.html#step)，改变三个电阻值。各条曲线使用相同的电源和电容。点图例可逐条隐藏曲线，移动游标读出同一时刻的电压。
+3. 在 [联动扫描](lab.html#steptran) 里一次配置两条语句。`.tran` 决定时间响应的计算范围与步长上限，`.step` 让同一分析对不同参数值重复执行。下面的例子对三个电阻值各算 12 ms。
 
 ```spice
 * RC sweep
@@ -30,10 +56,10 @@ C1 out 0 470n
 
 | 分区 | 环境 | 关卡 | 示例 |
 | --- | --- | ---: | --- |
-| 电路仿真 | LTspice | 60 | [交流响应](index.html#ac)、[传播延时](index.html#trig)、[RMS](index.html#measRMS)、[定频增益](index.html#acgain)、[扫参噪声](index.html#sweepnoise) |
-| 模拟 IC | Cadence Spectre | 25 | [瞬态分析](index.html#sptran)、[等间隔取样](index.html#spstrobe)、[片上谐振](index.html#spl)、[MOS](index.html#spmos) |
-| 数字 IC | SystemVerilog | 35 | [时钟](index.html#svclock)、[非阻塞采样](index.html#svnegedge)、[异步复位](index.html#svasync)、[断言](index.html#svassert) |
-| 数字 IC | ModelSim | 8 | [编译](index.html#dovlog)、[加载](index.html#dovsim)、[添加波形](index.html#doaddwave)、[强制激励](index.html#doforce) |
+| 电路仿真 | LTspice | 60 | [交流响应](lab.html#ac)、[传播延时](lab.html#trig)、[RMS](lab.html#measRMS)、[定频增益](lab.html#acgain)、[扫参噪声](lab.html#sweepnoise) |
+| 模拟 IC | Cadence Spectre | 25 | [瞬态分析](lab.html#sptran)、[等间隔取样](lab.html#spstrobe)、[片上谐振](lab.html#spl)、[MOS](lab.html#spmos) |
+| 数字 IC | SystemVerilog | 35 | [时钟](lab.html#svclock)、[非阻塞采样](lab.html#svnegedge)、[异步复位](lab.html#svasync)、[断言](lab.html#svassert) |
+| 数字 IC | ModelSim | 8 | [编译](lab.html#dovlog)、[加载](lab.html#dovsim)、[添加波形](lab.html#doaddwave)、[强制激励](lab.html#doforce) |
 
 ## 读图与闯关
 

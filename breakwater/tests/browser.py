@@ -11,6 +11,21 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def check_difficulty(page, address):
+    page.goto(address)
+    assert page.locator("#level [aria-pressed=true]").inner_text() == "轻松"
+    page.locator("#level button").first.click()
+    page.locator("#go").click()
+    page.locator("#pause").click()
+    assert page.locator("#pauseLevel [aria-pressed=true]").inner_text() == "训练"
+    page.locator("#pauseLevel button").last.click()
+    page.locator("#resume").click()
+    page.locator("#pause").click()
+    page.locator("#quit").click()
+    page.reload()
+    assert page.locator("#level [aria-pressed=true]").inner_text() == "挑战"
+
+
 def check_presets(page, address):
     page.goto(address + "/#beach")
     for key, expected in [("beach", [0, 4, 1]), ("carrier", [1, 2, 0]),
@@ -40,6 +55,7 @@ def check(browser, address):
         page.on("websocket", lambda ws, i=i: ws.on(
             "framereceived", lambda raw: received[i].append(json.loads(raw))))
         if i == 0:
+            check_difficulty(page, address)
             check_presets(page, address)
             page.locator("#ride").select_option(index=0)
             page.locator("#code").fill("east-5")
@@ -53,6 +69,8 @@ def check(browser, address):
         page.locator("#hud").wait_for()
         hello = next(m for m in received[i] if m["type"] == "welcome")
         assert hello["key"] == "EAST-5" and hello["options"]["map"] == 0
+        assert hello["options"]["level"] == 2
+        assert not page.locator("#inGameLevel").is_visible()
         seats.append(hello["id"])
         if i == 0:
             page.locator("#pause").click()

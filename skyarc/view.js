@@ -35,9 +35,7 @@ window.SkyView = (s, cam, screen) => {
           return { point, ring, distance }
         })
       : []
-  const drones = [],
-    ammo = [],
-    blasts = []
+  const drones = []
   const shadow = ball(
     scene,
     new T.MeshBasicMaterial({ color: 0x040e1a, transparent: true, opacity: 0.46 }),
@@ -80,7 +78,9 @@ window.SkyView = (s, cam, screen) => {
     rev = s.rev,
     job = s.job,
     jobFired = -1
-  let oldCamera = -1
+  const weapons = AirWeapons(s, scene, scape, { projection, showText, path, circle, panel, c })
+  let oldCamera = -1,
+    bombTilt = 0
   function showText(txt, x, y, size = 14, ink = '#fff', align = 'center', weight = '600') {
     c.fillStyle = ink
     c.textAlign = align
@@ -251,6 +251,10 @@ window.SkyView = (s, cam, screen) => {
     c.setLineDash([4, 5])
     path([px, py, px + Math.sin(heading) * 128, py - Math.cos(heading) * 128], orange, 1.5)
     c.setLineDash([])
+    for (const m of s.exercise.targets) {
+      const a = local(s, m)
+      circle(px + a.x * k, py + a.z * k, 3, orange, true, 1.8)
+    }
     for (const e of s.enemies) {
       const a = local(scape.origin, e)
       circle(px + (a.x - pos.x) * k, py + (a.z - pos.z) * k, 3, '#ff7065')
@@ -273,11 +277,12 @@ window.SkyView = (s, cam, screen) => {
       c.setTransform(sc, 0, 0, sc, 0, 0)
     }
     c.clearRect(0, 0, w, h)
-    const mobile = w <= 960 || matchMedia('(pointer:coarse)').matches,
+    const mobile = prefs.state.input === 'touch' || w <= 960 || matchMedia('(pointer:coarse)').matches,
       small = w < 530,
       center = w / 2,
       mid = h / 2
-    const a = s.guidance,
+    const focus = s.exercise.targets[0] || s.enemies.find((p) => p.id === s.lockID)
+    const a = focus || s.guidance,
       d = distance(s, a),
       rel = wrap(bearing(s, a) - s.heading)
     const agl = Math.max(0, s.alt - groundAt(s)),
@@ -288,7 +293,13 @@ window.SkyView = (s, cam, screen) => {
         ? '光环 ' + Math.min(6, s.job + 1) + '/6'
         : s.task === 3
           ? '救援 ' + s.job + '/5'
-          : a.code + ' · ' + a.name
+          : s.task === 5
+            ? '敌机拦截 ' + s.job + '/6'
+            : s.task === 6
+              ? '靶场投弹 ' + s.job + '/4'
+              : focus
+                ? '拦截演练 · 击落 ' + s.exercise.kills
+                : a.code + ' · ' + a.name
     const y = mobile ? (w > 730 ? 37 : 79) : 36
     if (!small) {
       const size = mobile ? 68 : 133
@@ -334,6 +345,7 @@ window.SkyView = (s, cam, screen) => {
     let taken = []
     const sy = mid - (h < 430 ? 8 : 35)
     for (const a of scape.labels) {
+      if (s.exercise.intercept || s.task === 6) break
       if (s.task === 4 && a.hub && a.hub.code === s.target.code) continue
       const spot = projection(a)
       if (!spot || spot.y < labelY + 44 || spot.y > h * 0.78) continue
@@ -372,16 +384,24 @@ window.SkyView = (s, cam, screen) => {
       c.strokeStyle = locked && s.lock >= 0.99 ? '#f43b19' : '#ffc260'
       c.lineWidth = 2
       c.strokeRect(q.x - radius, q.y - radius, radius * 2, radius * 2)
-      panel(q.x - 50, q.y - radius - 22, 100, 19)
+      const tag = clamp(q.x, 54, w - 54)
+      panel(tag - 50, q.y - radius - 22, 100, 19)
       showText(
-        (e.boss ? '旗舰 ' : '无人机 ') + Math.round(distance(s, e)) + ' m',
-        q.x,
+        (e.boss ? '领队 ' : s.task === 3 ? '无人机 ' : locked && s.lock >= 0.98 ? '已锁定 ' : '敌机 ') +
+          Math.round(distance(s, e)) +
+          ' m',
+        tag,
         q.y - radius - 12,
         11,
       )
-      if (locked) panel(q.x - radius, q.y + radius + 5, radius * 2 * s.lock, 4, '#ff6c45')
+      if (locked) {
+        panel(q.x - radius, q.y + radius + 5, radius * 2, 4, '#323948')
+        panel(q.x - radius, q.y + radius + 5, radius * 2 * s.lock, 4, '#ff6c45')
+      }
+      if (e.max && e.hp < e.max)
+        panel(q.x - radius, q.y - radius - 3, (radius * 2 * e.hp) / e.max, 3, '#b9ff94')
     }
-    if (s.view === 1) cockpit(mobile)
+    if (s.view === 1 && !s.exercise.follow) cockpit(mobile)
     if (!mobile) radar(pos)
     for (let i of [-1, 1]) {
       const bx = i > 0 ? w - (small ? 47 : 73) : small ? 47 : 73
@@ -422,15 +442,7 @@ window.SkyView = (s, cam, screen) => {
       panel(w - 198, 99, 164, 5, '#364e5c')
       panel(w - 198, 99, 164 * clamp(s.hp / s.maxHp, 0, 1), 5, '#85f4cc')
     }
-    if (s.view < 2) {
-      const gy = s.view === 1 ? mid : h * 0.424
-      circle(center, gy, 6, '#ffffffd9', true, 1.7)
-      path(
-        [center - 24, gy, center - 7, gy, center, gy + 4, center + 7, gy, center + 24, gy],
-        '#ffffffde',
-        1.8,
-      )
-    }
+    weapons.render(w, h, small, mobile, labelY)
     let hint = s.noteTime > 0 ? s.note : ''
     if (s.phase === '失速') hint = '失速 · 推油门并压低机头'
     else if (!s.grounded && agl < 130 && s.vs < -3 && !s.gear) hint = '低空警告 · 放下起落架'
@@ -440,15 +452,19 @@ window.SkyView = (s, cam, screen) => {
     }
     if (hint) {
       const y = small
-        ? Math.min(h - 147, mid + Math.max(82, h * 0.21))
+        ? Math.min(h - 207, mid + Math.max(82, h * 0.21))
         : h * (s.view === 1 ? 0.62 : 0.78)
       c.font = '14px "Microsoft YaHei"'
       const len = Math.min(w - 26, c.measureText(hint).width + 48)
       panel(center - len / 2, y - 16, len, 32)
-      showText(hint, center, y, small ? 11 : 13, '#ffe5b1')
+      c.save()
+      c.translate(center, y)
+      c.scale(Math.min(1, (len - 12) / Math.max(1, c.measureText(hint).width)), 1)
+      showText(hint, 0, 0, small ? 11 : 13, '#ffe5b1')
+      c.restore()
     }
   }
-  function draw(dt) {
+  function draw(dt, keys = {}) {
     const pos = scape.update(cam)
     const q = plane.root
     q.position.set(pos.x, s.alt + plane.lift, pos.z)
@@ -456,7 +472,7 @@ window.SkyView = (s, cam, screen) => {
     plane.gear.position.y = (1 - s.gearPosition) * 1.76
     plane.gear.visible = s.gearPosition > 0.2
     plane.blades.rotation.z += dt * Math.max(8, s.speed)
-    plane.engines.visible = s.throttle > 0.92 && s.speed > s.model.rotate
+    plane.update(dt, keys, s, prefs.calm)
     q.visible = s.view !== 1
     shadow.position.set(pos.x, groundAt(s) + 0.7, pos.z)
     shadow.rotation.y = -s.heading
@@ -473,8 +489,31 @@ window.SkyView = (s, cam, screen) => {
       orbit *= Math.exp(-dt * 3)
       elev *= Math.exp(-dt * 3)
     }
+    const e = s.exercise
+    const aimSlope = e.sight && e.aim ? Math.atan2(s.alt - e.aim.alt, Math.max(10, e.aim.range)) : 0
+    bombTilt = mix(
+      bombTilt,
+      aimSlope > 0 ? clamp(aimSlope + 0.135, 0.19, 1.05) : 0,
+      prefs.calm ? 1 : Math.min(1, dt * 5.2),
+    )
     cam.position.copy(q.position)
-    if (s.view === 1) {
+    const dropped = e.follow && s.shots.find((p) => p.bomb && p.serial === e.dropId)
+    const hit = e.follow && e.lastImpact && s.time - e.lastImpact.at < 1.1 ? e.lastImpact : null
+    if (e.follow && !dropped && !hit) e.follow = false
+    if (e.follow) {
+      const target = dropped || hit
+      const floor = groundAt(target)
+      const point = local(scape.origin, target)
+      const k = clamp(target.alt - floor, 0, 245)
+      const angle = (dropped?.heading ?? s.heading) + 0.55
+      const dest = vec(point.x, target.alt + 2 + (hit ? 34 : 0), point.z)
+      cam.position
+        .copy(dest)
+        .add(
+          vec(-Math.sin(angle) * (382 - 1.32 * k), 160 - 0.535 * k, Math.cos(angle) * (382 - 1.32 * k)),
+        )
+      cam.lookAt(dest)
+    } else if (s.view === 1) {
       cam.rotation.copy(q.rotation)
       cam.rotateY(-orbit)
       cam.rotateX(-elev)
@@ -482,7 +521,11 @@ window.SkyView = (s, cam, screen) => {
       cam.translateZ(-4.3 * d)
     } else {
       const az = s.heading + orbit + (s.view === 2 ? 1.09 : 0),
-        tilt = clamp((s.view === 3 ? 1.26 : 0.274) - s.pitch * 0.63 + elev, -1.23, 1.48)
+        tilt = clamp(
+          (s.view === 3 ? 1.26 : 0.274 + (s.view === 0 ? bombTilt : 0)) - s.pitch * 0.63 + elev,
+          -1.23,
+          1.48,
+        )
       const radius = dist * (s.view === 3 ? 1.82 : 1)
       cam.position.add(
         vec(
@@ -541,25 +584,11 @@ window.SkyView = (s, cam, screen) => {
         return a.root
       },
       (o, e) => {
-        o.rotation.y = -e.angle
-        o.scale.setScalar(e.boss ? 5 : 2)
+        o.rotation.set(e.pitch || 0, -e.angle, e.bank || 0, 'YXZ')
+        o.scale.setScalar(e.boss ? 4.1 : 2.45)
       },
     )
-    pool(
-      ammo,
-      s.shots,
-      () => ball(scene, mat(0xff7636, true), 0, 0, 0, 1, 1, 1),
-      (o, a) => {
-        o.rotation.set(a.pitch || 0, -a.heading, 0, 'YXZ')
-        o.scale.set(2.6, 2.6, 16)
-      },
-    )
-    pool(
-      blasts,
-      s.explosions,
-      () => ball(scene, mat(0xff9b36, true), 0, 0, 0, 1, 1, 1, 8),
-      (o, e) => o.scale.setScalar(53 * e.life),
-    )
+    weapons.sync(pool)
     if (s.rev !== rev) {
       fx(760, 0.18, 0.4, true)
       rev = s.rev
@@ -583,10 +612,10 @@ window.SkyView = (s, cam, screen) => {
     hud(pos)
     if (frame++ % 6 === 0) {
       $('speed').textContent = s.rate + '×'
-      $('auto').setAttribute('aria-pressed', String(s.auto))
+      weapons.refresh()
       $('gear').setAttribute('aria-pressed', String(s.gear))
       $('gear').textContent = s.gear ? '收轮' : '放轮'
-      $('auto').textContent = s.auto ? '手动' : '领航'
+      $('speed').hidden = s.exercise.intercept || s.task === 6
     }
   }
   return {

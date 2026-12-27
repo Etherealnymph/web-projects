@@ -26,11 +26,23 @@ WINDOWS = {
     "Riftwing": ("Riftwing-Windows.zip", "Riftwing/Riftwing.exe"),
     "StreamHarbor": ("StreamHarbor-*-Windows-Android.zip", "Windows/StreamHarbor.exe"),
     "OrbitPix": ("OrbitPix-*-Windows-Android.zip", "OrbitPix-Windows.exe"),
-    **{n: (n+"-*.zip", n+"/"+n+".exe") for n in ("FolioNest", "FieldDrift", "Starbloom", "PocketArcade")},
+    **{n: (n+"-*.zip", n+"/"+n+".exe") for n in ("FolioNest", "FieldDrift", "SimQuest", "Starbloom", "PocketArcade")},
     "SakuraRoute": ("SakuraRoute.zip", "SakuraRoute/SakuraRoute.exe"),
 }
-WEB = {"FolioNest", "InkRun", "OrbitPix", "PocketArcade", "Riftwing", "Starbloom", "FieldDrift"}
-ANDROID = set(MODULES) | set(REMOTE)
+WEB = {"FolioNest", "InkRun", "OrbitPix", "PocketArcade", "Riftwing", "Starbloom", "FieldDrift", "SimQuest"}
+ANDROID = set(MODULES) | set(REMOTE) | {"PocketArcadeTablet"}
+NOTES = {
+    ("FolioNest","1.1.0"): ("内置离线朗读，支持跨章听书。改进跟手翻页、平板书架和旧版 WebView 的 PDF 导入。白板工具可收起，新增笔记模板、图层与随页录音，可将附件一起备份。",
+                           "Built-in offline Mandarin narration, drag-to-turn pages, a compact shelf, PDF compatibility fixes, collapsible tools, note templates, layers, media bookmarks and ZIP backups with recordings."),
+    ("InkRun","1.4.0"): ("一键复制全文或当前段落，按文件名 A–Z 自然排序。编辑和阅读时都能离线朗读、暂停和调速。",
+                       "Copy a document or a paragraph, sort by name and listen offline in both the editor and the reader."),
+    ("PocketArcadeTablet","2.4.4"): ("桌面图标改为不透明的白色底板。平板版可离线进入新版电磁场和芯片漫游。",
+                                    "Opaque white launcher background and offline access to the new 3D Field Drift and SimQuest games on tablets."),
+    ("FieldDrift","2.0.0"): ("新增三维电磁场自由漫游、三种视角、正负粒子对照、矢量叠加与截面采样。挑战七组任务或自行布置场源。",
+                            "Fly freely through E, D, B and H fields, compare opposite charges and cross sections and play seven missions or place your own sources."),
+    ("SimQuest","2.0.0"): ("新增三维 PCB 与芯片内部漫游、沿线巡检、八组电路故障任务，保留 128 个双语仿真实验。",
+                          "Explore a 3D PCB and silicon die, follow traces, solve eight diagnostic missions and revisit all 128 bilingual lab exercises."),
+}
 
 def pe_version(data):
     import pefile
@@ -101,6 +113,9 @@ def generate(name, stage, published, out):
     if "web" in doc and "windows" not in doc:
         doc.update(notes="设置中新增版本检查。刷新网页前请先保存工作。",
                    notesEn="Check for updates from Settings. Save your work before refreshing the page.")
+    version=doc["android"]["versionName"] if "android" in doc else doc["windows"]["version"]
+    if (name,version) in NOTES:
+        doc["notes"],doc["notesEn"]=NOTES[name,version]
     write_manifest(out/(name+".json"), doc)
     return doc
 

@@ -1,3 +1,4 @@
+import {narrate,pauseVoice,speaking,stopVoice} from './voice/voice.js';
 import MarkdownIt from 'markdown-it';
 import purify from 'dompurify';
 import {ext} from './files.js';
@@ -5,9 +6,19 @@ import {ext} from './files.js';
 export const canRead=name=>['txt','md','markdown','doc','docx','log','rst',''].includes(ext(name));
 const alpha=new Intl.Collator('en',{sensitivity:'base',numeric:true});
 const han=new Intl.Collator('zh-CN-u-co-pinyin',{sensitivity:'base',numeric:true});
+// Fixed groups and a stable tie-breaker keep A/Ａ and 2/02 deterministic in
+// mixed Chinese/Latin lists, including after renaming and session restoration.
+function key(value){
+  const name=value.trim().normalize('NFKC');
+  const stem=name.replace(/^[\s._\-()[\]【】]+/,'')||name;
+  const rank=/^\d/.test(stem)?0:/^[a-z]/i.test(stem)?1:/^[\u3400-\u9fff]/.test(stem)?2:3;
+  return {name,stem,rank};
+}
 export const byName=(a,b)=>{
-  const x=a.name.trim(),y=b.name.trim();
-  return (/^[\u3400-\u9fff]/.test(x)&&/^[\u3400-\u9fff]/.test(y)?han:alpha).compare(x,y);
+  const x=key(a.name),y=key(b.name);
+  const order=x.rank===2?han:alpha;
+  return x.rank-y.rank||order.compare(x.stem,y.stem)||order.compare(x.name,y.name)||
+    (a.name<b.name?-1:a.name>b.name?1:0);
 };
 const md=new MarkdownIt({html:false,linkify:true,typographer:false,breaks:true});
 md.renderer.rules.image=(tokens,i)=>md.utils.escapeHtml('〔'+(tokens[i].content||'插图')+'〕');
@@ -32,13 +43,14 @@ export function mdToolbar(toolbar,getView){
   });
 }
 
-export function reader({tabs,current,select,sourceFor,schedule,open,icon,editAs,notice}){
+export function reader({copy,speed,tabs,current,select,sourceFor,schedule,open,icon,editAs,notice}){
   const area=document.createElement('section');
   area.id='reading';area.hidden=true;area.setAttribute('aria-label','读书');
   document.body.append(area);
   area.innerHTML='<div class="read-head"><button id="toCode">'+icon('left')+'编辑</button><b id="bookTitle"></b><button id="toMd">写入 MD</button><button id="shelf">书架</button></div>'+
     '<aside id="books" hidden><strong>已打开 · A–Z</strong><div></div><button id="addBooks" class="soft">打开更多文件</button></aside>'+
     '<div class="read-head read-tools"><select aria-label="章节目录" id="outline"></select><button id="smaller" aria-label="减小读书字号">A−</button><button id="larger" aria-label="增大读书字号">A＋</button><button id="tone" aria-label="切换纸张颜色">纸色</button><button id="lookup" aria-label="搜索正文">'+icon('search')+'</button></div>'+
+    '<div class="read-head readerActions"><button id="readCopy">'+icon('copy')+'复制全文</button><button id="partCopy">'+icon('paragraph')+'复制本段</button><button id="listen">'+icon('speaker')+'朗读</button><button id="readPause" hidden>暂停</button></div>'+
     '<div id="readerFind" class="read-head" hidden><input type="search" aria-label="书内搜索" placeholder="搜索正文"><small></small><button id="prevHit">上一个</button><button id="nextHit">下一个</button></div>'+
     '<div id="bookPage" tabindex="0"><article></article></div><div class="read-head progress"><button id="backPage">上一页</button><input aria-label="阅读进度" type="range" min="0" max="1000"><output>0%</output><button id="nextPage">下一页</button></div>';
   const $=s=>area.querySelector(s),pane=$('#bookPage'),article=$('article'),toc=$('#outline'),shelf=$('#books');
@@ -77,7 +89,72 @@ export function reader({tabs,current,select,sourceFor,schedule,open,icon,editAs,
     if(!list.childElementCount)list.textContent='打开 TXT、Markdown 或 Word，即可在这里阅读。';
   }
   function pageBy(n){pane.scrollBy({top:n*Math.max(60,pane.clientHeight-54)});}
+  let activePart=null;
+  const blocks='p,h1,h2,h3,h4,h5,h6,li,pre,td,th,blockquote';
+  function choosePart(el){
+    activePart?.classList.remove('activePart');activePart=el;
+    activePart?.classList.add('activePart');
+  }
+  function currentPart(){
+    const box=pane.getBoundingClientRect();
+    if(activePart?.isConnected){
+      const r=activePart.getBoundingClientRect();
+      if(r.bottom>box.top&&r.top<box.bottom)return activePart;
+    }
+    const selection=getSelection();
+    if(!selection?.isCollapsed&&article.contains(selection?.anchorNode)){
+      const part=selection.anchorNode.parentElement?.closest(blocks);
+      if(part)return part;
+    }
+    const items=article.querySelectorAll('p,h1,h2,h3,h4,h5,h6,li,pre,td,th');
+    let lo=0,hi=items.length;
+    while(lo<hi){
+      const mid=(lo+hi)>>1;
+      if(items[mid].getBoundingClientRect().bottom<=box.top+4)lo=mid+1;else hi=mid;
+    }
+    return items[lo]||items[items.length-1];
+  }
+  $('#readCopy').onclick=()=>book&&copy(sourceFor(book));
+  $('#partCopy').onclick=()=>{
+    if(!book||!sourceFor(book).trim())return notice('当前文件为空。');
+    const part=currentPart();
+    choosePart(part);
+    copy(part?.innerText||'',true);
+  };
+  $('#readPause').onclick=pauseVoice;
+  $('#listen').onclick=()=>{
+    if(speaking()){stopVoice();return}
+    if(!book||!sourceFor(book).trim())return notice('当前文件为空。');
+    const selection=getSelection(),chosen=article.contains(selection?.anchorNode)&&selection?.toString().trim();
+    const part=currentPart();
+    const segments=[];
+    let body=chosen||'';
+    if(!chosen){
+      for(const el of article.querySelectorAll('p,h1,h2,h3,h4,h5,h6,li,pre,td,th')){
+        if(el.matches('li')&&el.querySelector('p'))continue;
+        if(part&&el!==part&&!(part.compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING))continue;
+        segments.push({at:body.length,el});
+        body+=el.innerText+'\n';
+      }
+    }
+    let i=0;
+    narrate(body,{notice,rate:speed(),change(state){
+      const idle=state==='idle';
+      $('#listen').setAttribute('aria-pressed',String(!idle));
+      $('#listen').innerHTML=icon(idle?'speaker':'stop')+(idle?'朗读':'停止');
+      $('#readPause').hidden=idle||state==='loading';
+      $('#readPause').textContent=state==='paused'?'继续':'暂停';
+    },onPhrase(at){
+      if(!segments.length)return;
+      while(i+1<segments.length&&segments[i+1].at<=at)i++;
+      const el=segments[i].el;
+      choosePart(el);
+      const rect=el.getBoundingClientRect(),box=pane.getBoundingClientRect();
+      if(rect.top<box.top||rect.bottom>box.bottom)pane.scrollTop+=rect.top-box.top-12;
+    }});
+  };
   function show(t=current()){
+    stopVoice();choosePart(null);
     const previous=book;
     if(previous)progress();
     if(!t||!canRead(t.name))t=tabs.filter(a=>canRead(a.name)).sort(byName)[0];
@@ -86,6 +163,7 @@ export function reader({tabs,current,select,sourceFor,schedule,open,icon,editAs,
     article.replaceChildren();book=t;heads=[];toc.replaceChildren(new Option('回到开头'));
     apply();$('#bookTitle').textContent=t?.name||'读书';
     $('#toMd').hidden=!t||['md','markdown'].includes(ext(t.name));
+    $('.readerActions').hidden=!t;
     if(!t){showShelf();$('#addBooks').focus();return;}
     if(t!==current())select(t.id);
     const text=sourceFor(t);
@@ -99,13 +177,16 @@ export function reader({tabs,current,select,sourceFor,schedule,open,icon,editAs,
       }
     }else{
       const re=/^(?:第[零〇一二三四五六七八九十百千万\d]+[卷章回部节篇]|chapter\s+\d+|附录)/i;
-      let lines=[];
-      const flush=()=>{if(!lines.length)return;const p=document.createElement('p');p.textContent=lines.join('\n');article.append(p);lines=[]};
+      const group=document.createDocumentFragment();
+      let blanks=0;
       for(const line of text.split('\n')){
-        if(line.length<90&&re.test(line.trim())){flush();const h=document.createElement('h2');h.textContent=line;article.append(h);}
-        else {lines.push(line);if(lines.length>=160)flush();}
+        if(!line.trim()){blanks++;continue}
+        const heading=line.length<90&&re.test(line.trim());
+        const node=document.createElement(heading?'h2':'p');
+        if(blanks)node.style.marginTop=Math.min(3,1+.4*blanks)+'em';
+        blanks=0;node.textContent=line;group.append(node);
       }
-      flush();
+      article.append(group);
     }
     if(!text.trim())article.textContent='文档还是空的。点「编辑」即可写入。';
     heads=[...article.querySelectorAll('h1,h2,h3,h4')].slice(0,3000);
@@ -120,6 +201,7 @@ export function reader({tabs,current,select,sourceFor,schedule,open,icon,editAs,
   }
   function close(){
     if(area.hidden)return;
+    stopVoice();choosePart(null);
     progress();area.hidden=true;document.querySelector('#workspace').inert=false;
     if(book)schedule(book,true);
     book=null;restoring=false;article.replaceChildren();heads=[];marks=[];$('#books div').replaceChildren();
@@ -179,7 +261,15 @@ export function reader({tabs,current,select,sourceFor,schedule,open,icon,editAs,
   $('#nextHit').onclick=()=>jump(1);$('#prevHit').onclick=()=>jump(-1);
   find.oninput=search;find.onkeydown=e=>{if(e.key==='Enter')jump(e.shiftKey?-1:1)};
   article.onclick=e=>{
-    const a=e.target.closest('a');if(!a)return;
+    const a=e.target.closest('a');
+    if(!a){
+      const part=e.target.closest(blocks);
+      if(part&&article.contains(part)){
+        if(speaking())stopVoice();
+        choosePart(part);
+      }
+      return;
+    }
     const href=a.getAttribute('href')||'';
     if(!href.startsWith('#'))return;
     e.preventDefault();

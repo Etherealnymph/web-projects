@@ -8,9 +8,11 @@
 
 [![游戏分区 · Games](../../guanlan-games.jpg)](https://etherealnymph.github.io/web-projects/portal/games.html)
 
-## 项目清单 (28)
+## 项目清单 (29)
 
-[四款网页游戏实测](verification.md) · [仿真语句速查](../../../../simquest/COMMANDS.md)
+[列车、战场与飞行实测](field-test.md) · [初版四款网页游戏实测](verification.md) · [仿真语句速查](../../../../simquest/COMMANDS.md)
+
+[手动发车](../../../../railvista/index.html?new=1) · [站台漫步](../../../../railvista/index.html?route=guinan&train=cr400bf&start=1&view=2&hour=8) · [蒸汽司炉](../../../../railvista/index.html?route=mist&train=night&view=2&hour=7&start=1) · [京沪高速巡航](../../../../railvista/index.html?route=city&train=cr400bfb&view=2&long=1&hour=9&mode=0) · [云岫列车 1.1 试驾](../../../../railvista/DRIVE-TEST.md) · [海岸车窗](../../../../railvista/index.html?route=sea&train=express&view=3&mode=1) · [精准停靠](../../../../railvista/index.html?route=mist&train=steam&mode=3&view=2) · [全线值乘](../../../../railvista/index.html?route=jingzhang&train=cr400bfc&mode=4&through=1) · [敌机拦截](../../../../skyarc/index.html#intercept) · [靶场投弹](../../../../skyarc/index.html#strike)
 
 《逐潮》和《群岛前线》都能从完整目录离线启动。点击或按键后启用声音，可在设置里分别调整配乐、事件音效、环境和移动声。联机站点需联网。
 
@@ -18,13 +20,14 @@
 
 | 项目 | 用途 | 资料或外站 |
 | --- | --- | --- |
-| 潮汐战线 · Breakwater | 从登陆艇跳上沙滩，呼叫火箭齐射，或从航母起飞。三张昼夜地图，单机 100 对 100，也可自建 25 对 25 房间。 | [打开](../../../../breakwater/index.html) · [说明](../../../../breakwater/README.md) |
-| 远空航线 · SkyArc | 飞过城市天际线，切换座舱查看仪表。用四款飞机练进近和穿环，完成速递与空域救援。 | [打开](../../../../skyarc/index.html) · [说明](../../../../skyarc/README.md) |
+| 云岫列车 · RailVista | 在 20 条中国大陆铁路上选择 40 套编组。手动发车，回中惰行或按 E 定速，进站后可下车走走。沿线可收集 264 枚车站印章。 | [打开](../../../../railvista/index.html) · [说明](../../../../railvista/README.md) |
+| 潮汐战线 · Breakwater | 从四档难度中选择，登陆夺点，驾驶坦克或从航母起飞。单机 100 对 100，局域网 25 对 25。 | [打开](../../../../breakwater/index.html) · [说明](../../../../breakwater/README.md) |
+| 远空航线 · SkyArc | 从 149 座机场起飞，观察地面城镇，练习进近与穿环。也能加入敌机拦截，用机枪、导弹和炸弹完成演练。 | [打开](../../../../skyarc/index.html) · [说明](../../../../skyarc/README.md) |
 | 信号之旅 · Signal Journey | 第一人称穿行 PCB，放置磁珠、运放与电阻抑制串扰。通过 ADC 判决，锁定频率，在射频窗口跃向接收芯片。 | [打开](../../../../signal-journey/index.html) · [说明](../../../../signal-journey/README.md) |
-| 仿真闯关 · SimQuest | 在波形上对照 .tran 瞬态分析和 .step 扫参。电路、模拟 IC、数字 IC 三组练习，支持中英切换和示例导出。 | [打开](../../../../simquest/index.html) · [说明](../../../../simquest/README.md) |
+| 芯片漫游 · SimQuest | 在三维 PCB 和芯片内排查电路故障，切换信号、热成像与分层视图。另含 128 个仿真实验。 | [打开](../../../../simquest/index.html) · [说明](../../../../simquest/README.md) |
 | 近月点 · PERILUNE | 驾驶登月舱挑战危海救援，回到故障前调整推力再试。 | [打开](../../../../lunar-descent/index.html) · [说明](../../../../lunar-descent/README.md) |
 | Starbloom | 骑乘青龙、凤凰等十二种坐骑，可跟随动物或用双滑杆自由飞行，探访星环、月宫与六段神话。 | [打开](../../../../starbloom/index.html) · [说明](../../../../starbloom/README.md) |
-| Field Drift | 穿越七条磁场航线或挑战无尽飞行，也可进入原版实验室。 | [打开](../../../../field-drift/index.html) · [说明](../../../../field-drift/README.md) |
+| Field Drift | 三维探测 E、D、B、H 矢量场、记录截面读数，挑战七组电磁任务。 | [打开](../../../../field-drift/index.html) · [说明](../../../../field-drift/README.md) |
 | Rune Relay | 切换符文规则，破解八道机关。 | [打开](../../../../PocketArcade/web/extra/runes.html) · [说明](../../../../PocketArcade/README.md) |
 | Hexbloom | 在六角花园布置种子，争夺花心。 | [打开](../../../../PocketArcade/web/extra/hex.html) · [说明](../../../../PocketArcade/README.md) |
 | Riftwing | 在行星环中追击敌机、拦截鱼雷，挑战旗舰。 | [打开](../../../../riftwing/index.html) · [说明](../../../../riftwing/README.md) |

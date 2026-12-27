@@ -4,23 +4,24 @@
 
 [下载中心](../portal/downloads.html) · [返回首页](../index.html) · [ZIP 校验清单](SHA256SUMS)
 
-共 21 款软件，包括 6 款 Android 应用、5 款双端软件和 10 款 Windows 软件。下载中心另有 3 个技能包和 4 份数学竞赛练习卷。手机可直接安装 APK。Windows 请先完整解压 ZIP，保留程序旁的运行库和资源文件。
+共 22 款软件，包括 6 款 Android 应用、5 款双端软件和 11 款 Windows 软件。下载中心另有 3 个技能包和 4 份数学竞赛练习卷。手机可直接安装 APK。Windows 请先完整解压 ZIP，保留程序旁的运行库和资源文件。
 
 | 平台 | 软件包 | 用途 |
 | --- | --- | --- |
-| Android | [InkRun 1.3.1](InkRun-1.3.1.zip) · [APK](../portal/assets/downloads/InkRun-1.3.1.apk) · [在线体验](../inkrun-online/index.html) | 读书和写 Markdown，按文件名排序。支持网页预览、多语言交互运行、自动补全和 AI 编程。 |
+| Android | [InkRun 1.4.0](InkRun-1.4.0.zip) · [APK](../portal/assets/downloads/InkRun-1.4.0.apk) · [在线体验](../inkrun-online/index.html) | 文件名按 A–Z 自然排序，一键复制全文或当前段落，内置离线朗读。支持分章阅读、Markdown 和多语言编程。 |
 | Android | [TaskHarbor 1.0.2](TaskHarbor-1.0.2.zip) · [APK](../portal/assets/downloads/TaskHarbor-1.0.2.apk) | 查看应用时长、流量与内存。授权 Shizuku 后可查看驻留进程并确认结束任务。 |
 | Android | [CourseFlow 1.3.3](CourseFlow-1.3.3.zip) · [APK](../portal/assets/downloads/CourseFlow-1.3.3.apk) | 查看课表，管理日程、笔记和待办。 |
 | Android | [GuanlanInsight 1.4.5](GuanlanInsight-1.4.5.zip) · [APK](../portal/assets/downloads/GuanlanInsight-1.4.5.apk) | 阅读体悟集、整理心得，按访问权限批量导出 Markdown，一键返回观澜。 |
 | Android | [DimScreen 1.1.3](DimScreen-1.1.3.zip) · [APK](../portal/assets/downloads/DimScreen-1.1.3.apk) | 通过悬浮球、快捷开关或桌面图标锁屏。 |
 | Android | [DimTap 1.1.3](DimTap-1.1.3.zip) · [APK](../portal/assets/downloads/DimTap-1.1.3.apk) | 轻触图标锁屏，长按调整显示设置。 |
-| Windows 与 Android | [FolioNest 1.0.4](FolioNest-1.0.4.zip) · [APK](../portal/assets/downloads/FolioNest-1.0.4.apk) · [在线体验](../FolioNest/index.html) | 支持连续跨章、横屏双页、柔性仿真翻页和悬浮工具栏。无限白板支持停笔规整、套索移动和分层书写。 |
-| Windows 与 Android | [鸿蒙平板版 2.4.3](../portal/assets/downloads/PocketArcadeTablet-2.4.3.apk) · [PocketArcade 2.4.1](PocketArcade-2.4.1.zip) · [APK](../portal/assets/downloads/PocketArcade-2.4.1.apk) | 101 款离线游戏和 42 个在线入口，可在应用内或默认浏览器打开。内置新版 Starbloom 等四款游戏，可骑乘并导入导出星图存档。 |
+| Windows 与 Android | [FolioNest 1.1.0](FolioNest-1.1.0.zip) · [APK](../portal/assets/downloads/FolioNest-1.1.0.apk) · [在线体验](../FolioNest/index.html) | 内置离线中文朗读，可连续跨章。仿真翻页跟随手指。平板书架更紧凑，设置单独一页。白板工具栏可收起，可备份模板、图层、随页录音与时间标记。 |
+| Windows 与 Android | [PocketArcade 通用版 2.4.1 ZIP](PocketArcade-2.4.1.zip) · [鸿蒙平板版 2.4.4](../portal/assets/downloads/PocketArcadeTablet-2.4.4.apk) · [平板版 ZIP](PocketArcadeTablet-2.4.4.zip) · [通用版 APK](../portal/assets/downloads/PocketArcade-2.4.1.apk) | 支持安装 APK 的鸿蒙平板请选择平板版。图标为白底，可离线玩电磁场和芯片漫游。通用版含 101 款离线游戏和 42 个在线入口。 |
 | Windows 与 Android | [OrbitPix 2.1.1](OrbitPix-2.1.1-Windows-Android.zip) · [APK](../portal/assets/downloads/OrbitPix-2.1.1.apk) · [视频剪辑](../OrbitPix/app/index.html#video) | 照片和视频画面离线识字，可提取字幕或接入语音转写。支持图像处理、多角度建模、剪辑、配音与双语字幕。 |
 | Windows 与 Android | [SakuraRoute 1.0.2](SakuraRoute.zip) · [APK](../portal/assets/downloads/SakuraRoute-1.0.2.apk) | 管理网站分流规则，查询域名解析地址和 IP 属地。手机端可导入、合并、另存配置。 |
 | Windows 与 Android | [StreamHarbor 1.0.3](StreamHarbor-1.0.3-Windows-Android.zip) · [APK](../portal/assets/downloads/StreamHarbor-1.0.3.apk) | 解析网页中的视频链接并保存到本机。支持 Windows x64 和 Android 10 及以上。 |
 | Windows | [Starbloom 2.2.1](Starbloom-2.2.1.zip) · [在线体验](../starbloom/index.html) | 骑乘 15 种动物，跟随飞行或双滑杆自由操控。探访月宫与地球城市，导出进度继续旅程。 |
-| Windows | [Field Drift 1.0.2](FieldDrift-1.0.2.zip) · [在线体验](../field-drift/index.html) | 在七条航线和无尽模式中穿越磁场。保留九个物理实验和场景编辑功能。 |
+| Windows | [Field Drift 2.0.0](FieldDrift-2.0.0.zip) · [在线体验](../field-drift/index.html) | 三种视角自由穿行，叠加 E、D、B、H 场线和截面。发射正负粒子对比轨迹，布置场源或完成七组挑战。 |
+| Windows | [SimQuest 2.0.0](SimQuest-2.0.0.zip) · [在线体验](../simquest/index.html) | 从整块 PCB 进入芯片内部，沿铜线测量信号，切换热图，完成八组巡检和维修任务。另有 128 个中英双语仿真实验。 |
 | Windows | [Inkdeck 1.0.2](Inkdeck-Windows-x64.zip) | 桌面画板，支持截屏、标注和导出。适用于 Windows x64。 |
 | Windows | [Riftwing 1.0.2](Riftwing-Windows.zip) | 太空射击游戏，含 Windows x64 程序与离线网页。 |
 | Windows | [CodexSwitcher 1.0.1](CodexSwitcher_WinEXE_Builder.zip) | 桌面账号快切，切换前检查 IP 属地，查看余量与重置时间。设置中可选择默认首页。 |
@@ -37,18 +38,18 @@
 - Android 和能安装 APK 的 HarmonyOS 支持下载新版或选择本地 APK。系统可能提示允许当前应用安装软件。更新器先核对包名、版本与签名，交给系统确认覆盖安装。签名或包名不同请保留原安装，不要卸载。
 - Windows 优先核对发布清单的签名和安装包摘要。便携版选择「退出后安装」，关闭原应用（包括托盘）后自动替换程序文件。DshPetHud 安装版使用 MSI 向导。程序以管理员身份运行时，请改用普通权限安装更新。
 - 桌面 Packages/updates 中有离线清单。下载过安装包时，可选择匹配的清单复用本地文件。网络不可用时显示本地版本，联网后请再检查。
-- 网页版会在确认后刷新当前页面。同一浏览器、同一站点下的本地存储继续保留。下载离线网页时，可通过下载中心获取新版本。
+- InkRun、FolioNest、Field Drift 和 SimQuest 网页版会显示更新说明与下载入口，由你决定何时打开。其他网页可按提示刷新。同一浏览器、同一站点下的本地存储继续保留。离线版可从下载中心获取新版本。
 
 ## Codex 技能
 
-[技能合集](analogic-skills.zip) · [游戏开发](game.zip) · [图标与软件界面](icon-palette.zip)。合集已包含两个单项包。下载清单包含全部 24 个 ZIP。
+[技能合集](analogic-skills.zip) · [游戏开发](game.zip) · [图标与软件界面](icon-palette.zip)。合集已包含两个单项包。校验清单覆盖当前下载页的 26 个 ZIP，包括 PocketArcade 单独打包的平板版。旧版本仍可按原链接下载。
 
 ## 校验下载
 
-在下载目录打开 PowerShell，运行以下命令，将结果与 [SHA256SUMS](SHA256SUMS) 中同名文件的一行比较。独立 APK、MSI 和便携版 ZIP 的校验值见[下载中心](../portal/downloads.html)页底。
+在下载目录打开 PowerShell，运行以下命令，将结果与 [SHA256SUMS](SHA256SUMS) 中同名文件的一行比较。[独立安装包校验清单](../portal/assets/downloads/SHA256SUMS)列出 APK、MSI 和便携版 ZIP，也可以在[下载中心](../portal/downloads.html)页底查看。
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath .\InkRun-1.3.1.zip
+Get-FileHash -Algorithm SHA256 -LiteralPath .\InkRun-1.4.0.zip
 ```
 
 ## 作者信息
@@ -64,5 +65,7 @@ Get-FileHash -Algorithm SHA256 -LiteralPath .\InkRun-1.3.1.zip
 | PermElevationTool | 主窗口底部 |
 | TaskHarbor、SakuraRoute、CodexSwitcher、LayerPin | 设置 |
 | FolioNest、InkRun、OrbitPix、StreamHarbor | 设置 |
-| Starbloom、Field Drift、PocketArcade、Riftwing | 游戏设置 |
+| Starbloom、Field Drift、SimQuest、PocketArcade、Riftwing | 游戏设置 |
 | GitHub Deploy、DeepSeekDSH | 设置或作者按钮 |
+
+[历史 ZIP 校验清单](SHA256SUMS-archive)仅用于核对旧版。上方表格列出当前版本。

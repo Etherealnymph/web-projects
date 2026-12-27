@@ -36,6 +36,35 @@
   select('map', worlds)
   select('ride', rides)
   select('role', loadouts)
+  let difficulty = 1
+  try {
+    const previousLevel = localStorage.getItem('breakwater.level')
+    if (previousLevel !== null && /^[0-3]$/.test(previousLevel)) difficulty = Number(previousLevel)
+  } catch {}
+  function levelUI() {
+    for (const id of ['level', 'pauseLevel']) {
+      const group = $(id)
+      for (const [i, el] of Array.from(group.children).entries())
+        el.setAttribute('aria-pressed', i === difficulty)
+    }
+    $('difficultyText').textContent = $('pauseLevelText').textContent = Field.levels[difficulty].hint
+  }
+  for (const id of ['level', 'pauseLevel'])
+    Field.levels.forEach((level, i) => {
+      const el = document.createElement('button')
+      el.textContent = level.name
+      el.onclick = () => {
+        if (online || ended) return
+        difficulty = i
+        if (playing && paused) b.setLevel(i)
+        try {
+          localStorage.setItem('breakwater.level', String(i))
+        } catch {}
+        levelUI()
+      }
+      $(id).append(el)
+    })
+  levelUI()
   const ix = (id) => $(id).selectedIndex
   const options = () => ({
     map: ix('map'),
@@ -43,7 +72,7 @@
     role: ix('role'),
     side: ix('side'),
     rule: ix('rule'),
-    level: ix('level'),
+    level: online ? 2 : difficulty,
     night: !!ix('night'),
     tickets: +$('tickets').value,
     size: [12, 25, 50, 100][ix('size')],
@@ -73,6 +102,7 @@
       ' 兵力'
     $('go').firstElementChild.textContent = online ? '创建或加入房间' : '进入战场'
     $('roomBox').hidden = !online
+    $('difficulty').hidden = online
     $('size').disabled = online
     $('error').hidden = true
     for (const [i, el] of Array.from($('network').children).entries())
@@ -306,6 +336,7 @@
       player.points +
       ' 分'
     $('again').hidden = online
+    $('inGameLevel').hidden = online
     share()
     $('resume').hidden = false
     $('menu').showModal()
@@ -349,6 +380,7 @@
       localStorage.setItem('breakwater.score', JSON.stringify(record))
     } catch {}
     $('tactics').close()
+    $('inGameLevel').hidden = true
     $('menuTitle').textContent = won ? '战斗胜利' : '战斗失利'
     $('result').textContent =
       '蓝军 ' +

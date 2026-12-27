@@ -1,7 +1,7 @@
 /* Small local helpers for the standalone WebGL game. Coordinates are in metres. */
 const Kit = (() => {
-  const T = THREE,
-    $ = (id) => document.getElementById(id),
+  let T
+  const $ = (id) => document.getElementById(id),
     clamp = (x, a, b) => Math.min(b, Math.max(a, x)),
     mix = (a, b, t) => a + (b - a) * t
   const rng = (seed) => () => {
@@ -153,6 +153,7 @@ const Kit = (() => {
       renderer = new T.WebGLRenderer({
         canvas,
         antialias,
+        logarithmicDepthBuffer: true,
         alpha: false,
         powerPreference: 'high-performance',
       })
@@ -228,129 +229,205 @@ const Kit = (() => {
       },
     }
   }
-  // Touch sticks, mouse drag, and optional pointer lock use the same control path.
-  function controls(canvas, { active, press, look, fire, lock = false }) {
-    const keys = new Set(),
-      stick = { x: 0, y: 0 }
-    let drag = null,
-      joyID = null
-    const clear = () => {
-      keys.clear()
-      drag = joyID = null
-      stick.x = stick.y = 0
-      fire?.(false)
-      if ($('stick')) $('stick').firstElementChild.style.transform = ''
+  // Keep keyboard, mouse and individual fingers independent. A tap between two
+  // frames must still move the rudder; held controls are sampled continuously.
+  function controls(canvas, { active, press, look }) {
+    const held = new Map(),
+      taps = new Map()
+    const stick = { x: 0, y: 0 }
+    const buffered = new Set([
+      'ArrowLeft',
+      'ArrowRight',
+      'ArrowUp',
+      'ArrowDown',
+      'KeyA',
+      'KeyD',
+      'KeyW',
+      'KeyS',
+      'ShiftLeft',
+      'Space',
+    ])
+    const alias = {
+      ShiftRight: 'ShiftLeft',
+      KeyJ: 'Space',
+      KeyK: 'KeyB',
+      KeyL: 'KeyF',
+      Numpad4: 'KeyA',
+      Numpad6: 'KeyD',
+      Numpad8: 'ArrowUp',
+      Numpad2: 'ArrowDown',
+      Equal: 'KeyW',
+      Minus: 'KeyS',
+      NumpadAdd: 'KeyW',
+      NumpadSubtract: 'KeyS',
     }
-    const onKey = (k, e) => {
-      if (!active() || e?.altKey || e?.ctrlKey || e?.metaKey) return
-      if (e?.target?.closest?.('input,textarea,select,[contenteditable="true"]')) return
-      if ((k === 'Enter' || k === 'Space') && e?.target?.closest?.('button,a')) return
-      if (!keys.has(k)) press?.(k)
-      keys.add(k)
-      if (k === 'Space' || k.startsWith('Arrow')) e?.preventDefault()
-    }
-    // Pointer actions return to the world. Tab focus still activates controls normally.
-    addEventListener('click', (e) => {
-      if (
-        e.detail &&
-        e.target.closest?.('button') &&
-        active() &&
-        !document.querySelector('dialog[open]')
-      )
-        canvas.focus({ preventScroll: true })
-    })
-    addEventListener('keydown', (e) => {
-      if (!e.repeat) onKey(e.code, e)
-    })
-    addEventListener('keyup', (e) => keys.delete(e.code))
-    addEventListener('blur', clear)
-    canvas.addEventListener('contextmenu', (e) => e.preventDefault())
-    canvas.addEventListener('pointerdown', (e) => {
-      if (!active()) return
-      if (e.button === 2) {
-        onKey('Aim')
-        return
-      }
-      if (e.pointerType === 'mouse' && fire) fire(true)
-      if (
-        lock &&
-        e.pointerType === 'mouse' &&
-        canvas.requestPointerLock &&
-        document.pointerLockElement !== canvas
-      ) {
-        try {
-          canvas.requestPointerLock()?.catch(() => {})
-        } catch {}
-      }
-      if (!drag) {
-        drag = { id: e.pointerId, x: e.clientX, y: e.clientY }
-        try {
-          canvas.setPointerCapture(e.pointerId)
-        } catch {}
-      }
-    })
-    document.addEventListener('pointermove', (e) => {
-      if (!active()) return
-      if (document.pointerLockElement === canvas) look?.(e.movementX, e.movementY)
-      else if (drag && e.pointerId === drag.id) {
-        look?.(e.clientX - drag.x, e.clientY - drag.y)
-        drag.x = e.clientX
-        drag.y = e.clientY
-      }
-    })
-    function up(e) {
-      if (e.button === 2) keys.delete('Aim')
-      if (drag?.id === e.pointerId) drag = null
-      if (e.pointerType === 'mouse' && e.button !== 2) fire?.(false)
-    }
-    document.addEventListener('pointerup', up)
-    document.addEventListener('pointercancel', up)
+    const commands = new Set([
+      ...buffered,
+      'KeyG',
+      'KeyV',
+      'KeyR',
+      'KeyT',
+      'KeyP',
+      'KeyM',
+      'KeyB',
+      'KeyF',
+      'KeyE',
+      'KeyX',
+      'KeyH',
+      'KeyC',
+      'KeyZ',
+      'Escape',
+    ])
+    const buttons = [...document.querySelectorAll('#hud [data-key]')]
     const joy = $('stick')
-    if (joy) {
-      function move(e) {
-        if (e.pointerId !== joyID) return
-        const b = joy.getBoundingClientRect(),
-          r = b.width / 2,
-          x = e.clientX - b.left - r,
-          y = e.clientY - b.top - b.height / 2
-        const f = 1 / Math.max(r * 0.68, Math.hypot(x, y))
-        stick.x = x * f
-        stick.y = y * f
-        joy.firstElementChild.style.transform =
-          'translate(' + stick.x * r * 0.61 + 'px,' + stick.y * r * 0.61 + 'px)'
-      }
-      joy.onpointerdown = (e) => {
-        joy.setPointerCapture(e.pointerId)
-        joyID = e.pointerId
-        move(e)
-      }
-      joy.onpointermove = move
-      joy.onlostpointercapture = () => {
-        stick.x = stick.y = 0
-        joyID = null
-        joy.firstElementChild.style.transform = ''
-      }
+    let drag, joyID
+    const light = (k, on) => {
+      for (const b of buttons) if (b.dataset.key === k) b.classList.toggle('down', on)
     }
-    document.querySelectorAll('[data-key]').forEach((b) => {
-      b.onpointerdown = (e) => {
-        b.setPointerCapture(e.pointerId)
-        onKey(b.dataset.key)
+    function push(source, k) {
+      if (!active() || held.has(source)) return
+      held.set(source, k)
+      if (buffered.has(k)) {
+        const length = k === 'KeyA' || k === 'KeyD' ? 0.108 : k === 'Space' ? 0.07 : 0.061
+        taps.set(k, Math.min(0.285, (taps.get(k) || 0) + length))
       }
-      b.onlostpointercapture = () => keys.delete(b.dataset.key)
+      light(k, true)
+      press(k)
+    }
+    function release(source, cancel = false) {
+      const key = held.get(source)
+      if (!key) return
+      held.delete(source)
+      if ([...held.values()].includes(key)) return
+      light(key, false)
+      if (cancel) taps.delete(key)
+    }
+    function center() {
+      joyID = null
+      stick.x = stick.y = 0
+      joy.firstElementChild.style.transform = ''
+    }
+    const clear = () => {
+      held.clear()
+      taps.clear()
+      drag = null
+      for (const b of buttons) b.classList.remove('down')
+      center()
+    }
+    function code(e) {
+      if (e.code && e.code !== 'Unidentified') return e.code
+      if (/^[a-z]$/i.test(e.key)) return 'Key' + e.key.toUpperCase()
+      return (
+        { ' ': 'Space', Spacebar: 'Space', Shift: 'ShiftLeft', '+': 'Equal', '-': 'Minus' }[e.key] ||
+        e.key
+      )
+    }
+    addEventListener(
+      'keydown',
+      (e) => {
+        const raw = code(e),
+          k = alias[raw] || raw
+        if (!commands.has(k) || !active() || e.altKey || e.ctrlKey || e.metaKey) return
+        if (e.target?.closest?.('input,textarea,select,[contenteditable=true],dialog')) return
+        if (k === 'Space' && e.target?.closest?.('button,a')) return
+        e.preventDefault()
+        if (!e.repeat) push('key:' + raw, k)
+      },
+      true,
+    )
+    addEventListener('keyup', (e) => release('key:' + code(e)), true)
+    addEventListener('blur', clear)
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) clear()
+    })
+    function focus() {
+      canvas.focus({ preventScroll: true })
+    }
+    $('hud').addEventListener('click', (e) => {
+      if (e.detail && active()) focus()
+    })
+    for (const root of [canvas, $('hud')]) {
+      for (const event of ['contextmenu', 'dragstart', 'selectstart', 'dblclick']) {
+        root.addEventListener(event, (e) => e.preventDefault())
+      }
+      root.addEventListener(
+        'pointerdown',
+        (e) => {
+          if (active()) {
+            e.preventDefault()
+            focus()
+          }
+        },
+        true,
+      )
+    }
+    canvas.onpointerdown = (e) => {
+      if (!active()) return
+      if (e.pointerType === 'mouse' && e.button === 2) push(e.pointerId, 'Space')
+      else if (!drag) drag = { id: e.pointerId, x: e.clientX, y: e.clientY }
+      canvas.setPointerCapture(e.pointerId)
+    }
+    canvas.onpointermove = (e) => {
+      if (!active() || drag?.id !== e.pointerId) return
+      look(e.clientX - drag.x, e.clientY - drag.y)
+      drag.x = e.clientX
+      drag.y = e.clientY
+    }
+    function finish(e) {
+      const cancel = e.type === 'pointercancel'
+      if (drag?.id === e.pointerId) drag = null
+      if (joyID === e.pointerId) center()
+      release(e.pointerId, cancel)
+    }
+    for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture'])
+      document.addEventListener(ev, finish, true)
+    function move(e) {
+      if (e.pointerId !== joyID) return
+      const b = joy.getBoundingClientRect(),
+        r = b.width / 2
+      const x = e.clientX - b.left - r,
+        y = e.clientY - b.top - b.height / 2
+      const f = 1 / Math.max(r * 0.68, Math.hypot(x, y))
+      stick.x = x * f
+      stick.y = y * f
+      joy.firstElementChild.style.transform =
+        'translate(' + stick.x * r * 0.61 + 'px,' + stick.y * r * 0.61 + 'px)'
+    }
+    joy.onpointerdown = (e) => {
+      if (joyID != null || !active()) return
+      joy.setPointerCapture(e.pointerId)
+      joyID = e.pointerId
+      move(e)
+    }
+    joy.onpointermove = move
+    for (const b of buttons) {
+      b.onpointerdown = (e) => {
+        if (!active() || e.button > 0) return
+        b.setPointerCapture(e.pointerId)
+        push(e.pointerId, b.dataset.key)
+      }
+      b.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false })
       b.onclick = (e) => {
-        if (!e.detail) {
-          onKey(b.dataset.key)
-          keys.delete(b.dataset.key)
+        // Assistive / keyboard activation. Pointer events already sent the input.
+        if (!e.detail && active()) {
+          push('activate', b.dataset.key)
+          release('activate')
+          focus()
         }
       }
-    })
-    return {
-      keys,
-      stick,
-      clear,
-      has: (k) => Number(keys.has(k)),
-      axis: (a, b) => Number(keys.has(a)) - Number(keys.has(b)),
     }
+    const has = (k) => {
+      if (taps.has(k)) return 1
+      for (const key of held.values()) if (k === key) return 1
+      return 0
+    }
+    function advance(dt) {
+      for (const [k, len] of taps) {
+        if (len <= dt) taps.delete(k)
+        else taps.set(k, len - dt)
+      }
+    }
+    return { stick, clear, advance, has, axis: (a, b) => has(a) - has(b) }
   }
   // Short generated, non-musical action feedback, unlocked by a user gesture.
   let ctx, noise, master
@@ -430,5 +507,8 @@ const Kit = (() => {
     controls,
     fx,
     fullscreen,
+    bindThree() {
+      T = window.THREE
+    },
   }
 })()

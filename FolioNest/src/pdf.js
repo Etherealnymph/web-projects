@@ -20,7 +20,7 @@ async function pdf(bytes){
 async function remember(id,open){
   while(pool.size>=3){
     const [key,old]=pool.entries().next().value;
-    pool.delete(key);old.then(doc=>doc.destroy()).catch(()=>{});
+    pool.delete(key);old.then(doc=>doc.loadingTask.destroy()).catch(()=>{});
   }
   const job=open();
   pool.set(id,job);
@@ -28,7 +28,7 @@ async function remember(id,open){
 }
 export async function closeDocument(id){
   const pending=pool.get(id);pool.delete(id);
-  if(pending)await pending.then(doc=>doc.destroy()).catch(()=>{});
+  if(pending)await pending.then(doc=>doc.loadingTask.destroy()).catch(()=>{});
 }
 async function outline(doc){
   const result=[];
@@ -81,14 +81,14 @@ export async function indexPdf(id,bytes,progress){
     coverBlob,outline:chapters.length?chapters:suggest,partial,
     hint:hasText?'':'此 PDF 不含文字层。请在阅读工具中选择「扫描页识别」，保存后即可检索。'};
 }
-export async function paintPdf(book,p,getData,surface,width,scale,signal){
+export async function paintPdf(book,p,getData,surface,width,scale,signal,draft=false){
   const doc=pool.has(book.id)?await pool.get(book.id):await remember(book.id,async()=>pdf(await getData()));
   if(signal.aborted)return;
   const page=await doc.getPage(p+1);
   if(signal.aborted)return;
   const natural=page.getViewport({scale:1});
   const viewport=page.getViewport({scale:width*scale/natural.width});
-  const ratio=Math.min(2.5,devicePixelRatio||1,Math.sqrt(13500000/(viewport.width*viewport.height)));
+  const ratio=Math.min(2.5,devicePixelRatio||1,Math.sqrt((draft?1600000:13500000)/(viewport.width*viewport.height)));
   const canvas=document.createElement('canvas');
   canvas.width=Math.ceil(viewport.width*ratio);canvas.height=Math.ceil(viewport.height*ratio);
   const text=document.createElement('div');
@@ -167,4 +167,17 @@ export async function grayPdfPage(book,p,getData,signal){
     signal.removeEventListener('abort',stop);canvas.width=canvas.height=0;
     if(p!==book.page)page.cleanup();
   }
+}
+
+export async function pagePhoto(file,p){
+  const doc=await pdf(await file.arrayBuffer());
+  try{
+    if(!Number.isInteger(p)||p<1||p>doc.numPages)throw Error('请选择第 1 至 '+doc.numPages+' 页。');
+    const page=await doc.getPage(p),v=page.getViewport({scale:1});
+    const viewport=page.getViewport({scale:1650/Math.max(v.width,v.height)});
+    const canvas=document.createElement('canvas');
+    canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);
+    await page.render({canvas,viewport}).promise;
+    return {data:canvas.toDataURL('image/jpeg',.85),ratio:v.width/v.height};
+  }finally{await doc.loadingTask.destroy().catch(()=>{})}
 }

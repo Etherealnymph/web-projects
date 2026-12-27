@@ -72,9 +72,16 @@
         <p id="mission"></p>
         <label id="roomBox" hidden
           >房间号<input id="code" value="COAST" maxlength="16" autocomplete="off" /><small
-            >首位玩家决定地图与规则，双方各 25 席，空位由 AI 接替。</small
+            >首位玩家决定地图与规则，双方各 25 席，空位由 AI 接替。联机采用标准难度。</small
           ></label
         >
+        <section id="difficulty" class="chooseLevel">
+          <div class="difficultyTop">
+            <b>难度</b>
+            <div id="level" role="group" aria-label="单人难度"></div>
+          </div>
+          <small id="difficultyText" aria-live="polite"></small>
+        </section>
         <button id="extras">战场参数 <span id="summary"></span> ›</button>
         <button class="primary" id="go">
           <span>进入战场</span
@@ -85,6 +92,7 @@
       <footer><span id="stats">本地战绩</span><span>战区边长约 2.4 公里</span></footer>
     </main>
     <div id="hud" hidden>
+      <div id="hurt" aria-hidden="true"></div>
       <canvas id="overlay"></canvas>
       <button id="pause" aria-label="战术暂停">Ⅱ</button>
       <button id="camera" data-key="KeyV" aria-label="切换视角" aria-pressed="false">
@@ -129,13 +137,6 @@
             <option selected>350</option>
             <option>750</option>
             <option>1200</option>
-          </select></label
-        >
-        <label
-          >敌军火力<select id="level">
-            <option>轻松</option>
-            <option selected>标准</option>
-            <option>挑战</option>
           </select></label
         >
       </div>
@@ -195,6 +196,13 @@
     <dialog class="sheet" id="menu">
       <h2 id="menuTitle"></h2>
       <p id="result"></p>
+      <section id="inGameLevel" class="chooseLevel">
+        <div class="difficultyTop">
+          <b>难度</b>
+          <div id="pauseLevel" role="group" aria-label="战斗难度"></div>
+        </div>
+        <small id="pauseLevelText" aria-live="polite"></small>
+      </section>
       <div id="invite" hidden>
         <label for="inviteUrl">房间邀请链接</label>
         <div>

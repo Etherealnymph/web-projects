@@ -2,15 +2,17 @@
 
 [简体中文](README_CN.md) · [English](README_EN.md) · [分区索引 / All sections](../README.md) · [观澜 / Guanlan](../../../../README.md)
 
-战场与环球飞行、电子实验、月球着陆、水上竞速和联机游戏。查看[四款网页游戏的实测与复测方法](verification.md)。
+列车观景与驾驶、战场与环球飞行、电子实验、月球着陆、水上竞速和联机游戏。查看[列车、战场与飞行实测](field-test.md)或[初版四款游戏实测](verification.md)。
 
-Combined arms, global flight, electronic circuits, lunar landings, racing and online games.
+Scenic rail, combined arms, global flight, electronic circuits, lunar landings, racing and online games.
 
-[GitHub Pages](https://etherealnymph.github.io/web-projects/portal/games.html) · [页面源码 / Source](../../../games.html) · **28** 个项目 / project cards
+[GitHub Pages](https://etherealnymph.github.io/web-projects/portal/games.html) · [页面源码 / Source](../../../games.html) · **29** 个项目 / project cards
 
 [![游戏分区 · Games](../../guanlan-games.jpg)](https://etherealnymph.github.io/web-projects/portal/games.html)
 
-[潮汐战线 / Breakwater](../../../../breakwater/index.html) · [远空航线 / SkyArc](../../../../skyarc/index.html) · [信号之旅 / Signal Journey](../../../../signal-journey/index.html) · [仿真闯关 / SimQuest](../../../../simquest/index.html)
+[云岫列车 / RailVista](../../../../railvista/index.html) · [潮汐战线 / Breakwater](../../../../breakwater/index.html) · [远空航线 / SkyArc](../../../../skyarc/index.html) · [信号之旅 / Signal Journey](../../../../signal-journey/index.html) · [芯片漫游 / SimQuest](../../../../simquest/index.html)
+
+[手动发车](../../../../railvista/index.html?new=1) · [站台漫步](../../../../railvista/index.html?route=guinan&train=cr400bf&start=1&view=2&hour=8) · [蒸汽司炉](../../../../railvista/index.html?route=mist&train=night&view=2&hour=7&start=1) · [京沪高速巡航](../../../../railvista/index.html?route=city&train=cr400bfb&view=2&long=1&hour=9&mode=0) · [云岫列车 1.1 试驾](../../../../railvista/DRIVE-TEST.md) · [海岸车窗](../../../../railvista/index.html?route=sea&train=express&view=3&mode=1) · [精准停靠](../../../../railvista/index.html?route=mist&train=steam&mode=3&view=2) · [全线值乘](../../../../railvista/index.html?route=jingzhang&train=cr400bfc&mode=4&through=1) · [敌机拦截](../../../../skyarc/index.html#intercept) · [靶场投弹](../../../../skyarc/index.html#strike)
 
 先在「逐潮」的自由航行模式练习跳台，或打开「群岛前线」，部署编队后开始计分。想快速玩一局跑酷，可以选择「霓虹疾驰」。
 

@@ -1,5 +1,29 @@
 # 更新与数据保留测试
 
+## 2026-12-27
+
+- 核对 26 个当前 ZIP 和 14 个单独下载项。比对 12 个 Android 安装包与 ZIP 中的安装包，另验 DshPetHud 的 MSI 和便携 ZIP。核验 23 份清单的版本、文件大小、哈希与适用签名。
+- 在隔离文件夹中运行 updates/check-install.ps1 检查 16 款 Windows 更新，验证替换程序后保留样例设置、笔记及进度。两款三维游戏还运行了 WebView2 自检。
+- 在浏览器中通过 updates/test-web.py 检查两款游戏、InkRun 和 FolioNest 的更新入口，覆盖当前版本、旧版本、错误应用、错误日期、网络离线、重试与确认前往下载页。
+- 用 Playwright 检查三维探针、场量与采样，完成 7 组电磁和 8 组芯片任务。另用 128 组初始状态核对电路计算，并验证 128 个双语实验可用。Android 14 模拟器检查平板启动器图标及触控。未连接用户手机或鸿蒙平板。
+
+### 本次实测画面
+
+以下均为自制书籍与练习。安装与翻页画面来自 Android 14 模拟器，浏览器与桌面版测试使用 Chrome 和 WebView2。
+
+| 功能 | 操作与结果 |
+| --- | --- |
+| [Field Drift](../field-drift/docs/beam.jpg) | 在同一点发射正负粒子。切到仅 B 时，两条轨迹弯曲，速率保持不变。 |
+| [SimQuest](../simquest/assets/wire.jpg) | 从 11 条 PCB 网络或 5 条片内网络选择一条，拖动滑杆检查信号，移动探针可中断巡线。 |
+| [InkRun 全文复制](previews/inkrun-copy.png) · [阅读](previews/inkrun-reader.png) | 检查编辑和阅读中的段落复制、A–Z 排序、朗读、暂停与继续。 |
+| [FolioNest 平板书架](previews/folio-tablet.png) · [手写图层](previews/folio-ink.png) | 屏幕宽 1212 像素时标准封面约 115 像素。[恢复后的录音与收起的工具栏](previews/folio-zip-reopen.png)在 Android 重启应用后仍可用，重复恢复不会多出一份。 |
+| [拖到中途](previews/folio-turn.png) · [松手后](previews/folio-after-turn.png) | 在 438 × 934 的手机布局拖动 PDF，第 2 页卷起，松手后到第 3 页，再反向拖回。 |
+| [PocketArcade 平板白底图标](previews/tablet-launcher.png) | 覆盖安装 2.4.4 后检查应用抽屉，区分平板与通用包。 |
+
+从仓库根目录运行 python portal/tests/spatial_hud.py 可复测 32 个屏幕尺寸、8 个游戏场景与两档字号。翻页性能和书库测试详见 [FolioNest 验证记录](../FolioNest/VERIFICATION.md)。
+
+## 历史检查
+
 2026-12-26 · Windows x64、Chrome、Android 14 模拟器。所有书籍、笔记、代码、对话和测试账户均为自制样本。
 
 [所有软件](../tools/README.md) · [使用更新](README.md) · [更新清单维护](updates/README.md) · [阅读器测试与检索性能](../FolioNest/VERIFICATION.md)

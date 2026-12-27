@@ -6,7 +6,7 @@ root=Path(__file__).resolve().parents[1]
 os.chdir(root)
 work=Path('SuiteKit/.work')
 origin=work/'remotes'
-stage=work/'release'
+stage=Path(os.environ.get('SUITE_STAGE',work/'release'))
 tools=stage/'tools'
 dl=stage/'portal/assets/downloads'
 games=work/'games'
@@ -75,12 +75,10 @@ if run('apps'):
     writez(tools/portable.name,entries)
 if run('ink'):
     ink=Path('InkRun')
-    entries=files(ink,[],['README.md','art/inkrun.svg','dist/SHA256SUMS','dist/InkRun-1.3.1.apk','dist/InkRun-1.3.1-source.zip'])
-    for suffix in ['first','night','postcard','sample','chat','settings','threads','thread-confirm','completion','shortcuts','keywords','headers','next-field','symbols','symbols-zh','paired','scripts']:
-        f=ink/'.work'/(suffix+'.png')
-        if f.is_file():entries['InkRun/dist/InkRun-'+suffix+'.png']=f
-    writez(tools/'InkRun-1.3.1.zip',entries,'InkRun')
-    publication('InkRun-1.3.1',ink/'dist/InkRun-1.3.1.apk')
+    entries=files(ink,[],['README.md','art/inkrun.svg','dist/SHA256SUMS','dist/InkRun-1.4.0.apk','dist/InkRun-1.4.0-source.zip'])
+    # Generated app data and test screenshots do not belong in the installer.
+    writez(tools/'InkRun-1.4.0.zip',entries,'InkRun')
+    publication('InkRun-1.4.0',ink/'dist/InkRun-1.4.0.apk')
 if run('mobile'):
     for name in ['TaskHarbor','SakuraRoute']:
         s=Path(name)
@@ -137,8 +135,15 @@ if run('arcade') or run('bundles'):
     shutil.copy2(games/'Starbloom-2.2.1.zip',tools)
     shutil.copy2('PocketArcade/release/PocketArcade-2.4.1.zip',tools)
     publication('PocketArcade-2.4.1','PocketArcade/release/PocketArcade.apk')
+if run('spatial') or run('bundles'):
+    for game in ('FieldDrift','SimQuest'):
+        shutil.copy2(games/(game+'-2.0.0.zip'),tools)
+if run('tablet') or run('bundles'):
+    name='PocketArcadeTablet-2.4.4'
+    src=Path('PocketArcade/tablet/release/PocketArcade.apk')
+    publication(name,src)
+    writez(tools/(name+'.zip'),{name+'.apk':src,'使用说明.md':Path('PocketArcade/tablet/README.md')},sums=True)
 if run('bundles'):
-    shutil.copy2(games/'FieldDrift-1.0.2.zip',tools)
     for zipname,folder in [('StreamHarbor-1.0.3-Windows-Android.zip','streamharbor')]:
         entries=fromzip(Path(folder)/'release'/zipname)
         writez(tools/zipname,entries)
@@ -151,8 +156,8 @@ if run('bundles'):
     shutil.copy2(tools/'LayerPin.zip',dl)
 if run('folio') or run('bundles'):
     src=Path('FolioNest/dist')
-    shutil.copy2(src/'FolioNest-1.0.4.zip',tools)
-    publication('FolioNest-1.0.4',src/'FolioNest-1.0.4.apk')
+    shutil.copy2(src/'FolioNest-1.1.0.zip',tools)
+    publication('FolioNest-1.1.0',src/'FolioNest-1.1.0.apk')
 if run('skills'):
     for leaf in ['game.zip','icon-palette.zip','analogic-skills.zip']:
         shutil.copy2(Path('tools')/leaf,tools)

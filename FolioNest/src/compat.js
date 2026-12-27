@@ -1,3 +1,4 @@
+import './compat-app.js';
 // Needed by PDF.js in both the worker and the main thread on Android WebView 113.
 import 'core-js/actual/promise/with-resolvers.js';
 import 'core-js/actual/promise/try.js';

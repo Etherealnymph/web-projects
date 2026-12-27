@@ -1,16 +1,16 @@
 {
   "schema": 1,
   "app": "PocketArcadeTablet",
-  "published": "2026-12-26",
-  "notes": "修复部分平板上设置、音效等按钮点击无响应的问题，改善签名读取兼容性。",
-  "notesEn": "Fix unresponsive toolbar buttons on older WebViews and improve certificate lookup.",
+  "published": "2026-12-27",
+  "notes": "桌面图标改为不透明的白色底板。平板版可离线进入新版电磁场和芯片漫游。",
+  "notesEn": "Opaque white launcher background and offline access to the new 3D Field Drift and SimQuest games on tablets.",
   "android": {
     "package": "app.pocketarcade.tablet",
-    "versionCode": 10,
-    "versionName": "2.4.3",
+    "versionCode": 12,
+    "versionName": "2.4.4",
     "certificateSHA256": "439a762a32b7245a222ca6a377950e55b5ce513eed16a200f0ceeb7b326832ab",
-    "size": 5911814,
-    "sha256": "62601056793755d86271f653eaf0b24a62eb576dd64cfad6a05c289c3dee30e2",
-    "file": "PocketArcadeTablet-2.4.3.apk"
+    "size": 6451239,
+    "sha256": "80f2d5ea1f56113908e58d9b67865ab543af89ad2327da7c6cfcc6ffeb837c6a",
+    "file": "PocketArcadeTablet-2.4.4.apk"
   }
 }

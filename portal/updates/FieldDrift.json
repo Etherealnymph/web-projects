@@ -1,17 +1,17 @@
 {
   "schema": 1,
   "app": "FieldDrift",
-  "published": "2026-12-26",
-  "notes": "可在设置中检查更新。安装前请先保存工作。新版会保留个人数据和设置。",
-  "notesEn": "Check for updates in Settings. Save your work before installing. Personal data and preferences are retained.",
+  "published": "2026-12-27",
+  "notes": "新增三维电磁场自由漫游、三种视角、正负粒子对照、矢量叠加与截面采样。挑战七组任务或自行布置场源。",
+  "notesEn": "Fly freely through E, D, B and H fields, compare opposite charges and cross sections and play seven missions or place your own sources.",
   "windows": {
-    "version": "1.0.2",
-    "file": "FieldDrift-1.0.2.zip",
-    "size": 728444,
-    "sha256": "586163cf36832cd0dbe078ef380e7a851f03f812006649b592f65404fb9d964a",
-    "signature": "kqXo8JXB58icECIt6azHONX8mZMqzXdf232tbSKm66E8sMMOq7u4fW6e2kfK9YIgiuxEsve+R57TMnoF5jPbN0Z8CAlFcYIWN0vwjknAy3JPmc08morsj7Ua6KfJpwU94PDV6Oa4KVTD+bhtnxzGC10t5XBnsAxlVk9jKyP/IOG2vVXSdyfHRU4i6apBJMkC4y03bkvcOK4pyJP8jSJ1KCqM+IRvaIV0ov+t1czAvDb8/5bpWg43TQMyVcmuPS4PPTQ1CVbfCJzQ0c/vaV8OacPtMvZR+rTh7TgMd1+SMci4B9Xhn4/wDFYpvcOIj5L41gKYhttAaeXRzqGsyAAFIovosNnbknrc+8cEdJwrYGXdccSuG5OiqtyQl8yM+AftWxzIb1YVcbB3hK0gEZnl1z1RqKGxiHzFpvm2KjL7MUrwG4W3D1xiZHRUQj2AmTe0mZN1VeszhsfLXB4TXNWfPYlMIcD0o0zOPiuuo0WxOPTvPHYoX+g9mroq/B+43LuC"
+    "version": "2.0.0",
+    "file": "FieldDrift-2.0.0.zip",
+    "size": 1104662,
+    "sha256": "280af6dd42583d504b404f295a8c7b3b0ffd5897d4c5a065c231b383ed65c1ee",
+    "signature": "X0iOvcpWLGqeEHCM5r6CbplJQdB2RBif/+0oQJu23vkXkqiD2pFcAjFyFXWSB9Trf7Tq4kG98F1FMkU4Z112zU6MnrZiA3g4QLZdLeOc4X4erANNL+VG5fuYJf0SunFJfg8MCDdfJrjMLebfNPmW0qyvYBCyxeRWFAhWpsX0lO2qw1GXx789uNkUR96x3A6MG3udo9Vlk3ik/WLYJZEg4BMXfmiGOoUH9ZWUBaGLMVu257sXDqZntvcv8fYLslhW3WfqnGyO7KWGDJ2WJ62U0dNxqtw9eXTJ1XmlUinxN3wVeDxPEwyt22WK/Pj5kRRU+50VM//56CNaU1O2ciJUa3M6W0tysBSoEai2g4IPTpesI2yFOj5uUaCvqUpbw69PN6QzWx11uJWzlMRufo84LMJ6L6ndwuzgIwb/E3kOMMlBddRdJX5GOGXtNjerihmxqtZ4PWbxwFM4NtDTtxlvdOFhEazC958NHuZcrqRSSLJB39zZPpvK6cS5cPUws0lc"
   },
   "web": {
-    "version": "1.0.2"
+    "version": "2.0.0"
   }
 }

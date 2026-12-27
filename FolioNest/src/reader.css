@@ -119,3 +119,12 @@ tr:first-child{background:#78a38a1e;font-weight:600}
 .exportList button{text-align:left;gap:13px;min-height:62px;padding:8px 9px}
 .exportList button span{flex:1}.exportList small{display:block;margin-top:2px}
 .exportList svg{color:var(--accent)}
+
+/* Only the active page establishes the scroll area. The neighboring sheets
+   retain their PDF canvases between gestures without adding extra pages. */
+.pageScroll.fixedTurn{touch-action:pan-y pinch-zoom;overflow-anchor:none}
+.fixedDeck{position:relative;isolation:isolate;overflow:hidden}
+.fixedDeck .activeSheet{z-index:1}
+.fixedDeck .waitingSheet{position:absolute;left:0;right:0;top:20px;margin-inline:auto;z-index:0;visibility:hidden;pointer-events:none;user-select:none}
+.fixedDeck.pulling .words{user-select:none;-webkit-user-select:none}
+@container pane (max-width:600px){.fixedDeck .waitingSheet{top:0}}

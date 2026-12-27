@@ -145,6 +145,58 @@
   ]
   const airborne = (ride) => ride === 2 || ride === 3
   const groundVehicle = (ride) => ride === 1 || ride === 5
+  // Difficulty changes bot behaviour around the driver. Human vs human damage
+  // never uses this reduction, and the room host always chooses standard.
+  const levels = [
+    {
+      name: '训练',
+      hint: '免疫电脑伤害，可练瞄准、驾驶和占点',
+      hurt: 0,
+      range: 0.42,
+      delay: 1.25,
+      spread: 2.8,
+      interval: 2.2,
+      heal: 0,
+      shield: 8,
+      assist: 1.1,
+    },
+    {
+      name: '轻松',
+      hint: '敌人反应慢，脱战 3 秒自动回血和维修',
+      hurt: 0.14,
+      range: 0.72,
+      delay: 0.68,
+      spread: 1.88,
+      interval: 1.48,
+      heal: 0.105,
+      shield: 8,
+      assist: 0.58,
+    },
+    {
+      name: '标准',
+      hint: '常规敌军火力，受伤后可用军医治疗',
+      hurt: 0.5,
+      range: 1,
+      delay: 0,
+      spread: 1,
+      interval: 1,
+      heal: 0,
+      shield: 4,
+      assist: 0,
+    },
+    {
+      name: '挑战',
+      hint: '敌人射得更准、更快，伤害更高',
+      hurt: 0.9,
+      range: 1.12,
+      delay: 0,
+      spread: 0.79,
+      interval: 0.86,
+      heal: 0,
+      shield: 3,
+      assist: 0,
+    },
+  ]
   const defaultOptions = {
     map: 0,
     night: false,
@@ -158,7 +210,14 @@
   }
   function sanitize(raw = {}) {
     const opts = {}
-    for (const [key, limit] of Object.entries({ map: 2, rule: 2, side: 1, level: 2, role: 3, ride: 5 }))
+    for (const [key, limit] of Object.entries({
+      map: 2,
+      rule: 2,
+      side: 1,
+      level: levels.length - 1,
+      role: 3,
+      ride: 5,
+    }))
       opts[key] = clamp(raw?.[key] | 0, 0, limit)
     opts.night = !!raw?.night
     opts.tickets = [150, 350, 750, 1200].includes(raw?.tickets) ? raw.tickets : 350
@@ -345,6 +404,20 @@
         this.spawn(u, true)
       }
     }
+    get difficulty() {
+      return levels[this.opts.level]
+    }
+    setLevel(index) {
+      this.opts.level = clamp(index | 0, 0, levels.length - 1)
+      for (const u of this.units) {
+        if (u.human && u.hp > 0 && this.opts.level === 0) u.hp = rides[u.ride].hp
+        if (!u.human) {
+          u.think = 0
+          u.enemy = -1
+          u.aimTime = 0
+        }
+      }
+    }
     human(id, role, ride) {
       const u = this.units[id]
       if (!u) return
@@ -419,7 +492,9 @@
         respawn: 0,
         grenades: 3,
         throwCd: 0,
-        shield: u.human ? 4 : 1,
+        shield: u.human ? this.difficulty.shield : 1,
+        sinceHit: 0,
+        aimTime: 0,
         skill: 0,
         rush: 0,
         flash: 0,
@@ -475,7 +550,9 @@
     }
     damage(u, d, by) {
       if (u.hp <= 0 || u.shield > 0 || u.team === by.team) return
-      if (u.human && !by.human) d *= [0.28, 0.5, 0.9][this.opts.level]
+      if (u.human && !by.human) d *= this.difficulty.hurt
+      if (d <= 0) return
+      u.sinceHit = 0
       u.hp = Math.max(0, u.hp - d)
       if (by.human || u.human) this.event('hit', { id: u.id, by: by.id, amount: Math.round(d) })
       if (u.hp === 0) {
@@ -513,11 +590,15 @@
         u.reload = 2
         return
       }
-      u.cd = g.delay * (u.human ? 1 : 2.6 + this.r() * 1.6)
+      const targetingPlayer = !u.human && this.units[u.enemy]?.human
+      const tuning = this.difficulty
+      u.cd = g.delay * (u.human ? 1 : (2.6 + this.r() * 1.6) * (targetingPlayer ? tuning.interval : 1))
       u.flash = 0.078
-      u.shield = 0
+      u.shield = u.human && tuning.heal ? Math.min(2, u.shield) : 0
       u.ammo--
-      const err = u.human ? g.spread * (aim ? 0.27 : 1) : 0.028 + this.r() * 0.034
+      const err = u.human
+        ? g.spread * (aim ? 0.27 : 1)
+        : (0.028 + this.r() * 0.034) * (targetingPlayer ? tuning.spread : 1)
       const h = u.y + rides[u.ride].eye
       const a = u.yaw + (this.r() - 0.5) * err,
         b = u.pitch + (this.r() - 0.5) * err
@@ -545,10 +626,10 @@
           ? groundVehicle(v.ride)
             ? 2.5
             : 3.5
-          : 0.54 + (u.human ? Math.min(0.95, t * 0.006) : 0)
+          : 0.54 + (u.human ? Math.min(0.95, t * 0.006) + tuning.assist * Math.min(1, t / 24) : 0)
         if (
           sq(x - t * dx) + sq(z - t * dz) > sq(radius) ||
-          Math.abs(y - t * dy) > (v.ride ? 2 : 1.02 + (u.human ? 0.16 : 0))
+          Math.abs(y - t * dy) > (v.ride ? 2 : 1.02 + (u.human ? 0.16 + tuning.assist * 0.5 : 0))
         )
           continue
         victim = v
@@ -729,13 +810,16 @@
     bot(u, dt) {
       if (u.think <= 0) {
         u.think = 0.19 + this.r() * 0.18
-        let best = u.ride === 2 ? 340 : u.ride ? 183 : u.role === 1 ? 160 : 93
+        const old = u.enemy
+        const radius = u.ride === 2 ? 340 : u.ride ? 183 : u.role === 1 ? 160 : 93
+        const humanRange = radius * this.difficulty.range
+        let best = Math.max(radius, humanRange)
         u.enemy = -1
         for (let i = 1 - u.team; i < this.units.length; i += 2) {
           const v = this.units[i]
           if (v.hp <= 0 || v.shield > 0) continue
           const d2 = sq(v.x - u.x) + sq(v.z - u.z) + sq(v.y - u.y)
-          if (d2 >= best * best) continue
+          if (d2 >= best * best || d2 > sq(v.human ? humanRange : radius)) continue
           const d = Math.sqrt(d2)
           if (
             this.cover.hit(
@@ -752,6 +836,7 @@
           best = d
           u.enemy = i
         }
+        if (old !== u.enemy) u.aimTime = 0
         const command = this.units.find((a) => a.human && a.team === u.team && a.orders >= 0)
         if (command && u.id % 5 < 2) u.goal = command.orders
         else {
@@ -782,7 +867,10 @@
             : 0,
         damp,
       )
-      if (engaged && Math.abs(wrap(angle - u.yaw)) < 0.16) this.fire(u)
+      if (engaged && Math.abs(wrap(angle - u.yaw)) < 0.16) {
+        u.aimTime += dt
+        if (!tgt.human || u.aimTime >= this.difficulty.delay) this.fire(u)
+      } else u.aimTime = 0
       const move = dist > (engaged ? 32 : 9 + (u.id % 16)) ? 1 : 0
       this.move(
         u,
@@ -824,6 +912,11 @@
           if (u.landing) this.move(u, dt, 0, 0)
           else this.bot(u, dt)
           continue
+        }
+        u.sinceHit += dt
+        if (this.difficulty.heal && u.sinceHit >= 3) {
+          const max = rides[u.ride].hp
+          u.hp = Math.min(max, u.hp + max * this.difficulty.heal * dt)
         }
         const o = orders[u.id] || {}
         if (Number.isFinite(o.yaw)) u.yaw = wrap(o.yaw)
@@ -909,6 +1002,7 @@
     coast,
     layout,
     defaultOptions,
+    levels,
     sanitize,
     distance,
     bearing,

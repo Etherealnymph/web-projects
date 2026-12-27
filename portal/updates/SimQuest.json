@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "app": "SimQuest",
+  "published": "2026-12-27",
+  "notes": "新增三维 PCB 与芯片内部漫游、沿线巡检、八组电路故障任务，保留 128 个双语仿真实验。",
+  "notesEn": "Explore a 3D PCB and silicon die, follow traces, solve eight diagnostic missions and revisit all 128 bilingual lab exercises.",
+  "windows": {
+    "version": "2.0.0",
+    "file": "SimQuest-2.0.0.zip",
+    "size": 1090898,
+    "sha256": "8df4d4795fff27d7c6741b902caf93e8226e34320593bfb109b3037c9b3b049f",
+    "signature": "ELfKhD4Atyb5y5V2EdggH3oJ21/DL2VG/MaOEMjb46rKB2hhbaw3wfMNWx9gKlLLUmwxLEXGBSBxgZ1MOh3zjBKJDTVMlCaK3PCWqFYYFcQaTrKU6kHO+nGDvkNBwl8xyttl6w4xRSWIYaLFb1D/Dfaa9dYty2gvo4VnLtuhdvchPz4Wd1eYcNy15ssCD5T8rv+vjJyHqqD+Ru4+mImKNi0eqQBuUjR5Rk7EfxgSdjjOOPAYJgSnqCg5iljeVLCpg2wJw0X7nSXDobXFozsRMOR321XWrLYXG2FLEcBHhlAQel7O4hYZcrnjmuHOMAnFF/VMxdpAqUIwHQICpe8+a/BxHW0mHrDxAOAb9ojt+8LHQqjbE5aa40KPg34eDzImNU8qsMZIrqqAKf1ome2mPLEgqPlXCsU3U9yghVka7aWGQGtuMFsqdL/KApUmHPVAGjQwWGh/KRuvu3cqxxuPf6Y0j3drJ4uo2WIPM2JiPja1HI/jnR/gbFCLdUeCnGzU"
+  },
+  "web": {
+    "version": "2.0.0"
+  }
+}

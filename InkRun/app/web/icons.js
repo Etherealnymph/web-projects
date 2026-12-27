@@ -1,5 +1,7 @@
 // All icons use the text colour of their control. The application mark uses the brand gradient.
 const paths={
+  speaker:'M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q6 7 0 14',
+  paragraph:'M19 4h-9a5 5 0 0 0 0 10h2m0-10v16m4-16v16',
   book:'M12 6Q7 2 2 5v14q5-3 10 1 5-4 10-1V5q-5-3-10 1v14',
   left:'M15 5l-7 7 7 7',
   search:'M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 1 1 13 0M15.3 15.3 21 21',

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN" data-game="board" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#080f1d">
+<meta name="author" content="Etherealnymph">
+<title>SimQuest · 芯片漫游</title>
+<meta name="description" content="在三维 PCB 和芯片内部自由移动，追踪断线、修复电源、时钟和存储阵列。另有 128 个双语仿真实验。">
+<script>
+  // Keep previously shared lesson bookmarks working.
+  if (/^#[a-z][a-z0-9_-]*$/i.test(location.hash)) location.replace('lab.html' + location.search + location.hash);
+</script>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="shared/cockpit.css">
+<link rel="stylesheet" href="world.css">
+</head>
+<body>
+<main id="space" aria-label="SimQuest · 芯片漫游">
+  <canvas id="world" tabindex="0" aria-label="三维场景。拖动环视，滚轮缩放，方向键或 WASD 移动，Q 降 E 升。"></canvas>
+  <div id="screen"></div><div id="marks"></div><div id="hud"></div>
+  <div id="loading" role="status"><img src="assets/icon.svg" width="48" height="48" alt=""><span>正在准备三维场景…</span></div>
+  <noscript>请在支持 JavaScript 和 WebGL 的浏览器中打开。</noscript>
+</main>
+<dialog id="dialog"></dialog>
+<script src="release.js"></script>
+<script src="check-updates.js"></script>
+<script src="vendor/three.min.js"></script>
+<script src="shared/space.js"></script>
+<script src="shared/mesh.js"></script>
+<script src="model.js"></script>
+<script src="silk.js"></script>
+<script src="world.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

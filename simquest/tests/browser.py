@@ -42,7 +42,7 @@ def check(page):
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.set_default_timeout(13000)
-    page.goto((ROOT / "index.html").as_uri())
+    page.goto((ROOT / "lab.html").as_uri())
     root = page.locator("html")
     assert root.get_attribute("lang") == "zh-CN"
     assert root.get_attribute("data-theme") == "dark"
@@ -97,7 +97,7 @@ def check(page):
 
 
 def touch_check(page):
-    page.goto((ROOT / "index.html").as_uri())
+    page.goto((ROOT / "lab.html").as_uri())
     page.locator("#fields").evaluate('e=>e.scrollIntoView({block:"start"})')
     thumb = page.locator("#miniPlot")
     initial = thumb.evaluate("e=>e.toDataURL()")

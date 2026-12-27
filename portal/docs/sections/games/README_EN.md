@@ -8,9 +8,11 @@ Practice jumps in Tide Rush’s free ride, or place formations before starting t
 
 [![游戏分区 · Games](../../guanlan-games.jpg)](https://etherealnymph.github.io/web-projects/portal/games.html)
 
-## Directory (28)
+## Directory (29)
 
-[Game tests and performance measurements (Chinese)](verification.md) · [Simulation command reference (Chinese)](../../../../simquest/COMMANDS.md)
+[RailVista, Breakwater and SkyArc tests (Chinese)](field-test.md) · [Earlier game tests (Chinese)](verification.md) · [Simulation command reference (Chinese)](../../../../simquest/COMMANDS.md)
+
+[Manual departure](../../../../railvista/index.html?new=1) · [Platform walk](../../../../railvista/index.html?route=guinan&train=cr400bf&start=1&view=2&hour=8) · [Steam cab](../../../../railvista/index.html?route=mist&train=night&view=2&hour=7&start=1) · [Beijing to Shanghai](../../../../railvista/index.html?route=city&train=cr400bfb&view=2&long=1&hour=9&mode=0) · [Drive test (Chinese)](../../../../railvista/DRIVE-TEST.md) · [Coastal window seat](../../../../railvista/index.html?route=sea&train=express&view=3&mode=1) · [Precision stop](../../../../railvista/index.html?route=mist&train=steam&mode=3&view=2) · [Five-stop service](../../../../railvista/index.html?mode=4&train=metro) · [Interception](../../../../skyarc/index.html#intercept) · [Bombing range](../../../../skyarc/index.html#strike)
 
 Tide Rush and Island Command run offline with their folders intact. A click or key press enables sound. Settings provide separate levels for music, cues, ambience and movement. Online games require a connection.
 
@@ -18,13 +20,14 @@ See [local setup](../../../local-services.html) for Virworld and its painting ga
 
 | Project | Purpose | Files or external site |
 | --- | --- | --- |
-| Breakwater | Launch from a landing craft or aircraft carrier in a 100v100 battle. Host a 25v25 room on a trusted LAN. | [Play](../../../../breakwater/index.html) · [Guide](../../../../breakwater/README.md) |
-| SkyArc | Choose among 149 airports and four airframes. Train for landings, fly through rings or take on deliveries and rescues. | [Play](../../../../skyarc/index.html) · [Guide](../../../../skyarc/README.md) |
+| RailVista | Choose from 40 train formations on 20 mainland Chinese routes. Drive from the cab, coast or hold speed, explore platforms and collect 264 station stamps. | [Play](../../../../railvista/index.html) · [Guide](../../../../railvista/README.md) |
+| Breakwater | Pick one of four solo difficulty levels. Join a 100v100 battle or host a 25v25 room on a LAN. | [Play](../../../../breakwater/index.html) · [Guide](../../../../breakwater/README.md) |
+| SkyArc | Choose from 149 airports, four aircraft and seven missions. Practice landings, intercept aircraft and hit ground targets. | [Play](../../../../skyarc/index.html) · [Guide](../../../../skyarc/README.md) |
 | Signal Journey | Place components along a PCB trace, check timing, then cross a radio link to a second chip. | [Play](../../../../signal-journey/index.html) · [Guide](../../../../signal-journey/README.md) |
-| SimQuest | Learn circuit, analog IC and digital IC simulation through 128 bilingual exercises with editable commands, plots and exports. | [Play](../../../../simquest/index.html) · [Guide](../../../../simquest/README.md) |
+| SimQuest | Explore a 3D PCB and chip, trace faults and tune circuits. The lab includes 128 bilingual exercises. | [Play](../../../../simquest/index.html) · [Guide](../../../../simquest/README.md) |
 | Perilune | Land a lunar module and rewind to retry a rescue after a fault. | [Open](../../../../lunar-descent/index.html) · [Guide](../../../../lunar-descent/README.md) |
 | Starbloom | Ride any of twelve companions through planetary rings, follow their lead or steer with two touch controls. Discover six myths, including three at the Moon Palace. | [Open](../../../../starbloom/index.html) · [Guide](../../../../starbloom/README.md) |
-| Field Drift | Ride seven magnetic routes, fly in endless mode or explore nine physics labs. | [Open](../../../../field-drift/index.html) · [Guide](../../../../field-drift/README.md) |
+| Field Drift | Fly through E, D, B and H fields, compare slices and tackle seven missions. | [Open](../../../../field-drift/index.html) · [Guide](../../../../field-drift/README.md) |
 | Rune Relay | Switch rune rules to solve eight puzzles. | [Open](../../../../PocketArcade/web/extra/runes.html) · [Guide](../../../../PocketArcade/README.md) |
 | Hexbloom | Plant seeds on a hex grid and capture flower cores. | [Open](../../../../PocketArcade/web/extra/hex.html) · [Guide](../../../../PocketArcade/README.md) |
 | Riftwing | Pilot a fighter through planetary rings, intercept torpedoes and take on the flagship. | [Open](../../../../riftwing/index.html) · [Guide](../../../../riftwing/README.md) |

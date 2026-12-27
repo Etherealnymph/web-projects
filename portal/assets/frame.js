@@ -40,6 +40,7 @@
   }
   // Match the entry URL so the same project keeps its mark in every section.
   const marks = new Map([
+    ["railvista/index.html", "railvista/assets/icon.svg"],
     ["breakwater/index.html", "breakwater/assets/icon.svg"],
     ["skyarc/index.html", "skyarc/assets/icon.svg"],
     ["signal-journey/index.html", "signal-journey/assets/icon.svg"],

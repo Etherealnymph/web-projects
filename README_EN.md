@@ -18,7 +18,7 @@ python -m http.server 8123 --bind 127.0.0.1
 - Some labs use HTTP to load ES modules, WebAssembly or JSON. To **upload slides or create courses**, stop the static server on port 8123 and run `python courses/serve.py`.
 - Forums, check-ins and online tools link to other sites. The [blog](blog-platform/README_EN.md) and [quote service](stock-quote-api/README_EN.md) need **separate backends**.
 
-Open each game’s `index.html` directly. The three 3D games require WebGL. Start SimQuest with [transient analysis](simquest/index.html#tran) and compare three curves in a [parameter sweep](simquest/index.html#step).
+Open each game’s `index.html` directly. RailVista, Breakwater, SkyArc, Signal Journey and SimQuest require WebGL. Start SimQuest with [transient analysis](simquest/lab.html#tran) and compare three curves in a [parameter sweep](simquest/lab.html#step).
 
 For 25v25 in Breakwater, run `npm ci` and `npm start` in `breakwater`, then open the [room host](http://127.0.0.1:8194/). See the [LAN setup](breakwater/README.md) for other devices.
 
@@ -37,15 +37,17 @@ The browser stores theme preferences, bookmarks and progress. Before changing de
 
 ## Downloads
 
-The [Download Center](https://etherealnymph.github.io/web-projects/portal/downloads.html) lists 6 Android apps, 5 cross-platform packages, 10 Windows programs, 3 Codex skill bundles and 4 math practice papers. See the [software list](tools/README.md) and [ZIP checksums](tools/SHA256SUMS).
+The [Download Center](https://etherealnymph.github.io/web-projects/portal/downloads.html) lists 6 Android apps, 5 cross-platform packages, 11 Windows programs, 3 Codex skill bundles and 4 math practice papers. See the [software list](tools/README.md) and [ZIP checksums](tools/SHA256SUMS).
 
-**Keep your data when updating.** All 21 apps include **Check for updates** in Settings. Install this first release over the existing app. On Android and APK-compatible HarmonyOS devices, download the update in the app or select a local APK. Confirm the upgrade when the system asks. Keep the existing installation if its signing identity differs. On Windows, save your work, choose to install on exit and close the app normally. Web clients refresh after confirmation.
+**Keep your data when updating.** All 22 apps include **Check for updates** in Settings. Install this first release over the existing app. On Android and APK-compatible HarmonyOS devices, download the update in the app or select a local APK. Confirm the upgrade when the system asks. Keep the existing installation if its signing identity differs. On Windows, save your work, choose to install on exit and close the app normally. Web clients refresh after confirmation.
 
 [Update guide](SuiteKit/README.md) · [Upgrade tests](SuiteKit/VERIFICATION.md) · [Static export and size check](docs/PAGES.md) · [Icon gallery](SuiteKit/icons.png)
 
-### FolioNest 1.0.1
+### FolioNest 1.1.0
 
-[Open library](FolioNest/index.html) · [Windows and Android](tools/FolioNest-1.0.1.zip) · [APK](portal/assets/downloads/FolioNest-1.0.1.apk) · [User guide](FolioNest/README.md) · [Verification](FolioNest/VERIFICATION.md)
+[Open library](FolioNest/index.html) · [Windows and Android](tools/FolioNest-1.1.0.zip) · [APK](portal/assets/downloads/FolioNest-1.1.0.apk) · [User guide](FolioNest/README.md) · [Verification](FolioNest/VERIFICATION.md)
+
+Built-in Mandarin narration continues across chapters offline. Drag to turn pages. Tablets get a compact bookshelf, a single settings page and collapsible whiteboard controls. Add recordings and time bookmarks to notebooks and export them together as ZIP files.
 
 1. Create a library and import a book or lecture. Installed apps verify the destination, parse the book and save its record before attempting to remove the original. You can keep both copies. HarmonyOS tablets that support APKs use the Android build. The web library stores a copy in this browser.
 2. Describe a passage in **AI 找书**. Follow the folder trail or jump to the matching page. Search works offline. To use a model, enter a compatible HTTPS endpoint, model and API key under the gear icon. The service receives the question and candidate excerpts. Keys and chats last for the session.
@@ -55,11 +57,13 @@ The [Download Center](https://etherealnymph.github.io/web-projects/portal/downlo
 
 [LayerPin 1.1.1](portal/downloads.html#layerpin) opens URLs in a pinnable WebView2 window. You can also send the current page to your default browser.
 
-### PocketArcade 2.4.1 and Starbloom 2.2.1
+### PocketArcade and Starbloom 2.2.1
 
 [Library](PocketArcade/web/index.html) · [Windows and Android](tools/PocketArcade-2.4.1.zip) · [APK](portal/assets/downloads/PocketArcade-2.4.1.apk) · [Starbloom web](starbloom/index.html) · [Windows](tools/Starbloom-2.2.1.zip)
 
-Open any of PocketArcade’s 42 online entries in the app or the default browser. Choose the default in Settings. Starbloom also runs offline. Press M for the atlas, F to ride or read a story, V to change the camera and R to switch between following and steering. On a phone, steer and climb with the left stick and set your speed on the right. Tap the pause button to hover.
+[Tablet 2.4.4 APK](portal/assets/downloads/PocketArcadeTablet-2.4.4.apk) uses a white launcher background and includes offline Field Drift and SimQuest. The universal package remains at 2.4.1.
+
+Open any of the 43 web entries or the 42 tablet entries in the app or the default browser. Choose the default in Settings. Starbloom also runs offline. Press M for the atlas, F to ride or read a story, V to change the camera and R to switch between following and steering. On a phone, steer and climb with the left stick and set your speed on the right. Tap the pause button to hover.
 
 ### OrbitPix 2.1.1
 
@@ -69,13 +73,13 @@ Extract Chinese and English text from photos and video frames locally. Review ti
 
 Reorder clips, adjust playback speed, insert title cards and export individual cuts as a ZIP. The editor includes Chinese and English captions and five offline voice presets. Connect a compatible service for speech recognition and live subtitle translation.
 
-### InkRun 1.3.1 for Android and the web
+### InkRun 1.4.0 for Android and the web
 
 [Open in browser](inkrun-online/index.html) · [URL after deployment](https://etherealnymph.github.io/web-projects/inkrun-online/index.html)
 
-Browse naturally sorted filenames, resume a chapter and edit Markdown. Include the stylesheet, scripts and images with a local HTML file to keep relative links working.
+Browse filenames in natural A–Z order. Copy a document or individual paragraphs and listen offline in both the editor and the reader. Include the stylesheet, scripts and images with a local HTML file to keep relative links working.
 
-[APK](portal/assets/downloads/InkRun-1.3.1.apk) · [Full ZIP with source](tools/InkRun-1.3.1.zip) · [Guide](InkRun/README.md) · [Completion preview](SuiteKit/previews/symbols.png) · [Script types](SuiteKit/previews/scripts.png)
+[APK](portal/assets/downloads/InkRun-1.4.0.apk) · [Full ZIP with source](tools/InkRun-1.4.0.zip) · [Guide](InkRun/README.md) · [Completion preview](SuiteKit/previews/symbols.png) · [Script types](SuiteKit/previews/scripts.png)
 
 1. Define `areaWidth` and `areaOf` in one file, then type `area`. Select the variable or choose `areaOf()` to put the cursor between the parentheses. Existing arguments stay intact. The editor also recognizes Chinese names.
 2. Type an opening bracket or quote to insert its partner, or select text to wrap it. Completion and automatic pairing have separate switches in editor settings. Both work offline.
@@ -83,25 +87,28 @@ Browse naturally sorted filenames, resume a chapter and edit Markdown. Include t
 
 ## Recent additions
 
-Choose **最近收录** in the homepage directory for the 34 recent additions. The footer counts days, hours, minutes and seconds from **20 November 2026 at 00:00 Beijing time (UTC+8)**. It uses the same start time after a reload or device change.
+Choose **最近收录** in the homepage directory for the 35 recent additions. The footer counts days, hours, minutes and seconds from **20 November 2026 at 00:00 Beijing time (UTC+8)**. It uses the same start time after a reload or device change.
 
 When opened from a local file, pages that need HTTP point to the [setup guide](portal/local-services.html). With the static server running, the portal opens them directly. Campus Market, Blog Platform and Stock Quote API each require a separate service.
 
-Try a [night landing](breakwater/index.html#beach), [carrier takeoff](breakwater/index.html#carrier), [rocket barrage](breakwater/index.html#barrage) or [New York flight](skyarc/index.html#manhattan). Each preset opens an editable setup. [Test results](portal/docs/sections/games/verification.md) · [128 simulation exercises](simquest/COMMANDS.md)
+[Manual departure](railvista/index.html?new=1) · [Platform walk](railvista/index.html?route=guinan&train=cr400bf&start=1&view=2&hour=8) · [Steam cab](railvista/index.html?route=mist&train=night&view=2&hour=7&start=1) · [Beijing to Shanghai](railvista/index.html?route=city&train=cr400bfb&view=2&long=1&hour=9&mode=0) · [Drive test (Chinese)](railvista/DRIVE-TEST.md) · [Coastal window seat](railvista/index.html?route=sea&train=express&view=3&mode=1) · [Precision stop](railvista/index.html?route=mist&train=steam&mode=3&view=2) · [Five-stop service](railvista/index.html?mode=4&train=metro) · [Interception](skyarc/index.html#intercept) · [Bombing range](skyarc/index.html#strike)
+
+Breakwater starts solo play on Easy. Press Esc to change the difficulty during a battle. Try a [night landing](breakwater/index.html#beach), [carrier takeoff](breakwater/index.html#carrier), [rocket barrage](breakwater/index.html#barrage) or [New York flight](skyarc/index.html#manhattan). Each preset opens an editable setup. [RailVista, Breakwater and SkyArc tests (Chinese)](portal/docs/sections/games/field-test.md) · [Earlier tests](portal/docs/sections/games/verification.md) · [128 simulation exercises](simquest/COMMANDS.md)
 
 | Project | What it does | Entry |
 | --- | --- | --- |
-| [Breakwater](breakwater/index.html) | Launch from a landing craft or aircraft carrier in a 100v100 battle. Host a 25v25 room on a trusted LAN. | [Guide](breakwater/README.md) |
-| [SkyArc](skyarc/index.html) | Choose among 149 airports and four airframes. Train for landings, fly through rings or take on deliveries and rescues. | [Guide](skyarc/README.md) |
+| [RailVista](railvista/index.html) | Choose from 40 train formations on 20 mainland Chinese routes. Drive from the cab, coast or hold speed, explore platforms and collect 264 station stamps. | [Guide](railvista/README.md) |
+| [Breakwater](breakwater/index.html) | Pick one of four solo difficulty levels. Join a 100v100 battle or host a 25v25 room on a LAN. | [Guide](breakwater/README.md) |
+| [SkyArc](skyarc/index.html) | Choose from 149 airports, four aircraft and seven missions. Practice landings, intercept aircraft and hit ground targets. | [Guide](skyarc/README.md) |
 | [Signal Journey](signal-journey/index.html) | Place components along a PCB trace, check timing, then cross a radio link to a second chip. | [Guide](signal-journey/README.md) |
-| [SimQuest](simquest/index.html) | Learn circuit, analog IC and digital IC simulation through 128 bilingual exercises with editable commands, plots and exports. | [Guide](simquest/README.md) |
+| [SimQuest](simquest/index.html) | Explore a 3D PCB and chip, trace faults and tune circuits. The lab includes 128 bilingual exercises. | [Guide](simquest/README.md) |
 | [WaferLab · 晶圆工坊](hemt/index.html) | Fabricate and test a GaN HEMT in a first-person cleanroom. | [WaferLab](hemt/README.md) |
 | [HumanBench](humanbench/index.html) | Answer 27 questions, view a six-axis chart and review each solution. | [Offline version](humanbench/outputs/20261222-humanbench/Humanbench.html) |
-| [FolioNest](FolioNest/index.html) | Find a passage from memory, compare sources and keep handwritten notes next to a book. | [Visit](https://etherealnymph.github.io/web-projects/FolioNest/index.html) · [Guide](FolioNest/README.md) |
-| [InkRun](inkrun-online/index.html) | Read by chapter, edit Markdown, preview HTML and run code with input and completion. | [Visit](https://etherealnymph.github.io/web-projects/inkrun-online/index.html) · [Guide](InkRun/README.md) |
+| [FolioNest](FolioNest/index.html) | Listen offline, drag to turn pages, compare sources and add handwritten notes or audio. | [Visit](https://etherealnymph.github.io/web-projects/FolioNest/index.html) · [Guide](FolioNest/README.md) |
+| [InkRun](inkrun-online/index.html) | Copy whole documents or paragraphs, listen offline, edit Markdown and run code. | [Visit](https://etherealnymph.github.io/web-projects/inkrun-online/index.html) · [Guide](InkRun/README.md) |
 | [LayerPin](portal/downloads.html#layerpin) | Keep a window on top and browse in a separate pinnable WebView2 window. | [Visit](https://etherealnymph.github.io/web-projects/portal/downloads.html#layerpin) · [Guide](tools/README.md) |
 | [Starbloom](starbloom/index.html) | Ride any of twelve companions through planetary rings, follow their lead or steer with two touch controls. Discover six myths, including three at the Moon Palace. | [Visit](https://etherealnymph.github.io/web-projects/starbloom/index.html) · [Guide](starbloom/README.md) |
-| [Field Drift](field-drift/index.html) | Ride seven magnetic routes, fly in endless mode or explore nine physics labs. | [Visit](https://etherealnymph.github.io/web-projects/field-drift/index.html) · [Guide](field-drift/README.md) |
+| [Field Drift](field-drift/index.html) | Fly through E, D, B and H fields, compare slices and tackle seven missions. | [Visit](https://etherealnymph.github.io/web-projects/field-drift/index.html) · [Guide](field-drift/README.md) |
 | [AI Tools Directory](ai-tools/index.html) | Open 9 Chinese and 4 international AI services by logo, including MiniMax China and GLM. | [Visit](https://etherealnymph.github.io/web-projects/ai-tools/index.html) · [Guide](ai-tools/README.md) |
 | [Perilune](lunar-descent/index.html) | Land a lunar module and rewind to retry a rescue after a fault. | [Visit](https://etherealnymph.github.io/web-projects/lunar-descent/index.html) · [Guide](lunar-descent/README.md) |
 | [Rune Relay](PocketArcade/web/extra/runes.html) | Switch rune rules to solve eight puzzles. | [Visit](https://etherealnymph.github.io/web-projects/PocketArcade/web/extra/runes.html) · [Guide](PocketArcade/README.md) |
@@ -109,7 +116,7 @@ Try a [night landing](breakwater/index.html#beach), [carrier takeoff](breakwater
 | [Riftwing](riftwing/index.html) | Pilot a fighter through planetary rings, intercept torpedoes and take on the flagship. | [Visit](https://etherealnymph.github.io/web-projects/riftwing/index.html) · [Guide](riftwing/README.md) |
 | [Cellarium](cellarium/index.html) | Compare cellular automata side by side and rewind their population history. | [Visit](https://etherealnymph.github.io/web-projects/cellarium/index.html) · [Guide](cellarium/README.md) |
 | [OrbitPix](OrbitPix/app/index.html) | Extract text from images and video frames, split and join videos, add title cards, bilingual subtitles and offline voiceovers. Edit images and build multi-angle views. | [Visit](https://etherealnymph.github.io/web-projects/OrbitPix/app/index.html) · [Guide](OrbitPix/README.md) |
-| [Download Center](portal/downloads.html) | Find 21 software packages, three skill bundles and four math practice papers by platform and format. | [Visit](https://etherealnymph.github.io/web-projects/portal/downloads.html) · [Guide](tools/README.md) |
+| [Download Center](portal/downloads.html) | Find 22 software packages, three skill bundles and four math practice papers by platform and format. | [Visit](https://etherealnymph.github.io/web-projects/portal/downloads.html) · [Guide](tools/README.md) |
 | [StreamHarbor](portal/downloads.html#streamharbor) | Download web videos on Windows and Android. | [Visit](https://etherealnymph.github.io/web-projects/portal/downloads.html#streamharbor) · [Guide](streamharbor/README.md) |
 | [Invoice Studio](invoice-studio/index.html) | Rename PDF invoices locally, split them by budget and find possible unreimbursed invoices from the paid amount. | [Open](https://etherealnymph.github.io/web-projects/invoice-studio/) · [Guide](invoice-studio/README.md) |
 | AnalogIC · Analog integrated circuits | Browse analog IC projects and Cadence pre-simulation reports, search for schematics and papers, and run CircuitJS experiments. | [Visit AnalogIC](https://etherealnymph.github.io/analogic/index.html) |
@@ -128,7 +135,7 @@ Try a [night landing](breakwater/index.html#beach), [carrier takeoff](breakwater
 
 ## Sections
 
-The 11 sections contain 137 cards. [Site search](portal/search.html) groups them by primary URL into 116 projects. A bookmark follows the same project across sections.
+The 11 sections contain 138 cards. [Site search](portal/search.html) groups them by primary URL into 117 projects. A bookmark follows the same project across sections.
 
 | Section | Cards | What you can do | Page and source |
 | --- | --- | --- | --- |
@@ -138,7 +145,7 @@ The 11 sections contain 137 cards. [Site search](portal/search.html) groups them
 | [Daily Check-ins](portal/docs/sections/checkin/README_EN.md) | 5 | Check-in pages and service dashboards | [Visit](https://etherealnymph.github.io/web-projects/portal/checkin.html) · [`portal/checkin.html`](portal/checkin.html) |
 | [Engineering Community](portal/docs/sections/forum/README_EN.md) | 6 | Electronics forums, discussion boards and course notes | [Visit](https://etherealnymph.github.io/web-projects/portal/forum.html) · [`portal/forum.html`](portal/forum.html) |
 | [Local Projects](portal/docs/sections/projects/README_EN.md) | 49 | Labs, tools, downloads, virtual worlds and local services | [Visit](https://etherealnymph.github.io/web-projects/portal/projects.html) · [`portal/projects.html`](portal/projects.html) |
-| [Games](portal/docs/sections/games/README_EN.md) | 28 | Global flight, combat, circuit labs, racing and city tours | [Visit](https://etherealnymph.github.io/web-projects/portal/games.html) · [`portal/games.html`](portal/games.html) |
+| [Games](portal/docs/sections/games/README_EN.md) | 29 | Rail journeys, global flight, combat, circuit labs, racing and city tours | [Visit](https://etherealnymph.github.io/web-projects/portal/games.html) · [`portal/games.html`](portal/games.html) |
 | [Books](portal/docs/sections/books/README_EN.md) | 5 | Personal libraries, reading notes and Chinese book catalogs | [Visit](https://etherealnymph.github.io/web-projects/portal/books.html) · [`portal/books.html`](portal/books.html) |
 | [AI Tools & Services](portal/docs/sections/ai/README_EN.md) | 17 | Chat, creative tools and service dashboards | [Visit](https://etherealnymph.github.io/web-projects/portal/ai.html) · [`portal/ai.html`](portal/ai.html) |
 | [Electronic Design](portal/docs/sections/eda/README_EN.md) | 11 | Datasheets, simulation models and online tools | [Visit](https://etherealnymph.github.io/web-projects/portal/eda.html) · [`portal/eda.html`](portal/eda.html) |
@@ -169,7 +176,7 @@ The page column uses the repository’s GitHub Pages URLs. Run your local checko
 | **Bilingual Dictionary** / 中英双语词典 | [EN](bilingual-dictionary/README_EN.md) · [中文](bilingual-dictionary/README_CN.md) | [Open](https://etherealnymph.github.io/web-projects/bilingual-dictionary/) | 1,684-entry EN⇄ZH dictionary for electronics and CS. |
 | **Blog Platform** / 博客平台 | [EN](blog-platform/README_EN.md) · [中文](blog-platform/README_CN.md) | — | Express + MongoDB blog with invite-only accounts (server-side). |
 | **Circuit Lab** / 观澜电路 | [EN](circuit-lab/README_EN.md) · [中文](circuit-lab/README_CN.md) | [Open](https://etherealnymph.github.io/web-projects/circuit-lab/) | Real ngspice WebAssembly circuit simulation workbench. |
-| **Field Drift** / 场海 | [EN](field-drift/README_EN.md) · [中文](field-drift/README_CN.md) | [Open](https://etherealnymph.github.io/web-projects/field-drift/) | Ride seven magnetic routes, fly in endless mode or explore nine physics labs. |
+| **Field Drift** / 场海 | [EN](field-drift/README_EN.md) · [中文](field-drift/README_CN.md) | [Open](https://etherealnymph.github.io/web-projects/field-drift/) | Fly through E, D, B and H fields, compare slices and tackle seven missions. |
 | **Fourier Contour** / 圆上之圆 | [EN](fourier-contour/README_EN.md) · [中文](fourier-contour/README_CN.md) | [Open](https://etherealnymph.github.io/web-projects/fourier-contour/) | Epicycle drawing and image → Fourier parameter documents. |
 | **GM/ID Studio** / GM/ID 设计工作台 | [EN](gm-id-studio/README_EN.md) · [中文](gm-id-studio/README_CN.md) | [Open](https://etherealnymph.github.io/web-projects/gm-id-studio/dist/GM-ID-Studio.html) | gm/Id transistor sizing workbench on a TSMC 0.18 µm RF model card. |
 | **Insight Space** / 体悟集 | [EN](insight-space/README_EN.md) · [中文](insight-space/README_CN.md) | [Open](https://etherealnymph.github.io/web-projects/insight-space/) | Private invite-only journal with optional Supabase backend. |

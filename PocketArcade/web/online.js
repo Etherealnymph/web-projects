@@ -10,7 +10,7 @@ const onlineLibrary = (() => {
     ['Krunker.io','krunker.io/','竞技','第一人称射击 · 推荐键鼠'],
     ['Rune Relay','PocketArcade/web/extra/runes.html','解谜','移动符文，改写路径规则','Baba Is You 推箱子','runes'],
     ['Hexbloom','PocketArcade/web/extra/hex.html','棋类','六角领地 · 季节与花潮','Slay 策略','hex'],
-    ['Field Drift','field-drift','竞技','磁场穿梭 · 收集星核','电磁场','field-drift/index'],
+    ['Field Drift','field-drift','漫游','三维电磁场 · 自由探测','电磁场 E D B H 电磁波 洛伦兹力','field-drift/index'],
     ['Starbloom','starbloom','漫游','星球登陆 · 自由骑乘','Etherealnymph 鲸鱼 青龙 凤凰 嫦娥 跟随动物 自由操控 飞行 地球 城市 建设 攻城 月宫 存档 滑杆 悬停','starbloom/index'],
     ['Perilune','lunar-descent','竞技','近月点 · 驾驶登月舱'],
     ['Riftwing','riftwing','竞技','太空飞行射击'],
@@ -44,7 +44,8 @@ const onlineLibrary = (() => {
     ['Breakwater','breakwater','竞技','潮汐战线 · 海陆协同','抢滩 战场 100v100'],
     ['SkyArc','skyarc','漫游','远空航线 · 驾机巡航','飞机 飞行 模拟'],
     ['Signal Journey','signal-journey','解谜','信号之旅 · 电路实验','信号完整性 波形'],
-    ['SimQuest','simquest','解谜','仿真闯关 · 芯片设计','模拟 数字电路 SPICE']
+    ['SimQuest','simquest','漫游','主板巡检 · 深入芯片','PCB IC 走线 热成像 模拟 数字电路 SPICE','simquest/index'],
+    ['RailVista','railvista','漫游','云岫列车 · 山海铁路','蒸汽 火车 隧道 铁路']
   ].map(([name,path,type,note,keys='',local,product])=>{
     const site=!path.split('/')[0].includes('.');
     return {name,type,note,local,site,product,search:[name,note,type,keys].join(' ').toLowerCase(),
@@ -55,6 +56,7 @@ const onlineLibrary = (() => {
   const root=$('online'),panel=$('extra'),room=$('netRoom'),host=$('netHost');
   const android=typeof window.ArcadeStyle?.online==='function';
   const native=android||!!window.chrome?.webview;
+  const spatial=g=>g.local==='field-drift/index'||g.local==='simquest/index';
   function setMode(value){
     preferred=value==='outside'?'outside':'inside';
     root.dataset.mode=preferred;
@@ -62,12 +64,13 @@ const onlineLibrary = (() => {
   }
   function draw(query){
     const list=entries.filter(g=>(!group||(group===1?g.site:g.type===sections[group]))&&g.search.includes(query));
+    if(group===5)list.sort((a,b)=>Number(spatial(b))-Number(spatial(a)));
     root.innerHTML='<div class="net-heading"><div><h1>在线游戏</h1><p id="netMode"></p></div><b>'+list.length+' 项</b></div>'+
       '<div class="net-tabs">'+sections.map((s,i)=>'<button data-net="'+i+'" aria-pressed="'+(group===i)+'">'+s+'</button>').join('')+'</div>'+
       '<div class="net-grid">'+list.map((g,offset)=>{
         const i=entries.indexOf(g),url=new URL(g.href);
         return '<article class="net-tile" data-id="'+i+'">'+
-          '<a href="'+g.href+'" rel="noopener noreferrer" target="_blank"><img class="net-art" loading="'+(offset<12?'eager':'lazy')+'" decoding="async" alt="" src="covers/web/'+i+'.svg"><div><strong>'+g.name+'</strong><small>'+g.note+'</small><span>'+(g.product?'官方页面':g.site?'本站 · github.io':url.hostname)+'</span></div></a>'+
+          '<a href="'+g.href+'" rel="noopener noreferrer" target="_blank"><img class="net-art" loading="'+(offset<12?'eager':'lazy')+'" decoding="async" alt="" src="covers/web/'+i+'.svg"><div><strong>'+g.name+'</strong><small>'+g.note+'</small><span>'+(spatial(g)?'本机版 · 2.0.0':g.product?'官方页面':g.site?'本站 · github.io':url.hostname)+'</span></div></a>'+
           '<div class="net-buttons"><button data-via="inside" aria-label="在应用内打开 '+g.name+'">'+icon('monitor')+'应用内</button>'+
           '<button data-via="outside" aria-label="用浏览器打开 '+g.name+'">'+icon('globe')+'浏览器</button>'+
           (g.local?'<button data-extra="'+g.local+'" aria-label="本机玩 '+g.name+'">'+icon('play')+'本机玩</button>':'')+'</div></article>';
@@ -160,7 +163,8 @@ const onlineLibrary = (() => {
     if(b.dataset.net){group=+b.dataset.net;draw($('search').value.trim().toLowerCase());return;}
     const i=Number(b.closest('article')?.dataset.id),g=entries[i];
     if(!g)return;
-    if(b.dataset.extra&&g.local===b.dataset.extra){
+    if((b.dataset.extra&&g.local===b.dataset.extra)||(spatial(g)&&preferred==='inside'&&b.matches('a')&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey)){
+      e.preventDefault();
       panel.hidden=false;panel.querySelector('iframe').src='extra/'+g.local+'.html';
       lock(b,panel.querySelector('button'));return;
     }

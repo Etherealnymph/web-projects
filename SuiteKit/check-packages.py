@@ -36,14 +36,47 @@ def check(source,trail=()):
                 b=z.read(e)
                 if re.search(rb'(?:gh[pousr]_[a-zA-Z0-9]{32,}|github_pat_[a-zA-Z0-9_]{40,}|sk-[a-zA-Z0-9_=-]{32,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|[Cc]:[\\/]+Users[\\/]+21154)',b):
                     issues.append(steps)
-archives=sorted(pack.glob('*.zip'))
+def manifest(path):
+    entries={}
+    for line in path.read_text('ascii').splitlines():
+        hash_value,name=line.split('  ',1)
+        assert re.fullmatch('[0-9a-f]{64}',hash_value) and re.fullmatch('[A-Za-z0-9._-]+',name)
+        assert name not in entries
+        entries[name]=hash_value
+    return entries
+def match(f,h):
+    assert f.is_file() and hashlib.sha256(f.read_bytes()).hexdigest()==h, f
+if (pack/'SHA256SUMS').exists():
+    latest=manifest(pack/'SHA256SUMS')
+    archives=sorted(pack/n for n in latest)
+    for p in archives:match(p,latest[p.name])
+    # Historical releases retain their original filename and hash, but are not
+    # candidates for updating the latest published Android or Windows version.
+    old=manifest(pack/'SHA256SUMS-archive') if (pack/'SHA256SUMS-archive').is_file() else {}
+    assert not set(old).intersection(latest)
+    assert {p.name for p in pack.glob('*.zip')} - set(latest) <= set(old)
+    for name,h in old.items():
+        source=pack/name
+        if not source.exists() and pack!=root/'tools':source=root/'tools'/name
+        match(source,h)
+        with ZipFile(source) as archive:assert archive.testzip() is None
+else:
+    archives=sorted(pack.glob('*.zip'))
 for p in archives:
     check(p)
     print(p.name,'verified',flush=True)
-for p in sorted(dl.glob('*')):
+if (dl/'SHA256SUMS').is_file():
+    standalone=manifest(dl/'SHA256SUMS')
+    assert len(standalone)==14
+    for name,h in standalone.items():match(dl/name,h)
+    direct=sorted(dl/n for n in standalone)
+else:
+    direct=sorted(dl.glob('*'))
+for p in direct:
     if p.suffix in ('.apk','.msi'):
         digest=hashlib.sha256(p.read_bytes()).hexdigest()
         assert digest in received,p
         print('identical',p.name,digest[:12])
-assert len(archives)==24 and len(received)==12 and skills.issubset({p.name for p in archives}) and not issues, (len(archives),len(received),issues)
+        if (pack/p.name).exists():match(pack/p.name,digest)
+assert len(archives)==26 and len(received)==13 and skills.issubset({p.name for p in archives}) and not issues, (len(archives),len(received),issues)
 print('PASS',len(archives),'packages',count,'files')

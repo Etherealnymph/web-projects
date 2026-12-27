@@ -26,12 +26,13 @@
     for (const {card} of items) tags.set(card.tag, card.tag);
   }
   const covers = new Map([
+    ["railvista/index.html", "../railvista/assets/cover.jpg"],
     ["breakwater/index.html", "../breakwater/assets/cover.webp"],
     ["skyarc/index.html", "../skyarc/assets/cover.webp"],
     ["signal-journey/index.html", "../signal-journey/assets/cover.jpg"],
     ["simquest/index.html", "../simquest/assets/cover.jpg"],
     ["starbloom/index.html", "../starbloom/preview.png"],
-    ["field-drift/index.html", "../field-drift/docs/flight.png"],
+    ["field-drift/index.html", "assets/covers/field-drift-864.jpg"],
     ["lunar-descent/index.html", "../lunar-descent/media/preview.png"],
     ["riftwing/index.html", "../riftwing/media/battle.jpg"],
     ["emberfall/index.html", "assets/covers/emberfall-760.jpg"],
