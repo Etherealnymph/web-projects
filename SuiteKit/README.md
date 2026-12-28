@@ -62,7 +62,7 @@
 | --- | --- |
 | InkRun → AI 编程 | 各对话独立保存本次会话中的问题、答复、草稿、目标语言和附加代码。已另开的代码文件保留。 |
 | [OrbitPix](../OrbitPix/使用说明.md) → 图像编辑与云端建模 | 编辑和建模各有独立列表。删除会清理对话对应的图像、选区、撤销历史或模型预览。已导出的文件和作为独立素材使用的内容保留。 |
-| [Mini World](../mini-world/README.md) → 世界建筑师或模型工坊 | 在沙盒中按 B 或 O。删除会停止剩余建造、取消检索、丢弃临时计划、参考图及消息。已放置的方块和加入工坊的模型保留。 |
+| [Mini World](https://github.com/Etherealnymph/web-games/blob/main/mini-world/README.md) → 世界建筑师或模型工坊 | 在沙盒中按 B 或 O。删除会停止剩余建造、取消检索、丢弃临时计划、参考图及消息。已放置的方块和加入工坊的模型保留。 |
 
 每个入口都有新建和切换对话的控件。选中目标对话，按“删除对话”后确认“彻底删除”。删除时取消进行中的请求，迟到的回复不会重新出现。删掉最后一条会得到空白对话。聊天记录只保留在当前窗口中。各工具有单独的清空连接选项，使用前请确认删除范围。Mini World 仍沿用原本的浏览器本地连接设置。服务商的日志和历史需要在对方服务中管理。
 
@@ -71,9 +71,9 @@
 ## 其他更新
 
 - [PocketArcade 平板版 2.4.4](../portal/downloads.html#pocketarcade-tablet) 使用白底图标，内置 Field Drift 和 SimQuest 三维新版。[通用版 2.4.1](../PocketArcade/README.md) 有 101 款离线游戏和 42 个在线入口。每张卡片可选择应用内或默认浏览器打开，设置会记住封面的默认操作。[在线封面](../PocketArcade/docs/online-icons.png) 已逐项更换。贪吃蛇可拖动滑杆转向。围棋、Wordle、Chess.com、Lichess 和 Krunker 使用外部服务入口。Baba Is You 与 Sean O’Connor 的 Slay 提供作者或发行方入口。另有可直接游玩的原创游戏 [Rune Relay](../PocketArcade/web/extra/runes.html) 与 [Hexbloom](../PocketArcade/web/extra/hex.html)。
-- [SimQuest 2.0.0](../simquest/index.html) 可在整板与芯片内定位电路故障。按 M 打开任务图谱，或进入[双语实验室](../simquest/lab.html)。
-- [Field Drift 2.0.0](../field-drift/index.html) 支持三维移动、E/D/B/H 场线与截面采样，并保留[物理实验室](../field-drift/lab.html)。
-- [Starbloom](../starbloom/index.html) 2.2.1 用 WebGL 实时生成无界星海和悬浮花群。按 M 打开星图，F 骑乘或读故事，V 切换骑乘视角，R 切换跟随与自由操控。自由操控时用左滑杆转向和升降，右滑杆调速。PocketArcade 已内置同版。悬浮花园、恒星行星、环绕卫星与月球神话均可在游戏内找到。游戏均可离线打开。[电磁场预览](../field-drift/docs/spatial.jpg) · [星海预览](../starbloom/preview.png)
+- [SimQuest 2.0.0](https://etherealnymph.github.io/web-games/simquest/index.html) 可在整板与芯片内定位电路故障。按 M 打开任务图谱，或进入[双语实验室](https://etherealnymph.github.io/web-games/simquest/lab.html)。
+- [Field Drift 2.0.0](https://etherealnymph.github.io/web-education/field-drift/index.html) 支持三维移动、E/D/B/H 场线与截面采样，并保留[物理实验室](https://etherealnymph.github.io/web-education/field-drift/lab.html)。
+- [Starbloom](https://etherealnymph.github.io/web-games/starbloom/index.html) 2.2.1 用 WebGL 实时生成无界星海和悬浮花群。按 M 打开星图，F 骑乘或读故事，V 切换骑乘视角，R 切换跟随与自由操控。自由操控时用左滑杆转向和升降，右滑杆调速。PocketArcade 已内置同版。悬浮花园、恒星行星、环绕卫星与月球神话均可在游戏内找到。游戏均可离线打开。[电磁场预览](https://etherealnymph.github.io/web-education/field-drift/docs/spatial.jpg) · [星海预览](https://etherealnymph.github.io/web-games/starbloom/preview.png)
 - [OrbitPix 2.1.1](../OrbitPix/app/index.html) 支持提取照片和视频帧文字、校对字幕和导出。另有多角度照片、单图背面估算、尺寸和格式转换、压缩、透明背景、选区修复和放大。单张照片无法恢复被遮挡的真实细节。
 - [视频剪辑](../OrbitPix/app/index.html#video) 支持拼接、插页、变速、字幕、离线配音和分段导出。识别和翻译接口的配置见[使用说明](../OrbitPix/使用说明.md)。
 - [TaskHarbor](../TaskHarbor/README.md) 可看时长、流量和内存。使用记录需系统授权，驻留进程与确认结束任务需要 [Shizuku](https://shizuku.rikka.app/zh-hans/guide/setup/) 支持。[SakuraRoute](../SakuraRoute/README.md) 提供 Windows、Android 两个版本和按网址查询 IP 属地的入口。
@@ -104,6 +104,6 @@ python SuiteKit/updates/verify.py
 python SuiteKit/check-published.py --published
 ```
 
-[发布后下载中心](https://etherealnymph.github.io/web-projects/portal/downloads.html) · [Starbloom](https://etherealnymph.github.io/web-projects/starbloom/index.html) · [Rune Relay](https://etherealnymph.github.io/web-projects/PocketArcade/web/extra/runes.html) · [Hexbloom](https://etherealnymph.github.io/web-projects/PocketArcade/web/extra/hex.html)
+[发布后下载中心](https://etherealnymph.github.io/web-projects/portal/downloads.html) · [Starbloom](https://etherealnymph.github.io/web-games/starbloom/index.html) · [Rune Relay](https://etherealnymph.github.io/web-projects/PocketArcade/web/extra/runes.html) · [Hexbloom](https://etherealnymph.github.io/web-projects/PocketArcade/web/extra/hex.html)
 
 2026-12-26 的移动端验证使用 Android 14 模拟器，验证了 11 个应用的同签名覆盖安装，另用隔离测试包检查了取消、重试、安装后读回原数据、错误签名和旧版本拒绝。其他测试包括横竖屏、键盘、快捷字符持久化与 C 程序编译运行。API 对话测试使用模拟服务。没有使用个人 API 密钥或手机上的真实聊天记录。

@@ -16,7 +16,7 @@
 | 正点原子 ESP32-S3 | ATK-DNESP32S3 开发板在线文档，含原理图、资源与例程说明。 | [openedv.com](http://openedv.com/docs/boards/esp32/ATK-DNESP32S3BVXX.html) |
 | 野火 Zynq7020 教程 | 野火 Xilinx Zynq-7000 系列 FPGA 教程文档，含开发指南。 | [doc.embedfire.com](https://doc.embedfire.com/products/link/zh/latest/fpga/ebf_xilinx_zynq70xx.html) |
 
-[术语表数据](../../../../courses/glossary.js) · [课程中心](../../../../courses/README_CN.md)
+[术语表数据](https://github.com/Etherealnymph/web-education/blob/main/courses/glossary.js) · [课程中心](https://github.com/Etherealnymph/web-education/blob/main/courses/README_CN.md)
 
 ## 相关分区
 

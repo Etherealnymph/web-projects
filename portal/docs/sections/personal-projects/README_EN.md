@@ -13,7 +13,7 @@ Account and publishing features in Insight Space rely on its backend. Export a p
 | Project | Purpose | Repository files |
 | --- | --- | --- |
 | Insight Space | Write and organize private journal entries. | [Source](../../../../insight-space/index.html) · [Guide](../../../../insight-space/README_EN.md) |
-| Silicon Notes | Link lab notes, circuit snapshots and design decisions. | [Source](../../../../silicon-notes/index.html) · [Guide](../../../../silicon-notes/README_EN.md) |
+| Silicon Notes | Link lab notes, circuit snapshots and design decisions. | [Source](https://etherealnymph.github.io/web-education/silicon-notes/index.html) · [Guide](https://github.com/Etherealnymph/web-education/blob/main/silicon-notes/README_EN.md) |
 
 ## Related sections
 

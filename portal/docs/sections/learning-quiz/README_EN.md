@@ -14,15 +14,15 @@ The campus resources filter includes the faculty directory and student project r
 
 | Project | Purpose | Repository files |
 | --- | --- | --- |
-| Course Center | Browse subjects, manage slides locally and resume review. | [Source](../../../../courses/index.html) · [Guide](../../../../courses/README_EN.md) |
-| Math Competition | Practice by topic and inspect worked solutions. | [Source](../../../../math-competition/web/index.html) · [Guide](../../../../math-competition/README_EN.md) |
-| Semiconductor Devices | Review semiconductor physics and device problems. | [Source](../../../../semiconductor-devices/index.html) · [Guide](../../../../semiconductor-devices/README_EN.md) |
-| IC Faculty Directory | Search UESTC faculty by name, research interests and courses. Save and compare profiles. | [Source](../../../../ic-faculty/index.html) |
-| Analog IC Team Recruitment | Review project roles, requirements and recruitment history for the 2027 UESTC student project. | [Source](../../../../recruitment/index.html) |
+| Course Center | Browse subjects, manage slides locally and resume review. | [Source](https://etherealnymph.github.io/web-education/courses/index.html) · [Guide](https://github.com/Etherealnymph/web-education/blob/main/courses/README_EN.md) |
+| Math Competition | Practice by topic and inspect worked solutions. | [Source](https://etherealnymph.github.io/web-education/math-competition/web/index.html) · [Guide](https://github.com/Etherealnymph/web-education/blob/main/math-competition/README_EN.md) |
+| Semiconductor Devices | Review semiconductor physics and device problems. | [Source](https://etherealnymph.github.io/web-education/semiconductor-devices/index.html) · [Guide](https://github.com/Etherealnymph/web-education/blob/main/semiconductor-devices/README_EN.md) |
+| IC Faculty Directory | Search UESTC faculty by name, research interests and courses. Save and compare profiles. | [Source](https://etherealnymph.github.io/web-education/ic-faculty/index.html) |
+| Analog IC Team Recruitment | Review project roles, requirements and recruitment history for the 2027 UESTC student project. | [Source](https://etherealnymph.github.io/web-education/recruitment/index.html) |
 
 ## Course materials
 
-[Course and slide management](../../../../courses/README_EN.md)
+[Course and slide management](https://github.com/Etherealnymph/web-education/blob/main/courses/README_EN.md)
 
 ## Related sections
 

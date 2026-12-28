@@ -71,10 +71,10 @@ window.PORTAL_DATA = [
         "desc": "从更衣风淋、取样和三轮清洗光刻，到探针测试、离场换装与电脑分析，体验完整的一天。",
         "entries": [
           {
-            "href": "hemt/index.html",
+            "href": "../web-education/hemt/index.html",
             "target": "",
             "rel": "",
-            "span": "hemt/index.html",
+            "span": "../web-education/hemt/index.html",
             "label": "进入洁净室 →"
           }
         ],
@@ -89,10 +89,10 @@ window.PORTAL_DATA = [
         "desc": "把实验结果、设计失误与论文想法串联起来，用双链、对照和回忆卡积累可复用经验。",
         "entries": [
           {
-            "href": "silicon-notes/",
+            "href": "../web-education/silicon-notes/",
             "target": "",
             "rel": "",
-            "span": "silicon-notes/",
+            "span": "../web-education/silicon-notes/",
             "label": "进入 →"
           }
         ],
@@ -107,10 +107,10 @@ window.PORTAL_DATA = [
         "desc": "浏览 OSC、基准源与 PLL 拓扑，比较设计计算，导出网表并接入自己的工艺配置。",
         "entries": [
           {
-            "href": "analog-atlas/",
+            "href": "../web-education/analog-atlas/",
             "target": "",
             "rel": "",
-            "span": "analog-atlas/",
+            "span": "../web-education/analog-atlas/",
             "label": "进入 →"
           }
         ],
@@ -125,10 +125,10 @@ window.PORTAL_DATA = [
         "desc": "用真实 ngspice 运行 30 个案例，导入网表、模型和符号，观察波形与参数变化。",
         "entries": [
           {
-            "href": "circuit-lab/",
+            "href": "../web-education/circuit-lab/",
             "target": "",
             "rel": "",
-            "span": "circuit-lab/",
+            "span": "../web-education/circuit-lab/",
             "label": "进入 →"
           }
         ],
@@ -143,10 +143,10 @@ window.PORTAL_DATA = [
         "desc": "从基本门一路搭到 CPU，让自己接出的电路执行程序，把验证过的模块保存复用。",
         "entries": [
           {
-            "href": "logic-loom/",
+            "href": "../web-education/logic-loom/",
             "target": "",
             "rel": "",
-            "span": "logic-loom/",
+            "span": "../web-education/logic-loom/",
             "label": "进入 →"
           }
         ],
@@ -212,10 +212,10 @@ window.PORTAL_DATA = [
         "desc": "把实验结果、设计失误与论文想法串联起来，用双链、对照和回忆卡积累可复用经验。",
         "entries": [
           {
-            "href": "silicon-notes/",
+            "href": "../web-education/silicon-notes/",
             "target": "",
             "rel": "",
-            "span": "silicon-notes/",
+            "span": "../web-education/silicon-notes/",
             "label": "进入 →"
           }
         ],
@@ -281,7 +281,7 @@ window.PORTAL_DATA = [
         "desc": "按学科查找专业词汇、课程课件、实验和题库。从上次进度继续学习。",
         "entries": [
           {
-            "href": "courses/index.html",
+            "href": "../web-education/courses/index.html",
             "span": "课程中心"
           }
         ],
@@ -295,10 +295,10 @@ window.PORTAL_DATA = [
         "desc": "按专题浏览 208 道竞赛题，支持公式渲染、完整解答、评注和一题一屏放映。",
         "entries": [
           {
-            "href": "math-competition/web/",
+            "href": "../web-education/math-competition/web/",
             "target": "",
             "rel": "",
-            "span": "math-competition/web/",
+            "span": "../web-education/math-competition/web/",
             "label": "开始复习 →"
           }
         ],
@@ -313,10 +313,10 @@ window.PORTAL_DATA = [
         "desc": "汇总半导体物理、PN 结、MOSFET 与器件分析题，提供公式渲染、完整解答和知识点复习。",
         "entries": [
           {
-            "href": "semiconductor-devices/",
+            "href": "../web-education/semiconductor-devices/",
             "target": "",
             "rel": "",
-            "span": "semiconductor-devices/",
+            "span": "../web-education/semiconductor-devices/",
             "label": "开始复习 →"
           }
         ],
@@ -331,10 +331,10 @@ window.PORTAL_DATA = [
         "desc": "按姓名、研究方向、课程和招生专业检索电子科技大学集成电路学院教师，收藏并对比导师。",
         "entries": [
           {
-            "href": "ic-faculty/index.html",
+            "href": "../web-education/ic-faculty/index.html",
             "target": "",
             "rel": "",
-            "span": "ic-faculty/index.html",
+            "span": "../web-education/ic-faculty/index.html",
             "label": "进入 →"
           }
         ],
@@ -349,10 +349,10 @@ window.PORTAL_DATA = [
         "desc": "查看电子科技大学 2027 大创项目的研究方向、岗位要求和历次招募记录。",
         "entries": [
           {
-            "href": "recruitment/index.html",
+            "href": "../web-education/recruitment/index.html",
             "target": "",
             "rel": "",
-            "span": "recruitment/index.html",
+            "span": "../web-education/recruitment/index.html",
             "label": "进入 →"
           }
         ],
@@ -954,10 +954,10 @@ window.PORTAL_DATA = [
         "desc": "骑上青龙或凤凰，跟随动物或自由操控。用双滑杆飞越花海与星环，登月读嫦娥、吴刚和玉兔的故事。",
         "entries": [
           {
-            "href": "starbloom/index.html",
+            "href": "../web-games/starbloom/index.html",
             "target": "",
             "rel": "",
-            "span": "starbloom/index.html",
+            "span": "../web-games/starbloom/index.html",
             "label": "打开 →"
           }
         ],
@@ -972,17 +972,17 @@ window.PORTAL_DATA = [
         "desc": "自由穿行于 E、D、B、H 场中，叠加矢量、固定切面，在同一点发射正负粒子对比轨迹。",
         "entries": [
           {
-            "href": "field-drift/index.html",
+            "href": "../web-education/field-drift/index.html",
             "target": "",
             "rel": "",
-            "span": "field-drift/index.html",
+            "span": "../web-education/field-drift/index.html",
             "label": "进入场海 →"
           },
           {
-            "href": "field-drift/lab.html",
+            "href": "../web-education/field-drift/lab.html",
             "target": "",
             "rel": "",
-            "span": "field-drift/lab.html",
+            "span": "../web-education/field-drift/lab.html",
             "label": "物理实验室"
           },
           {
@@ -1040,10 +1040,10 @@ window.PORTAL_DATA = [
         "desc": "并排比较两种细胞演化规则，沿种群曲线回到任意一代。",
         "entries": [
           {
-            "href": "cellarium/index.html",
+            "href": "../web-games/cellarium/index.html",
             "target": "",
             "rel": "",
-            "span": "cellarium/index.html",
+            "span": "../web-games/cellarium/index.html",
             "label": "打开 →"
           }
         ],
@@ -1227,10 +1227,10 @@ window.PORTAL_DATA = [
         "desc": "使用模拟信号或麦克风，实时对比 IIR、FIR 滤波前后的波形、频谱和幅频响应。",
         "entries": [
           {
-            "href": "digital-filter-lab/",
+            "href": "../web-education/digital-filter-lab/",
             "target": "",
             "rel": "",
-            "span": "digital-filter-lab/",
+            "span": "../web-education/digital-filter-lab/",
             "label": "打开实验室 →"
           }
         ],
@@ -1245,10 +1245,10 @@ window.PORTAL_DATA = [
         "desc": "基于 TSMC 0.18 µm RF 模型的交互式 gm/Id 设计工作台，探索晶体管工作点与本征增益。",
         "entries": [
           {
-            "href": "gm-id-studio/dist/GM-ID-Studio.html",
+            "href": "../web-education/gm-id-studio/dist/GM-ID-Studio.html",
             "target": "",
             "rel": "",
-            "span": "gm-id-studio/dist/GM-ID-Studio.html",
+            "span": "../web-education/gm-id-studio/dist/GM-ID-Studio.html",
             "label": "打开工作台 →"
           }
         ],
@@ -1263,10 +1263,10 @@ window.PORTAL_DATA = [
         "desc": "霓虹风格 3D 跑酷游戏，支持键盘操作和本地 Three.js 资源。",
         "entries": [
           {
-            "href": "neon-rush-3d/index.html",
+            "href": "../web-games/neon-rush-3d/index.html",
             "target": "",
             "rel": "",
-            "span": "neon-rush-3d/index.html",
+            "span": "../web-games/neon-rush-3d/index.html",
             "label": "开始游戏 →"
           }
         ],
@@ -1281,17 +1281,17 @@ window.PORTAL_DATA = [
         "desc": "可探索、建造和战斗的浏览器 3D 方块世界，支持多个示例场景与载具。",
         "entries": [
           {
-            "href": "mini-world/index.html",
+            "href": "../web-games/mini-world/index.html",
             "target": "",
             "rel": "",
-            "span": "mini-world/index.html",
+            "span": "../web-games/mini-world/index.html",
             "label": "进入世界 →"
           },
           {
-            "href": "mini-world/luoshen.html",
+            "href": "../web-games/mini-world/luoshen.html",
             "target": "",
             "rel": "",
-            "span": "mini-world/luoshen.html",
+            "span": "../web-games/mini-world/luoshen.html",
             "label": "洛神世界 →"
           }
         ],
@@ -1342,10 +1342,10 @@ window.PORTAL_DATA = [
         "desc": "面向电子、电气和计算机相关词汇的双语查询工具，适合学习和查阅专业术语。",
         "entries": [
           {
-            "href": "bilingual-dictionary/index.html",
+            "href": "../web-education/bilingual-dictionary/index.html",
             "target": "",
             "rel": "",
-            "span": "bilingual-dictionary/index.html",
+            "span": "../web-education/bilingual-dictionary/index.html",
             "label": "打开 →"
           }
         ],
@@ -1360,10 +1360,10 @@ window.PORTAL_DATA = [
         "desc": "将图形轮廓分解为傅里叶旋转分量，支持示例图形、参数调整和动画演示。",
         "entries": [
           {
-            "href": "fourier-contour/index.html",
+            "href": "../web-education/fourier-contour/index.html",
             "target": "",
             "rel": "",
-            "span": "fourier-contour/index.html",
+            "span": "../web-education/fourier-contour/index.html",
             "label": "打开 →"
           }
         ],
@@ -1396,10 +1396,10 @@ window.PORTAL_DATA = [
         "desc": "180 题英语词汇选择题练习，适合快速刷题、检查词义和巩固记忆。",
         "entries": [
           {
-            "href": "vocabulary-quiz-180/index.html",
+            "href": "../web-education/vocabulary-quiz-180/index.html",
             "target": "",
             "rel": "",
-            "span": "vocabulary-quiz-180/index.html",
+            "span": "../web-education/vocabulary-quiz-180/index.html",
             "label": "开始练习 →"
           }
         ],
@@ -1414,10 +1414,10 @@ window.PORTAL_DATA = [
         "desc": "从还原原式到 24 点和心算冲刺，体验 7 种训练模式、12 站闯关和每日挑战。",
         "entries": [
           {
-            "href": "number-sense-trainer/index.html",
+            "href": "../web-education/number-sense-trainer/index.html",
             "target": "",
             "rel": "",
-            "span": "number-sense-trainer/index.html",
+            "span": "../web-education/number-sense-trainer/index.html",
             "label": "开始训练 →"
           }
         ],
@@ -1450,10 +1450,10 @@ window.PORTAL_DATA = [
         "desc": "以互动内容介绍太阳系的起源与演化，适合浏览和科普学习。",
         "entries": [
           {
-            "href": "cosmic-history/index.html",
+            "href": "../web-education/cosmic-history/index.html",
             "target": "",
             "rel": "",
-            "span": "cosmic-history/index.html",
+            "span": "../web-education/cosmic-history/index.html",
             "label": "开始探索 →"
           }
         ],
@@ -1468,10 +1468,10 @@ window.PORTAL_DATA = [
         "desc": "观察生态系统中生物、资源和环境因素的动态变化。",
         "entries": [
           {
-            "href": "ecosystem-simulator/index.html",
+            "href": "../web-education/ecosystem-simulator/index.html",
             "target": "",
             "rel": "",
-            "span": "ecosystem-simulator/index.html",
+            "span": "../web-education/ecosystem-simulator/index.html",
             "label": "打开模拟器 →"
           }
         ],
@@ -1512,10 +1512,10 @@ window.PORTAL_DATA = [
         "desc": "通过可视化方式观察 PID 控制参数与系统响应之间的关系。",
         "entries": [
           {
-            "href": "pid-control-lab/index.html",
+            "href": "../web-education/pid-control-lab/index.html",
             "target": "",
             "rel": "",
-            "span": "pid-control-lab/index.html",
+            "span": "../web-education/pid-control-lab/index.html",
             "label": "打开实验室 →"
           }
         ],
@@ -1530,10 +1530,10 @@ window.PORTAL_DATA = [
         "desc": "探索 PN 结器件的动力学过程、参数和特性曲线。",
         "entries": [
           {
-            "href": "pn-junction-lab/index.html",
+            "href": "../web-education/pn-junction-lab/index.html",
             "target": "",
             "rel": "",
-            "span": "pn-junction-lab/index.html",
+            "span": "../web-education/pn-junction-lab/index.html",
             "label": "打开实验室 →"
           }
         ],
@@ -1548,10 +1548,10 @@ window.PORTAL_DATA = [
         "desc": "演示瑞利散射、米氏散射与几何光学效果的可视化实验。",
         "entries": [
           {
-            "href": "light-scattering-lab/index.html",
+            "href": "../web-education/light-scattering-lab/index.html",
             "target": "",
             "rel": "",
-            "span": "light-scattering-lab/index.html",
+            "span": "../web-education/light-scattering-lab/index.html",
             "label": "打开实验室 →"
           }
         ],
@@ -1566,10 +1566,10 @@ window.PORTAL_DATA = [
         "desc": "调节时基、触发和量程，观察双通道信号。",
         "entries": [
           {
-            "href": "ds-2000/index.html",
+            "href": "../web-education/ds-2000/index.html",
             "target": "",
             "rel": "",
-            "span": "ds-2000/index.html",
+            "span": "../web-education/ds-2000/index.html",
             "label": "打开基础版 →"
           }
         ],
@@ -1584,10 +1584,10 @@ window.PORTAL_DATA = [
         "desc": "在波形视图和 FFT 频谱之间切换，对照信号的时域与频域特征。",
         "entries": [
           {
-            "href": "ds-2000/fft.html",
+            "href": "../web-education/ds-2000/fft.html",
             "target": "",
             "rel": "",
-            "span": "ds-2000/fft.html",
+            "span": "../web-education/ds-2000/fft.html",
             "label": "打开 →"
           }
         ],
@@ -1602,10 +1602,10 @@ window.PORTAL_DATA = [
         "desc": "深度解析共模、差模信号和 EMC 滤波器的工作特性。",
         "entries": [
           {
-            "href": "emc-filter-lab/index.html",
+            "href": "../web-education/emc-filter-lab/index.html",
             "target": "",
             "rel": "",
-            "span": "emc-filter-lab/index.html",
+            "span": "../web-education/emc-filter-lab/index.html",
             "label": "打开实验室 →"
           }
         ],
@@ -1620,10 +1620,10 @@ window.PORTAL_DATA = [
         "desc": "基于 0.18µm 工艺参数的 RF 器件和 BSIM3v3 计算工具。",
         "entries": [
           {
-            "href": "./spice-rf-calculator/spice-rf-calculator.html",
+            "href": "../web-education/spice-rf-calculator/spice-rf-calculator.html",
             "target": "",
             "rel": "",
-            "span": "spice-rf-calculator/spice-rf-calculator.html",
+            "span": "../web-education/spice-rf-calculator/spice-rf-calculator.html",
             "label": "打开工具 →"
           }
         ],
@@ -1638,10 +1638,10 @@ window.PORTAL_DATA = [
         "desc": "面向 ESP32C3 的交互式控制和硬件实验页面。",
         "entries": [
           {
-            "href": "esp32c3-panel/index.html",
+            "href": "../web-education/esp32c3-panel/index.html",
             "target": "",
             "rel": "",
-            "span": "esp32c3-panel/index.html",
+            "span": "../web-education/esp32c3-panel/index.html",
             "label": "打开 →"
           }
         ],
@@ -1674,10 +1674,10 @@ window.PORTAL_DATA = [
         "desc": "海域领地战：拖拽派兵抢岛扩张，用兵力升级岛屿、建造岸防炮台，舰队炮击把敌岛打成「压制」再登陆；敌国波次突袭有倒计时预警。支持鼠标与触屏。",
         "entries": [
           {
-            "href": "seawar/index.html",
+            "href": "../web-games/seawar/index.html",
             "target": "",
             "rel": "",
-            "span": "seawar/index.html",
+            "span": "../web-games/seawar/index.html",
             "label": "开始游戏 →"
           }
         ],
@@ -1692,10 +1692,10 @@ window.PORTAL_DATA = [
         "desc": "战争模拟和策略对抗游戏，体验部队部署与战局推进。",
         "entries": [
           {
-            "href": "war-simulator/index.html",
+            "href": "../web-games/war-simulator/index.html",
             "target": "",
             "rel": "",
-            "span": "war-simulator/index.html",
+            "span": "../web-games/war-simulator/index.html",
             "label": "开始游戏 →"
           }
         ],
@@ -1710,10 +1710,10 @@ window.PORTAL_DATA = [
         "desc": "轻量化老虎机小游戏，适合短时间休闲娱乐。",
         "entries": [
           {
-            "href": "lucky-slots/index.html",
+            "href": "../web-games/lucky-slots/index.html",
             "target": "",
             "rel": "",
-            "span": "lucky-slots/index.html",
+            "span": "../web-games/lucky-slots/index.html",
             "label": "开始游戏 →"
           }
         ],
@@ -1728,10 +1728,10 @@ window.PORTAL_DATA = [
         "desc": "以猫咪为主题的互动娱乐页面。",
         "entries": [
           {
-            "href": "cat-playground/index.html",
+            "href": "../web-games/cat-playground/index.html",
             "target": "",
             "rel": "",
-            "span": "cat-playground/index.html",
+            "span": "../web-games/cat-playground/index.html",
             "label": "打开 →"
           }
         ],
@@ -1771,10 +1771,10 @@ window.PORTAL_DATA = [
         "desc": "早期傅里叶相关实验页面，适合与新版轮廓实验室对照使用。",
         "entries": [
           {
-            "href": "fourier-contour/legacy.html",
+            "href": "../web-education/fourier-contour/legacy.html",
             "target": "",
             "rel": "",
-            "span": "fourier-contour/legacy.html",
+            "span": "../web-education/fourier-contour/legacy.html",
             "label": "打开 →"
           }
         ],
@@ -1807,12 +1807,11 @@ window.PORTAL_DATA = [
         "desc": "在滨水城市步行、驾驶和飞行，穿过澄江跨海桥，登上观景厅拍摄明信片。",
         "entries": [
           {
-            "href": "virworld/index.html",
+            "href": "../web-assets/virworld/index.html",
             "target": "",
             "rel": "",
-            "span": "virworld/index.html",
-            "label": "进入街区 →",
-            "fileHelp": "virworld"
+            "span": "../web-assets/virworld/index.html",
+            "label": "进入街区 →"
           }
         ],
         "search": "澜港 Virworld 城市 探索 自由漫游 驾车 虚拟世界 旅簿 WebGL",
@@ -1823,18 +1822,17 @@ window.PORTAL_DATA = [
         "title": "画卷之门 · Virworld",
         "icon": "画",
         "tag": "3D 漫游",
-        "desc": "进入四座立体画境，沿河乘船、步行寻访地标，收集十二枚印记。",
+        "desc": "乘云轨游四卷，沿河泛舟、步行进屋，收集十二枚印记，与原卷同屏对照。",
         "entries": [
           {
-            "href": "virworld/paintings.html",
+            "href": "../web-assets/virworld/paintings.html",
             "target": "",
             "rel": "",
-            "span": "virworld/paintings.html",
-            "label": "展开画卷 →",
-            "fileHelp": "paintings"
+            "span": "../web-assets/virworld/paintings.html",
+            "label": "展开画卷 →"
           }
         ],
-        "search": "画卷之门 古画 国画 富春江 富春山居图 洛神赋图 清明上河图 澜港 画境 漫游",
+        "search": "画卷之门 画境漫游 云轨 原卷对照 天气 古画 国画 千里江山图 富春江 富春山居图 洛神赋图 清明上河图 澜港 画境 漫游",
         "section": "projects",
         "sectionTitle": "本地项目"
       },
@@ -1845,10 +1843,10 @@ window.PORTAL_DATA = [
         "desc": "预览和下载 145 个 GLB，按分类和阵营筛选单兵、无人编队、设施、桥梁与地图。",
         "entries": [
           {
-            "href": "island-command/models/index.html",
+            "href": "../web-games/island-command/models/index.html",
             "target": "",
             "rel": "",
-            "span": "island-command/models/index.html",
+            "span": "../web-games/island-command/models/index.html",
             "label": "浏览模型 →"
           }
         ],
@@ -2079,17 +2077,17 @@ window.PORTAL_DATA = [
         "title": "云岫列车 · RailVista",
         "icon": "轨",
         "tag": "3D 游戏",
-        "desc": "在 20 条中国大陆铁路上选择 40 套编组。手动发车，回中惰行或按 E 定速，进站后可下车走走。沿线可收集 264 枚车站印章。",
+        "desc": "20 条中国大陆铁路、40 套编组与 264 枚车站印章。12 个机位共用驾驶台，手动发车、回中惰行，按 E 定速。",
         "entries": [
           {
-            "href": "railvista/index.html",
+            "href": "../web-games/railvista/index.html",
             "target": "",
             "rel": "",
-            "span": "railvista/index.html",
+            "span": "../web-games/railvista/index.html",
             "label": "打开 →"
           }
         ],
-        "search": "火车模拟 铁路 列车 观景 驾驶室 乘客 全线值乘 牵引杆 操纵台 时刻表 精准停靠 机车 动车 高铁 蒸汽 内燃 电力 货运 火车站 铁道 车厢 车窗 站台 停车 摄影 旅行 铁桥 导演 风景 模拟驾驶 蒸汽司炉 行车仪 复兴号 CR400AF CR400BF 和谐号 东风 韶山 人民型 CRH380A 手动发车 档位 零位 定速 惰行 制动 站台漫步 过道 贵广高铁 桂林西 阳朔 恭城 钟山西 贺州 怀集 广宁 肇庆东 三水南 佛山西 广州南 福厦高铁 福州南 福清西 莆田 泉港 泉州东 泉州南 厦门北 漳州 牡佳高铁 牡丹江 林口南 鸡西西 七台河西 桦南东 佳木斯 沪苏湖高铁 上海虹桥 上海松江 练塘 苏州南 盛泽 湖州南浔 湖州东 湖州 杭黄高铁 杭州南 富阳 桐庐 建德 千岛湖 三阳 绩溪北 歙县北 黄山北 兰新高铁 张掖西 临泽南 高台南 清水北 酒泉南 嘉峪关南 玉门 柳园南 哈密 吐哈 鄯善北 吐鲁番北 乌鲁木齐南 乌鲁木齐 青藏铁路 西宁 湟源 海晏 刚察 天峻 乌兰 德令哈 格尔木 京沪高铁 北京南 廊坊 天津南 沧州西 德州东 济南西 泰安 曲阜东 滕州东 枣庄 徐州东 宿州东 蚌埠南 定远 滁州 南京南 镇江南 丹阳北 常州北 无锡东 苏州北 昆山南 上海虹桥 成昆铁路 峨眉 沙湾 峨边 金口河 关村坝 汉源 甘洛 乃托 铁西 普雄 海南东环铁路 海口东 美兰 文昌 琼海 博鳌 万宁 神州 陵水 亚龙湾 三亚 京张高铁 北京北 清河 昌平 八达岭长城 东花园北 怀来 下花园北 宣化北 张家口 京广高铁 武汉 咸宁北 赤壁北 岳阳东 汨罗东 长沙南 株洲西 衡山西 衡阳东 耒阳西 郴州西 乐昌东 韶关 英德西 清远 广州北 广州南 哈大高铁 铁岭西 开原西 昌图西 四平东 公主岭南 长春西 德惠西 扶余北 双城北 哈尔滨西 合福高铁 黄山北 婺源 上饶 五府山 武夷山北 南平市 建瓯西 延平 古田北 闽清北 福州 西成高铁 西安北 西安西 鄠邑 佛坪 洋县西 城固北 汉中 宁强南 朝天 广元 剑门关 青川 江油北 江油 青莲 绵阳 罗江东 德阳 广汉北 青白江东 新都东 成都东 广深港高铁 广州南 庆盛 虎门 光明城 深圳北 福田 京哈高铁 北京朝阳 顺义西 怀柔南 密云 兴隆县西 安匠 承德南 承德县北 平泉北 牛河梁 喀左 奈林皋 辽宁朝阳 北票 阜新 黑山北 新民北 沈阳 沈阳北 郑渝高铁 郑州东 长葛北 禹州 郏县 平顶山西 方城 南阳东 邓州东 襄阳东 南漳 保康县 神农架 兴山 巴东 巫山 奉节 云阳 万州北 梁平南 垫江 长寿湖 长寿北 复盛 重庆北 沪昆高铁 长沙南 湘潭北 韶山南 娄底南 邵阳北 新化南 溆浦南 怀化南 芷江 新晃西 铜仁南 三穗 凯里南 贵定北 贵阳东 贵阳北 贵安 平坝南 安顺西 关岭 普安县 盘州 富源北 曲靖北 嵩明 昆明南 贵南高铁 贵阳北 龙里北 贵定县 都匀东 独山东 荔波 环江 河池西 永安镇 都安 马山县 南宁北 南宁东 上游型 SY SY 东风4B型 DF4B DF4B 韶山8型 SS8 SS8 复兴号 CR400AF CR400AF 东风8B型 DF8B DF8B 韶山9型 SS9 SS9 人民型 RM RM 和谐号 CRH6A CRH6A 前进型 QJ QJ 建设型 JS JS 东风4D型 DF4D DF4D 东风11型 DF11 DF11 东风11G型 DF11G DF11G 和谐型 HXN5 HXN5 和谐型 HXN3 HXN3 韶山4改型 SS4G SS4G 韶山7C型 SS7C SS7C 韶山9改型 SS9G SS9G 和谐型 HXD1D HXD1D 和谐型 HXD3C HXD3C 和谐型 HXD3D HXD3D 和谐号 CRH5A CRH5A 和谐号 CRH2A CRH2A 和谐号 CRH1A CRH1A 和谐号 CRH380A CRH380A 和谐号 CRH380B CRH380B 和谐号 CRH3C CRH3C 复兴号 CR400BF CR400BF 复兴号 CR300AF CR300AF 复兴号 CR300BF CR300BF 复兴号 CR400BF-C CR400BF-C 复兴号 CR200J CR200J 复兴号 CR400AF-Z CR400AF-Z 复兴号 CR400BF-Z CR400BF-Z 和谐型 HXD1 HXD1 韶山7D型 SS7D SS7D 和谐号 CRH2E CRH2E 复兴号 CR400AF-A CR400AF-A 复兴号 CR400BF-B CR400BF-B",
+        "search": "全机位控制台 驾驶台 车外视角 火车模拟 铁路 列车 观景 驾驶室 乘客 全线值乘 牵引杆 操纵台 时刻表 精准停靠 机车 动车 高铁 蒸汽 内燃 电力 货运 火车站 铁道 车厢 车窗 站台 停车 摄影 旅行 铁桥 导演 风景 模拟驾驶 蒸汽司炉 行车仪 复兴号 CR400AF CR400BF 和谐号 东风 韶山 人民型 CRH380A 手动发车 档位 零位 定速 惰行 制动 站台漫步 过道 贵广高铁 桂林西 阳朔 恭城 钟山西 贺州 怀集 广宁 肇庆东 三水南 佛山西 广州南 福厦高铁 福州南 福清西 莆田 泉港 泉州东 泉州南 厦门北 漳州 牡佳高铁 牡丹江 林口南 鸡西西 七台河西 桦南东 佳木斯 沪苏湖高铁 上海虹桥 上海松江 练塘 苏州南 盛泽 湖州南浔 湖州东 湖州 杭黄高铁 杭州南 富阳 桐庐 建德 千岛湖 三阳 绩溪北 歙县北 黄山北 兰新高铁 张掖西 临泽南 高台南 清水北 酒泉南 嘉峪关南 玉门 柳园南 哈密 吐哈 鄯善北 吐鲁番北 乌鲁木齐南 乌鲁木齐 青藏铁路 西宁 湟源 海晏 刚察 天峻 乌兰 德令哈 格尔木 京沪高铁 北京南 廊坊 天津南 沧州西 德州东 济南西 泰安 曲阜东 滕州东 枣庄 徐州东 宿州东 蚌埠南 定远 滁州 南京南 镇江南 丹阳北 常州北 无锡东 苏州北 昆山南 上海虹桥 成昆铁路 峨眉 沙湾 峨边 金口河 关村坝 汉源 甘洛 乃托 铁西 普雄 海南东环铁路 海口东 美兰 文昌 琼海 博鳌 万宁 神州 陵水 亚龙湾 三亚 京张高铁 北京北 清河 昌平 八达岭长城 东花园北 怀来 下花园北 宣化北 张家口 京广高铁 武汉 咸宁北 赤壁北 岳阳东 汨罗东 长沙南 株洲西 衡山西 衡阳东 耒阳西 郴州西 乐昌东 韶关 英德西 清远 广州北 广州南 哈大高铁 铁岭西 开原西 昌图西 四平东 公主岭南 长春西 德惠西 扶余北 双城北 哈尔滨西 合福高铁 黄山北 婺源 上饶 五府山 武夷山北 南平市 建瓯西 延平 古田北 闽清北 福州 西成高铁 西安北 西安西 鄠邑 佛坪 洋县西 城固北 汉中 宁强南 朝天 广元 剑门关 青川 江油北 江油 青莲 绵阳 罗江东 德阳 广汉北 青白江东 新都东 成都东 广深港高铁 广州南 庆盛 虎门 光明城 深圳北 福田 京哈高铁 北京朝阳 顺义西 怀柔南 密云 兴隆县西 安匠 承德南 承德县北 平泉北 牛河梁 喀左 奈林皋 辽宁朝阳 北票 阜新 黑山北 新民北 沈阳 沈阳北 郑渝高铁 郑州东 长葛北 禹州 郏县 平顶山西 方城 南阳东 邓州东 襄阳东 南漳 保康县 神农架 兴山 巴东 巫山 奉节 云阳 万州北 梁平南 垫江 长寿湖 长寿北 复盛 重庆北 沪昆高铁 长沙南 湘潭北 韶山南 娄底南 邵阳北 新化南 溆浦南 怀化南 芷江 新晃西 铜仁南 三穗 凯里南 贵定北 贵阳东 贵阳北 贵安 平坝南 安顺西 关岭 普安县 盘州 富源北 曲靖北 嵩明 昆明南 贵南高铁 贵阳北 龙里北 贵定县 都匀东 独山东 荔波 环江 河池西 永安镇 都安 马山县 南宁北 南宁东 上游型 SY SY 东风4B型 DF4B DF4B 韶山8型 SS8 SS8 复兴号 CR400AF CR400AF 东风8B型 DF8B DF8B 韶山9型 SS9 SS9 人民型 RM RM 和谐号 CRH6A CRH6A 前进型 QJ QJ 建设型 JS JS 东风4D型 DF4D DF4D 东风11型 DF11 DF11 东风11G型 DF11G DF11G 和谐型 HXN5 HXN5 和谐型 HXN3 HXN3 韶山4改型 SS4G SS4G 韶山7C型 SS7C SS7C 韶山9改型 SS9G SS9G 和谐型 HXD1D HXD1D 和谐型 HXD3C HXD3C 和谐型 HXD3D HXD3D 和谐号 CRH5A CRH5A 和谐号 CRH2A CRH2A 和谐号 CRH1A CRH1A 和谐号 CRH380A CRH380A 和谐号 CRH380B CRH380B 和谐号 CRH3C CRH3C 复兴号 CR400BF CR400BF 复兴号 CR300AF CR300AF 复兴号 CR300BF CR300BF 复兴号 CR400BF-C CR400BF-C 复兴号 CR200J CR200J 复兴号 CR400AF-Z CR400AF-Z 复兴号 CR400BF-Z CR400BF-Z 和谐型 HXD1 HXD1 韶山7D型 SS7D SS7D 和谐号 CRH2E CRH2E 复兴号 CR400AF-A CR400AF-A 复兴号 CR400BF-B CR400BF-B",
         "section": "games",
         "sectionTitle": "游戏分区"
       },
@@ -2097,17 +2095,17 @@ window.PORTAL_DATA = [
         "title": "潮汐战线 · Breakwater",
         "icon": "战",
         "tag": "3D 游戏",
-        "desc": "从四档难度中选择，登陆夺点，驾驶坦克或从航母起飞。三张昼夜地图，单机 100 对 100，也可自建 25 对 25 房间。",
+        "desc": "从四档难度中选择，率小队三段突破，呼叫坦克支援。单机 100 对 100，局域网可开 25 对 25 房间。",
         "entries": [
           {
-            "href": "breakwater/index.html",
+            "href": "../web-games/breakwater/index.html",
             "target": "",
             "rel": "",
-            "span": "breakwater/index.html",
+            "span": "../web-games/breakwater/index.html",
             "label": "打开 →"
           }
         ],
-        "search": "二战 大战场 难度 新手 休闲 海陆空 大地图 步兵 坦克 战机 飞碟 FPS 第一人称射击 载具 联机 100v100 25v25 破坏建筑 夺旗 试验飞碟 火箭炮车 越肩 航母 登陆艇",
+        "search": "三段突破 护送小队 蹲行 战功 维修 同轴机枪 二战 大战场 难度 新手 休闲 海陆空 大地图 步兵 坦克 战机 飞碟 FPS 第一人称射击 载具 联机 100v100 25v25 破坏建筑 夺旗 试验飞碟 火箭炮车 越肩 航母 登陆艇",
         "section": "games",
         "sectionTitle": "游戏分区"
       },
@@ -2115,17 +2113,17 @@ window.PORTAL_DATA = [
         "title": "远空航线 · SkyArc",
         "icon": "航",
         "tag": "3D 游戏",
-        "desc": "从 149 座机场起飞，观察地面城镇，练习进近与穿环。也能加入敌机拦截，用机枪、导弹和炸弹完成演练。",
+        "desc": "从 149 座机场起飞，练习进近或飞越地标。挑战城市突围，用机枪拦截敌机，开跟随小窗观察炸弹落点。",
         "entries": [
           {
-            "href": "skyarc/index.html",
+            "href": "../web-games/skyarc/index.html",
             "target": "",
             "rel": "",
-            "span": "skyarc/index.html",
+            "span": "../web-games/skyarc/index.html",
             "label": "打开 →"
           }
         ],
-        "search": "全球模拟飞行 飞机 航线 航图 座舱 自动驾驶 航班 自由探索 上海 纽约 机场 模拟器 降落 进近 航迹回放 航线规划 穿环 救援 敌机拦截 靶场投弹 机枪 导弹 干扰弹 目标锁定 空战 键盘",
+        "search": "城市突围 投弹跟随 画中画 追踪扇区 地标领航 全球模拟飞行 飞机 航线 航图 座舱 自动驾驶 航班 自由探索 上海 纽约 机场 模拟器 降落 进近 航迹回放 航线规划 穿环 救援 敌机拦截 靶场投弹 机枪 导弹 干扰弹 目标锁定 空战 键盘",
         "section": "games",
         "sectionTitle": "游戏分区"
       },
@@ -2136,10 +2134,10 @@ window.PORTAL_DATA = [
         "desc": "第一人称穿行 PCB，放置磁珠、运放与电阻抑制串扰。通过 ADC 判决，锁定频率，在射频窗口跃向接收芯片。",
         "entries": [
           {
-            "href": "signal-journey/index.html",
+            "href": "../web-games/signal-journey/index.html",
             "target": "",
             "rel": "",
-            "span": "signal-journey/index.html",
+            "span": "../web-games/signal-journey/index.html",
             "label": "打开 →"
           }
         ],
@@ -2154,17 +2152,17 @@ window.PORTAL_DATA = [
         "desc": "从整板下潜到芯片内部。沿铜线追踪信号、修复过热与断线，再打开 128 个中英双语仿真实验。",
         "entries": [
           {
-            "href": "simquest/index.html",
+            "href": "../web-games/simquest/index.html",
             "target": "",
             "rel": "",
-            "span": "simquest/index.html",
+            "span": "../web-games/simquest/index.html",
             "label": "进入电路板 →"
           },
           {
-            "href": "simquest/lab.html",
+            "href": "../web-games/simquest/lab.html",
             "target": "",
             "rel": "",
-            "span": "simquest/lab.html",
+            "span": "../web-games/simquest/lab.html",
             "label": "仿真实验室"
           },
           {
@@ -2186,10 +2184,10 @@ window.PORTAL_DATA = [
         "desc": "骑上青龙或凤凰，跟随动物或自由操控。用双滑杆飞越花海与星环，登月读嫦娥、吴刚和玉兔的故事。",
         "entries": [
           {
-            "href": "starbloom/index.html",
+            "href": "../web-games/starbloom/index.html",
             "target": "",
             "rel": "",
-            "span": "starbloom/index.html",
+            "span": "../web-games/starbloom/index.html",
             "label": "打开 →"
           }
         ],
@@ -2204,17 +2202,17 @@ window.PORTAL_DATA = [
         "desc": "自由穿行于 E、D、B、H 场中，叠加矢量、固定切面，在同一点发射正负粒子对比轨迹。",
         "entries": [
           {
-            "href": "field-drift/index.html",
+            "href": "../web-education/field-drift/index.html",
             "target": "",
             "rel": "",
-            "span": "field-drift/index.html",
+            "span": "../web-education/field-drift/index.html",
             "label": "进入场海 →"
           },
           {
-            "href": "field-drift/lab.html",
+            "href": "../web-education/field-drift/lab.html",
             "target": "",
             "rel": "",
-            "span": "field-drift/lab.html",
+            "span": "../web-education/field-drift/lab.html",
             "label": "物理实验室"
           },
           {
@@ -2272,10 +2270,10 @@ window.PORTAL_DATA = [
         "desc": "驾驶登月舱挑战危海救援，回到故障前调整推力再试。",
         "entries": [
           {
-            "href": "lunar-descent/index.html",
+            "href": "../web-games/lunar-descent/index.html",
             "target": "",
             "rel": "",
-            "span": "lunar-descent/index.html",
+            "span": "../web-games/lunar-descent/index.html",
             "label": "打开 →"
           }
         ],
@@ -2290,10 +2288,10 @@ window.PORTAL_DATA = [
         "desc": "在行星环中追击敌机、拦截鱼雷，挑战旗舰。",
         "entries": [
           {
-            "href": "riftwing/index.html",
+            "href": "../web-games/riftwing/index.html",
             "target": "",
             "rel": "",
-            "span": "riftwing/index.html",
+            "span": "../web-games/riftwing/index.html",
             "label": "打开 →"
           }
         ],
@@ -2452,17 +2450,17 @@ window.PORTAL_DATA = [
         "desc": "可探索、建造和战斗的浏览器 3D 方块世界，支持多个示例场景与载具。",
         "entries": [
           {
-            "href": "mini-world/index.html",
+            "href": "../web-games/mini-world/index.html",
             "target": "",
             "rel": "",
-            "span": "mini-world/index.html",
+            "span": "../web-games/mini-world/index.html",
             "label": "进入世界 →"
           },
           {
-            "href": "mini-world/luoshen.html",
+            "href": "../web-games/mini-world/luoshen.html",
             "target": "",
             "rel": "",
-            "span": "mini-world/luoshen.html",
+            "span": "../web-games/mini-world/luoshen.html",
             "label": "洛神世界 →"
           }
         ],
@@ -2477,10 +2475,10 @@ window.PORTAL_DATA = [
         "desc": "第一人称穿行山川与 20 座虚构城池，驾驶机甲、飞翼和水陆艇，招募部队并逐城下令。",
         "entries": [
           {
-            "href": "emberfall/index.html",
+            "href": "../web-games/emberfall/index.html",
             "target": "",
             "rel": "",
-            "span": "emberfall/index.html",
+            "span": "../web-games/emberfall/index.html",
             "label": "开始游戏 →"
           }
         ],
@@ -2495,10 +2493,10 @@ window.PORTAL_DATA = [
         "desc": "指挥陆海空、士兵和无人编队，在三张地图上争夺据点。可部署 36 种编队与设施。",
         "entries": [
           {
-            "href": "island-command/index.html",
+            "href": "../web-games/island-command/index.html",
             "target": "",
             "rel": "",
-            "span": "island-command/index.html",
+            "span": "../web-games/island-command/index.html",
             "label": "开始游戏 →"
           }
         ],
@@ -2513,10 +2511,10 @@ window.PORTAL_DATA = [
         "desc": "驾驶喷射艇挑战三条赛道，借跳台完成空翻，也可以切换到自由航行模式。",
         "entries": [
           {
-            "href": "tide-rush/index.html",
+            "href": "../web-games/tide-rush/index.html",
             "target": "",
             "rel": "",
-            "span": "tide-rush/index.html",
+            "span": "../web-games/tide-rush/index.html",
             "label": "开始游戏 →"
           }
         ],
@@ -2531,10 +2529,10 @@ window.PORTAL_DATA = [
         "desc": "霓虹风格 3D 跑酷游戏，支持键盘操作和本地 Three.js 资源。",
         "entries": [
           {
-            "href": "neon-rush-3d/index.html",
+            "href": "../web-games/neon-rush-3d/index.html",
             "target": "",
             "rel": "",
-            "span": "neon-rush-3d/index.html",
+            "span": "../web-games/neon-rush-3d/index.html",
             "label": "开始游戏 →"
           }
         ],
@@ -2549,10 +2547,10 @@ window.PORTAL_DATA = [
         "desc": "海域领地战：拖拽派兵抢岛扩张，用兵力升级岛屿、建造岸防炮台，舰队炮击把敌岛打成「压制」再登陆；敌国波次突袭有倒计时预警。支持鼠标与触屏。",
         "entries": [
           {
-            "href": "seawar/index.html",
+            "href": "../web-games/seawar/index.html",
             "target": "",
             "rel": "",
-            "span": "seawar/index.html",
+            "span": "../web-games/seawar/index.html",
             "label": "开始游戏 →"
           }
         ],
@@ -2567,10 +2565,10 @@ window.PORTAL_DATA = [
         "desc": "战争模拟和策略对抗游戏，体验部队部署与战局推进。",
         "entries": [
           {
-            "href": "war-simulator/index.html",
+            "href": "../web-games/war-simulator/index.html",
             "target": "",
             "rel": "",
-            "span": "war-simulator/index.html",
+            "span": "../web-games/war-simulator/index.html",
             "label": "开始游戏 →"
           }
         ],
@@ -2585,10 +2583,10 @@ window.PORTAL_DATA = [
         "desc": "轻量化老虎机小游戏，适合短时间休闲娱乐。",
         "entries": [
           {
-            "href": "lucky-slots/index.html",
+            "href": "../web-games/lucky-slots/index.html",
             "target": "",
             "rel": "",
-            "span": "lucky-slots/index.html",
+            "span": "../web-games/lucky-slots/index.html",
             "label": "开始游戏 →"
           }
         ],
@@ -2603,12 +2601,11 @@ window.PORTAL_DATA = [
         "desc": "在滨水城市步行、驾驶和飞行，穿过澄江跨海桥，登上观景厅拍摄明信片。",
         "entries": [
           {
-            "href": "virworld/index.html",
+            "href": "../web-assets/virworld/index.html",
             "target": "",
             "rel": "",
-            "span": "virworld/index.html",
-            "label": "进入街区 →",
-            "fileHelp": "virworld"
+            "span": "../web-assets/virworld/index.html",
+            "label": "进入街区 →"
           }
         ],
         "search": "澜港 Virworld 城市 探索 自由漫游 驾车 虚拟世界 旅簿 WebGL",
@@ -2619,20 +2616,448 @@ window.PORTAL_DATA = [
         "title": "画卷之门 · Virworld",
         "icon": "画",
         "tag": "3D 漫游",
-        "desc": "进入四座立体画境，沿河乘船、步行寻访地标，收集十二枚印记。",
+        "desc": "乘云轨游四卷，沿河泛舟、步行进屋，收集十二枚印记，与原卷同屏对照。",
         "entries": [
           {
-            "href": "virworld/paintings.html",
+            "href": "../web-assets/virworld/paintings.html",
             "target": "",
             "rel": "",
-            "span": "virworld/paintings.html",
-            "label": "展开画卷 →",
-            "fileHelp": "paintings"
+            "span": "../web-assets/virworld/paintings.html",
+            "label": "展开画卷 →"
           }
         ],
-        "search": "画卷之门 古画 国画 富春江 富春山居图 洛神赋图 清明上河图 澜港 画境 漫游",
+        "search": "画卷之门 画境漫游 云轨 原卷对照 天气 古画 国画 千里江山图 富春江 富春山居图 洛神赋图 清明上河图 澜港 画境 漫游",
         "section": "games",
         "sectionTitle": "游戏分区"
+      }
+    ]
+  },
+  {
+    "id": "sights",
+    "title": "景点",
+    "subtitle": "校园与画境",
+    "desc": "三所校园与四幅古画。沿环线乘车、下车步行、入内参观或放飞无人机，可自由切换天气。",
+    "accent": "#10866d",
+    "icon": "景",
+    "total": 7,
+    "sub_categories": [
+      {
+        "tag": "成都",
+        "count": 1,
+        "preview": [
+          {
+            "title": "电子科技大学 · 清水河上空",
+            "icon": "成"
+          }
+        ]
+      },
+      {
+        "tag": "珠海",
+        "count": 1,
+        "preview": [
+          {
+            "title": "珠海一中 · 凤凰山下",
+            "icon": "珠"
+          }
+        ]
+      },
+      {
+        "tag": "武汉",
+        "count": 1,
+        "preview": [
+          {
+            "title": "华中科技大学 · 环华科过山车",
+            "icon": "武"
+          }
+        ]
+      },
+      {
+        "tag": "画境",
+        "count": 4,
+        "preview": [
+          {
+            "title": "千里江山图",
+            "icon": "千"
+          },
+          {
+            "title": "富春山居图",
+            "icon": "富"
+          },
+          {
+            "title": "洛神赋图",
+            "icon": "洛"
+          },
+          {
+            "title": "清明上河图",
+            "icon": "清"
+          }
+        ]
+      }
+    ],
+    "cards": [
+      {
+        "title": "电子科技大学 · 清水河上空",
+        "icon": "成",
+        "tag": "成都",
+        "desc": "从南门经两湖、图书馆往西南角和北部宿舍区，串起博翰苑、学知苑和硕丰苑等 26 站。",
+        "entries": [
+          {
+            "href": "../web-assets/uestc-campus/index.html",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/uestc-campus/index.html",
+            "label": "进入校园 →"
+          },
+          {
+            "href": "../web-assets/uestc-campus/index.html?mode=walk",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/uestc-campus/index.html?mode=walk",
+            "label": "从校门步行"
+          },
+          {
+            "href": "../web-assets/uestc-campus/index.html?mode=air",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/uestc-campus/index.html?mode=air",
+            "label": "放飞无人机"
+          },
+          {
+            "href": "../web-assets/uestc-campus/index.html?mode=inside",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/uestc-campus/index.html?mode=inside",
+            "label": "进入品学楼"
+          },
+          {
+            "href": "../web-assets/uestc-campus/index.html?mode=air&stop=12&orbit=1",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/uestc-campus/index.html?mode=air&stop=12&orbit=1",
+            "label": "环绕图书馆"
+          },
+          {
+            "href": "../web-assets/uestc-campus/index.html?mode=ride&t=159&play=1",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/uestc-campus/index.html?mode=ride&t=159&play=1",
+            "label": "驶向北部宿舍"
+          },
+          {
+            "href": "../web-assets/uestc-campus/index.html?mode=ride&t=241&play=1",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/uestc-campus/index.html?mode=ride&t=241&play=1",
+            "label": "驶向西南角"
+          }
+        ],
+        "search": "电子科技大学 成都 清水河校区 QINGSHUIHE 3D 校园 校区 漫游 过山车 下车 步行 第一人称 导览 风景 旅行 校园地图 空中 航拍 无人机 教室 教学楼 进楼 参观 上升 俯视 空中查看 指路 定速 调速 drone 行走 成电 UESTC 环绕飞行 清水河南门 主楼广场 银杏大道 品学楼 立人楼 东湖 体育场 体育馆与游泳馆 主楼背面 西湖与湖心岛 电子科技博物馆 时间广场 图书馆 西南角 北部宿舍区 硕丰苑 学知苑 博翰苑 科创餐厅 格拉斯哥学院 成电会堂 科研楼 思学苑 硕丰苑东侧 硕丰苑西侧 西门桥 水杉路 三号科研实验楼 自动化工程学院 天气 切换 晴朗 多云 晨雾 小雨 飘雪 晚霞 星夜 循环 环线 单圈 缓停 预约下车",
+        "section": "sights",
+        "sectionTitle": "景点"
+      },
+      {
+        "title": "珠海一中 · 凤凰山下",
+        "icon": "珠",
+        "tag": "珠海",
+        "desc": "从梅华西路校门穿过双塔，经水岸、球场和胜券在握广场。14 站可预约下车。",
+        "entries": [
+          {
+            "href": "../web-assets/zhuhai-no1/index.html",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/zhuhai-no1/index.html",
+            "label": "进入校园 →"
+          },
+          {
+            "href": "../web-assets/zhuhai-no1/index.html?mode=walk",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/zhuhai-no1/index.html?mode=walk",
+            "label": "从校门步行"
+          },
+          {
+            "href": "../web-assets/zhuhai-no1/index.html?mode=air",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/zhuhai-no1/index.html?mode=air",
+            "label": "放飞无人机"
+          },
+          {
+            "href": "../web-assets/zhuhai-no1/index.html?mode=inside",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/zhuhai-no1/index.html?mode=inside",
+            "label": "进入立德楼"
+          },
+          {
+            "href": "../web-assets/zhuhai-no1/index.html?mode=air&stop=1&orbit=1",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/zhuhai-no1/index.html?mode=air&stop=1&orbit=1",
+            "label": "环绕格致楼"
+          },
+          {
+            "href": "../web-assets/zhuhai-no1/index.html?mode=ride&t=15.3&play=1",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/zhuhai-no1/index.html?mode=ride&t=15.3&play=1",
+            "label": "驶向创美园"
+          },
+          {
+            "href": "../web-assets/zhuhai-no1/index.html?mode=ride&t=69&play=1",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/zhuhai-no1/index.html?mode=ride&t=69&play=1",
+            "label": "驶向歼五展区"
+          }
+        ],
+        "search": "珠海市第一中学 珠海 梅华西路校本部 ZHUHAI NO. 1 3D 校园 校区 漫游 过山车 下车 步行 第一人称 导览 风景 旅行 校园地图 空中 航拍 无人机 教室 教学楼 进楼 参观 上升 俯视 空中查看 指路 定速 调速 drone 行走 珠海市第一中学 高中部 环绕飞行 梅华西路正门 格致楼 立德楼与尚德楼 创美园 创美泉 厚德楼与图书馆 体育馆 西侧林荫路 梦想剧场 田径场 歼五战机陈列 乐学园 胜券在握广场 格致楼西侧 天气 切换 晴朗 多云 晨雾 小雨 飘雪 晚霞 星夜 循环 环线 单圈 缓停 预约下车",
+        "section": "sights",
+        "sectionTitle": "景点"
+      },
+      {
+        "title": "华中科技大学 · 环华科过山车",
+        "icon": "武",
+        "tag": "武汉",
+        "desc": "沿喻园路到醉晚亭、东九湖，再乘车回到南门。17 站环线改编自 WangXizhe-dev 的原作。",
+        "entries": [
+          {
+            "href": "../web-assets/hust-coaster/index.html",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/hust-coaster/index.html",
+            "label": "进入校园 →"
+          },
+          {
+            "href": "../web-assets/hust-coaster/index.html?mode=walk",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/hust-coaster/index.html?mode=walk",
+            "label": "从校门步行"
+          },
+          {
+            "href": "../web-assets/hust-coaster/index.html?mode=air",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/hust-coaster/index.html?mode=air",
+            "label": "放飞无人机"
+          },
+          {
+            "href": "../web-assets/hust-coaster/index.html?mode=inside",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/hust-coaster/index.html?mode=inside",
+            "label": "进入东九楼"
+          },
+          {
+            "href": "../web-assets/hust-coaster/HUST-source.zip",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/hust-coaster/HUST-source.zip",
+            "label": "原版源码与布局"
+          },
+          {
+            "href": "../web-assets/hust-coaster/index.html?mode=ride&t=40.5&play=1",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/hust-coaster/index.html?mode=ride&t=40.5&play=1",
+            "label": "驶向醉晚亭"
+          },
+          {
+            "href": "../web-assets/hust-coaster/index.html?mode=ride&t=138&play=1",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/hust-coaster/index.html?mode=ride&t=138&play=1",
+            "label": "驶向东九湖"
+          }
+        ],
+        "search": "华中科技大学 武汉 主校区 HUST 3D 校园 校区 漫游 过山车 下车 步行 第一人称 导览 风景 旅行 校园地图 空中 航拍 无人机 教室 教学楼 进楼 参观 上升 俯视 空中查看 指路 定速 调速 drone 行走 华科 HUST-Campus-Coaster 华中大 南大门 南门中轴 校史馆 图书馆 青年园 喻园路 醉晚亭 运动场 东侧林荫道 湖溪河 东区高点 东九楼 东九湖 东九湖西岸 东区回望 运动场南侧 南门东侧 天气 切换 晴朗 多云 晨雾 小雨 飘雪 晚霞 星夜 循环 环线 单圈 缓停 预约下车",
+        "section": "sights",
+        "sectionTitle": "景点"
+      },
+      {
+        "title": "千里江山图",
+        "icon": "千",
+        "tag": "画境",
+        "desc": "在云水桥亭下车，看水磨轮转、飞瀑入潭，也可到青岚书斋寻一案书香。",
+        "entries": [
+          {
+            "href": "../web-assets/virworld/paintings.html?scroll=jiangshan",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/virworld/paintings.html?scroll=jiangshan",
+            "label": "进入画境 →"
+          },
+          {
+            "href": "../web-assets/virworld/paintings.html?scroll=jiangshan&mode=ride&play=1",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/virworld/paintings.html?scroll=jiangshan&mode=ride&play=1",
+            "label": "云轨 7 站"
+          },
+          {
+            "href": "../web-assets/virworld/paintings.html?scroll=jiangshan&mode=walk&stop=2",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/virworld/paintings.html?scroll=jiangshan&mode=walk&stop=2",
+            "label": "云水桥亭"
+          },
+          {
+            "href": "../web-assets/virworld/paintings.html?scroll=jiangshan&mode=inside&stop=4",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/virworld/paintings.html?scroll=jiangshan&mode=inside&stop=4",
+            "label": "青岚书斋"
+          },
+          {
+            "href": "../web-assets/virworld/paintings.html?scroll=jiangshan&mode=air&orbit=1&stop=5",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/virworld/paintings.html?scroll=jiangshan&mode=air&orbit=1&stop=5",
+            "label": "无人机环绕"
+          }
+        ],
+        "search": "千里江山图 王希孟 Virworld 画卷之门 古画 国画 三维 3D 漫游 云轨 过山车 步行 进屋 指路 题跋 泛舟 摹本 印记 艺术 同屏对照 原卷 无人机 青绿山水 书斋 栈桥 水磨 飞瀑 江山 北宋 王希孟  临江亭 云水桥亭 溪口水磨 青岚书斋 主峰飞瀑 松下村舍 烟波野渡 天气 切换 晴朗 多云 晨雾 小雨 飘雪 晚霞 星夜 循环 环线 单圈 缓停 预约下车",
+        "section": "sights",
+        "sectionTitle": "景点"
+      },
+      {
+        "title": "富春山居图",
+        "icon": "富",
+        "tag": "画境",
+        "desc": "穿过夹岸疏林，走进山居，换一叶小舟从水上看富春江的坡岸和渔筏。",
+        "entries": [
+          {
+            "href": "../web-assets/virworld/paintings.html?scroll=fuchun",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/virworld/paintings.html?scroll=fuchun",
+            "label": "进入画境 →"
+          },
+          {
+            "href": "../web-assets/virworld/paintings.html?scroll=fuchun&mode=ride&play=1",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/virworld/paintings.html?scroll=fuchun&mode=ride&play=1",
+            "label": "云轨 8 站"
+          },
+          {
+            "href": "../web-assets/virworld/paintings.html?scroll=fuchun&mode=walk&stop=2",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/virworld/paintings.html?scroll=fuchun&mode=walk&stop=2",
+            "label": "芦滩垂钓"
+          },
+          {
+            "href": "../web-assets/virworld/paintings.html?scroll=fuchun&mode=inside&stop=1",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/virworld/paintings.html?scroll=fuchun&mode=inside&stop=1",
+            "label": "富春山居"
+          },
+          {
+            "href": "../web-assets/virworld/paintings.html?scroll=fuchun&mode=air&orbit=1&stop=4",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/virworld/paintings.html?scroll=fuchun&mode=air&orbit=1&stop=4",
+            "label": "无人机环绕"
+          }
+        ],
+        "search": "富春山居图 黄公望 Virworld 画卷之门 古画 国画 三维 3D 漫游 云轨 过山车 步行 进屋 指路 题跋 泛舟 摹本 印记 艺术 同屏对照 原卷 无人机 富春江 富春山居图 黄公望 元 无用师卷 剩山图 江上草亭 渔筏 水墨  芦滩垂钓 疏林小桥 近水远岫 夹岸疏林 浅渚渔筏 江湾草舍 天气 切换 晴朗 多云 晨雾 小雨 飘雪 晚霞 星夜 循环 环线 单圈 缓停 预约下车",
+        "section": "sights",
+        "sectionTitle": "景点"
+      },
+      {
+        "title": "洛神赋图",
+        "icon": "洛",
+        "tag": "画境",
+        "desc": "从洛水初逢走到凌波、云车与送别。站在渡口对照原卷，找一找船上楼阁。",
+        "entries": [
+          {
+            "href": "../web-assets/virworld/paintings.html?scroll=luoshen",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/virworld/paintings.html?scroll=luoshen",
+            "label": "进入画境 →"
+          },
+          {
+            "href": "../web-assets/virworld/paintings.html?scroll=luoshen&mode=ride&play=1",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/virworld/paintings.html?scroll=luoshen&mode=ride&play=1",
+            "label": "云轨 8 站"
+          },
+          {
+            "href": "../web-assets/virworld/paintings.html?scroll=luoshen&mode=walk&stop=1",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/virworld/paintings.html?scroll=luoshen&mode=walk&stop=1",
+            "label": "洛水初逢"
+          },
+          {
+            "href": "../web-assets/virworld/paintings.html?scroll=luoshen&mode=inside&stop=2",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/virworld/paintings.html?scroll=luoshen&mode=inside&stop=2",
+            "label": "洛水赋馆"
+          },
+          {
+            "href": "../web-assets/virworld/paintings.html?scroll=luoshen&mode=air&orbit=1&stop=5",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/virworld/paintings.html?scroll=luoshen&mode=air&orbit=1&stop=5",
+            "label": "无人机环绕"
+          }
+        ],
+        "search": "洛神赋图 传顾恺之 Virworld 画卷之门 古画 国画 三维 3D 漫游 云轨 过山车 步行 进屋 指路 题跋 泛舟 摹本 印记 艺术 同屏对照 原卷 无人机 洛神 赋图 顾恺之 曹植 故宫 宋摹本 凌波 楼船 云车 洛水赋馆  洛水初逢 洛水凌波 云车远逝 洛川送别 洛川沙洲 溯流追思 春林回望 天气 切换 晴朗 多云 晨雾 小雨 飘雪 晚霞 星夜 循环 环线 单圈 缓停 预约下车",
+        "section": "sights",
+        "sectionTitle": "景点"
+      },
+      {
+        "title": "清明上河图",
+        "icon": "清",
+        "tag": "画境",
+        "desc": "沿汴河过虹桥，到孙羊正店看酒器，再进赵太丞家看药柜。可切换街市人流。",
+        "entries": [
+          {
+            "href": "../web-assets/virworld/paintings.html?scroll=qingming",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/virworld/paintings.html?scroll=qingming",
+            "label": "进入画境 →"
+          },
+          {
+            "href": "../web-assets/virworld/paintings.html?scroll=qingming&mode=ride&play=1",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/virworld/paintings.html?scroll=qingming&mode=ride&play=1",
+            "label": "云轨 10 站"
+          },
+          {
+            "href": "../web-assets/virworld/paintings.html?scroll=qingming&mode=walk&stop=3",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/virworld/paintings.html?scroll=qingming&mode=walk&stop=3",
+            "label": "虹桥步行"
+          },
+          {
+            "href": "../web-assets/virworld/paintings.html?scroll=qingming&mode=inside&stop=5",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/virworld/paintings.html?scroll=qingming&mode=inside&stop=5",
+            "label": "孙羊正店"
+          },
+          {
+            "href": "../web-assets/virworld/paintings.html?scroll=qingming&mode=air&orbit=1&stop=3",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/virworld/paintings.html?scroll=qingming&mode=air&orbit=1&stop=3",
+            "label": "无人机环绕"
+          }
+        ],
+        "search": "清明上河图 张择端 Virworld 画卷之门 古画 国画 三维 3D 漫游 云轨 过山车 步行 进屋 指路 题跋 泛舟 摹本 印记 艺术 同屏对照 原卷 无人机 汴京 张择端 孙羊正店 赵太丞家 城门 虹桥 汴河 漕运 开封 北宋 814 1218  东郊柳岸 沿河粮船埠 虹桥与过桥漕船 城门楼 隔岸市肆 沿河街巷 虹桥西堍 隔岸观船 天气 切换 晴朗 多云 晨雾 小雨 飘雪 晚霞 星夜 循环 环线 单圈 缓停 预约下车",
+        "section": "sights",
+        "sectionTitle": "景点"
       }
     ]
   },
@@ -3639,6 +4064,14 @@ window.PORTAL_SECTIONS = [
     "desc": "铁路观景、环球飞行、战场、电子实验与解谜。",
     "accent": "#8b5cf6",
     "icon": "◆"
+  },
+  {
+    "id": "sights",
+    "title": "景点",
+    "subtitle": "校园与画境",
+    "desc": "三所校园与四幅古画。沿环线乘车、下车步行、入内参观或放飞无人机，可自由切换天气。",
+    "accent": "#10866d",
+    "icon": "景"
   },
   {
     "id": "books",

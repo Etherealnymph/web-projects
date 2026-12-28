@@ -26,19 +26,26 @@
     for (const {card} of items) tags.set(card.tag, card.tag);
   }
   const covers = new Map([
-    ["railvista/index.html", "../railvista/assets/cover.jpg"],
-    ["breakwater/index.html", "../breakwater/assets/cover.webp"],
-    ["skyarc/index.html", "../skyarc/assets/cover.webp"],
-    ["signal-journey/index.html", "../signal-journey/assets/cover.jpg"],
-    ["simquest/index.html", "../simquest/assets/cover.jpg"],
-    ["starbloom/index.html", "../starbloom/preview.png"],
-    ["field-drift/index.html", "assets/covers/field-drift-864.jpg"],
-    ["lunar-descent/index.html", "../lunar-descent/media/preview.png"],
-    ["riftwing/index.html", "../riftwing/media/battle.jpg"],
-    ["emberfall/index.html", "assets/covers/emberfall-760.jpg"],
-    ["island-command/index.html", "assets/covers/island-command-760.webp"],
-    ["tide-rush/index.html", "assets/covers/tide-rush-760.webp"],
-    ["neon-rush-3d/index.html", "assets/covers/neon-rush.jpg"]
+    ["../web-assets/uestc-campus/index.html", "../../web-assets/uestc-campus/assets/cover.jpg"],
+    ["../web-assets/zhuhai-no1/index.html", "../../web-assets/zhuhai-no1/assets/cover.jpg"],
+    ["../web-assets/hust-coaster/index.html", "../../web-assets/hust-coaster/assets/cover.jpg"],
+    ["../web-assets/virworld/paintings.html?scroll=jiangshan", "../../web-assets/virworld/art/views/jiangshan.jpg"],
+    ["../web-assets/virworld/paintings.html?scroll=fuchun", "../../web-assets/virworld/art/views/fuchun.jpg"],
+    ["../web-assets/virworld/paintings.html?scroll=luoshen", "../../web-assets/virworld/art/views/luoshen.jpg"],
+    ["../web-assets/virworld/paintings.html?scroll=qingming", "../../web-assets/virworld/art/views/qingming.jpg"],
+    ["../web-games/railvista/index.html", "../../web-games/railvista/assets/cover.jpg"],
+    ["../web-games/breakwater/index.html", "../../web-games/breakwater/assets/cover.webp"],
+    ["../web-games/skyarc/index.html", "../../web-games/skyarc/assets/cover.webp"],
+    ["../web-games/signal-journey/index.html", "../../web-games/signal-journey/assets/cover.jpg"],
+    ["../web-games/simquest/index.html", "../../web-games/simquest/assets/cover.jpg"],
+    ["../web-games/starbloom/index.html", "../../web-games/starbloom/preview.png"],
+    ["../web-education/field-drift/index.html", "assets/covers/field-drift-864.jpg"],
+    ["../web-games/lunar-descent/index.html", "../../web-games/lunar-descent/media/preview.png"],
+    ["../web-games/riftwing/index.html", "../../web-games/riftwing/media/battle.jpg"],
+    ["../web-games/emberfall/index.html", "assets/covers/emberfall-760.jpg"],
+    ["../web-games/island-command/index.html", "assets/covers/island-command-760.webp"],
+    ["../web-games/tide-rush/index.html", "assets/covers/tide-rush-760.webp"],
+    ["../web-games/neon-rush-3d/index.html", "assets/covers/neon-rush.jpg"]
   ]);
   if (page === "games") {
     items.sort((a,b) => Number(covers.has(b.key)) - Number(covers.has(a.key)));
@@ -62,7 +69,7 @@
   function cardFor(item) {
     if (cards.has(item.key)) return cards.get(item.key);
     const node = buildCard(item);
-    if (page === "games" && covers.has(item.key)) {
+    if ((page === "games" || page === "sights") && covers.has(item.key)) {
       const photo = element("div","game-shot");
       const img = element("img");
       img.src = covers.get(item.key);

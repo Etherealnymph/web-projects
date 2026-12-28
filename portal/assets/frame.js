@@ -40,18 +40,26 @@
   }
   // Match the entry URL so the same project keeps its mark in every section.
   const marks = new Map([
-    ["railvista/index.html", "railvista/assets/icon.svg"],
-    ["breakwater/index.html", "breakwater/assets/icon.svg"],
-    ["skyarc/index.html", "skyarc/assets/icon.svg"],
-    ["signal-journey/index.html", "signal-journey/assets/icon.svg"],
-    ["simquest/index.html", "simquest/assets/icon.svg"],
+    ["../web-assets/uestc-campus/index.html", "../web-assets/campus-ride/mark.svg"],
+    ["../web-assets/zhuhai-no1/index.html", "../web-assets/campus-ride/mark.svg"],
+    ["../web-assets/hust-coaster/index.html", "../web-assets/campus-ride/mark.svg"],
+    ["../web-assets/virworld/paintings.html","../web-assets/virworld/handscroll.svg"],
+    ["../web-assets/virworld/paintings.html?scroll=jiangshan", "../web-assets/virworld/handscroll.svg"],
+    ["../web-assets/virworld/paintings.html?scroll=fuchun", "../web-assets/virworld/handscroll.svg"],
+    ["../web-assets/virworld/paintings.html?scroll=luoshen", "../web-assets/virworld/handscroll.svg"],
+    ["../web-assets/virworld/paintings.html?scroll=qingming", "../web-assets/virworld/handscroll.svg"],
+    ["../web-games/railvista/index.html", "../web-games/railvista/assets/icon.svg"],
+    ["../web-games/breakwater/index.html", "../web-games/breakwater/assets/icon.svg"],
+    ["../web-games/skyarc/index.html", "../web-games/skyarc/assets/icon.svg"],
+    ["../web-games/signal-journey/index.html", "../web-games/signal-journey/assets/icon.svg"],
+    ["../web-games/simquest/index.html", "../web-games/simquest/assets/icon.svg"],
     ["insight-space/index.html", "insight-space/assets/icon.svg?v=book1"],
     ["OrbitPix/app/index.html", "OrbitPix/app/assets/icon-256.png"],
     ["FolioNest/index.html", "FolioNest/public/icon.svg"],
     ["inkrun-online/index.html", "inkrun-online/inkrun.svg"],
     ["portal/downloads.html#layerpin", "portal/assets/downloads/layers.png"],
-    ["starbloom/index.html", "starbloom/art/icon.svg"],
-    ["field-drift/index.html", "field-drift/art/icon.svg"]
+    ["../web-games/starbloom/index.html", "../web-games/starbloom/art/icon.svg"],
+    ["../web-education/field-drift/index.html", "../web-education/field-drift/art/icon.svg"]
   ]);
   function projectMark(card, size) {
     const mark = marks.get(card.entries[0]?.href);
@@ -77,7 +85,14 @@
     const title = element("h3");
     title.append(linkFor(card.entries[0], card.title, "entry"));
     node.append(meta, title, element("p", "", card.desc), pin);
-    for (const more of card.entries.slice(1)) node.append(linkFor(more, more.label, "alt-entry"));
+    if (section.id === "sights") {
+      const doors = element("nav", "campus-links");
+      doors.setAttribute("aria-label", card.title + "的游览方式");
+      for (const more of card.entries.slice(1)) doors.append(linkFor(more, more.label, "alt-entry"));
+      node.append(doors);
+    } else {
+      for (const more of card.entries.slice(1)) node.append(linkFor(more, more.label, "alt-entry"));
+    }
     return node;
   }
 
@@ -102,6 +117,7 @@
   <symbol id="i-checkin" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M9 15l2 2 4-4"/></symbol>
   <symbol id="i-forum" viewBox="0 0 24 24"><path d="M3 3h14v12H8l-5 4ZM17 9h4v13l-5-4h-5M7 7h6m-6 4h3"/></symbol>
   <symbol id="i-projects" viewBox="0 0 24 24"><path d="M9 3h6m-5 0v7L3.8 19A1.3 1.3 0 0 0 5 21h14q2 0 1-2l-6-9V3m-7 12h10"/></symbol>
+  <symbol id="i-sights" viewBox="0 0 24 24"><path d="M12 22C9 18 4 14 4 9a8 8 0 1 1 16 0c0 5-5 9-8 13Z"/><circle cx="12" cy="9" r="3"/></symbol>
   <symbol id="i-games" viewBox="0 0 24 24"><path d="M8 5h8q4 0 5 6l1 6q0 4-4 1l-3-3H9l-3 3q-4 3-4-1l1-6q1-6 5-6Z"/><path d="M6 10.5h4M8 8.5v4m7-1h.1M18 9h.1" stroke-width="2"/></symbol>
   <symbol id="i-books" viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 2 4v15q6 0 10 2 4-2 10-2V4q-6 0-10 2Zm0 0v15"/></symbol>
   <symbol id="i-ai" viewBox="0 0 24 24"><path d="M10 4q0 9 9 9-9 0-9 9 0-9-9-9 9 0 9-9Zm9-2v6m-3-3h6"/></symbol>
@@ -123,7 +139,7 @@
         </div>
       </details>
       <a href="portal/games.html">游戏分区</a>
-      <a href="courses/index.html">课程中心</a>
+      <a href="../web-education/courses/index.html">课程中心</a>
       <a href="portal/downloads.html">下载中心</a>
       <a href="#desk">我的空间</a>
       <a class="subsite" href="https://etherealnymph.github.io/analogic/index.html" target="_blank" rel="noopener noreferrer" title="观澜模拟集成电路（新标签页）">AnalogIC<svg class="ico open" aria-hidden="true"><use href="#i-open"/></svg></a>

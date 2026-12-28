@@ -17,8 +17,11 @@ def games():
         if '--spatial' in sys.argv and folder=='starbloom':continue
         yield app,folder,ver,day
 
+def source(folder):
+    return ROOT.parent / ('web-education' if folder == 'field-drift' else 'web-games') / folder
+
 def files(folder):
-    here=ROOT/folder
+    here=source(folder)
     common=['index.html','lab.html','release.js','shared/space.js','shared/cockpit.css','shared/mesh.js',
             'vendor/LICENSE.txt','vendor/three.min.js','world.css','world.js','game.js','model.js']
     if folder=='field-drift':
@@ -39,7 +42,7 @@ def stage():
         if len(names)!=len(set(names)): raise ValueError('Duplicate asset in '+folder)
         (OUT/(app+'-web.txt')).write_text('\n'.join(names)+'\n',encoding='utf-8')
         for n in names:
-            content=(ROOT/folder/n).read_bytes()
+            content=(source(folder)/n).read_bytes()
             if n=='lab.html':
                 content=content.replace(b'<script defer src="../courses/glossary.js" data-course="physics"></script>',b'')
             for dest in extra:
@@ -61,7 +64,7 @@ def package():
                    ('按 1–4 观察 E、D、B、H，点信标测量。X 切换截面，J 发射正负粒子，T 慢放或冻结。可在自由探索中增减场源。' if app=='FieldDrift' else '点器件测量，I 在主板与芯片之间切换，N 打开元件导航，T 热成像，G 走线，L 分层。按 B 选择网络，拖动进度条巡线，也可以直接点铜线。'))
             out.writestr(app+'/使用说明.txt',(name+' '+version+'　'+day+'\r\n'+text+'\r\n').encode('utf-8-sig'))
             icon='assets/icon.ico' if folder=='simquest' else 'art/'+app+'.ico'
-            out.write(ROOT/folder/icon,app+'/art/'+app+'.ico')
+            out.write(source(folder)/icon,app+'/art/'+app+'.ico')
 if __name__=='__main__':
     stage()
     if '--package' in sys.argv:package()

@@ -13,7 +13,7 @@
 | 项目 | 用途 | 仓库文件 |
 | --- | --- | --- |
 | 体悟集 · 私人空间 | 推荐 / 日记 / 诗歌 / 文案 / 评论，邀请码注册、超管后台、图文音视频与 Markdown 书写。 | [源码](../../../../insight-space/index.html) · [说明](../../../../insight-space/README_CN.md) |
-| 硅间札记 | 把实验结果、设计失误与论文想法串联起来，用双链、对照和回忆卡积累可复用经验。 | [源码](../../../../silicon-notes/index.html) · [说明](../../../../silicon-notes/README_CN.md) |
+| 硅间札记 | 把实验结果、设计失误与论文想法串联起来，用双链、对照和回忆卡积累可复用经验。 | [源码](https://etherealnymph.github.io/web-education/silicon-notes/index.html) · [说明](https://github.com/Etherealnymph/web-education/blob/main/silicon-notes/README_CN.md) |
 
 ## 相关分区
 

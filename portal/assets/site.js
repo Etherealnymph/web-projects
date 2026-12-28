@@ -52,6 +52,15 @@
   /* ============ PIN / FAVORITES (cross-page via localStorage) ============ */
   const FAV_KEY = "portal:favorites";
   const RECENT_KEY = "portal:recent";
+  // Resolve saved pre-split favorites against the current catalogue.
+  const moved = new Map();
+  for (const key of all.keys()) {
+    if (/^\.\.\/web-(games|education|assets)\//.test(key)) {
+      const oldKey = key.split("/").slice(2).join("/");
+      moved.set(oldKey, key);
+      moved.set("./" + oldKey, key);
+    }
+  }
   function readEntryList(key) {
     try {
       const value = JSON.parse(localStorage.getItem(key));
@@ -59,7 +68,7 @@
       const keys = value.filter(item => typeof item === "string").map(item => {
         if (item === "portal/downloads.html#inkrun") return "inkrun-online/index.html";
         const [file, hash] = item.split("#", 2);
-        if (!Object.hasOwn(window.PORTAL_ROUTES, file)) return item;
+        if (!Object.hasOwn(window.PORTAL_ROUTES, file)) return moved.get(item) || item;
         return window.PORTAL_ROUTES[file] + (hash ? "#" + hash : "");
       });
       return [...new Set(keys)];

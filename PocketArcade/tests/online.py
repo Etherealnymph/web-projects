@@ -60,10 +60,10 @@ def online(page, width):
     opened.value.close()
     find('[data-id="8"] [data-via=inside]').click()
     inner.locator("#loaded").wait_for()
-    assert find("#netRoom iframe").get_attribute("src") == "https://etherealnymph.github.io/web-projects/starbloom/index.html"
+    assert find("#netRoom iframe").get_attribute("src") == "https://etherealnymph.github.io/web-games/starbloom/index.html"
     find("#netExit").click()
     for pos, path in enumerate(("breakwater", "skyarc", "signal-journey", "simquest", "railvista"), start=38):
-        assert links[pos] == "https://etherealnymph.github.io/web-projects/" + path + "/index.html"
+        assert links[pos] == "https://etherealnymph.github.io/web-games/" + path + "/index.html"
         tile = find(f'[data-id="{pos}"]')
         tile.scroll_into_view_if_needed()
         assert tile.locator("img").evaluate("async img => {await img.decode();return img.naturalWidth>0}")

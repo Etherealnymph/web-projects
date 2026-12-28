@@ -12,12 +12,12 @@ Use the local HTTP server for simulation and experiment handoff. The course back
 
 | Project | Purpose | Links and source |
 | --- | --- | --- |
-| WaferLab · 晶圆工坊 | Build a GaN HEMT and compare simulated I–V curves. | [WaferLab](../../../../hemt/index.html) |
+| WaferLab · 晶圆工坊 | Build a GaN HEMT and compare simulated I–V curves. | [WaferLab](https://etherealnymph.github.io/web-education/hemt/index.html) |
 | AnalogIC · Analog integrated circuits | Browse analog IC projects and Cadence pre-simulation reports, search for schematics and papers, and run CircuitJS experiments. | [Visit AnalogIC](https://etherealnymph.github.io/analogic/index.html) |
-| Silicon Notes | Link lab notes, circuit snapshots and design decisions. | [Source](../../../../silicon-notes/index.html) · [Guide](../../../../silicon-notes/README_EN.md) |
-| Analog Atlas | Explore oscillator, reference and PLL topologies. | [Source](../../../../analog-atlas/index.html) · [Guide](../../../../analog-atlas/README_EN.md) |
-| Circuit Lab | Simulate circuits with ngspice and inspect waveforms. | [Source](../../../../circuit-lab/index.html) · [Guide](../../../../circuit-lab/README_EN.md) |
-| Logic Loom | Build digital logic from gates to a small processor. | [Source](../../../../logic-loom/index.html) · [Guide](../../../../logic-loom/README_EN.md) |
+| Silicon Notes | Link lab notes, circuit snapshots and design decisions. | [Source](https://etherealnymph.github.io/web-education/silicon-notes/index.html) · [Guide](https://github.com/Etherealnymph/web-education/blob/main/silicon-notes/README_EN.md) |
+| Analog Atlas | Explore oscillator, reference and PLL topologies. | [Source](https://etherealnymph.github.io/web-education/analog-atlas/index.html) · [Guide](https://github.com/Etherealnymph/web-education/blob/main/analog-atlas/README_EN.md) |
+| Circuit Lab | Simulate circuits with ngspice and inspect waveforms. | [Source](https://etherealnymph.github.io/web-education/circuit-lab/index.html) · [Guide](https://github.com/Etherealnymph/web-education/blob/main/circuit-lab/README_EN.md) |
+| Logic Loom | Build digital logic from gates to a small processor. | [Source](https://etherealnymph.github.io/web-education/logic-loom/index.html) · [Guide](https://github.com/Etherealnymph/web-education/blob/main/logic-loom/README_EN.md) |
 
 ## Related sections
 

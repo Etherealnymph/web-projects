@@ -1,0 +1,152 @@
+{
+  "portal/assets/downloads/FolioNest-1.0.1.apk": {
+    "sha256": "3b988c7f58457f26cb169f4da7345676f7d5bc054b732debf196119c43f05e61",
+    "size": 8993961,
+    "url": "https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/FolioNest-1.0.1.apk"
+  },
+  "portal/assets/downloads/FolioNest-1.0.2.apk": {
+    "sha256": "c2ba7ca6e5874f29152a5773d6ab51e32f3c9d6b391b248a18491ae0ebbc0753",
+    "size": 9010345,
+    "url": "https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/FolioNest-1.0.2.apk"
+  },
+  "portal/assets/downloads/FolioNest-1.0.3.apk": {
+    "sha256": "071120c16c880676538091f636a417c60955032a01ebcfc382255d64f2c403be",
+    "size": 9014441,
+    "url": "https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/FolioNest-1.0.3.apk"
+  },
+  "portal/assets/downloads/FolioNest-1.0.4.apk": {
+    "sha256": "159ad5c4ab58065eabd7b6624e8bd3da65ea3a46293bd4af0c8bc3b28f954d8f",
+    "size": 9018537,
+    "url": "https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/FolioNest-1.0.4.apk"
+  },
+  "portal/assets/downloads/FolioNest-1.1.0.apk": {
+    "sha256": "317c6692a627983b4cc030dfd98c59e42763c174f590ec5624c86e7f8073f5a3",
+    "size": 11489246,
+    "url": "https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/FolioNest-1.1.0.apk"
+  },
+  "portal/assets/downloads/InkRun-1.3.1.apk": {
+    "sha256": "5268c7eeb593456f7a6ee2164f9f7b21e08bbffbe8edff9e0f637c63ce79ff6d",
+    "size": 43317730,
+    "url": "https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/InkRun-1.3.1.apk"
+  },
+  "portal/assets/downloads/InkRun-1.4.0.apk": {
+    "sha256": "8dc53213926ebdc846941431ef9c7080e0b4370c481d2850e7cef9075ae5e8e6",
+    "size": 45742688,
+    "url": "https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/InkRun-1.4.0.apk"
+  },
+  "portal/assets/downloads/OrbitPix-2.1.1.apk": {
+    "sha256": "7f7e7f0659d935eac0018e11aefbbdc7b8069512ea4df8f918bb295234061e9a",
+    "size": 32543266,
+    "url": "https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/OrbitPix-2.1.1.apk"
+  },
+  "portal/assets/downloads/PocketArcade-2.4.1.apk": {
+    "sha256": "a5ef5a8c51cf79f7e1c71c1eb6298ba222591cc6d70eab06ee86ec076e5e6b90",
+    "size": 5920156,
+    "url": "https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/PocketArcade-2.4.1.apk"
+  },
+  "portal/assets/downloads/PocketArcadeTablet-2.4.2.apk": {
+    "sha256": "04fda0c4b9dbc45446963fd824c16b6ae93269b1bd7e4c99e43a987083346288",
+    "size": 5911815,
+    "url": "https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/PocketArcadeTablet-2.4.2.apk"
+  },
+  "portal/assets/downloads/PocketArcadeTablet-2.4.3.apk": {
+    "sha256": "62601056793755d86271f653eaf0b24a62eb576dd64cfad6a05c289c3dee30e2",
+    "size": 5911814,
+    "url": "https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/PocketArcadeTablet-2.4.3.apk"
+  },
+  "portal/assets/downloads/PocketArcadeTablet-2.4.4.apk": {
+    "sha256": "80f2d5ea1f56113908e58d9b67865ab543af89ad2327da7c6cfcc6ffeb837c6a",
+    "size": 6451239,
+    "url": "https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/PocketArcadeTablet-2.4.4.apk"
+  },
+  "tools/FolioNest-1.0.1.zip": {
+    "sha256": "a0a19d78cea65358d9e8a56e703327daa25d6970ec197bfd267dd51f8cab63e2",
+    "size": 18641133,
+    "url": "https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/FolioNest-1.0.1.zip"
+  },
+  "tools/FolioNest-1.0.2.zip": {
+    "sha256": "c976c79e2aedc7684dea37dc5c0f67c785678393349a5aabcc1f4e793119131a",
+    "size": 18695944,
+    "url": "https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/FolioNest-1.0.2.zip"
+  },
+  "tools/FolioNest-1.0.3.zip": {
+    "sha256": "670d9c294af2ee2b1016fcf5e7ac3225dc3d04f23214ea429a659dd89461187b",
+    "size": 18716074,
+    "url": "https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/FolioNest-1.0.3.zip"
+  },
+  "tools/FolioNest-1.0.4.zip": {
+    "sha256": "ce8fe936cc48b86b0f32b4924b14024a895209a80a7d72eca3c41042ffdec2ef",
+    "size": 18718574,
+    "url": "https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/FolioNest-1.0.4.zip"
+  },
+  "tools/FolioNest-1.1.0.zip": {
+    "sha256": "dc8bd4cf237b85ca69517574a2ab4259c032951ca24e64d070ae3e2b1a80de35",
+    "size": 25989051,
+    "url": "https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/FolioNest-1.1.0.zip"
+  },
+  "tools/InkRun-1.3.1.zip": {
+    "sha256": "be3eddcc595f668a8351453afd699235e58c3710defd8814031638b770c8f53a",
+    "size": 37022921,
+    "url": "https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/InkRun-1.3.1.zip"
+  },
+  "tools/InkRun-1.4.0.zip": {
+    "sha256": "10ea8ec5cdde68ee610e80b61c005a61bef66c9dcc798fafc6905c2b7d6a4110",
+    "size": 41071808,
+    "url": "https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/InkRun-1.4.0.zip"
+  },
+  "tools/Inkdeck-Windows-x64.zip": {
+    "sha256": "dde44b697540350bc277adfd222c0c490ece00ee0a06275a0b9f1d186d50b3ff",
+    "size": 44930386,
+    "url": "https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/Inkdeck-Windows-x64.zip"
+  },
+  "tools/OrbitPix-2.1.1-Windows-Android.zip": {
+    "sha256": "1191c249ac42bac52a4ada9ac0ed6bad61437e2b4aa67c14ee1cf00d82ab138b",
+    "size": 98085482,
+    "url": "https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/OrbitPix-2.1.1-Windows-Android.zip"
+  },
+  "tools/PocketArcade-2.4.1-HarmonyTablet.apk": {
+    "sha256": "a0903510f8bd24e0a1435ebcdf8f421e6b19884e6991166783fe59739dbc817c",
+    "size": 5899525,
+    "url": "https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/PocketArcade-2.4.1-HarmonyTablet.apk"
+  },
+  "tools/PocketArcade-2.4.1-HarmonyTablet.zip": {
+    "sha256": "b0803ac94e8b9d275082e818c98ad5478eb626a56c64b34b3fc6c99d41a801b4",
+    "size": 5873431,
+    "url": "https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/PocketArcade-2.4.1-HarmonyTablet.zip"
+  },
+  "tools/PocketArcade-2.4.1.zip": {
+    "sha256": "f27eff62718f49bb1815a5b339b912b441ab9c2aaf25e6f161f7a0c567532477",
+    "size": 12082087,
+    "url": "https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/PocketArcade-2.4.1.zip"
+  },
+  "tools/PocketArcadeTablet-2.4.4.apk": {
+    "sha256": "80f2d5ea1f56113908e58d9b67865ab543af89ad2327da7c6cfcc6ffeb837c6a",
+    "size": 6451239,
+    "url": "https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/PocketArcadeTablet-2.4.4.apk"
+  },
+  "tools/PocketArcadeTablet-2.4.4.zip": {
+    "sha256": "c03da34572cf714eeaf6c459df68cecb8a5bb34fa96f5dd5154144adf6196675",
+    "size": 6423167,
+    "url": "https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/PocketArcadeTablet-2.4.4.zip"
+  },
+  "tools/SakuraRoute.zip": {
+    "sha256": "56e1c2772864e1b688aa06aca53f180317719792003ea70c4bfc58fbee30312d",
+    "size": 48721012,
+    "url": "https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/SakuraRoute.zip"
+  },
+  "tools/Starbloom-2.2.1.zip": {
+    "sha256": "6d773cd9fc722cee7261940695936932c154f48120448eb542972a36858a5d2a",
+    "size": 10997846,
+    "url": "https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/Starbloom-2.2.1.zip"
+  },
+  "tools/StreamHarbor-1.0.3-Windows-Android.zip": {
+    "sha256": "5c8b04d0d9e25afd121c0296d25812fad404dc5893016e150b100efcada2313a",
+    "size": 35748528,
+    "url": "https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/StreamHarbor-1.0.3-Windows-Android.zip"
+  },
+  "tools/deploy-to-github.zip": {
+    "sha256": "52824089ca953a06cae46efdfbfe914b1f977b4876a2f428cb88f7b40db78be6",
+    "size": 23488745,
+    "url": "https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/deploy-to-github.zip"
+  }
+}

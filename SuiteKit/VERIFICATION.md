@@ -13,8 +13,8 @@
 
 | 功能 | 操作与结果 |
 | --- | --- |
-| [Field Drift](../field-drift/docs/beam.jpg) | 在同一点发射正负粒子。切到仅 B 时，两条轨迹弯曲，速率保持不变。 |
-| [SimQuest](../simquest/assets/wire.jpg) | 从 11 条 PCB 网络或 5 条片内网络选择一条，拖动滑杆检查信号，移动探针可中断巡线。 |
+| [Field Drift](https://etherealnymph.github.io/web-education/field-drift/docs/beam.jpg) | 在同一点发射正负粒子。切到仅 B 时，两条轨迹弯曲，速率保持不变。 |
+| [SimQuest](https://etherealnymph.github.io/web-games/simquest/assets/wire.jpg) | 从 11 条 PCB 网络或 5 条片内网络选择一条，拖动滑杆检查信号，移动探针可中断巡线。 |
 | [InkRun 全文复制](previews/inkrun-copy.png) · [阅读](previews/inkrun-reader.png) | 检查编辑和阅读中的段落复制、A–Z 排序、朗读、暂停与继续。 |
 | [FolioNest 平板书架](previews/folio-tablet.png) · [手写图层](previews/folio-ink.png) | 屏幕宽 1212 像素时标准封面约 115 像素。[恢复后的录音与收起的工具栏](previews/folio-zip-reopen.png)在 Android 重启应用后仍可用，重复恢复不会多出一份。 |
 | [拖到中途](previews/folio-turn.png) · [松手后](previews/folio-after-turn.png) | 在 438 × 934 的手机布局拖动 PDF，第 2 页卷起，松手后到第 3 页，再反向拖回。 |

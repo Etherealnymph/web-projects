@@ -211,9 +211,11 @@ def check_portal(page):
         check_local_link(new)
     latest = page.locator("#recentAdditions a").evaluate_all(
         "links => links.map(link => link.getAttribute('href'))")
-    assert latest[:5] == ["railvista/index.html", "breakwater/index.html", "skyarc/index.html", "signal-journey/index.html", "simquest/index.html"]
+    assert latest[:5] == ["../web-games/railvista/index.html", "../web-games/breakwater/index.html", "../web-games/skyarc/index.html", "../web-games/signal-journey/index.html", "../web-games/simquest/index.html"]
     assert latest[:5] == page.locator(".promos .promo").evaluate_all("rows => rows.map(n => n.dataset.key)")
-    assert len(latest) == len(set(latest)) == 35
+    assert latest[5:8] == ["../web-assets/uestc-campus/index.html", "../web-assets/zhuhai-no1/index.html", "../web-assets/hust-coaster/index.html"]
+    assert latest[8:12] == [f"../web-assets/virworld/paintings.html?scroll={key}" for key in ("jiangshan","fuchun","luoshen","qingming")]
+    assert len(latest) == len(set(latest)) == 42
     page.locator('#filters [data-group="latest"]').click()
     visible = []
     next_page = page.locator('#paging [aria-label="下一页"]')
@@ -231,15 +233,17 @@ def check_portal(page):
     for word in ("变量名", "函数名", "自动配对", ".bat", "Shell", "Markdown", "分章"):
         page.fill("#filter", word)
         assert page.locator('#entries [data-key="inkrun-online/index.html"]').count() == 1, word
-    for word, key in (("芯片漫游", "simquest/index.html"), ("电位移", "field-drift/index.html"),
+    for word, key in (("芯片漫游", "../web-games/simquest/index.html"), ("电位移", "../web-education/field-drift/index.html"),
                       ("段落复制", "inkrun-online/index.html"), ("离线听书", "FolioNest/index.html"),
                       ("AI 找书", "FolioNest/index.html"), ("双开", "FolioNest/index.html"),
-                      ("内嵌浏览器", "portal/downloads.html#layerpin"), ("蒸汽", "railvista/index.html"), ("敌机拦截", "skyarc/index.html"),
-                      ("100v100", "breakwater/index.html"), ("进近", "skyarc/index.html"),
-                      ("信号完整性", "signal-journey/index.html"), (".step", "simquest/index.html"),
-                      ("氮化镓", "hemt/index.html"), ("WaferLab", "hemt/index.html"),
+                      ("内嵌浏览器", "portal/downloads.html#layerpin"), ("蒸汽", "../web-games/railvista/index.html"), ("敌机拦截", "../web-games/skyarc/index.html"),
+                      ("100v100", "../web-games/breakwater/index.html"), ("进近", "../web-games/skyarc/index.html"),
+                      ("清水河 无人机", "../web-assets/uestc-campus/index.html"), ("珠海一中 教室", "../web-assets/zhuhai-no1/index.html"),
+                      ("华科 过山车", "../web-assets/hust-coaster/index.html"),
+                      ("信号完整性", "../web-games/signal-journey/index.html"), (".step", "../web-games/simquest/index.html"),
+                      ("氮化镓", "../web-education/hemt/index.html"), ("WaferLab", "../web-education/hemt/index.html"),
                       ("人脑算力", "humanbench/index.html"), ("HumanBench", "humanbench/index.html"),
-                      ("青龙", "starbloom/index.html"), ("月宫", "starbloom/index.html"),
+                      ("青龙", "../web-games/starbloom/index.html"), ("月宫", "../web-games/starbloom/index.html"),
                       ("默认浏览器", "portal/downloads.html"), ("PocketArcade", "portal/downloads.html")):
         page.fill("#filter", word)
         assert page.locator(f'#entries [data-key="{key}"]').count() == 1, word
@@ -254,7 +258,7 @@ def check_portal(page):
     analog_hits = page.locator("#entries a.entry").evaluate_all(
         "links => links.map(link => link.getAttribute('href'))")
     assert sorted(analog_hits) == sorted([ANALOGIC, "portal/downloads.html"])
-    pages = ["index.html", "courses/index.html", "portal/search.html", "portal/local-services.html", "portal/downloads.html"]
+    pages = ["index.html", "../web-education/courses/index.html", "portal/search.html", "portal/local-services.html", "portal/downloads.html"]
     pages.extend("portal/" + g["id"] + ".html" for g in groups)
     for path in pages:
         page.goto((ROOT / path).as_uri())
@@ -285,6 +289,35 @@ if __name__ == "__main__":
         page.on("pageerror", lambda error: errors.append(str(error)))
         check_timer(page)
         check_portal(page)
+        page.goto((ROOT/"portal/sights.html").as_uri())
+        assert page.locator("#cardsGrid .game-shot").count() == 7
+        page.wait_for_function("Array.from(document.querySelectorAll('.game-shot img')).every(el=>el.naturalWidth>750)")
+        for width in (320,390,720,980,1440):
+            page.set_viewport_size({"width":width,"height":800})
+            assert page.locator("#cardsGrid .campus-links a").count()==34
+            assert page.locator("#cardsGrid .card:not([data-tag=画境]) .campus-links a").count()==18
+            assert page.locator("#cardsGrid .campus-links a").evaluate_all(
+                """links=>links.every(a=>{let r=a.getBoundingClientRect();
+                  return r.width>74 && r.height>=36 && r.x>=0 && r.right<=innerWidth+.5 && a.scrollWidth<=a.clientWidth+1
+                })"""),width
+        assert page.locator(".campus-links [href*='mode=ride&t='][href*='play=1']").count()==6
+        for term in ("思学苑", "水杉路", "歼五战机", "东九湖西岸", "青岚书斋","江湾草舍","春林回望","赵太丞家"):
+            page.fill("#sectionSearch",term)
+            assert page.locator("#cardsGrid .card").count()==1,term
+        page.fill("#sectionSearch","画境 同屏对照")
+        assert page.locator("#cardsGrid .card").count()==4
+        for key in ("jiangshan","fuchun","luoshen","qingming"):
+            url="../../web-assets/virworld/paintings.html?scroll="+key
+            assert page.locator(f'#cardsGrid a.entry[href="{url}"]').count()==1
+            for mode in ("ride","walk","air","inside"):
+                assert page.locator(f'#cardsGrid a[href^="{url}&mode={mode}"]').count()==1
+        page.fill("#sectionSearch","进楼 无人机")
+        assert page.locator("#cardsGrid .card").count()==3
+        for term,folder in (("品学楼","uestc-campus"),("立德楼","zhuhai-no1"),("东九楼","hust-coaster")):
+            page.fill("#sectionSearch",term)
+            assert page.locator("#cardsGrid .card").count()==1
+            for mode in ("inside","walk","air"):
+                assert page.locator(f'#cardsGrid a[href="../../web-assets/{folder}/index.html?mode={mode}"]').count()==1
         assert not errors, errors
         browser.close()
         print("Portal checks passed: uptime, rollover, refresh, local entries and footer layouts.")

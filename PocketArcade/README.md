@@ -1,6 +1,6 @@
 # PocketArcade · 平板版 2.4.4 与通用版 2.4.1
 
-[平板 APK](../portal/assets/downloads/PocketArcadeTablet-2.4.4.apk) · [平板 ZIP](../tools/PocketArcadeTablet-2.4.4.zip) · [平板说明](tablet/README.md) · [所有版本](../portal/downloads.html#pocketarcade)
+[平板 APK](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/PocketArcadeTablet-2.4.4.apk) · [平板 ZIP](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/PocketArcadeTablet-2.4.4.zip) · [平板说明](tablet/README.md) · [所有版本](../portal/downloads.html#pocketarcade)
 
 2026-12-27 更新平板版。桌面图标使用白色底板，新增两款本地三维漫游游戏。点「漫游」进入 Field Drift 2.0.0 探索 E、D、B、H 场，或在 SimQuest 2.0.0 中进入芯片检查信号。网页版同步提供这两个入口。
 

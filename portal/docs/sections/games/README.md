@@ -2,7 +2,7 @@
 
 [简体中文](README_CN.md) · [English](README_EN.md) · [分区索引 / All sections](../README.md) · [观澜 / Guanlan](../../../../README.md)
 
-列车观景与驾驶、战场与环球飞行、电子实验、月球着陆、水上竞速和联机游戏。查看[列车、战场与飞行实测](field-test.md)或[初版四款游戏实测](verification.md)。
+列车观景与驾驶、战场与环球飞行、电子实验、月球着陆、水上竞速和联机游戏。查看[三款 1.2 版试玩与对比](scenery-test.md) · [上一轮实测](field-test.md)或[初版四款游戏实测](verification.md)。
 
 Scenic rail, combined arms, global flight, electronic circuits, lunar landings, racing and online games.
 
@@ -10,17 +10,19 @@ Scenic rail, combined arms, global flight, electronic circuits, lunar landings, 
 
 [![游戏分区 · Games](../../guanlan-games.jpg)](https://etherealnymph.github.io/web-projects/portal/games.html)
 
-[云岫列车 / RailVista](../../../../railvista/index.html) · [潮汐战线 / Breakwater](../../../../breakwater/index.html) · [远空航线 / SkyArc](../../../../skyarc/index.html) · [信号之旅 / Signal Journey](../../../../signal-journey/index.html) · [芯片漫游 / SimQuest](../../../../simquest/index.html)
+[云岫列车 / RailVista](https://etherealnymph.github.io/web-games/railvista/index.html) · [潮汐战线 / Breakwater](https://etherealnymph.github.io/web-games/breakwater/index.html) · [远空航线 / SkyArc](https://etherealnymph.github.io/web-games/skyarc/index.html) · [信号之旅 / Signal Journey](https://etherealnymph.github.io/web-games/signal-journey/index.html) · [芯片漫游 / SimQuest](https://etherealnymph.github.io/web-games/simquest/index.html)
 
-[手动发车](../../../../railvista/index.html?new=1) · [站台漫步](../../../../railvista/index.html?route=guinan&train=cr400bf&start=1&view=2&hour=8) · [蒸汽司炉](../../../../railvista/index.html?route=mist&train=night&view=2&hour=7&start=1) · [京沪高速巡航](../../../../railvista/index.html?route=city&train=cr400bfb&view=2&long=1&hour=9&mode=0) · [云岫列车 1.1 试驾](../../../../railvista/DRIVE-TEST.md) · [海岸车窗](../../../../railvista/index.html?route=sea&train=express&view=3&mode=1) · [精准停靠](../../../../railvista/index.html?route=mist&train=steam&mode=3&view=2) · [全线值乘](../../../../railvista/index.html?route=jingzhang&train=cr400bfc&mode=4&through=1) · [敌机拦截](../../../../skyarc/index.html#intercept) · [靶场投弹](../../../../skyarc/index.html#strike)
+[小队三段突破](https://etherealnymph.github.io/web-games/breakwater/index.html#push) · [纽约上空突围](https://etherealnymph.github.io/web-games/skyarc/index.html#escape) · [景点分区](../sights/README.md)
+
+[手动发车](https://etherealnymph.github.io/web-games/railvista/index.html?new=1) · [站台漫步](https://etherealnymph.github.io/web-games/railvista/index.html?route=guinan&train=cr400bf&start=1&view=2&hour=8) · [蒸汽司炉](https://etherealnymph.github.io/web-games/railvista/index.html?route=mist&train=night&view=2&hour=7&start=1) · [京沪高速巡航](https://etherealnymph.github.io/web-games/railvista/index.html?route=city&train=cr400bfb&view=2&long=1&hour=9&mode=0) · [云岫列车 1.1 试驾](https://github.com/Etherealnymph/web-games/blob/main/railvista/DRIVE-TEST.md) · [海岸车窗](https://etherealnymph.github.io/web-games/railvista/index.html?route=sea&train=express&view=3&mode=1) · [精准停靠](https://etherealnymph.github.io/web-games/railvista/index.html?route=mist&train=steam&mode=3&view=2) · [全线值乘](https://etherealnymph.github.io/web-games/railvista/index.html?route=jingzhang&train=cr400bfc&mode=4&through=1) · [敌机拦截](https://etherealnymph.github.io/web-games/skyarc/index.html#intercept) · [靶场投弹](https://etherealnymph.github.io/web-games/skyarc/index.html#strike)
 
 先在「逐潮」的自由航行模式练习跳台，或打开「群岛前线」，部署编队后开始计分。想快速玩一局跑酷，可以选择「霓虹疾驰」。
 
 Practice jumps in Tide Rush’s free ride, or place formations before starting the clock in Island Command. For a shorter session, try the Neon Rush runner.
 
-从[本地启动指南](../../../local-services.html)进入澜港和画卷之门。迷你世界也可直接跳转到洛神世界。
+[澜港](https://etherealnymph.github.io/web-assets/virworld/index.html)和[画境漫游](https://etherealnymph.github.io/web-assets/virworld/paintings.html)支持双击离线打开。四幅画可以从[景点](../../../sights.html)分别进入。迷你世界也可直接跳转到洛神世界。
 
-See [local setup](../../../local-services.html) for Virworld and its painting gallery. Mini World includes a direct link to Luoshen.
+Open [Virworld](https://etherealnymph.github.io/web-assets/virworld/index.html) or its [painting gallery](https://etherealnymph.github.io/web-assets/virworld/paintings.html) offline. The [sights page](../../../sights.html) links directly to each scroll. Mini World also has a link to Luoshen.
 
 ## 在线体验 · Online games
 

@@ -4,11 +4,11 @@
 
 ## 2026-11-05 芯片工作台与体验升级
 
-- [观澜电路](../circuit-lab/) 使用 ngspice 46 WebAssembly，提供 30 个案例、网表与模型文件工程、符号/ASC 转换、波形观察与结果导出。
-- [硅海图谱](../analog-atlas/) 提供 OSC、基准源、PLL 的九种拓扑、参数反算、设计对照和可替换工艺配置。当前为明确标注的教学模型，授权 TSMC PDK 待用户接入。
-- [硅间札记](../silicon-notes/) 提供实验/论文/失效复盘、来源与结果关联、双链、比较提纲、复习和公开目录导出。个人草稿默认在本机。
-- [逻辑织机](../logic-loom/) 通过 20 个关卡从基本逻辑门搭到能执行汇编程序的 8 位 CPU，支持组合子电路保存复用。
-- [MiniWorld](../mini-world/) 新增 0.25/0.5/1 m 精细建造与微型构件，城市路灯和长椅采用更小尺度。
+- [观澜电路](https://etherealnymph.github.io/web-education/circuit-lab/) 使用 ngspice 46 WebAssembly，提供 30 个案例、网表与模型文件工程、符号/ASC 转换、波形观察与结果导出。
+- [硅海图谱](https://etherealnymph.github.io/web-education/analog-atlas/) 提供 OSC、基准源、PLL 的九种拓扑、参数反算、设计对照和可替换工艺配置。当前为明确标注的教学模型，授权 TSMC PDK 待用户接入。
+- [硅间札记](https://etherealnymph.github.io/web-education/silicon-notes/) 提供实验/论文/失效复盘、来源与结果关联、双链、比较提纲、复习和公开目录导出。个人草稿默认在本机。
+- [逻辑织机](https://etherealnymph.github.io/web-education/logic-loom/) 通过 20 个关卡从基本逻辑门搭到能执行汇编程序的 8 位 CPU，支持组合子电路保存复用。
+- [MiniWorld](https://etherealnymph.github.io/web-games/mini-world/) 新增 0.25/0.5/1 m 精细建造与微型构件，城市路灯和长椅采用更小尺度。
 - 总入口新增收藏、最近访问、快速前往与串联学习路线。
 
 新项目均为 GitHub Pages 静态页面，通过本地 HTTP 或 HTTPS 打开。根目录运行 `python3 -m http.server 8123` 后访问 `http://127.0.0.1:8123/`。各项目的 README 列出使用方式、格式支持、模型范围与测试命令。
@@ -42,32 +42,32 @@ file:///D:/Project/html/index.html
 | 项目 | 入口 | 说明 |
 |---|---|---|
 | 股票训练场 | [stock-trading-simulator/stock-trading-simulator.html](../stock-trading-simulator/stock-trading-simulator.html) | 股票行情、模拟交易、持仓、交易记录和支出训练 |
-| 词汇选择题刷题 | [vocabulary-quiz-180.html](../vocabulary-quiz-180/index.html) | 180 题英语词汇选择题练习 |
-| 数感训练场 | [number-sense-trainer.html](../number-sense-trainer/index.html) | 数字直觉和心算训练 |
-| 宇宙历史 | [cosmic-history.html](../cosmic-history/index.html) | 太阳系起源与演化互动教学 |
-| 生态系统模拟器 | [ecosystem-simulator.html](../ecosystem-simulator/index.html) | 生态系统和环境变化模拟 |
+| 词汇选择题刷题 | [vocabulary-quiz-180.html](https://etherealnymph.github.io/web-education/vocabulary-quiz-180/index.html) | 180 题英语词汇选择题练习 |
+| 数感训练场 | [number-sense-trainer.html](https://etherealnymph.github.io/web-education/number-sense-trainer/index.html) | 数字直觉和心算训练 |
+| 宇宙历史 | [cosmic-history.html](https://etherealnymph.github.io/web-education/cosmic-history/index.html) | 太阳系起源与演化互动教学 |
+| 生态系统模拟器 | [ecosystem-simulator.html](https://etherealnymph.github.io/web-education/ecosystem-simulator/index.html) | 生态系统和环境变化模拟 |
 
 ### 实验工具
 
 | 项目 | 入口 | 说明 |
 |---|---|---|
-| 傅里叶轮廓实验室 | [fourier-contour/index.html](../fourier-contour/index.html) | 图形轮廓的傅里叶分解与动画 |
-| 傅里叶实验页面 | [fourier-legacy.html](../fourier-contour/legacy.html) | 早期傅里叶实验页面 |
-| PID 控制算法实验室 | [pid-control-lab.html](../pid-control-lab/index.html) | PID 参数和系统响应可视化 |
-| 半导体器件虚拟实验室 | [pn-junction-lab.html](../pn-junction-lab/index.html) | PN 结器件动力学与参数分析 |
-| 光的散射实验室 | [light-scattering-lab.html](../light-scattering-lab/index.html) | 瑞利散射、米氏散射和几何光学 |
-| 数字存储示波器 | [ds-2000-oscilloscope.html](../ds-2000/index.html) | 示波器波形观察 |
-| 数字示波器 FFT 版 | [ds-2000-oscilloscope-fft.html](../ds-2000/fft.html) | 示波器和 FFT 频谱分析 |
-| WaveScope | [wave-scope.html](../ds-2000/fft.html) | 数字波形观察工具 |
-| EMC 滤波器实验室 | [emc-filter-lab.html](../emc-filter-lab/index.html) | 共模、差模信号和滤波器分析 |
-| TSMC RF 器件计算器 | [spice-rf-calculator/spice-rf-calculator.html](../spice-rf-calculator/spice-rf-calculator.html) | 0.18µm RF 器件和 BSIM3v3 计算 |
-| ESP32C3 控制面板 | [esp32c3-panel.html](../esp32c3-panel/index.html) | ESP32C3 交互控制页面 |
+| 傅里叶轮廓实验室 | [fourier-contour/index.html](https://etherealnymph.github.io/web-education/fourier-contour/index.html) | 图形轮廓的傅里叶分解与动画 |
+| 傅里叶实验页面 | [fourier-legacy.html](https://etherealnymph.github.io/web-education/fourier-contour/legacy.html) | 早期傅里叶实验页面 |
+| PID 控制算法实验室 | [pid-control-lab.html](https://etherealnymph.github.io/web-education/pid-control-lab/index.html) | PID 参数和系统响应可视化 |
+| 半导体器件虚拟实验室 | [pn-junction-lab.html](https://etherealnymph.github.io/web-education/pn-junction-lab/index.html) | PN 结器件动力学与参数分析 |
+| 光的散射实验室 | [light-scattering-lab.html](https://etherealnymph.github.io/web-education/light-scattering-lab/index.html) | 瑞利散射、米氏散射和几何光学 |
+| 数字存储示波器 | [ds-2000-oscilloscope.html](https://etherealnymph.github.io/web-education/ds-2000/index.html) | 示波器波形观察 |
+| 数字示波器 FFT 版 | [ds-2000-oscilloscope-fft.html](https://etherealnymph.github.io/web-education/ds-2000/fft.html) | 示波器和 FFT 频谱分析 |
+| WaveScope | [wave-scope.html](https://etherealnymph.github.io/web-education/ds-2000/fft.html) | 数字波形观察工具 |
+| EMC 滤波器实验室 | [emc-filter-lab.html](https://etherealnymph.github.io/web-education/emc-filter-lab/index.html) | 共模、差模信号和滤波器分析 |
+| TSMC RF 器件计算器 | [spice-rf-calculator/spice-rf-calculator.html](https://etherealnymph.github.io/web-education/spice-rf-calculator/spice-rf-calculator.html) | 0.18µm RF 器件和 BSIM3v3 计算 |
+| ESP32C3 控制面板 | [esp32c3-panel.html](https://etherealnymph.github.io/web-education/esp32c3-panel/index.html) | ESP32C3 交互控制页面 |
 
 ### 应用工具
 
 | 项目 | 入口 | 说明 |
 |---|---|---|
-| 双语专业词典 | [bilingual-dictionary/index.html](../bilingual-dictionary/index.html) | 电子、电气和计算机专业词汇查询 |
+| 双语专业词典 | [bilingual-dictionary/index.html](https://etherealnymph.github.io/web-education/bilingual-dictionary/index.html) | 电子、电气和计算机专业词汇查询 |
 | AI 工具大全 | [ai-tools.html](../ai-tools/index.html) | AI 工具和资源入口 |
 | 作业 1 | [homework-1.html](../ai-tools/homework-1.html) | 课程或实验作业页面 |
 | 作业 3 | [homework-3.html](../ai-tools/homework-3.html) | 课程或实验作业页面 |
@@ -76,11 +76,11 @@ file:///D:/Project/html/index.html
 
 | 项目 | 入口 | 说明 |
 |---|---|---|
-| 场海 · Field Drift | [field-drift/index.html](../field-drift/index.html) | 九个可调物理直觉实验、七关三维漂流与可编辑的场源实验室，提供轨迹、受力、能量曲线和模型边界说明 |
-| 怒海争锋 | [seawar.html](../seawar/index.html) | 海域领地战游戏（48 岛屿、Supabase 联网多人、战术技能、动态事件、战役星章） |
-| 铁血战线 | [war-simulator.html](../war-simulator/index.html) | 战争模拟和策略对抗 |
-| 幸运老虎机 | [lucky-slots.html](../lucky-slots/index.html) | 轻量老虎机小游戏 |
-| 猫咪互动页面 | [cat-playground.html](../cat-playground/index.html) | 猫咪主题互动页面 |
+| 场海 · Field Drift | [field-drift/index.html](https://etherealnymph.github.io/web-education/field-drift/index.html) | 九个可调物理直觉实验、七关三维漂流与可编辑的场源实验室，提供轨迹、受力、能量曲线和模型边界说明 |
+| 怒海争锋 | [seawar.html](https://etherealnymph.github.io/web-games/seawar/index.html) | 海域领地战游戏（48 岛屿、Supabase 联网多人、战术技能、动态事件、战役星章） |
+| 铁血战线 | [war-simulator.html](https://etherealnymph.github.io/web-games/war-simulator/index.html) | 战争模拟和策略对抗 |
+| 幸运老虎机 | [lucky-slots.html](https://etherealnymph.github.io/web-games/lucky-slots/index.html) | 轻量老虎机小游戏 |
+| 猫咪互动页面 | [cat-playground.html](https://etherealnymph.github.io/web-games/cat-playground/index.html) | 猫咪主题互动页面 |
 
 
 ## 体悟集（私人站点）
@@ -215,7 +215,7 @@ bilingual-dictionary/
 
 ### `number-sense-trainer/`
 
-这是数感训练场的源代码目录，包含核心逻辑、界面和测试文件。正常使用时直接打开根目录的 [number-sense-trainer.html](../number-sense-trainer/index.html) 即可。
+这是数感训练场的源代码目录，包含核心逻辑、界面和测试文件。正常使用时直接打开根目录的 [number-sense-trainer.html](https://etherealnymph.github.io/web-education/number-sense-trainer/index.html) 即可。
 
 ## 使用说明
 
@@ -234,7 +234,7 @@ bilingual-dictionary/
 - 战役星章、胜场和成就会保存到浏览器本地 `localStorage`；
 - 支持自定义种子、三档难度、暂停、音效和电脑 / 手机操作。
 
-直接打开 [seawar.html](../seawar/index.html) 即可开始。联网配置、玩法、键位和测试命令见 [seawar-README.md](../seawar/README.md)；联网配置模板见 [seawar-config.js](../seawar/seawar-config.js)。
+直接打开 [seawar.html](https://etherealnymph.github.io/web-games/seawar/index.html) 即可开始。联网配置、玩法、键位和测试命令见 [seawar-README.md](https://github.com/Etherealnymph/web-games/blob/main/seawar/README.md)；联网配置模板见 [seawar-config.js](https://github.com/Etherealnymph/web-games/blob/main/seawar/seawar-config.js)。
 
 ## 使用静态服务器打开
 

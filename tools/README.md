@@ -8,24 +8,24 @@
 
 | 平台 | 软件包 | 用途 |
 | --- | --- | --- |
-| Android | [InkRun 1.4.0](InkRun-1.4.0.zip) · [APK](../portal/assets/downloads/InkRun-1.4.0.apk) · [在线体验](../inkrun-online/index.html) | 文件名按 A–Z 自然排序，一键复制全文或当前段落，内置离线朗读。支持分章阅读、Markdown 和多语言编程。 |
+| Android | [InkRun 1.4.0](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/InkRun-1.4.0.zip) · [APK](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/InkRun-1.4.0.apk) · [在线体验](../inkrun-online/index.html) | 文件名按 A–Z 自然排序，一键复制全文或当前段落，内置离线朗读。支持分章阅读、Markdown 和多语言编程。 |
 | Android | [TaskHarbor 1.0.2](TaskHarbor-1.0.2.zip) · [APK](../portal/assets/downloads/TaskHarbor-1.0.2.apk) | 查看应用时长、流量与内存。授权 Shizuku 后可查看驻留进程并确认结束任务。 |
 | Android | [CourseFlow 1.3.3](CourseFlow-1.3.3.zip) · [APK](../portal/assets/downloads/CourseFlow-1.3.3.apk) | 查看课表，管理日程、笔记和待办。 |
 | Android | [GuanlanInsight 1.4.5](GuanlanInsight-1.4.5.zip) · [APK](../portal/assets/downloads/GuanlanInsight-1.4.5.apk) | 阅读体悟集、整理心得，按访问权限批量导出 Markdown，一键返回观澜。 |
 | Android | [DimScreen 1.1.3](DimScreen-1.1.3.zip) · [APK](../portal/assets/downloads/DimScreen-1.1.3.apk) | 通过悬浮球、快捷开关或桌面图标锁屏。 |
 | Android | [DimTap 1.1.3](DimTap-1.1.3.zip) · [APK](../portal/assets/downloads/DimTap-1.1.3.apk) | 轻触图标锁屏，长按调整显示设置。 |
-| Windows 与 Android | [FolioNest 1.1.0](FolioNest-1.1.0.zip) · [APK](../portal/assets/downloads/FolioNest-1.1.0.apk) · [在线体验](../FolioNest/index.html) | 内置离线中文朗读，可连续跨章。仿真翻页跟随手指。平板书架更紧凑，设置单独一页。白板工具栏可收起，可备份模板、图层、随页录音与时间标记。 |
-| Windows 与 Android | [PocketArcade 通用版 2.4.1 ZIP](PocketArcade-2.4.1.zip) · [鸿蒙平板版 2.4.4](../portal/assets/downloads/PocketArcadeTablet-2.4.4.apk) · [平板版 ZIP](PocketArcadeTablet-2.4.4.zip) · [通用版 APK](../portal/assets/downloads/PocketArcade-2.4.1.apk) | 支持安装 APK 的鸿蒙平板请选择平板版。图标为白底，可离线玩电磁场和芯片漫游。通用版含 101 款离线游戏和 42 个在线入口。 |
-| Windows 与 Android | [OrbitPix 2.1.1](OrbitPix-2.1.1-Windows-Android.zip) · [APK](../portal/assets/downloads/OrbitPix-2.1.1.apk) · [视频剪辑](../OrbitPix/app/index.html#video) | 照片和视频画面离线识字，可提取字幕或接入语音转写。支持图像处理、多角度建模、剪辑、配音与双语字幕。 |
-| Windows 与 Android | [SakuraRoute 1.0.2](SakuraRoute.zip) · [APK](../portal/assets/downloads/SakuraRoute-1.0.2.apk) | 管理网站分流规则，查询域名解析地址和 IP 属地。手机端可导入、合并、另存配置。 |
-| Windows 与 Android | [StreamHarbor 1.0.3](StreamHarbor-1.0.3-Windows-Android.zip) · [APK](../portal/assets/downloads/StreamHarbor-1.0.3.apk) | 解析网页中的视频链接并保存到本机。支持 Windows x64 和 Android 10 及以上。 |
-| Windows | [Starbloom 2.2.1](Starbloom-2.2.1.zip) · [在线体验](../starbloom/index.html) | 骑乘 15 种动物，跟随飞行或双滑杆自由操控。探访月宫与地球城市，导出进度继续旅程。 |
-| Windows | [Field Drift 2.0.0](FieldDrift-2.0.0.zip) · [在线体验](../field-drift/index.html) | 三种视角自由穿行，叠加 E、D、B、H 场线和截面。发射正负粒子对比轨迹，布置场源或完成七组挑战。 |
-| Windows | [SimQuest 2.0.0](SimQuest-2.0.0.zip) · [在线体验](../simquest/index.html) | 从整块 PCB 进入芯片内部，沿铜线测量信号，切换热图，完成八组巡检和维修任务。另有 128 个中英双语仿真实验。 |
-| Windows | [Inkdeck 1.0.2](Inkdeck-Windows-x64.zip) | 桌面画板，支持截屏、标注和导出。适用于 Windows x64。 |
+| Windows 与 Android | [FolioNest 1.1.0](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/FolioNest-1.1.0.zip) · [APK](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/FolioNest-1.1.0.apk) · [在线体验](../FolioNest/index.html) | 内置离线中文朗读，可连续跨章。仿真翻页跟随手指。平板书架更紧凑，设置单独一页。白板工具栏可收起，可备份模板、图层、随页录音与时间标记。 |
+| Windows 与 Android | [PocketArcade 通用版 2.4.1 ZIP](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/PocketArcade-2.4.1.zip) · [鸿蒙平板版 2.4.4](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/PocketArcadeTablet-2.4.4.apk) · [平板版 ZIP](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/PocketArcadeTablet-2.4.4.zip) · [通用版 APK](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/PocketArcade-2.4.1.apk) | 支持安装 APK 的鸿蒙平板请选择平板版。图标为白底，可离线玩电磁场和芯片漫游。通用版含 101 款离线游戏和 42 个在线入口。 |
+| Windows 与 Android | [OrbitPix 2.1.1](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/OrbitPix-2.1.1-Windows-Android.zip) · [APK](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/OrbitPix-2.1.1.apk) · [视频剪辑](../OrbitPix/app/index.html#video) | 照片和视频画面离线识字，可提取字幕或接入语音转写。支持图像处理、多角度建模、剪辑、配音与双语字幕。 |
+| Windows 与 Android | [SakuraRoute 1.0.2](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/SakuraRoute.zip) · [APK](../portal/assets/downloads/SakuraRoute-1.0.2.apk) | 管理网站分流规则，查询域名解析地址和 IP 属地。手机端可导入、合并、另存配置。 |
+| Windows 与 Android | [StreamHarbor 1.0.3](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/StreamHarbor-1.0.3-Windows-Android.zip) · [APK](../portal/assets/downloads/StreamHarbor-1.0.3.apk) | 解析网页中的视频链接并保存到本机。支持 Windows x64 和 Android 10 及以上。 |
+| Windows | [Starbloom 2.2.1](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/Starbloom-2.2.1.zip) · [在线体验](https://etherealnymph.github.io/web-games/starbloom/index.html) | 骑乘 15 种动物，跟随飞行或双滑杆自由操控。探访月宫与地球城市，导出进度继续旅程。 |
+| Windows | [Field Drift 2.0.0](FieldDrift-2.0.0.zip) · [在线体验](https://etherealnymph.github.io/web-education/field-drift/index.html) | 三种视角自由穿行，叠加 E、D、B、H 场线和截面。发射正负粒子对比轨迹，布置场源或完成七组挑战。 |
+| Windows | [SimQuest 2.0.0](SimQuest-2.0.0.zip) · [在线体验](https://etherealnymph.github.io/web-games/simquest/index.html) | 从整块 PCB 进入芯片内部，沿铜线测量信号，切换热图，完成八组巡检和维修任务。另有 128 个中英双语仿真实验。 |
+| Windows | [Inkdeck 1.0.2](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/Inkdeck-Windows-x64.zip) | 桌面画板，支持截屏、标注和导出。适用于 Windows x64。 |
 | Windows | [Riftwing 1.0.2](Riftwing-Windows.zip) | 太空射击游戏，含 Windows x64 程序与离线网页。 |
 | Windows | [CodexSwitcher 1.0.1](CodexSwitcher_WinEXE_Builder.zip) | 桌面账号快切，切换前检查 IP 属地，查看余量与重置时间。设置中可选择默认首页。 |
-| Windows | [GitHub Deploy 1.0.1](deploy-to-github.zip) | 核对协作提交，按所选文件上传。含 Windows 程序和源码。 |
+| Windows | [GitHub Deploy 1.0.1](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/deploy-to-github.zip) | 核对协作提交，按所选文件上传。含 Windows 程序和源码。 |
 | Windows | [DshPetHud 1.1.4](DshPetHud-1.1.4.zip) · [MSI](../portal/assets/downloads/DshPetHud-1.1.4.msi) · [便携版](../portal/assets/downloads/DshPetHud-1.1.4.zip) | 在桌宠旁查看任务、提问和审批。可选择当前用户安装版，或解压便携版运行 PetHud.exe。 |
 | Windows | [DeepSeekDSH 1.0.1](DeepSeekDSH_WinEXE_Builder.zip) | DeepSeek DSH 启动器，包含便携程序、源码和构建脚本。 |
 | Windows | [LayerPin 1.1.1](LayerPin.zip) | 保持任意窗口置顶。内嵌浏览器支持直接浏览、独立置顶、前进后退和系统浏览器打开。 |

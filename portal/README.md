@@ -2,7 +2,9 @@
 
 [首页](../index.html) · [分区索引](docs/sections/README.md) · [全站搜索](search.html) · [下载中心](downloads.html)
 
-从仓库根目录运行 `python -m http.server 8123 --bind 127.0.0.1`，然后打开[本地首页](http://127.0.0.1:8123/)。
+从仓库根目录运行 `python ../web-education/courses/serve.py`，然后打开[本地首页](http://127.0.0.1:8123/)。
+
+[景点](sights.html) 收录三所校园和四幅画，均可双击离线打开。按 G 预约站点缓停，Y 切换天气，N 切换循环或单圈。每个项目有独立的入口、封面和收藏。三所学校分别维护场景，画卷共用 [Virworld](https://github.com/Etherealnymph/web-assets/blob/main/virworld/SCROLLS.md)，七处景点共用 [campus-ride](https://github.com/Etherealnymph/web-assets/blob/main/campus-ride/README.md) 的行驶与天气逻辑。详见[游览说明](docs/sections/sights/README_CN.md)。
 
 ## 更新入口
 

@@ -1,8 +1,0 @@
-{
-  "id": "breakwater",
-  "platform": "web",
-  "channel": "stable",
-  "version": "1.1.0",
-  "date": "2026-12-27",
-  "note": "新增训练模式和局中难度切换，轻松档增加自动恢复"
-}

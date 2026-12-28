@@ -40,6 +40,34 @@ main{flex:1;min-width:0}
   overflow:hidden;aspect-ratio:2.88;background:#102d47;
   margin:-23px -23px 6px;pointer-events:none;
 }
+[data-portal=sights] .game-shot{aspect-ratio:16/9}
+[data-portal=sights] .collection .alt-entry{min-height:42px;font-size:14px}
+[data-portal=sights] .collection .alt-entry:hover{text-decoration:underline}
+[data-portal=sights] .collection .card{row-gap:6px}
+[data-portal=sights] .project-grid[data-view=list] .campus-links{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr));width:100%}
+[data-portal=sights] .project-grid[data-view=list] .campus-links .alt-entry{grid-column:auto}
+@media(min-width:861px){
+  [data-portal=sights] .project-grid[data-view=list] .campus-links:has(>:nth-child(6)){grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+@media(max-width:610px){
+  [data-portal=sights] .project-grid[data-view=list] .campus-links{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:861px){
+  [data-portal=sights] .collection .project-grid[data-view=grid]:has(>:nth-child(7)),
+  [data-portal=sights] .collection .project-grid[data-view=grid]:has(>:nth-child(4):last-child){
+    grid-template-columns:repeat(12,minmax(0,1fr))
+  }
+  [data-portal=sights] .project-grid[data-view=grid]:has(>:nth-child(7))>.card{grid-column:span 4}
+  [data-portal=sights] .project-grid[data-view=grid]:has(>:nth-child(7))>.card[data-tag="画境"],
+  [data-portal=sights] .project-grid[data-view=grid]:has(>:nth-child(4):last-child)>.card{grid-column:span var(--scroll-span,3)}
+}
+@media(min-width:861px) and (max-width:1160px){
+  [data-portal=sights] .project-grid{--scroll-span:6}
+}
+@media(min-width:521px) and (max-width:860px){
+  [data-portal=sights] .project-grid[data-view=grid]:has(>:nth-child(7))>.card:first-child{grid-column:span 2}
+  [data-portal=sights] .project-grid[data-view=grid]:has(>:nth-child(7))>.card:first-child .game-shot{aspect-ratio:2.48}
+}
 .game-shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 54%;transition:scale .4s ease}
 .game-shot img[src*="emberfall"]{object-position:50% 16%}
 .game-shot img[src*="island-command"]{object-position:50% 36%;transform:scale(1.1)}
@@ -108,7 +136,7 @@ main{flex:1;min-width:0}
   .collection .project-grid{gap:14px}
 }
 @media(min-width:861px) and (max-width:1040px){
-  [data-portal=games] .collection .project-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  [data-portal=games] .collection .project-grid,[data-portal=sights] .collection .project-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:860px){
   .sub-hero .wrap{padding-block:30px;min-height:209px}

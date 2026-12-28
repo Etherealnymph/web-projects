@@ -16,7 +16,7 @@ The glossary ships with the repository. Vendor tutorials and SDK pages require a
 | ALIENTEK ESP32-S3 | Board documentation, schematics and resources. | [openedv.com](http://openedv.com/docs/boards/esp32/ATK-DNESP32S3BVXX.html) |
 | Embedfire Zynq7020 | A tutorial for the Zynq-7000 family. | [doc.embedfire.com](https://doc.embedfire.com/products/link/zh/latest/fpga/ebf_xilinx_zynq70xx.html) |
 
-[Glossary source](../../../../courses/glossary.js) · [Course Center](../../../../courses/README_EN.md)
+[Glossary source](https://github.com/Etherealnymph/web-education/blob/main/courses/glossary.js) · [Course Center](https://github.com/Etherealnymph/web-education/blob/main/courses/README_EN.md)
 
 ## Related sections
 

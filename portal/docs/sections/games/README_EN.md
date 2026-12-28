@@ -10,27 +10,29 @@ Practice jumps in Tide Rush’s free ride, or place formations before starting t
 
 ## Directory (29)
 
-[RailVista, Breakwater and SkyArc tests (Chinese)](field-test.md) · [Earlier game tests (Chinese)](verification.md) · [Simulation command reference (Chinese)](../../../../simquest/COMMANDS.md)
+[1.2 field notes and comparisons (Chinese)](scenery-test.md) · [Previous tests](field-test.md) · [Earlier game tests (Chinese)](verification.md) · [Simulation command reference (Chinese)](https://github.com/Etherealnymph/web-games/blob/main/simquest/COMMANDS.md)
 
-[Manual departure](../../../../railvista/index.html?new=1) · [Platform walk](../../../../railvista/index.html?route=guinan&train=cr400bf&start=1&view=2&hour=8) · [Steam cab](../../../../railvista/index.html?route=mist&train=night&view=2&hour=7&start=1) · [Beijing to Shanghai](../../../../railvista/index.html?route=city&train=cr400bfb&view=2&long=1&hour=9&mode=0) · [Drive test (Chinese)](../../../../railvista/DRIVE-TEST.md) · [Coastal window seat](../../../../railvista/index.html?route=sea&train=express&view=3&mode=1) · [Precision stop](../../../../railvista/index.html?route=mist&train=steam&mode=3&view=2) · [Five-stop service](../../../../railvista/index.html?mode=4&train=metro) · [Interception](../../../../skyarc/index.html#intercept) · [Bombing range](../../../../skyarc/index.html#strike)
+[Three-stage push](https://etherealnymph.github.io/web-games/breakwater/index.html#push) · [Escape over New York](https://etherealnymph.github.io/web-games/skyarc/index.html#escape) · [Campuses and paintings](../sights/README_EN.md)
+
+[Manual departure](https://etherealnymph.github.io/web-games/railvista/index.html?new=1) · [Platform walk](https://etherealnymph.github.io/web-games/railvista/index.html?route=guinan&train=cr400bf&start=1&view=2&hour=8) · [Steam cab](https://etherealnymph.github.io/web-games/railvista/index.html?route=mist&train=night&view=2&hour=7&start=1) · [Beijing to Shanghai](https://etherealnymph.github.io/web-games/railvista/index.html?route=city&train=cr400bfb&view=2&long=1&hour=9&mode=0) · [Drive test (Chinese)](https://github.com/Etherealnymph/web-games/blob/main/railvista/DRIVE-TEST.md) · [Coastal window seat](https://etherealnymph.github.io/web-games/railvista/index.html?route=sea&train=express&view=3&mode=1) · [Precision stop](https://etherealnymph.github.io/web-games/railvista/index.html?route=mist&train=steam&mode=3&view=2) · [Five-stop service](https://etherealnymph.github.io/web-games/railvista/index.html?mode=4&train=metro) · [Interception](https://etherealnymph.github.io/web-games/skyarc/index.html#intercept) · [Bombing range](https://etherealnymph.github.io/web-games/skyarc/index.html#strike)
 
 Tide Rush and Island Command run offline with their folders intact. A click or key press enables sound. Settings provide separate levels for music, cues, ambience and movement. Online games require a connection.
 
-See [local setup](../../../local-services.html) for Virworld and its painting gallery. Mini World includes a direct link to Luoshen.
+Open [Virworld](https://etherealnymph.github.io/web-assets/virworld/index.html) or its [painting gallery](https://etherealnymph.github.io/web-assets/virworld/paintings.html) offline. The [sights page](../../../sights.html) links directly to each scroll. Mini World also has a link to Luoshen.
 
 | Project | Purpose | Files or external site |
 | --- | --- | --- |
-| RailVista | Choose from 40 train formations on 20 mainland Chinese routes. Drive from the cab, coast or hold speed, explore platforms and collect 264 station stamps. | [Play](../../../../railvista/index.html) · [Guide](../../../../railvista/README.md) |
-| Breakwater | Pick one of four solo difficulty levels. Join a 100v100 battle or host a 25v25 room on a LAN. | [Play](../../../../breakwater/index.html) · [Guide](../../../../breakwater/README.md) |
-| SkyArc | Choose from 149 airports, four aircraft and seven missions. Practice landings, intercept aircraft and hit ground targets. | [Play](../../../../skyarc/index.html) · [Guide](../../../../skyarc/README.md) |
-| Signal Journey | Place components along a PCB trace, check timing, then cross a radio link to a second chip. | [Play](../../../../signal-journey/index.html) · [Guide](../../../../signal-journey/README.md) |
-| SimQuest | Explore a 3D PCB and chip, trace faults and tune circuits. The lab includes 128 bilingual exercises. | [Play](../../../../simquest/index.html) · [Guide](../../../../simquest/README.md) |
-| Perilune | Land a lunar module and rewind to retry a rescue after a fault. | [Open](../../../../lunar-descent/index.html) · [Guide](../../../../lunar-descent/README.md) |
-| Starbloom | Ride any of twelve companions through planetary rings, follow their lead or steer with two touch controls. Discover six myths, including three at the Moon Palace. | [Open](../../../../starbloom/index.html) · [Guide](../../../../starbloom/README.md) |
-| Field Drift | Fly through E, D, B and H fields, compare slices and tackle seven missions. | [Open](../../../../field-drift/index.html) · [Guide](../../../../field-drift/README.md) |
+| RailVista | Choose from 40 train formations on 20 mainland Chinese routes. Use the same control stand across 12 views, explore platforms and collect 264 station stamps. | [Play](https://etherealnymph.github.io/web-games/railvista/index.html) · [Guide](https://github.com/Etherealnymph/web-games/blob/main/railvista/README.md) |
+| Breakwater | Lead a squad through three objectives. Choose from four difficulty levels in 100v100 solo play or host a 25v25 room on a LAN. | [Play](https://etherealnymph.github.io/web-games/breakwater/index.html) · [Guide](https://github.com/Etherealnymph/web-games/blob/main/breakwater/README.md) |
+| SkyArc | Choose from 149 airports, four aircraft and eight missions. Evade patrols and track bomb drops in a live inset. | [Play](https://etherealnymph.github.io/web-games/skyarc/index.html) · [Guide](https://github.com/Etherealnymph/web-games/blob/main/skyarc/README.md) |
+| Signal Journey | Place components along a PCB trace, check timing, then cross a radio link to a second chip. | [Play](https://etherealnymph.github.io/web-games/signal-journey/index.html) · [Guide](https://github.com/Etherealnymph/web-games/blob/main/signal-journey/README.md) |
+| SimQuest | Explore a 3D PCB and chip, trace faults and tune circuits. The lab includes 128 bilingual exercises. | [Play](https://etherealnymph.github.io/web-games/simquest/index.html) · [Guide](https://github.com/Etherealnymph/web-games/blob/main/simquest/README.md) |
+| Perilune | Land a lunar module and rewind to retry a rescue after a fault. | [Open](https://etherealnymph.github.io/web-games/lunar-descent/index.html) · [Guide](https://github.com/Etherealnymph/web-games/blob/main/lunar-descent/README.md) |
+| Starbloom | Ride any of twelve companions through planetary rings, follow their lead or steer with two touch controls. Discover six myths, including three at the Moon Palace. | [Open](https://etherealnymph.github.io/web-games/starbloom/index.html) · [Guide](https://github.com/Etherealnymph/web-games/blob/main/starbloom/README.md) |
+| Field Drift | Fly through E, D, B and H fields, compare slices and tackle seven missions. | [Open](https://etherealnymph.github.io/web-education/field-drift/index.html) · [Guide](https://github.com/Etherealnymph/web-education/blob/main/field-drift/README.md) |
 | Rune Relay | Switch rune rules to solve eight puzzles. | [Open](../../../../PocketArcade/web/extra/runes.html) · [Guide](../../../../PocketArcade/README.md) |
 | Hexbloom | Plant seeds on a hex grid and capture flower cores. | [Open](../../../../PocketArcade/web/extra/hex.html) · [Guide](../../../../PocketArcade/README.md) |
-| Riftwing | Pilot a fighter through planetary rings, intercept torpedoes and take on the flagship. | [Open](../../../../riftwing/index.html) · [Guide](../../../../riftwing/README.md) |
+| Riftwing | Pilot a fighter through planetary rings, intercept torpedoes and take on the flagship. | [Open](https://etherealnymph.github.io/web-games/riftwing/index.html) · [Guide](https://github.com/Etherealnymph/web-games/blob/main/riftwing/README.md) |
 | GTA Shenzhen | Drive through Shenzhen or fly above the city skyline. | [gtashenzhen.com](https://gtashenzhen.com/?utmsource=threejs.cc&utm_medium=referral&utm_campaign=case_directory) |
 | Wander Plan · Shanghai Lujiazui | Explore Lujiazui at full scale and visit Shanghai Tower’s observation deck at 546 metres. | [shanghai.kunkun1023.xyz](https://shanghai.kunkun1023.xyz/?utm_source=threejs.cc&utm_medium=referral&utm_campaign=case_directory) |
 | Modu City | Explore the Bund, Lujiazui and Nanjing Road in an open-world Shanghai. | [modu.city](https://modu.city/) |
@@ -39,21 +41,21 @@ See [local setup](../../../local-services.html) for Virworld and its painting ga
 | Suroi 1v1 | Short head-to-head matches. | [1v1.suroi.io](https://1v1.suroi.io/) |
 | Kiomet | Multiplayer territory strategy. | [kiomet.com](https://kiomet.com/) |
 | Yorg.io | Resource management and base defense. | [yorg.io](https://yorg.io/) |
-| Mini World | Explore a voxel sandbox. | [Source](../../../../mini-world/index.html) · [Guide](../../../../mini-world/README_EN.md) · [Luoshen world](../../../../mini-world/luoshen.html) |
-| Emberfall | Explore twenty fictional cities on foot or in vehicles in this first-person 3D game. | [Source](../../../../emberfall/index.html) · [Guide](../../../../emberfall/README.md) |
-| Island Command | Deploy 36 types of units and facilities across three capture-the-flag maps. | [Source](../../../../island-command/index.html) · [Guide](../../../../island-command/README_EN.md) |
-| Tide Rush | Race five computer opponents or practice jumps in free ride. | [Source](../../../../tide-rush/index.html) · [Guide](../../../../tide-rush/README_EN.md) |
-| Neon Rush | Dodge obstacles and collect cores in a 3D runner. | [Source](../../../../neon-rush-3d/index.html) |
-| Sea War | Real-time territory play with optional multiplayer. | [Source](../../../../seawar/index.html) · [Guide (中文)](../../../../seawar/README.md) |
-| War Simulator | A browser strategy simulation. | [Source](../../../../war-simulator/index.html) |
-| Lucky Slots | A lightweight reel game. | [Source](../../../../lucky-slots/index.html) |
-| Virworld Harbor | Explore the waterfront on foot, drive across the bridge or fly to the observation deck. | [Source](../../../../virworld/index.html) · [Guide](../../../../virworld/README.md) |
-| Virworld · Portal to Paintings | Travel through four landscapes inspired by Chinese scroll paintings and collect twelve stamps. | [Source](../../../../virworld/paintings.html) · [Guide](../../../../virworld/README.md) |
+| Mini World | Explore a voxel sandbox. | [Source](https://etherealnymph.github.io/web-games/mini-world/index.html) · [Guide](https://github.com/Etherealnymph/web-games/blob/main/mini-world/README_EN.md) · [Luoshen world](https://etherealnymph.github.io/web-games/mini-world/luoshen.html) |
+| Emberfall | Explore twenty fictional cities on foot or in vehicles in this first-person 3D game. | [Source](https://etherealnymph.github.io/web-games/emberfall/index.html) · [Guide](https://github.com/Etherealnymph/web-games/blob/main/emberfall/README.md) |
+| Island Command | Deploy 36 types of units and facilities across three capture-the-flag maps. | [Source](https://etherealnymph.github.io/web-games/island-command/index.html) · [Guide](https://github.com/Etherealnymph/web-games/blob/main/island-command/README_EN.md) |
+| Tide Rush | Race five computer opponents or practice jumps in free ride. | [Source](https://etherealnymph.github.io/web-games/tide-rush/index.html) · [Guide](https://github.com/Etherealnymph/web-games/blob/main/tide-rush/README_EN.md) |
+| Neon Rush | Dodge obstacles and collect cores in a 3D runner. | [Source](https://etherealnymph.github.io/web-games/neon-rush-3d/index.html) |
+| Sea War | Real-time territory play with optional multiplayer. | [Source](https://etherealnymph.github.io/web-games/seawar/index.html) · [Guide (中文)](https://github.com/Etherealnymph/web-games/blob/main/seawar/README.md) |
+| War Simulator | A browser strategy simulation. | [Source](https://etherealnymph.github.io/web-games/war-simulator/index.html) |
+| Lucky Slots | A lightweight reel game. | [Source](https://etherealnymph.github.io/web-games/lucky-slots/index.html) |
+| Virworld Harbor | Explore the waterfront on foot, drive across the bridge or fly to the observation deck. | [Open](https://etherealnymph.github.io/web-assets/virworld/index.html) · [Guide](https://github.com/Etherealnymph/web-assets/blob/main/virworld/README.md) |
+| Virworld · Portal to Paintings | Explore four paintings by rail, on foot, by boat or by drone. Choose from 33 stops and seven weather settings, then compare a view to its scroll. | [Open](https://etherealnymph.github.io/web-assets/virworld/paintings.html) · [Guide](https://github.com/Etherealnymph/web-assets/blob/main/virworld/README.md) |
 
 ## Gameplay audio and models
 
-- [Island Command recording](../../../../island-command/previews/sound.wav) · [Asset guide](../../../../island-command/models/README_EN.md) · [GLB ZIP](../../../../island-command/models.zip)
-- [Tide Rush recording](../../../../tide-rush/previews/sound.wav) · [Race screenshot](../../../../tide-rush/previews/race.jpg)
+- [Island Command recording](https://etherealnymph.github.io/web-games/island-command/previews/sound.wav) · [Asset guide](https://github.com/Etherealnymph/web-games/blob/main/island-command/models/README_EN.md) · [GLB ZIP](https://etherealnymph.github.io/web-games/island-command/models.zip)
+- [Tide Rush recording](https://etherealnymph.github.io/web-games/tide-rush/previews/sound.wav) · [Race screenshot](https://etherealnymph.github.io/web-games/tide-rush/previews/race.jpg)
 
 ## Related sections
 
