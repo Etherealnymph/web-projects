@@ -44,7 +44,7 @@
 
 On Android 8 or later, compare the memory view with today’s app activity. Snapshots stay on the device. Some views require additional permissions.
 
-[Project notes](README.md)
+[Project notes](README_cn.md#reference)
 
 <a name="children"></a>
 

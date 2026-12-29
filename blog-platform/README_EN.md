@@ -34,7 +34,7 @@
 
 Set up Node.js 24 and MongoDB, then configure .env using the setup guide. Open the local homepage before exploring invitations and account administration.
 
-[Project notes](README.md)
+[Project notes](README_CN.md#reference)
 
 Run from this project directory
 
@@ -69,10 +69,10 @@ blog-platform/
 ├─ public/                # static CSS / JS / images
 ├─ scripts/               # maintenance and seeding scripts
 ├─ uploads/               # user uploads (keep out of production snapshots)
-└─ README.md / README_EN.md / README_CN.md
+└─ README_EN.md / README_EN.md / README_CN.md
 ```
 
-Original detailed notes (Chinese): [工程参考 · Implementation notes](README.md#reference).
+Original detailed notes (Chinese): [工程参考 · Implementation notes](README_CN.md#reference).
 
 ## Boundaries and notes
 

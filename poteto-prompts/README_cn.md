@@ -34,7 +34,7 @@
 
 从 Lauren Tan 的模板中选一个场景，替换方括号里的项目背景。对照原文检查输入是否说明了目标和限制。
 
-[原项目说明](README.md)
+[原项目说明](README_en.md#reference)
 
 <a name="children"></a>
 
@@ -42,7 +42,7 @@
 
 | 项目 | 用途 | README | 入口 |
 | --- | --- | --- | --- |
-| **Matt Pocock 技能选集** | 十份英文技能与配套中文提示，涵盖需求、设计、开发和交接。 | [中文](matt-pocock/README_cn.md) · [EN](matt-pocock/README_en.md) | [文件](https://github.com/Etherealnymph/web-projects/blob/main/poteto-prompts/matt-pocock/README.md) |
+| **Matt Pocock 技能选集** | 十份英文技能与配套中文提示，涵盖需求、设计、开发和交接。 | [中文](matt-pocock/README_cn.md) · [EN](matt-pocock/README_en.md) | [文件](https://github.com/Etherealnymph/web-projects/blob/main/poteto-prompts/matt-pocock/README_cn.md) |
 
 <a name="stars"></a>
 

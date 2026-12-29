@@ -30,7 +30,7 @@
 
 </div>
 
-[README.md](../../README.md) · [Source folder](https://github.com/Etherealnymph/web-projects/tree/main/life-guide)
+[README_en.md](../../README_EN.md) · [Source folder](https://github.com/Etherealnymph/web-projects/tree/main/life-guide)
 
 <a name="stars"></a>
 

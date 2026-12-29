@@ -42,6 +42,9 @@
 <details>
 <summary>Older versions and additional release assets</summary>
 
+- [FolioNest-1.1.0.apk](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/FolioNest-1.1.0.apk)
+- [FolioNest-1.1.0.zip](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/FolioNest-1.1.0.zip)
+
 - [FolioNest-1.0.1.apk](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/FolioNest-1.0.1.apk)
 - [FolioNest-1.0.1.zip](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/FolioNest-1.0.1.zip)
 - [FolioNest-1.0.2.apk](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/FolioNest-1.0.2.apk)
@@ -64,7 +67,7 @@
 
 Open two sample books and note a difference on the whiteboard. The web library lives in this browser, so export a backup before moving to another device.
 
-[Bilingual narration](../SuiteKit/previews/FolioNest-1.2.0.wav) · [English narration](../SuiteKit/previews/FolioNest-English-M2-1.2.0.wav) · [Test notes](VERIFICATION.md) · [Project notes](README.md)
+[Bilingual narration](../SuiteKit/previews/FolioNest-1.2.0.wav) · [English narration](../SuiteKit/previews/FolioNest-English-M2-1.2.0.wav) · [Test notes](VERIFICATION.md) · [Project notes](README_cn.md#reference)
 
 <a name="children"></a>
 

@@ -57,7 +57,7 @@
 
 Run a sample in the browser, then sort files by name on Android. Copy a single paragraph or use offline narration for a long document.
 
-[Web editor](../inkrun-online/README_en.md) · [Project notes](README.md)
+[Web editor](../inkrun-online/README_en.md) · [Project notes](README_cn.md#reference)
 
 <a name="children"></a>
 

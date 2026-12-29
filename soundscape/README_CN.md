@@ -39,7 +39,7 @@
 
 从一个场景预设开始，把声源逐个静音，再调低最抢耳的一轨。18 种声源可以分别混合。
 
-[原项目说明](README.md)
+[原项目说明](README_CN.md)
 
 <details>
 <summary>详细说明、操作与工程结构</summary>
@@ -62,7 +62,7 @@
 soundscape/
 ├─ index.html              # the whole app (synthesis, mixer, scenes, UI)
 ├─ docs/screenshot.png
-└─ README.md / README_EN.md / README_CN.md
+└─ README_CN.md / README_EN.md / README_CN.md
 ```
 
 </details>

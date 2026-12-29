@@ -40,7 +40,7 @@
 
 Choose a platform, then check the version and format. Extract Windows archives in full. PocketArcade has separate APK and ZIP files for its tablet and standard editions.
 
-[Project notes](README.md)
+[Project notes](README_cn.md#reference)
 
 <a name="downloads"></a>
 
@@ -66,7 +66,7 @@ Choose from 22 apps, three skill packs and four math papers. Use APK files on An
 | Package | What it does | README | Direct links |
 | --- | --- | --- | --- |
 | <a href="https://etherealnymph.github.io/web-projects/portal/downloads.html#folionest"><img src="../FolioNest/art/icon.svg" alt="FolioNest" width="27"></a> [FolioNest](https://etherealnymph.github.io/web-projects/portal/downloads.html#folionest) 1.2.0 | Keep a book and a whiteboard side by side, with notes tied to the page. | [中文](../FolioNest/README_cn.md) · [EN](../FolioNest/README_en.md) | [APK](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/FolioNest-1-2-0-9eed612d9119d949.apk) · [ZIP](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/FolioNest-1-2-0-712b9fd89317647b.zip) |
-| <a href="https://etherealnymph.github.io/web-projects/portal/downloads.html#pocketarcade"><img src="../portal/assets/downloads/pocketarcade.png" alt="PocketArcade" width="27"></a> [PocketArcade](https://etherealnymph.github.io/web-projects/portal/downloads.html#pocketarcade) 3.0.0 | 104 offline games, 55 online links and three new campaigns with touch and keyboard controls. | [中文](../PocketArcade/README_cn.md) · [EN](../PocketArcade/README_en.md) | [Universal 3.0.0](https://etherealnymph.github.io/web-projects/portal/downloads.html#pocketarcade) · [Tablet 3.0.0](https://etherealnymph.github.io/web-projects/portal/downloads.html#pocketarcade-tablet) |
+| <a href="https://etherealnymph.github.io/web-projects/portal/downloads.html#pocketarcade"><img src="../portal/assets/downloads/pocketarcade.png" alt="PocketArcade" width="27"></a> [PocketArcade](https://etherealnymph.github.io/web-projects/portal/downloads.html#pocketarcade) 3.0.0 | 104 offline games, 55 online links and three new campaigns with touch and keyboard controls. | [中文](../PocketArcade/README_cn.md) · [EN](../PocketArcade/README_en.md) | [Standard APK](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/PocketArcade-3-0-0-aa3026de225e1c9d.apk) · [Standard ZIP](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/PocketArcade-3-0-0-046ddd320f07e6cf.zip)<br>[Tablet APK](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/PocketArcadeTablet-3-0-0-b087f888e495d75c.apk) · [Tablet ZIP](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/PocketArcadeTablet-3-0-0-01a0a9e41fca96c0.zip) |
 | <a href="https://etherealnymph.github.io/web-projects/portal/downloads.html#orbitpix"><img src="../OrbitPix/app/assets/icon-256.png" alt="OrbitPix" width="27"></a> [OrbitPix](https://etherealnymph.github.io/web-projects/portal/downloads.html#orbitpix) 2.1.1 | Turn text in photos into notes and text in video frames into timed captions. | [中文](../OrbitPix/README_cn.md) · [EN](../OrbitPix/README_en.md) | [APK](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/OrbitPix-2.1.1.apk) · [ZIP](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/OrbitPix-2.1.1-Windows-Android.zip) |
 | <a href="https://etherealnymph.github.io/web-projects/portal/downloads.html#sakura"><img src="../portal/assets/downloads/sakuraroute.svg" alt="SakuraRoute" width="27"></a> [SakuraRoute](https://etherealnymph.github.io/web-projects/portal/downloads.html#sakura) 1.0.2 | Preview how domain rules match before saving a configuration. | [中文](../SakuraRoute/README_cn.md) · [EN](../SakuraRoute/README_en.md) | [APK](https://etherealnymph.github.io/web-projects/portal/assets/downloads/SakuraRoute-1.0.2.apk) · [ZIP](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/SakuraRoute.zip) |
 | <a href="https://etherealnymph.github.io/web-projects/portal/downloads.html#streamharbor"><img src="../streamharbor/assets/mark.svg" alt="StreamHarbor" width="27"></a> [StreamHarbor](https://etherealnymph.github.io/web-projects/portal/downloads.html#streamharbor) 1.0.3 | Organize downloadable videos and playlists on desktop and mobile. | [中文](../streamharbor/README_cn.md) · [EN](../streamharbor/README_en.md) | [APK](https://etherealnymph.github.io/web-projects/portal/assets/downloads/StreamHarbor-1.0.3.apk) · [ZIP](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/StreamHarbor-1.0.3-Windows-Android.zip) |
@@ -112,6 +112,14 @@ Choose from 22 apps, three skill packs and four math papers. Use APK files on An
 
 <details>
 <summary>Older versions and additional release assets</summary>
+
+- [FolioNest-1.1.0.apk](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/FolioNest-1.1.0.apk)
+- [PocketArcade-2.4.1.apk](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/PocketArcade-2.4.1.apk)
+- [PocketArcadeTablet-2.4.4.apk](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/PocketArcadeTablet-2.4.4.apk)
+- [FolioNest-1.1.0.zip](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/FolioNest-1.1.0.zip)
+- [PocketArcade-2.4.1.zip](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/PocketArcade-2.4.1.zip)
+- [PocketArcadeTablet-2.4.4.apk](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/PocketArcadeTablet-2.4.4.apk)
+- [PocketArcadeTablet-2.4.4.zip](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/PocketArcadeTablet-2.4.4.zip)
 
 - [FolioNest-1.0.1.apk](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/FolioNest-1.0.1.apk)
 - [FolioNest-1.0.1.zip](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/FolioNest-1.0.1.zip)

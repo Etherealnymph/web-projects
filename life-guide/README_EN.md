@@ -39,7 +39,7 @@
 
 Choose a topic and open an entry to inspect its sources and notes. This page describes the reader. The book itself is in Chinese.
 
-[Original contents](README.md) · [Self-check](https://etherealnymph.github.io/web-projects/life-guide/selfcheck.html) · [Upstream book downloads](https://github.com/eternity4719/HowToLiveBetter/releases/tag/epub-latest) · [Project notes](README.md)
+[Original contents](README_CN.md#reference) · [Self-check](https://etherealnymph.github.io/web-projects/life-guide/selfcheck.html) · [Upstream book downloads](https://github.com/eternity4719/HowToLiveBetter/releases/tag/epub-latest) · [Project notes](README_CN.md#reference)
 
 <details>
 <summary>Detailed guide and project structure</summary>
@@ -68,10 +68,10 @@ life-guide/
 ├─ tools/                  # build and check scripts
 ├─ selfcheck.html
 ├─ og.png / robots.txt / sitemap.xml / updates.json
-└─ README.md / README_EN.md / README_CN.md
+└─ README_EN.md / README_EN.md / README_CN.md
 ```
 
-Original detailed notes (Chinese): [README.md](README.md).
+Original detailed notes (Chinese): [README_EN.md](README_CN.md#reference).
 
 ## Boundaries and notes
 

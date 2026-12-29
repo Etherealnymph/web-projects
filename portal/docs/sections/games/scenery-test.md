@@ -30,7 +30,7 @@
 
 ## 云岫列车
 
-[手动驾驶](https://etherealnymph.github.io/web-games/railvista/index.html?new=1) · [操作与快捷键](https://github.com/Etherealnymph/web-games/blob/main/railvista/README.md) · [前版双站试驾记录](https://github.com/Etherealnymph/web-games/blob/main/railvista/DRIVE-TEST.md)
+[手动驾驶](https://etherealnymph.github.io/web-games/railvista/index.html?new=1) · [操作与快捷键](https://github.com/Etherealnymph/web-games/blob/main/railvista/README_cn.md) · [前版双站试驾记录](https://github.com/Etherealnymph/web-games/blob/main/railvista/DRIVE-TEST.md)
 
 驾驶室与车外共用同一个三维控制台，换机位保持牵引、制动、惰行和定速状态。使用 Z 净景、摄影或下车步行时可收起。通过 1280 × 720、390 × 844、720 × 340 三档的全部 12 机位切换，另测 13 档按钮触达、84 组站台停车牌、手动连续五站、中途恢复以及显卡上下文恢复。见 `railvista/tests/unified.py` 与同目录各专项测试。
 

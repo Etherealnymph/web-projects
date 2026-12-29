@@ -17,7 +17,7 @@ def pack(target,files):
             out.writestr(z,data,compress_type=zipfile.ZIP_DEFLATED,compresslevel=8)
     with zipfile.ZipFile(target) as archive:assert archive.testzip() is None
 files={}
-for name in ('package.json','package-lock.json','README.md','release.json','.gitignore','VERIFICATION.md'):
+for name in ('package.json','package-lock.json','README_cn.md','README_en.md','release.json','.gitignore','VERIFICATION.md'):
     files[name]=(base/name).read_bytes()
 for name in ('art','src','scripts','android','windows','tests'):
     for f in (base/name).rglob('*'):
@@ -27,7 +27,8 @@ for name in ('art','src','scripts','android','windows','tests'):
 source='FolioNest-'+v+'-source.zip'
 pack(folder/source,files)
 binFiles={name:(folder/name).read_bytes() for name in ['FolioNest.exe',apk,source]}
-(binFiles['README.md'],binFiles['VERIFICATION.md'])=files['README.md'],files['VERIFICATION.md']
+for name in ('README_cn.md','README_en.md','VERIFICATION.md'):
+    binFiles[name]=files[name]
 binFiles['作者.txt']=('作者 Etherealnymph\r\n'+meta['home']+'\r\n').encode('utf-8-sig')
 binFiles['Etherealnymph.url']=('[InternetShortcut]\r\nURL='+meta['home']+'\r\n').encode('ascii')
 binFiles['licenses.txt']=(base/'public/licenses.txt').read_bytes()

@@ -49,7 +49,7 @@
 
 Inspect the sample photos from several angles, then import a captioned clip. Proofread the detected text and export SRT. Frame OCR works offline. Speech transcription needs a separate service.
 
-[Video editor](https://etherealnymph.github.io/web-projects/OrbitPix/app/index.html#video) · [User notes](%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md) · [Project notes](README.md)
+[Video editor](https://etherealnymph.github.io/web-projects/OrbitPix/app/index.html#video) · [User notes](%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.md) · [Project notes](README_cn.md#reference)
 
 <a name="children"></a>
 

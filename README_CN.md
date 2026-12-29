@@ -47,6 +47,8 @@
 
 **把一节课变成自己的笔记**　[找一门课](https://etherealnymph.github.io/web-education/courses/) → [并排读课件](https://etherealnymph.github.io/web-projects/FolioNest/) → [写一份实验复盘](https://etherealnymph.github.io/web-education/silicon-notes/)
 
+**模拟集成电路** · [AnalogIC](https://etherealnymph.github.io/analogic/) · [中文](https://github.com/Etherealnymph/analogic/blob/main/README_cn.md) · [English](https://github.com/Etherealnymph/analogic/blob/main/README_en.md) · [下载中心](https://etherealnymph.github.io/analogic/downloads.html)
+
 <a name="catalog"></a>
 
 ## 🧭 工程目录
@@ -77,7 +79,7 @@
 | **InkRun · 安卓编辑器** | 从一段 Markdown 到一个能运行的网页，手机上就能写完。 | [中文](InkRun/README_cn.md) · [EN](InkRun/README_en.md) | [打开](https://etherealnymph.github.io/web-projects/inkrun-online/)<br>[APK](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/InkRun-1.4.0.apk) · [ZIP](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/InkRun-1.4.0.zip) |
 | **InkRun 在线版** | 改一行示例代码，马上看看网页会发生什么变化。 | [中文](inkrun-online/README_cn.md) · [EN](inkrun-online/README_en.md) | [打开](https://etherealnymph.github.io/web-projects/inkrun-online/)<br>[APK](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/InkRun-1.4.0.apk) · [ZIP](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/InkRun-1.4.0.zip) |
 | **OrbitPix · 影像工作室** | 让照片里的字变成文本，让视频里的字变成带时间戳的字幕。 | [中文](OrbitPix/README_cn.md) · [EN](OrbitPix/README_en.md) | [打开](https://etherealnymph.github.io/web-projects/OrbitPix/app/)<br>[APK](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/OrbitPix-2.1.1.apk) · [ZIP](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/OrbitPix-2.1.1-Windows-Android.zip) |
-| **PocketArcade · 随身游戏库** | 104 款离线游戏、55 个在线入口。新加入雾港搜撤、雪山剑战和空岛攻防。 | [中文](PocketArcade/README_cn.md) · [EN](PocketArcade/README_en.md) | [打开](https://etherealnymph.github.io/web-projects/PocketArcade/web/)<br>[通用版 3.0.0](https://etherealnymph.github.io/web-projects/portal/downloads.html#pocketarcade) · [平板版 3.0.0](https://etherealnymph.github.io/web-projects/portal/downloads.html#pocketarcade-tablet) |
+| **PocketArcade · 随身游戏库 · 3.0.0** | 104 款离线游戏、55 个在线入口。新加入雾港搜撤、雪山剑战和空岛攻防。 | [中文](PocketArcade/README_cn.md) · [EN](PocketArcade/README_en.md) | [通用 APK](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/PocketArcade-3-0-0-aa3026de225e1c9d.apk) · [通用 ZIP](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/PocketArcade-3-0-0-046ddd320f07e6cf.zip)<br>[平板 APK](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/PocketArcadeTablet-3-0-0-b087f888e495d75c.apk) · [平板 ZIP](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/PocketArcadeTablet-3-0-0-01a0a9e41fca96c0.zip) |
 | **TaskHarbor** | 把今天的应用时长、流量和内存放在一张设备面板上。 | [中文](TaskHarbor/README_cn.md) · [EN](TaskHarbor/README_en.md) | [下载中心](https://etherealnymph.github.io/web-projects/portal/downloads.html#taskharbor)<br>[APK](https://etherealnymph.github.io/web-projects/portal/assets/downloads/TaskHarbor-1.0.2.apk) · [ZIP](https://etherealnymph.github.io/web-projects/tools/TaskHarbor-1.0.2.zip) |
 | **SakuraRoute** | 把域名与规则放在一起核对，改配置之前先看匹配结果。 | [中文](SakuraRoute/README_cn.md) · [EN](SakuraRoute/README_en.md) | [下载中心](https://etherealnymph.github.io/web-projects/portal/downloads.html#sakura)<br>[APK](https://etherealnymph.github.io/web-projects/portal/assets/downloads/SakuraRoute-1.0.2.apk) · [ZIP](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/SakuraRoute.zip) |
 | **StreamHarbor** | 在电脑和手机上整理可下载的视频与播放列表。 | [中文](streamharbor/README_cn.md) · [EN](streamharbor/README_en.md) | [下载中心](https://etherealnymph.github.io/web-projects/portal/downloads.html#streamharbor)<br>[APK](https://etherealnymph.github.io/web-projects/portal/assets/downloads/StreamHarbor-1.0.3.apk) · [ZIP](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/StreamHarbor-1.0.3-Windows-Android.zip) |
@@ -165,17 +167,16 @@
 
 ### 校园与画卷 · 9
 
-沙河、紫金港、玉泉和校园取景页尚待发布，本站目录中的说明附有本地入口。
 
 | 工程 | 可以做什么 | README | 网站与下载 |
 | --- | --- | --- | --- |
-| **校园取景与步行导览** | 从一张实机图选地点，穿过六座校园里的教学楼、图书馆和宿舍。 | [中文](https://github.com/Etherealnymph/web-assets/blob/main/campus-ride/README_cn.md) · [EN](https://github.com/Etherealnymph/web-assets/blob/main/campus-ride/README_en.md) | 待发布 |
+| **校园取景与步行导览** | 从一张实机图选地点，穿过六座校园里的教学楼、图书馆和宿舍。 | [中文](https://github.com/Etherealnymph/web-assets/blob/main/campus-ride/README_cn.md) · [EN](https://github.com/Etherealnymph/web-assets/blob/main/campus-ride/README_en.md) | [漫游](https://etherealnymph.github.io/web-assets/campus-ride/visits.html) |
 | **清水河上空 · 电子科技大学** | 从校门到图书馆，乘车看清水河校区的 26 个站点。 | [中文](https://github.com/Etherealnymph/web-assets/blob/main/uestc-campus/README_cn.md) · [EN](https://github.com/Etherealnymph/web-assets/blob/main/uestc-campus/README_en.md) | [打开](https://etherealnymph.github.io/web-assets/uestc-campus/) |
 | **环华科过山车 · 华中科技大学** | 穿过喻家山脚的绿荫，从空中俯瞰醉晚亭。 | [中文](https://github.com/Etherealnymph/web-assets/blob/main/hust-coaster/README_cn.md) · [EN](https://github.com/Etherealnymph/web-assets/blob/main/hust-coaster/README_en.md) | [打开](https://etherealnymph.github.io/web-assets/hust-coaster/)<br>[源码 ZIP](https://etherealnymph.github.io/web-assets/hust-coaster/HUST-source.zip) |
 | **凤凰山下 · 珠海一中** | 绕梅华西路校本部一圈，去格致楼和立德楼看看。 | [中文](https://github.com/Etherealnymph/web-assets/blob/main/zhuhai-no1/README_cn.md) · [EN](https://github.com/Etherealnymph/web-assets/blob/main/zhuhai-no1/README_en.md) | [打开](https://etherealnymph.github.io/web-assets/zhuhai-no1/) |
-| **沙河银杏 · 电子科技大学** | 走进银杏树下的老校区，再去馆后花园坐一会儿。 | [中文](https://github.com/Etherealnymph/web-assets/blob/main/uestc-shahe/README_cn.md) · [EN](https://github.com/Etherealnymph/web-assets/blob/main/uestc-shahe/README_en.md) | 待发布 |
-| **湖上紫金港 · 浙江大学** | 沿湖看 28 个站点，走进观通堂和临水报告厅。 | [中文](https://github.com/Etherealnymph/web-assets/blob/main/zju-zijingang/README_cn.md) · [EN](https://github.com/Etherealnymph/web-assets/blob/main/zju-zijingang/README_en.md) | 待发布 |
-| **玉泉山径 · 浙江大学** | 沿山径走进第一教学大楼，在展廊里调信号、看齿轮。 | [中文](https://github.com/Etherealnymph/web-assets/blob/main/zju-yuquan/README_cn.md) · [EN](https://github.com/Etherealnymph/web-assets/blob/main/zju-yuquan/README_en.md) | 待发布 |
+| **沙河银杏 · 电子科技大学** | 走进银杏树下的老校区，再去馆后花园坐一会儿。 | [中文](https://github.com/Etherealnymph/web-assets/blob/main/uestc-shahe/README_cn.md) · [EN](https://github.com/Etherealnymph/web-assets/blob/main/uestc-shahe/README_en.md) | [漫游](https://etherealnymph.github.io/web-assets/uestc-shahe/index.html) |
+| **湖上紫金港 · 浙江大学** | 沿湖看 28 个站点，走进观通堂和临水报告厅。 | [中文](https://github.com/Etherealnymph/web-assets/blob/main/zju-zijingang/README_cn.md) · [EN](https://github.com/Etherealnymph/web-assets/blob/main/zju-zijingang/README_en.md) | [漫游](https://etherealnymph.github.io/web-assets/zju-zijingang/index.html) |
+| **玉泉山径 · 浙江大学** | 沿山径走进第一教学大楼，在展廊里调信号、看齿轮。 | [中文](https://github.com/Etherealnymph/web-assets/blob/main/zju-yuquan/README_cn.md) · [EN](https://github.com/Etherealnymph/web-assets/blob/main/zju-yuquan/README_en.md) | [漫游](https://etherealnymph.github.io/web-assets/zju-yuquan/index.html) |
 | **澜港与画卷之门** | 先走过澜港的跨海桥，再沿《清明上河图》里的虹桥漫步。 | [中文](https://github.com/Etherealnymph/web-assets/blob/main/virworld/README_cn.md) · [EN](https://github.com/Etherealnymph/web-assets/blob/main/virworld/README_en.md) | [打开](https://etherealnymph.github.io/web-assets/virworld/) · [画卷](https://etherealnymph.github.io/web-assets/virworld/paintings.html) |
 | **共享渲染资源** | 为跨站三维页面提供本地 Three.js 运行库。 | [中文](https://github.com/Etherealnymph/web-assets/blob/main/vendor/README_cn.md) · [EN](https://github.com/Etherealnymph/web-assets/blob/main/vendor/README_en.md) | [查阅资料](https://github.com/Etherealnymph/web-assets/tree/main/vendor) |
 
@@ -188,7 +189,7 @@
 | **门户界面构建** | 维护首页和分区页共享的样式、字体与离线资源。 | [中文](portal/ui/README_cn.md) · [EN](portal/ui/README_en.md) | [打开](https://etherealnymph.github.io/web-projects/portal/search.html) |
 | **门户资源与目录** | 一条卡片记录连接首页、分区、搜索和收藏。 | [中文](portal/assets/README_CN.md) · [EN](portal/assets/README_EN.md) | [打开](https://etherealnymph.github.io/web-projects/portal/search.html) |
 | **SuiteKit 更新清单** | 核对同一应用在网页、Android 和 Windows 上的更新信息。 | [中文](SuiteKit/updates/README_cn.md) · [EN](SuiteKit/updates/README_en.md) | [查阅资料](https://github.com/Etherealnymph/web-projects/tree/main/portal/updates) |
-| **PocketArcade 平板版** | 支持安装 APK 的平板可玩 103 款离线游戏，另有 54 个在线入口。 | [中文](PocketArcade/tablet/README_cn.md) · [EN](PocketArcade/tablet/README_en.md) | [打开](https://etherealnymph.github.io/web-projects/PocketArcade/tablet/web/)<br>[平板版 3.0.0](https://etherealnymph.github.io/web-projects/portal/downloads.html#pocketarcade-tablet) |
+| **PocketArcade 平板版 · 3.0.0** | 支持安装 APK 的平板可玩 103 款离线游戏，另有 54 个在线入口。 | [中文](PocketArcade/tablet/README_cn.md) · [EN](PocketArcade/tablet/README_en.md) | [平板 APK](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/PocketArcadeTablet-3-0-0-b087f888e495d75c.apk) · [平板 ZIP](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/PocketArcadeTablet-3-0-0-01a0a9e41fca96c0.zip) |
 | **符文接力与六角花园** | 在星图上接通桥梁，或在六角棋盘上种出一片花园。 | [中文](PocketArcade/web/extra/README_cn.md) · [EN](PocketArcade/web/extra/README_en.md) | [Rune Relay](https://etherealnymph.github.io/web-projects/PocketArcade/web/extra/runes.html) · [Hexbloom](https://etherealnymph.github.io/web-projects/PocketArcade/web/extra/hex.html) |
 | **体悟集 · 服务代理** | 整理阅读界面与 Supabase 服务之间的请求转发配置。 | [中文](insight-space/proxy/README_cn.md) · [EN](insight-space/proxy/README_en.md) | [打开](https://etherealnymph.github.io/web-projects/insight-space/) |
 | **训练场内置行情服务** | 随模拟界面一起提供的 FastAPI 服务。 | [中文](stock-trading-simulator/backend/README_cn.md) · [EN](stock-trading-simulator/backend/README_en.md) | [启动说明](https://etherealnymph.github.io/web-projects/portal/local-services.html#stock-quote-api) |
@@ -197,11 +198,28 @@
 
 <a name="subprojects"></a>
 
-## 🔎 子项目索引 · 480
+## 🔎 子项目索引 · 492
 
 按类别展开，每行均可切换中文或英文。通用版和平板版共用游戏说明，下载文件见对应条目。
 
 [网页与应用](#group-app) · [独立技能](#group-skill) · [开发与构建工具](#group-tools) · [PocketArcade 单项游戏](#group-game) · [分科课程](#group-course) · [竞赛赛道](#group-track) · [赛题指南](#group-brief) · [门户分区](#group-portal) · [平台客户端](#group-platform) · [模型与资源](#group-assets) · [组件与示例](#group-module) · [测试与验证](#group-tests)
+
+<details>
+<summary>远征系列与共用引擎 · 9</summary>
+
+| 远征系列 | README | 入口 |
+| --- | --- | --- |
+| 远征系列 · 共用引擎 | [中文](https://github.com/Etherealnymph/web-games/blob/main/frontiers/README_cn.md) · [EN](https://github.com/Etherealnymph/web-games/blob/main/frontiers/README_en.md) | [打开](https://etherealnymph.github.io/web-projects/PocketArcade/web/) |
+| 云海战旗 · Cloudbanner · 平板 | [中文](PocketArcade/tablet/web/extra/cloudbanner/README_cn.md) · [EN](PocketArcade/tablet/web/extra/cloudbanner/README_en.md) | [打开](https://etherealnymph.github.io/web-games/cloudbanner/) |
+| 远征系列 · 共用引擎 · 平板 | [中文](PocketArcade/tablet/web/extra/frontiers/README_cn.md) · [EN](PocketArcade/tablet/web/extra/frontiers/README_en.md) | [打开](https://etherealnymph.github.io/web-projects/PocketArcade/tablet/web/) |
+| 烬雪行 · Frostblade · 平板 | [中文](PocketArcade/tablet/web/extra/frostblade/README_cn.md) · [EN](PocketArcade/tablet/web/extra/frostblade/README_en.md) | [打开](https://etherealnymph.github.io/web-games/frostblade/) |
+| 雾港行动 · Mistport · 平板 | [中文](PocketArcade/tablet/web/extra/mistport/README_cn.md) · [EN](PocketArcade/tablet/web/extra/mistport/README_en.md) | [打开](https://etherealnymph.github.io/web-games/mistport/) |
+| 云海战旗 · Cloudbanner · 通用版 | [中文](PocketArcade/web/extra/cloudbanner/README_cn.md) · [EN](PocketArcade/web/extra/cloudbanner/README_en.md) | [打开](https://etherealnymph.github.io/web-games/cloudbanner/) |
+| 远征系列 · 共用引擎 · 通用版 | [中文](PocketArcade/web/extra/frontiers/README_cn.md) · [EN](PocketArcade/web/extra/frontiers/README_en.md) | [打开](https://etherealnymph.github.io/web-projects/PocketArcade/web/) |
+| 烬雪行 · Frostblade · 通用版 | [中文](PocketArcade/web/extra/frostblade/README_cn.md) · [EN](PocketArcade/web/extra/frostblade/README_en.md) | [打开](https://etherealnymph.github.io/web-games/frostblade/) |
+| 雾港行动 · Mistport · 通用版 | [中文](PocketArcade/web/extra/mistport/README_cn.md) · [EN](PocketArcade/web/extra/mistport/README_en.md) | [打开](https://etherealnymph.github.io/web-games/mistport/) |
+
+</details>
 
 <a name="group-app"></a>
 
@@ -356,7 +374,7 @@
 | **效率与协作技能<br>`skills/productivity`** | 按任务选择技能，点开说明核对输入与预期结果。 | [中文](skills-main/skills/productivity/README_cn.md) · [EN](skills-main/skills/productivity/README_en.md) | [文件](https://github.com/Etherealnymph/web-projects/tree/main/skills-main/skills/productivity) |
 | **工程开发技能<br>`matt-pocock/skills/engineering`** | 按任务选择技能，点开说明核对输入与预期结果。 | [中文](poteto-prompts/matt-pocock/skills/engineering/README_cn.md) · [EN](poteto-prompts/matt-pocock/skills/engineering/README_en.md) | [文件](https://github.com/Etherealnymph/web-projects/tree/main/poteto-prompts/matt-pocock/skills/engineering) |
 | **效率与协作技能<br>`matt-pocock/skills/productivity`** | 按任务选择技能，点开说明核对输入与预期结果。 | [中文](poteto-prompts/matt-pocock/skills/productivity/README_cn.md) · [EN](poteto-prompts/matt-pocock/skills/productivity/README_en.md) | [文件](https://github.com/Etherealnymph/web-projects/tree/main/poteto-prompts/matt-pocock/skills/productivity) |
-| **Matt Pocock 技能选集** | 十份英文技能与配套中文提示，涵盖需求、设计、开发和交接。 | [中文](poteto-prompts/matt-pocock/README_cn.md) · [EN](poteto-prompts/matt-pocock/README_en.md) | [文件](https://github.com/Etherealnymph/web-projects/blob/main/poteto-prompts/matt-pocock/README.md) |
+| **Matt Pocock 技能选集** | 十份英文技能与配套中文提示，涵盖需求、设计、开发和交接。 | [中文](poteto-prompts/matt-pocock/README_cn.md) · [EN](poteto-prompts/matt-pocock/README_en.md) | [文件](https://github.com/Etherealnymph/web-projects/blob/main/poteto-prompts/matt-pocock/README_cn.md) |
 | **Insight Space · 工程工具<br>`tools`** | 根据脚本名称找到资源准备、构建与检查入口。运行前核对输入文件和输出目录。 | [中文](insight-space/tools/README_cn.md) · [EN](insight-space/tools/README_en.md) | [文件](https://github.com/Etherealnymph/web-projects/tree/main/insight-space/tools) |
 | **TaskHarbor · 工程工具<br>`scripts`** | 根据脚本名称找到资源准备、构建与检查入口。运行前核对输入文件和输出目录。 | [中文](TaskHarbor/scripts/README_cn.md) · [EN](TaskHarbor/scripts/README_en.md) | [文件](https://github.com/Etherealnymph/web-projects/tree/main/TaskHarbor/scripts) |
 | **StreamHarbor · 工程工具<br>`tools`** | 根据脚本名称找到资源准备、构建与检查入口。运行前核对输入文件和输出目录。 | [中文](streamharbor/tools/README_cn.md) · [EN](streamharbor/tools/README_en.md) | [文件](https://github.com/Etherealnymph/web-projects/tree/main/streamharbor/tools) |
@@ -830,7 +848,7 @@
 | 项目 | 用途 | README | 直接下载 |
 | --- | --- | --- | --- |
 | <a href="https://etherealnymph.github.io/web-projects/portal/downloads.html#folionest"><img src="FolioNest/art/icon.svg" alt="FolioNest" width="27"></a> [FolioNest](https://etherealnymph.github.io/web-projects/portal/downloads.html#folionest) 1.2.0 | 把一本书和一块白板并排放好，读到哪里就记到哪里。 | [中文](FolioNest/README_cn.md) · [EN](FolioNest/README_en.md) | [APK](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/FolioNest-1-2-0-9eed612d9119d949.apk) · [ZIP](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/FolioNest-1-2-0-712b9fd89317647b.zip) |
-| <a href="https://etherealnymph.github.io/web-projects/portal/downloads.html#pocketarcade"><img src="portal/assets/downloads/pocketarcade.png" alt="PocketArcade" width="27"></a> [PocketArcade](https://etherealnymph.github.io/web-projects/portal/downloads.html#pocketarcade) 3.0.0 | 104 款离线游戏、55 个在线入口。新加入雾港搜撤、雪山剑战和空岛攻防。 | [中文](PocketArcade/README_cn.md) · [EN](PocketArcade/README_en.md) | [通用版 3.0.0](https://etherealnymph.github.io/web-projects/portal/downloads.html#pocketarcade) · [平板版 3.0.0](https://etherealnymph.github.io/web-projects/portal/downloads.html#pocketarcade-tablet) |
+| <a href="https://etherealnymph.github.io/web-projects/portal/downloads.html#pocketarcade"><img src="portal/assets/downloads/pocketarcade.png" alt="PocketArcade" width="27"></a> [PocketArcade](https://etherealnymph.github.io/web-projects/portal/downloads.html#pocketarcade) 3.0.0 | 104 款离线游戏、55 个在线入口。新加入雾港搜撤、雪山剑战和空岛攻防。 | [中文](PocketArcade/README_cn.md) · [EN](PocketArcade/README_en.md) | [通用 APK](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/PocketArcade-3-0-0-aa3026de225e1c9d.apk) · [通用 ZIP](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/PocketArcade-3-0-0-046ddd320f07e6cf.zip)<br>[平板 APK](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/PocketArcadeTablet-3-0-0-b087f888e495d75c.apk) · [平板 ZIP](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/PocketArcadeTablet-3-0-0-01a0a9e41fca96c0.zip) |
 | <a href="https://etherealnymph.github.io/web-projects/portal/downloads.html#orbitpix"><img src="OrbitPix/app/assets/icon-256.png" alt="OrbitPix" width="27"></a> [OrbitPix](https://etherealnymph.github.io/web-projects/portal/downloads.html#orbitpix) 2.1.1 | 让照片里的字变成文本，让视频里的字变成带时间戳的字幕。 | [中文](OrbitPix/README_cn.md) · [EN](OrbitPix/README_en.md) | [APK](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/OrbitPix-2.1.1.apk) · [ZIP](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/OrbitPix-2.1.1-Windows-Android.zip) |
 | <a href="https://etherealnymph.github.io/web-projects/portal/downloads.html#sakura"><img src="portal/assets/downloads/sakuraroute.svg" alt="SakuraRoute" width="27"></a> [SakuraRoute](https://etherealnymph.github.io/web-projects/portal/downloads.html#sakura) 1.0.2 | 把域名与规则放在一起核对，改配置之前先看匹配结果。 | [中文](SakuraRoute/README_cn.md) · [EN](SakuraRoute/README_en.md) | [APK](https://etherealnymph.github.io/web-projects/portal/assets/downloads/SakuraRoute-1.0.2.apk) · [ZIP](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/SakuraRoute.zip) |
 | <a href="https://etherealnymph.github.io/web-projects/portal/downloads.html#streamharbor"><img src="streamharbor/assets/mark.svg" alt="StreamHarbor" width="27"></a> [StreamHarbor](https://etherealnymph.github.io/web-projects/portal/downloads.html#streamharbor) 1.0.3 | 在电脑和手机上整理可下载的视频与播放列表。 | [中文](streamharbor/README_cn.md) · [EN](streamharbor/README_en.md) | [APK](https://etherealnymph.github.io/web-projects/portal/assets/downloads/StreamHarbor-1.0.3.apk) · [ZIP](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/StreamHarbor-1.0.3-Windows-Android.zip) |
@@ -876,6 +894,9 @@
 
 <details>
 <summary>历史版本与其他 Release 附件</summary>
+
+- [FolioNest-1.1.0.apk](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/FolioNest-1.1.0.apk)
+- [FolioNest-1.1.0.zip](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/FolioNest-1.1.0.zip)
 
 - [FolioNest-1.0.1.apk](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/FolioNest-1.0.1.apk)
 - [FolioNest-1.0.1.zip](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/FolioNest-1.0.1.zip)
@@ -949,12 +970,12 @@ python ../web-education/courses/serve.py
 
 五款游戏都能直接打开各自的 `index.html`。《云岫列车》《潮汐战线》《远空航线》《信号之旅》和《芯片漫游》需要 WebGL。练习电路仿真可先看 [瞬态分析](https://etherealnymph.github.io/web-games/simquest/lab.html#tran)，再切到 [参数扫描](https://etherealnymph.github.io/web-games/simquest/lab.html#step) 比较三条曲线。还可以用 [联动扫描](https://etherealnymph.github.io/web-games/simquest/lab.html#steptran) 同时配置两条语句。
 
-《潮汐战线》的 25 对 25 房间需要单独启动 [Node.js 房间服务](https://github.com/Etherealnymph/web-games/blob/main/breakwater/README.md)。在 `breakwater` 目录依次运行 `npm ci` 和 `npm start`，然后打开 [本机房间](http://127.0.0.1:8194/)。要让同一可信局域网里的队友加入，请把最后的启动命令换成 `npm run lan`，进入终端列出的局域网地址。
+《潮汐战线》的 25 对 25 房间需要单独启动 [Node.js 房间服务](https://github.com/Etherealnymph/web-games/blob/main/breakwater/README_cn.md)。在 `breakwater` 目录依次运行 `npm ci` 和 `npm start`，然后打开 [本机房间](http://127.0.0.1:8194/)。要让同一可信局域网里的队友加入，请把最后的启动命令换成 `npm run lan`，进入终端列出的局域网地址。
 
 ## 目录结构
 
 - [首页](index.html)连接 [12 个分区](portal/docs/sections/README_CN.md)。分区页面放在 `portal/`，项目清单和导航脚本放在 [portal/assets](portal/assets/README_CN.md)。
-- 每个项目的页面、资源、配置和测试放在同一目录。例如[数感训练场](https://etherealnymph.github.io/web-education/number-sense-trainer/index.html)包含构建脚本，[怒海争锋](https://github.com/Etherealnymph/web-games/blob/main/seawar/README.md)包含联机配置和测试，[DS-2000](https://etherealnymph.github.io/web-education/ds-2000/index.html)包含[频谱版](https://etherealnymph.github.io/web-education/ds-2000/fft.html)。
+- 每个项目的页面、资源、配置和测试放在同一目录。例如[数感训练场](https://etherealnymph.github.io/web-education/number-sense-trainer/index.html)包含构建脚本，[怒海争锋](https://github.com/Etherealnymph/web-games/blob/main/seawar/README_cn.md)包含联机配置和测试，[DS-2000](https://etherealnymph.github.io/web-education/ds-2000/index.html)包含[频谱版](https://etherealnymph.github.io/web-education/ds-2000/fft.html)。
 - GitHub Pages 和 `python ../web-education/courses/serve.py` 共用[旧网址对照表](portal/assets/legacy.js)。直接双击文件或使用普通静态服务器时，请从首页使用新路径。站内收藏和最近访问会自动匹配新地址。
 - 发布前请查看[静态导出](docs/PAGES.md)和[仓库协作](docs/DEPLOY.md)。Windows 用户可下载 [GitHub Deploy](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/deploy-to-github.zip)，完整解压后打开。
 
@@ -966,15 +987,15 @@ python ../web-education/courses/serve.py
 
 ## 下载中心
 
-[下载中心](https://etherealnymph.github.io/web-projects/portal/downloads.html)提供 6 款 Android 应用、5 款双端软件、11 款 Windows 程序、3 个 Codex 技能包及 4 份数学竞赛练习卷。可查看[软件清单](tools/README.md)及 [ZIP 校验值](tools/SHA256SUMS)。
+[下载中心](https://etherealnymph.github.io/web-projects/portal/downloads.html)提供 6 款 Android 应用、5 款双端软件、11 款 Windows 程序、3 个 Codex 技能包及 4 份数学竞赛练习卷。可查看[软件清单](tools/README_cn.md)及 [ZIP 校验值](tools/SHA256SUMS)。
 
 **保留数据更新**　22 款软件都可以从设置中「检查更新」。第一次请覆盖安装带有该按钮的版本。Android 或兼容 APK 的鸿蒙设备可在线下载，也可选本地 APK。确认应用、签名和版本匹配后按系统提示更新。遇到签名不符，请保留原安装和数据。Windows 便携版请先保存工作，点击「退出后安装」再正常关闭软件。网页端会在确认后刷新。
 
-[更新说明](SuiteKit/README.md) · [升级实测](SuiteKit/VERIFICATION.md) · [静态发布与容量检查](docs/PAGES.md) · [图标一览](SuiteKit/icons.png)
+[更新说明](SuiteKit/README_cn.md) · [升级实测](SuiteKit/VERIFICATION.md) · [静态发布与容量检查](docs/PAGES.md) · [图标一览](SuiteKit/icons.png)
 
 ### FolioNest 1.2.0
 
-[打开书库](FolioNest/index.html) · [Windows 与 Android](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/FolioNest-1-2-0-712b9fd89317647b.zip) · [直接安装 APK](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/FolioNest-1-2-0-9eed612d9119d949.apk) · [操作指南](FolioNest/README.md) · [验证记录](FolioNest/VERIFICATION.md)
+[打开书库](FolioNest/index.html) · [Windows 与 Android](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/FolioNest-1-2-0-712b9fd89317647b.zip) · [直接安装 APK](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/FolioNest-1-2-0-9eed612d9119d949.apk) · [操作指南](FolioNest/README_cn.md) · [验证记录](FolioNest/VERIFICATION.md)
 
 [试听中英混读](SuiteKit/previews/FolioNest-1.2.0.wav) · [试听英文男声](SuiteKit/previews/FolioNest-English-M2-1.2.0.wav)
 
@@ -1010,7 +1031,7 @@ PocketArcade 通用版的 55 个在线入口和平板版的 54 个在线入口�
 
 标签、最近文件和书架按文件名 A–Z 自然排序。编辑器和阅读页都支持复制全文、复制当前段落、离线朗读、暂停和调速。阅读时可按章节跳转、查找和恢复进度。切回编辑器就能写 Markdown。打开本地网页时，一并选择关联的样式、脚本和图片，保留相对目录。
 
-[下载 APK](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/InkRun-1.4.0.apk) · [下载完整包与源码](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/InkRun-1.4.0.zip) · [操作指南](InkRun/README.md) · [中文函数补全](SuiteKit/previews/symbols-zh.png) · [脚本类型](SuiteKit/previews/scripts.png)
+[下载 APK](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/InkRun-1.4.0.apk) · [下载完整包与源码](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/InkRun-1.4.0.zip) · [操作指南](InkRun/README_cn.md) · [中文函数补全](SuiteKit/previews/symbols-zh.png) · [脚本类型](SuiteKit/previews/scripts.png)
 
 1. 在当前文件定义 `areaWidth` 和 `areaOf`，输入 `area`，选择变量或函数。点 `areaOf()` 后光标停在括号之间。已有的参数会保留，中文名称也可以补全。
 2. 在键盘或快捷栏输入左括号、引号，右半边会自动出现。选中文字再输入，可将选区包住。代码补全与自动配对可以分别关闭。
@@ -1022,25 +1043,25 @@ PocketArcade 通用版的 55 个在线入口和平板版的 54 个在线入口�
 
 [电子科大 · 清水河](https://etherealnymph.github.io/web-assets/uestc-campus/index.html) · [珠海一中](https://etherealnymph.github.io/web-assets/zhuhai-no1/index.html) · [华中科技大学](https://etherealnymph.github.io/web-assets/hust-coaster/index.html) · [操作与资料](portal/docs/sections/sights/README_CN.md)
 
-[电子科技大学 · 沙河校区](http://127.0.0.1:8123/web-assets/uestc-shahe/index.html) · [浙江大学 · 紫金港校区](http://127.0.0.1:8123/web-assets/zju-zijingang/index.html) · [浙江大学 · 玉泉校区](http://127.0.0.1:8123/web-assets/zju-yuquan/index.html)
+[电子科技大学 · 沙河校区](https://etherealnymph.github.io/web-assets/uestc-shahe/index.html) · [浙江大学 · 紫金港校区](https://etherealnymph.github.io/web-assets/zju-zijingang/index.html) · [浙江大学 · 玉泉校区](https://etherealnymph.github.io/web-assets/zju-yuquan/index.html)
 
-**进楼参观**　[沙河图书馆](http://127.0.0.1:8123/web-assets/uestc-shahe/index.html?mode=inside&kind=library) · [紫金港宿舍](http://127.0.0.1:8123/web-assets/zju-zijingang/index.html?mode=inside&kind=dorm) · [玉泉第一教学大楼](http://127.0.0.1:8123/web-assets/zju-yuquan/index.html?mode=inside&kind=classroom)
+**进楼参观**　[沙河图书馆](https://etherealnymph.github.io/web-assets/uestc-shahe/index.html?mode=inside&kind=library) · [紫金港宿舍](https://etherealnymph.github.io/web-assets/zju-zijingang/index.html?mode=inside&kind=dorm) · [玉泉第一教学大楼](https://etherealnymph.github.io/web-assets/zju-yuquan/index.html?mode=inside&kind=classroom)
 
-[54 幅实机图](http://127.0.0.1:8123/web-assets/campus-ride/visits.html)可直接进入取景地点。在[楼栋目录](http://127.0.0.1:8123/web-assets/campus-ride/visits.html#buildings)搜索楼名、阅览室，或按人数和设施筛选[宿舍样板间](http://127.0.0.1:8123/web-assets/campus-ride/visits.html#buildings?kind=dorm)。[楼内参观](http://127.0.0.1:8123/web-assets/campus-ride/visits.html#walks)、[沿途风景](http://127.0.0.1:8123/web-assets/campus-ride/visits.html#walks?trail=grounds)、[庭院漫步](http://127.0.0.1:8123/web-assets/campus-ride/visits.html#walks?trail=courts)和[校园生活](http://127.0.0.1:8123/web-assets/campus-ride/visits.html#walks?trail=life)共 12 条环线。食堂可直接走进，宿舍按 I 进出，点床梯或按 X 看上铺。出楼后按 V 去下一站。
+[54 幅实机图](https://etherealnymph.github.io/web-assets/campus-ride/visits.html)可直接进入取景地点。在[楼栋目录](https://etherealnymph.github.io/web-assets/campus-ride/visits.html#buildings)搜索楼名、阅览室，或按人数和设施筛选[宿舍样板间](https://etherealnymph.github.io/web-assets/campus-ride/visits.html#buildings?kind=dorm)。[楼内参观](https://etherealnymph.github.io/web-assets/campus-ride/visits.html#walks)、[沿途风景](https://etherealnymph.github.io/web-assets/campus-ride/visits.html#walks?trail=grounds)、[庭院漫步](https://etherealnymph.github.io/web-assets/campus-ride/visits.html#walks?trail=courts)和[校园生活](https://etherealnymph.github.io/web-assets/campus-ride/visits.html#walks?trail=life)共 12 条环线。食堂可直接走进，宿舍按 I 进出，点床梯或按 X 看上铺。出楼后按 V 去下一站。
 
-从[微固楼](http://127.0.0.1:8123/web-assets/uestc-shahe/index.html?mode=inside&room=微固楼&view=board)看 PN 结演示，到[光电楼](http://127.0.0.1:8123/web-assets/uestc-shahe/index.html?mode=inside&room=光电楼)切换光源。紫金港可沿[惟学长廊](http://127.0.0.1:8123/web-assets/zju-zijingang/index.html?mode=inside&room=惟学长廊&view=upper)往返西一、西二，或从[中心湖西岸](http://127.0.0.1:8123/web-assets/zju-zijingang/index.html?mode=air&stop=123)俯瞰新院落。玉泉可从[教四 119 自习室](http://127.0.0.1:8123/web-assets/zju-yuquan/index.html?mode=inside&room=119+自习室&view=study)走到咖啡吧。
+从[微固楼](https://etherealnymph.github.io/web-assets/uestc-shahe/index.html?mode=inside&room=微固楼&view=board)看 PN 结演示，到[光电楼](https://etherealnymph.github.io/web-assets/uestc-shahe/index.html?mode=inside&room=光电楼)切换光源。紫金港可沿[惟学长廊](https://etherealnymph.github.io/web-assets/zju-zijingang/index.html?mode=inside&room=惟学长廊&view=upper)往返西一、西二，或从[中心湖西岸](https://etherealnymph.github.io/web-assets/zju-zijingang/index.html?mode=air&stop=123)俯瞰新院落。玉泉可从[教四 119 自习室](https://etherealnymph.github.io/web-assets/zju-yuquan/index.html?mode=inside&room=119+自习室&view=study)走到咖啡吧。
 
-[三校空中巡航](http://127.0.0.1:8123/web-assets/campus-ride/visits.html#flights)可从 60 个地标出发。按 V 暂停或继续，G 到访，U 返航。去[沙河南门](http://127.0.0.1:8123/web-assets/uestc-shahe/index.html?mode=walk&stop=43)点导览图，飞到[紫金港艺博馆](http://127.0.0.1:8123/web-assets/zju-zijingang/index.html?mode=air&trail=sky&stop=4)后走进方闻馆，或在[玉泉三教](http://127.0.0.1:8123/web-assets/zju-yuquan/index.html?mode=inside&room=第三教学大楼)绕八角厅走一圈。
+[三校空中巡航](https://etherealnymph.github.io/web-assets/campus-ride/visits.html#flights)可从 60 个地标出发。按 V 暂停或继续，G 到访，U 返航。去[沙河南门](https://etherealnymph.github.io/web-assets/uestc-shahe/index.html?mode=walk&stop=43)点导览图，飞到[紫金港艺博馆](https://etherealnymph.github.io/web-assets/zju-zijingang/index.html?mode=air&trail=sky&stop=4)后走进方闻馆，或在[玉泉三教](https://etherealnymph.github.io/web-assets/zju-yuquan/index.html?mode=inside&room=第三教学大楼)绕八角厅走一圈。
 
 沙河、紫金港、玉泉共有 166 处可进楼参观的地点。按 M 搜楼名或筛选教学楼、图书馆、宿舍。按 V 可以进入沙河四楼阅览区、紫金港观通堂、晓风书屋和玉泉报刊阅览室。部分建筑共用室内布局，宿舍为样板间。
 
-[六区联游](https://etherealnymph.github.io/web-assets/uestc-campus/index.html?mode=ride&line=all&play=1) · [浙大双区](http://127.0.0.1:8123/web-assets/zju-zijingang/index.html?mode=ride&line=school&play=1) · [成电双区](http://127.0.0.1:8123/web-assets/uestc-shahe/index.html?mode=ride&line=school&play=1) · [华科喻家山步行](https://etherealnymph.github.io/web-assets/hust-coaster/index.html?mode=walk&stop=23)
+[六区联游](https://etherealnymph.github.io/web-assets/uestc-campus/index.html?mode=ride&line=all&play=1) · [浙大双区](https://etherealnymph.github.io/web-assets/zju-zijingang/index.html?mode=ride&line=school&play=1) · [成电双区](https://etherealnymph.github.io/web-assets/uestc-shahe/index.html?mode=ride&line=school&play=1) · [华科喻家山步行](https://etherealnymph.github.io/web-assets/hust-coaster/index.html?mode=walk&stop=23)
 
 [千里江山图](https://etherealnymph.github.io/web-assets/virworld/paintings.html?scroll=jiangshan) · [富春山居图](https://etherealnymph.github.io/web-assets/virworld/paintings.html?scroll=fuchun) · [洛神赋图](https://etherealnymph.github.io/web-assets/virworld/paintings.html?scroll=luoshen) · [清明上河图](https://etherealnymph.github.io/web-assets/virworld/paintings.html?scroll=qingming)
 
-**六座校园，四幅画，163 站。** 空格启停，G 预约下一站缓停下车，再按取消。N 切换循环或单圈，Y 选天气，I 进屋，U 放飞无人机。校园按 C 选校内或跨校区循环，J 换时段，H 换季节。M 选地标指路，V 沿路走。各校区独立加载，一圈后虚拟换乘。画境按 O 对照原卷，可在推荐构图和自己的取景间切换。泛舟时拖动环顾，C 切换跟船。用 WebGL 2 浏览器双击入口即可游览，保留同级 [campus-ride](https://github.com/Etherealnymph/web-assets/blob/main/campus-ride/README.md) 目录。
+**六座校园，四幅画，163 站。** 空格启停，G 预约下一站缓停下车，再按取消。N 切换循环或单圈，Y 选天气，I 进屋，U 放飞无人机。校园按 C 选校内或跨校区循环，J 换时段，H 换季节。M 选地标指路，V 沿路走。各校区独立加载，一圈后虚拟换乘。画境按 O 对照原卷，可在推荐构图和自己的取景间切换。泛舟时拖动环顾，C 切换跟船。用 WebGL 2 浏览器双击入口即可游览，保留同级 [campus-ride](https://github.com/Etherealnymph/web-assets/blob/main/campus-ride/README_cn.md) 目录。
 
-[清水河北部宿舍区](https://etherealnymph.github.io/web-assets/uestc-campus/index.html?mode=ride&t=159&play=1) · [西南角](https://etherealnymph.github.io/web-assets/uestc-campus/index.html?mode=ride&t=265&play=1) · [校园线路与测试](https://github.com/Etherealnymph/web-assets/blob/main/campus-ride/README.md) · [雨中泛舟](https://etherealnymph.github.io/web-assets/virworld/paintings.html?scroll=fuchun&mode=boat&stop=2&weather=3) · [画境逐站导览](https://github.com/Etherealnymph/web-assets/blob/main/virworld/SCROLLS.md)
+[清水河北部宿舍区](https://etherealnymph.github.io/web-assets/uestc-campus/index.html?mode=ride&t=159&play=1) · [西南角](https://etherealnymph.github.io/web-assets/uestc-campus/index.html?mode=ride&t=265&play=1) · [校园线路与测试](https://github.com/Etherealnymph/web-assets/blob/main/campus-ride/README_cn.md) · [雨中泛舟](https://etherealnymph.github.io/web-assets/virworld/paintings.html?scroll=fuchun&mode=boat&stop=2&weather=3) · [画境逐站导览](https://github.com/Etherealnymph/web-assets/blob/main/virworld/SCROLLS.md)
 
 ## 最近收录
 
@@ -1085,7 +1106,7 @@ PocketArcade 通用版的 55 个在线入口和平板版的 54 个在线入口�
 
 参阅 [门户维护说明](portal/assets/README_CN.md) 了解项目目录、导航和卡片的关系。报告问题时请附入口路径、复现步骤、浏览器和截图。
 
-[原始说明](docs/README.md) · [问题反馈](https://github.com/Etherealnymph/web-projects/issues) · [Etherealnymph](https://github.com/Etherealnymph)
+[原始说明](docs/README_cn.md) · [问题反馈](https://github.com/Etherealnymph/web-projects/issues) · [Etherealnymph](https://github.com/Etherealnymph)
 
 </details>
 

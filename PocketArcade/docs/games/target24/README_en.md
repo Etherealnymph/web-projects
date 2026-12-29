@@ -45,6 +45,8 @@ In the library, search for “target24” or “巧算二十四”. Open the mat
 
 **3.0.0**　[Windows and Android](https://etherealnymph.github.io/web-projects/portal/downloads.html#pocketarcade) · [Tablet APK and ZIP](https://etherealnymph.github.io/web-projects/portal/downloads.html#pocketarcade-tablet)
 
+[APK](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/PocketArcade-3-0-0-aa3026de225e1c9d.apk) · [Tablet APK](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/PocketArcadeTablet-3-0-0-b087f888e495d75c.apk) · [ZIP](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/PocketArcade-3-0-0-046ddd320f07e6cf.zip) · [Tablet ZIP](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/PocketArcadeTablet-3-0-0-01a0a9e41fca96c0.zip)
+
 [Download center](https://etherealnymph.github.io/web-projects/portal/downloads.html)
 
 <a name="stars"></a>

@@ -43,6 +43,23 @@
 | **练习目录生成 · scaffold-exercises** | 把章节、练习和参考解答组织成统一的文件树。 | [中文](scaffold-exercises/README_cn.md) · [EN](scaffold-exercises/README_en.md) | [文件](https://github.com/Etherealnymph/web-projects/blob/main/skills-main/skills/misc/scaffold-exercises/SKILL.md) |
 | **提交前检查 · setup-pre-commit** | 让格式化、类型检查与测试在提交前形成可重复的流程。 | [中文](setup-pre-commit/README_cn.md) · [EN](setup-pre-commit/README_en.md) | [文件](https://github.com/Etherealnymph/web-projects/blob/main/skills-main/skills/misc/setup-pre-commit/SKILL.md) |
 
+<a name="reference"></a>
+
+<details>
+<summary>工程详解与使用记录</summary>
+
+<p align="center">
+</p>
+
+Tools I keep around but rarely use, not promoted in the plugin.
+
+- **[git-guardrails-claude-code](./git-guardrails-claude-code/SKILL.md)**: Set up Claude Code hooks to block dangerous git commands (push, reset --hard, clean, etc.) before they execute.
+- **[migrate-to-shoehorn](./migrate-to-shoehorn/SKILL.md)**: Migrate test files from `as` type assertions to @total-typescript/shoehorn.
+- **[scaffold-exercises](./scaffold-exercises/SKILL.md)**: Create exercise directory structures with sections, problems, solutions, and explainers.
+- **[setup-pre-commit](./setup-pre-commit/SKILL.md)**: Set up Husky pre-commit hooks with lint-staged, Prettier, type checking, and tests.
+
+</details>
+
 <a name="stars"></a>
 
 ## ⭐ Star 趋势与认可

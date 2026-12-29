@@ -39,7 +39,7 @@
 
 Pick an effect with the arrow keys and freeze it with Space. The single file works offline. Real-time rendering needs WebGL 2, with still previews available as a fallback.
 
-[Project notes](README.md)
+[Project notes](README_cn.md#reference)
 
 <a name="children"></a>
 

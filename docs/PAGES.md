@@ -49,7 +49,7 @@ python SuiteKit/check-browser.py ../web-projects-pages --mobile
 
 1. 先复核导出内容和需要保留的线上目录。将导出目录的**内容**放在专门的网站分支根目录，例如 `gh-pages`。保留隐藏的 `.nojekyll` 和文件名大小写。首页应位于根目录，不要再套一层 `web-projects` 文件夹。开发分支继续保存源码和历史。
 2. 由仓库所有者按 [GitHub Pages 发布源说明](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)选择已发布的分支和 `/ (root)`。需要沿用 `main` 时，先确认发布内容和体积，勿用副本覆盖包含开发文件的工作区。
-3. 保留站点前缀 `https://etherealnymph.github.io/web-projects/`。发布后运行 `python SuiteKit/check-published.py --published --full`。这会从公开地址读取 42 个下载并校验文件，建议在稳定网络下执行。省略 `--full` 可先检查下载大小。独立软件仓库的更新包另见[清单维护](../SuiteKit/updates/README.md)。
+3. 保留站点前缀 `https://etherealnymph.github.io/web-projects/`。发布后运行 `python SuiteKit/check-published.py --published --full`。这会从公开地址读取 42 个下载并校验文件，建议在稳定网络下执行。省略 `--full` 可先检查下载大小。独立软件仓库的更新包另见[清单维护](../SuiteKit/updates/README_cn.md)。
 
 | 发布后入口 | 路径 |
 | --- | --- |
@@ -59,4 +59,4 @@ python SuiteKit/check-browser.py ../web-projects-pages --mobile
 | [下载中心](https://etherealnymph.github.io/web-projects/portal/downloads.html) | `portal/downloads.html` |
 | [更新清单示例](https://etherealnymph.github.io/web-projects/portal/updates/FolioNest.json) | `portal/updates/FolioNest.json` |
 
-[使用软件更新](../SuiteKit/README.md) · [已完成的测试](../SuiteKit/VERIFICATION.md) · [源码仓库协作](DEPLOY.md)
+[使用软件更新](../SuiteKit/README_cn.md) · [已完成的测试](../SuiteKit/VERIFICATION.md) · [源码仓库协作](DEPLOY.md)

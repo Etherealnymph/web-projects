@@ -34,7 +34,7 @@
 
 Check site configuration and the local development entry in the project notes. The reader interface lives in Insight Space.
 
-[Project notes](README.md)
+[Project notes](README_cn.md#reference)
 
 <a name="children"></a>
 

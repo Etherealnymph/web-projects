@@ -112,19 +112,19 @@
     [...posters.children],
     [
       ["FolioNest/index.html","FolioNest","阅读笔记","离线听书、随页录音与手写批注","FolioNest/public/icon.svg","folio"],
-      ["inkrun-online/index.html","InkRun","写作编程","复制全文或段落，离线朗读和编程","SuiteKit/previews/symbols.png","inkrun"],
-      ["../web-education/hemt/index.html","晶圆工坊","第一人称实验","从更衣风淋到 GaN HEMT 测试","../web-education/hemt/room.jpg","hemt"],
-      ["humanbench/index.html","HumanBench","人脑算力测试","用 27 道大模型评测题考考自己","portal/assets/covers/humanbench-640.webp","humanbench"]
+      ["inkrun-online/index.html","InkRun","写作编程","复制全文或段落，离线朗读和编程","portal/assets/covers/home/inkrun.webp","inkrun"],
+      ["../web-education/hemt/index.html","晶圆工坊","第一人称实验","从更衣风淋到 GaN HEMT 测试","portal/assets/covers/home/hemt.webp","hemt"],
+      ["humanbench/index.html","HumanBench","人脑算力测试","用 27 道大模型评测题考考自己","portal/assets/covers/home/humanbench.webp","humanbench"]
     ],
     [
-      ["../web-education/field-drift/index.html","Field Drift","电磁场漫游","飞入 E、D、B、H 四种矢量场","portal/assets/covers/field-drift-864.jpg"],
-      ["OrbitPix/app/index.html","OrbitPix","影像工作室","从照片和视频提取文字","OrbitPix/app/assets/icon-256.png","orbitpix"],
+      ["../web-education/field-drift/index.html","Field Drift","电磁场漫游","飞入 E、D、B、H 四种矢量场","portal/assets/covers/home/field-drift.webp"],
+      ["OrbitPix/app/index.html","OrbitPix","影像工作室","从照片和视频提取文字","portal/assets/covers/home/orbitpix.webp","orbitpix"],
       ["ai-tools/index.html","AI 工具大全","智能助手","按用途找代码、创作和办公助手","portal/assets/covers/ai.webp","ai"]
     ],
     [
-      ["../web-games/lunar-descent/index.html","近月点","登月救援","调整推力，驾驶登月舱着陆","../web-games/lunar-descent/media/preview.png"],
-      ["../web-games/riftwing/index.html","Riftwing","星环空战","在行星环中追击敌机","../web-games/riftwing/media/battle.jpg"],
-      ["../web-games/cellarium/index.html","Cellarium","生命游戏","并排比较两种细胞演化规则","../web-games/cellarium/assets/preview.png"]
+      ["../web-games/lunar-descent/index.html","近月点","登月救援","调整推力，驾驶登月舱着陆","portal/assets/covers/home/lunar-descent.webp"],
+      ["../web-games/riftwing/index.html","Riftwing","星环空战","在行星环中追击敌机","portal/assets/covers/home/riftwing.webp"],
+      ["../web-games/cellarium/index.html","Cellarium","生命游戏","并排比较两种细胞演化规则","portal/assets/covers/home/cellarium.webp"]
     ]
   ];
   function poster([key, name, label, detail, src, style]){

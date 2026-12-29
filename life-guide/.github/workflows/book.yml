@@ -10,7 +10,7 @@ on:
   push:
     branches: [main]
     paths:
-      - README.md
+      - README_CN.md
       - index.html
       - selfcheck.html
       - og.png
@@ -21,7 +21,7 @@ on:
       - .github/workflows/book.yml
   pull_request:
     paths:
-      - README.md
+      - README_CN.md
       - index.html
       - selfcheck.html
       - og.png

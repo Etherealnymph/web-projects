@@ -32,6 +32,18 @@
 
 [查看目录](https://github.com/Etherealnymph/web-projects/tree/main/skills-main/skills/deprecated)
 
+<a name="reference"></a>
+
+<details>
+<summary>工程详解与使用记录</summary>
+
+<p align="center">
+</p>
+
+Skills I no longer use. This bucket is currently empty: a retired skill is deleted, and the changeset that removes it names whatever replaced it.
+
+</details>
+
 <a name="stars"></a>
 
 ## ⭐ Star 趋势与认可

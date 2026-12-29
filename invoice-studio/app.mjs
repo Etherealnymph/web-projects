@@ -73,7 +73,7 @@ $('help').onclick=()=>modal('使用帮助',`
   <p>寻宝用已选总额减去实际报销额，假设每张发票整张报销。每个结果都能解释差额，实际情况需与报销记录核对。可用示例试算已报销 100 元。</p>
   <p><b>4　保存结果</b></p><p>文件夹名可直接编辑，点击“自动”恢复命名。${local?'本地版支持粘贴输入和输出绝对路径，未填输出时下载 ZIP。':'Chrome 或 Edge 可直接写入已授权目录，在路径框可填其下的子目录。其他浏览器可下载 ZIP。粘贴 Windows 绝对路径请在项目目录运行 start.cmd。'}</p>
   <p>姓名或代号可以留空，不会从文件夹名导入。原件以编号显示，路径已隐藏。打开或复制的 PDF 保留原始内容。${local?'点击“保存到本机”后，下次打开会自动填入所设代号。留空再保存即可清除。':'网页版不保存代号。'}</p>
-  <p><a href="./README.md" target="_blank" rel="noopener">查看使用说明</a></p>`)
+  <p><a href="./README_cn.md" target="_blank" rel="noopener">查看使用说明</a></p>`)
 
 function resetResult() {
   worker?.terminate()

@@ -30,7 +30,7 @@
 
 </div>
 
-[README.md](../../README.md) · [查看目录](https://github.com/Etherealnymph/web-projects/tree/main/life-guide)
+[README_cn.md](../../README_CN.md) · [查看目录](https://github.com/Etherealnymph/web-projects/tree/main/life-guide)
 
 <a name="stars"></a>
 

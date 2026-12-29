@@ -39,7 +39,7 @@
 
 Choose a folder of test files and review the proposed names. Try a spending cap, then use reverse lookup to find a combination matching an amount already reimbursed.
 
-[Project notes](README.md)
+[Project notes](README_cn.md#reference)
 
 Run from this project directory
 

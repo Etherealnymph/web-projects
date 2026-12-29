@@ -57,10 +57,10 @@ python portal/tests/game_frames.py --game skyarc --seconds 18 --width 3840 --hei
 
 | 项目 | 已完成的检查 | 范围 |
 | --- | --- | --- |
-| [潮汐战线](https://github.com/Etherealnymph/web-games/blob/main/breakwater/README.md) | 三种地形、步兵与载具、炮车齐射、越肩视角、预设选择、登陆、空降、房屋损毁、重生、计分、战局结算，再次进入后保留战绩 | 50 个 WebSocket 客户端测试席位与离线补位，两个独立浏览器页面验证同房实战。未用 50 台真机压测 |
-| [远空航线](https://github.com/Etherealnymph/web-games/blob/main/skyarc/README.md) | 149 座机场各一组手动和自动进近，另有 12 组速递与穿环，共 310 组，全部通过。另测存档、回放、手动接管与中途改飞洛杉矶 | 手动进近从训练预设的稳定下滑状态开始，保留初始操纵量。地形、跑道与飞行模型为游戏化近似 |
-| [信号之旅](https://github.com/Etherealnymph/web-games/blob/main/signal-journey/README.md) | 鼠标放置、拖放、调参、自激失败和重试、窄屏器件翻页、四段通关与分数保存。另测射频支路和局部滤波奖励 | 使用解谜模型，器件数值与关卡尺度不能直接用于设计签核 |
-| [仿真闯关](https://github.com/Etherealnymph/web-games/blob/main/simquest/README.md) | 中文默认、跟随系统、中英文切换、手机联动、非法输入提示、下载、闪电挑战、128 关通关及 6800 XP 保存 | 练习使用受限模板与浏览器模型。外部工具验证范围见下文 |
+| [潮汐战线](https://github.com/Etherealnymph/web-games/blob/main/breakwater/README_cn.md) | 三种地形、步兵与载具、炮车齐射、越肩视角、预设选择、登陆、空降、房屋损毁、重生、计分、战局结算，再次进入后保留战绩 | 50 个 WebSocket 客户端测试席位与离线补位，两个独立浏览器页面验证同房实战。未用 50 台真机压测 |
+| [远空航线](https://github.com/Etherealnymph/web-games/blob/main/skyarc/README_cn.md) | 149 座机场各一组手动和自动进近，另有 12 组速递与穿环，共 310 组，全部通过。另测存档、回放、手动接管与中途改飞洛杉矶 | 手动进近从训练预设的稳定下滑状态开始，保留初始操纵量。地形、跑道与飞行模型为游戏化近似 |
+| [信号之旅](https://github.com/Etherealnymph/web-games/blob/main/signal-journey/README_cn.md) | 鼠标放置、拖放、调参、自激失败和重试、窄屏器件翻页、四段通关与分数保存。另测射频支路和局部滤波奖励 | 使用解谜模型，器件数值与关卡尺度不能直接用于设计签核 |
+| [仿真闯关](https://github.com/Etherealnymph/web-games/blob/main/simquest/README_cn.md) | 中文默认、跟随系统、中英文切换、手机联动、非法输入提示、下载、闪电挑战、128 关通关及 6800 XP 保存 | 练习使用受限模板与浏览器模型。外部工具验证范围见下文 |
 
 桌面端与移动端均使用 Chromium。手机测试通过视口与多点触控模拟，覆盖 320 × 568、390 × 844、844 × 390，以及摇杆与动作键同时操作。尚未在实体手机和 Safari 上测试。
 
@@ -68,7 +68,7 @@ python portal/tests/game_frames.py --game skyarc --seconds 18 --width 3840 --hei
 
 - 60 个 LTspice 示例分别用默认值、通关值、最小值和最大值运行，共 240 组。批处理与日志检查全部通过，未对模拟波形做逐采样点误差验证。
 - 35 个 SystemVerilog 示例用同样四组参数，通过 Icarus Verilog 编译和运行，共 140 组。检查测试平台输出事件与浏览器数字模型，排除仿真结束的同一时间槽，全部通过。
-- 25 个 Spectre 和 8 个 ModelSim 练习通过浏览器参数、生成及通关流程。尚未在各自的原厂工具中运行。各类文件的复测方法见[仿真闯关说明](https://github.com/Etherealnymph/web-games/blob/main/simquest/README.md)。
+- 25 个 Spectre 和 8 个 ModelSim 练习通过浏览器参数、生成及通关流程。尚未在各自的原厂工具中运行。各类文件的复测方法见[仿真闯关说明](https://github.com/Etherealnymph/web-games/blob/main/simquest/README_cn.md)。
 
 ## 复查流程
 

@@ -69,7 +69,7 @@ git status
 git diff
 
 # 使用明确路径暂存需要提交的文件，下面以首页和总说明为例
-git add -- index.html README.md
+git add -- index.html README_cn.md
 git diff --cached --stat
 
 # 提交修改，提交说明要写清楚

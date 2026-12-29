@@ -39,7 +39,7 @@
 
 Find a project in catalog.js and check the first link and section label. Search the same name on the homepage to confirm its destination.
 
-[Project notes](README.md)
+[Project notes](README_CN.md#reference)
 
 [Guanlan homepage](https://etherealnymph.github.io/web-projects/)
 

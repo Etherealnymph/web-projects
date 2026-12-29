@@ -8,7 +8,7 @@ product='InkRun-1.4.0'
 apk=out/(product+'.apk')
 src=out/(product+'-source.zip')
 assert apk.exists()
-files=[Path(f) for f in ['README.md','.gitignore','package.json','package-lock.json']]
+files=[Path(f) for f in ['README_cn.md','README_en.md','.gitignore','package.json','package-lock.json']]
 types={'.xml','.png','.svg','.ico','.ps1','.js','.mjs','.py','.txt','.html','.css','.java','.bin'}
 for folder in ['app','art','scripts','tests']:
     files+=sorted(p for p in Path(folder).rglob('*') if p.is_file() and p.suffix.lower() in types and not p.is_symlink())

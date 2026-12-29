@@ -40,7 +40,7 @@
 
 Choose an app in the catalog and compare its manifest, package name and checksum. The verification notes document how updates affect saved data.
 
-[Update flow](updates/README_en.md) · [Test notes](VERIFICATION.md) · [Project notes](README.md)
+[Update flow](updates/README_en.md) · [Test notes](VERIFICATION.md) · [Project notes](README_cn.md#reference)
 
 [Guanlan homepage](https://etherealnymph.github.io/web-projects/)
 

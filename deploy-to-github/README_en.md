@@ -44,7 +44,7 @@
 
 Select a repository on Windows and verify the remote and branch. Compare the commit list with your local changes and review the file selection before publishing.
 
-[Project notes](README.md)
+[Project notes](README_cn.md#reference)
 
 <a name="children"></a>
 

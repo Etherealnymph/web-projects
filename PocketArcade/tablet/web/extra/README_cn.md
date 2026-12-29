@@ -43,6 +43,8 @@
 
 **3.0.0**　[平板 APK 与 ZIP](https://etherealnymph.github.io/web-projects/portal/downloads.html#pocketarcade-tablet)
 
+[平板APK](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/PocketArcadeTablet-3-0-0-b087f888e495d75c.apk) · [平板ZIP](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/PocketArcadeTablet-3-0-0-01a0a9e41fca96c0.zip)
+
 [下载中心](https://etherealnymph.github.io/web-projects/portal/downloads.html)
 
 <a name="children"></a>
@@ -56,6 +58,13 @@
 | **平板 · 星海漫游** | 骑上青龙穿过花海，到月宫听一个故事。 | [中文](starbloom/README_cn.md) · [EN](starbloom/README_en.md) | [打开](https://etherealnymph.github.io/web-projects/PocketArcade/tablet/web/extra/starbloom/index.html) |
 | **平板 · 符文接力** | 在八张星图中移动符文，点亮分散的桥梁。 | [中文](guides/runes/README_cn.md) · [EN](guides/runes/README_en.md) | [打开](https://etherealnymph.github.io/web-projects/PocketArcade/tablet/web/extra/runes.html) |
 | **平板 · 六角花园** | 在六角格上播种，观察花潮怎样改变花心的归属。 | [中文](guides/hex/README_cn.md) · [EN](guides/hex/README_en.md) | [打开](https://etherealnymph.github.io/web-projects/PocketArcade/tablet/web/extra/hex.html) |
+
+| 远征系列 | README | 入口 |
+| --- | --- | --- |
+| 云海战旗 · Cloudbanner · 平板 | [中文](cloudbanner/README_cn.md) · [EN](cloudbanner/README_en.md) | [打开](https://etherealnymph.github.io/web-games/cloudbanner/) |
+| 远征系列 · 共用引擎 · 平板 | [中文](frontiers/README_cn.md) · [EN](frontiers/README_en.md) | [打开](https://etherealnymph.github.io/web-projects/PocketArcade/tablet/web/) |
+| 烬雪行 · Frostblade · 平板 | [中文](frostblade/README_cn.md) · [EN](frostblade/README_en.md) | [打开](https://etherealnymph.github.io/web-games/frostblade/) |
+| 雾港行动 · Mistport · 平板 | [中文](mistport/README_cn.md) · [EN](mistport/README_en.md) | [打开](https://etherealnymph.github.io/web-games/mistport/) |
 
 <a name="stars"></a>
 

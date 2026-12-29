@@ -43,6 +43,8 @@
 
 **3.0.0**　[Windows 与 Android](https://etherealnymph.github.io/web-projects/portal/downloads.html#pocketarcade) · [平板 APK 与 ZIP](https://etherealnymph.github.io/web-projects/portal/downloads.html#pocketarcade-tablet)
 
+[APK](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/PocketArcade-3-0-0-aa3026de225e1c9d.apk) · [平板APK](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/PocketArcadeTablet-3-0-0-b087f888e495d75c.apk) · [ZIP](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/PocketArcade-3-0-0-046ddd320f07e6cf.zip) · [平板ZIP](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/PocketArcadeTablet-3-0-0-01a0a9e41fca96c0.zip)
+
 [下载中心](https://etherealnymph.github.io/web-projects/portal/downloads.html)
 
 <a name="stars"></a>

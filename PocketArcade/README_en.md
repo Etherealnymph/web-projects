@@ -38,6 +38,8 @@
 
 **3.0.0**　[Windows and Android](https://etherealnymph.github.io/web-projects/portal/downloads.html#pocketarcade) · [Tablet APK and ZIP](https://etherealnymph.github.io/web-projects/portal/downloads.html#pocketarcade-tablet)
 
+[APK](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/PocketArcade-3-0-0-aa3026de225e1c9d.apk) · [Tablet APK](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/PocketArcadeTablet-3-0-0-b087f888e495d75c.apk) · [ZIP](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/PocketArcade-3-0-0-046ddd320f07e6cf.zip) · [Tablet ZIP](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/PocketArcadeTablet-3-0-0-01a0a9e41fca96c0.zip)
+
 <details>
 <summary>Older versions and additional release assets</summary>
 
@@ -63,7 +65,7 @@ PocketArcade 3.0.0 has 104 offline games and 55 online entries. Open the expedit
 
 Choose 同局挑战 on the preparation screen and give a friend the six digits, or copy the invitation link. The same game and code use the same starting equipment, rules and map. The daily code changes at midnight in Beijing. Replay a completed challenge to copy your score link. Each device remembers personal bests for the last 12 codes.
 
-[Tablet guide](tablet/README_en.md) · [Two puzzle games](web/extra/README_en.md) · [Project notes](README.md)
+[Tablet guide](tablet/README_en.md) · [Two puzzle games](web/extra/README_en.md) · [Project notes](README_cn.md#reference)
 
 <a name="children"></a>
 

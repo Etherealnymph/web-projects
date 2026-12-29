@@ -44,7 +44,7 @@
 
 Import a copy of a rule set on mobile. Preview the match for one domain and export your edits to a new file. The Windows edition also supports local sync.
 
-[Project notes](README.md)
+[Project notes](README_cn.md#reference)
 
 <a name="children"></a>
 

@@ -30,6 +30,7 @@ main .ocean,main .sub-hero{
 }
 main .ocean{min-height:clamp(483px,37vw,610px)}
 main .ocean::before,main .sub-hero::after{content:none}
+main .ocean::before{background:none}
 .sky,.strands,.constellation,.sky::after{position:absolute;inset:0;pointer-events:none}
 .sky{z-index:-1}
 .sky::after{content:"";background:linear-gradient(0deg,var(--bg),transparent 16%)}

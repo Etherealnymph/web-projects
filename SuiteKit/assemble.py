@@ -75,7 +75,7 @@ if run('apps'):
     writez(tools/portable.name,entries)
 if run('ink'):
     ink=Path('InkRun')
-    entries=files(ink,[],['README.md','art/inkrun.svg','dist/SHA256SUMS','dist/InkRun-1.4.0.apk','dist/InkRun-1.4.0-source.zip'])
+    entries=files(ink,[],['README_cn.md','README_en.md','art/inkrun.svg','dist/SHA256SUMS','dist/InkRun-1.4.0.apk','dist/InkRun-1.4.0-source.zip'])
     # Generated app data and test screenshots do not belong in the installer.
     writez(tools/'InkRun-1.4.0.zip',entries,'InkRun')
     publication('InkRun-1.4.0',ink/'dist/InkRun-1.4.0.apk')
@@ -83,15 +83,15 @@ if run('mobile'):
     for name in ['TaskHarbor','SakuraRoute']:
         s=Path(name)
         if name=='TaskHarbor':
-            extra=files(s,['app','art','scripts'],['README.md','.gitignore'])
+            extra=files(s,['app','art','scripts'],['README_cn.md','README_en.md','.gitignore'])
             apk=s/'dist/TaskHarbor-1.0.2.apk'
         else:
-            extra=files(s,['art','android/app','android/scripts','android/tests','windows','tests'],['README.md','.gitignore','android/.gitignore','build-windows.ps1'])
+            extra=files(s,['art','android/app','android/scripts','android/tests','windows','tests'],['README_cn.md','README_en.md','.gitignore','android/.gitignore','build-windows.ps1'])
             apk=s/'android/dist/SakuraRoute-1.0.2.apk'
         src=s/'dist'/(name+'-1.0.2-source.zip')
         writez(src,extra,None)
         publication(apk.stem,apk)
-        archive={name+'/'+apk.name:apk,name+'/'+src.name:src,name+'/使用说明.md':s/'README.md'}
+        archive={name+'/'+apk.name:apk,name+'/'+src.name:src,name+'/使用说明.md':s/'README_cn.md'}
         if name=='SakuraRoute':
             archive['SakuraRoute/SakuraRoute.exe']=s/'dist/SakuraRoute.exe'
             archive['SakuraRoute/src/UpdateClient/UpdateAgent.exe']=s/'windows/UpdateClient/UpdateAgent.exe'
@@ -114,7 +114,7 @@ if run('native'):
         writez(tools/(product+'_WinEXE_Builder.zip'),entries)
 if run('deploy'):
     product='deploy-to-github'
-    entries=files(Path(product),['tests','UpdateClient'],['suite_update.py','deploy-to-github.bat','deploy-to-github.py','deploy_collab.py','deploy_ui.py','deploy_conflicts.py','deploy_git.py','deploy_i18n.py','README.md','.gitignore','build.ps1','icon.ico','icon.png','icon-prompt.txt','version.txt'])
+    entries=files(Path(product),['tests','UpdateClient'],['suite_update.py','deploy-to-github.bat','deploy-to-github.py','deploy_collab.py','deploy_ui.py','deploy_conflicts.py','deploy_git.py','deploy_i18n.py','README_cn.md','README_en.md','.gitignore','build.ps1','icon.ico','icon.png','icon-prompt.txt','version.txt'])
     # Package exactly the runtime shipped by the current PyInstaller build.
     bundle=deploy/'deploy-to-github-windows.zip'
     entries[product+'/'+bundle.name]=bundle
@@ -144,7 +144,7 @@ if run('tablet') or run('pocket') or run('bundles'):
     src=Path('PocketArcade/tablet/release/PocketArcade.apk')
     publication(name,src)
     # The portable package needs the player guide, without repository-only navigation.
-    guide=Path('PocketArcade/tablet/README.md').read_text('utf8').split('<a name="children">',1)[0].strip()
+    guide=Path('PocketArcade/tablet/README_cn.md').read_text('utf8').split('<a name="children">',1)[0].strip()
     guide=guide.replace('](README_','](https://github.com/Etherealnymph/web-projects/blob/main/PocketArcade/tablet/README_')
     writez(tools/(name+'.zip'),{name+'.apk':src,'使用说明.md':(guide+'\n').encode('utf8')},sums=True)
 if run('bundles'):

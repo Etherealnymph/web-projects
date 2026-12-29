@@ -39,7 +39,7 @@
 
 Press Ctrl + K or ⌘ K and search for “电路”. Pick a result with the arrow keys, then bookmark it to return from My Space.
 
-[12 section guides](docs/sections/README_EN.md) · [Search](https://etherealnymph.github.io/web-projects/portal/search.html) · [AnalogIC](https://etherealnymph.github.io/analogic/) · [Project notes](README.md)
+[12 section guides](docs/sections/README_EN.md) · [Search](https://etherealnymph.github.io/web-projects/portal/search.html) · [AnalogIC](https://etherealnymph.github.io/analogic/) · [Project notes](README_cn.md#reference)
 
 [Guanlan homepage](https://etherealnymph.github.io/web-projects/)
 

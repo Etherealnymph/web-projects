@@ -39,7 +39,7 @@
 
 Filter by task, then search for a tool by name. Its icon opens the provider in a new tab. Each service manages its own accounts and access terms.
 
-[Exercise 1](https://etherealnymph.github.io/web-projects/ai-tools/homework-1.html) · [Exercise 3](https://etherealnymph.github.io/web-projects/ai-tools/homework-3.html) · [Project notes](README.md)
+[Exercise 1](https://etherealnymph.github.io/web-projects/ai-tools/homework-1.html) · [Exercise 3](https://etherealnymph.github.io/web-projects/ai-tools/homework-3.html) · [Project notes](README_cn.md#reference)
 
 <a name="children"></a>
 

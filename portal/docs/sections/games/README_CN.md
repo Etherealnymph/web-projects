@@ -52,20 +52,20 @@
 
 | 项目 | 用途 | 资料或外站 |
 | --- | --- | --- |
-| 雾港行动 · Mistport | 潜入三个港区，搜索密钥，守住信标。带着改装装备继续接高危合约，或在风暴前撤离。 | [打开](https://etherealnymph.github.io/web-games/mistport/index.html) · [说明](https://github.com/Etherealnymph/web-games/blob/main/mistport/README.md) |
-| 烬雪行 · Frostblade | 选剑派闯五重山门。看准敌人出招的瞬间弹反，接回风斩穿过敌阵，再叠加心法迎战灯主。 | [打开](https://etherealnymph.github.io/web-games/frostblade/index.html) · [说明](https://github.com/Etherealnymph/web-games/blob/main/frostblade/README.md) |
-| 云海战旗 · Cloudbanner | 从 14 张牌中挑选 8 张，率军争夺三路风井。拖动小队换路支援，突破敌堡。 | [打开](https://etherealnymph.github.io/web-games/cloudbanner/index.html) · [说明](https://github.com/Etherealnymph/web-games/blob/main/cloudbanner/README.md) |
-| 云岫列车 · RailVista | 在 20 条中国大陆铁路上选择 40 套编组。12 个机位共用驾驶台，手动发车，回中惰行或按 E 定速，进站后可下车走走。沿线可收集 264 枚车站印章。 | [打开](https://etherealnymph.github.io/web-games/railvista/index.html) · [说明](https://github.com/Etherealnymph/web-games/blob/main/railvista/README.md) |
-| 潮汐战线 · Breakwater | 选择难度，率小队逐段推进，调坦克支援或从航母起飞。单机 100 对 100，局域网 25 对 25。 | [打开](https://etherealnymph.github.io/web-games/breakwater/index.html) · [说明](https://github.com/Etherealnymph/web-games/blob/main/breakwater/README.md) |
-| 远空航线 · SkyArc | 149 座机场、4 款机型、8 种任务。巡航看地标，或从城市上空突围，跟随投弹小窗观察落点。 | [打开](https://etherealnymph.github.io/web-games/skyarc/index.html) · [说明](https://github.com/Etherealnymph/web-games/blob/main/skyarc/README.md) |
-| 信号之旅 · Signal Journey | 第一人称穿行 PCB，放置磁珠、运放与电阻抑制串扰。通过 ADC 判决，锁定频率，在射频窗口跃向接收芯片。 | [打开](https://etherealnymph.github.io/web-games/signal-journey/index.html) · [说明](https://github.com/Etherealnymph/web-games/blob/main/signal-journey/README.md) |
-| 芯片漫游 · SimQuest | 在三维 PCB 和芯片内排查电路故障，切换信号、热成像与分层视图。另含 128 个仿真实验。 | [打开](https://etherealnymph.github.io/web-games/simquest/index.html) · [说明](https://github.com/Etherealnymph/web-games/blob/main/simquest/README.md) |
-| 近月点 · PERILUNE | 驾驶登月舱挑战危海救援，回到故障前调整推力再试。 | [打开](https://etherealnymph.github.io/web-games/lunar-descent/index.html) · [说明](https://github.com/Etherealnymph/web-games/blob/main/lunar-descent/README.md) |
-| Starbloom | 骑乘青龙、凤凰等十二种坐骑，可跟随动物或用双滑杆自由飞行，探访星环、月宫与六段神话。 | [打开](https://etherealnymph.github.io/web-games/starbloom/index.html) · [说明](https://github.com/Etherealnymph/web-games/blob/main/starbloom/README.md) |
-| Field Drift | 三维探测 E、D、B、H 矢量场、记录截面读数，挑战七组电磁任务。 | [打开](https://etherealnymph.github.io/web-education/field-drift/index.html) · [说明](https://github.com/Etherealnymph/web-education/blob/main/field-drift/README.md) |
-| Rune Relay | 切换符文规则，破解八道机关。 | [打开](../../../../PocketArcade/web/extra/runes.html) · [说明](../../../../PocketArcade/README.md) |
-| Hexbloom | 在六角花园布置种子，争夺花心。 | [打开](../../../../PocketArcade/web/extra/hex.html) · [说明](../../../../PocketArcade/README.md) |
-| Riftwing | 在行星环中追击敌机、拦截鱼雷，挑战旗舰。 | [打开](https://etherealnymph.github.io/web-games/riftwing/index.html) · [说明](https://github.com/Etherealnymph/web-games/blob/main/riftwing/README.md) |
+| 雾港行动 · Mistport | 潜入三个港区，搜索密钥，守住信标。带着改装装备继续接高危合约，或在风暴前撤离。 | [打开](https://etherealnymph.github.io/web-games/mistport/index.html) · [说明](https://github.com/Etherealnymph/web-games/blob/main/mistport/README_cn.md) |
+| 烬雪行 · Frostblade | 选剑派闯五重山门。看准敌人出招的瞬间弹反，接回风斩穿过敌阵，再叠加心法迎战灯主。 | [打开](https://etherealnymph.github.io/web-games/frostblade/index.html) · [说明](https://github.com/Etherealnymph/web-games/blob/main/frostblade/README_cn.md) |
+| 云海战旗 · Cloudbanner | 从 14 张牌中挑选 8 张，率军争夺三路风井。拖动小队换路支援，突破敌堡。 | [打开](https://etherealnymph.github.io/web-games/cloudbanner/index.html) · [说明](https://github.com/Etherealnymph/web-games/blob/main/cloudbanner/README_cn.md) |
+| 云岫列车 · RailVista | 在 20 条中国大陆铁路上选择 40 套编组。12 个机位共用驾驶台，手动发车，回中惰行或按 E 定速，进站后可下车走走。沿线可收集 264 枚车站印章。 | [打开](https://etherealnymph.github.io/web-games/railvista/index.html) · [说明](https://github.com/Etherealnymph/web-games/blob/main/railvista/README_cn.md) |
+| 潮汐战线 · Breakwater | 选择难度，率小队逐段推进，调坦克支援或从航母起飞。单机 100 对 100，局域网 25 对 25。 | [打开](https://etherealnymph.github.io/web-games/breakwater/index.html) · [说明](https://github.com/Etherealnymph/web-games/blob/main/breakwater/README_cn.md) |
+| 远空航线 · SkyArc | 149 座机场、4 款机型、8 种任务。巡航看地标，或从城市上空突围，跟随投弹小窗观察落点。 | [打开](https://etherealnymph.github.io/web-games/skyarc/index.html) · [说明](https://github.com/Etherealnymph/web-games/blob/main/skyarc/README_cn.md) |
+| 信号之旅 · Signal Journey | 第一人称穿行 PCB，放置磁珠、运放与电阻抑制串扰。通过 ADC 判决，锁定频率，在射频窗口跃向接收芯片。 | [打开](https://etherealnymph.github.io/web-games/signal-journey/index.html) · [说明](https://github.com/Etherealnymph/web-games/blob/main/signal-journey/README_cn.md) |
+| 芯片漫游 · SimQuest | 在三维 PCB 和芯片内排查电路故障，切换信号、热成像与分层视图。另含 128 个仿真实验。 | [打开](https://etherealnymph.github.io/web-games/simquest/index.html) · [说明](https://github.com/Etherealnymph/web-games/blob/main/simquest/README_cn.md) |
+| 近月点 · PERILUNE | 驾驶登月舱挑战危海救援，回到故障前调整推力再试。 | [打开](https://etherealnymph.github.io/web-games/lunar-descent/index.html) · [说明](https://github.com/Etherealnymph/web-games/blob/main/lunar-descent/README_cn.md) |
+| Starbloom | 骑乘青龙、凤凰等十二种坐骑，可跟随动物或用双滑杆自由飞行，探访星环、月宫与六段神话。 | [打开](https://etherealnymph.github.io/web-games/starbloom/index.html) · [说明](https://github.com/Etherealnymph/web-games/blob/main/starbloom/README_cn.md) |
+| Field Drift | 三维探测 E、D、B、H 矢量场、记录截面读数，挑战七组电磁任务。 | [打开](https://etherealnymph.github.io/web-education/field-drift/index.html) · [说明](https://github.com/Etherealnymph/web-education/blob/main/field-drift/README_CN.md) |
+| Rune Relay | 切换符文规则，破解八道机关。 | [打开](../../../../PocketArcade/web/extra/runes.html) · [说明](../../../../PocketArcade/README_cn.md) |
+| Hexbloom | 在六角花园布置种子，争夺花心。 | [打开](../../../../PocketArcade/web/extra/hex.html) · [说明](../../../../PocketArcade/README_cn.md) |
+| Riftwing | 在行星环中追击敌机、拦截鱼雷，挑战旗舰。 | [打开](https://etherealnymph.github.io/web-games/riftwing/index.html) · [说明](https://github.com/Etherealnymph/web-games/blob/main/riftwing/README_cn.md) |
 | GTA Shenzhen · 深圳自由探索 | 在深圳街头驾车，或飞到高处俯瞰城市天际线。 | [gtashenzhen.com](https://gtashenzhen.com/?utmsource=threejs.cc&utm_medium=referral&utm_campaign=case_directory) |
 | 漫游计划 · 上海陆家嘴 | 漫游按真实比例还原的陆家嘴，登上 546 米高的上海中心观光厅。 | [shanghai.kunkun1023.xyz](https://shanghai.kunkun1023.xyz/?utm_source=threejs.cc&utm_medium=referral&utm_campaign=case_directory) |
 | 魔都 City · Modu City | 在上海开放世界里探索外滩、陆家嘴和南京路，体验城市生活。 | [modu.city](https://modu.city/) |
@@ -75,14 +75,14 @@
 | Kiomet | 多人即时战略游戏，占领领土、扩张势力并吞并对手。 | [kiomet.com](https://kiomet.com/) |
 | Yorg.io | 塔防与资源管理结合的生存策略游戏，搭建防线抵御进攻。 | [yorg.io](https://yorg.io/) |
 | 迷你世界 · 像素宇宙 | 可探索、建造和战斗的浏览器 3D 方块世界，支持多个示例场景与载具。 | [源码](https://etherealnymph.github.io/web-games/mini-world/index.html) · [说明](https://github.com/Etherealnymph/web-games/blob/main/mini-world/README_CN.md) · [洛神世界](https://etherealnymph.github.io/web-games/mini-world/luoshen.html) |
-| 烽火山河 · EMBERFALL | 第一人称穿行山川与 20 座虚构城池，驾驶机甲、飞翼和水陆艇，招募部队并逐城下令。 | [源码](https://etherealnymph.github.io/web-games/emberfall/index.html) · [说明](https://github.com/Etherealnymph/web-games/blob/main/emberfall/README.md) |
+| 烽火山河 · EMBERFALL | 第一人称穿行山川与 20 座虚构城池，驾驶机甲、飞翼和水陆艇，招募部队并逐城下令。 | [源码](https://etherealnymph.github.io/web-games/emberfall/index.html) · [说明](https://github.com/Etherealnymph/web-games/blob/main/emberfall/README_cn.md) |
 | 群岛前线 · ISLAND COMMAND | 指挥陆海空、士兵和无人编队，在三张地图上争夺据点。可部署 36 种编队与设施。 | [源码](https://etherealnymph.github.io/web-games/island-command/index.html) · [说明](https://github.com/Etherealnymph/web-games/blob/main/island-command/README_CN.md) |
 | 逐潮 · TIDE RUSH | 与五名电脑选手竞速，或在自由航行模式练习跳台空翻。 | [源码](https://etherealnymph.github.io/web-games/tide-rush/index.html) · [说明](https://github.com/Etherealnymph/web-games/blob/main/tide-rush/README_CN.md) |
 | 霓虹疾驰 · NEON RUSH | 在霓虹赛道躲避障碍、收集能量核心。 | [源码](https://etherealnymph.github.io/web-games/neon-rush-3d/index.html) |
-| 怒海争锋 | 即时海域策略游戏，支持鼠标与触屏操作。 | [源码](https://etherealnymph.github.io/web-games/seawar/index.html) · [说明](https://github.com/Etherealnymph/web-games/blob/main/seawar/README.md) |
+| 怒海争锋 | 即时海域策略游戏，支持鼠标与触屏操作。 | [源码](https://etherealnymph.github.io/web-games/seawar/index.html) · [说明](https://github.com/Etherealnymph/web-games/blob/main/seawar/README_cn.md) |
 | 铁血战线 | 战争模拟和策略对抗游戏，体验部队部署与战局推进。 | [源码](https://etherealnymph.github.io/web-games/war-simulator/index.html) |
-| 澜港 · Virworld | 在滨水城市步行、驾驶和飞行，穿过澄江跨海桥，登上观景厅拍摄明信片。 | [打开](https://etherealnymph.github.io/web-assets/virworld/index.html) · [说明](https://github.com/Etherealnymph/web-assets/blob/main/virworld/README.md) |
-| 画卷之门 · Virworld | 乘云轨游览四幅画，33 站可预约下车。切换七种天气，步行、进屋、泛舟、航拍或对照原卷。 | [打开](https://etherealnymph.github.io/web-assets/virworld/paintings.html) · [说明](https://github.com/Etherealnymph/web-assets/blob/main/virworld/README.md) |
+| 澜港 · Virworld | 在滨水城市步行、驾驶和飞行，穿过澄江跨海桥，登上观景厅拍摄明信片。 | [打开](https://etherealnymph.github.io/web-assets/virworld/index.html) · [说明](https://github.com/Etherealnymph/web-assets/blob/main/virworld/README_cn.md) |
+| 画卷之门 · Virworld | 乘云轨游览四幅画，33 站可预约下车。切换七种天气，步行、进屋、泛舟、航拍或对照原卷。 | [打开](https://etherealnymph.github.io/web-assets/virworld/paintings.html) · [说明](https://github.com/Etherealnymph/web-assets/blob/main/virworld/README_cn.md) |
 
 ## 实机录音与模型
 

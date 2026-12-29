@@ -2,7 +2,7 @@
  * 体悟集 · 全局配置
  *
  * 想让它「真正支持多人 + 密码安全」，请填写下面的 supabase 配置，
- * 并按 supabase/schema.sql 在 Supabase 建表（详见 README.md）。
+ * 并按 supabase/schema.sql 在 Supabase 建表（详见 README_cn.md）。
  *
  * 留空则自动运行在「本地模式」：数据保存在当前浏览器（IndexedDB），
  * 无需任何服务器，适合单人使用/演示；换设备或清缓存数据不会同步。
@@ -16,7 +16,7 @@ export const CONFIG = {
    *
    * 实测中国大陆运营商对 *.supabase.co 做了基于 SNI 的 TLS 阻断：DNS 能解析、TCP 能连上，
    * 但 TLS 握手立刻被重置，因此直连必然失败。把 proxy/ 里的代理部署到一台大陆可达的
-   * 主机后（推荐 Netlify，见 proxy/README.md），把它的地址填在这里，
+   * 主机后（推荐 Netlify，见 proxy/README_cn.md），把它的地址填在这里，
    * 所有 /auth/v1、/rest/v1、/storage/v1、/functions/v1 请求都会改走该代理。
    *
    * 例：supabaseProxyUrl: 'https://insight-space-api.netlify.app'（本项目当前使用）

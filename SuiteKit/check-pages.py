@@ -139,7 +139,7 @@ def run():
     for d in ['inkrun-online','FolioNest/public','starbloom','field-drift/shared','simquest/shared','PocketArcade/web','OrbitPix/app','TaskHarbor/art','insight-space/src']:
         for f in local(d).rglob('*'):
             if f.is_file() and '.work' not in f.parts and '__pycache__' not in f.parts:seen.add(f.as_posix())
-    for f in ['README.md','README_CN.md','README_EN.md','SuiteKit/README.md','SuiteKit/updates/README.md','SuiteKit/VERIFICATION.md','docs/PAGES.md','OrbitPix/README.md','OrbitPix/使用说明.md','PocketArcade/README.md','InkRun/README.md','FolioNest/README.md','FolioNest/VERIFICATION.md','portal/docs/sections/projects/README_CN.md','portal/docs/sections/projects/README_EN.md','portal/docs/sections/books/README_CN.md','portal/docs/sections/books/README_EN.md','tools/README.md','starbloom/README.md']:
+    for f in ['README_CN.md','README_EN.md','SuiteKit/README_cn.md','SuiteKit/updates/README_cn.md','SuiteKit/VERIFICATION.md','docs/PAGES.md','OrbitPix/README_cn.md','OrbitPix/使用说明.md','PocketArcade/README_cn.md','InkRun/README_cn.md','FolioNest/README_cn.md','FolioNest/VERIFICATION.md','portal/docs/sections/projects/README_CN.md','portal/docs/sections/projects/README_EN.md','portal/docs/sections/books/README_CN.md','portal/docs/sections/books/README_EN.md','tools/README_cn.md','starbloom/README_cn.md']:
         for ref in re.findall(r'\]\(([^)]+)\)',local(f).read_text(encoding='utf8')):
             expect(ref,f)
     for script in ['portal/assets/home.js','portal/assets/frame.js']:

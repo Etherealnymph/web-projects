@@ -48,7 +48,7 @@
 
 Open a section you have access to and compare the Markdown source with the preview. Review the entries before exporting. GuanlanInsight is the companion Android app.
 
-[Android reader](../tools/guides/insight/README_en.md) · [Project notes](README.md)
+[Android reader](../tools/guides/insight/README_en.md) · [Project notes](README_CN.md#reference)
 
 <details>
 <summary>Detailed guide and project structure</summary>
@@ -91,7 +91,7 @@ insight-space/
 └─ docs/                   # upgrade and deployment guides + screenshot
 ```
 
-Original detailed notes (Chinese): [工程参考 · Implementation notes](README.md#reference).
+Original detailed notes (Chinese): [工程参考 · Implementation notes](README_CN.md#reference).
 
 ## Boundaries and notes
 

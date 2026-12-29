@@ -34,7 +34,7 @@
 
 Start FastAPI and check /api/health before inspecting the schema returned by /api/stocks. The service briefly caches snapshots from an external data source.
 
-[Project notes](README.md)
+[Project notes](README_CN.md#reference)
 
 Run from this project directory
 
@@ -63,10 +63,10 @@ Three endpoints over AKShare's Eastmoney snapshot: a health probe, a catalogue o
 stock-quote-api/
 ├─ main.py            # FastAPI app and AKShare adapter
 ├─ requirements.txt
-└─ README.md / README_EN.md / README_CN.md
+└─ README_EN.md / README_EN.md / README_CN.md
 ```
 
-Original detailed notes (Chinese): [工程参考 · Implementation notes](README.md#reference).
+Original detailed notes (Chinese): [工程参考 · Implementation notes](README_CN.md#reference).
 
 ## Boundaries and notes
 

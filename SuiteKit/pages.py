@@ -19,7 +19,7 @@ MAX_FILE = 100 * 1024**2
 MAX_SITE = 1_000_000_000
 # This is a publication allowlist. New unrelated folders are private by default.
 PUBLIC = set("""
-.nojekyll index.html 404.html site.webmanifest favicon.ico README.md README_CN.md README_EN.md
+.nojekyll index.html 404.html site.webmanifest favicon.ico README_CN.md README_EN.md
 FolioNest InkRun OrbitPix PocketArcade SakuraRoute SuiteKit TaskHarbor ai-tools analog-atlas
 bilingual-dictionary blog-platform breakwater campus-market cat-playground cellarium circuit-lab
 cosmic-history courses deploy-to-github digital-filter-lab docs ds-2000 ecosystem-simulator
@@ -79,7 +79,7 @@ def include(name):
     if name.startswith('blog-platform/'):
         return name.startswith('blog-platform/README') and name.endswith('.md')
     if name.startswith('campus-market/'):
-        return name.startswith('campus-market/docs/') or name=='campus-market/README.md'
+        return name.startswith('campus-market/docs/') or name in ('campus-market/README_cn.md','campus-market/README_en.md')
     if name in REQUIRED:
         return True
     if name in ARCHIVED or name.startswith(EXCLUDE) or '/tests/' in name or '/test/' in name:

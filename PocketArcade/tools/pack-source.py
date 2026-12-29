@@ -6,7 +6,7 @@ root=Path(__file__).resolve().parent.parent
 os.chdir(root)
 release=Path('release')
 release.mkdir(exist_ok=True)
-files=[Path(name) for name in ('README.md','README_cn.md','README_en.md','TESTING.md','.gitignore')]
+files=[Path(name) for name in ('README_cn.md','README_en.md','TESTING.md','.gitignore')]
 for folder in ('web','art','platform','tools','tests','docs'):
     files+=sorted(x for x in Path(folder).rglob('*') if x.is_file() and '__pycache__' not in x.parts)
 with ZipFile(release/'PocketArcade-source.zip','w',compression=ZIP_DEFLATED,compresslevel=9) as archive:

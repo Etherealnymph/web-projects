@@ -32,6 +32,18 @@
 
 [Source folder](https://github.com/Etherealnymph/web-projects/tree/main/skills-main/skills/deprecated)
 
+<a name="reference"></a>
+
+<details>
+<summary>Implementation and usage notes</summary>
+
+<p align="center">
+</p>
+
+Skills I no longer use. This bucket is currently empty: a retired skill is deleted, and the changeset that removes it names whatever replaced it.
+
+</details>
+
 <a name="stars"></a>
 
 ## ⭐ Star history & acknowledgements

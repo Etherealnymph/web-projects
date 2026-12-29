@@ -2,7 +2,7 @@
 
 ## PocketArcade 3.0.0 · 2026-12-29
 
-[远征玩法](../PocketArcade/README.md) · [验证步骤](../PocketArcade/TESTING.md) · [平板版](../PocketArcade/tablet/README.md)
+[远征玩法](../PocketArcade/README_cn.md) · [验证步骤](../PocketArcade/TESTING.md) · [平板版](../PocketArcade/tablet/README_cn.md)
 
 通用版有 104 款离线游戏，平板版有 103 款。在线游戏分别有 55 和 54 个入口。按「本站」「新增」等类别筛选后，应用内和浏览器两种打开方式使用原始序号。测试覆盖四个仓库的本地路径以及外部入口的模拟响应。
 
@@ -40,7 +40,7 @@
 
 2026-12-26 · Windows x64、Chrome、Android 14 模拟器。所有书籍、笔记、代码、对话和测试账户均为自制样本。
 
-[所有软件](../tools/README.md) · [使用更新](README.md) · [更新清单维护](updates/README.md) · [阅读器测试与检索性能](../FolioNest/VERIFICATION.md)
+[所有软件](../tools/README_cn.md) · [使用更新](README_cn.md) · [更新清单维护](updates/README_cn.md) · [阅读器测试与检索性能](../FolioNest/VERIFICATION.md)
 
 ## Android
 
@@ -65,7 +65,7 @@
 
 ## 复测发行文件
 
-在完整开发工作区的根目录执行，使用 PowerShell 7、Windows .NET Framework 编译器、Python 3.11 以上版本、Android SDK 和 JDK。Python 依赖见[更新清单维护](updates/README.md)。第二条命令只将发行包解到独立临时目录。它不会运行任何包内程序，也不会安装 MSI。
+在完整开发工作区的根目录执行，使用 PowerShell 7、Windows .NET Framework 编译器、Python 3.11 以上版本、Android SDK 和 JDK。Python 依赖见[更新清单维护](updates/README_cn.md)。第二条命令只将发行包解到独立临时目录。它不会运行任何包内程序，也不会安装 MSI。
 
 ```powershell
 python SuiteKit/updates/verify.py

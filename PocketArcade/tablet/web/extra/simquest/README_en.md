@@ -41,6 +41,8 @@ Select a component marker to bring the probe closer. Press F to inspect it and e
 
 **3.0.0**　[Tablet APK and ZIP](https://etherealnymph.github.io/web-projects/portal/downloads.html#pocketarcade-tablet)
 
+[Tablet APK](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/PocketArcadeTablet-3-0-0-b087f888e495d75c.apk) · [Tablet ZIP](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/PocketArcadeTablet-3-0-0-01a0a9e41fca96c0.zip)
+
 [Download center](https://etherealnymph.github.io/web-projects/portal/downloads.html)
 
 <a name="children"></a>

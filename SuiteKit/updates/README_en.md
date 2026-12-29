@@ -39,7 +39,7 @@
 
 Find the version, filename and size in the app’s JSON file, then check the package list and checksum file.
 
-[Project notes](README.md)
+[Project notes](README_cn.md#reference)
 
 <a name="stars"></a>
 

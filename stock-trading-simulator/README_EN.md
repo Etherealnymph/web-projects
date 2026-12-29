@@ -39,7 +39,7 @@
 
 Compare the intraday and monthly chart views, then match portfolio fields to the activity log. This is a simulation. External quotes require a separate API.
 
-[Quote API](../stock-quote-api/README_EN.md) · [Bundled server](backend/README_en.md) · [Project notes](README.md)
+[Quote API](../stock-quote-api/README_EN.md) · [Bundled server](backend/README_en.md) · [Project notes](README_CN.md#reference)
 
 <details>
 <summary>Detailed guide and project structure</summary>
@@ -65,12 +65,12 @@ stock-trading-simulator/
 ├─ backend/                       # FastAPI + AKShare quote service
 │  ├─ main.py
 │  ├─ requirements.txt
-│  └─ README.md
+│  └─ README_EN.md
 ├─ docs/screenshot.png
-└─ README.md / README_EN.md / README_CN.md
+└─ README_EN.md / README_EN.md / README_CN.md
 ```
 
-Original detailed notes (Chinese): [工程参考 · Implementation notes](README.md#reference).
+Original detailed notes (Chinese): [工程参考 · Implementation notes](README_CN.md#reference).
 
 ## Boundaries and notes
 

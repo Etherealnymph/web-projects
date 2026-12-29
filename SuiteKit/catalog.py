@@ -201,5 +201,5 @@ for f in Path('tools').glob('*.zip'):
 (packs/'SHA256SUMS-archive').write_text(''.join(old[n]+'  '+n+'\n' for n in sorted(old)),encoding='ascii',newline='\n')
 if old:
     readme+='\n[历史 ZIP 校验清单](SHA256SUMS-archive)仅用于核对旧版。上方表格列出当前版本。\n'
-(packs/'README.md').write_text(readme,encoding='utf8',newline='\n')
+(packs/'README_cn.md').write_text(readme,encoding='utf8',newline='\n')
 print(sum(len(g[3]) for g in groups),'apps,',len(manifest),'individual checksums')

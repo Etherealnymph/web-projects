@@ -44,7 +44,7 @@
 
 Use a video you own or have permission to save. Check its title, format and destination folder. The clients run on Windows x64 and Android 10 or later.
 
-[Project notes](README.md)
+[Project notes](README_cn.md#reference)
 
 <a name="children"></a>
 

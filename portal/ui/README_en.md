@@ -39,7 +39,7 @@
 
 Review the build inventory and run the checks with --check. Compare search and card layouts at desktop and phone widths.
 
-[Project notes](README.md)
+[Project notes](README_cn.md#reference)
 
 <a name="stars"></a>
 

@@ -32,6 +32,8 @@
 
 [SKILL.md](SKILL.md) · [Source folder](https://github.com/Etherealnymph/web-projects/tree/main/life-guide/skills/life-decision-guide)
 
+[Detailed project notes (Chinese)](README_cn.md#reference)
+
 <a name="stars"></a>
 
 ## ⭐ Star history & acknowledgements

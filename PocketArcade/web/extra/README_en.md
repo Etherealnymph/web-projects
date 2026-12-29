@@ -57,6 +57,13 @@ Rune Relay has eight maps and supports undo. In Hexbloom, locate the flower cent
 | **Rune Relay** | Move runes on eight maps to light the bridges. | [中文](guides/runes/README_cn.md) · [EN](guides/runes/README_en.md) | [Open](https://etherealnymph.github.io/web-projects/PocketArcade/web/extra/runes.html) |
 | **Hexbloom** | Plant on the hex grid and watch a bloom change control of flower centers. | [中文](guides/hex/README_cn.md) · [EN](guides/hex/README_en.md) | [Open](https://etherealnymph.github.io/web-projects/PocketArcade/web/extra/hex.html) |
 
+| Expeditions | README | Entry |
+| --- | --- | --- |
+| 云海战旗 · Cloudbanner · Standard | [中文](cloudbanner/README_cn.md) · [EN](cloudbanner/README_en.md) | [Open](https://etherealnymph.github.io/web-games/cloudbanner/) |
+| Expeditions · Shared engine · Standard | [中文](frontiers/README_cn.md) · [EN](frontiers/README_en.md) | [Open](https://etherealnymph.github.io/web-projects/PocketArcade/web/) |
+| 烬雪行 · Frostblade · Standard | [中文](frostblade/README_cn.md) · [EN](frostblade/README_en.md) | [Open](https://etherealnymph.github.io/web-games/frostblade/) |
+| 雾港行动 · Mistport · Standard | [中文](mistport/README_cn.md) · [EN](mistport/README_en.md) | [Open](https://etherealnymph.github.io/web-games/mistport/) |
+
 <a name="stars"></a>
 
 ## ⭐ Star history & acknowledgements

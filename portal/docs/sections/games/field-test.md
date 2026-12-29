@@ -8,9 +8,9 @@
 
 | 版本 | 可直接验证的变化 |
 | --- | --- |
-| [云岫列车 1.0.0](https://github.com/Etherealnymph/web-games/blob/main/railvista/README.md) | [坐到窗边](https://etherealnymph.github.io/web-games/railvista/index.html?route=sea&train=express&view=3)、[进站挑战](https://etherealnymph.github.io/web-games/railvista/index.html?mode=3&view=2) 或 [手动值乘五站](https://etherealnymph.github.io/web-games/railvista/index.html?mode=4&train=metro) |
-| [潮汐战线 1.1.0](https://github.com/Etherealnymph/web-games/blob/main/breakwater/README.md) | 初次部署默认轻松，单机可在暂停菜单切换难度。训练时电脑攻击不扣玩家和所驾载具的生命或耐久 |
-| [远空航线 1.1.0](https://github.com/Etherealnymph/web-games/blob/main/skyarc/README.md) | 从首页进入[敌机拦截](https://etherealnymph.github.io/web-games/skyarc/index.html#intercept)或[靶场投弹](https://etherealnymph.github.io/web-games/skyarc/index.html#strike)。键鼠和触摸可同时使用 |
+| [云岫列车 1.0.0](https://github.com/Etherealnymph/web-games/blob/main/railvista/README_cn.md) | [坐到窗边](https://etherealnymph.github.io/web-games/railvista/index.html?route=sea&train=express&view=3)、[进站挑战](https://etherealnymph.github.io/web-games/railvista/index.html?mode=3&view=2) 或 [手动值乘五站](https://etherealnymph.github.io/web-games/railvista/index.html?mode=4&train=metro) |
+| [潮汐战线 1.1.0](https://github.com/Etherealnymph/web-games/blob/main/breakwater/README_cn.md) | 初次部署默认轻松，单机可在暂停菜单切换难度。训练时电脑攻击不扣玩家和所驾载具的生命或耐久 |
+| [远空航线 1.1.0](https://github.com/Etherealnymph/web-games/blob/main/skyarc/README_cn.md) | 从首页进入[敌机拦截](https://etherealnymph.github.io/web-games/skyarc/index.html#intercept)或[靶场投弹](https://etherealnymph.github.io/web-games/skyarc/index.html#strike)。键鼠和触摸可同时使用 |
 
 本页记录本地游戏的测量结果。下文的版本对比仅针对《远空航线》首页的同一计时点。没有三方游戏在相同设备和场景的测试基线，玩法和画质也没有统一的倍率尺度。
 

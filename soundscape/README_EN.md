@@ -39,7 +39,7 @@
 
 Start with a scene preset. Mute one source at a time, then lower the loudest layer. The mixer offers 18 independently adjustable sources.
 
-[Project notes](README.md)
+[Project notes](README_EN.md)
 
 <details>
 <summary>Detailed guide and project structure</summary>
@@ -62,7 +62,7 @@ Every sound here is generated live with the Web Audio API. Mix rain, wind, fire,
 soundscape/
 ├─ index.html              # the whole app (synthesis, mixer, scenes, UI)
 ├─ docs/screenshot.png
-└─ README.md / README_EN.md / README_CN.md
+└─ README_EN.md / README_EN.md / README_CN.md
 ```
 
 </details>

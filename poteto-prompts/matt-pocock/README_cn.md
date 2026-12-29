@@ -1,7 +1,7 @@
 <a name="top"></a>
 
 <p align="center">
-  <a href="https://github.com/Etherealnymph/web-projects/blob/main/poteto-prompts/matt-pocock/README.md"><img src="../../.github/readme/guanlan.svg" alt="Matt Pocock 技能选集" width="96"></a>
+  <a href="https://github.com/Etherealnymph/web-projects/blob/main/poteto-prompts/matt-pocock/README_cn.md"><img src="../../.github/readme/guanlan.svg" alt="Matt Pocock 技能选集" width="96"></a>
 </p>
 
 <h1 align="center">Matt Pocock 技能选集</h1>
@@ -15,12 +15,12 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Etherealnymph/web-projects/blob/main/poteto-prompts/matt-pocock/README.md"><img src="../../.github/readme/source-cn.svg" alt="查阅资料"></a>
+  <a href="https://github.com/Etherealnymph/web-projects/blob/main/poteto-prompts/matt-pocock/README_cn.md"><img src="../../.github/readme/source-cn.svg" alt="查阅资料"></a>
 </p>
 
 <p align="center">
   <a href="https://github.com/Etherealnymph/web-projects"><img src="https://img.shields.io/github/stars/Etherealnymph/web-projects?style=flat" alt="GitHub Stars"></a>
-  <a href="https://github.com/Etherealnymph/web-projects/blob/main/poteto-prompts/matt-pocock/README.md"><img src="https://img.shields.io/badge/%E7%B1%BB%E5%9E%8B-%E5%BC%80%E5%8F%91%E4%B8%8E%E6%9E%84%E5%BB%BA%E5%B7%A5%E5%85%B7-067998" alt="开发与构建工具"></a>
+  <a href="https://github.com/Etherealnymph/web-projects/blob/main/poteto-prompts/matt-pocock/README_cn.md"><img src="https://img.shields.io/badge/%E7%B1%BB%E5%9E%8B-%E5%BC%80%E5%8F%91%E4%B8%8E%E6%9E%84%E5%BB%BA%E5%B7%A5%E5%85%B7-067998" alt="开发与构建工具"></a>
   <a href="#license"><img src="https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF-MIT-8653a4" alt="MIT"></a>
 </p>
 
@@ -30,7 +30,7 @@
 
 </div>
 
-[README.md](README.md) · [查看目录](https://github.com/Etherealnymph/web-projects/tree/main/poteto-prompts/matt-pocock)
+[README_cn.md](README_en.md#reference) · [查看目录](https://github.com/Etherealnymph/web-projects/tree/main/poteto-prompts/matt-pocock)
 
 <a name="children"></a>
 

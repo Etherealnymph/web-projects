@@ -42,7 +42,7 @@ The local AI directory links to external services. Providers manage login, billi
 
 | Project | Purpose | Files or external site |
 | --- | --- | --- |
-| AI Tools Directory | Open 9 Chinese and 4 international AI services by logo, including MiniMax China and GLM. | [Open](../../../../ai-tools/index.html) · [Guide](../../../../ai-tools/README.md) |
+| AI Tools Directory | Open 9 Chinese and 4 international AI services by logo, including MiniMax China and GLM. | [Open](../../../../ai-tools/index.html) · [Guide](../../../../ai-tools/README_en.md) |
 | Shuma AI | Model service dashboard and settings. | [hubcodex.fun](https://hubcodex.fun/dashboard) |
 | Z.ai | Online conversation and reasoning. | [chat.z.ai](https://chat.z.ai/) |
 | ClawsGo | Chat and writing with multiple models. | [app.clawsgo.cn](https://app.clawsgo.cn/chat) |

@@ -31,9 +31,9 @@ ROOMS = {
 
 
 def deep_links():
-    for page in [ASSETS / folder / "README.md" for folder in SCENES[:-1]] + [
-        ROOT / "README.md",
-        ASSETS / "campus-ride" / "README.md",
+    for page in [ASSETS / folder / "README_cn.md" for folder in SCENES[:-1]] + [
+        ROOT / "README_CN.md",
+        ASSETS / "campus-ride" / "README_cn.md",
         ASSETS / "virworld" / "SCROLLS.md",
         ROOT / "portal" / "docs" / "sections" / "sights" / "README_CN.md",
     ]:

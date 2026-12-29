@@ -34,7 +34,7 @@
 
 Install the local requirements, then inspect health and catalog responses. Use only one quote service at a time on port 8000.
 
-[Project notes](README.md)
+[Project notes](README_cn.md#reference)
 
 Run from this project directory
 

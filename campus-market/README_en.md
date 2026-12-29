@@ -39,7 +39,7 @@
 
 Search the local demo for an experience report and compare related entries. Use fictional details because demo accounts share data. The points have no cash value.
 
-[Project notes](README.md)
+[Project notes](README_cn.md#reference)
 
 Run from this project directory
 
