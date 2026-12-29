@@ -1,10 +1,40 @@
-# Local Projects
+<a name="top"></a>
 
-[简体中文](README_CN.md) · **English** · [Overview](README.md) · [All sections](../README_EN.md) · [Repository](../../../../README_EN.md)
+<p align="center">
+  <a href="https://etherealnymph.github.io/web-projects/portal/projects.html"><img src="../../../../.github/readme/guanlan.svg" alt="Project Showcase" width="96"></a>
+</p>
+
+<h1 align="center">Project Showcase</h1>
+
+<p align="center">
+  <strong>Explore tools, games and services that run locally.</strong>
+</p>
+
+<p align="center">
+  <a href="README_CN.md"><img src="../../../../.github/readme/cn-off.svg" alt="简体中文"></a> &nbsp; <a href="README_EN.md"><img src="../../../../.github/readme/en-on.svg" alt="English"></a>
+</p>
+
+<p align="center">
+  <a href="https://etherealnymph.github.io/web-projects/portal/projects.html"><img src="../../../../.github/readme/open-en.svg" alt="Open website"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Etherealnymph/web-projects"><img src="https://img.shields.io/github/stars/Etherealnymph/web-projects?style=flat" alt="GitHub Stars"></a>
+  <a href="https://etherealnymph.github.io/web-projects/portal/projects.html"><img src="https://img.shields.io/badge/Type-Web-067998" alt="Web"></a>
+  <a href="#license"><img src="https://img.shields.io/badge/License-See%20notes-8653a4" alt="See notes"></a>
+</p>
+
+<div align="center">
+
+[Parent · All Sections](../README_EN.md) &nbsp;·&nbsp; [Site index](../../../../README_EN.md) &nbsp;·&nbsp; [Home](https://etherealnymph.github.io/web-projects/) &nbsp;·&nbsp; [⭐ Star](#stars)
+
+</div>
+
+[projects.html](../../../projects.html) · [Source folder](https://github.com/Etherealnymph/web-projects/tree/main/portal/docs/sections/projects)
 
 Start with the digital oscilloscope to inspect a signal in time. Open its FFT edition to see the spectrum, then explore the Digital Filter Lab to compare filtered and original signals.
 
-[GitHub Pages](https://etherealnymph.github.io/web-projects/portal/projects.html) · [Section source](../../../projects.html) · [Local page](http://127.0.0.1:8123/portal/projects.html)
+[GitHub Pages](https://etherealnymph.github.io/web-projects/portal/projects.html) · [Section source](../../../projects.html) · [Local page](http://127.0.0.1:8123/web-projects/portal/projects.html)
 
 ## Directory (49)
 
@@ -18,7 +48,7 @@ Each card counts once even if it has multiple links. See [local setup](../../../
 | Cellarium | Compare cellular automata side by side and rewind their population history. | [Open](https://etherealnymph.github.io/web-games/cellarium/index.html) · [Guide](https://github.com/Etherealnymph/web-games/blob/main/cellarium/README.md) |
 | OrbitPix | Extract text from images and video frames, split and join videos, add title cards, bilingual subtitles and offline voiceovers. Edit images and build multi-angle views. | [Open](../../../../OrbitPix/app/index.html) · [Guide](../../../../OrbitPix/README.md) |
 | Download Center | Find 22 software packages, three skill bundles and four math practice papers by platform and format. | [Open](../../../../portal/downloads.html) · [Guide](../../../../tools/README.md) |
-| FolioNest | Listen offline, drag to turn pages, compare sources and add handwritten notes or audio. | [Open](../../../../FolioNest/index.html) · [Guide](../../../../FolioNest/README.md) |
+| FolioNest | Listen offline in English and Mandarin, read a selection aloud, turn pages by dragging, and add handwritten notes or audio. | [Open](../../../../FolioNest/index.html) · [Guide](../../../../FolioNest/README.md) |
 | InkRun | Copy whole documents or paragraphs, listen offline, edit Markdown and run code. | [Open](../../../../inkrun-online/index.html) · [Guide](../../../../InkRun/README.md) |
 | LayerPin | Keep a window on top and browse in a separate pinnable WebView2 window. | [Open](../../../../portal/downloads.html#layerpin) · [Guide](../../../../tools/README.md) |
 | StreamHarbor | Download web videos on Windows and Android. | [Open](../../../../portal/downloads.html#streamharbor) · [Guide](../../../../streamharbor/README.md) |
@@ -50,7 +80,6 @@ Each card counts once even if it has multiple links. See [local setup](../../../
 | Field Drift | Fly through E, D, B and H fields, compare slices and tackle seven missions. | [Source](https://etherealnymph.github.io/web-education/field-drift/index.html) · [Guide](https://github.com/Etherealnymph/web-education/blob/main/field-drift/README_EN.md) |
 | Sea War | Real-time territory play with optional multiplayer. | [Source](https://etherealnymph.github.io/web-games/seawar/index.html) · [Guide (中文)](https://github.com/Etherealnymph/web-games/blob/main/seawar/README.md) |
 | War Simulator | A browser strategy simulation. | [Source](https://etherealnymph.github.io/web-games/war-simulator/index.html) · [Guide](https://github.com/Etherealnymph/web-games/blob/main/war-simulator/README.md) |
-| Lucky Slots | A lightweight reel game. | [Source](https://etherealnymph.github.io/web-games/lucky-slots/index.html) · [Guide](https://github.com/Etherealnymph/web-games/blob/main/lucky-slots/README.md) |
 | Cat Playground | Interact with an animated cat. | [Source](https://etherealnymph.github.io/web-games/cat-playground/index.html) · [Guide](https://github.com/Etherealnymph/web-games/blob/main/cat-playground/README.md) |
 | Homework Collection | Open the first or third assignment. | [ai-tools/homework-1.html](../../../../ai-tools/homework-1.html) · [ai-tools/homework-3.html](../../../../ai-tools/homework-3.html) |
 | Fourier Legacy Lab | Compare the earlier Fourier experiment with the contour tool. | [Source](https://etherealnymph.github.io/web-education/fourier-contour/legacy.html) |
@@ -65,3 +94,36 @@ Each card counts once even if it has multiple links. See [local setup](../../../
 ## Related sections
 
 [Chip Workbench](../workbench/README_EN.md) · [Games](../games/README_EN.md) · [Study & Competitions](../learning-quiz/README_EN.md)
+
+<a name="stars"></a>
+
+## ⭐ Star history & acknowledgements
+
+If this project helped you, [⭐ Star web-projects on GitHub](https://github.com/Etherealnymph/web-projects).
+
+The chart and portraits below cover the main web-projects repository.
+
+<p align="center">
+  <a href="https://www.star-history.com/#Etherealnymph/web-projects&amp;Date">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Etherealnymph/web-projects&amp;type=Date&amp;theme=dark">
+      <img src="https://api.star-history.com/svg?repos=Etherealnymph/web-projects&amp;type=Date" width="660" alt="Star history of the main repository">
+    </picture>
+  </a>
+</p>
+
+### Thanks to the contributors
+
+<p align="center">
+  <a href="https://github.com/Etherealnymph/web-projects/graphs/contributors"><img src="https://contrib.rocks/image?repo=Etherealnymph/web-projects" alt="Guanlan contributors"></a>
+</p>
+
+[Contributors](https://github.com/Etherealnymph/web-projects/graphs/contributors) · [Report an issue](https://github.com/Etherealnymph/web-projects/issues) · [Maintainer](https://github.com/Etherealnymph)
+
+<a name="license"></a>
+
+## 📄 License
+
+This directory has no blanket open-source license. Check individual file notices and ask the author before reusing material without stated terms.
+
+[↑ Back to top](#top)

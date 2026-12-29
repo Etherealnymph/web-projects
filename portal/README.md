@@ -1,10 +1,12 @@
 # 观澜门户
 
+[简体中文](README_cn.md) · [English](README_en.md) · [打开网站 / Open website](https://etherealnymph.github.io/web-projects/)
+
 [首页](../index.html) · [分区索引](docs/sections/README.md) · [全站搜索](search.html) · [下载中心](downloads.html)
 
 从仓库根目录运行 `python ../web-education/courses/serve.py`，然后打开[本地首页](http://127.0.0.1:8123/)。
 
-[景点](sights.html) 收录三所校园和四幅画，均可双击离线打开。按 G 预约站点缓停，Y 切换天气，N 切换循环或单圈。每个项目有独立的入口、封面和收藏。三所学校分别维护场景，画卷共用 [Virworld](https://github.com/Etherealnymph/web-assets/blob/main/virworld/SCROLLS.md)，七处景点共用 [campus-ride](https://github.com/Etherealnymph/web-assets/blob/main/campus-ride/README.md) 的行驶与天气逻辑。详见[游览说明](docs/sections/sights/README_CN.md)。
+[景点](sights.html) 收录六座校园和四幅画，均可双击离线打开。按 G 预约站点缓停，Y 切换天气，N 切换循环或单圈。校园按 C 选联游线路，J 更改时段，H 更改季节，M 指路，V 沿路走。每个项目有独立的入口、封面和收藏。校园按校区分别维护场景，画卷共用 [Virworld](https://github.com/Etherealnymph/web-assets/blob/main/virworld/SCROLLS.md)，十处景点共用 [campus-ride](https://github.com/Etherealnymph/web-assets/blob/main/campus-ride/README.md) 的行驶与天气逻辑。详见[游览说明](docs/sections/sights/README_CN.md)。
 
 ## 更新入口
 
@@ -13,3 +15,17 @@
 - [下载中心](downloads.html) 直接引用 [tools](../tools/README.md) 的 ZIP。替换包后同步更新文件名、大小和 [校验清单](../tools/SHA256SUMS)。单独提供的 APK、MSI 和便携包保存在 [assets/downloads](assets/downloads/)。
 
 安装 Python Playwright 并准备好 Chrome 后，在仓库根目录运行 `python portal/tests/portal.py` 检查链接、下载包和浏览器布局。更多细节见[门户维护说明](assets/README_CN.md)。
+
+<a name="children"></a>
+
+## 子项目与独立入口
+
+| 项目 | 用途 | README | 入口 |
+| --- | --- | --- | --- |
+| **主题分区** | 按主题进入 12 个分区，查看各分区的站内项目和外部资料。 | [中文](docs/sections/README_CN.md) · [EN](docs/sections/README_EN.md) | [打开](https://etherealnymph.github.io/web-projects/index.html) |
+| **网站改版对照** | 拖动分隔线或按方向键，对照首页与工具界面改版前后的布局。 | [中文](docs/compare/README_cn.md) · [EN](docs/compare/README_en.md) | [打开](https://etherealnymph.github.io/web-projects/portal/docs/compare/index.html) |
+| **全站搜索** | 输入项目名或关键词，选择搜索结果进入相应工程。 | [中文](docs/search/README_cn.md) · [EN](docs/search/README_en.md) | [打开](https://etherealnymph.github.io/web-projects/portal/search.html) |
+| **本地服务指南** | 查阅知集、博客和行情接口的运行环境与本机入口。 | [中文](docs/local-services/README_cn.md) · [EN](docs/local-services/README_en.md) | [打开](https://etherealnymph.github.io/web-projects/portal/local-services.html) |
+| **软件下载与校验** | 按设备挑选 APK、MSI 或 ZIP，下载后核对相应的 SHA-256。 | [中文](docs/downloads/README_cn.md) · [EN](docs/downloads/README_en.md) | [打开](https://etherealnymph.github.io/web-projects/portal/downloads.html) |
+| **应用更新记录** | 按应用查阅版本、更新日期、文件名和校验信息。 | [中文](updates/README_cn.md) · [EN](updates/README_en.md) | [文件](https://github.com/Etherealnymph/web-projects/tree/main/portal/updates) |
+| **Guanlan Portal · 验证与回归<br>`tests`** | 按文件名查找界面、交互或数据验证用例，结合所属工程的运行说明查看测试前提。 | [中文](tests/README_cn.md) · [EN](tests/README_en.md) | [文件](https://github.com/Etherealnymph/web-projects/tree/main/portal/tests) |

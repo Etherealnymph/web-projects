@@ -1,3 +1,5 @@
+[简体中文](README_cn.md) · [English](README_en.md) · [查阅资料 / View files](https://github.com/Etherealnymph/web-projects/tree/main/skills-main)
+
 <p>
   <a href="https://www.aihero.dev/s/skills-newsletter">
     <picture>

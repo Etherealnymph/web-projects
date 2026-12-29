@@ -18,6 +18,8 @@ main{flex:1;min-width:0}
 .sub-hero h1{margin:17px 0 12px;font:700 clamp(44px,3.9vw,68px)/1.2 var(--serif);letter-spacing:.045em}
 .sub-hero p{max-width:min(51vw,680px);font-size:clamp(14px,1.13vw,18px);letter-spacing:.02em;text-wrap:pretty;color:color-mix(in srgb,var(--text) 83%,transparent)}
 .terms-link{margin-top:13px;font-weight:600}
+.campus-guides{display:flex;flex-wrap:wrap;gap:0 clamp(10px,3.1vw,38px);margin-top:6px}
+.campus-guides .terms-link{margin:0;min-height:44px;gap:6px}
 .collection{padding-block:36px 66px}
 .collection-head,.collection-head h2{display:flex;align-items:center;gap:13px}
 .collection-head{justify-content:space-between}
@@ -184,4 +186,30 @@ main{flex:1;min-width:0}
   .chip-filter.active .count{animation:gl-reveal .27s ease-out}
   .course-cards li::after{transition:translate .18s ease}
   .course-cards li:is(:hover,:focus-within)::after{translate:2px -2px}
+}
+
+/* Seasonal walk links lead straight to the place, light and season shown. */
+#seasonWalks{margin-top:46px;scroll-margin-top:96px}
+#seasonWalks .collection-head{flex-wrap:wrap;gap:8px 24px;margin-bottom:18px}
+#seasonWalks .collection-head span{color:var(--text-muted);font-size:14px}
+.walk-scenes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:19px}
+.walk-scenes a{display:grid;align-items:end;overflow:hidden;border-radius:12px;isolation:isolate;background:#283847;color:white}
+.walk-scenes :is(img,span){grid-area:1/1;min-width:0;width:100%}
+.walk-scenes img{height:100%;object-fit:cover;aspect-ratio:1.48;z-index:-1}
+.walk-scenes span{display:grid;gap:3px;padding:54px 16px 14px;font:700 clamp(16px,1.25vw,20px)/1.48 var(--serif);text-shadow:0 1px 5px #08192999;background:linear-gradient(transparent,#071421ad 44%,#071421dc)}
+.walk-scenes small{font:500 13px/1.46 var(--sans,sans-serif);letter-spacing:.09em;color:#ffebc5}
+.walk-scenes a:focus-visible,.walk-scenes a:hover{outline:2px solid var(--border-focus);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+  .walk-scenes img{transition:transform .32s}
+  .walk-scenes a:is(:hover,:focus-visible) img{transform:scale(1.046)}
+}
+@media(max-width:860px){
+  .walk-scenes{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .walk-scenes img{aspect-ratio:1.55}
+}
+@media(max-width:520px){
+  .walk-scenes{gap:10px}
+  .walk-scenes img{aspect-ratio:1.05}
+  .walk-scenes span{padding:44px 10px 10px;font-size:15px}
+  .walk-scenes small{font-size:12px}
 }

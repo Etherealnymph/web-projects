@@ -1,10 +1,40 @@
-# 本地项目
+<a name="top"></a>
 
-**简体中文** · [English](README_EN.md) · [概览](README.md) · [分区索引](../README_CN.md) · [总说明](../../../../README_CN.md)
+<p align="center">
+  <a href="https://etherealnymph.github.io/web-projects/portal/projects.html"><img src="../../../../.github/readme/guanlan.svg" alt="本地项目" width="96"></a>
+</p>
+
+<h1 align="center">本地项目</h1>
+
+<p align="center">
+  <strong>浏览工具、游戏和可独立启动的服务。</strong>
+</p>
+
+<p align="center">
+  <a href="README_CN.md"><img src="../../../../.github/readme/cn-on.svg" alt="简体中文"></a> &nbsp; <a href="README_EN.md"><img src="../../../../.github/readme/en-off.svg" alt="English"></a>
+</p>
+
+<p align="center">
+  <a href="https://etherealnymph.github.io/web-projects/portal/projects.html"><img src="../../../../.github/readme/open-cn.svg" alt="打开网站"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Etherealnymph/web-projects"><img src="https://img.shields.io/github/stars/Etherealnymph/web-projects?style=flat" alt="GitHub Stars"></a>
+  <a href="https://etherealnymph.github.io/web-projects/portal/projects.html"><img src="https://img.shields.io/badge/%E7%B1%BB%E5%9E%8B-Web-067998" alt="Web"></a>
+  <a href="#license"><img src="https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF-%E8%A7%81%E8%AF%B4%E6%98%8E-8653a4" alt="见说明"></a>
+</p>
+
+<div align="center">
+
+[上级 · 主题分区](../README_CN.md) &nbsp;·&nbsp; [站内目录](../../../../README_CN.md) &nbsp;·&nbsp; [观澜首页](https://etherealnymph.github.io/web-projects/) &nbsp;·&nbsp; [⭐ Star](#stars)
+
+</div>
+
+[projects.html](../../../projects.html) · [查看目录](https://github.com/Etherealnymph/web-projects/tree/main/portal/docs/sections/projects)
 
 想看同一个信号的两种表示，可以先用数字存储示波器观察时域，再切到 FFT 版看频谱。继续打开数字滤波实验室，对比滤波前后的变化。
 
-[GitHub Pages](https://etherealnymph.github.io/web-projects/portal/projects.html) · [分区源码](../../../projects.html) · [本地打开](http://127.0.0.1:8123/portal/projects.html)
+[GitHub Pages](https://etherealnymph.github.io/web-projects/portal/projects.html) · [分区源码](../../../projects.html) · [本地打开](http://127.0.0.1:8123/web-projects/portal/projects.html)
 
 ## 项目清单 (49)
 
@@ -18,7 +48,7 @@
 | Cellarium · 生命游戏 | 并排比较两种细胞演化规则，沿种群曲线回到任意一代。 | [打开](https://etherealnymph.github.io/web-games/cellarium/index.html) · [说明](https://github.com/Etherealnymph/web-games/blob/main/cellarium/README.md) |
 | OrbitPix · 影像工作室 | 离线提取照片、视频中的文字。剪辑、拼接视频，插入封面，生成双语字幕和离线配音。支持照片建模、抠图、修补和放大。 | [打开](../../../../OrbitPix/app/index.html) · [说明](../../../../OrbitPix/README.md) |
 | 下载中心 | 下载 22 款软件、3 个技能包和 4 份数学竞赛练习卷，按平台选择安装包或源码。 | [打开](../../../../portal/downloads.html) · [说明](../../../../tools/README.md) |
-| FolioNest | 离线听书、跟手翻页和 AI 找书。支持紧凑书架、分层白板与随页录音。 | [打开](../../../../FolioNest/index.html) · [说明](../../../../FolioNest/README.md) |
+| FolioNest | 中英文离线听书、跟手翻页和 AI 找书。可朗读选文、切换英文音色，支持分层白板与随页录音。 | [打开](../../../../FolioNest/index.html) · [说明](../../../../FolioNest/README.md) |
 | InkRun · 文档与代码编辑器 | 按文件名 A–Z 排序，一键复制全文或段落，离线朗读、写 Markdown、预览网页和运行代码。 | [打开](../../../../inkrun-online/index.html) · [说明](../../../../InkRun/README.md) |
 | LayerPin | 固定任意窗口，在可独立置顶的内嵌浏览器中查看网页。 | [打开](../../../../portal/downloads.html#layerpin) · [说明](../../../../tools/README.md) |
 | StreamHarbor | 在 Windows 或 Android 上解析视频链接，下载到本机。 | [打开](../../../../portal/downloads.html#streamharbor) · [说明](../../../../streamharbor/README.md) |
@@ -50,7 +80,6 @@
 | Field Drift | 三维探测 E、D、B、H 矢量场、记录截面读数，挑战七组电磁任务。 | [源码](https://etherealnymph.github.io/web-education/field-drift/index.html) · [说明](https://github.com/Etherealnymph/web-education/blob/main/field-drift/README_CN.md) |
 | 怒海争锋 | 即时海域策略游戏，支持鼠标与触屏操作。 | [源码](https://etherealnymph.github.io/web-games/seawar/index.html) · [说明](https://github.com/Etherealnymph/web-games/blob/main/seawar/README.md) |
 | 铁血战线 | 战争模拟和策略对抗游戏，体验部队部署与战局推进。 | [源码](https://etherealnymph.github.io/web-games/war-simulator/index.html) · [说明](https://github.com/Etherealnymph/web-games/blob/main/war-simulator/README.md) |
-| 幸运老虎机 | 轻量化老虎机小游戏，适合短时间休闲娱乐。 | [源码](https://etherealnymph.github.io/web-games/lucky-slots/index.html) · [说明](https://github.com/Etherealnymph/web-games/blob/main/lucky-slots/README.md) |
 | 咪 · 有猫在就不一样 | 以猫咪为主题的互动娱乐页面。 | [源码](https://etherealnymph.github.io/web-games/cat-playground/index.html) · [说明](https://github.com/Etherealnymph/web-games/blob/main/cat-playground/README.md) |
 | 作业页面集合 | 课程或实验作业页面入口，保留原文件名便于追踪。 | [ai-tools/homework-1.html](../../../../ai-tools/homework-1.html) · [ai-tools/homework-3.html](../../../../ai-tools/homework-3.html) |
 | 傅里叶实验页面 | 早期傅里叶相关实验页面，适合与新版轮廓实验室对照使用。 | [源码](https://etherealnymph.github.io/web-education/fourier-contour/legacy.html) |
@@ -65,3 +94,36 @@
 ## 相关分区
 
 [芯片工作台](../workbench/README_CN.md) · [游戏分区](../games/README_CN.md) · [学习题库](../learning-quiz/README_CN.md)
+
+<a name="stars"></a>
+
+## ⭐ Star 趋势与认可
+
+如果这个项目对你有用，欢迎[⭐ 给 web-projects 点 Star](https://github.com/Etherealnymph/web-projects)。
+
+下图和头像来自主站 web-projects，统计范围为整个仓库。
+
+<p align="center">
+  <a href="https://www.star-history.com/#Etherealnymph/web-projects&amp;Date">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Etherealnymph/web-projects&amp;type=Date&amp;theme=dark">
+      <img src="https://api.star-history.com/svg?repos=Etherealnymph/web-projects&amp;type=Date" width="660" alt="主站仓库 Star 历史">
+    </picture>
+  </a>
+</p>
+
+### 感谢贡献者
+
+<p align="center">
+  <a href="https://github.com/Etherealnymph/web-projects/graphs/contributors"><img src="https://contrib.rocks/image?repo=Etherealnymph/web-projects" alt="观澜主站贡献者"></a>
+</p>
+
+[贡献记录](https://github.com/Etherealnymph/web-projects/graphs/contributors) · [提交反馈](https://github.com/Etherealnymph/web-projects/issues) · [项目维护者](https://github.com/Etherealnymph)
+
+<a name="license"></a>
+
+## 📄 许可证
+
+本目录未声明统一的开源许可证。复用前请核对各文件的授权，未注明的部分请先联系作者。
+
+[↑ 回到顶部](#top)

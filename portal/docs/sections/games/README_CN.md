@@ -1,10 +1,40 @@
-# 游戏分区
+<a name="top"></a>
 
-**简体中文** · [English](README_EN.md) · [概览](README.md) · [分区索引](../README_CN.md) · [总说明](../../../../README_CN.md)
+<p align="center">
+  <a href="https://etherealnymph.github.io/web-projects/portal/games.html"><img src="../../../../.github/readme/guanlan.svg" alt="游戏分区" width="96"></a>
+</p>
+
+<h1 align="center">游戏分区</h1>
+
+<p align="center">
+  <strong>按题材浏览驾驶、探索与交互实验。</strong>
+</p>
+
+<p align="center">
+  <a href="README_CN.md"><img src="../../../../.github/readme/cn-on.svg" alt="简体中文"></a> &nbsp; <a href="README_EN.md"><img src="../../../../.github/readme/en-off.svg" alt="English"></a>
+</p>
+
+<p align="center">
+  <a href="https://etherealnymph.github.io/web-projects/portal/games.html"><img src="../../../../.github/readme/open-cn.svg" alt="打开网站"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Etherealnymph/web-projects"><img src="https://img.shields.io/github/stars/Etherealnymph/web-projects?style=flat" alt="GitHub Stars"></a>
+  <a href="https://etherealnymph.github.io/web-projects/portal/games.html"><img src="https://img.shields.io/badge/%E7%B1%BB%E5%9E%8B-Web-067998" alt="Web"></a>
+  <a href="#license"><img src="https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF-%E8%A7%81%E8%AF%B4%E6%98%8E-8653a4" alt="见说明"></a>
+</p>
+
+<div align="center">
+
+[上级 · 主题分区](../README_CN.md) &nbsp;·&nbsp; [站内目录](../../../../README_CN.md) &nbsp;·&nbsp; [观澜首页](https://etherealnymph.github.io/web-projects/) &nbsp;·&nbsp; [⭐ Star](#stars)
+
+</div>
+
+[games.html](../../../games.html) · [查看目录](https://github.com/Etherealnymph/web-projects/tree/main/portal/docs/sections/games)
 
 先在「逐潮」的自由航行模式练习跳台，或打开「群岛前线」，部署编队后开始计分。想快速玩一局跑酷，可以选择「霓虹疾驰」。
 
-[GitHub Pages](https://etherealnymph.github.io/web-projects/portal/games.html) · [分区源码](../../../games.html) · [本地打开](http://127.0.0.1:8123/portal/games.html)
+[GitHub Pages](https://etherealnymph.github.io/web-projects/portal/games.html) · [分区源码](../../../games.html) · [本地打开](http://127.0.0.1:8123/web-projects/portal/games.html)
 
 [![游戏分区 · Games](../../guanlan-games.jpg)](https://etherealnymph.github.io/web-projects/portal/games.html)
 
@@ -22,6 +52,9 @@
 
 | 项目 | 用途 | 资料或外站 |
 | --- | --- | --- |
+| 雾港行动 · Mistport | 潜入三个港区，搜索密钥，守住信标。带着改装装备继续接高危合约，或在风暴前撤离。 | [打开](https://etherealnymph.github.io/web-games/mistport/index.html) · [说明](https://github.com/Etherealnymph/web-games/blob/main/mistport/README.md) |
+| 烬雪行 · Frostblade | 选剑派闯五重山门。看准敌人出招的瞬间弹反，接回风斩穿过敌阵，再叠加心法迎战灯主。 | [打开](https://etherealnymph.github.io/web-games/frostblade/index.html) · [说明](https://github.com/Etherealnymph/web-games/blob/main/frostblade/README.md) |
+| 云海战旗 · Cloudbanner | 从 14 张牌中挑选 8 张，率军争夺三路风井。拖动小队换路支援，突破敌堡。 | [打开](https://etherealnymph.github.io/web-games/cloudbanner/index.html) · [说明](https://github.com/Etherealnymph/web-games/blob/main/cloudbanner/README.md) |
 | 云岫列车 · RailVista | 在 20 条中国大陆铁路上选择 40 套编组。12 个机位共用驾驶台，手动发车，回中惰行或按 E 定速，进站后可下车走走。沿线可收集 264 枚车站印章。 | [打开](https://etherealnymph.github.io/web-games/railvista/index.html) · [说明](https://github.com/Etherealnymph/web-games/blob/main/railvista/README.md) |
 | 潮汐战线 · Breakwater | 选择难度，率小队逐段推进，调坦克支援或从航母起飞。单机 100 对 100，局域网 25 对 25。 | [打开](https://etherealnymph.github.io/web-games/breakwater/index.html) · [说明](https://github.com/Etherealnymph/web-games/blob/main/breakwater/README.md) |
 | 远空航线 · SkyArc | 149 座机场、4 款机型、8 种任务。巡航看地标，或从城市上空突围，跟随投弹小窗观察落点。 | [打开](https://etherealnymph.github.io/web-games/skyarc/index.html) · [说明](https://github.com/Etherealnymph/web-games/blob/main/skyarc/README.md) |
@@ -48,7 +81,6 @@
 | 霓虹疾驰 · NEON RUSH | 在霓虹赛道躲避障碍、收集能量核心。 | [源码](https://etherealnymph.github.io/web-games/neon-rush-3d/index.html) |
 | 怒海争锋 | 即时海域策略游戏，支持鼠标与触屏操作。 | [源码](https://etherealnymph.github.io/web-games/seawar/index.html) · [说明](https://github.com/Etherealnymph/web-games/blob/main/seawar/README.md) |
 | 铁血战线 | 战争模拟和策略对抗游戏，体验部队部署与战局推进。 | [源码](https://etherealnymph.github.io/web-games/war-simulator/index.html) |
-| 幸运老虎机 | 轻量化老虎机小游戏，适合短时间休闲娱乐。 | [源码](https://etherealnymph.github.io/web-games/lucky-slots/index.html) |
 | 澜港 · Virworld | 在滨水城市步行、驾驶和飞行，穿过澄江跨海桥，登上观景厅拍摄明信片。 | [打开](https://etherealnymph.github.io/web-assets/virworld/index.html) · [说明](https://github.com/Etherealnymph/web-assets/blob/main/virworld/README.md) |
 | 画卷之门 · Virworld | 乘云轨游览四幅画，33 站可预约下车。切换七种天气，步行、进屋、泛舟、航拍或对照原卷。 | [打开](https://etherealnymph.github.io/web-assets/virworld/paintings.html) · [说明](https://github.com/Etherealnymph/web-assets/blob/main/virworld/README.md) |
 
@@ -60,3 +92,36 @@
 ## 相关分区
 
 [本地项目](../projects/README_CN.md) · [个人项目](../personal-projects/README_CN.md)
+
+<a name="stars"></a>
+
+## ⭐ Star 趋势与认可
+
+如果这个项目对你有用，欢迎[⭐ 给 web-projects 点 Star](https://github.com/Etherealnymph/web-projects)。
+
+下图和头像来自主站 web-projects，统计范围为整个仓库。
+
+<p align="center">
+  <a href="https://www.star-history.com/#Etherealnymph/web-projects&amp;Date">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Etherealnymph/web-projects&amp;type=Date&amp;theme=dark">
+      <img src="https://api.star-history.com/svg?repos=Etherealnymph/web-projects&amp;type=Date" width="660" alt="主站仓库 Star 历史">
+    </picture>
+  </a>
+</p>
+
+### 感谢贡献者
+
+<p align="center">
+  <a href="https://github.com/Etherealnymph/web-projects/graphs/contributors"><img src="https://contrib.rocks/image?repo=Etherealnymph/web-projects" alt="观澜主站贡献者"></a>
+</p>
+
+[贡献记录](https://github.com/Etherealnymph/web-projects/graphs/contributors) · [提交反馈](https://github.com/Etherealnymph/web-projects/issues) · [项目维护者](https://github.com/Etherealnymph)
+
+<a name="license"></a>
+
+## 📄 许可证
+
+本目录未声明统一的开源许可证。复用前请核对各文件的授权，未注明的部分请先联系作者。
+
+[↑ 回到顶部](#top)

@@ -1,18 +1,50 @@
+<a name="top"></a>
+
+<p align="center">
+  <a href="https://etherealnymph.github.io/web-projects/portal/local-services.html#stock-quote-api"><img src="../.github/readme/guanlan.svg" alt="Stock Quote API" width="106"></a>
+</p>
+
+<h1 align="center">Stock Quote API</h1>
+
+<p align="center">
+  <strong>Serve a symbol list, quote snapshots and a health check to a local dashboard.</strong>
+</p>
+
+<p align="center">
+  <a href="README_CN.md"><img src="../.github/readme/cn-off.svg" alt="简体中文"></a> &nbsp; <a href="README_EN.md"><img src="../.github/readme/en-on.svg" alt="English"></a>
+</p>
+
+<p align="center">
+  <a href="https://etherealnymph.github.io/web-projects/portal/local-services.html#stock-quote-api"><img src="../.github/readme/setup-en.svg" alt="Setup guide"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Etherealnymph/web-projects"><img src="https://img.shields.io/github/stars/Etherealnymph/web-projects?style=flat" alt="GitHub Stars"></a>
+  <a href="https://etherealnymph.github.io/web-projects/portal/local-services.html#stock-quote-api"><img src="https://img.shields.io/badge/Platform-FastAPI-067998" alt="FastAPI"></a>
+  <a href="#license"><img src="https://img.shields.io/badge/License-See%20notes-8653a4" alt="See notes"></a>
+</p>
+
 <div align="center">
 
-![Hosting](https://img.shields.io/badge/Hosting-Server%20side-8b5cf6?style=flat-square) [![Portal](https://img.shields.io/badge/Portal-All_Projects-6e7781?style=flat-square)](https://etherealnymph.github.io/web-projects/index.html#projects) ![Stack](https://img.shields.io/badge/Stack-Python%20%7C%20FastAPI-3776ab?style=flat-square)
-
-# Stock Quote API
-
-**The FastAPI + AKShare quote service behind the stock trading simulator.**
-
-[![English](https://img.shields.io/badge/English-README__EN-2f6feb?style=flat-square)](README_EN.md) [![中文](https://img.shields.io/badge/%E4%B8%AD%E6%96%87-README__CN-d1492f?style=flat-square)](README_CN.md) [![README](https://img.shields.io/badge/README-index-6e7781?style=flat-square)](README.md)
-
-**English** · [简体中文](README_CN.md) · [README index](README.md) · [All projects](../README.md)
-
-
+[Site index](../README_EN.md) &nbsp;·&nbsp; [Download center](https://etherealnymph.github.io/web-projects/portal/downloads.html) &nbsp;·&nbsp; [Files](https://github.com/Etherealnymph/web-projects/tree/main/stock-quote-api) &nbsp;·&nbsp; [⭐ Star](#stars)
 
 </div>
+
+## Start here
+
+Start FastAPI and check /api/health before inspecting the schema returned by /api/stocks. The service briefly caches snapshots from an external data source.
+
+[Project notes](README.md)
+
+Run from this project directory
+
+```sh
+python -m pip install -r requirements.txt
+python -m uvicorn main:app --host 127.0.0.1 --port 8000
+```
+
+<details>
+<summary>Detailed guide and project structure</summary>
 
 ## Overview
 
@@ -25,58 +57,52 @@ Three endpoints over AKShare's Eastmoney snapshot: a health probe, a catalogue o
 - CORS enabled for the static front end; host and port are configurable.
 - Small dependency surface: FastAPI, uvicorn and AKShare.
 
-## Live entry
-
-| Entry | Link |
-| --- | --- |
-| Project portal | [etherealnymph.github.io/web-projects/index.html#projects](https://etherealnymph.github.io/web-projects/index.html#projects) |
-| Hosted page | *Not on GitHub Pages — it is a Python API, not a static page* |
-| Local | `pip install -r requirements.txt`, then `uvicorn main:app --reload --host 127.0.0.1 --port 8000`; check `http://127.0.0.1:8000/api/health`. |
-
 ## Project structure
 
 ```text
 stock-quote-api/
 ├─ main.py            # FastAPI app and AKShare adapter
 ├─ requirements.txt
-├─ README_ORIGINAL.md  # original backend notes
 └─ README.md / README_EN.md / README_CN.md
 ```
 
-Original detailed notes (Chinese): [README_ORIGINAL.md](README_ORIGINAL.md).
+Original detailed notes (Chinese): [工程参考 · Implementation notes](README.md#reference).
 
 ## Boundaries and notes
 
 - Upstream quote availability depends on Eastmoney, trading hours and request rate; a 502 from AKShare is an upstream failure, not a backend bug.
 
-## Other projects
+</details>
 
-| Project | README | Live page |
-| --- | --- | --- |
-| **Analog Atlas** / 硅海图谱 | [README](https://github.com/Etherealnymph/web-education/blob/main/analog-atlas/README.md) | [Open](https://etherealnymph.github.io/web-education/analog-atlas/) |
-| **Bilingual Dictionary** / 中英双语词典 | [README](https://github.com/Etherealnymph/web-education/blob/main/bilingual-dictionary/README.md) | [Open](https://etherealnymph.github.io/web-education/bilingual-dictionary/) |
-| **Blog Platform** / 博客平台 | [README](../blog-platform/README.md) | — *(server-side)* |
-| **Circuit Lab** / 观澜电路 | [README](https://github.com/Etherealnymph/web-education/blob/main/circuit-lab/README.md) | [Open](https://etherealnymph.github.io/web-education/circuit-lab/) |
-| **Field Drift** / 场海 | [README](https://github.com/Etherealnymph/web-education/blob/main/field-drift/README.md) | [Open](https://etherealnymph.github.io/web-education/field-drift/) |
-| **Fourier Contour** / 圆上之圆 | [README](https://github.com/Etherealnymph/web-education/blob/main/fourier-contour/README.md) | [Open](https://etherealnymph.github.io/web-education/fourier-contour/) |
-| **GM/ID Studio** / GM/ID 设计工作台 | [README](https://github.com/Etherealnymph/web-education/blob/main/gm-id-studio/README.md) | [Open](https://etherealnymph.github.io/web-education/gm-id-studio/dist/GM-ID-Studio.html) |
-| **Insight Space** / 体悟集 | [README](../insight-space/README.md) | [Open](https://etherealnymph.github.io/web-projects/insight-space/) |
-| **Life Guide** / 高性价比人生指南 | [README](../life-guide/README.md) | [Open](https://etherealnymph.github.io/web-projects/life-guide/) |
-| **Logic Loom** / 逻辑织机 | [README](https://github.com/Etherealnymph/web-education/blob/main/logic-loom/README.md) | [Open](https://etherealnymph.github.io/web-education/logic-loom/) |
-| **Math Competition** / 大学生数学竞赛 | [README](https://github.com/Etherealnymph/web-education/blob/main/math-competition/README.md) | [Open](https://etherealnymph.github.io/web-education/math-competition/web/) |
-| **Mini World** / 迷你世界 | [README](https://github.com/Etherealnymph/web-games/blob/main/mini-world/README.md) | [Open](https://etherealnymph.github.io/web-games/mini-world/) |
-| **Number Sense Trainer** / 数感训练场 | [README](https://github.com/Etherealnymph/web-education/blob/main/number-sense-trainer/README.md) | [Open](https://etherealnymph.github.io/web-education/number-sense-trainer/index.html) |
-| **Semiconductor Devices** / 半导体物理与器件 | [README](https://github.com/Etherealnymph/web-education/blob/main/semiconductor-devices/README.md) | [Open](https://etherealnymph.github.io/web-education/semiconductor-devices/) |
-| **Silicon Notes** / 硅间札记 | [README](https://github.com/Etherealnymph/web-education/blob/main/silicon-notes/README.md) | [Open](https://etherealnymph.github.io/web-education/silicon-notes/) |
-| **Tidal Soundscape** / 潮汐声景 | [README](../soundscape/README.md) | [Open](https://etherealnymph.github.io/web-projects/soundscape/) |
-| **SPICE RF Calculator** / TSMC RF 器件计算器 | [README](https://github.com/Etherealnymph/web-education/blob/main/spice-rf-calculator/README.md) | [Open](https://etherealnymph.github.io/web-education/spice-rf-calculator/spice-rf-calculator.html) |
-| **Stock Trading Simulator** / 股市训练场 | [README](../stock-trading-simulator/README.md) | [Open](https://etherealnymph.github.io/web-projects/stock-trading-simulator/stock-trading-simulator.html) |
+<a name="stars"></a>
 
+## ⭐ Star history & acknowledgements
 
-More single-page labs, games and tools are listed in the [repository README](../README.md).
+If this project helped you, [⭐ Star web-projects on GitHub](https://github.com/Etherealnymph/web-projects).
 
-## Author
+The chart and portraits below cover the main web-projects repository.
 
-**Etherealnymph**
+<p align="center">
+  <a href="https://www.star-history.com/#Etherealnymph/web-projects&amp;Date">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Etherealnymph/web-projects&amp;type=Date&amp;theme=dark">
+      <img src="https://api.star-history.com/svg?repos=Etherealnymph/web-projects&amp;type=Date" width="660" alt="Star history of the main repository">
+    </picture>
+  </a>
+</p>
 
-More projects: [web-projects](https://github.com/Etherealnymph/web-projects) · [portal](https://etherealnymph.github.io/web-projects/index.html#projects)
+### Thanks to the contributors
+
+<p align="center">
+  <a href="https://github.com/Etherealnymph/web-projects/graphs/contributors"><img src="https://contrib.rocks/image?repo=Etherealnymph/web-projects" alt="Guanlan contributors"></a>
+</p>
+
+[Contributors](https://github.com/Etherealnymph/web-projects/graphs/contributors) · [Report an issue](https://github.com/Etherealnymph/web-projects/issues) · [Maintainer](https://github.com/Etherealnymph)
+
+<a name="license"></a>
+
+## 📄 License
+
+This directory has no blanket open-source license. Check individual file notices and ask the author before reusing material without stated terms.
+
+[↑ Back to top](#top)

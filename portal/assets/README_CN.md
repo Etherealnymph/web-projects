@@ -1,6 +1,50 @@
-# 观澜门户维护说明
+<a name="top"></a>
 
-**简体中文** · [English](README_EN.md) · [概览](README.md) · [总说明](../../README_CN.md) · [分区索引](../docs/sections/README_CN.md)
+<p align="center">
+  <a href="https://etherealnymph.github.io/web-projects/portal/search.html"><img src="../../.github/readme/guanlan.svg" alt="门户资源与目录" width="106"></a>
+</p>
+
+<h1 align="center">门户资源与目录</h1>
+
+<p align="center">
+  <strong>一条卡片记录连接首页、分区、搜索和收藏。</strong>
+</p>
+
+<p align="center">
+  <a href="README_CN.md"><img src="../../.github/readme/cn-on.svg" alt="简体中文"></a> &nbsp; <a href="README_EN.md"><img src="../../.github/readme/en-off.svg" alt="English"></a>
+</p>
+
+<p align="center">
+  <a href="https://etherealnymph.github.io/web-projects/portal/search.html"><img src="../../.github/readme/open-cn.svg" alt="打开网站"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Etherealnymph/web-projects"><img src="https://img.shields.io/github/stars/Etherealnymph/web-projects?style=flat" alt="GitHub Stars"></a>
+  <a href="https://etherealnymph.github.io/web-projects/portal/search.html"><img src="https://img.shields.io/badge/%E5%B9%B3%E5%8F%B0-Web-067998" alt="Web"></a>
+  <a href="#license"><img src="https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF-%E8%A7%81%E8%AF%B4%E6%98%8E-8653a4" alt="见说明"></a>
+</p>
+
+<div align="center">
+
+[本仓目录](../../README_CN.md) &nbsp;·&nbsp; [下载中心](https://etherealnymph.github.io/web-projects/portal/downloads.html) &nbsp;·&nbsp; [工程文件](https://github.com/Etherealnymph/web-projects/tree/main/portal/assets) &nbsp;·&nbsp; [子项目](#children) · [⭐ Star](#stars)
+
+</div>
+
+<p align="center">
+  <a href="https://etherealnymph.github.io/web-projects/portal/search.html"><img src="../docs/voyage-workbench.jpg" alt="门户资源与目录 · 界面预览" width="860"></a><br>
+  <sub>门户资源与目录 · 界面预览</sub>
+</p>
+
+## 从这里开始
+
+在 catalog.js 找到一个项目，核对第一条链接与分区标签。再在首页搜索同一名称，确认结果指向正确的入口。
+
+[原项目说明](README.md)
+
+[返回观澜首页](https://etherealnymph.github.io/web-projects/)
+
+<details>
+<summary>详细说明、操作与工程结构</summary>
 
 [首页](../../index.html)、[游戏分区](../games.html)和[站内搜索](../search.html)各有自己的 HTML 文件。要让分区同步显示界面改动，请先检查这些页面实际引用的共享文件。[课程中心](https://etherealnymph.github.io/web-education/courses/index.html)在子目录中，通过 `data-root="../"` 解析仓库根目录下的入口。
 
@@ -53,6 +97,51 @@ python ../web-education/courses/serve.py
 
 - 从[本地首页](http://127.0.0.1:8123/)进入[游戏分区](http://127.0.0.1:8123/portal/games.html)，检查桌面与手机宽度下的导航、主题和项目卡片。
 - 按 **Ctrl + K** 或 **⌘ K** 搜索「逐潮」。在分区选择标签并输入关键词，刷新页面确认 `tag` 和 `q` 可恢复筛选条件。
-- 收藏一个跨分区项目，回到首页查看「我的空间」。检查[课程中心](http://127.0.0.1:8123/courses/)的返回链接，再直接打开本地 `index.html` 测试目录跳转。
+- 收藏一个跨分区项目，回到首页查看「我的空间」。检查[课程中心](http://127.0.0.1:8123/web-education/courses/)的返回链接，再直接打开本地 `index.html` 测试目录跳转。
 
 已安装 Chrome 和 Python Playwright 时，在根目录运行 `python portal/tests/portal.py`，用[回归测试](../tests/portal.py)检查跨天、刷新、项目链接与桌面及手机页脚。
+
+</details>
+
+<a name="children"></a>
+
+## 子项目与独立入口
+
+| 项目 | 用途 | README | 入口 |
+| --- | --- | --- | --- |
+| **观澜门户 · 离线展示资源<br>`assets/offline`** | 检查图表、字体与页面脚本的本地依赖，分发前请核对随附的许可文件。 | [中文](offline/README_cn.md) · [EN](offline/README_en.md) | [打开](https://etherealnymph.github.io/web-projects/) |
+
+<a name="stars"></a>
+
+## ⭐ Star 趋势与认可
+
+如果这个项目对你有用，欢迎[⭐ 给 web-projects 点 Star](https://github.com/Etherealnymph/web-projects)。
+
+下图和头像来自主站 web-projects，统计范围为整个仓库。
+
+<p align="center">
+  <a href="https://www.star-history.com/#Etherealnymph/web-projects&amp;Date">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Etherealnymph/web-projects&amp;type=Date&amp;theme=dark">
+      <img src="https://api.star-history.com/svg?repos=Etherealnymph/web-projects&amp;type=Date" width="660" alt="主站仓库 Star 历史">
+    </picture>
+  </a>
+</p>
+
+### 感谢贡献者
+
+<p align="center">
+  <a href="https://github.com/Etherealnymph/web-projects/graphs/contributors"><img src="https://contrib.rocks/image?repo=Etherealnymph/web-projects" alt="观澜主站贡献者"></a>
+</p>
+
+[贡献记录](https://github.com/Etherealnymph/web-projects/graphs/contributors) · [提交反馈](https://github.com/Etherealnymph/web-projects/issues) · [项目维护者](https://github.com/Etherealnymph)
+
+<a name="license"></a>
+
+## 📄 许可证
+
+本目录未声明统一的开源许可证。复用前请核对各文件的授权，未注明的部分请先联系作者。
+
+[React-Bits-LICENSE.md](React-Bits-LICENSE.md)
+
+[↑ 回到顶部](#top)

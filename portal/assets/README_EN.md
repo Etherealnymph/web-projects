@@ -1,6 +1,50 @@
-# Maintaining the Guanlan portal
+<a name="top"></a>
 
-[简体中文](README_CN.md) · **English** · [Overview](README.md) · [Repository](../../README_EN.md) · [Section index](../docs/sections/README_EN.md)
+<p align="center">
+  <a href="https://etherealnymph.github.io/web-projects/portal/search.html"><img src="../../.github/readme/guanlan.svg" alt="Portal Assets &amp; Catalog" width="106"></a>
+</p>
+
+<h1 align="center">Portal Assets &amp; Catalog</h1>
+
+<p align="center">
+  <strong>One catalog entry supplies the homepage, search, sections and bookmarks.</strong>
+</p>
+
+<p align="center">
+  <a href="README_CN.md"><img src="../../.github/readme/cn-off.svg" alt="简体中文"></a> &nbsp; <a href="README_EN.md"><img src="../../.github/readme/en-on.svg" alt="English"></a>
+</p>
+
+<p align="center">
+  <a href="https://etherealnymph.github.io/web-projects/portal/search.html"><img src="../../.github/readme/open-en.svg" alt="Open website"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Etherealnymph/web-projects"><img src="https://img.shields.io/github/stars/Etherealnymph/web-projects?style=flat" alt="GitHub Stars"></a>
+  <a href="https://etherealnymph.github.io/web-projects/portal/search.html"><img src="https://img.shields.io/badge/Platform-Web-067998" alt="Web"></a>
+  <a href="#license"><img src="https://img.shields.io/badge/License-See%20notes-8653a4" alt="See notes"></a>
+</p>
+
+<div align="center">
+
+[Site index](../../README_EN.md) &nbsp;·&nbsp; [Download center](https://etherealnymph.github.io/web-projects/portal/downloads.html) &nbsp;·&nbsp; [Files](https://github.com/Etherealnymph/web-projects/tree/main/portal/assets) &nbsp;·&nbsp; [Subprojects](#children) · [⭐ Star](#stars)
+
+</div>
+
+<p align="center">
+  <a href="https://etherealnymph.github.io/web-projects/portal/search.html"><img src="../docs/voyage-workbench.jpg" alt="Portal Assets &amp; Catalog · Preview" width="860"></a><br>
+  <sub>Portal Assets &amp; Catalog · Preview</sub>
+</p>
+
+## Start here
+
+Find a project in catalog.js and check the first link and section label. Search the same name on the homepage to confirm its destination.
+
+[Project notes](README.md)
+
+[Guanlan homepage](https://etherealnymph.github.io/web-projects/)
+
+<details>
+<summary>Detailed guide and project structure</summary>
 
 [Home](../../index.html), [Games](../games.html) and [Search](../search.html) have separate HTML entry points. When updating the shared interface, check the styles and scripts loaded by each page. The [Course Center](https://etherealnymph.github.io/web-education/courses/index.html) sits one level deeper and uses `data-root="../"` to resolve links from the repository root.
 
@@ -53,6 +97,51 @@ python ../web-education/courses/serve.py
 
 - Navigate from [Home](http://127.0.0.1:8123/) to [Games](http://127.0.0.1:8123/portal/games.html). Check navigation, theme and cards at desktop and phone widths.
 - Press **Ctrl + K** or **⌘ K** and search for **逐潮**. Choose a tag and type a query on a section page. Reload to confirm that `tag` and `q` restore the filters.
-- Bookmark a project listed in several sections. Check **我的空间** on the homepage, follow the return link from [Courses](http://127.0.0.1:8123/courses/) and open the local `index.html` directly to test directory links.
+- Bookmark a project listed in several sections. Check **我的空间** on the homepage, follow the return link from [Courses](http://127.0.0.1:8123/web-education/courses/) and open the local `index.html` directly to test directory links.
 
 Run `python portal/tests/portal.py` with Chrome and Python Playwright installed to [verify](../tests/portal.py) midnight rollover, reloads, local entries and mobile and desktop footers.
+
+</details>
+
+<a name="children"></a>
+
+## Subprojects and entry points
+
+| Project | Description | README | Entry |
+| --- | --- | --- | --- |
+| **Guanlan Portal · Offline presentation assets<br>`assets/offline`** | Inspect the local charts, fonts and page scripts. Review their bundled license files before redistribution. | [中文](offline/README_cn.md) · [EN](offline/README_en.md) | [Open](https://etherealnymph.github.io/web-projects/) |
+
+<a name="stars"></a>
+
+## ⭐ Star history & acknowledgements
+
+If this project helped you, [⭐ Star web-projects on GitHub](https://github.com/Etherealnymph/web-projects).
+
+The chart and portraits below cover the main web-projects repository.
+
+<p align="center">
+  <a href="https://www.star-history.com/#Etherealnymph/web-projects&amp;Date">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Etherealnymph/web-projects&amp;type=Date&amp;theme=dark">
+      <img src="https://api.star-history.com/svg?repos=Etherealnymph/web-projects&amp;type=Date" width="660" alt="Star history of the main repository">
+    </picture>
+  </a>
+</p>
+
+### Thanks to the contributors
+
+<p align="center">
+  <a href="https://github.com/Etherealnymph/web-projects/graphs/contributors"><img src="https://contrib.rocks/image?repo=Etherealnymph/web-projects" alt="Guanlan contributors"></a>
+</p>
+
+[Contributors](https://github.com/Etherealnymph/web-projects/graphs/contributors) · [Report an issue](https://github.com/Etherealnymph/web-projects/issues) · [Maintainer](https://github.com/Etherealnymph)
+
+<a name="license"></a>
+
+## 📄 License
+
+This directory has no blanket open-source license. Check individual file notices and ask the author before reusing material without stated terms.
+
+[React-Bits-LICENSE.md](React-Bits-LICENSE.md)
+
+[↑ Back to top](#top)

@@ -1914,11 +1914,29 @@ window.PORTAL_DATA = [
     "id": "games",
     "title": "游戏分区",
     "subtitle": "在线对战",
-    "desc": "铁路观景、环球飞行、战场、电子实验与解谜。",
+    "desc": "远征系列、铁路观景、环球飞行、战场、电子实验与解谜。",
     "accent": "#8b5cf6",
     "icon": "◆",
-    "total": 29,
+    "total": 32,
     "sub_categories": [
+      {
+        "tag": "远征系列",
+        "count": 3,
+        "preview": [
+          {
+            "title": "雾港行动 · Mistport",
+            "icon": "港"
+          },
+          {
+            "title": "烬雪行 · Frostblade",
+            "icon": "刃"
+          },
+          {
+            "title": "云海战旗 · Cloudbanner",
+            "icon": "旗"
+          }
+        ]
+      },
       {
         "tag": "在线游戏",
         "count": 5,
@@ -2073,6 +2091,60 @@ window.PORTAL_DATA = [
       }
     ],
     "cards": [
+      {
+        "title": "雾港行动 · Mistport",
+        "icon": "港",
+        "tag": "远征系列",
+        "desc": "潜入三个港区，搜索密钥，守住信标。带着改装装备继续接高危合约，或在风暴前撤离。",
+        "entries": [
+          {
+            "href": "../web-games/mistport/index.html",
+            "target": "",
+            "rel": "",
+            "span": "../web-games/mistport/index.html",
+            "label": "打开 →"
+          }
+        ],
+        "search": "PocketArcade 远征 离线 进度 战术 搜撤 射击 脉冲 射手 3D",
+        "section": "games",
+        "sectionTitle": "游戏分区"
+      },
+      {
+        "title": "烬雪行 · Frostblade",
+        "icon": "刃",
+        "tag": "远征系列",
+        "desc": "选剑派闯五重山门。看准敌人出招的瞬间弹反，接回风斩穿过敌阵，再叠加心法迎战灯主。",
+        "entries": [
+          {
+            "href": "../web-games/frostblade/index.html",
+            "target": "",
+            "rel": "",
+            "span": "../web-games/frostblade/index.html",
+            "label": "打开 →"
+          }
+        ],
+        "search": "PocketArcade 远征 离线 进度 动作 武侠 冒险 弹反 连招 剑术",
+        "section": "games",
+        "sectionTitle": "游戏分区"
+      },
+      {
+        "title": "云海战旗 · Cloudbanner",
+        "icon": "旗",
+        "tag": "远征系列",
+        "desc": "从 14 张牌中挑选 8 张，率军争夺三路风井。拖动小队换路支援，突破敌堡。",
+        "entries": [
+          {
+            "href": "../web-games/cloudbanner/index.html",
+            "target": "",
+            "rel": "",
+            "span": "../web-games/cloudbanner/index.html",
+            "label": "打开 →"
+          }
+        ],
+        "search": "PocketArcade 远征 离线 进度 即时策略 卡牌 战棋 塔防 出牌 攻城",
+        "section": "games",
+        "sectionTitle": "游戏分区"
+      },
       {
         "title": "云岫列车 · RailVista",
         "icon": "轨",
@@ -2636,18 +2708,22 @@ window.PORTAL_DATA = [
     "id": "sights",
     "title": "景点",
     "subtitle": "校园与画境",
-    "desc": "三所校园与四幅古画。沿环线乘车、下车步行、入内参观或放飞无人机，可自由切换天气。",
+    "desc": "六座校园，四卷画境。可预约下车、步行、进屋和航拍。校园支持跨校区环线、昼夜和四季。",
     "accent": "#10866d",
     "icon": "景",
-    "total": 7,
+    "total": 10,
     "sub_categories": [
       {
         "tag": "成都",
-        "count": 1,
+        "count": 2,
         "preview": [
           {
             "title": "电子科技大学 · 清水河上空",
             "icon": "成"
+          },
+          {
+            "title": "电子科技大学 · 沙河银杏",
+            "icon": "沙"
           }
         ]
       },
@@ -2668,6 +2744,20 @@ window.PORTAL_DATA = [
           {
             "title": "华中科技大学 · 环华科过山车",
             "icon": "武"
+          }
+        ]
+      },
+      {
+        "tag": "杭州",
+        "count": 2,
+        "preview": [
+          {
+            "title": "浙江大学 · 湖上紫金港",
+            "icon": "紫"
+          },
+          {
+            "title": "浙江大学 · 玉泉山径",
+            "icon": "玉"
           }
         ]
       },
@@ -2751,7 +2841,7 @@ window.PORTAL_DATA = [
             "label": "驶向西南角"
           }
         ],
-        "search": "电子科技大学 成都 清水河校区 QINGSHUIHE 3D 校园 校区 漫游 过山车 下车 步行 第一人称 导览 风景 旅行 校园地图 空中 航拍 无人机 教室 教学楼 进楼 参观 上升 俯视 空中查看 指路 定速 调速 drone 行走 成电 UESTC 环绕飞行 清水河南门 主楼广场 银杏大道 品学楼 立人楼 东湖 体育场 体育馆与游泳馆 主楼背面 西湖与湖心岛 电子科技博物馆 时间广场 图书馆 西南角 北部宿舍区 硕丰苑 学知苑 博翰苑 科创餐厅 格拉斯哥学院 成电会堂 科研楼 思学苑 硕丰苑东侧 硕丰苑西侧 西门桥 水杉路 三号科研实验楼 自动化工程学院 天气 切换 晴朗 多云 晨雾 小雨 飘雪 晚霞 星夜 循环 环线 单圈 缓停 预约下车",
+        "search": "电子科技大学 成都 清水河校区 QINGSHUIHE 3D 校园 校区 漫游 过山车 下车 步行 第一人称 导览 风景 旅行 校园地图 空中 航拍 无人机 教室 教学楼 进楼 参观 上升 俯视 空中查看 指路 定速 调速 drone 行走 成电 UESTC 环绕飞行 清水河南门 主楼广场 银杏大道 品学楼 立人楼 东湖 体育场 体育馆与游泳馆 主楼背面 西湖与湖心岛 电子科技博物馆 时间广场 图书馆 西南角 北部宿舍区 硕丰苑 学知苑 博翰苑 科创餐厅 格拉斯哥学院 成电会堂 科研楼 思学苑 硕丰苑东侧 硕丰苑西侧 西门桥 水杉路 三号科研实验楼 自动化工程学院 天气 切换 晴朗 多云 晨雾 小雨 飘雪 晚霞 星夜 循环 环线 单圈 缓停 预约下车 跨校区 循环 环线 预约下车 指路 沿路走 天气 清晨 白天 黄昏 夜晚 四季 春夏秋冬 春天 夏天 秋天 冬天",
         "section": "sights",
         "sectionTitle": "景点"
       },
@@ -2811,7 +2901,7 @@ window.PORTAL_DATA = [
             "label": "驶向歼五展区"
           }
         ],
-        "search": "珠海市第一中学 珠海 梅华西路校本部 ZHUHAI NO. 1 3D 校园 校区 漫游 过山车 下车 步行 第一人称 导览 风景 旅行 校园地图 空中 航拍 无人机 教室 教学楼 进楼 参观 上升 俯视 空中查看 指路 定速 调速 drone 行走 珠海市第一中学 高中部 环绕飞行 梅华西路正门 格致楼 立德楼与尚德楼 创美园 创美泉 厚德楼与图书馆 体育馆 西侧林荫路 梦想剧场 田径场 歼五战机陈列 乐学园 胜券在握广场 格致楼西侧 天气 切换 晴朗 多云 晨雾 小雨 飘雪 晚霞 星夜 循环 环线 单圈 缓停 预约下车",
+        "search": "珠海市第一中学 珠海 梅华西路校本部 ZHUHAI NO. 1 3D 校园 校区 漫游 过山车 下车 步行 第一人称 导览 风景 旅行 校园地图 空中 航拍 无人机 教室 教学楼 进楼 参观 上升 俯视 空中查看 指路 定速 调速 drone 行走 珠海市第一中学 高中部 环绕飞行 梅华西路正门 格致楼 立德楼与尚德楼 创美园 创美泉 厚德楼与图书馆 体育馆 西侧林荫路 梦想剧场 田径场 歼五战机陈列 乐学园 胜券在握广场 格致楼西侧 天气 切换 晴朗 多云 晨雾 小雨 飘雪 晚霞 星夜 循环 环线 单圈 缓停 预约下车 跨校区 循环 环线 预约下车 指路 沿路走 天气 清晨 白天 黄昏 夜晚 四季 春夏秋冬 春天 夏天 秋天 冬天",
         "section": "sights",
         "sectionTitle": "景点"
       },
@@ -2819,7 +2909,7 @@ window.PORTAL_DATA = [
         "title": "华中科技大学 · 环华科过山车",
         "icon": "武",
         "tag": "武汉",
-        "desc": "沿喻园路到醉晚亭、东九湖，再乘车回到南门。17 站环线改编自 WangXizhe-dev 的原作。",
+        "desc": "17 站环线改编自 WangXizhe-dev 的原作。下车可自由穿行紫菘、喻家山、喻家湖畔和韵苑，另设 16 处步行地标。",
         "entries": [
           {
             "href": "../web-assets/hust-coaster/index.html",
@@ -2871,7 +2961,229 @@ window.PORTAL_DATA = [
             "label": "驶向东九湖"
           }
         ],
-        "search": "华中科技大学 武汉 主校区 HUST 3D 校园 校区 漫游 过山车 下车 步行 第一人称 导览 风景 旅行 校园地图 空中 航拍 无人机 教室 教学楼 进楼 参观 上升 俯视 空中查看 指路 定速 调速 drone 行走 华科 HUST-Campus-Coaster 华中大 南大门 南门中轴 校史馆 图书馆 青年园 喻园路 醉晚亭 运动场 东侧林荫道 湖溪河 东区高点 东九楼 东九湖 东九湖西岸 东区回望 运动场南侧 南门东侧 天气 切换 晴朗 多云 晨雾 小雨 飘雪 晚霞 星夜 循环 环线 单圈 缓停 预约下车",
+        "search": "华中科技大学 武汉 主校区 HUST 3D 校园 校区 漫游 过山车 下车 步行 第一人称 导览 风景 旅行 校园地图 空中 航拍 无人机 教室 教学楼 进楼 参观 上升 俯视 空中查看 指路 定速 调速 drone 行走 华科 HUST-Campus-Coaster 华中大 南大门 南门中轴 校史馆 图书馆 青年园 喻园路 醉晚亭 运动场 东侧林荫道 湖溪河 东区高点 东九楼 东九湖 东九湖西岸 东区回望 运动场南侧 南门东侧 天气 切换 晴朗 多云 晨雾 小雨 飘雪 晚霞 星夜 循环 环线 单圈 缓停 预约下车 跨校区 循环 环线 预约下车 指路 沿路走 天气 清晨 白天 黄昏 夜晚 四季 春夏秋冬 春天 夏天 秋天 冬天 紫菘公寓 西操场 西一楼 紫菘路 喻园大道西段 喻家山西麓 喻家山 喻家山南路 喻家湖畔 韵苑 韵苑体育馆 爱因斯坦广场 东十一教学楼 东校区图书馆 启明路 光谷体育馆",
+        "section": "sights",
+        "sectionTitle": "景点"
+      },
+      {
+        "title": "电子科技大学 · 沙河银杏",
+        "icon": "沙",
+        "tag": "成都",
+        "desc": "沿银杏林走到沙河图书馆，在馆后花园坐下翻书。20 站环线，30 处可进楼参观。",
+        "entries": [
+          {
+            "href": "../web-assets/uestc-shahe/index.html",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/uestc-shahe/index.html",
+            "label": "进入校园 →"
+          },
+          {
+            "href": "../web-assets/uestc-shahe/index.html?mode=walk",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/uestc-shahe/index.html?mode=walk",
+            "label": "从校门步行"
+          },
+          {
+            "href": "../web-assets/uestc-shahe/index.html?mode=air",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/uestc-shahe/index.html?mode=air",
+            "label": "放飞无人机"
+          },
+          {
+            "href": "../web-assets/uestc-shahe/index.html?mode=inside",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/uestc-shahe/index.html?mode=inside",
+            "label": "进入沙河主楼"
+          },
+          {
+            "href": "../web-assets/uestc-shahe/index.html?mode=inside&kind=library",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/uestc-shahe/index.html?mode=inside&kind=library",
+            "label": "沙河图书馆"
+          },
+          {
+            "href": "../web-assets/uestc-shahe/index.html?mode=inside&kind=dorm",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/uestc-shahe/index.html?mode=inside&kind=dorm",
+            "label": "宿舍样板间"
+          },
+          {
+            "href": "../web-assets/uestc-shahe/index.html?mode=air&stop=2&orbit=1",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/uestc-shahe/index.html?mode=air&stop=2&orbit=1",
+            "label": "环绕图书馆"
+          },
+          {
+            "href": "../web-assets/uestc-shahe/index.html?mode=ride&t=117&play=1&season=autumn&time=day",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/uestc-shahe/index.html?mode=ride&t=117&play=1&season=autumn&time=day",
+            "label": "秋日银杏林"
+          },
+          {
+            "href": "../web-assets/uestc-shahe/index.html?mode=ride&t=0&play=1&line=school",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/uestc-shahe/index.html?mode=ride&t=0&play=1&line=school",
+            "label": "双校区联游"
+          }
+        ],
+        "search": "电子科技大学 成都 沙河校区 SHAHE 成电 UESTC 3D 校园 漫游 过山车 下车 步行 第一人称 航拍 无人机 教室 教学楼 进楼 参观 飞行 调速 drone 双校区联游 多云 飘雪 小雨 晨雾 星夜 晚霞 沙河南门 沙河主楼 沙河图书馆 西南林径 欣苑 体育馆 西操场 网球场 北区宿舍 沙河东门 美食广场 科技实验大楼 银杏林 教学组团 电子通信大楼 信软大厦 第三教学楼 第二教学楼 逸夫楼 南二门 学术报告厅 瀚海楼 小足球场 第四教学楼 跨校区 循环 环线 预约下车 指路 沿路走 天气 清晨 白天 黄昏 夜晚 四季 春夏秋冬 春天 夏天 秋天 冬天 室内 寝室 宿舍 图书馆 宿舍样板间 公共自习区 校园导览 欣苑2幢 北区宿舍13栋 欣苑教改楼 北区宿舍12栋 北区宿舍14栋 北区宿舍15栋 北区宿舍16栋 北区宿舍17栋 北区宿舍18栋 留学生宿舍 欣苑1幢 欣苑3幢 欣苑4幢 欣苑5幢 欣苑6栋 馆后花园 瀚思楼 银杏 西操场游泳池 西看台 万友餐厅 风华餐厅 阳光广场 阳光餐厅 美食城 医学院楼 信软大厦附楼 学术交流中心 会议室 东北门 主楼广场 我爱成电 四楼阅览区 沙河图书馆四楼 三人间 四人间 六人间 楼层卫浴 室内卫浴 无人机巡航 南门夜景 南门导览图 东门导览图 图书馆导览图 北区文化长廊 乒乓球场 网球场边线 室外篮球场 成电主楼 玻璃黑板 庭院漫步 校园生活 沙河阳光餐厅 上铺 饭菜票 沙河西门 主楼后花园 主楼北门 三系楼 五系楼 微固楼 光电楼 PN结 棱镜分光 四楼阅览区 独立研修室",
+        "section": "sights",
+        "sectionTitle": "景点"
+      },
+      {
+        "title": "浙江大学 · 湖上紫金港",
+        "icon": "紫",
+        "tag": "杭州",
+        "desc": "穿过铜门楼进大讲堂，去湖畔剧场上楼选座。28 站环线，86 处室内入口，含 5 处图书馆。",
+        "entries": [
+          {
+            "href": "../web-assets/zju-zijingang/index.html",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/zju-zijingang/index.html",
+            "label": "进入校园 →"
+          },
+          {
+            "href": "../web-assets/zju-zijingang/index.html?mode=walk",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/zju-zijingang/index.html?mode=walk",
+            "label": "从校门步行"
+          },
+          {
+            "href": "../web-assets/zju-zijingang/index.html?mode=air",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/zju-zijingang/index.html?mode=air",
+            "label": "放飞无人机"
+          },
+          {
+            "href": "../web-assets/zju-zijingang/index.html?mode=inside",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/zju-zijingang/index.html?mode=inside",
+            "label": "进入东一教"
+          },
+          {
+            "href": "../web-assets/zju-zijingang/index.html?mode=inside&kind=library",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/zju-zijingang/index.html?mode=inside&kind=library",
+            "label": "主图书馆"
+          },
+          {
+            "href": "../web-assets/zju-zijingang/index.html?mode=inside&kind=dorm",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/zju-zijingang/index.html?mode=inside&kind=dorm",
+            "label": "宿舍样板间"
+          },
+          {
+            "href": "../web-assets/zju-zijingang/index.html?mode=air&stop=8&orbit=1",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/zju-zijingang/index.html?mode=air&stop=8&orbit=1",
+            "label": "绕求是大讲堂"
+          },
+          {
+            "href": "../web-assets/zju-zijingang/index.html?mode=ride&t=385&play=1&season=summer&time=day",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/zju-zijingang/index.html?mode=ride&t=385&play=1&season=summer&time=day",
+            "label": "夏日启真湖"
+          },
+          {
+            "href": "../web-assets/zju-zijingang/index.html?mode=ride&t=0&play=1&line=school",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/zju-zijingang/index.html?mode=ride&t=0&play=1&line=school",
+            "label": "双校区联游"
+          }
+        ],
+        "search": "浙江大学 杭州 紫金港校区 ZIJINGANG 浙大 ZJU 启真湖 3D 校园 漫游 过山车 下车 步行 第一人称 航拍 无人机 教室 教学楼 进楼 参观 飞行 调速 drone 双校区联游 多云 飘雪 小雨 晨雾 星夜 晚霞 紫金港南大门 文科组团 澄月 海纳苑 艺博馆 玉湖学园 西区水廊 中心湖西岸 求是大讲堂 求是讲堂 求是书院铜门楼 校史廊 求是创新 紫金港剧场 紫金港小剧场 楼座 池座 主图书馆 和同苑 银泉学园 银泉球场 北教学区 西田径场 蓝田学园 学生大食堂 校友林 月牙楼 游泳馆 体育馆 紫金港东大门 东教学区 水上小剧场 西教学区 校友活动中心 南部校道 银泉食堂 安中大楼 东四教学楼 东五教学楼 湖上小岛 玉湖西门 网球气膜馆 攀岩场 东田径场 热身馆 东区五人制足球场 风雨操场 跨校区 循环 环线 预约下车 指路 沿路走 天气 清晨 白天 黄昏 夜晚 四季 春夏秋冬 春天 夏天 秋天 冬天 室内 寝室 宿舍 图书馆 宿舍样板间 公共自习区 校园导览 澄月学园1舍 玉湖4、5舍 银泉学园7舍 北二教学楼 蓝田3舍 东一教学楼 西四教学楼 东二教学楼 东三教学楼 东六、东七教学楼 西一教学楼 西二教学楼 西三教学楼 北一教学楼 北三教学楼 北四教学楼 基础图书馆 农医图书馆 古籍图书馆 白沙1舍 白沙2舍 白沙3舍 白沙4舍 碧峰1舍 碧峰2舍 碧峰3舍 碧峰4舍 碧峰5舍 澄月学园2舍 澄月学园3舍 澄月学园4舍 澄月学园5舍 澄月学园6舍 澄月学园7舍 澄月学园8舍 翠柏1舍 翠柏2舍 翠柏3舍 翠柏4舍 丹阳1舍 丹阳2舍 丹阳3、4舍 丹阳5舍 丹阳6舍 蓝田1舍 蓝田2舍 蓝田4舍 蓝田5舍 蓝田6舍 留学生宿舍北区 留学生宿舍南区 青溪1、2舍 青溪3、4舍 银泉学园1幢 银泉学园2舍 银泉学园3舍 银泉学园4舍 银泉学园5舍 银泉学园6舍 银泉学园8舍 银泉餐厅 学生街 云峰学园 丹青学园 单人间 双人间 玉湖1、2舍 玉湖6、7舍 紫云1舍 紫云2舍 紫云3舍 紫云4舍 紫云5舍 方闻馆 北教学楼 段永平教学楼 方闻图书馆 学生文化长廊 东教文化长廊北口 东教文化长廊南口 东教连廊 波浪长廊 玻璃房 李摩西楼 咏曼阁 临水报告厅 观通堂 主馆六楼 双层回廊 书墙 澄月学园 国际学生公寓 单人样板间 双人样板间 蓝色浮桥 水上码头 阳明桥 启真湖心岛 古籍图书馆 古籍馆南院 月洞门 晓风书屋 成均苑 100报告厅 研学空间 黑天鹅 皮划艇 天鹅棚 绿头鸭 无人机巡航 方闻馆 艺博馆 天窗 基础馆 旋转楼梯 旋梯 自习室 北三教学楼 智慧教室 蒙民伟楼 智云实验室 海纳苑 石拱门 草坪 地学展厅 理学部报告厅 物理学院 215 凌星 新和成化学楼 和同苑 之江新材料报告厅 庭院漫步 校园生活 学生大食堂 休闲餐厅 上铺 惟学长廊 学科交叉创新大楼 重大前沿研究大楼 东院 中心湖西岸折廊 农医馆 天窗中庭 带阳台 青溪五人间",
+        "section": "sights",
+        "sectionTitle": "景点"
+      },
+      {
+        "title": "浙江大学 · 玉泉山径",
+        "icon": "玉",
+        "tag": "杭州",
+        "desc": "从求是路经一教、二教到碧玉池，沿草坪走向图书馆。25 站环线，50 处可进楼参观。",
+        "entries": [
+          {
+            "href": "../web-assets/zju-yuquan/index.html",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/zju-yuquan/index.html",
+            "label": "进入校园 →"
+          },
+          {
+            "href": "../web-assets/zju-yuquan/index.html?mode=walk",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/zju-yuquan/index.html?mode=walk",
+            "label": "从校门步行"
+          },
+          {
+            "href": "../web-assets/zju-yuquan/index.html?mode=air",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/zju-yuquan/index.html?mode=air",
+            "label": "放飞无人机"
+          },
+          {
+            "href": "../web-assets/zju-yuquan/index.html?mode=inside",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/zju-yuquan/index.html?mode=inside",
+            "label": "进入第一教"
+          },
+          {
+            "href": "../web-assets/zju-yuquan/index.html?mode=inside&kind=library",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/zju-yuquan/index.html?mode=inside&kind=library",
+            "label": "玉泉图书馆"
+          },
+          {
+            "href": "../web-assets/zju-yuquan/index.html?mode=inside&kind=dorm",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/zju-yuquan/index.html?mode=inside&kind=dorm",
+            "label": "宿舍样板间"
+          },
+          {
+            "href": "../web-assets/zju-yuquan/index.html?mode=air&stop=4&orbit=1",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/zju-yuquan/index.html?mode=air&stop=4&orbit=1",
+            "label": "环绕图书馆"
+          },
+          {
+            "href": "../web-assets/zju-yuquan/index.html?mode=ride&t=45&play=1&season=spring&time=dawn",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/zju-yuquan/index.html?mode=ride&t=45&play=1&season=spring&time=dawn",
+            "label": "春晨求是山"
+          },
+          {
+            "href": "../web-assets/zju-yuquan/index.html?mode=ride&t=0&play=1&line=school",
+            "target": "",
+            "rel": "",
+            "span": "../web-assets/zju-yuquan/index.html?mode=ride&t=0&play=1&line=school",
+            "label": "双校区联游"
+          }
+        ],
+        "search": "浙江大学 杭州 玉泉校区 YUQUAN 浙大 ZJU 大U 3D 校园 漫游 过山车 下车 步行 第一人称 航拍 无人机 教室 教学楼 进楼 参观 飞行 调速 drone 双校区联游 多云 飘雪 小雨 晨雾 星夜 晚霞 玉泉东门 求是路 第一教学大楼 大草坪 玉泉图书馆 费巩亭 求是山麓 西侧山径 西区球场 邵逸夫科学馆 南门 南部教学区 第四教学大楼 第五教学大楼 永谦学生活动中心 学生生活区 北门 留学生宿舍区 学生食堂 新桥门球场 新桥门 小桥门 邵逸夫体育馆 玉泉田径场 第十一教学楼 第二教学大楼 第三教学大楼 第七教学大楼 灯光球场 玉泉西门 北区球场 跨校区 循环 环线 预约下车 指路 沿路走 天气 清晨 白天 黄昏 夜晚 四季 春夏秋冬 春天 夏天 秋天 冬天 室内 寝室 宿舍 图书馆 宿舍样板间 公共自习区 校园导览 第九教学大楼 学生8舍 留学生宿舍 第六教学大楼 第八教学大楼 第十教学大楼 第十二教学楼 学生1舍 学生2舍 学生3舍 学生4舍 学生5舍 学生6舍 学生7舍 学生9舍 学生10舍 学生11舍 学生12舍 学生13舍 学生14、15舍 学生20舍 学生21舍 学生22舍 学生23舍 学生24舍 学生25舍 学生26舍 学生27舍 学生28舍 学生29舍 学生30舍 学生31舍 学生32舍 碧玉池 图书馆前草坪 竺可桢铜像 机械工程学院 机械展廊 游标读数 齿轮传动 机械臂 信息与电子工程学院 信电学院 信电展廊 信号采样 调幅 一食堂 二食堂 三食堂 四食堂 怡膳堂 永谦小剧场 117演讲厅 逸夫科学馆 电机工程楼 逸夫工商管理楼 逸夫工商楼 数学科学研究中心 机械电子学系 液压楼 液压新楼 报刊阅览室 501 期刊 双人套间 国际学生公寓 西迁碑 西迁之路石雕 无人机巡航 三教 八角厅 凸透镜 光学演示教室 教7-304 七教304 课堂应答器 曹光彪大楼 曹光彪东楼 曹光彪西楼 周亦卿楼 竺可桢国际教育大楼 庭院漫步 校园生活 第四食堂 上铺 四教 教四 教四119 119自习室 麦思威咖啡吧 玉泉馆 流通借阅大厅 洗衣房 带阳台",
         "section": "sights",
         "sectionTitle": "景点"
       },
@@ -4061,7 +4373,7 @@ window.PORTAL_SECTIONS = [
     "id": "games",
     "title": "游戏分区",
     "subtitle": "在线对战",
-    "desc": "铁路观景、环球飞行、战场、电子实验与解谜。",
+    "desc": "远征系列、铁路观景、环球飞行、战场、电子实验与解谜。",
     "accent": "#8b5cf6",
     "icon": "◆"
   },
@@ -4069,7 +4381,7 @@ window.PORTAL_SECTIONS = [
     "id": "sights",
     "title": "景点",
     "subtitle": "校园与画境",
-    "desc": "三所校园与四幅古画。沿环线乘车、下车步行、入内参观或放飞无人机，可自由切换天气。",
+    "desc": "六座校园，四卷画境。可预约下车、步行、进屋和航拍。校园支持跨校区环线、昼夜和四季。",
     "accent": "#10866d",
     "icon": "景"
   },

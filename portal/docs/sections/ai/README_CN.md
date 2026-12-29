@@ -1,10 +1,40 @@
-# AI 分区
+<a name="top"></a>
 
-**简体中文** · [English](README_EN.md) · [概览](README.md) · [分区索引](../README_CN.md) · [总说明](../../../../README_CN.md)
+<p align="center">
+  <a href="https://etherealnymph.github.io/web-projects/portal/ai.html"><img src="../../../../.github/readme/guanlan.svg" alt="AI 分区" width="96"></a>
+</p>
+
+<h1 align="center">AI 分区</h1>
+
+<p align="center">
+  <strong>按任务查找对话、开发和设计服务。</strong>
+</p>
+
+<p align="center">
+  <a href="README_CN.md"><img src="../../../../.github/readme/cn-on.svg" alt="简体中文"></a> &nbsp; <a href="README_EN.md"><img src="../../../../.github/readme/en-off.svg" alt="English"></a>
+</p>
+
+<p align="center">
+  <a href="https://etherealnymph.github.io/web-projects/portal/ai.html"><img src="../../../../.github/readme/open-cn.svg" alt="打开网站"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Etherealnymph/web-projects"><img src="https://img.shields.io/github/stars/Etherealnymph/web-projects?style=flat" alt="GitHub Stars"></a>
+  <a href="https://etherealnymph.github.io/web-projects/portal/ai.html"><img src="https://img.shields.io/badge/%E7%B1%BB%E5%9E%8B-Web-067998" alt="Web"></a>
+  <a href="#license"><img src="https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF-%E8%A7%81%E8%AF%B4%E6%98%8E-8653a4" alt="见说明"></a>
+</p>
+
+<div align="center">
+
+[上级 · 主题分区](../README_CN.md) &nbsp;·&nbsp; [站内目录](../../../../README_CN.md) &nbsp;·&nbsp; [观澜首页](https://etherealnymph.github.io/web-projects/) &nbsp;·&nbsp; [⭐ Star](#stars)
+
+</div>
+
+[ai.html](../../../ai.html) · [查看目录](https://github.com/Etherealnymph/web-projects/tree/main/portal/docs/sections/ai)
 
 需要直接提问时选「AI 对话」。想看使用记录或配置模型时，按服务名查找对应控制台。电路相关工具也可以从电子设计分区进入。
 
-[GitHub Pages](https://etherealnymph.github.io/web-projects/portal/ai.html) · [分区源码](../../../ai.html) · [本地打开](http://127.0.0.1:8123/portal/ai.html)
+[GitHub Pages](https://etherealnymph.github.io/web-projects/portal/ai.html) · [分区源码](../../../ai.html) · [本地打开](http://127.0.0.1:8123/web-projects/portal/ai.html)
 
 ## 项目清单 (17)
 
@@ -33,3 +63,36 @@ AI 工具大全是站内导航页，点击工具后会打开外部服务。登�
 ## 相关分区
 
 [每日签到](../checkin/README_CN.md) · [电子设计](../eda/README_CN.md)
+
+<a name="stars"></a>
+
+## ⭐ Star 趋势与认可
+
+如果这个项目对你有用，欢迎[⭐ 给 web-projects 点 Star](https://github.com/Etherealnymph/web-projects)。
+
+下图和头像来自主站 web-projects，统计范围为整个仓库。
+
+<p align="center">
+  <a href="https://www.star-history.com/#Etherealnymph/web-projects&amp;Date">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Etherealnymph/web-projects&amp;type=Date&amp;theme=dark">
+      <img src="https://api.star-history.com/svg?repos=Etherealnymph/web-projects&amp;type=Date" width="660" alt="主站仓库 Star 历史">
+    </picture>
+  </a>
+</p>
+
+### 感谢贡献者
+
+<p align="center">
+  <a href="https://github.com/Etherealnymph/web-projects/graphs/contributors"><img src="https://contrib.rocks/image?repo=Etherealnymph/web-projects" alt="观澜主站贡献者"></a>
+</p>
+
+[贡献记录](https://github.com/Etherealnymph/web-projects/graphs/contributors) · [提交反馈](https://github.com/Etherealnymph/web-projects/issues) · [项目维护者](https://github.com/Etherealnymph)
+
+<a name="license"></a>
+
+## 📄 许可证
+
+本目录未声明统一的开源许可证。复用前请核对各文件的授权，未注明的部分请先联系作者。
+
+[↑ 回到顶部](#top)

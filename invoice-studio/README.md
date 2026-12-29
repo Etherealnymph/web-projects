@@ -1,5 +1,7 @@
 # 票匣 · 发票工作台
 
+[简体中文](README_cn.md) · [English](README_en.md) · [打开网站 / Open website](https://etherealnymph.github.io/web-projects/invoice-studio/)
+
 [项目首页](../index.html) · [GitHub Pages 入口](https://etherealnymph.github.io/web-projects/invoice-studio/) · [页面源码](index.html)
 
 票匣在本机识别 PDF 发票。可以批量改名、按限额拆成两组，或用上交的整批发票和实际报销金额查找遗漏。导出只创建副本，原始文件保持不变。

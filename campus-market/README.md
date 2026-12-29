@@ -1,5 +1,7 @@
 # 知集 · 校园经验交易平台
 
+[简体中文](README_cn.md) · [English](README_en.md) · [启动说明 / Setup guide](https://etherealnymph.github.io/web-projects/portal/local-services.html#campus-market)
+
 知集面向单校试点。学生可以检索和比价、购买一份已有的经验，也可以把具体问题写成悬赏，请一位同学交付。站内只接受文字。信息币用于消费和奖励，不对应人民币，不支持提现、兑换和用户间转账。
 
 ![知集商城桌面截图](docs/desktop.png)
@@ -72,3 +74,14 @@ npm run ui
 ## 首版边界
 
 适用于小规模验证。当前列表和个人流水一次性读取，后台业务使用串行事务。扩大学校规模前需要分页、按订单细化锁、负载测试、告警和独立的到期任务监控。首版没有真实收款、附件、外链、提现、学生证件采集或跨校互通。退款只能撤回站内访问，无法收回买家此前另行保存的内容。
+
+<a name="children"></a>
+
+## 子项目与独立入口
+
+| 项目 | 用途 | README | 入口 |
+| --- | --- | --- | --- |
+| **知集网页客户端** | 依据本地启动说明运行服务，再用演示数据检查搜索和帖子详情。 | [中文](public/README_cn.md) · [EN](public/README_en.md) | [启动](https://etherealnymph.github.io/web-projects/portal/local-services.html#campus-market) |
+| **Zhiji Campus Exchange · 数据结构** | 查阅数据表、访问策略和数据维护脚本的定义。 | [中文](supabase/README_cn.md) · [EN](supabase/README_en.md) | [文件](https://github.com/Etherealnymph/web-projects/tree/main/campus-market/supabase) |
+| **Zhiji Campus Exchange · 验证与回归<br>`tests`** | 按文件名查找界面、交互或数据验证用例，结合所属工程的运行说明查看测试前提。 | [中文](tests/README_cn.md) · [EN](tests/README_en.md) | [文件](https://github.com/Etherealnymph/web-projects/tree/main/campus-market/tests) |
+| **知集 · 校园经验库 · 集市服务** | 查看商品信息、用户身份和数据库操作怎样衔接。本地启动步骤见上级说明。 | [中文](src/README_cn.md) · [EN](src/README_en.md) | [打开](https://etherealnymph.github.io/web-projects/portal/local-services.html#campus-market) |

@@ -1,5 +1,7 @@
 # 土豆姐 Lauren Tan（@poteto）的热门提示词
 
+[简体中文](README_cn.md) · [English](README_en.md) · [查阅资料 / View files](https://github.com/Etherealnymph/web-projects/tree/main/poteto-prompts)
+
 这里收录 10 条可直接复制到 Codex、Cursor 或其他 AI 对话中的中文模板。用你的项目和需求替换方括号内的内容。文末附有三份从 GitHub 保存的英文技能原件。
 
 作者是 [Lauren Tan（GitHub @poteto）](https://github.com/poteto)，她的 pstack 发布在 [cursor/plugins](https://github.com/cursor/plugins/blob/main/pstack/README.md)。下文的浏览量来自 [2026 年 12 月 6 日的社区存档](https://poteto.fyi/en/sources/)。
@@ -97,3 +99,11 @@ Be empirical. 对每个关键结论，找一个能直接验证它的最小实验
 | /sharpen | [sharpen.md](sharpen.md) | [SKILL.md](https://github.com/cursor/plugins/blob/main/pstack/skills/sharpen/SKILL.md) |
 
 这三份英文文件由 Lauren Tan 编写，随附 [MIT 许可证](LICENSE)。
+
+<a name="children"></a>
+
+## 子项目与独立入口
+
+| 项目 | 用途 | README | 入口 |
+| --- | --- | --- | --- |
+| **Matt Pocock 技能选集** | 十份英文技能与配套中文提示，涵盖需求、设计、开发和交接。 | [中文](matt-pocock/README_cn.md) · [EN](matt-pocock/README_en.md) | [文件](https://github.com/Etherealnymph/web-projects/blob/main/poteto-prompts/matt-pocock/README.md) |

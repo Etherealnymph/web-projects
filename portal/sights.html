@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="三所校园，四幅画境。按空格启停，G 预约下一站，Y 切换天气，I 进屋，U 放飞无人机。">
+<meta name="description" content="六座校园，四卷画境。空格启停，G 预约下车，Y 选天气，I 进屋，U 航拍。校园按 C 选线路，J 换时段，H 换季。">
 <title>景点 · 观澜</title>
 <link rel="icon" href="../favicon.ico?v=sail" type="image/x-icon">
 <link rel="icon" type="image/png" sizes="192x192" href="../portal/assets/guanlan-d153b250-192.png">
@@ -42,7 +42,13 @@
     <div class="wrap">
       <div class="crumb"><a href="../index.html">首页</a><span>/</span>主题分区</div>
       <h1 id="pageTitle">景点</h1>
-      <p>三所校园，四幅画境。按空格启停，G 预约下一站，Y 切换天气，I 进屋，U 放飞无人机。</p>
+      <p>六座校园，四卷画境。空格启停，G 预约下车，Y 选天气，I 进屋，U 航拍。校园按 C 选线路，J 换时段，H 换季。</p>
+      <nav class="campus-guides" aria-label="沙河、紫金港和玉泉校区">
+        <a class="terms-link" id="campusVisits" href="../../web-assets/campus-ride/visits.html">看 54 幅校园实机图 <span aria-hidden="true">→</span></a>
+        <a class="terms-link" id="campusBuildings" href="../../web-assets/campus-ride/visits.html#buildings">查 166 处楼内入口 <span aria-hidden="true">→</span></a>
+        <a class="terms-link" id="campusWalks" href="../../web-assets/campus-ride/visits.html#walks">沿 12 条路线步行 <span aria-hidden="true">→</span></a>
+        <a class="terms-link" id="campusFlights" href="../../web-assets/campus-ride/visits.html#flights">从 60 处地标起飞 <span aria-hidden="true">→</span></a>
+      </nav>
     </div>
   </section>
   <section class="wrap collection" aria-label="景点">
@@ -55,9 +61,33 @@
     <div class="filter-bar" id="tagFilters" aria-label="分类"></div>
     <div class="project-grid" id="cardsGrid"></div>
     <div class="no-results" id="emptyState" hidden>没有匹配的项目。<button type="button" id="resetFilter">清除筛选</button></div>
+    <section id="seasonWalks" aria-labelledby="walkTitle">
+      <div class="collection-head"><h2 id="walkTitle">四季漫步</h2><span>选一幅实机画面，从这里步行</span></div>
+      <div class="walk-scenes">
+        <a href="../../web-assets/hust-coaster/index.html?mode=walk&amp;stop=1&amp;season=spring&amp;time=dawn&amp;weather=0">
+          <img loading="lazy" width="864" height="486" alt="" src="../../web-assets/hust-coaster/assets/spring.jpg">
+          <span><small>春日清晨</small>华科 · 南门中轴</span>
+        </a>
+        <a href="../../web-assets/zju-zijingang/index.html?mode=walk&amp;stop=24&amp;season=summer&amp;time=dusk&amp;weather=0">
+          <img loading="lazy" width="864" height="486" alt="" src="../../web-assets/zju-zijingang/assets/summer.jpg">
+          <span><small>盛夏黄昏</small>紫金港 · 启真湖</span>
+        </a>
+        <a href="../../web-assets/uestc-shahe/index.html?mode=walk&amp;stop=12&amp;season=autumn&amp;time=day&amp;weather=0">
+          <img loading="lazy" width="864" height="486" alt="" src="../../web-assets/uestc-shahe/assets/autumn.jpg">
+          <span><small>深秋白昼</small>沙河 · 银杏林</span>
+        </a>
+        <a href="../../web-assets/zju-yuquan/index.html?mode=walk&amp;stop=3&amp;season=winter&amp;time=night&amp;weather=4">
+          <img loading="lazy" width="864" height="486" alt="" src="../../web-assets/zju-yuquan/assets/winter.jpg">
+          <span><small>冬夜飘雪</small>玉泉 · 大草坪</span>
+        </a>
+      </div>
+    </section>
     <noscript><div class="offline-nav"><a href="../../web-assets/uestc-campus/index.html">电子科技大学 · 清水河上空</a>
         <a href="../../web-assets/zhuhai-no1/index.html">珠海一中 · 凤凰山下</a>
         <a href="../../web-assets/hust-coaster/index.html">华中科技大学 · 环华科过山车</a>
+        <a href="../../web-assets/uestc-shahe/index.html">电子科技大学 · 沙河银杏</a>
+        <a href="../../web-assets/zju-zijingang/index.html">浙江大学 · 湖上紫金港</a>
+        <a href="../../web-assets/zju-yuquan/index.html">浙江大学 · 玉泉山径</a>
         <a href="../../web-assets/virworld/paintings.html?scroll=jiangshan">千里江山图 · 画境</a>
         <a href="../../web-assets/virworld/paintings.html?scroll=fuchun">富春山居图 · 画境</a>
         <a href="../../web-assets/virworld/paintings.html?scroll=luoshen">洛神赋图 · 画境</a>

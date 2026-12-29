@@ -1,5 +1,7 @@
 # A 股行情 FastAPI 后端
 
+[简体中文](README_cn.md) · [English](README_en.md) · [启动说明 / Setup guide](https://etherealnymph.github.io/web-projects/portal/local-services.html#stock-quote-api)
+
 ## 安装与启动
 
 在 `backend` 目录执行：

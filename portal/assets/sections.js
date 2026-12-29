@@ -29,10 +29,16 @@
     ["../web-assets/uestc-campus/index.html", "../../web-assets/uestc-campus/assets/cover.jpg"],
     ["../web-assets/zhuhai-no1/index.html", "../../web-assets/zhuhai-no1/assets/cover.jpg"],
     ["../web-assets/hust-coaster/index.html", "../../web-assets/hust-coaster/assets/cover.jpg"],
+    ["../web-assets/uestc-shahe/index.html", "../../web-assets/uestc-shahe/assets/cover.jpg"],
+    ["../web-assets/zju-zijingang/index.html", "../../web-assets/zju-zijingang/assets/cover.jpg"],
+    ["../web-assets/zju-yuquan/index.html", "../../web-assets/zju-yuquan/assets/cover.jpg"],
     ["../web-assets/virworld/paintings.html?scroll=jiangshan", "../../web-assets/virworld/art/views/jiangshan.jpg"],
     ["../web-assets/virworld/paintings.html?scroll=fuchun", "../../web-assets/virworld/art/views/fuchun.jpg"],
     ["../web-assets/virworld/paintings.html?scroll=luoshen", "../../web-assets/virworld/art/views/luoshen.jpg"],
     ["../web-assets/virworld/paintings.html?scroll=qingming", "../../web-assets/virworld/art/views/qingming.jpg"],
+    ["../web-games/mistport/index.html", "../../web-games/mistport/keyart.webp"],
+    ["../web-games/frostblade/index.html", "../../web-games/frostblade/keyart.webp"],
+    ["../web-games/cloudbanner/index.html", "../../web-games/cloudbanner/keyart.webp"],
     ["../web-games/railvista/index.html", "../../web-games/railvista/assets/cover.jpg"],
     ["../web-games/breakwater/index.html", "../../web-games/breakwater/assets/cover.webp"],
     ["../web-games/skyarc/index.html", "../../web-games/skyarc/assets/cover.webp"],
@@ -102,6 +108,8 @@
     $("searchMeta").textContent = visible.length + " 个项目";
     $("emptyState").hidden = visible.length !== 0;
     grid.replaceChildren(...visible.map(cardFor));
+    const walks = $("seasonWalks");
+    if (walks) walks.hidden = terms.length > 0 || active !== "all";
     document.dispatchEvent(new Event("portal:cards-rendered"));
     if (updateURL) {
       const url = new URL(location.href);

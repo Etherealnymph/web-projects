@@ -1,5 +1,9 @@
 # Matt Pocock 的 AI 编程技能与中文提示词
 
+<p align="center">
+  <a href="README_cn.md"><img src="../../.github/readme/cn-off.svg" alt="简体中文"></a> &nbsp; <a href="README_en.md"><img src="../../.github/readme/en-off.svg" alt="English"></a>
+</p>
+
 选自 Matt Pocock 的 [Skills for Real Engineers](https://github.com/mattpocock/skills)。本目录有 10 份英文技能原件、7 份配套参考文件和 7 条中文提示词。英文文件保留了上游的目录结构与 [MIT 许可证](LICENSE)。中文提示词是可直接粘贴到对话中的改写，把方括号替换为你的内容即可。
 
 ## 怎么选

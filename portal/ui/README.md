@@ -1,5 +1,7 @@
 # 观澜网页动效
 
+[简体中文](README_cn.md) · [English](README_en.md) · [打开网站 / Open website](https://etherealnymph.github.io/web-projects/portal/search.html)
+
 [拖动对比八组改版前后截图](../docs/compare/index.html) · [直接体验首页](../../index.html)
 
 [首页截图](../docs/voyage-home.jpg) · [手机版](../docs/voyage-mobile.jpg) · [芯片工作台](../docs/voyage-workbench.jpg) · [森林场景](../docs/voyage-forest.jpg) · [改版前首页](../docs/ui-home.jpg)
