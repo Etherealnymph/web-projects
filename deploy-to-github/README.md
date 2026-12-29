@@ -1,5 +1,7 @@
 # GitHub Deploy
 
+[简体中文](README_cn.md) · [English](README_en.md) · [下载中心 / Downloads](https://etherealnymph.github.io/web-projects/portal/downloads.html#deploy)
+
 1.0.1 于 2026-12-26 发布。中英文设置页显示版本号、更新日期和作者主页，切换界面语言后立即更新。在设置里选择「检查更新」。Windows 版会校验发布签名和安装包，点击「退出后安装」后请保存工作并正常退出。也可在「本地更新清单」中选择随桌面安装包提供的 JSON 文件。此操作不上传工作目录或 Git 仓库信息。
 
 作者：[Etherealnymph](https://etherealnymph.github.io/web-projects/index.html)
@@ -119,3 +121,12 @@ python -B -m unittest discover -s tests -v
 - `deploy-to-github.bat` 优先启动 EXE，找不到 EXE 时使用 Python 源码启动。
 
 工具放在仓库根目录下的 `deploy-to-github` 文件夹时，首次启动默认选择该仓库根目录。未放入仓库时，默认使用 EXE 所在目录。原站点根目录的 BAT 入口仍可使用。
+
+<a name="children"></a>
+
+## 子项目与独立入口
+
+| 项目 | 用途 | README | 入口 |
+| --- | --- | --- | --- |
+| **GitHub Deploy · 验证与回归<br>`tests`** | 按文件名查找界面、交互或数据验证用例，结合所属工程的运行说明查看测试前提。 | [中文](tests/README_cn.md) · [EN](tests/README_en.md) | [文件](https://github.com/Etherealnymph/web-projects/tree/main/deploy-to-github/tests) |
+| **GitHub Deploy · 更新客户端** | 检查程序版本、清单和更新助手之间的文件关系。 | [中文](UpdateClient/README_cn.md) · [EN](UpdateClient/README_en.md) | [文件](https://github.com/Etherealnymph/web-projects/blob/main/deploy-to-github/UpdateClient/build-client.cmd) |

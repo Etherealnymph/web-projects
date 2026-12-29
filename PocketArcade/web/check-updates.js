@@ -1,7 +1,7 @@
 /* Release checks are opt-in. The native bridge accepts no filenames, versions or URLs. */
 (() => {
   'use strict';
-  const names = ['FolioNest','InkRun','OrbitPix','PocketArcade','Starbloom','FieldDrift','Riftwing'];
+  const names = ['FolioNest','InkRun','OrbitPix','PocketArcade','PocketArcadeTablet','Starbloom','FieldDrift','Riftwing'];
   const project = 'https://etherealnymph.github.io/web-projects/';
   function cmp(a,b) {
     const right = b.split('.').map(Number);
@@ -16,7 +16,7 @@
     }
     // Chromium also defines window.Ink. Look up only the bridge for this app.
     const bridge = ({InkRun:window.Ink,FolioNest:window.FolioBridge,
-      OrbitPix:window.OrbitAndroid,PocketArcade:window.ArcadeStyle})[app];
+      OrbitPix:window.OrbitAndroid,PocketArcade:window.ArcadeStyle,PocketArcadeTablet:window.ArcadeStyle})[app];
     if (typeof bridge?.checkForUpdates === 'function') {bridge.checkForUpdates();return;}
     if (window.chrome?.webview?.postMessage) {window.chrome.webview.postMessage('ethereal:updates');return;}
     if (document.querySelector('dialog[data-release-check]')) return;
@@ -29,7 +29,7 @@
       '<div style="color:#d6def6;font:400 15px/1.7 system-ui;white-space:pre-wrap;overflow-wrap:anywhere"></div>'+
       '<div style="display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px"></div></div>';
     const [caption,title,body,buttons] = dialog.firstElementChild.children;
-    if (matchMedia('(prefers-color-scheme: light)').matches) {
+    if (document.documentElement.dataset.theme==='light') {
       dialog.style.background='#fff';
       dialog.style.color='#182138';
       caption.style.color=body.style.color='#46557b';
@@ -51,7 +51,7 @@
     document.body.appendChild(dialog);
     if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');
     const online=/^https?:$/.test(location.protocol);
-    const path=app==='PocketArcade'||app==='OrbitPix'?'../../':'../';
+    const path=app==='PocketArcadeTablet'?'../../../':app==='PocketArcade'||app==='OrbitPix'?'../../':'../';
     const base=online?new URL(path,location.href):new URL(project);
     const manifest=new URL('portal/updates/'+app+'.json',base);
     timer=setTimeout(()=>ctrl.abort(),12000);
@@ -59,15 +59,15 @@
       .then(r=>{if(!r.ok)throw Error('unavailable');return r.json()})
       .then(doc=>{
         if(!dialog.isConnected)return;
-        const v=doc.web?.version;
+        const v=doc.web?.version||(app==='PocketArcadeTablet'?doc.android?.versionName:null);
         if (doc.schema!==1 || doc.app!==app || typeof v!=='string' || !/^\d+\.\d+\.\d+$/.test(v)) throw Error('invalid');
         if (cmp(v,version)<=0) {
-          title.textContent='暂无新版本';
+          title.textContent='已是最新版本';
           body.textContent='发布版本 '+v+'。当前页面可以继续使用。';
         } else {
           title.textContent='发现新版本 '+v;
-          body.textContent=String(doc.notes||'').slice(0,360)+'\n请先保存正在编辑的内容。更新会重新载入网页。';
-          if (online) add('刷新到新版',()=>{
+          body.textContent=(doc.published?'发布日期 '+doc.published+'\n':'')+String(doc.notes||'').slice(0,360)+'\n请先保存正在编辑的内容。更新会重新载入网页。';
+          if (online) add('前往更新',()=>{
             const url=new URL(location.href);
             url.searchParams.set('release',v);
             location.replace(url.href);
@@ -92,6 +92,6 @@
   window.addEventListener('message',e=>{
     if(e.data!=='pocket:check-updates'||e.source!==document.querySelector('#extra iframe')?.contentWindow || e.origin!==location.origin)return;
     const version=document.documentElement.dataset.arcadeVersion;
-    if (version) check('PocketArcade',version);
+    if (version) check(location.pathname.includes('/tablet/')||document.querySelector('link[href="tablet.css"]')?'PocketArcadeTablet':'PocketArcade',version);
   });
 })();

@@ -16,8 +16,8 @@ using Microsoft.Web.WebView2.WinForms;
 [assembly: AssemblyProduct("PocketArcade")]
 [assembly: AssemblyCompany("Etherealnymph")]
 [assembly: AssemblyDescription("离线与在线游戏合集")]
-[assembly: AssemblyVersion("2.4.1.0")]
-[assembly: AssemblyFileVersion("2.4.1.0")]
+[assembly: AssemblyVersion("3.0.0.0")]
+[assembly: AssemblyFileVersion("3.0.0.0")]
 
 internal static class Entry {
     internal static string Home, Bundle;
@@ -362,7 +362,7 @@ internal sealed class ArcadeWindow: Form {
             string js=@"(()=>{
                 const q=s=>document.querySelector(s), click=s=>q(s).click();
                 let total=document.querySelectorAll('.card').length;
-                if(total!==101||games.size!==101)throw Error('catalog');
+                if(total!==104||games.size!==104)throw Error('catalog');
                 let font=document.documentElement.style.fontSize;
                 click('[data-action=settings]');
                 click('[data-value=large]');click('[data-value=compact]');click('[data-value=dark]');

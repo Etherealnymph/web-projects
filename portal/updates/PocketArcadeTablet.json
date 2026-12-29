@@ -1,16 +1,19 @@
 {
   "schema": 1,
   "app": "PocketArcadeTablet",
-  "published": "2026-12-27",
-  "notes": "桌面图标改为不透明的白色底板。平板版可离线进入新版电磁场和芯片漫游。",
-  "notesEn": "Opaque white launcher background and offline access to the new 3D Field Drift and SimQuest games on tablets.",
+  "published": "2026-12-29",
+  "notes": "平板版新增《雾港行动》《烬雪行》《云海战旗》。支持双指操作、六位同局码、跨关续玩和独立配乐音量。共 103 款离线游戏和 54 个在线入口，保留白底桌面图标。",
+  "notesEn": "The tablet edition adds three offline campaigns, multi-touch controls, six-digit challenges, checkpoints and music volume. 103 offline games and 54 online entries. The launcher keeps its white background.",
   "android": {
     "package": "app.pocketarcade.tablet",
-    "versionCode": 12,
-    "versionName": "2.4.4",
+    "versionCode": 14,
+    "versionName": "3.0.0",
     "certificateSHA256": "439a762a32b7245a222ca6a377950e55b5ce513eed16a200f0ceeb7b326832ab",
-    "size": 6451239,
-    "sha256": "80f2d5ea1f56113908e58d9b67865ab543af89ad2327da7c6cfcc6ffeb837c6a",
-    "file": "PocketArcadeTablet-2.4.4.apk"
+    "size": 10551596,
+    "sha256": "b087f888e495d75c8587f236626d4bffbf90797b6ddc95c0abbdceb72c520bf5",
+    "file": "PocketArcadeTablet-3.0.0.apk"
+  },
+  "web": {
+    "version": "3.0.0"
   }
 }

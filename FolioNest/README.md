@@ -1,6 +1,8 @@
 # FolioNest
 
-图书馆、双开阅读、白板笔记与 AI 找书。版本号 1.1.0　更新日期 2026-12-27　[作者 Etherealnymph](https://etherealnymph.github.io/web-projects/index.html)
+[简体中文](README_cn.md) · [English](README_en.md) · [打开网站 / Open website](https://etherealnymph.github.io/web-projects/FolioNest/)
+
+图书馆、双开阅读、白板笔记与 AI 找书。版本号 1.2.0　更新日期 2026-12-28　[作者 Etherealnymph](https://etherealnymph.github.io/web-projects/index.html)
 
 ## 从书架开始
 
@@ -10,11 +12,16 @@
 
 ## 离线朗读
 
-点「听」或扬声器图标开始，默认从当前页连续向后读。选中文字时只读选区。设置中可以试听、更换引擎、调整语速和音调，并选择只读本页。语音栏支持暂停、继续和停止，切到后台会停止。
+在阅读页点「听」或扬声器，从当前页连续往后读。只想听一句话时，选中文字，点选文工具条上的扬声器。朗读栏可以暂停、继续或停止。切到后台时停止播放。
 
-内置普通话音节库约 2.6 MB，随 APK 和 Windows 版安装，不需要另装语音插件。网页版随站点加载本地资源。内置引擎按音节拼接，长句停顿和部分多音字可能不够自然。英文优先使用现有本地英语语音，设备没有合适语音时内置模式按字母拼读。
+在「设置 → 听读语音」中选择「内置双语」，可分别试听中文段落、英文段落和中英混读。默认使用普通话女声和英文女声，也可以换成英文男声。语速、音调和句间停顿分别调整。点「恢复默认语音」可恢复内置双语、原速、原调和 0.28 秒句间停顿。朗读范围可选「从本页连续读」或「只读本页」。
 
-音节素材来自 Chen Wang 与 Hugo Pierre Lopez 的 [Audio-CMN](https://github.com/hugolpz/audio-cmn)，按 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 裁剪、调速并压缩为 ADPCM。音频库沿用相同许可。发音查询使用 [pinyin-pro](https://github.com/zh-lx/pinyin-pro)。完整许可随软件提供。
+- 中英混排会按段落里的实际语言切换。英文结合单词、上下文和重音合成，PDF、AI 等首字母缩写仍会念字母。中文处理常见多音词、轻声、变调、日期、时间、百分数和单位。长句优先在分句或词语之间换段。
+- Windows 和 Android 安装包已包含语音模型和词典，合计约 11.8 MB，无需另装插件。网页版首次朗读会按需加载本站的语音资源。内置朗读在本机合成，无需把书稿传给语音服务。
+- 如果选择「系统语音」，会尝试设备已安装的本地语音。缺少合适语言或引擎启动失败时，从当前句改用内置语音。系统语音的音色、暂停方式和句间停顿由设备决定。
+- 读扫描版 PDF 前请先做「扫描页识别」。识别错字、外文人名和生僻多音字可能影响读音。老设备或较长的首句可能需要多等几秒。
+
+英文使用 [tiny-voca](https://github.com/n4ze3m/tiny-voca) 和 dizione，普通话使用 [tiny-voca-chinese](https://github.com/AllenReder/tiny-voca-chinese) 与 [pinyin-pro](https://github.com/zh-lx/pinyin-pro)。模型、词典和代码的来源与许可见 [语音资源说明](src/voice/NOTICE.txt) 及设置中的第三方许可。
 
 ## 白板和课堂笔记
 
@@ -39,7 +46,7 @@ Windows 版会校验发布签名和安装包，点击「退出后安装」后请
 ## 开始阅读
 
 - Windows x64 解压后运行 `FolioNest.exe`。需要 .NET Framework 4.8 和 Edge WebView2 Runtime。书库位于系统「文档」下的 `FolioNest` 文件夹。
-- 安卓手机和可以安装 APK 的 HarmonyOS 平板安装 `FolioNest-1.1.0.apk`。最低 Android 8，建议更新系统 WebView。首次导入按提示选定一个允许写入的普通文件夹，例如 Documents。程序会在其中创建 `FolioNest`。选择后请保留目录访问权限。
+- 安卓手机和可以安装 APK 的 HarmonyOS 平板安装 `FolioNest-1.2.0.apk`。最低 Android 8，建议更新系统 WebView。首次导入按提示选定一个允许写入的普通文件夹，例如 Documents。程序会在其中创建 `FolioNest`。选择后请保留目录访问权限。
 - [网页入口](https://etherealnymph.github.io/web-projects/FolioNest/) 使用本机浏览器的 IndexedDB。可将项目的 `index.html` 和整个 `public/` 放在同一个 HTTPS 子目录。页面不需要后端。请勿双击 HTML 打开。网页保留原件，清除网站数据会删除网页书库，换设备前请导出重要笔记。
 - 每台设备和每个浏览器配置独立存储。没有自动上传与云端同步。安装版与网页版均可离线索引，网页版首次加载需要网页资源。
 
@@ -102,8 +109,22 @@ pwsh -NoProfile -File scripts/android.ps1 -SkipBundle
 python scripts/release.py
 ```
 
+常规构建直接校验并使用仓库内的语音文件。若要重建模型包，按 [语音资源说明](src/voice/NOTICE.txt) 中的固定版本取得两个源文件。安装 NumPy，执行 `python scripts/voicebank.py tiny-voca-js.gguf zh5m_female.safetensors`。重建可选的 WebAssembly 内核可参考 `src/voice/kernels.c` 和 `src/voice/scalar.c` 文件开头的 Zig 0.14.1 编译命令。更换模型或内核时需同步核对构建脚本的 SHA-256。
+
 本次 Android 构建使用 JDK 17 和本机 Android 34 的编译工具，目标版本仍为 API 34。可通过环境变量 `FOLIO_BUILD_TOOLS` 和 `FOLIO_ANDROID_JAR` 分别指定工具目录和平台 android.jar。
 
 签名身份在首次本机构建时创建，保存在本机账户保护的 `.signing` 目录。请独立备份构建环境，不分发密钥。自己构建的签名通常无法覆盖安装作者签名的 APK。安装包包含图标成品。需要重建时用 Pillow、NumPy、resvg-py 运行 `python scripts/icon.py`。
 
 测试方法与限制见 [验证记录](VERIFICATION.md)。前端使用 Preact、lucide-preact、idb、PDF.js、pdf-lib、fflate、cfb、Markdown-it、DOMPurify、core-js、Tesseract.js Core 和中英文识别模型。第三方许可在软件设置、`public/licenses.txt` 和 Windows 授权文本中。分段控件参考本地 UI-Archive 的 Cult UI「Direction Aware Tabs」交互，自行使用 Preact 与 CSS 实现，没有远程 UI 依赖。
+
+<a name="children"></a>
+
+## 子项目与独立入口
+
+| 项目 | 用途 | README | 入口 |
+| --- | --- | --- | --- |
+| **FolioNest 阅读界面** | 从书架进入阅读器，结合选文朗读、双栏阅读和白板工具查看界面结构。 | [中文](src/README_cn.md) · [EN](src/README_en.md) | [打开](https://etherealnymph.github.io/web-projects/FolioNest/index.html) |
+| **FolioNest · Android 端** | 把一本书和一块白板并排放好，读到哪里就记到哪里。 本目录保存平台入口和相关资源。 | [中文](android/README_cn.md) · [EN](android/README_en.md) | [打开](https://etherealnymph.github.io/web-projects/FolioNest/) |
+| **FolioNest · 验证与回归<br>`tests`** | 按文件名查找界面、交互或数据验证用例，结合所属工程的运行说明查看测试前提。 | [中文](tests/README_cn.md) · [EN](tests/README_en.md) | [文件](https://github.com/Etherealnymph/web-projects/tree/main/FolioNest/tests) |
+| **FolioNest · Windows 端** | 把一本书和一块白板并排放好，读到哪里就记到哪里。 本目录保存平台入口和相关资源。 | [中文](windows/README_cn.md) · [EN](windows/README_en.md) | [打开](https://etherealnymph.github.io/web-projects/FolioNest/) |
+| **FolioNest · 工程工具<br>`scripts`** | 根据脚本名称找到资源准备、构建与检查入口。运行前核对输入文件和输出目录。 | [中文](scripts/README_cn.md) · [EN](scripts/README_en.md) | [文件](https://github.com/Etherealnymph/web-projects/tree/main/FolioNest/scripts) |

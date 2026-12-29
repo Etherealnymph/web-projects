@@ -82,3 +82,8 @@ html[data-size=max] .wrap{width:98%}
 @media(max-width:355px){.net-buttons button svg,#netBar #netBrowser svg{display:none}.net-tile .net-art{width:56px;height:56px}}
 @media(max-height:480px){#netBar{padding-block:3px}#netBar button{min-height:32px}}
 @media(prefers-reduced-motion:reduce){#netBusy i,#netRoom[data-status=loading] #netBar:after{animation:none}}
+
+.net-tile img.net-art[src$=".webp"]{object-fit:cover;object-position:68% 42%}
+.net-tabs button[data-net="6"]{order:-1;background:var(--soft);color:var(--accent)}
+.net-tabs button[data-net="6"][aria-pressed=true]{background:var(--solid);color:white}
+.net-tabs button[data-net="0"]{order:-2}

@@ -1055,7 +1055,7 @@ window.PORTAL_DATA = [
         "title": "FolioNest · 图书馆",
         "icon": "阅",
         "tag": "应用工具",
-        "desc": "内置离线普通话朗读，手指拖动仿真翻页。平板书架可批量整理，白板工具可收起，笔记、图层和随页录音可一起备份。",
+        "desc": "中英文离线听书，英文按句连读，中文改进多音词与停顿。可朗读选文、切换英文男女声。支持跟手翻页、白板笔记和随页录音。",
         "entries": [
           {
             "href": "FolioNest/index.html",
@@ -1072,7 +1072,7 @@ window.PORTAL_DATA = [
             "label": "Windows 与 Android 下载"
           }
         ],
-        "search": "FolioNest 1.1.0 悬浮岛 套索 离线听书 普通话 朗读 跨章 录音 插入音视频 白板最小化 分层 笔记本 多选 无限白板 仿真翻页 连续阅读 读书 阅读器 阅读 笔记 书架 图书馆 书库 白板 手写 课件 AI 找书 搜书 目录 全文搜索 书签 扫描件 图文识别 OCR 离线 双开 分屏 对照 PDF PPT PPTX EPUB DOC DOCX Word PowerPoint TXT Markdown 鸿蒙 HarmonyOS 平板 安卓 APK Windows 移动 复制",
+        "search": "FolioNest 1.2.0 中英混读 英文朗读 双语听书 语音引擎 离线语音 听读 选文朗读 TTS 语速 音调 英文女声 英文男声 悬浮岛 套索 离线听书 普通话 朗读 跨章 录音 插入音视频 白板最小化 分层 笔记本 多选 无限白板 仿真翻页 连续阅读 读书 阅读器 阅读 笔记 书架 图书馆 书库 白板 手写 课件 AI 找书 搜书 目录 全文搜索 书签 扫描件 图文识别 OCR 离线 双开 分屏 对照 PDF PPT PPTX EPUB DOC DOCX Word PowerPoint TXT Markdown 鸿蒙 HarmonyOS 平板 安卓 APK Windows 移动 复制",
         "section": "projects",
         "sectionTitle": "本地项目"
       },
@@ -1126,17 +1126,17 @@ window.PORTAL_DATA = [
             "target": "",
             "rel": "",
             "span": "portal/downloads.html#pocketarcade",
-            "label": "PocketArcade 通用版 2.4.1 →"
+            "label": "PocketArcade 通用版 3.0.0 →"
           },
           {
             "href": "portal/downloads.html#pocketarcade-tablet",
             "target": "",
             "rel": "",
             "span": "portal/downloads.html#pocketarcade-tablet",
-            "label": "鸿蒙平板版 2.4.4 →"
+            "label": "鸿蒙平板版 3.0.0 →"
           }
         ],
-        "search": "tools 检查更新 软件升级 下载 更新 保留数据 覆盖安装 Codex 技能 game icon-palette AnalogIC APK ZIP MSI PDF Windows Android 时屿 息屏 体悟集 CourseFlow DimScreen DimTap GuanlanInsight DSH 桌宠 DshPetHud CodexSwitcher DeepSeekDSH Deploy GitHub LayerPin PermElevationTool Inkdeck PocketArcade 鸿蒙平板 HarmonyOS 2.4.4 通用版 2.4.1 在线游戏 应用内 默认浏览器 SakuraRoute IP 属地 分流 后台 进程 管家 TaskHarbor InkRun OrbitPix StreamHarbor Starbloom Field Drift FolioNest 阅读器 SimQuest 芯片漫游 Field Drift 场海 平板白底 离线朗读",
+        "search": "tools 检查更新 软件升级 下载 更新 保留数据 覆盖安装 Codex 技能 game icon-palette AnalogIC APK ZIP MSI PDF Windows Android 时屿 息屏 体悟集 CourseFlow DimScreen DimTap GuanlanInsight DSH 桌宠 DshPetHud CodexSwitcher DeepSeekDSH Deploy GitHub LayerPin PermElevationTool Inkdeck PocketArcade 鸿蒙平板 HarmonyOS 3.0.0 通用版 远征 雾港行动 烬雪行 云海战旗 在线游戏 应用内 默认浏览器 SakuraRoute IP 属地 分流 后台 进程 管家 TaskHarbor InkRun OrbitPix StreamHarbor Starbloom Field Drift FolioNest 阅读器 SimQuest 芯片漫游 Field Drift 场海 平板白底 离线朗读",
         "section": "projects",
         "sectionTitle": "本地项目"
       },
@@ -3108,7 +3108,7 @@ window.PORTAL_DATA = [
         "title": "FolioNest · 图书馆",
         "icon": "阅",
         "tag": "阅读工具",
-        "desc": "内置离线普通话朗读，手指拖动仿真翻页。平板书架可批量整理，白板工具可收起，笔记、图层和随页录音可一起备份。",
+        "desc": "中英文离线听书，英文按句连读，中文改进多音词与停顿。可朗读选文、切换英文男女声。支持跟手翻页、白板笔记和随页录音。",
         "entries": [
           {
             "href": "FolioNest/index.html",
@@ -3125,7 +3125,7 @@ window.PORTAL_DATA = [
             "label": "Windows 与 Android 下载"
           }
         ],
-        "search": "FolioNest 1.1.0 悬浮岛 套索 离线听书 普通话 朗读 跨章 录音 插入音视频 白板最小化 分层 笔记本 多选 无限白板 仿真翻页 连续阅读 读书 阅读器 阅读 笔记 书架 图书馆 书库 白板 手写 课件 AI 找书 搜书 目录 全文搜索 书签 扫描件 图文识别 OCR 离线 双开 分屏 对照 PDF PPT PPTX EPUB DOC DOCX Word PowerPoint TXT Markdown 鸿蒙 HarmonyOS 平板 安卓 APK Windows 移动 复制",
+        "search": "FolioNest 1.2.0 中英混读 英文朗读 双语听书 语音引擎 离线语音 听读 选文朗读 TTS 语速 音调 英文女声 英文男声 悬浮岛 套索 离线听书 普通话 朗读 跨章 录音 插入音视频 白板最小化 分层 笔记本 多选 无限白板 仿真翻页 连续阅读 读书 阅读器 阅读 笔记 书架 图书馆 书库 白板 手写 课件 AI 找书 搜书 目录 全文搜索 书签 扫描件 图文识别 OCR 离线 双开 分屏 对照 PDF PPT PPTX EPUB DOC DOCX Word PowerPoint TXT Markdown 鸿蒙 HarmonyOS 平板 安卓 APK Windows 移动 复制",
         "section": "books",
         "sectionTitle": "书籍分区"
       },

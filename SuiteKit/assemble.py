@@ -133,16 +133,20 @@ if run('orbitpix') or run('bundles'):
     publication('OrbitPix-2.1.1','OrbitPix/release/OrbitPix-Android.apk')
 if run('arcade') or run('bundles'):
     shutil.copy2(games/'Starbloom-2.2.1.zip',tools)
-    shutil.copy2('PocketArcade/release/PocketArcade-2.4.1.zip',tools)
-    publication('PocketArcade-2.4.1','PocketArcade/release/PocketArcade.apk')
+if run('pocket') or run('arcade') or run('bundles'):
+    shutil.copy2('PocketArcade/release/PocketArcade-3.0.0.zip',tools)
+    publication('PocketArcade-3.0.0','PocketArcade/release/PocketArcade.apk')
 if run('spatial') or run('bundles'):
     for game in ('FieldDrift','SimQuest'):
         shutil.copy2(games/(game+'-2.0.0.zip'),tools)
-if run('tablet') or run('bundles'):
-    name='PocketArcadeTablet-2.4.4'
+if run('tablet') or run('pocket') or run('bundles'):
+    name='PocketArcadeTablet-3.0.0'
     src=Path('PocketArcade/tablet/release/PocketArcade.apk')
     publication(name,src)
-    writez(tools/(name+'.zip'),{name+'.apk':src,'使用说明.md':Path('PocketArcade/tablet/README.md')},sums=True)
+    # The portable package needs the player guide, without repository-only navigation.
+    guide=Path('PocketArcade/tablet/README.md').read_text('utf8').split('<a name="children">',1)[0].strip()
+    guide=guide.replace('](README_','](https://github.com/Etherealnymph/web-projects/blob/main/PocketArcade/tablet/README_')
+    writez(tools/(name+'.zip'),{name+'.apk':src,'使用说明.md':(guide+'\n').encode('utf8')},sums=True)
 if run('bundles'):
     for zipname,folder in [('StreamHarbor-1.0.3-Windows-Android.zip','streamharbor')]:
         entries=fromzip(Path(folder)/'release'/zipname)
@@ -156,8 +160,10 @@ if run('bundles'):
     shutil.copy2(tools/'LayerPin.zip',dl)
 if run('folio') or run('bundles'):
     src=Path('FolioNest/dist')
-    shutil.copy2(src/'FolioNest-1.1.0.zip',tools)
-    publication('FolioNest-1.1.0',src/'FolioNest-1.1.0.apk')
+    version=json.loads((src.parent/'release.json').read_text(encoding='utf8'))['version']
+    stem='FolioNest-'+version
+    shutil.copy2(src/(stem+'.zip'),tools)
+    publication(stem,src/(stem+'.apk'))
 if run('skills'):
     for leaf in ['game.zip','icon-palette.zip','analogic-skills.zip']:
         shutil.copy2(Path('tools')/leaf,tools)

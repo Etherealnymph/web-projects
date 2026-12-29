@@ -1,8 +1,10 @@
 # InkRun 1.4.0
 
+[简体中文](README_cn.md) · [English](README_en.md) · [打开网站 / Open website](https://etherealnymph.github.io/web-projects/inkrun-online/)
+
 作者 [Etherealnymph](https://etherealnymph.github.io/web-projects/index.html)
 
-中文界面的 Android 文档与代码编辑器。自定义名称补全和括号配对均可离线使用。[下载 APK](https://etherealnymph.github.io/web-projects/portal/assets/downloads/InkRun-1.4.0.apk) 或打开完整包中的 `dist/InkRun-1.4.0.apk`，图标源文件位于 [art/inkrun.svg](art/inkrun.svg)。
+中文界面的 Android 文档与代码编辑器。自定义名称补全和括号配对均可离线使用。[下载 APK](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/InkRun-1.4.0.apk) 或打开完整包中的 `dist/InkRun-1.4.0.apk`，图标源文件位于 [art/inkrun.svg](art/inkrun.svg)。
 
 ## 复制和朗读
 
@@ -146,3 +148,14 @@ int main(void) {
 浏览器测试需安装本机 Chrome、Python 的 playwright 与 python-docx。测试页只在本机回环地址临时提供。图标已预生成，需要重新栅格化时另安装 Pillow 和 NumPy，再运行 python scripts/icon.py。
 
 Android 端使用[系统文档选择器](https://developer.android.com/training/data-storage/shared/documents-files)。解释器与编译器来自 [Pyodide](https://pyodide.org/en/stable/usage/downloading-and-deploying.html) 和 [clang-wasm](https://github.com/live-codes/clang-wasm)。DOC 读写参考 [Microsoft Word 二进制文档规范](https://learn.microsoft.com/en-us/openspecs/office_file_formats/ms-doc/01d5d8c4-cf9c-4ef9-80fd-439e763cfe01)。应用内“使用说明与许可”列出了第三方组件与开源许可。
+
+<a name="children"></a>
+
+## 子项目与独立入口
+
+| 项目 | 用途 | README | 入口 |
+| --- | --- | --- | --- |
+| **InkRun 移动端网页界面** | 打开示例文稿，查看输入区、运行输出和文档预览如何配合。 | [中文](app/web/README_cn.md) · [EN](app/web/README_en.md) | [打开](https://etherealnymph.github.io/web-projects/InkRun/app/web/index.html) |
+| **InkRun for Android · 验证与回归<br>`tests`** | 按文件名查找界面、交互或数据验证用例，结合所属工程的运行说明查看测试前提。 | [中文](tests/README_cn.md) · [EN](tests/README_en.md) | [文件](https://github.com/Etherealnymph/web-projects/tree/main/InkRun/tests) |
+| **InkRun for Android · 工程工具<br>`scripts`** | 根据脚本名称找到资源准备、构建与检查入口。运行前核对输入文件和输出目录。 | [中文](scripts/README_cn.md) · [EN](scripts/README_en.md) | [文件](https://github.com/Etherealnymph/web-projects/tree/main/InkRun/scripts) |
+| **InkRun for Android · Android 清单<br>`app/src/main`** | 从一段 Markdown 到一个能运行的网页，手机上就能写完。 本目录保存平台入口和相关资源。 | [中文](app/src/main/README_cn.md) · [EN](app/src/main/README_en.md) | [文件](https://github.com/Etherealnymph/web-projects/blob/main/InkRun/app/src/main/AndroidManifest.xml) |

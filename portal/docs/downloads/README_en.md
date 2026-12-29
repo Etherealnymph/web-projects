@@ -1,0 +1,154 @@
+<a name="top"></a>
+
+<p align="center">
+  <a href="https://etherealnymph.github.io/web-projects/portal/downloads.html"><img src="../../../.github/readme/guanlan.svg" alt="Download Center" width="96"></a>
+</p>
+
+<h1 align="center">Download Center</h1>
+
+<p align="center">
+  <strong>Choose an APK, MSI or ZIP and match the file against its SHA-256 entry.</strong>
+</p>
+
+<p align="center">
+  <a href="README_cn.md"><img src="../../../.github/readme/cn-off.svg" alt="简体中文"></a> &nbsp; <a href="README_en.md"><img src="../../../.github/readme/en-on.svg" alt="English"></a>
+</p>
+
+<p align="center">
+  <a href="https://etherealnymph.github.io/web-projects/portal/downloads.html"><img src="../../../.github/readme/open-en.svg" alt="Open website"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Etherealnymph/web-projects"><img src="https://img.shields.io/github/stars/Etherealnymph/web-projects?style=flat" alt="GitHub Stars"></a>
+  <a href="https://etherealnymph.github.io/web-projects/portal/downloads.html"><img src="https://img.shields.io/badge/Type-Web-067998" alt="Web"></a>
+  <a href="#license"><img src="https://img.shields.io/badge/License-See%20notes-8653a4" alt="See notes"></a>
+</p>
+
+<div align="center">
+
+[Parent · Guanlan Portal](../../README_en.md) &nbsp;·&nbsp; [Site index](../../../README_EN.md) &nbsp;·&nbsp; [Home](https://etherealnymph.github.io/web-projects/) &nbsp;·&nbsp; [⭐ Star](#stars)
+
+</div>
+
+[downloads.html](../../downloads.html) · [Source folder](https://github.com/Etherealnymph/web-projects/tree/main/portal)
+
+<a name="downloads"></a>
+
+## 📦 Downloads
+
+Choose from 22 apps, three skill packs and four math papers. Use APK files on Android and extract portable Windows archives in full.
+
+[Download center](https://etherealnymph.github.io/web-projects/portal/downloads.html) · [GitHub Releases](https://github.com/Etherealnymph/web-projects/releases) · [ZIP SHA-256](https://etherealnymph.github.io/web-projects/tools/SHA256SUMS) · [APK / MSI SHA-256](https://etherealnymph.github.io/web-projects/portal/assets/downloads/SHA256SUMS)
+
+### Android
+
+| Package | What it does | README | Direct links |
+| --- | --- | --- | --- |
+| <a href="https://etherealnymph.github.io/web-projects/portal/downloads.html#inkrun"><img src="../../../InkRun/art/inkrun.svg" alt="InkRun" width="27"></a> [InkRun](https://etherealnymph.github.io/web-projects/portal/downloads.html#inkrun) 1.4.0 | Write Markdown, edit code and preview pages on Android. | [中文](../../../InkRun/README_cn.md) · [EN](../../../InkRun/README_en.md) | [APK](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/InkRun-1.4.0.apk) · [ZIP](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/InkRun-1.4.0.zip) |
+| <a href="https://etherealnymph.github.io/web-projects/portal/downloads.html#taskharbor"><img src="../../../TaskHarbor/art/icon.svg" alt="TaskHarbor" width="27"></a> [TaskHarbor](https://etherealnymph.github.io/web-projects/portal/downloads.html#taskharbor) 1.0.2 | See app usage, network traffic and memory on one Android dashboard. | [中文](../../../TaskHarbor/README_cn.md) · [EN](../../../TaskHarbor/README_en.md) | [APK](https://etherealnymph.github.io/web-projects/portal/assets/downloads/TaskHarbor-1.0.2.apk) · [ZIP](https://etherealnymph.github.io/web-projects/tools/TaskHarbor-1.0.2.zip) |
+| <a href="https://etherealnymph.github.io/web-projects/portal/downloads.html#courseflow"><img src="../../assets/downloads/courseflow.png" alt="CourseFlow" width="27"></a> [CourseFlow](https://etherealnymph.github.io/web-projects/portal/downloads.html#courseflow) 1.3.3 | Keep a timetable, tasks and class notes together. | [中文](../../../tools/guides/courseflow/README_cn.md) · [EN](../../../tools/guides/courseflow/README_en.md) | [APK](https://etherealnymph.github.io/web-projects/portal/assets/downloads/CourseFlow-1.3.3.apk) · [ZIP](https://etherealnymph.github.io/web-projects/tools/CourseFlow-1.3.3.zip) |
+| <a href="https://etherealnymph.github.io/web-projects/portal/downloads.html#insight"><img src="../../assets/downloads/guanlaninsight.png" alt="GuanlanInsight" width="27"></a> [GuanlanInsight](https://etherealnymph.github.io/web-projects/portal/downloads.html#insight) 1.4.5 | Read Insight Space on Android and export accessible writing as Markdown. | [中文](../../../tools/guides/insight/README_cn.md) · [EN](../../../tools/guides/insight/README_en.md) | [APK](https://etherealnymph.github.io/web-projects/portal/assets/downloads/GuanlanInsight-1.4.5.apk) · [ZIP](https://etherealnymph.github.io/web-projects/tools/GuanlanInsight-1.4.5.zip) |
+| <a href="https://etherealnymph.github.io/web-projects/portal/downloads.html#dimscreen"><img src="../../assets/downloads/dimscreen.png" alt="DimScreen" width="27"></a> [DimScreen](https://etherealnymph.github.io/web-projects/portal/downloads.html#dimscreen) 1.1.3 | Lock the screen from a floating button, quick tile or home icon. | [中文](../../../tools/guides/dimscreen/README_cn.md) · [EN](../../../tools/guides/dimscreen/README_en.md) | [APK](https://etherealnymph.github.io/web-projects/portal/assets/downloads/DimScreen-1.1.3.apk) · [ZIP](https://etherealnymph.github.io/web-projects/tools/DimScreen-1.1.3.zip) |
+| <a href="https://etherealnymph.github.io/web-projects/portal/downloads.html#dimtap"><img src="../../assets/downloads/dimtap.png" alt="DimTap" width="27"></a> [DimTap](https://etherealnymph.github.io/web-projects/portal/downloads.html#dimtap) 1.1.3 | Tap an icon to lock the screen and long-press to adjust display settings. | [中文](../../../tools/guides/dimtap/README_cn.md) · [EN](../../../tools/guides/dimtap/README_en.md) | [APK](https://etherealnymph.github.io/web-projects/portal/assets/downloads/DimTap-1.1.3.apk) · [ZIP](https://etherealnymph.github.io/web-projects/tools/DimTap-1.1.3.zip) |
+
+### Windows + Android
+
+| Package | What it does | README | Direct links |
+| --- | --- | --- | --- |
+| <a href="https://etherealnymph.github.io/web-projects/portal/downloads.html#folionest"><img src="../../../FolioNest/art/icon.svg" alt="FolioNest" width="27"></a> [FolioNest](https://etherealnymph.github.io/web-projects/portal/downloads.html#folionest) 1.2.0 | Keep a book and a whiteboard side by side, with notes tied to the page. | [中文](../../../FolioNest/README_cn.md) · [EN](../../../FolioNest/README_en.md) | [APK](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/FolioNest-1-2-0-9eed612d9119d949.apk) · [ZIP](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/FolioNest-1-2-0-712b9fd89317647b.zip) |
+| <a href="https://etherealnymph.github.io/web-projects/portal/downloads.html#pocketarcade"><img src="../../assets/downloads/pocketarcade.png" alt="PocketArcade" width="27"></a> [PocketArcade](https://etherealnymph.github.io/web-projects/portal/downloads.html#pocketarcade) 3.0.0 | 104 offline games, 55 online links and three new campaigns with touch and keyboard controls. | [中文](../../../PocketArcade/README_cn.md) · [EN](../../../PocketArcade/README_en.md) | [Universal 3.0.0](https://etherealnymph.github.io/web-projects/portal/downloads.html#pocketarcade) · [Tablet 3.0.0](https://etherealnymph.github.io/web-projects/portal/downloads.html#pocketarcade-tablet) |
+| <a href="https://etherealnymph.github.io/web-projects/portal/downloads.html#orbitpix"><img src="../../../OrbitPix/app/assets/icon-256.png" alt="OrbitPix" width="27"></a> [OrbitPix](https://etherealnymph.github.io/web-projects/portal/downloads.html#orbitpix) 2.1.1 | Turn text in photos into notes and text in video frames into timed captions. | [中文](../../../OrbitPix/README_cn.md) · [EN](../../../OrbitPix/README_en.md) | [APK](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/OrbitPix-2.1.1.apk) · [ZIP](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/OrbitPix-2.1.1-Windows-Android.zip) |
+| <a href="https://etherealnymph.github.io/web-projects/portal/downloads.html#sakura"><img src="../../assets/downloads/sakuraroute.svg" alt="SakuraRoute" width="27"></a> [SakuraRoute](https://etherealnymph.github.io/web-projects/portal/downloads.html#sakura) 1.0.2 | Preview how domain rules match before saving a configuration. | [中文](../../../SakuraRoute/README_cn.md) · [EN](../../../SakuraRoute/README_en.md) | [APK](https://etherealnymph.github.io/web-projects/portal/assets/downloads/SakuraRoute-1.0.2.apk) · [ZIP](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/SakuraRoute.zip) |
+| <a href="https://etherealnymph.github.io/web-projects/portal/downloads.html#streamharbor"><img src="../../../streamharbor/assets/mark.svg" alt="StreamHarbor" width="27"></a> [StreamHarbor](https://etherealnymph.github.io/web-projects/portal/downloads.html#streamharbor) 1.0.3 | Organize downloadable videos and playlists on desktop and mobile. | [中文](../../../streamharbor/README_cn.md) · [EN](../../../streamharbor/README_en.md) | [APK](https://etherealnymph.github.io/web-projects/portal/assets/downloads/StreamHarbor-1.0.3.apk) · [ZIP](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/StreamHarbor-1.0.3-Windows-Android.zip) |
+
+
+### Windows
+
+| Package | What it does | README | Direct links |
+| --- | --- | --- | --- |
+| <a href="https://etherealnymph.github.io/web-projects/portal/downloads.html#starbloom"><img src="https://raw.githubusercontent.com/Etherealnymph/web-games/main/starbloom/art/icon.svg" alt="Starbloom" width="27"></a> [Starbloom](https://etherealnymph.github.io/web-projects/portal/downloads.html#starbloom) 2.2.1 | Ride a dragon over flower fields and visit the Moon for a story. | [中文](https://github.com/Etherealnymph/web-games/blob/main/starbloom/README_cn.md) · [EN](https://github.com/Etherealnymph/web-games/blob/main/starbloom/README_en.md) | [ZIP](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/Starbloom-2.2.1.zip) |
+| <a href="https://etherealnymph.github.io/web-projects/portal/downloads.html#field-drift"><img src="https://raw.githubusercontent.com/Etherealnymph/web-education/main/field-drift/art/icon.svg" alt="Field Drift" width="27"></a> [Field Drift](https://etherealnymph.github.io/web-projects/portal/downloads.html#field-drift) 2.0.0 | Launch opposite charges from the same point and compare their paths in a field. | [中文](https://github.com/Etherealnymph/web-education/blob/main/field-drift/README_CN.md) · [EN](https://github.com/Etherealnymph/web-education/blob/main/field-drift/README_EN.md) | [ZIP](https://etherealnymph.github.io/web-projects/tools/FieldDrift-2.0.0.zip) |
+| <a href="https://etherealnymph.github.io/web-projects/portal/downloads.html#simquest"><img src="https://raw.githubusercontent.com/Etherealnymph/web-games/main/simquest/assets/icon.svg" alt="SimQuest" width="27"></a> [SimQuest](https://etherealnymph.github.io/web-projects/portal/downloads.html#simquest) 2.0.0 | Dive from a circuit board into U1 and trace a signal along copper tracks. | [中文](https://github.com/Etherealnymph/web-games/blob/main/simquest/README_cn.md) · [EN](https://github.com/Etherealnymph/web-games/blob/main/simquest/README_en.md) | [ZIP](https://etherealnymph.github.io/web-projects/tools/SimQuest-2.0.0.zip) |
+| <a href="https://etherealnymph.github.io/web-projects/portal/downloads.html#inkdeck"><img src="../../assets/downloads/inkdeck.png" alt="Inkdeck" width="27"></a> [Inkdeck](https://etherealnymph.github.io/web-projects/portal/downloads.html#inkdeck) 1.0.2 | Capture a Windows screen, mark the important detail and export it. | [中文](../../../tools/guides/inkdeck/README_cn.md) · [EN](../../../tools/guides/inkdeck/README_en.md) | [ZIP](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/Inkdeck-Windows-x64.zip) |
+| <a href="https://etherealnymph.github.io/web-projects/portal/downloads.html#riftwing"><img src="https://raw.githubusercontent.com/Etherealnymph/web-games/main/riftwing/assets/riftwing.svg" alt="Riftwing" width="27"></a> [Riftwing](https://etherealnymph.github.io/web-projects/portal/downloads.html#riftwing) 1.0.2 | Fly from planetary rings toward a black hole in a cockpit space shooter. | [中文](https://github.com/Etherealnymph/web-games/blob/main/riftwing/README_cn.md) · [EN](https://github.com/Etherealnymph/web-games/blob/main/riftwing/README_en.md) | [ZIP](https://etherealnymph.github.io/web-projects/tools/Riftwing-Windows.zip) |
+| <a href="https://etherealnymph.github.io/web-projects/portal/downloads.html#codex"><img src="../../assets/downloads/switch.png" alt="CodexSwitcher" width="27"></a> [CodexSwitcher](https://etherealnymph.github.io/web-projects/portal/downloads.html#codex) 1.0.1 | Review account status, usage and reset times in one window. | [中文](../../../tools/guides/codex/README_cn.md) · [EN](../../../tools/guides/codex/README_en.md) | [ZIP](https://etherealnymph.github.io/web-projects/tools/CodexSwitcher_WinEXE_Builder.zip) |
+| <a href="https://etherealnymph.github.io/web-projects/portal/downloads.html#deploy"><img src="../../assets/downloads/deploy.png" alt="GitHub Deploy" width="27"></a> [GitHub Deploy](https://etherealnymph.github.io/web-projects/portal/downloads.html#deploy) 1.0.1 | Review incoming changes and choose the files for your next commit. | [中文](../../../deploy-to-github/README_cn.md) · [EN](../../../deploy-to-github/README_en.md) | [ZIP](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/deploy-to-github.zip) · [Windows ZIP](https://etherealnymph.github.io/web-projects/deploy-to-github/deploy-to-github-windows.zip) |
+| <a href="https://etherealnymph.github.io/web-projects/portal/downloads.html#dshpet"><img src="../../assets/downloads/dshpethud.png" alt="DshPetHud" width="27"></a> [DshPetHud](https://etherealnymph.github.io/web-projects/portal/downloads.html#dshpet) 1.1.4 | Keep active tasks, questions and approvals beside a desktop companion. | [中文](../../../tools/guides/dshpet/README_cn.md) · [EN](../../../tools/guides/dshpet/README_en.md) | [MSI](https://etherealnymph.github.io/web-projects/portal/assets/downloads/DshPetHud-1.1.4.msi) · [Portable ZIP](https://etherealnymph.github.io/web-projects/portal/assets/downloads/DshPetHud-1.1.4.zip) · [ZIP](https://etherealnymph.github.io/web-projects/tools/DshPetHud-1.1.4.zip) |
+| <a href="https://etherealnymph.github.io/web-projects/portal/downloads.html#deepseek"><img src="../../assets/downloads/deepseek.png" alt="DeepSeekDSH" width="27"></a> [DeepSeekDSH](https://etherealnymph.github.io/web-projects/portal/downloads.html#deepseek) 1.0.1 | A Windows launcher with source and build scripts in the same archive. | [中文](../../../tools/guides/deepseek/README_cn.md) · [EN](../../../tools/guides/deepseek/README_en.md) | [ZIP](https://etherealnymph.github.io/web-projects/tools/DeepSeekDSH_WinEXE_Builder.zip) |
+| <a href="https://etherealnymph.github.io/web-projects/portal/downloads.html#layerpin"><img src="../../assets/downloads/layers.png" alt="LayerPin" width="27"></a> [LayerPin](https://etherealnymph.github.io/web-projects/portal/downloads.html#layerpin) 1.1.1 | Keep a reference page visible while switching windows. | [中文](../../../tools/guides/layerpin/README_cn.md) · [EN](../../../tools/guides/layerpin/README_en.md) | [ZIP](https://etherealnymph.github.io/web-projects/tools/LayerPin.zip) |
+| <a href="https://etherealnymph.github.io/web-projects/portal/downloads.html#perm"><img src="../../assets/downloads/perm.png" alt="PermElevationTool" width="27"></a> [PermElevationTool](https://etherealnymph.github.io/web-projects/portal/downloads.html#perm) 1.0.1 | Review a portable Windows permissions utility and its build materials. | [中文](../../../tools/guides/perm/README_cn.md) · [EN](../../../tools/guides/perm/README_en.md) | [ZIP](https://etherealnymph.github.io/web-projects/tools/PermElevationTool_WinEXE_Builder.zip) |
+
+### Codex skill packs
+
+| Package | What it does | README | Direct links |
+| --- | --- | --- | --- |
+| [Game Development Skills](https://etherealnymph.github.io/web-projects/portal/downloads.html#skill-game) | Browse roles for engine work, mechanics, interface design and testing. | [中文](../../../tools/guides/skill-game/README_cn.md) · [EN](../../../tools/guides/skill-game/README_en.md) | [ZIP](https://etherealnymph.github.io/web-projects/tools/game.zip) |
+| [Icon Palette](https://etherealnymph.github.io/web-projects/portal/downloads.html#skill-icon-palette) | Review app icons and settings pages against one set of references. | [中文](../../../tools/guides/skill-icon-palette/README_cn.md) · [EN](../../../tools/guides/skill-icon-palette/README_en.md) | [ZIP](https://etherealnymph.github.io/web-projects/tools/icon-palette.zip) |
+| [AnalogIC Skills](https://etherealnymph.github.io/web-projects/portal/downloads.html#skill-analogic-skills) | Browse design, engineering, game and documentation skills in one index. | [中文](../../../tools/guides/skill-analogic-skills/README_cn.md) · [EN](../../../tools/guides/skill-analogic-skills/README_en.md) | [ZIP](https://etherealnymph.github.io/web-projects/tools/analogic-skills.zip) |
+
+### Practice papers
+
+| Package | What it does | README | Direct links |
+| --- | --- | --- | --- |
+| [Mathematics](https://etherealnymph.github.io/web-projects/portal/downloads.html#materials) | Practice sets 1, 4, 5 and 6 | [中文](https://github.com/Etherealnymph/web-education/blob/main/math-competition/README_CN.md) · [EN](https://github.com/Etherealnymph/web-education/blob/main/math-competition/README_EN.md) | [PDF 1](https://etherealnymph.github.io/web-education/math-competition/docs/%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B%E6%A8%A1%E6%8B%9F%E6%B5%8B%E8%AF%95%E4%B8%80.pdf) · [PDF 4](https://etherealnymph.github.io/web-education/math-competition/docs/%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B%E6%A8%A1%E6%8B%9F%E6%B5%8B%E8%AF%95%E5%9B%9B.pdf) · [PDF 5](https://etherealnymph.github.io/web-education/math-competition/docs/%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B%E6%A8%A1%E6%8B%9F%E6%B5%8B%E8%AF%95%E4%BA%94.pdf) · [PDF 6](https://etherealnymph.github.io/web-education/math-competition/docs/%E6%95%B0%E5%AD%A6%E7%AB%9E%E8%B5%9B%E6%A8%A1%E6%8B%9F%E9%A2%98%E5%85%AD.pdf) |
+
+### Project archives
+
+| Project | README | Archive |
+| --- | --- | --- |
+| Island Command Model Library | [中文](https://github.com/Etherealnymph/web-games/blob/main/island-command/models/README_CN.md) · [EN](https://github.com/Etherealnymph/web-games/blob/main/island-command/models/README_EN.md) | [GLB ZIP](https://etherealnymph.github.io/web-games/island-command/models.zip) |
+| HUST · Main Campus | [中文](https://github.com/Etherealnymph/web-assets/blob/main/hust-coaster/README_cn.md) · [EN](https://github.com/Etherealnymph/web-assets/blob/main/hust-coaster/README_en.md) | [Source ZIP](https://etherealnymph.github.io/web-assets/hust-coaster/HUST-source.zip) |
+| GitHub Deploy | [中文](../../../deploy-to-github/README_cn.md) · [EN](../../../deploy-to-github/README_en.md) | [Windows ZIP](https://etherealnymph.github.io/web-projects/deploy-to-github/deploy-to-github-windows.zip) |
+
+<details>
+<summary>Older versions and additional release assets</summary>
+
+- [FolioNest-1.0.1.apk](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/FolioNest-1.0.1.apk)
+- [FolioNest-1.0.1.zip](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/FolioNest-1.0.1.zip)
+- [FolioNest-1.0.2.apk](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/FolioNest-1.0.2.apk)
+- [FolioNest-1.0.2.zip](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/FolioNest-1.0.2.zip)
+- [FolioNest-1.0.3.apk](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/FolioNest-1.0.3.apk)
+- [FolioNest-1.0.3.zip](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/FolioNest-1.0.3.zip)
+- [FolioNest-1.0.4.apk](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/FolioNest-1.0.4.apk)
+- [FolioNest-1.0.4.zip](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/FolioNest-1.0.4.zip)
+- [InkRun-1.3.1.apk](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/InkRun-1.3.1.apk)
+- [InkRun-1.3.1.zip](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/InkRun-1.3.1.zip)
+- [PocketArcade-2.4.1-HarmonyTablet.apk](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/PocketArcade-2.4.1-HarmonyTablet.apk)
+- [PocketArcade-2.4.1-HarmonyTablet.zip](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/PocketArcade-2.4.1-HarmonyTablet.zip)
+- [PocketArcadeTablet-2.4.2.apk](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/PocketArcadeTablet-2.4.2.apk)
+- [PocketArcadeTablet-2.4.3.apk](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/PocketArcadeTablet-2.4.3.apk)
+
+</details>
+
+<a name="stars"></a>
+
+## ⭐ Star history & acknowledgements
+
+If this project helped you, [⭐ Star web-projects on GitHub](https://github.com/Etherealnymph/web-projects).
+
+The chart and portraits below cover the main web-projects repository.
+
+<p align="center">
+  <a href="https://www.star-history.com/#Etherealnymph/web-projects&amp;Date">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Etherealnymph/web-projects&amp;type=Date&amp;theme=dark">
+      <img src="https://api.star-history.com/svg?repos=Etherealnymph/web-projects&amp;type=Date" width="660" alt="Star history of the main repository">
+    </picture>
+  </a>
+</p>
+
+### Thanks to the contributors
+
+<p align="center">
+  <a href="https://github.com/Etherealnymph/web-projects/graphs/contributors"><img src="https://contrib.rocks/image?repo=Etherealnymph/web-projects" alt="Guanlan contributors"></a>
+</p>
+
+[Contributors](https://github.com/Etherealnymph/web-projects/graphs/contributors) · [Report an issue](https://github.com/Etherealnymph/web-projects/issues) · [Maintainer](https://github.com/Etherealnymph)
+
+<a name="license"></a>
+
+## 📄 License
+
+This directory has no blanket open-source license. Check individual file notices and ask the author before reusing material without stated terms.
+
+[↑ Back to top](#top)

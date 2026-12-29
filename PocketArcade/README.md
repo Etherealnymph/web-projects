@@ -1,26 +1,36 @@
-# PocketArcade · 平板版 2.4.4 与通用版 2.4.1
+# PocketArcade 3.0.0
 
-[平板 APK](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/PocketArcadeTablet-2.4.4.apk) · [平板 ZIP](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/PocketArcadeTablet-2.4.4.zip) · [平板说明](tablet/README.md) · [所有版本](../portal/downloads.html#pocketarcade)
+[简体中文](README_cn.md) · [English](README_en.md) · [网页大厅](web/index.html) · [平板说明](tablet/README.md) · [下载中心](../portal/downloads.html#pocketarcade) · [测试记录](TESTING.md)
 
-2026-12-27 更新平板版。桌面图标使用白色底板，新增两款本地三维漫游游戏。点「漫游」进入 Field Drift 2.0.0 探索 E、D、B、H 场，或在 SimQuest 2.0.0 中进入芯片检查信号。网页版同步提供这两个入口。
+2026-12-29 · 作者 [Etherealnymph](https://etherealnymph.github.io/web-projects/index.html)
 
-下文介绍通用版 2.4.1 安装包，发布于 2026-12-26，包含 Starbloom 2.2.1 与 Field Drift 1.0.2。设置页显示当前版本与更新日期。
+| 版本 | 设备 | 离线游戏 | 在线入口 |
+| --- | --- | ---: | ---: |
+| [通用版](https://etherealnymph.github.io/web-projects/portal/downloads.html#pocketarcade) | Windows x64 与 Android | 104 | 55 |
+| [平板版](https://etherealnymph.github.io/web-projects/portal/downloads.html#pocketarcade-tablet) | 可安装 APK 的平板，包括兼容 APK 的鸿蒙平板 | 103 | 54 |
 
-作者 [Etherealnymph](https://etherealnymph.github.io/web-projects/index.html)
-
-Windows 与 Android 共享 101 款离线游戏及 42 个在线入口。本站入口包括 Breakwater、SkyArc、Signal Journey 和 SimQuest。贪吃蛇可拖动滑杆转向，松手回中。可按游戏选择应用内打开或默认浏览器打开。本机可直接玩 Rune Relay、Hexbloom、Field Drift 和 Starbloom。原作下载页与原创游戏分开标注。
-
-在设置中选择「检查更新」。Windows 版会校验发布签名和安装包，点击「退出后安装」后请保存工作并正常退出。也可在「本地更新清单」中选择随桌面安装包提供的 JSON 文件。Android 版可下载新版本或选择本地 APK。通过包名、版本和签名验证后，由系统确认覆盖安装，无需先卸载。网页版会在你确认刷新后载入新版本，请先保存未提交的内容。
-
-![在线游戏图标](docs/online-icons.png)
-
-[Windows 与 Android 完整包](https://etherealnymph.github.io/web-projects/tools/PocketArcade-2.4.1.zip) · [Android APK](https://etherealnymph.github.io/web-projects/portal/assets/downloads/PocketArcade-2.4.1.apk) · [网页大厅](web/index.html) · [测试记录](TESTING.md)
+两个版本的安装包、签名和存档分别独立。请在原来使用的版本上直接升级。平板版保留白底图标。
 
 ![游戏大厅](docs/desktop.png)
 
+## 远征系列
+
+三款原创单人战役支持触控和键鼠。选择入门、标准或极限，也可以在备战页点「试炼」进入特殊规则的战役。每项试炼单独记录最高分。暂停、切到后台或返回列表可保留进度，重新打开时点「继续上局」。在设置中单独调节远征背景音乐，工具栏音效开关控制战斗音效。
+
+在备战页选择「同局挑战」，把六位数告诉朋友，或点「复制挑战链接」。同款游戏、同一码会固定开局装备、规则和地图。每天北京时间零点切换今日码，也可输入旧码。结算后点「同局再战」可复制带最佳分数的链接。记录只保存在本机，最近 12 个码各保留一份。
+
+| [雾港行动](https://etherealnymph.github.io/web-games/mistport/) | [烬雪行](https://etherealnymph.github.io/web-games/frostblade/) | [云海战旗](https://etherealnymph.github.io/web-games/cloudbanner/) |
+| --- | --- | --- |
+| ![港区](web/extra/mistport/keyart.webp) | ![山门](web/extra/frostblade/keyart.webp) | ![风井](web/extra/cloudbanner/keyart.webp) |
+| 在地图标路线，搜密钥，守住信标。高危合约多给 1400 分，第三港先解除封锁。 | 在闪红时弹反，趁蓝色提示再次斩击，回风斩可穿过敌阵。搭配心法闯五关。 | 从 14 张牌中选 8 张，拖牌部署。把小队拖到相邻航线，救援被围的友军。 |
+| [实机画面 · 守住信标](docs/mistport.png) | [实机画面 · 长明殿](docs/frostblade.png) | [实机画面 · 争夺风井](docs/cloudbanner.png) |
+| WASD 移动、鼠标或 J 开火，E 搜索，M 地图，空格翻滚，Q 脉冲，R 换弹，F 治疗 | A / D 移动，J 连斩，K 闪身，L 格挡，空格跳跃，I 绝技 | 1–4 选牌，方向键换路，空格部署，Z / X 调兵，Q 突进 |
+
+进入「在线游戏 → 新增」可快速找到远征系列、两个实验室、逻辑织机和六条校园漫游路线。游戏库内和独立网页的存档分别保存在当前环境。三款新游戏在大厅分类中各计一次。
+
 ## 软件更新
 
-在设置中点「检查更新」。Android 版会读取发布清单，确认下载后检查文件、签名、包名和版本，再打开系统安装面板。也可以用「选择本地 APK」导入已下载的包。首次更新时按系统提示允许此来源安装应用。先保存手头的工作，无需卸载旧版。更新不会上传个人数据。
+在设置中点「检查更新」。Windows 会校验更新签名和文件，选择退出后安装。网页版会在确认后刷新页面。Android 版会读取发布清单，确认下载后检查文件、签名、包名和版本，再打开系统安装面板。也可以用「选择本地 APK」导入已下载的包。首次更新时按系统提示允许此来源安装应用。先保存手头的工作，无需卸载旧版。更新不会上传个人数据。
 
 ## 在线游戏
 
@@ -28,7 +38,7 @@ Windows 与 Android 共享 101 款离线游戏及 42 个在线入口。本站入
 
 - **应用内** 在独立窗口区域载入游戏。可刷新、返回游戏库或用浏览器重新打开该入口。Windows 版还可用 `Alt + ←` 后退，`Ctrl + W` 回到游戏库。Android 的返回键优先后退。
 - **浏览器** 交给系统打开游戏网址。网页大厅会打开新标签页。不同浏览器的登录状态和游戏进度可能不同。
-- **本机玩** 直接载入包里的四款游戏，适合离线使用。选择「漫游 → Starbloom → 本机玩」，打开星图即可骑乘青龙、探访月宫。
+- **本机玩** 可离线进入三款远征游戏、Rune Relay、Hexbloom、Field Drift、SimQuest 和 Starbloom。选择「漫游 → Starbloom → 本机玩」，打开星图即可骑乘青龙、探访月宫。
 
 ### Starbloom 2.2.1
 
@@ -46,12 +56,12 @@ Windows 与 Android 共享 101 款离线游戏及 42 个在线入口。本站入
 
 - Windows 10 或 11 的 64 位系统可直接双击 EXE。需要 .NET Framework 4.8 和较新的 Microsoft Edge WebView2 运行时。程序没有 Authenticode 签名，系统可能会显示未知发布者。已有用户使用同一 Windows 账户打开新版，即可读取原有数据。
 - Android 在手机上点开 APK，按系统提示安装。支持 Android 8.0 起的系统，需较新的 Android System WebView。包名和签名沿用 1.0，直接覆盖安装可保留本地数据。若想保留记录，请避免先卸载旧版或清除应用数据。
-- Android 新增联网权限。在线游戏使用单独的 WebView，大厅和内置游戏仍从包内读取文件。Windows 在线视图使用独立的 WebView2 数据目录。
+- Android 版有联网权限。在线游戏使用单独的 WebView，大厅和内置游戏仍从包内读取文件。Windows 在线视图使用独立的 WebView2 数据目录。
 - 两个平台的收藏和游戏进度保存在各自设备，没有云同步。APK 已检查签名、对齐与资源一致性，尚未在实体 Android 手机上安装测试。
 
 ## 快速上手
 
-1. 首页首推五子棋。选择入门、进阶、高手或同屏双人。15 路棋盘上黑棋先行，横、竖或斜向先连成五子即胜。手机上点选交叉点并滑动微调，再点一次同一处或按“确认落子”。可以提示、悔棋或下次接着玩。
+1. 选择五子棋。选择入门、进阶、高手或同屏双人。15 路棋盘上黑棋先行，横、竖或斜向先连成五子即胜。手机上点选交叉点并滑动微调，再点一次同一处或按“确认落子”。可以提示、悔棋或下次接着玩。
 2. 用筛选按钮按玩法、是否玩过和通关状态找游戏，点爱心收藏。骰子从当前列表里随机选一款。每日挑战会在三个分类各选一款，首次通关会在封面点亮奖杯。
 3. 对局中点击问号查看玩法。桌面按 `/` 搜索、`P` 暂停、`Esc` 返回。离开应用会暂停。未完局能否恢复，以返回时的保存提示为准。扫雷、蜘蛛纸牌、五子棋、相位扫雷及 18 款棋牌支持本地续局。
 4. 扫雷支持 9×9、12×12 和 16×16。首击及周围八格安全。右键、长按或切换插旗模式标记地雷。旗数与数字相符时点击数字可批量展开，标错会触雷。
@@ -81,14 +91,16 @@ Windows 与 Android 共享 101 款离线游戏及 42 个在线入口。本站入
 - **文字**　成语填字
 - **路径**　镜面激光、迷宫、管道拼接、连桥、骑士巡游、闭合回路、一笔连线
 
-### 棋牌 · 28 款
+### 棋牌 · 29 款
 
 - **棋盘**　五子棋、黑白棋、四子连珠、飞行棋、西洋跳棋、狐狸与鹅、三子棋、九子棋、双陆棋、同化棋
 - **纸牌**　蜘蛛纸牌、空当接龙、经典接龙、跑得快、高尔夫纸牌、金字塔纸牌、二十一点、排七、三峰纸牌
-- **策略**　海战棋、播棋、五骰计分、六角连线、点格棋、取石子、架道路
+- **策略**　云海战旗、海战棋、播棋、五骰计分、六角连线、点格棋、取石子、架道路
 - **记忆**　翻牌配对、破译色码
 
-### 街机 · 35 款
+### 街机 · 37 款
+
+- **远征**　雾港行动、烬雪行
 
 - **反应**　贪吃蛇、弹球打砖、弹珠台、水果切切、轨道跳跃、打地鼠、牛仔对决、平衡木
 - **竞速**　公路飞驰、沙漠跑酷、雪山速降、弯道漂移
@@ -104,13 +116,28 @@ Windows 与 Android 共享 101 款离线游戏及 42 个在线入口。本站入
 源码压缩包保留游戏、平台外壳、矢量原稿生成器和测试代码。解压后在工程根目录使用 PowerShell 执行以下命令，生成上方下载区对应的文件。
 
 ```powershell
+python -B tools/sync-frontiers.py
+python -B tools/links.py
 ./tools/build-windows.ps1
 ./tools/build-android.ps1
 python tools/pack-source.py
 ```
 
+- 四站工作区以同级仓库 web-games 下的 mistport、frostblade、cloudbanner 和 frontiers 为源。同步脚本更新两个客户端，独立源码包直接复用已打包文件。先核对更新签名目录，再分别构建通用版和平板版。新增在线游戏时还要同步维护客户端在线目录和封面。
 - Windows 使用系统的 64 位 C# 编译器，也可向脚本传入 `-Compiler`。首次构建会从微软 NuGet 下载指定版本的 WebView2 开发包并核对摘要。应用包内附该组件的 LICENSE 与 NOTICE。
 - Android 需要 JDK 17、SDK Platform 35 和 Build Tools 34.0.0。通过 `JAVA_HOME` 和 `ANDROID_SDK_ROOT` 设置工具目录，或使用 `-JavaRoot`、`-SdkRoot`。
 - 原工程的更新密钥和口令位于 `build/signing/`，请私下备份，不要公开。发布包与源码包均不包含密钥。缺少密钥时首次编译会生成新证书，新证书无法覆盖安装原签名版本。
 - 两端共享 `web/` 中的代码。游戏注册顺序和分类由 `web/catalog.js` 定义。已有全部成品资源，若要重绘封面可运行 `python tools/covers.py`，若要生成渐变图标可用 Pillow 和 NumPy 运行 `python tools/icon.py`。
 - 规则回归使用 Node.js，界面测试使用 Python Playwright 和本机 Edge 或 Chrome。详见[测试记录](TESTING.md)。
+
+<a name="children"></a>
+
+## 子项目与独立入口
+
+| 项目 | 用途 | README | 入口 |
+| --- | --- | --- | --- |
+| **PocketArcade 游戏大厅** | 在游戏大厅按名称和标签查找本机游戏，也可以回到最近打开的项目。 | [中文](web/README_cn.md) · [EN](web/README_en.md) | [打开](https://etherealnymph.github.io/web-projects/PocketArcade/web/index.html) |
+| **PocketArcade · 验证与回归<br>`tests`** | 按文件名查找界面、交互或数据验证用例，结合所属工程的运行说明查看测试前提。 | [中文](tests/README_cn.md) · [EN](tests/README_en.md) | [文件](https://github.com/Etherealnymph/web-projects/tree/main/PocketArcade/tests) |
+| **PocketArcade · 工程工具<br>`tools`** | 根据脚本名称找到资源准备、构建与检查入口。运行前核对输入文件和输出目录。 | [中文](tools/README_cn.md) · [EN](tools/README_en.md) | [文件](https://github.com/Etherealnymph/web-projects/tree/main/PocketArcade/tools) |
+| **PocketArcade · Android 端<br>`platform/android`** | 在同一个游戏库里解符文、种花园、探访星球。 本目录保存平台入口和相关资源。 | [中文](platform/android/README_cn.md) · [EN](platform/android/README_en.md) | [打开](https://etherealnymph.github.io/web-projects/PocketArcade/web/) |
+| **PocketArcade · Windows 端<br>`platform/windows`** | 在同一个游戏库里解符文、种花园、探访星球。 本目录保存平台入口和相关资源。 | [中文](platform/windows/README_cn.md) · [EN](platform/windows/README_en.md) | [打开](https://etherealnymph.github.io/web-projects/PocketArcade/web/) |

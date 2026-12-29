@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-arcade-version="2.4.4">
+<html lang="zh-CN" data-arcade-version="3.0.0">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -18,6 +18,8 @@
 <link rel="stylesheet" href="games/more.css">
 <link rel="stylesheet" href="games/phase.css">
 <link rel="stylesheet" href="online.css">
+<link rel="stylesheet" href="extra/frontiers/frontiers.css">
+<link rel="stylesheet" href="games/expeditions.css">
 <link rel="stylesheet" href="tablet.css">
 </head>
 <body>
@@ -42,10 +44,10 @@
 <main id="lobby" class="wrap">
   <section id="online" hidden></section>
   <section id="banner" aria-label="精选游戏">
-    <img id="scene" src="covers/hero-gomoku.svg" alt="">
+    <img id="scene" src="extra/mistport/keyart.webp" alt="">
     <div class="copy">
       <div class="tag"><i data-icon="star"></i>精选推荐</div>
-      <h1 id="feature-title">五子棋</h1>
+      <h1 id="feature-title">雾港行动</h1>
       <p id="tagline"></p>
       <button class="launch" id="play"><i data-icon="play"></i>开始游戏</button>
     </div>
@@ -57,7 +59,8 @@
   </section>
   <div id="shelf">
     <div id="filters">
-      <button data-group="0"><i data-icon="grid"></i>全部<span id="total">100</span></button>
+      <button data-group="0"><i data-icon="grid"></i>全部<span id="total">103</span></button>
+      <button data-group="4"><i data-icon="star"></i>远征</button>
       <button data-group="1"><i data-icon="puzzle"></i>益智</button>
       <button data-group="2"><i data-icon="cards"></i>棋牌</button>
       <button data-group="3"><i data-icon="stick"></i>街机</button>
@@ -72,7 +75,7 @@
 <main id="room" hidden>
   <div id="room-head">
     <button class="ib" data-action="back" title="返回游戏列表"><i data-icon="back"></i></button>
-    <img id="room-art" alt=""><h2 id="game-title"></h2>
+    <img id="room-art" alt=""><h2 id="game-title"></h2><span class="ft-score" id="ftScore"></span>
     <button class="ib" data-action="audio" title="音效"></button>
     <button class="ib" data-action="favorite" title="收藏"></button>
     <button class="ib" data-action="help" title="玩法说明"><i data-icon="help"></i></button>
@@ -122,8 +125,18 @@
 <script src="games/action.js"></script>
 <script src="games/more.js"></script>
 <script src="games/phase.js"></script>
+<script src="extra/frontiers/sound.js"></script>
+<script src="extra/frontiers/core.js"></script>
+<script src="extra/mistport/docks.js"></script>
+<script src="extra/mistport/game.js"></script>
+<script src="extra/frostblade/snow.js"></script>
+<script src="extra/frostblade/game.js"></script>
+<script src="extra/cloudbanner/isles.js"></script>
+<script src="extra/cloudbanner/game.js"></script>
+<script src="games/expeditions.js"></script>
 <script src="catalog.js"></script>
 <script src="online.js"></script>
+<script src="check-updates.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

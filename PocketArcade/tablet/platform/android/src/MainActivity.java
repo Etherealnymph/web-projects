@@ -417,7 +417,7 @@ public final class MainActivity extends Activity {
             if (uri.toString().startsWith(ORIGIN + "/") && path != null &&
                     !path.contains("..") && !path.contains("\\") && "GET".equals(request.getMethod())) {
                 try {
-                    return new WebResourceResponse(mime(path), (path.endsWith(".png") || path.endsWith(".webp")) ? null : "UTF-8",
+                    return new WebResourceResponse(mime(path), (path.endsWith(".png") || path.endsWith(".webp") || path.endsWith(".mp3")) ? null : "UTF-8",
                         assets.open(path.substring(1), AssetManager.ACCESS_STREAMING));
                 } catch (IOException ignored) {
                     // Return a local 404, never delegate missing resources to the network.
@@ -433,6 +433,7 @@ public final class MainActivity extends Activity {
             if (path.endsWith(".js")) return "application/javascript";
             if (path.endsWith(".png")) return "image/png";
             if (path.endsWith(".webp")) return "image/webp";
+            if (path.endsWith(".mp3")) return "audio/mpeg";
             if (path.endsWith(".svg")) return "image/svg+xml";
             if (path.endsWith(".json")) return "application/json";
             return "application/octet-stream";

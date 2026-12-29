@@ -1,18 +1,57 @@
+<a name="top"></a>
+
+<p align="center">
+  <a href="https://etherealnymph.github.io/web-projects/insight-space/"><img src="assets/icon.svg" alt="Insight Space" width="106"></a>
+</p>
+
+<h1 align="center">Insight Space</h1>
+
+<p align="center">
+  <strong>Keep journals, poems and short posts together and export the writing you can access.</strong>
+</p>
+
+<p align="center">
+  <a href="README_CN.md"><img src="../.github/readme/cn-off.svg" alt="简体中文"></a> &nbsp; <a href="README_EN.md"><img src="../.github/readme/en-on.svg" alt="English"></a>
+</p>
+
+<p align="center">
+  <a href="https://etherealnymph.github.io/web-projects/insight-space/"><img src="../.github/readme/open-en.svg" alt="Open website"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Etherealnymph/web-projects"><img src="https://img.shields.io/github/stars/Etherealnymph/web-projects?style=flat" alt="GitHub Stars"></a>
+  <a href="https://github.com/Etherealnymph/web-projects/releases"><img src="https://img.shields.io/github/downloads/Etherealnymph/web-projects/total?color=13866f" alt="All main repository release downloads"></a>
+  <a href="https://etherealnymph.github.io/web-projects/insight-space/"><img src="https://img.shields.io/badge/Platform-Web%20%2B%20Android-067998" alt="Web + Android"></a>
+  <a href="#license"><img src="https://img.shields.io/badge/License-See%20notes-8653a4" alt="See notes"></a>
+</p>
+
 <div align="center">
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-Open-2f6feb?style=flat-square)](https://etherealnymph.github.io/web-projects/insight-space/) [![Portal](https://img.shields.io/badge/Portal-All_Projects-6e7781?style=flat-square)](https://etherealnymph.github.io/web-projects/index.html#projects) ![Stack](https://img.shields.io/badge/Stack-Supabase%20%7C%20JavaScript-3ecf8e?style=flat-square)
-
-# Insight Space
-
-**A private, invite-only insight journal that ships as a static site, with an optional Supabase backend for real multi-user accounts.**
-
-[![English](https://img.shields.io/badge/English-README__EN-2f6feb?style=flat-square)](README_EN.md) [![中文](https://img.shields.io/badge/%E4%B8%AD%E6%96%87-README__CN-d1492f?style=flat-square)](README_CN.md) [![README](https://img.shields.io/badge/README-index-6e7781?style=flat-square)](README.md)
-
-**English** · [简体中文](README_CN.md) · [README index](README.md) · [All projects](../README.md)
-
-<a href="docs/screenshot.png"><img src="docs/screenshot.png" alt="Insight Space screenshot" width="880"></a>
+[Site index](../README_EN.md) &nbsp;·&nbsp; [Download center](https://etherealnymph.github.io/web-projects/portal/downloads.html) &nbsp;·&nbsp; [Files](https://github.com/Etherealnymph/web-projects/tree/main/insight-space) &nbsp;·&nbsp; [Get files](#packages) &nbsp;·&nbsp; [Subprojects](#children) · [⭐ Star](#stars)
 
 </div>
+
+<a name="packages"></a>
+
+## Downloads
+
+**GuanlanInsight · Android**　[APK](https://etherealnymph.github.io/web-projects/portal/assets/downloads/GuanlanInsight-1.4.5.apk) · [ZIP](https://etherealnymph.github.io/web-projects/tools/GuanlanInsight-1.4.5.zip)
+
+[ZIP SHA-256](https://etherealnymph.github.io/web-projects/tools/SHA256SUMS) · [APK / MSI SHA-256](https://etherealnymph.github.io/web-projects/portal/assets/downloads/SHA256SUMS)
+
+<p align="center">
+  <a href="https://etherealnymph.github.io/web-projects/insight-space/"><img src="docs/screenshot.png" alt="Insight Space · Preview" width="860"></a><br>
+  <sub>Insight Space · Preview</sub>
+</p>
+
+## Start here
+
+Open a section you have access to and compare the Markdown source with the preview. Review the entries before exporting. GuanlanInsight is the companion Android app.
+
+[Android reader](../tools/guides/insight/README_en.md) · [Project notes](README.md)
+
+<details>
+<summary>Detailed guide and project structure</summary>
 
 ## Overview
 
@@ -37,14 +76,6 @@ On Android, [GuanlanInsight Next 1.4.3](../portal/downloads.html#insight) saves 
 
 The file includes titles, authors, timestamps, tags, links to the original posts and attachment references. Open private attachments while signed in to the site. Local attachments require the original browser and device. The archive excludes attachment binaries, private messages, passwords, invite codes and unsaved editor drafts.
 
-## Live entry
-
-| Entry | Link |
-| --- | --- |
-| Project portal | [etherealnymph.github.io/web-projects/index.html#projects](https://etherealnymph.github.io/web-projects/index.html#projects) |
-| Direct page | [https://etherealnymph.github.io/web-projects/insight-space/](https://etherealnymph.github.io/web-projects/insight-space/) |
-| Local | Open `insight-space/index.html`, or serve the root and open `http://127.0.0.1:8123/insight-space/`. |
-
 ## Project structure
 
 ```text
@@ -60,40 +91,54 @@ insight-space/
 └─ docs/                   # upgrade and deployment guides + screenshot
 ```
 
-Original detailed notes (Chinese): [README_ORIGINAL.md](README_ORIGINAL.md).
+Original detailed notes (Chinese): [工程参考 · Implementation notes](README.md#reference).
 
 ## Boundaries and notes
 
 - Local mode is one person on one browser: there is no server-side permission check and clearing storage loses the data. Use Supabase for multi-user deployments.
 
-## Other projects
+</details>
 
-| Project | README | Live page |
-| --- | --- | --- |
-| **Analog Atlas** / 硅海图谱 | [README](https://github.com/Etherealnymph/web-education/blob/main/analog-atlas/README.md) | [Open](https://etherealnymph.github.io/web-education/analog-atlas/) |
-| **Bilingual Dictionary** / 中英双语词典 | [README](https://github.com/Etherealnymph/web-education/blob/main/bilingual-dictionary/README.md) | [Open](https://etherealnymph.github.io/web-education/bilingual-dictionary/) |
-| **Blog Platform** / 博客平台 | [README](../blog-platform/README.md) | — *(server-side)* |
-| **Circuit Lab** / 观澜电路 | [README](https://github.com/Etherealnymph/web-education/blob/main/circuit-lab/README.md) | [Open](https://etherealnymph.github.io/web-education/circuit-lab/) |
-| **Field Drift** / 场海 | [README](https://github.com/Etherealnymph/web-education/blob/main/field-drift/README.md) | [Open](https://etherealnymph.github.io/web-education/field-drift/) |
-| **Fourier Contour** / 圆上之圆 | [README](https://github.com/Etherealnymph/web-education/blob/main/fourier-contour/README.md) | [Open](https://etherealnymph.github.io/web-education/fourier-contour/) |
-| **GM/ID Studio** / GM/ID 设计工作台 | [README](https://github.com/Etherealnymph/web-education/blob/main/gm-id-studio/README.md) | [Open](https://etherealnymph.github.io/web-education/gm-id-studio/dist/GM-ID-Studio.html) |
-| **Life Guide** / 高性价比人生指南 | [README](../life-guide/README.md) | [Open](https://etherealnymph.github.io/web-projects/life-guide/) |
-| **Logic Loom** / 逻辑织机 | [README](https://github.com/Etherealnymph/web-education/blob/main/logic-loom/README.md) | [Open](https://etherealnymph.github.io/web-education/logic-loom/) |
-| **Math Competition** / 大学生数学竞赛 | [README](https://github.com/Etherealnymph/web-education/blob/main/math-competition/README.md) | [Open](https://etherealnymph.github.io/web-education/math-competition/web/) |
-| **Mini World** / 迷你世界 | [README](https://github.com/Etherealnymph/web-games/blob/main/mini-world/README.md) | [Open](https://etherealnymph.github.io/web-games/mini-world/) |
-| **Number Sense Trainer** / 数感训练场 | [README](https://github.com/Etherealnymph/web-education/blob/main/number-sense-trainer/README.md) | [Open](https://etherealnymph.github.io/web-education/number-sense-trainer/index.html) |
-| **Semiconductor Devices** / 半导体物理与器件 | [README](https://github.com/Etherealnymph/web-education/blob/main/semiconductor-devices/README.md) | [Open](https://etherealnymph.github.io/web-education/semiconductor-devices/) |
-| **Silicon Notes** / 硅间札记 | [README](https://github.com/Etherealnymph/web-education/blob/main/silicon-notes/README.md) | [Open](https://etherealnymph.github.io/web-education/silicon-notes/) |
-| **Tidal Soundscape** / 潮汐声景 | [README](../soundscape/README.md) | [Open](https://etherealnymph.github.io/web-projects/soundscape/) |
-| **SPICE RF Calculator** / TSMC RF 器件计算器 | [README](https://github.com/Etherealnymph/web-education/blob/main/spice-rf-calculator/README.md) | [Open](https://etherealnymph.github.io/web-education/spice-rf-calculator/spice-rf-calculator.html) |
-| **Stock Trading Simulator** / 股市训练场 | [README](../stock-trading-simulator/README.md) | [Open](https://etherealnymph.github.io/web-projects/stock-trading-simulator/stock-trading-simulator.html) |
-| **Stock Quote API** / A 股行情后端 | [README](../stock-quote-api/README.md) | — *(server-side)* |
+<a name="children"></a>
 
+## Subprojects and entry points
 
-More single-page labs, games and tools are listed in the [repository README](../README.md).
+| Project | Description | README | Entry |
+| --- | --- | --- | --- |
+| **Insight Space · Project tools<br>`tools`** | Locate the scripts for resource preparation, builds and checks. Review input and output paths before running them. | [中文](tools/README_cn.md) · [EN](tools/README_en.md) | [Files](https://github.com/Etherealnymph/web-projects/tree/main/insight-space/tools) |
+| **Insight Space · Checks and regressions<br>`tests`** | Use the file list to locate interface, interaction and data checks. The parent guide describes the required environment. | [中文](tests/README_cn.md) · [EN](tests/README_en.md) | [Files](https://github.com/Etherealnymph/web-projects/tree/main/insight-space/tests) |
+| **Insight Space · Database schema** | Review the definitions of tables, access policies and data maintenance scripts. | [中文](supabase/README_cn.md) · [EN](supabase/README_en.md) | [Files](https://github.com/Etherealnymph/web-projects/tree/main/insight-space/supabase) |
+| **Insight Space · Web client** | Follow startup through routing, data source selection and view rendering. | [中文](src/README_cn.md) · [EN](src/README_en.md) | [Open](https://etherealnymph.github.io/web-projects/insight-space/) |
 
-## Author
+<a name="stars"></a>
 
-**Etherealnymph**
+## ⭐ Star history & acknowledgements
 
-More projects: [web-projects](https://github.com/Etherealnymph/web-projects) · [portal](https://etherealnymph.github.io/web-projects/index.html#projects)
+If this project helped you, [⭐ Star web-projects on GitHub](https://github.com/Etherealnymph/web-projects).
+
+The chart and portraits below cover the main web-projects repository.
+
+<p align="center">
+  <a href="https://www.star-history.com/#Etherealnymph/web-projects&amp;Date">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Etherealnymph/web-projects&amp;type=Date&amp;theme=dark">
+      <img src="https://api.star-history.com/svg?repos=Etherealnymph/web-projects&amp;type=Date" width="660" alt="Star history of the main repository">
+    </picture>
+  </a>
+</p>
+
+### Thanks to the contributors
+
+<p align="center">
+  <a href="https://github.com/Etherealnymph/web-projects/graphs/contributors"><img src="https://contrib.rocks/image?repo=Etherealnymph/web-projects" alt="Guanlan contributors"></a>
+</p>
+
+[Contributors](https://github.com/Etherealnymph/web-projects/graphs/contributors) · [Report an issue](https://github.com/Etherealnymph/web-projects/issues) · [Maintainer](https://github.com/Etherealnymph)
+
+<a name="license"></a>
+
+## 📄 License
+
+This directory has no blanket open-source license. Check individual file notices and ask the author before reusing material without stated terms.
+
+[↑ Back to top](#top)

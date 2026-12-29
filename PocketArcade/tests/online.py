@@ -6,7 +6,7 @@ import mimetypes, os
 web = Path(__file__).resolve().parents[1] / "web"
 origin = "https://pocketarcade.local/"
 links = (web / "links.txt").read_text("utf-8-sig").splitlines()[1:]
-assert len(links) == len(set(links)) == 43
+assert len(links) == len(set(links)) == 55
 assert all(url.startswith("https://") for url in links)
 
 
@@ -26,8 +26,8 @@ def online(page, width):
     find = page.locator
     find("button[data-tab=online]").click()
     assert find(".net-tile a").evaluate_all("a=>a.map(x=>x.href)") == links
-    assert find("button[data-via=inside]").count() == find("button[data-via=outside]").count() == 43
-    assert find("button[data-extra]").count() == 5
+    assert find("button[data-via=inside]").count() == find("button[data-via=outside]").count() == 55
+    assert find("button[data-extra]").count() == 8
     for fontsize in (14, 16, 18):
         page.evaluate("n=>document.documentElement.style.fontSize=n+'px'", fontsize)
         issues = page.evaluate("""[...document.querySelectorAll('.net-tile,.net-tile button,.net-tile a,.net-tabs,#netMode')]

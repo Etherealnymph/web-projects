@@ -55,9 +55,18 @@ if (pack/'SHA256SUMS').exists():
     old=manifest(pack/'SHA256SUMS-archive') if (pack/'SHA256SUMS-archive').is_file() else {}
     assert not set(old).intersection(latest)
     assert {p.name for p in pack.glob('*.zip')} - set(latest) <= set(old)
+    registry=root/'.github/releases.json'
+    hosted=json.loads(registry.read_text(encoding='utf8')) if registry.is_file() else {}
     for name,h in old.items():
         source=pack/name
         if not source.exists() and pack!=root/'tools':source=root/'tools'/name
+        # Only historical packages can be absent locally. Their digest must
+        # still match the published Release entry. Current files are mandatory.
+        if not source.exists():
+            row=hosted.get('tools/'+name,{})
+            assert row.get('sha256')==h and row.get('url','').startswith(
+                'https://github.com/Etherealnymph/web-projects/releases/download/'),source
+            continue
         match(source,h)
         with ZipFile(source) as archive:assert archive.testzip() is None
 else:

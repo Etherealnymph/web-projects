@@ -45,11 +45,11 @@ The [Download Center](https://etherealnymph.github.io/web-projects/portal/downlo
 
 [Update guide](SuiteKit/README.md) · [Upgrade tests](SuiteKit/VERIFICATION.md) · [Static export and size check](docs/PAGES.md) · [Icon gallery](SuiteKit/icons.png)
 
-### FolioNest 1.1.0
+### FolioNest 1.2.0
 
-[Open library](FolioNest/index.html) · [Windows and Android](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/FolioNest-1.1.0.zip) · [APK](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/FolioNest-1.1.0.apk) · [User guide](FolioNest/README.md) · [Verification](FolioNest/VERIFICATION.md)
+[Open library](FolioNest/index.html) · [Windows and Android](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/FolioNest-1-2-0-712b9fd89317647b.zip) · [APK](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/FolioNest-1-2-0-9eed612d9119d949.apk) · [User guide](FolioNest/README.md) · [Verification](FolioNest/VERIFICATION.md)
 
-Built-in Mandarin narration continues across chapters offline. Drag to turn pages. Tablets get a compact bookshelf, a single settings page and collapsible whiteboard controls. Add recordings and time bookmarks to notebooks and export them together as ZIP files.
+[Hear a bilingual sample](SuiteKit/previews/FolioNest-1.2.0.wav) or [try the English male voice](SuiteKit/previews/FolioNest-English-M2-1.2.0.wav). FolioNest reads whole English sentences, switches to Mandarin within mixed passages and continues across chapters offline. Choose an English voice, adjust pauses or listen to a selection. Drag to turn pages. Tablets get a compact bookshelf, a single settings page and collapsible whiteboard controls. Add recordings and time bookmarks to notebooks and export them together as ZIP files.
 
 1. Create a library and import a book or lecture. Installed apps verify the destination, parse the book and save its record before attempting to remove the original. You can keep both copies. HarmonyOS tablets that support APKs use the Android build. The web library stores a copy in this browser.
 2. Describe a passage in **AI 找书**. Follow the folder trail or jump to the matching page. Search works offline. To use a model, enter a compatible HTTPS endpoint, model and API key under the gear icon. The service receives the question and candidate excerpts. Keys and chats last for the session.
@@ -59,13 +59,13 @@ Built-in Mandarin narration continues across chapters offline. Drag to turn page
 
 [LayerPin 1.1.1](portal/downloads.html#layerpin) opens URLs in a pinnable WebView2 window. You can also send the current page to your default browser.
 
-### PocketArcade and Starbloom 2.2.1
+### PocketArcade 3.0.0 and Starbloom 2.2.1
 
-[Library](PocketArcade/web/index.html) · [Windows and Android](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/PocketArcade-2.4.1.zip) · [APK](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/PocketArcade-2.4.1.apk) · [Starbloom web](https://etherealnymph.github.io/web-games/starbloom/index.html) · [Windows](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/Starbloom-2.2.1.zip)
+[Library](PocketArcade/web/index.html) · [Universal 3.0.0](https://etherealnymph.github.io/web-projects/portal/downloads.html#pocketarcade) · [Starbloom web](https://etherealnymph.github.io/web-games/starbloom/index.html) · [Windows](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/Starbloom-2.2.1.zip)
 
-[Tablet 2.4.4 APK](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/PocketArcadeTablet-2.4.4.apk) uses a white launcher background and includes offline Field Drift and SimQuest. The universal package remains at 2.4.1.
+[Tablet 3.0.0](https://etherealnymph.github.io/web-projects/portal/downloads.html#pocketarcade-tablet) keeps the white launcher icon. Both editions include Mistport, Frostblade and Cloudbanner with nine extra challenges. The universal edition has 104 offline titles and the tablet edition has 103.
 
-Open any of the 43 web entries or the 42 tablet entries in the app or the default browser. Choose the default in Settings. Starbloom also runs offline. Press M for the atlas, F to ride or read a story, V to change the camera and R to switch between following and steering. On a phone, steer and climb with the left stick and set your speed on the right. Tap the pause button to hover.
+Open any of the 55 universal entries or the 54 tablet entries in the app or the default browser. Choose the default in Settings. Starbloom also runs offline. Press M for the atlas, F to ride or read a story, V to change the camera and R to switch between following and steering. On a phone, steer and climb with the left stick and set your speed on the right. Tap the pause button to hover.
 
 ### OrbitPix 2.1.1
 

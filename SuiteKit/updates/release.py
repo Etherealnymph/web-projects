@@ -29,9 +29,15 @@ WINDOWS = {
     **{n: (n+"-*.zip", n+"/"+n+".exe") for n in ("FolioNest", "FieldDrift", "SimQuest", "Starbloom", "PocketArcade")},
     "SakuraRoute": ("SakuraRoute.zip", "SakuraRoute/SakuraRoute.exe"),
 }
-WEB = {"FolioNest", "InkRun", "OrbitPix", "PocketArcade", "Riftwing", "Starbloom", "FieldDrift", "SimQuest"}
-ANDROID = set(MODULES) | set(REMOTE) | {"PocketArcadeTablet"}
+WEB = {"FolioNest", "InkRun", "OrbitPix", "PocketArcade", "PocketArcadeTablet", "Riftwing", "Starbloom", "FieldDrift", "SimQuest"}
+ANDROID = set(MODULES) | set(REMOTE)
 NOTES = {
+    ("PocketArcade","3.0.0"): ("新增《雾港行动》《烬雪行》《云海战旗》。战术地图、弹反追击、自组卡牌、六位同局码、跨关存档及独立配乐音量。通用版共 104 款离线游戏和 55 个在线入口，已适配四站目录。",
+                             "Mistport, Frostblade and Cloudbanner add tactical extraction, parry counters and real-time deck battles. Share six-digit challenges, resume campaigns and adjust music separately. 104 offline games and 55 online entries."),
+    ("PocketArcadeTablet","3.0.0"): ("平板版新增《雾港行动》《烬雪行》《云海战旗》。支持双指操作、六位同局码、跨关续玩和独立配乐音量。共 103 款离线游戏和 54 个在线入口，保留白底桌面图标。",
+                                   "The tablet edition adds three offline campaigns, multi-touch controls, six-digit challenges, checkpoints and music volume. 103 offline games and 54 online entries. The launcher keeps its white background."),
+    ("FolioNest","1.2.0"): ("内置双语朗读，英文按句连读，中文改进多音词、变调和停顿。中英文自动切换，支持选文朗读、调整句间停顿和切换英文男女声，无需另装插件。",
+                           "FolioNest now reads English sentences and Mandarin offline. Mixed passages switch languages automatically. Listen to a selection, adjust pauses or choose either English voice."),
     ("FolioNest","1.1.0"): ("内置离线朗读，支持跨章听书。改进跟手翻页、平板书架和旧版 WebView 的 PDF 导入。白板工具可收起，新增笔记模板、图层与随页录音，可将附件一起备份。",
                            "Built-in offline Mandarin narration, drag-to-turn pages, a compact shelf, PDF compatibility fixes, collapsible tools, note templates, layers, media bookmarks and ZIP backups with recordings."),
     ("InkRun","1.4.0"): ("一键复制全文或当前段落，按文件名 A–Z 自然排序。编辑和阅读时都能离线朗读、暂停和调速。",

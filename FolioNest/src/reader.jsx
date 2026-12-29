@@ -11,12 +11,12 @@ import {Flow,canFlow} from './flow.jsx';
 import {FixedPages} from './fixed-pages.jsx';
 import './flow.css';
 import './tablet.css';
-import {ListenButton,SpeechBar} from './listen.jsx';
+import {ListenButton,SpeechBar,speakSelection} from './listen.jsx';
 import {MediaDock} from './media.jsx';
 import {Island,DocTabs} from './island.jsx';
 const none=[];
 function SelectionTools(){
-  const {selection,select,noteFor,books,sidebar,say,dialogFor,setActive}=useApp();
+  const {selection,select,noteFor,books,sidebar,say,dialogFor,setActive,prefs}=useApp();
   if(!selection)return null;
   const {id,p,text,x,y,index}=selection,b=books.find(b=>b.id===id);
   return <div className="selectionTools" style={{left:x+'px',top:y+'px'}} onPointerDown={e=>e.preventDefault()}>
@@ -24,6 +24,10 @@ function SelectionTools(){
     <button onClick={()=>{select(null);dialogFor('note',{b,p,text})}}>摘录</button>
     <button onClick={()=>{setActive(index);sidebar('ai',text)}}><I i="Sparkles" n={14}/>解释</button>
     <button onClick={async()=>{try{if(android)await host('copy',{text});else await navigator.clipboard.writeText(text);say('已复制')}catch{say('请使用系统复制菜单。')}select(null)}}>复制</button>
+    <Icon i="Volume2" label="朗读选文" n={16} onClick={()=>{
+      select(null);window.getSelection()?.removeAllRanges();
+      speakSelection(text,say,prefs);
+    }}/>
     <Icon i="X" label="取消选字" n={14} onClick={()=>select(null)}/>
   </div>
 }

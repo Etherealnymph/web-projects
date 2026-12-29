@@ -54,11 +54,13 @@ Choose from 6 Android apps, 11 Windows programs, 5 cross-platform packages, 3 Co
 
 [更新说明](SuiteKit/README.md) · [升级实测](SuiteKit/VERIFICATION.md) · [静态发布与容量检查](docs/PAGES.md) · [图标一览](SuiteKit/icons.png)
 
-### FolioNest 1.1.0 · Windows / Android / Web
+### FolioNest 1.2.0 · Windows / Android / Web
 
-[图书馆 / Library](FolioNest/index.html) · [ZIP](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/FolioNest-1.1.0.zip) · [APK](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/FolioNest-1.1.0.apk) · [操作指南](FolioNest/README.md) · [验证记录](FolioNest/VERIFICATION.md)
+[图书馆 / Library](FolioNest/index.html) · [ZIP](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/FolioNest-1-2-0-712b9fd89317647b.zip) · [APK](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/FolioNest-1-2-0-9eed612d9119d949.apk) · [操作指南](FolioNest/README.md) · [验证记录](FolioNest/VERIFICATION.md)
 
-内置离线普通话朗读，听完一章可接着读。仿真翻页跟随手指。平板书架改为紧凑网格，设置独占一页。白板可收起工具栏，笔记可插入音视频、录音和时间标记，并将它们打包为 ZIP 备份。
+[试听中英混读](SuiteKit/previews/FolioNest-1.2.0.wav) · [试听英文男声](SuiteKit/previews/FolioNest-English-M2-1.2.0.wav)
+
+内置双语朗读可离线使用，英文按句连读，中文根据上下文处理多音词、轻声和变调。中英混排自动切换，支持跨章听书、朗读选文和调节句间停顿。仿真翻页跟随手指。平板书架改为紧凑网格，设置独占一页。白板可收起工具栏，笔记可插入音视频、录音和时间标记，并将它们打包为 ZIP 备份。
 
 忘了书名时，点「AI 找书」，输入“哪本书写到了灯塔和雾号？” 结果列出书名、目录、摘录和页码。点目录定位书架，点页码直接阅读。找书默认在本机完成。若要用模型理解模糊描述，点齿轮填写兼容接口的 HTTPS 地址、模型名和 API Key。可继续补充线索、跨书对读或把回答存为笔记。密钥和聊天只在本次会话中保留。
 
@@ -127,11 +129,11 @@ Type a prefix to complete variable names, parameters or functions in the current
 | [芯片漫游 · SimQuest](https://etherealnymph.github.io/web-games/simquest/index.html) | 整板与芯片内部巡检 / 3D board and chip repairs · [128 个实验](https://etherealnymph.github.io/web-games/simquest/lab.html) · [说明 / Guide](https://github.com/Etherealnymph/web-games/blob/main/simquest/README.md) | [实机 / Screenshot](https://etherealnymph.github.io/web-games/simquest/assets/preview.jpg) |
 | [WaferLab · 晶圆工坊](https://etherealnymph.github.io/web-education/hemt/index.html) | 第一人称晶圆实验 / First-person GaN HEMT lab | [WaferLab](https://github.com/Etherealnymph/web-education/blob/main/hemt/README.md) |
 | [HumanBench](humanbench/index.html) | 27 题人脑算力测试 / 27-question cognitive quiz | [打开 / Open](humanbench/index.html) |
-| [FolioNest](FolioNest/README.md) | 跟手翻页、离线朗读、白板与 AI 找书 / Page curls, offline narration and notes | [书库 / Library](FolioNest/index.html) |
+| [FolioNest](FolioNest/README.md) | 中英文离线朗读、跟手翻页、白板与 AI 找书 / Offline English and Mandarin narration, page curls and notes | [书库 / Library](FolioNest/index.html) |
 | [LayerPin](tools/LayerPin.zip) | 内嵌浏览器与窗口置顶 / Pin a window and browse the web | [下载 / Download](portal/downloads.html#layerpin) |
 | [InkRun 1.4.0](InkRun/README.md) | 全文或段落复制、朗读与编程 / Copy, listen and run code | [在线 / Web](inkrun-online/index.html) · [下载 / Download](portal/downloads.html#inkrun) |
 | [Starbloom 2.2.1](https://github.com/Etherealnymph/web-games/blob/main/starbloom/README.md) | 自由操控坐骑或跟随动物，探索星环与月宫 / Steer or follow your mount through planetary rings | [漫游 / Explore](https://etherealnymph.github.io/web-games/starbloom/index.html) · [Windows](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/Starbloom-2.2.1.zip) |
-| [PocketArcade](PocketArcade/README.md) | [白底图标平板版 2.4.4](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/PocketArcadeTablet-2.4.4.apk) · 通用版 2.4.1 / Tablet and universal builds | [游戏库 / Library](PocketArcade/web/index.html) · [下载 / Download](portal/downloads.html#pocketarcade) |
+| [PocketArcade](PocketArcade/README.md) | [通用版 3.0.0](https://etherealnymph.github.io/web-projects/portal/downloads.html#pocketarcade) · [平板版 3.0.0](https://etherealnymph.github.io/web-projects/portal/downloads.html#pocketarcade-tablet) / Universal and tablet builds | [游戏库 / Library](PocketArcade/web/index.html) · [下载 / Download](portal/downloads.html#pocketarcade) |
 | [Field Drift](https://github.com/Etherealnymph/web-education/blob/main/field-drift/README.md) | E、D、B、H 场与截面采样 / 3D fields and probes · [Windows](tools/FieldDrift-2.0.0.zip) | [进入 / Explore](https://etherealnymph.github.io/web-education/field-drift/index.html) |
 | [近月点 · Perilune](https://github.com/Etherealnymph/web-games/blob/main/lunar-descent/README.md) | 月球着陆与故障回溯 / Lunar landing and rewind | [试飞 / Fly](https://etherealnymph.github.io/web-games/lunar-descent/index.html) |
 | [Riftwing](https://github.com/Etherealnymph/web-games/blob/main/riftwing/README.md) | 太空空战 / Space combat | [出击 / Play](https://etherealnymph.github.io/web-games/riftwing/index.html) |

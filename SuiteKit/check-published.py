@@ -1,9 +1,11 @@
-"""Compare the local release with HTTP under /web-projects/. Does not publish."""
+"""Compare the four-site workspace with local or published HTTP. Never publishes."""
 import argparse
 import contextlib
 import hashlib
 import http.server
+import json
 import os
+import re
 from pathlib import Path
 import threading
 from concurrent.futures import ThreadPoolExecutor
@@ -13,8 +15,55 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 
 ROOT = Path(__file__).resolve().parents[1]
-SITE = 'https://etherealnymph.github.io/web-projects/'
-PREFIX = urlsplit(SITE).path
+ORIGIN = 'https://etherealnymph.github.io/'
+SITE = ORIGIN + 'web-projects/'
+SITES = {'web-projects', 'web-games', 'web-assets', 'web-education'}
+MOVED = json.loads((ROOT/'.github/routes.json').read_text('utf-8'))['folders']
+RELEASE_PREFIX = 'https://github.com/Etherealnymph/web-projects/releases/download/'
+ASSET_HOSTS = {'release-assets.githubusercontent.com','objects.githubusercontent.com'}
+FILE_LINK = re.compile(r"""(\bhref\s*=\s*["'])([^"']+\.(?:apk|zip|msi|exe|7z|rar|dmg|tar|gz|aab)(?:[?#][^"']*)?)(?=["'])""", re.I)
+
+def release_links():
+    mapping = {}
+    for name, row in json.loads((ROOT/'.github/releases.json').read_text('utf-8')).items():
+        if Path(name).parent.as_posix() not in {'tools','portal/assets/downloads'} or not row['url'].startswith(RELEASE_PREFIX):
+            raise ValueError('Invalid hosted release: ' + name)
+        mapping['web-projects/'+name] = row['url']
+    return mapping
+
+def published_page(rel, content, assets):
+    # Mirror the href replacement applied by .github/build_pages.py.
+    if not assets or not rel.startswith('web-projects/') or not rel.endswith('.html'):
+        return content
+    def replace(match):
+        prefix, href = match.groups()
+        url = urlsplit(href)
+        if url.scheme or url.netloc:
+            return match[0]
+        key = unquote(urljoin('/'+rel, url.path)).lstrip('/')
+        return prefix+assets[key]+href[len(url.path):] if key in assets else match[0]
+    return FILE_LINK.sub(replace, content.decode('utf-8')).encode('utf-8')
+
+def routed(path):
+    site = MOVED.get(path.split('/',1)[0], 'web-projects')
+    if site not in SITES:
+        raise ValueError('Unknown site ' + site)
+    return site + '/' + path
+
+def local_path(rel, root=ROOT):
+    site, _, path = rel.partition('/')
+    if site not in SITES or '\\' in path or any(not p or p.startswith('.') or ':' in p for p in path.split('/')):
+        raise ValueError('Invalid release path ' + rel)
+    return (root if site=='web-projects' else root.parent/site)/path
+
+def site_url(href):
+    if not href.startswith(ORIGIN):
+        raise ValueError('Unexpected host ' + href)
+    rel = unquote(urlsplit(href).path[1:])
+    if rel.endswith('/'):
+        rel += 'index.html'
+    local_path(rel)
+    return rel
 
 class Downloads(HTMLParser):
     def __init__(self):
@@ -25,17 +74,16 @@ class Downloads(HTMLParser):
         attrs = dict(attrs)
         if tag == 'a' and 'download' in attrs:
             path = urljoin(SITE + 'portal/downloads.html', attrs['href'])
-            if not path.startswith(SITE):
-                raise ValueError('Unexpected download origin')
-            self.paths.add(unquote(urlsplit(path).path[len(PREFIX):]))
+            self.paths.add(site_url(path))
 
 def targets():
     downloads = Downloads()
     downloads.feed((ROOT/'portal/downloads.html').read_text('utf-8-sig'))
     if not downloads.paths:
         raise ValueError('No download links found')
-    links = (ROOT/'PocketArcade/web/links.txt').read_text('utf-8-sig').splitlines()
-    landings = {unquote(urlsplit(href).path[len(PREFIX):]) for href in links if href.startswith(SITE)}
+    clients = ('PocketArcade/web', 'PocketArcade/tablet/web')
+    links = {line for folder in clients for line in (ROOT/folder/'links.txt').read_text('utf-8-sig').splitlines()}
+    landings = {site_url(href) for href in links if href.startswith(ORIGIN)}
     # Verify the actual contents of the updated entries, including the Markdown
     # export modules and game chat code, even if an old URL already returns 200.
     changed = set('''
@@ -62,9 +110,11 @@ def targets():
       OrbitPix/app/check-updates.js OrbitPix/app/studio.js
       riftwing/index.html riftwing/src/check-updates.js
     '''.split())
-    for file in ('index.html','bloom.css','art/atlas.webp','art/icon.svg','vendor/three.min.js',
-                 *(p.name for p in (ROOT/'starbloom').glob('*.js'))):
+    # The live Starbloom workspace can contain new modules before an offline release.
+    # Check the published pages and the two bundled asset trees independently.
+    for file in ('index.html','bloom.css','art/atlas.webp','art/icon.svg','vendor/three.min.js'):
         changed.update(('starbloom/'+file,'PocketArcade/web/extra/starbloom/'+file))
+    changed.update('starbloom/'+p.name for p in local_path(routed('starbloom/index.html')).parent.glob('*.js'))
     for game in ('field-drift','simquest'):
         for leaf in ('index.html','lab.html','release.js','shared/space.js','shared/mesh.js','shared/cockpit.css',
                      'game.js','world.js','world.css','model.js','vendor/three.min.js'):
@@ -72,12 +122,22 @@ def targets():
     for folder in ('inkrun-online','FolioNest/public','portal/updates'):
         changed.update(file.relative_to(ROOT).as_posix() for file in (ROOT/folder).rglob('*')
                        if file.is_file() and not any(p.startswith('.') for p in file.relative_to(ROOT).parts))
+    changed = {routed(rel) for rel in changed}
+    for client in clients:
+        changed.update('web-projects/'+p.relative_to(ROOT).as_posix() for p in (ROOT/client).rglob('*')
+                       if p.is_file() and p.suffix.lower() in {'.html','.css','.js','.svg','.json','.txt','.mp3','.webp','.png'})
+    for game in ('mistport','frostblade','cloudbanner','frontiers'):
+        directory = ROOT.parent/'web-games'/game
+        changed.update(p.relative_to(ROOT.parent).as_posix() for p in directory.rglob('*')
+                       if p.is_file() and p.suffix in {'.html','.js','.css','.json','.mp3','.webp'})
     return downloads.paths, landings, changed
 
 def available(path, root=ROOT):
-    cur = root
-    for part in path.split('/'):
-        if not part or part.startswith('.') or part not in os.listdir(cur):
+    local_path(path, root)
+    site, rel = path.split('/', 1)
+    cur = root = root if site=='web-projects' else root.parent/site
+    for part in rel.split('/'):
+        if not cur.is_dir() or part not in os.listdir(cur):
             return False
         cur = cur / part
     return cur.is_file() and cur.resolve().is_relative_to(root)
@@ -85,23 +145,25 @@ def available(path, root=ROOT):
 @contextlib.contextmanager
 def server(published, allowed, folder):
     if published:
-        yield SITE
+        yield ORIGIN
         return
     class Pages(http.server.SimpleHTTPRequestHandler):
         def log_message(self,*args): pass
         def send_head(self):
             url = urlsplit(self.path)
-            rel = unquote(url.path[len(PREFIX):])
-            if not url.path.startswith(PREFIX) or rel not in allowed or not available(rel,folder):
+            rel = unquote(url.path[1:])
+            if rel not in allowed or not available(rel,folder):
                 return self.send_error(404)
-            self.path = '/' + quote(rel)
+            site, path = rel.split('/', 1)
+            self.directory = str(folder if site=='web-projects' else folder.parent/site)
+            self.path = '/' + quote(path)
             return super().send_head()
     from functools import partial
     with http.server.ThreadingHTTPServer(('127.0.0.1',0), partial(Pages,directory=str(folder))) as httpd:
         thread = threading.Thread(target=httpd.serve_forever,daemon=True)
         thread.start()
         try:
-            yield 'http://127.0.0.1:%d%s' % (httpd.server_address[1], PREFIX)
+            yield 'http://127.0.0.1:%d/' % httpd.server_address[1]
         finally:
             httpd.shutdown()
             thread.join()
@@ -112,19 +174,22 @@ def digest(src):
         h.update(block)
     return h.digest()
 
-def check(base, rel, mode):
+def check(base, rel, mode, assets=None):
     if not available(rel):
         return 'missing locally or wrong case'
-    path = ROOT/rel
+    path = local_path(rel)
     headers = {'User-Agent':'Etherealnymph-ReleaseCheck/1.0','Accept-Encoding':'identity','Cache-Control':'no-cache'}
     try:
-        q = Request(base + quote(rel), headers=headers, method='HEAD' if mode in ('exists','size') else 'GET')
+        hosted = (assets or {}).get(rel)
+        q = Request(hosted or base + quote(rel), headers=headers, method='HEAD' if mode in ('exists','size') else 'GET')
         with urlopen(q, timeout=30) as r:
-            if r.status != 200 or r.url != q.full_url:
+            final = urlsplit(r.url)
+            cdn = hosted and final.scheme=='https' and final.hostname in ASSET_HOSTS
+            if r.status != 200 or (r.url != q.full_url and not cdn):
                 return 'unexpected status or redirect (%d)' % r.status
             if mode == 'text':
-                expected = path.read_bytes().replace(b'\r\n',b'\n')
-                if r.read(2 * path.stat().st_size + 1024).replace(b'\r\n',b'\n') != expected:
+                expected = published_page(rel, path.read_bytes(), assets).replace(b'\r\n',b'\n')
+                if r.read(2 * len(expected) + 1024).replace(b'\r\n',b'\n') != expected:
                     return 'version differs'
             if mode == 'size':
                 size = r.getheader('Content-Length')
@@ -149,6 +214,7 @@ def main():
     source.add_argument('--local-dir',type=Path,default=ROOT,help='Serve this exported copy and compare with the source release')
     p.add_argument('--full',action='store_true',help='Read and hash each download instead of comparing its byte count')
     args = p.parse_args()
+    assets = release_links() if args.published else {}
     downloads, pages, changed = targets()
     tasks = {page:'exists' for page in pages}
     tasks.update({page:'text' if Path(page).suffix in {'.js','.html','.txt','.svg','.css','.json','.mjs','.md'} else 'hash' for page in changed})
@@ -157,7 +223,7 @@ def main():
           len(changed),'version comparisons,',len(downloads),'downloads')
     failures = 0
     with server(args.published, tasks, args.local_dir.resolve(strict=True)) as base, ThreadPoolExecutor(max_workers=4) as pool:
-        def run(rel):return rel, check(base, rel, tasks[rel])
+        def run(rel):return rel, check(base, rel, tasks[rel], assets)
         for rel, error in pool.map(run, sorted(tasks)):
             if error:
                 print(error,'-',rel)

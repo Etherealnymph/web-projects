@@ -1,5 +1,7 @@
 # Supabase 反向代理
 
+[简体中文](README_cn.md) · [English](README_en.md) · [打开网站 / Open website](https://etherealnymph.github.io/web-projects/insight-space/)
+
 本项目**已在用**的代理：<https://insight-space-api.netlify.app>
 （Netlify 项目 `insight-space-api`，规则见 [`netlify/_redirects`](./netlify/_redirects)）
 
@@ -121,3 +123,11 @@ curl.exe --noproxy '*' http://127.0.0.1:8787/health
 另外 `src/data/supabase-sdk.js` 对 SDK 本体做了多 CDN 顺序回退（jsDelivr → unpkg → esm.sh）。
 `cdn.jsdelivr.net` 在大陆经常被干扰，一旦它挂了整个应用会起不来，回退是必要的防线。
 `index.html` 里的 `importmap` 已移除，动态 import 由该模块承担。
+
+<a name="children"></a>
+
+## 子项目与独立入口
+
+| 项目 | 用途 | README | 入口 |
+| --- | --- | --- | --- |
+| **体悟集 · 服务状态页** | 查看托管目录提供的状态页与路由配置说明。 | [中文](netlify/README_cn.md) · [EN](netlify/README_en.md) | [打开](https://etherealnymph.github.io/web-projects/insight-space/proxy/netlify/index.html) |

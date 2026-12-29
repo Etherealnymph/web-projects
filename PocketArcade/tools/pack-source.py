@@ -6,7 +6,7 @@ root=Path(__file__).resolve().parent.parent
 os.chdir(root)
 release=Path('release')
 release.mkdir(exist_ok=True)
-files=[Path(name) for name in ('README.md','TESTING.md','.gitignore')]
+files=[Path(name) for name in ('README.md','README_cn.md','README_en.md','TESTING.md','.gitignore')]
 for folder in ('web','art','platform','tools','tests','docs'):
     files+=sorted(x for x in Path(folder).rglob('*') if x.is_file() and '__pycache__' not in x.parts)
 with ZipFile(release/'PocketArcade-source.zip','w',compression=ZIP_DEFLATED,compresslevel=9) as archive:
@@ -24,7 +24,7 @@ checks=[hashlib.sha256((release/f).read_bytes()).hexdigest()+'  '+f for f in art
 print(*checks,sep=chr(10))
 
 # The shareable player bundle contains just the two programs, a user guide and file hashes.
-package=release/'PocketArcade-2.4.1.zip'
+package=release/'PocketArcade-3.0.0.zip'
 guide=Path('tools/玩家说明.txt').read_text(encoding='utf-8').replace(chr(10),chr(13)+chr(10)).encode('utf-8-sig')
 with ZipFile(package,'w',compression=ZIP_DEFLATED,compresslevel=9) as z:
     for name in artifacts[:2]:

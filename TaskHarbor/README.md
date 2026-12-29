@@ -1,5 +1,7 @@
 # TaskHarbor 1.0.2
 
+[简体中文](README_cn.md) · [English](README_en.md) · [下载中心 / Downloads](https://etherealnymph.github.io/web-projects/portal/downloads.html#taskharbor)
+
 1.0.2 于 2026-12-26 发布。设置页新增版本号和更新日期，保留三种主题、字号、窗口大小和作者主页入口。
 
 [作者 Etherealnymph](https://etherealnymph.github.io/web-projects/index.html)
@@ -28,3 +30,12 @@
 ## 验证
 
 在独立的 Android 14 测试设备上分别检查无授权、单项授权、两项授权。确认今日记录与驻留进程分开，断开连接后不再展示旧进程。仅用已保存数据的测试应用检查取消及确认按钮，观察选中进程与其他进程是否相应保持、结束。重启后检查主题和授权状态。
+
+<a name="children"></a>
+
+## 子项目与独立入口
+
+| 项目 | 用途 | README | 入口 |
+| --- | --- | --- | --- |
+| **TaskHarbor · 工程工具<br>`scripts`** | 根据脚本名称找到资源准备、构建与检查入口。运行前核对输入文件和输出目录。 | [中文](scripts/README_cn.md) · [EN](scripts/README_en.md) | [文件](https://github.com/Etherealnymph/web-projects/tree/main/TaskHarbor/scripts) |
+| **TaskHarbor · Android 清单<br>`app/src/main`** | 把今天的应用时长、流量和内存放在一张设备面板上。 本目录保存平台入口和相关资源。 | [中文](app/src/main/README_cn.md) · [EN](app/src/main/README_en.md) | [文件](https://github.com/Etherealnymph/web-projects/blob/main/TaskHarbor/app/src/main/AndroidManifest.xml) |

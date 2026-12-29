@@ -1,5 +1,7 @@
 # 实用工具
 
+[简体中文](README_cn.md) · [English](README_en.md) · [下载中心 / Downloads](https://etherealnymph.github.io/web-projects/portal/downloads.html)
+
 作者 [Etherealnymph ↗](https://etherealnymph.github.io/web-projects/index.html)
 
 [下载中心](../portal/downloads.html) · [返回首页](../index.html) · [ZIP 校验清单](SHA256SUMS)
@@ -14,8 +16,8 @@
 | Android | [GuanlanInsight 1.4.5](GuanlanInsight-1.4.5.zip) · [APK](../portal/assets/downloads/GuanlanInsight-1.4.5.apk) | 阅读体悟集、整理心得，按访问权限批量导出 Markdown，一键返回观澜。 |
 | Android | [DimScreen 1.1.3](DimScreen-1.1.3.zip) · [APK](../portal/assets/downloads/DimScreen-1.1.3.apk) | 通过悬浮球、快捷开关或桌面图标锁屏。 |
 | Android | [DimTap 1.1.3](DimTap-1.1.3.zip) · [APK](../portal/assets/downloads/DimTap-1.1.3.apk) | 轻触图标锁屏，长按调整显示设置。 |
-| Windows 与 Android | [FolioNest 1.1.0](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/FolioNest-1.1.0.zip) · [APK](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/FolioNest-1.1.0.apk) · [在线体验](../FolioNest/index.html) | 内置离线中文朗读，可连续跨章。仿真翻页跟随手指。平板书架更紧凑，设置单独一页。白板工具栏可收起，可备份模板、图层、随页录音与时间标记。 |
-| Windows 与 Android | [PocketArcade 通用版 2.4.1 ZIP](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/PocketArcade-2.4.1.zip) · [鸿蒙平板版 2.4.4](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/PocketArcadeTablet-2.4.4.apk) · [平板版 ZIP](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/PocketArcadeTablet-2.4.4.zip) · [通用版 APK](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/PocketArcade-2.4.1.apk) | 支持安装 APK 的鸿蒙平板请选择平板版。图标为白底，可离线玩电磁场和芯片漫游。通用版含 101 款离线游戏和 42 个在线入口。 |
+| Windows 与 Android | [FolioNest 1.2.0](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/FolioNest-1-2-0-712b9fd89317647b.zip) · [APK](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/FolioNest-1-2-0-9eed612d9119d949.apk) · [在线体验](../FolioNest/index.html) · [试听中英混读](../SuiteKit/previews/FolioNest-1.2.0.wav) | 内置中英文离线朗读，混排时自动切换。英文按句连读，中文优化多音字、轻声和停顿。可选英文男声或女声，支持选文朗读、跨章听书和白板笔记。 |
+| Windows 与 Android | [PocketArcade 通用版 3.0.0 ZIP](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/PocketArcade-3-0-0-046ddd320f07e6cf.zip) · [鸿蒙平板版 3.0.0](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/PocketArcadeTablet-3-0-0-b087f888e495d75c.apk) · [平板版 ZIP](https://etherealnymph.github.io/web-projects/portal/downloads.html#pocketarcade-tablet) · [通用版 APK](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/PocketArcade-3-0-0-aa3026de225e1c9d.apk) · [在线试玩](../PocketArcade/web/index.html) | 新增雾港搜撤、雪山剑战和空岛卡组攻防，支持触控与键鼠，内置可调配乐。通用版 104 款离线游戏、55 个在线入口，白底图标平板版 103 款、54 个入口。 |
 | Windows 与 Android | [OrbitPix 2.1.1](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/OrbitPix-2.1.1-Windows-Android.zip) · [APK](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/OrbitPix-2.1.1.apk) · [视频剪辑](../OrbitPix/app/index.html#video) | 照片和视频画面离线识字，可提取字幕或接入语音转写。支持图像处理、多角度建模、剪辑、配音与双语字幕。 |
 | Windows 与 Android | [SakuraRoute 1.0.2](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/SakuraRoute.zip) · [APK](../portal/assets/downloads/SakuraRoute-1.0.2.apk) | 管理网站分流规则，查询域名解析地址和 IP 属地。手机端可导入、合并、另存配置。 |
 | Windows 与 Android | [StreamHarbor 1.0.3](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/StreamHarbor-1.0.3-Windows-Android.zip) · [APK](../portal/assets/downloads/StreamHarbor-1.0.3.apk) | 解析网页中的视频链接并保存到本机。支持 Windows x64 和 Android 10 及以上。 |

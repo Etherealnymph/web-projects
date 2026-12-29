@@ -1,5 +1,7 @@
 # Etherealnymph 软件与游戏更新
 
+[简体中文](README_cn.md) · [English](README_en.md) · [下载中心 / Downloads](https://etherealnymph.github.io/web-projects/portal/downloads.html)
+
 [软件清单与用途](../tools/README.md) · [本地下载中心](../portal/downloads.html) · [作者主页](https://etherealnymph.github.io/web-projects/index.html)
 
 下载中心列出 22 款软件，提供 12 个 APK 和 16 个 Windows 版本。平板与通用版 PocketArcade 分别打包。当前 ZIP 清单包括 23 个软件包与 3 个技能包。旧版链接继续保留，核对旧版时请用[历史校验清单](../tools/SHA256SUMS-archive)。
@@ -17,11 +19,11 @@
 
 [图标一览](icons.png) · [Android 更新入口](previews/android-update.png) · [Windows 验证安装包](previews/windows-update.png) · [升级实测与截图](VERIFICATION.md)
 
-## FolioNest 1.1.0
+## FolioNest 1.2.0
 
-[打开图书馆](../FolioNest/index.html) · [Android 安装包](../portal/assets/downloads/FolioNest-1.1.0.apk) · [Windows 和源码](../tools/FolioNest-1.1.0.zip) · [使用说明](../FolioNest/README.md) · [实测与限制](../FolioNest/VERIFICATION.md)
+[打开图书馆](../FolioNest/index.html) · [Android 安装包](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/FolioNest-1-2-0-9eed612d9119d949.apk) · [Windows 和源码](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/FolioNest-1-2-0-712b9fd89317647b.zip) · [使用说明](../FolioNest/README.md) · [实测与限制](../FolioNest/VERIFICATION.md)
 
-朗读默认使用内置普通话语音，可连续跨章。手机支持拖动卷页，平板使用紧凑书架。设置独占一页，白板工具可收起，笔记可附音视频。换设备前可导出含录音和时间标记的 ZIP。
+[试听中英文混读](previews/FolioNest-1.2.0.wav)。英文按句朗读，普通话根据语境处理多音字、轻声和变调。中英混排自动切换，可选英文男声或女声、调节句间停顿，也可单独朗读选中的文字。手机支持拖动卷页，平板使用紧凑书架。设置独占一页，白板工具可收起，笔记可附音视频。换设备前可导出含录音和时间标记的 ZIP。
 
 选择图书馆或新建文件夹后导入 TXT、Markdown、EPUB、PDF、Word 或 PowerPoint。安装版按默认选择移动，校验新文件并写入书库记录后才移除原件，浏览器导入保留原件。阅读时可双开、建立白板、批注并导出。扫描件支持本地中英文文字识别。
 
@@ -70,7 +72,7 @@
 
 ## 其他更新
 
-- [PocketArcade 平板版 2.4.4](../portal/downloads.html#pocketarcade-tablet) 使用白底图标，内置 Field Drift 和 SimQuest 三维新版。[通用版 2.4.1](../PocketArcade/README.md) 有 101 款离线游戏和 42 个在线入口。每张卡片可选择应用内或默认浏览器打开，设置会记住封面的默认操作。[在线封面](../PocketArcade/docs/online-icons.png) 已逐项更换。贪吃蛇可拖动滑杆转向。围棋、Wordle、Chess.com、Lichess 和 Krunker 使用外部服务入口。Baba Is You 与 Sean O’Connor 的 Slay 提供作者或发行方入口。另有可直接游玩的原创游戏 [Rune Relay](../PocketArcade/web/extra/runes.html) 与 [Hexbloom](../PocketArcade/web/extra/hex.html)。
+- [PocketArcade 通用版 3.0.0](../PocketArcade/README.md) 有 104 款离线游戏和 55 个在线入口。[平板版 3.0.0](../portal/downloads.html#pocketarcade-tablet) 使用白底图标，含 103 款离线游戏与 54 个在线入口。两版都可玩《雾港行动》《烬雪行》《云海战旗》、九项试炼与六位同局码挑战，并保留 Field Drift 和 SimQuest 三维漫游。每张卡片可选择应用内或默认浏览器打开，设置会记住封面的默认操作。[在线游戏](../PocketArcade/web/index.html)可通过「新增」查看十二个新入口。贪吃蛇可拖动滑杆转向。围棋、Wordle、Chess.com、Lichess 和 Krunker 使用外部服务入口。Baba Is You 与 Sean O’Connor 的 Slay 提供作者或发行方入口。另有可直接游玩的原创游戏 [Rune Relay](../PocketArcade/web/extra/runes.html) 与 [Hexbloom](../PocketArcade/web/extra/hex.html)。
 - [SimQuest 2.0.0](https://etherealnymph.github.io/web-games/simquest/index.html) 可在整板与芯片内定位电路故障。按 M 打开任务图谱，或进入[双语实验室](https://etherealnymph.github.io/web-games/simquest/lab.html)。
 - [Field Drift 2.0.0](https://etherealnymph.github.io/web-education/field-drift/index.html) 支持三维移动、E/D/B/H 场线与截面采样，并保留[物理实验室](https://etherealnymph.github.io/web-education/field-drift/lab.html)。
 - [Starbloom](https://etherealnymph.github.io/web-games/starbloom/index.html) 2.2.1 用 WebGL 实时生成无界星海和悬浮花群。按 M 打开星图，F 骑乘或读故事，V 切换骑乘视角，R 切换跟随与自由操控。自由操控时用左滑杆转向和升降，右滑杆调速。PocketArcade 已内置同版。悬浮花园、恒星行星、环绕卫星与月球神话均可在游戏内找到。游戏均可离线打开。[电磁场预览](https://etherealnymph.github.io/web-education/field-drift/docs/spatial.jpg) · [星海预览](https://etherealnymph.github.io/web-games/starbloom/preview.png)
@@ -86,6 +88,8 @@
 已更新的独立仓库包括 [CourseFlow](https://github.com/Etherealnymph/CourseFlow)、[DimScreen](https://github.com/Etherealnymph/DimScreen)、[DimTap](https://github.com/Etherealnymph/DimTap)、[DshPetHud](https://github.com/Etherealnymph/DshPetHud) 和 [GuanlanInsight](https://github.com/Etherealnymph/GuanlanInsight)。本次未推送 web-projects。
 
 [静态发布说明](../docs/PAGES.md)包含体积预检和导出命令。`python SuiteKit/pages.py` 只计算发布大小。
+
+四站部署时，游戏专区依赖同级 web-games 仓库的 mistport、frostblade、cloudbanner、frontiers 及 simquest/vendor。应用内置的远征资源与在线版共用规则，发布前在 PocketArcade 目录运行 `python -B tools/sync-frontiers.py --check`。
 
 部署主站时要保留根目录的 `.nojekyll`、首页、`portal`、`tools`、`FolioNest/index.html`、`FolioNest/public`、`inkrun-online`、`riftwing`、`InkRun/art`、`SuiteKit/previews`、`PocketArcade/web`、`field-drift`、`starbloom`、`OrbitPix/app`、`mini-world`、`insight-space` 及其依赖和原有游戏目录。文件名的大小写要与链接一致。服务器需要保留 `/web-projects/` 前缀。不要上传临时目录、签名文件和本地配置。
 

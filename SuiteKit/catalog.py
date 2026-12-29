@@ -2,7 +2,7 @@
 from pathlib import Path
 from hashlib import sha256
 from html import escape
-import os,re
+import os,re,json
 root=Path(__file__).resolve().parents[1]
 os.chdir(root)
 stage=Path(os.environ.get('SUITE_STAGE','SuiteKit/.work/release'))
@@ -24,8 +24,8 @@ groups=[
  ('dimscreen','DimScreen','1.1.3','dimscreen.png','通过悬浮球、快捷开关或桌面图标锁屏。'),
  ('dimtap','DimTap','1.1.3','dimtap.png','轻触图标锁屏，长按调整显示设置。')]),
  ('cross','Windows 与 Android','安装后可在设置中检查更新。Android 可选本地 APK。Windows 请完整解压 ZIP，更新前保存工作并正常退出。',[
- ('folionest','FolioNest','1.1.0','../FolioNest/art/icon.svg','内置离线中文朗读，可连续跨章。仿真翻页跟随手指。平板书架更紧凑，设置单独一页。白板工具栏可收起，可备份模板、图层、随页录音与时间标记。'),
- ('pocketarcade','PocketArcade','2.4.1','pocketarcade.png','101 款离线游戏和 42 个在线入口，可在应用内或默认浏览器打开。内置新版 Starbloom 等四款游戏，可骑乘并导入导出星图存档。'),
+ ('folionest','FolioNest','1.2.0','../FolioNest/art/icon.svg','内置中英文离线朗读，混排时自动切换。英文按句连读，中文优化多音字、轻声和停顿。可选英文男声或女声，支持选文朗读、跨章听书和白板笔记。'),
+ ('pocketarcade','PocketArcade','3.0.0','pocketarcade.png','新增雾港搜撤、雪山剑战和空岛卡组攻防，支持触控与键鼠，内置可调配乐。通用版 104 款离线游戏、55 个在线入口，白底图标平板版 103 款、54 个入口。'),
  ('orbitpix','OrbitPix','2.1.1','../OrbitPix/app/assets/icon-256.png','照片和视频画面离线识字，可提取字幕或接入语音转写。支持图像处理、多角度建模、剪辑、配音与双语字幕。'),
  ('sakura','SakuraRoute','1.0.2','sakuraroute.svg?v=2','管理网站分流规则，查询域名解析地址和 IP 属地。手机端可导入、合并、另存配置。'),
  ('streamharbor','StreamHarbor','1.0.3','../streamharbor/assets/mark.svg','解析网页中的视频链接并保存到本机。支持 Windows x64 和 Android 10 及以上。')]),
@@ -81,16 +81,15 @@ for section,heading,intro,apps in groups:
         buttons=[]
         md=f'[{name} {version}]({f.name})'.replace(' ]',']')
         if anchor=='pocketarcade':
-            release='<small class="release">平板版 v2.4.4 · 通用版 v2.4.1</small>'
-            description='支持安装 APK 的鸿蒙平板请选择平板版。图标为白底，可离线玩电磁场和芯片漫游。通用版含 101 款离线游戏和 42 个在线入口。'
+            release='<small class="release">通用版 · 鸿蒙平板版 v3.0.0</small>'
             md=f'[{name} 通用版 {version} ZIP]({f.name})'
-            tablet=dl/'PocketArcadeTablet-2.4.4.apk'
-            buttons.append(link(name,'鸿蒙平板 APK v2.4.4',tablet).replace('<a href=', '<a id="pocketarcade-tablet" href='))
+            tablet=dl/'PocketArcadeTablet-3.0.0.apk'
+            buttons.append(link(name,'鸿蒙平板 APK v3.0.0',tablet).replace('<a href=', '<a id="pocketarcade-tablet" href='))
             manifest.append((tablet.name,tablet))
             tablet_zip=packs/(tablet.stem+'.zip')
             listed.append(tablet_zip)
             buttons.append(link(name,'平板版 ZIP',tablet_zip))
-            md+=f' · [鸿蒙平板版 2.4.4](../portal/assets/downloads/{tablet.name}) · [平板版 ZIP]({tablet_zip.name})'
+            md+=f' · [鸿蒙平板版 3.0.0](../portal/assets/downloads/{tablet.name}) · [平板版 ZIP](https://etherealnymph.github.io/web-projects/portal/downloads.html#pocketarcade-tablet)'
         if section!='windows':
             apk=dl/(stem+'.apk')
             apk_label='通用版 APK' if anchor=='pocketarcade' else 'APK'
@@ -111,7 +110,13 @@ for section,heading,intro,apps in groups:
             path={'folionest':'FolioNest','inkrun':'inkrun-online'}.get(anchor,anchor)
             buttons.append(f'          <a href="../{path}/index.html" aria-label="在线体验 {name}">在线体验 ↗</a>')
             md+=f' · [在线体验](../{path}/index.html)'
+        if anchor=='folionest':
+            buttons.append(f'          <a href="../SuiteKit/previews/FolioNest-{version}.wav" target="_blank" rel="noopener" aria-label="试听 FolioNest 中英混读">试听中英混读 ↗</a>')
+            md+=f' · [试听中英混读](../SuiteKit/previews/FolioNest-{version}.wav)'
         buttons.append(link(name,'通用版 ZIP' if anchor=='pocketarcade' else '完整包 ZIP' if buttons else 'ZIP',f))
+        if anchor=='pocketarcade':
+            buttons.append('          <a href="../PocketArcade/web/index.html" aria-label="打开 PocketArcade 游戏大厅">在线试玩 ↗</a>')
+            md+=' · [在线试玩](../PocketArcade/web/index.html)'
         buttons='\n'.join(buttons)
         sections.append(f'''      <li id="{anchor}">
         <img src="{url}" width="52" height="52" alt="">
@@ -182,9 +187,18 @@ Get-FileHash -Algorithm SHA256 -LiteralPath .\\InkRun-1.4.0.zip
 # Older release URLs remain valid for pinned clients. Keep them separate from
 # current downloads without losing their integrity records.
 current={f.name for f in listed+skills}
-old=sorted(f for f in Path('tools').glob('*.zip') if f.name not in current and
-           re.fullmatch(r'(?:InkRun|FolioNest|FieldDrift|SimQuest|PocketArcade(?:Tablet)?)-\d+\.\d+\.\d+(?:-HarmonyTablet)?\.zip',f.name))
-(packs/'SHA256SUMS-archive').write_text(''.join(digest(f)+'  '+f.name+'\n' for f in old),encoding='ascii',newline='\n')
+pattern=r'(?:InkRun|FolioNest|FieldDrift|SimQuest|PocketArcade(?:Tablet)?)-\d+\.\d+\.\d+(?:-HarmonyTablet)?\.zip'
+# Keep checksums for releases that are only stored on GitHub.
+registry=Path('.github/releases.json')
+hosted=json.loads(registry.read_text(encoding='utf8')) if registry.is_file() else {}
+old={path[6:]:row['sha256'] for path,row in hosted.items()
+     if path.startswith('tools/') and re.fullmatch(pattern,path[6:]) and path[6:] not in current}
+for f in Path('tools').glob('*.zip'):
+    if f.name not in current and re.fullmatch(pattern,f.name):
+        h=digest(f)
+        assert old.get(f.name,h)==h,f
+        old[f.name]=h
+(packs/'SHA256SUMS-archive').write_text(''.join(old[n]+'  '+n+'\n' for n in sorted(old)),encoding='ascii',newline='\n')
 if old:
     readme+='\n[历史 ZIP 校验清单](SHA256SUMS-archive)仅用于核对旧版。上方表格列出当前版本。\n'
 (packs/'README.md').write_text(readme,encoding='utf8',newline='\n')

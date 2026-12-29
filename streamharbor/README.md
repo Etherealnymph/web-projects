@@ -1,5 +1,7 @@
 # StreamHarbor
 
+[简体中文](README_cn.md) · [English](README_en.md) · [下载中心 / Downloads](https://etherealnymph.github.io/web-projects/portal/downloads.html#streamharbor)
+
 1.0.3 于 2026-12-26 发布。Windows 和 Android 共用版本与更新日期。设置窗口跟随当前显示器居中，小屏或大字号下可以滚动。
 
 作者：[Etherealnymph](https://etherealnymph.github.io/web-projects/index.html)
@@ -77,3 +79,14 @@ Windows 和 Android 15 模拟器均从 [MDN 视频示例页](https://developer.m
 
 Android 存储行为参见 [系统文档选择器](https://developer.android.com/training/data-storage/shared/documents-files)。后台任务受 [系统数据同步服务时限](https://developer.android.com/develop/background-work/services/fgs/timeout) 影响。
 
+<a name="children"></a>
+
+## 子项目与独立入口
+
+| 项目 | 用途 | README | 入口 |
+| --- | --- | --- | --- |
+| **StreamHarbor 共享组件** | 查阅移动端和桌面端复用的数据传输和链接处理代码。 | [中文](common/README_cn.md) · [EN](common/README_en.md) | [文件](https://github.com/Etherealnymph/web-projects/tree/main/streamharbor/common) |
+| **StreamHarbor · Windows 端** | 在电脑和手机上整理可下载的视频与播放列表。 本目录保存平台入口和相关资源。 | [中文](windows/README_cn.md) · [EN](windows/README_en.md) | [文件](https://github.com/Etherealnymph/web-projects/tree/main/streamharbor/windows) |
+| **StreamHarbor · 工程工具<br>`tools`** | 根据脚本名称找到资源准备、构建与检查入口。运行前核对输入文件和输出目录。 | [中文](tools/README_cn.md) · [EN](tools/README_en.md) | [文件](https://github.com/Etherealnymph/web-projects/tree/main/streamharbor/tools) |
+| **StreamHarbor · Android 端** | 在电脑和手机上整理可下载的视频与播放列表。 本目录保存平台入口和相关资源。 | [中文](android/README_cn.md) · [EN](android/README_en.md) | [文件](https://github.com/Etherealnymph/web-projects/blob/main/streamharbor/android/AndroidManifest.xml) |
+| **StreamHarbor · 验证与回归<br>`tests`** | 按文件名查找界面、交互或数据验证用例，结合所属工程的运行说明查看测试前提。 | [中文](tests/README_cn.md) · [EN](tests/README_en.md) | [文件](https://github.com/Etherealnymph/web-projects/blob/main/streamharbor/tests/AndroidManifest.xml) |

@@ -262,7 +262,7 @@ function Settings(){
         <div className="field"><b>阅读侧栏</b><Choice label="默认侧栏位置" value={prefs.side||'right'} options={[['left','左侧'],['right','右侧']]} onChange={side=>preference({side})}/></div>
       </section>
       {group('Volume2','听读语音')}
-      <section className="stack"><VoiceSettings/><small>Audio-CMN (CC BY-SA 4.0, 2015), Chen Wang, Hugo Pierre Lopez. 音节经裁剪和压缩，详见开源许可。</small></section>
+      <section className="stack"><VoiceSettings/></section>
       {group('HardDrive','书库与备份')}
       <section className="stack">
       <div className="field"><b>书库存放位置</b><small className="break">{rootPath}</small>

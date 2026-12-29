@@ -41,3 +41,15 @@ https://etherealnymph.github.io/web-games/skyarc/index.html
 https://etherealnymph.github.io/web-games/signal-journey/index.html
 https://etherealnymph.github.io/web-games/simquest/index.html
 https://etherealnymph.github.io/web-games/railvista/index.html
+https://etherealnymph.github.io/web-games/mistport/index.html
+https://etherealnymph.github.io/web-games/frostblade/index.html
+https://etherealnymph.github.io/web-games/cloudbanner/index.html
+https://etherealnymph.github.io/web-games/simquest/lab.html
+https://etherealnymph.github.io/web-education/field-drift/lab.html
+https://etherealnymph.github.io/web-education/logic-loom/index.html
+https://etherealnymph.github.io/web-assets/hust-coaster/index.html
+https://etherealnymph.github.io/web-assets/uestc-campus/index.html
+https://etherealnymph.github.io/web-assets/uestc-shahe/index.html
+https://etherealnymph.github.io/web-assets/zhuhai-no1/index.html
+https://etherealnymph.github.io/web-assets/zju-zijingang/index.html
+https://etherealnymph.github.io/web-assets/zju-yuquan/index.html

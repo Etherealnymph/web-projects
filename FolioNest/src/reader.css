@@ -61,7 +61,8 @@ tr:first-child{background:#78a38a1e;font-weight:600}
 ::highlight(book0-rose),::highlight(book1-rose){background:#e8849e66}
 ::highlight(book0-query),::highlight(book1-query){background:#e3b13580;text-decoration:underline #c68520}
 .selectionTools{position:fixed;z-index:30;display:flex;align-items:center;gap:4px;transform:translateX(-50%);background:#213b36;color:white;box-shadow:var(--shadow);border-radius:12px;padding:4px}
-.selectionTools button{padding:0 8px;min-height:34px;color:white;font-size:14px}
+.selectionTools button{padding:0 6px;min-height:36px;color:white;font-size:14px;white-space:nowrap}
+.selectionTools .icon{width:34px;height:36px;min-width:34px}
 .selectionTools button:hover{background:#ffffff2f}
 .turnBar{display:flex;gap:8px;align-items:center;justify-content:center;flex:none;padding:7px max(7px,1.5cqw) max(7px,env(safe-area-inset-bottom));background:var(--surface);border-top:1px solid var(--line)}
 .turnBar button{height:34px}.quiet .turnBar{background:var(--paper);border:0;opacity:.8}

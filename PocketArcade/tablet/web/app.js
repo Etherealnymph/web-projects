@@ -6,9 +6,16 @@ const action=name=>document.querySelector('[data-action="'+name+'"]');
 const title=Object.fromEntries(catalog);
 const ids=Object.keys(title);
 const classes=[ids,...[1,2,3].map(i=>catalog.filter(row=>row[2]===i).map(row=>row[0]))];
+const voyages=Object.keys(Frontiers.schemas);
+classes.push(voyages);
+const artwork=id=>voyages.includes(id)?'extra/'+id+'/keyart.webp':'covers/'+id+'.svg';
+const hasProgress=id=>{try{return !!localStorage.getItem('PocketArcade.resume.v1.'+id)}catch{return false}};
 const tags=Object.fromEntries(catalog.map(row=>[row[0],row[3]]));
 let tag='',scope='all';
 const features=[
+  ['mistport','搜回密钥，穿过集装箱区，在风暴前撤离。'],
+  ['frostblade','五关雪夜剑试，弹反破势，叠加九种心法。'],
+  ['cloudbanner','三路争夺风井，组建军团，攻破浮空王庭。'],
   ['gomoku','挑战三档电脑对手，或与朋友同屏对弈。'],
   ['phase','正负雷能相消。读懂根号与零，借助探针解开雷阵。'],
   ['stars','穿越星海，收集能量，击退 45 架敌机。'],
@@ -17,7 +24,7 @@ const features=[
   ['mines','跟着数字找出地雷，让每一步都有把握。']
 ];
 const storeName='PocketArcade.v1';
-let data={webMode:'inside',theme:'auto',font:'normal',size:'standard',audio:true,favorites:[],history:[],scores:{},wins:{},day:0,today:[]};
+let data={webMode:'inside',theme:'auto',font:'normal',size:'standard',audio:true,music:.58,favorites:[],history:[],scores:{},wins:{},day:0,today:[]};
 try{Object.assign(data,JSON.parse(localStorage.getItem(storeName)||'{}'));}catch{}
 const desktop=!!window.chrome?.webview;
 let tab='home',category=0,slide=0,session=null,dialog='',audio=null,toastTimer,savedY=0,lastFocus,shown=ids;
@@ -95,7 +102,10 @@ function favorite(id){
 function feature(n){
   slide=(n+features.length)%features.length;
   const [id,msg]=features[slide];
-  $('scene').src='covers/hero-'+id+'.svg';
+  const premium=voyages.includes(id);
+  $('banner').toggleAttribute('data-voyage',premium);
+  $('scene').src=premium?artwork(id):'covers/hero-'+id+'.svg';
+  $('banner').querySelector('.tag').innerHTML=icon('star')+(premium?'远征系列　·　'+tags[id]:'精选推荐');
   $('feature-title').textContent=title[id];
   $('tagline').textContent=msg;
   $('play').onclick=()=>openGame(id);
@@ -115,7 +125,7 @@ function todaysGames(){
   const day=dayNumber();
   if(data.day!==day||data.challengeVersion!==2){data.challengeVersion=2;data.day=day;data.today=[];}
   // Preserve challenges already completed today across catalog updates.
-  return classes.slice(1).map((group,i)=>data.today.find(id=>group.includes(id))||group[(day*[7,5,9][i]+i*3)%group.length]);
+  return classes.slice(1,4).map((group,i)=>data.today.find(id=>group.includes(id))||group[(day*[7,5,9][i]+i*3)%group.length]);
 }
 function daily(){
   const selected=todaysGames(), completed=data.today.length;
@@ -124,7 +134,7 @@ function daily(){
     '<p>'+(completed===3?'三项挑战全部完成！明天再见。':'每款通关一次，点亮今天的三座奖杯。')+'</p>'+
     '<div class="quests">'+selected.map((id,i)=>{
       const cleared=data.today.includes(id);
-      return '<button data-game="'+id+'"><img src="covers/'+id+'.svg" alt=""><b>'+title[id]+'</b><span>'+
+      return '<button data-game="'+id+'"><img src="'+artwork(id)+'" alt=""><b>'+title[id]+'</b><span>'+
         (cleared?'已通关':['益智','棋牌','街机'][i])+'</span>'+icon(cleared?'cup':'right')+'</button>';
     }).join('')+'</div>'+
     '<p class="quest-info">累计通关 '+achieved+' 款，已赢得 '+Object.values(data.wins).reduce((n,v)=>v+n,0)+' 局</p>');
@@ -137,7 +147,15 @@ function filters(){
     '<h3>玩法</h3><div class="chips">'+pills([['','不限'],...items.map(n=>[n,n])],'tag',tag)+'</div>'+
     row('clearFilter','重置','applyFilter','查看游戏'));
 }
+// The default lazy-load distance can include dozens of complex SVGs on Android.
+const shelfObserver=typeof IntersectionObserver==='function' ? new IntersectionObserver(items=>{
+  for(const {target:img,isIntersecting} of items){
+    if(!isIntersecting||!img.isConnected||!img.dataset.src)continue;
+    img.src=img.dataset.src;delete img.dataset.src;shelfObserver.unobserve(img);
+  }
+},{rootMargin:'290px 0px'}):null;
 function list(){
+  shelfObserver?.disconnect();
   todaysGames();
   $('daily').classList.toggle('all-clear',data.today.length===3);
   const query=$('search').value.trim().toLowerCase();
@@ -163,8 +181,14 @@ function list(){
   $('results').hidden=(!query&&!filtered)||!shown.length;
   $('results').textContent=[tag,({fresh:'还没玩过',left:'未通关',won:'已通关'})[scope],'找到 '+shown.length+' 款游戏'].filter(Boolean).join('  ·  ');
   action('random').disabled=!shown.length;
-  const html=shown.map((id,i)=>'<article class="card"><button class="card-open" data-game="'+id+'"><img src="covers/'+id+'.svg" alt="" draggable="false" width="312" height="186" decoding="async" loading="'+(i<12?'eager':'lazy')+'">'+(data.wins[id]?'<span class="medal" title="通关 '+data.wins[id]+' 次">'+icon('cup')+'</span>':'')+'<span class="card-name">'+title[id]+'</span></button><button class="ib fav-icon" data-save="'+id+'"></button></article>').join('');
+  const firstRow=innerWidth<580?6:innerWidth<880?12:18;
+  const html=shown.map((id,i)=>'<article class="card"><button class="card-open" data-game="'+id+'"><img '+(shelfObserver&&i>=firstRow?'data-src':'src')+'="'+artwork(id)+'" width="312" height="186" alt="" draggable="false" decoding="async">'+(data.wins[id]?'<span class="medal" title="通关 '+data.wins[id]+' 次">'+icon('cup')+'</span>':'')+'<span class="card-name">'+title[id]+'</span></button><button class="ib fav-icon" data-save="'+id+'"></button></article>').join('');
   $('catalog').innerHTML=html;
+  for(const im of $('catalog').querySelectorAll('img[data-src]'))shelfObserver.observe(im);
+  for(const id of voyages){
+    const card=$('catalog').querySelector('[data-game="'+id+'"]')?.closest('.card');
+    if(card){card.classList.add('expedition-card');card.dataset.genre=tags[id];card.toggleAttribute('data-resume',hasProgress(id))}
+  }
   all('[data-save]').forEach(btn=>favoriteButton(btn,btn.dataset.save));
   $('empty').hidden=!!shown.length;
   if(!shown.length){
@@ -203,7 +227,9 @@ function openGame(id){
   data.history=[id,...data.history.filter(x=>x!==id)].slice(0,ids.length);save();
   document.title='PocketArcade · '+title[id];
   $('game-title').textContent=title[id];
-  $('room-art').src='covers/'+id+'.svg';
+  $('room').classList.toggle('expedition',voyages.includes(id));
+  $('room-art').src=artwork(id);
+  $('ftScore').textContent='0 分';
   favoriteButton(action('favorite'),id);
   $('score').textContent='0';$('best').textContent=data.scores[id]||0;
   $('time').textContent='00:00';$('hint').textContent='';
@@ -217,13 +243,15 @@ function openGame(id){
         scoreEl.animate([{transform:'scale(1)'},{transform:'scale(1.16)',color:'var(--accent)'},{transform:'scale(1)'}],{duration:215});
       }
       scoreEl.textContent=n;
+      $('ftScore').textContent=n+' 分';
     },
     hint:msg=>$('hint').textContent=msg,
     tick:n=>$('time').textContent=formatTime(n),
+    effects:()=>data.audio,music:()=>data.music,
     end:result,sound,restart:()=>openGame(id)
   });
   session.run();
-  if(session.restored)toast('已恢复上次的进度');
+  if(session.restored&&!voyages.includes(id))toast('已恢复上次的进度');
 }
 function record(){
   if(!session||session.points<=(data.scores[session.id]||0))return false;
@@ -239,7 +267,7 @@ function leave(){
   else {
     const fav=document.querySelector('[data-save="'+previous+'"]');
     if(fav)favoriteButton(fav,previous);
-    if(data.wins[previous])list();
+    if(data.wins[previous]||voyages.includes(previous))list();
   }
   window.scrollTo(0,savedY);
 }
@@ -279,9 +307,10 @@ function settings(){
     opts('外观','theme',[['light','日间','sun'],['dark','夜间','moon'],['auto','跟随系统','monitor']])+
     opts('字体大小','font',[['small','小'],['normal','标准'],['large','大']])+
     opts(desktop?'默认窗口大小（下次启动生效）':'默认窗口大小（内容宽度）','size',[['compact','紧凑'],['standard','标准'],['wide','宽大'],['max','铺满']])+
+    '<label class="sound-option">远征背景音乐 <input aria-label="远征背景音乐" type="range" min="0" max="100" step="1" id="tuneMusic" value="'+Math.round(data.music*100)+'"><output>'+Math.round(data.music*100)+'%</output></label>'+
     opts('点击在线游戏封面时','webMode',[['inside','应用内打开','monitor'],['outside','默认浏览器','globe']])+
-    '<div class="release-info"><span>平板版 2.4.4</span><span>更新日期 <time datetime="2026-12-27">2026-12-27</time></span></div>'+
-    '<button class="gbtn primary" type="button" data-action="tabletUpdate">检查更新</button><a class="author" href="https://etherealnymph.github.io/web-projects/index.html" target="_blank" rel="noopener noreferrer">作者 Etherealnymph ↗</a>'+
+    '<div class="release-info"><span>平板版 · 版本号 3.0.0</span><span>更新日期 <time datetime="2026-12-29">2026-12-29</time></span></div>'+
+    '<button class="gbtn primary" type="button" data-eth-update="PocketArcadeTablet" data-installed="3.0.0">检查更新</button><a class="author" href="https://etherealnymph.github.io/web-projects/index.html" target="_blank" rel="noopener noreferrer">作者 Etherealnymph ↗</a>'+
     row(null,null,'close','完成'));
 }
 function result(win,detail){
@@ -296,7 +325,7 @@ function result(win,detail){
   }
   const high=record();
   sound(win?'good':'bad');
-  modal('end',win?'挑战成功！':'本局结束','<p id="summary"></p><p class="record">'+(high?'新纪录 · ':'')+session.points+' 分　'+formatTime(session.elapsed())+'</p>'+row('leave','返回列表','again','再来一局'));
+  modal('end',win?'挑战成功！':'本局结束','<p id="summary"></p><p class="record">'+(high?'新纪录 · ':'')+session.points+' 分　'+formatTime(session.elapsed())+'</p>'+row('leave','返回列表','again',session.lifecycle?.duel?.()?'同局再战':'再来一局'));
   $('summary').textContent=detail||'';
   if(win){
     $('modal').querySelector('.modal-body').insertAdjacentHTML('afterbegin','<div class="victory">'+icon('cup')+'<b>'+badge+'</b></div>');
@@ -304,7 +333,7 @@ function result(win,detail){
 }
 function pause(){
   if(!session||dialog)return;
-  if(session.done){modal('end','本局结束','<p>'+title[session.id]+' · '+session.points+' 分</p>'+row('leave','返回列表','again','再来一局'));return;}
+  if(session.done){modal('end','本局结束','<p>'+title[session.id]+' · '+session.points+' 分</p>'+row('leave','返回列表','again',session.lifecycle?.duel?.()?'同局再战':'再来一局'));return;}
   modal('pause','已暂停','<p>'+title[session.id]+' · '+session.points+' 分 · '+formatTime(session.elapsed())+'</p>'+row('leave','返回列表','close','继续游戏'));
 }
 function back(){
@@ -337,10 +366,14 @@ const actions={
   audio:()=>{
     data.audio=!data.audio;
     if(!data.audio&&audio)audio.suspend().catch(()=>{});
-    save();drawAudio();sound('pop');toast(data.audio?'音效已开启':'音效已关闭');
+    session?.lifecycle?.mix();save();drawAudio();sound('pop');toast(data.audio?'音效已开启':'音效已关闭');
   },
   favorite:()=>favorite(session.id),
-  again:()=>{record();openGame(session.id);},
+  again:()=>{
+    const race=session.lifecycle?.duel?.();
+    record();openGame(session.id);
+    if(race)session.lifecycle.invite(race);
+  },
   close:()=>close(),
   help:()=>{
     modal('help',title[session.id]+' · 玩法','<p id="rules"></p>'+row(null,null,'close','知道了'));
@@ -348,6 +381,12 @@ const actions={
   },
   restart:()=>session.done?openGame(session.id):modal('restart','重新开始？','<p>当前对局将结束。</p>'+row('close','继续游戏','again','重新开始'))
 };
+document.addEventListener('input',e=>{
+  if(e.target.id!=='tuneMusic')return;
+  data.music=e.target.valueAsNumber/100;
+  e.target.nextElementSibling.textContent=e.target.value+'%';
+  session?.lifecycle?.mix();save();
+});
 document.addEventListener('click',e=>{
   if(e.target===$('overlay'))return close();
   const btn=e.target.closest('button');
@@ -388,20 +427,6 @@ window.addEventListener('pagehide',()=>{record();session?.remember();});
 window.arcadePause=()=>{record();pause();};
 window.arcadeBack=back;
 window.addEventListener('scroll',()=>{action('toTop').hidden=!!session||scrollY<innerHeight;},{passive:true});
+window.addEventListener('playVoyage',e=>{if(tab==='online'&&!session&&voyages.includes(e.detail))openGame(e.detail)});
 theme();drawAudio();feature(0);list();
 })();
-
-
-document.addEventListener('click',event=>{
-  if(!event.target.closest('[data-action="tabletUpdate"]'))return;
-  if(window.ArcadeStyle?.checkForUpdates)window.ArcadeStyle.checkForUpdates();
-  else alert('请在平板安装版中检查更新。');
-},true);
-
-window.addEventListener('message',event=>{
-  if(event.data!=='pocket:check-updates'||event.origin!==location.origin)return;
-  const frame=document.querySelector('#extra:not([hidden]) iframe');
-  if(frame?.contentWindow!==event.source)return;
-  if(window.ArcadeStyle?.checkForUpdates)window.ArcadeStyle.checkForUpdates();
-  else alert('请在平板安装版中检查更新。');
-});

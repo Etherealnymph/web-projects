@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="248" height="48" viewBox="0 0 248 48" role="img" aria-label="View files">
+<rect x=".8" y=".8" width="246.4" height="46.4" rx="12" fill="#152033" stroke="#345671" stroke-width="1.6"/>
+<g stroke="#325375" stroke-width=".8"><path d="M11 15h52m-52 9h52m-52 9h52M19 11v26m14-26v26m14-26v26m13-26v26"/></g><path d="M11 29Q21 29 28 20T43 20T62 24" fill="none" stroke="#55dded" stroke-width="2.2" stroke-linecap="round"/><path d="M220 29l10-10m-9 0h9v9" fill="none" stroke="#9edcf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="140" y="29" text-anchor="middle" fill="#f4fbff" font-family="Segoe UI,Arial,Microsoft YaHei,Noto Sans CJK SC,sans-serif" font-weight="650" font-size="16">View files</text>
+</svg>

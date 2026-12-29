@@ -17,8 +17,10 @@ with ZipFile('release/PocketArcade.apk') as apk, ZipFile('build/windows/games.zi
     for k,v in data.items():
         assert v==(Path('web')/k).read_bytes()==win.read('web/'+k), k
     assert len([k for k in data if k.endswith('.svg') and Path(k).parent==Path('covers')])==107
-    assert {k for k in data if k.startswith('covers/web/')}=={'covers/web/'+str(i)+'.svg' for i in range(43)}
-    assert len({data['covers/web/'+str(i)+'.svg'] for i in range(43)})==43
+    online_icons=[i for i in range(55) if i not in (43,44,45)]
+    assert all('extra/'+k+'/keyart.webp' in data for k in ('mistport','cloudbanner','frostblade'))
+    assert {k for k in data if k.startswith('covers/web/')}=={'covers/web/'+str(i)+'.svg' for i in online_icons}
+    assert len({data['covers/web/'+str(i)+'.svg'] for i in online_icons})==len(online_icons)
     assert 'extra/simquest/assets/icon.svg' in data and 'extra/simquest/index.html' in data
     for folder in ('field-drift','starbloom'):
         assert 'extra/'+folder+'/art/icon.svg' in data and 'extra/'+folder+'/index.html' in data
@@ -27,7 +29,7 @@ errors=[]
 def intercept(route):
     key=route.request.url[len(origin):]
     if key in data:
-        mime={'.js':'application/javascript','.css':'text/css','.html':'text/html','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml'}[Path(key).suffix]
+        mime={'.mp3':'audio/mpeg','.js':'application/javascript','.css':'text/css','.html':'text/html','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml'}[Path(key).suffix]
         route.fulfill(status=200, body=data[key], content_type=mime)
     else:
         errors.append('Missing resource '+key)
@@ -50,7 +52,7 @@ def test_controls(page):
     page.reload()
     assert page.evaluate('document.documentElement.style.fontSize')=='18px'
     assert click('[data-save=spider]').get_attribute('aria-pressed')=='true'
-    for i,n in enumerate([101,38,28,35]):
+    for i,n in enumerate([104,38,29,37,3]):
         click('[data-group="'+str(i)+'"]').click()
         assert click('.card').count()==n
     click('[data-group="0"]').click()
@@ -60,7 +62,7 @@ def test_controls(page):
     assert click('.card').count()>=8
     click('[data-action=filters]').click()
     click('[data-action=clearFilter]').click()
-    assert click('.card').count()==101
+    assert click('.card').count()==104
     click('[data-action=daily]').click()
     assert click('.quests button').count()==3
     click('.quests button').first.click()
@@ -147,7 +149,7 @@ def launch_all(page):
       }
       return output;
     }""")
-    assert len(result)==101
+    assert len(result)==104
     return result
 def bench(page):
     page.locator('[data-game=stars]').click()
@@ -169,10 +171,26 @@ with sync_playwright() as p:
         page.on("console",lambda event:errors.append(event.text) if event.type=='error' else None)
         page.route('**/*',intercept)
         page.goto(origin+'index.html')
-        assert page.evaluate('games.size')==101
+        assert page.evaluate('games.size')==104
         assert page.evaluate('catalog.every(([id])=>games.has(id))')
-        page.evaluate('''async()=>{await Promise.all([...document.images].slice(0,13).map(i=>i.decode()))}''')
+        # Only cards near the viewport are requested at launch. Exercise the
+        # observer by scrolling through the whole shelf before opening games.
+        page.wait_for_function("""() => [...document.images].every(i => {
+            const r = i.getBoundingClientRect()
+            return !r.width || r.top >= innerHeight || r.bottom < 0 || i.hasAttribute('src')
+        })""")
+        page.evaluate("""async()=>Promise.all([...document.querySelectorAll('img[src]')]
+                       .map(async i=>{await i.decode()}))""")
         page.screenshot(path='build/phone.png' if mobile else 'build/desktop.png')
+        cards=page.locator('#catalog .card-open img')
+        assert cards.count()==104
+        for i in range(0,cards.count(),4):
+            cards.nth(i).scroll_into_view_if_needed()
+            page.wait_for_function("n=>!!document.querySelectorAll('#catalog .card-open img')[n]?.src",arg=i)
+        cards.last.scroll_into_view_if_needed()
+        page.wait_for_function("()=>!document.querySelector('#catalog img[data-src]')")
+        assert cards.evaluate_all("async images=>{await Promise.all(images.map(i=>i.decode()));return images.every(i=>i.naturalWidth>0)}")
+        page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
         if mobile:
             test_controls(page)
             page.set_viewport_size({'width':320,'height':670})
@@ -184,7 +202,7 @@ with sync_playwright() as p:
         runs=launch_all(page)
         output[str(page.viewport_size["width"])]=runs
         metrics=sorted(row[2] for row in runs)
-        print('101 games',page.viewport_size,'median ms',statistics.median(metrics),'P95',metrics[math.ceil(.95*len(runs))-1],flush=True)
+        print('104 games',page.viewport_size,'median ms',statistics.median(metrics),'P95',metrics[math.ceil(.95*len(runs))-1],flush=True)
         if not mobile:
             output['shooter']=bench(page)
             print(output['shooter'])

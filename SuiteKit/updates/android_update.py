@@ -10,6 +10,7 @@ MODULES = {
     "FolioNest": (ROOT / "FolioNest/android", "java"),
     "OrbitPix": (ROOT / "OrbitPix/android", "src"),
     "PocketArcade": (ROOT / "PocketArcade/platform/android", "src"),
+    "PocketArcadeTablet": (ROOT / "PocketArcade/tablet/platform/android", "src"),
     "SakuraRoute": (ROOT / "SakuraRoute/android" / STUDIO, "java"),
     "StreamHarbor": (ROOT / "streamharbor/android", ""),
     "TaskHarbor": (ROOT / "TaskHarbor" / STUDIO, "java"),
@@ -23,7 +24,7 @@ def targets(checkouts=None):
         for name in REMOTE:
             modules[name] = (checkouts / name / STUDIO, "java")
     for name, (module, folder) in modules.items():
-        package = "" if name in ("StreamHarbor", "PocketArcade") else PACKAGE.replace(".", "/")
+        package = "" if name in ("StreamHarbor", "PocketArcade", "PocketArcadeTablet") else PACKAGE.replace(".", "/")
         yield name, module / "AndroidManifest.xml", module / folder / package / "AppUpdateActivity.java"
 
 def source_for(name):
@@ -35,8 +36,14 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--checkouts", type=Path, help="Parent directory of the four standalone Android repositories")
     p.add_argument("--write", action="store_true", help="Regenerate AppUpdateActivity.java")
+    p.add_argument("--only", nargs="+", choices=sorted(set(MODULES) | set(REMOTE)),
+                   help="Check or regenerate the selected Android clients")
     args = p.parse_args()
+    if not args.checkouts and set(args.only or ()).intersection(REMOTE):
+        p.error("Use --checkouts for standalone Android repositories")
     for name, manifest, source in targets(args.checkouts):
+        if args.only and name not in args.only:
+            continue
         data = manifest.read_text(encoding="utf-8-sig")
         for text in ("android.permission.INTERNET", "android.permission.REQUEST_INSTALL_PACKAGES",
                      PACKAGE + '.AppUpdateActivity"', PACKAGE + '.AppUpdateActivity$Result"'):

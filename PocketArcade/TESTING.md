@@ -1,8 +1,32 @@
-# PocketArcade 2.4.1 验证记录
+# PocketArcade 3.0.0 验证记录
+
+2026-12-29 · Windows x64、Chromium、Android 14 模拟器。未覆盖实体手机和鸿蒙平板。外部站点使用测试响应，真实网络、登录和嵌入限制由各站决定。
+
+- 通用版 104 款、平板版 103 款，两个在线清单分别有 55 和 54 个入口。链接检查覆盖四站目录、大小写和原生顺序。Windows 自检覆盖原有游戏、内置 Starbloom、独立在线视图与返回大厅。
+- 三款新作各三种开局、三档难度，另有九项试炼。固定步长对战以真实输入模拟 81 局普通战役和 81 局试炼，不重写战斗数值。浏览器验证双指移动射击、跳斩、编组、调兵、音乐解码与暂停、恢复存档、版本检查和无 WebGL 绘制。
+
+- 同局挑战检查六位数、链接、前导零、个人牌组隔离、取消覆盖、存档续玩和再战。以相同的同局码比对通用版与平板版的初始状态。成绩页用模拟分数验证显示与复制，战斗胜负由独立的输入测试验证。
+- Android 覆盖安装路径为通用版 2.4.1 至 3.0.0，平板版 2.4.4 至 3.0.0。通用版安装后检查收藏和五子棋保存的棋盘。软件渲染模拟器曾报告等待系统绘制超时，另用主机 GPU 加速模式检查实际界面和操作。
+
+在项目根目录运行。最后两项需要已生成的安装包，浏览器测试使用 Playwright 及本机 Chrome 或 Edge。
+
+~~~powershell
+python -B tools/links.py --check
+python -B tools/sync-frontiers.py --check
+node tests/frontier-runs.cjs
+node tests/frontier-runs.cjs --trials
+python -B tests/online.py
+python -B tests/online-index.py
+python -B tests/duels.py
+python -B tests/expeditions.py
+python -B tests/integration.py
+~~~
+
+## 历史记录 · 2.4.1
 
 Windows 和 Android 包的 240 项网页资源与工程源码逐字节一致。Android 沿用 `app.pocketarcade.offline`，版本号 2.4.1，versionCode 为 8。测试使用 Windows 和 Android 14 模拟器，尚未覆盖实体手机。
 
-## 本版回归
+### 2.4.1 回归
 
 - PocketArcade 内置 Starbloom 2.2.1 与 Field Drift 1.0.2。Windows 自检进入本机游戏，骑乘凤凰、调速、悬停、切回跟随、切换视角并返回游戏库。浏览器嵌入测试覆盖电脑和触屏横竖屏，核对 15 张动物卡片、骑乘熊猫时的速度表、悬停与跟随切换。
 - 逐一打开 101 款离线游戏，检查 320×670 大字号触屏和 1280×815 桌面布局、说明、暂停、继续、返回及横向溢出。检查收藏、存档恢复与每日挑战。
@@ -13,7 +37,7 @@ Windows 和 Android 包的 240 项网页资源与工程源码逐字节一致。A
 - 检查贪吃蛇滑杆方向和回中。用求解器验证 Rune Relay 全部 8 关。
 - 大字号下检查横屏及竖屏设置窗口、滚动区、固定按钮、关闭动作和主题切换。
 
-## 性能
+### 2.4.1 性能
 
 在同一台 Windows 电脑的无头 Edge 中，从 APK 本地读取资源。大厅加载后，依次打开各游戏一次，计时起点为点击封面，终点为第二次画面刷新回调。实际应用冷启动、设备输入延迟和物理显示时间另计。
 

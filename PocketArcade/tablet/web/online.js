@@ -1,7 +1,7 @@
 'use strict';
 // The order also defines the native allowlist. The online view has no lobby bridge.
 const onlineLibrary = (() => {
-  const sections=['全部','本站','棋类','解谜','竞技','漫游'];
+  const sections=['全部','本站','棋类','解谜','竞技','漫游','新增'];
   const entries=[
     ['围棋 · OGS','online-go.com/','棋类','在线对弈 · 观战','Go 黑白棋'],
     ['Wordle','www.nytimes.com/games/wordle/index.html','解谜','每日英文猜词','单词'],
@@ -44,11 +44,28 @@ const onlineLibrary = (() => {
     ['SkyArc','web-games/skyarc','漫游','远空航线 · 驾机巡航','飞机 飞行 模拟'],
     ['Signal Journey','web-games/signal-journey','解谜','信号之旅 · 电路实验','信号完整性 波形'],
     ['SimQuest','web-games/simquest','漫游','主板巡检 · 深入芯片','PCB IC 走线 热成像 模拟 数字电路 SPICE','simquest/index'],
-    ['RailVista','web-games/railvista','漫游','云岫列车 · 山海铁路','蒸汽 火车 隧道 铁路']
+    ['RailVista','web-games/railvista','漫游','云岫列车 · 山海铁路','蒸汽 火车 隧道 铁路'],
+    ['雾港行动','web-games/mistport','竞技','战术搜撤 · 搜索密钥与信标撤离','Mistport 风暴 射击 远征','mistport'],
+    ['烬雪行','web-games/frostblade','竞技','五重山门 · 弹反与剑术心法','Frostblade 动作 武侠 远征','frostblade'],
+    ['云海战旗','web-games/cloudbanner','棋类','即时卡组 · 三路空岛攻防','Cloudbanner 策略 卡牌 远征','cloudbanner'],
+    ['SimQuest 实验室','web-games/simquest/lab.html','解谜','电路设计 · SPICE 实验','仿真 晶体管 芯片'],
+    ['Field Drift 实验室','web-education/field-drift/lab.html','解谜','物理实验 · 矢量与波','物理 电磁场'],
+    ['逻辑织机','web-education/logic-loom','解谜','从逻辑门搭建 LL-8 处理器','Logic Loom 数字电路 NAND'],
+    ['环华科过山车','web-assets/hust-coaster','漫游','华中科技大学 · 校园飞行','HUST 武汉'],
+    ['清水河之旅','web-assets/uestc-campus','漫游','电子科技大学 · 清水河校区','成电 成都 UESTC 过山车'],
+    ['沙河之旅','web-assets/uestc-shahe','漫游','电子科技大学 · 沙河校区','成电 成都 UESTC 过山车'],
+    ['珠海一中','web-assets/zhuhai-no1','漫游','校园巡游 · 空中航线','珠海市第一中学 过山车'],
+    ['浙大紫金港','web-assets/zju-zijingang','漫游','浙江大学 · 紫金港校区','ZJU 杭州 过山车'],
+    ['浙大玉泉','web-assets/zju-yuquan','漫游','浙江大学 · 玉泉校区','ZJU 杭州 过山车']
   ].map(([name,path,type,note,keys='',local,product])=>{
     const site=!path.split('/')[0].includes('.');
-    return {name,type,note,local,site,product,search:[name,note,type,keys].join(' ').toLowerCase(),
-      href:'https://'+(site?'etherealnymph.github.io/'+(path.endsWith('.html')?path:path+'/index.html'):path)};
+    const voyage=Object.prototype.hasOwnProperty.call(Frontiers.schemas,local);
+    const fresh=voyage||path.startsWith('web-assets/')&&!path.includes('virworld')||path.endsWith('/lab.html')||path==='web-education/logic-loom';
+    const file=site?(path.endsWith('.html')?path:path+'/index.html'):path;
+    const preview=site&&/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)&&location.pathname.includes('/web-projects/');
+    const src=preview?location.pathname.split('/web-projects/')[0]+'/'+file:null;
+    return {name,type,note,local,site,product,voyage,fresh,src,search:[name,note,type,keys].join(' ').toLowerCase(),
+      href:'https://'+(site?'etherealnymph.github.io/':'')+file};
   });
   let group=0,preferred='inside',last,sequence=0,active,timer,frame;
   const $=id=>document.getElementById(id);
@@ -62,14 +79,16 @@ const onlineLibrary = (() => {
     if($('netMode'))$('netMode').textContent='点击封面默认'+(preferred==='outside'?'用浏览器':'在应用内')+'打开，可在设置里更改。';
   }
   function draw(query){
-    const list=entries.filter(g=>(!group||(group===1?g.site:g.type===sections[group]))&&g.search.includes(query));
+    const list=entries.filter(g=>(!group||(group===1?g.site:group===6?g.fresh:g.type===sections[group]))&&g.search.includes(query));
+    if(group===1)list.sort((a,b)=>Number(b.fresh)-Number(a.fresh));
     if(group===5)list.sort((a,b)=>Number(spatial(b))-Number(spatial(a)));
     root.innerHTML='<div class="net-heading"><div><h1>在线游戏</h1><p id="netMode"></p></div><b>'+list.length+' 项</b></div>'+
       '<div class="net-tabs">'+sections.map((s,i)=>'<button data-net="'+i+'" aria-pressed="'+(group===i)+'">'+s+'</button>').join('')+'</div>'+
       '<div class="net-grid">'+list.map((g,offset)=>{
         const i=entries.indexOf(g),url=new URL(g.href);
+        const art=g.voyage?'extra/'+g.local+'/keyart.webp':'covers/web/'+i+'.svg';
         return '<article class="net-tile" data-id="'+i+'">'+
-          '<a href="'+g.href+'" rel="noopener noreferrer" target="_blank"><img class="net-art" loading="'+(offset<12?'eager':'lazy')+'" decoding="async" alt="" src="covers/web/'+i+'.svg"><div><strong>'+g.name+'</strong><small>'+g.note+'</small><span>'+(spatial(g)?'本机版 · 2.0.0':g.product?'官方页面':g.site?'本站 · github.io':url.hostname)+'</span></div></a>'+
+          '<a href="'+g.href+'" rel="noopener noreferrer" target="_blank"><img class="net-art" loading="'+(offset<12?'eager':'lazy')+'" decoding="async" alt="" src="'+art+'"><div><strong>'+g.name+'</strong><small>'+g.note+'</small><span>'+(g.voyage?'远征 · 可离线':spatial(g)?'本机版 · 2.0.0':g.product?'官方页面':g.site?'本站 · github.io':url.hostname)+'</span></div></a>'+
           '<div class="net-buttons"><button data-via="inside" aria-label="在应用内打开 '+g.name+'">'+icon('monitor')+'应用内</button>'+
           '<button data-via="outside" aria-label="用浏览器打开 '+g.name+'">'+icon('globe')+'浏览器</button>'+
           (g.local?'<button data-extra="'+g.local+'" aria-label="本机玩 '+g.name+'">'+icon('play')+'本机玩</button>':'')+'</div></article>';
@@ -85,7 +104,7 @@ const onlineLibrary = (() => {
     const entry=entries[i];
     if(!entry)return;
     if(native)send('outside',active?.ticket||0,i);
-    else window.open(entry.href,'_blank','noopener,noreferrer');
+    else window.open(entry.src||entry.href,'_blank','noopener,noreferrer');
   }
   function lock(element,button){
     last=element;document.body.style.overflow='hidden';$('page').inert=true;
@@ -131,7 +150,7 @@ const onlineLibrary = (() => {
     f.allow='fullscreen; gamepad; autoplay';f.allowFullscreen=true;
     f.onload=()=>{if(f===frame){state(ticket,'ready');f.focus();}};
     f.onerror=()=>{if(f===frame){state(ticket,'failed');removeFrame();}};
-    f.src=g.href;host.append(f);
+    f.src=g.src||g.href;host.append(f);
   }
   function exit(){
     if(active){
@@ -162,6 +181,9 @@ const onlineLibrary = (() => {
     if(b.dataset.net){group=+b.dataset.net;draw($('search').value.trim().toLowerCase());return;}
     const i=Number(b.closest('article')?.dataset.id),g=entries[i];
     if(!g)return;
+    if(g.voyage&&b.dataset.extra===g.local){
+      e.preventDefault();window.dispatchEvent(new CustomEvent('playVoyage',{detail:g.local}));return;
+    }
     if((b.dataset.extra&&g.local===b.dataset.extra)||(spatial(g)&&preferred==='inside'&&b.matches('a')&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey)){
       e.preventDefault();
       panel.hidden=false;panel.querySelector('iframe').src='extra/'+g.local+'.html';

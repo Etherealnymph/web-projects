@@ -93,7 +93,15 @@
 .settingToggle input{flex:none;width:21px;height:21px;cursor:pointer}
 .voiceOptions{gap:14px}
 .voiceOptions label{display:flex;align-items:center;gap:15px;white-space:nowrap;font-size:.88rem;font-variant-numeric:tabular-nums}
-.voiceOptions label input{min-width:55px;flex:1}
+.voiceOptions label input{min-width:40px;width:0;flex:1}
+.voiceOptions label span{min-width:4em}
+.voiceOptions label output{min-width:4.4em;text-align:right;color:var(--secondary)}
+.voiceOptions .textBtn{align-self:center;font-size:.87rem}
+.voicePreview{display:grid;grid-template-columns:1fr 1.12fr;gap:10px}
+.voicePreview :is(select,.btn){min-width:0;width:100%;padding-inline:6px;min-height:42px;font-size:.9rem}
+.voicePreview .btn{justify-content:center}
+.voicePreview select{border-radius:10px;background-color:var(--field);color:var(--deep);border:1px solid var(--line);padding-left:11px}
+@media(max-width:400px){.voiceOptions label{gap:8px}.voicePreview{gap:7px}.voicePreview .btn{gap:4px}}
 .speechBar{position:absolute;bottom:75px;left:50%;transform:translateX(-50%);z-index:21;display:flex;gap:10px;align-items:center;max-width:97%;background:var(--surface);color:var(--deep);padding:6px 8px 6px 15px;border-radius:30px;box-shadow:var(--shadow);border:1px solid var(--line);font-size:.9rem;white-space:nowrap}
 .speechBar button{background:var(--soft);padding:6px 12px;border-radius:25px;min-height:36px}
 @media(max-width:385px){

@@ -15,9 +15,21 @@ const result=await build({...common,entryPoints:['src/main.jsx','src/engine.js',
 await build({...common,entryPoints:['src/pdf-worker.js'],outfile:dir+'pdf.worker.js'});
 // Android tablets with Chromium 92 reject static class blocks with
 // Unexpected token '{'. All lazy dependencies and workers use the same floor.
-const voice=readFileSync('src/voice/mandarin.bin');
-if(createHash('sha256').update(voice).digest('hex')!=='808d91edd3c2a651f1e675bbfaa1f53309ebb74dcee45594bf9766b8b6316708')throw Error('Mandarin bank checksum mismatch');
-writeFileSync(dir+'mandarin.bin',voice);
+// Two speech models, a lexicon and an optional SIMD kernel. None is loaded
+// on launch. Keep the hashes here to detect a stale or incomplete source zip.
+const voiceFiles=[];
+for(const [name,digest] of [
+  ['voice-en.bin','6c21769a4c5f5c6b6bbc86ec36213402dda20b7679022030de7a30911270a4ef'],
+  ['voice-lex.bin','01a8b1cbb8f4396dfd11f5ea1a8ce18b88ad34947071f24f919f7f8f7933dca0'],
+  ['voice-zh.bin','09d1f881f16120ea47a81ca24497ed2e5795dbee94783f7e6e834d9fd6cfccf5'],
+  ['voice-basic.wasm','110228c70adb1b2924926944bd8693e50736567015126c533de507c7f46bccef'],
+  ['voice.wasm','7ffb5b3318d8a66af43f9a8342056ab14f080fed3d11d1cbbd49c16db4ce0f93']
+]){
+  const payload=readFileSync('src/voice/'+name);
+  if(createHash('sha256').update(payload).digest('hex')!==digest)throw Error('Speech resource mismatch '+name);
+  writeFileSync(dir+name,payload);
+  voiceFiles.push(dir+name);
+}
 await build({...common,entryPoints:['src/voice/worker.js'],format:'iife',outfile:dir+'voice.js'});
 const used=new Set(['node_modules/pdfjs-dist','node_modules/pinyin-pro']);
 for(const file of Object.keys(result.metafile.inputs)){
@@ -50,7 +62,7 @@ for(const mod of [...used].sort()){
 writeFileSync(dir+'licenses.txt',notices.join('\n\n'));
 writeFileSync('index.html',read('src/shell.html').replaceAll('@VERSION@',meta.version));
 // Include only dependencies used by this build. Stale development chunks stay out of releases.
-const files=[...ocr,dir+'mandarin.bin',dir+'voice.js','index.html','public/pdf.worker.js','public/icon.png','public/icon.svg','public/licenses.txt','public/theme.js',...Object.keys(result.metafile.outputs)];
+const files=[...ocr,...voiceFiles,dir+'voice.js','index.html','public/pdf.worker.js','public/icon.png','public/icon.svg','public/licenses.txt','public/theme.js',...Object.keys(result.metafile.outputs)];
 for(const name of ['iccs','cmaps','standard_fonts','wasm'])
   for(const file of readdirSync(dir+name,{recursive:true})){
     const path=dir+name+'/'+file.replaceAll('\\','/');

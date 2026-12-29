@@ -1,12 +1,12 @@
 {
   "name": "folionest",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
   "author": "Etherealnymph",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "check": "node tests/core.mjs"
+    "check": "node tests/core.mjs && node tests/voice.mjs"
   },
   "dependencies": {
     "@tesseract.js-data/chi_sim": "1.0.0",

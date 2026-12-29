@@ -1,26 +1,26 @@
 {
   "schema": 1,
   "app": "FolioNest",
-  "published": "2026-12-27",
-  "notes": "内置离线朗读，支持跨章听书。改进跟手翻页、平板书架和旧版 WebView 的 PDF 导入。白板工具可收起，新增笔记模板、图层与随页录音，可将附件一起备份。",
-  "notesEn": "Built-in offline Mandarin narration, drag-to-turn pages, a compact shelf, PDF compatibility fixes, collapsible tools, note templates, layers, media bookmarks and ZIP backups with recordings.",
+  "published": "2026-12-28",
+  "notes": "内置双语朗读，英文按句连读，中文改进多音词、变调和停顿。中英文自动切换，支持选文朗读、调整句间停顿和切换英文男女声，无需另装插件。",
+  "notesEn": "FolioNest now reads English sentences and Mandarin offline. Mixed passages switch languages automatically. Listen to a selection, adjust pauses or choose either English voice.",
   "android": {
     "package": "com.etherealnymph.folionest",
-    "versionCode": 8,
-    "versionName": "1.1.0",
+    "versionCode": 9,
+    "versionName": "1.2.0",
     "certificateSHA256": "ca742d4652bf050eb7b4503fefa23147382293dc9776c0de13224b361736f15c",
-    "size": 11489246,
-    "sha256": "317c6692a627983b4cc030dfd98c59e42763c174f590ec5624c86e7f8073f5a3",
-    "file": "FolioNest-1.1.0.apk"
+    "size": 20521217,
+    "sha256": "9eed612d9119d949c2b4ad38dd40d2e053ee2cc566d7df737b0ae22ea203b55c",
+    "file": "FolioNest-1.2.0.apk"
   },
   "windows": {
-    "version": "1.1.0",
-    "file": "FolioNest-1.1.0.zip",
-    "size": 25989051,
-    "sha256": "dc8bd4cf237b85ca69517574a2ab4259c032951ca24e64d070ae3e2b1a80de35",
-    "signature": "LrhqxR28CF4MFufu881SU0J1l4dxGjsMsjERFCDGIW9xFRME0C9CcQqH1ltVIwLyv87yzmq+0ITifOKJTVZQdICyxuz7gW/KsPCEdlRhM80aXl/FW3LdGJiCTYJZyQ6zSLrFHM6KqpQXfJe/99UWYQQqJFeRJQ5jPYmJcCI+lEEqiQ1hvg/B/LG/LrPoeShYhndoPr6NWfg2IA+JmwQeMFKJ5O11274IvsQDzuXC/ssIKiyqyD2oqzNNonaYQ2mAI/j3EXeoLDyR+W0Ztn8YSlqMLXQ8TYsrS8BYIEf5TJY4RGnZMSH0VsYbJhCZ1EQHqaaMbKEo5AV7KKHLSHkUsNvoodRD/tJAxC/W7+KOT7Pgavg7FR6mprTl7THgR11ejqJHhDRV49mOJMweA0mbkZUD3Sz/QxFPfcgDdG5/LpjoT9jSdXTeBou7m4veoMLCG+ySQM+rpAqjBGhUNkfrVOlPoAHhIaVi0gCqoBoaiCz+h0vlIqzuiRoDZBkVfCy7"
+    "version": "1.2.0",
+    "file": "FolioNest-1.2.0.zip",
+    "size": 53115720,
+    "sha256": "712b9fd89317647bc524c4cdf7a1e41995e2721a0cb381dab731478ec6a690f2",
+    "signature": "m4peuAvntEYtUlPCTAATuUv7Z8QOaDOT1yLBGeqTFzRVoY+P37T/xYg2VyH3wrv7AiPNWJJpGk/yXS67gelpoJFyngOhFV/aVTMW/fKiNX874alCF5G27slvXByQjgw2pmfmYhluof689m4NoVN9t8KocqVWabQ1NAK29GPt34y1U8KPhs/hk3HsgrgqDL2FjMgoGPYtUn2lsdYnp+5tQOpAIssm9SPh8pzZ3yhAaAsEtwicAnzaOXMIvtYTnE0k2RbzQbjlJquKd9CMmNT8YC3blBd9tAQj0o+sJFNpjC0dFpMwibzDtVNJZRCOhDSL2+/vr4IFXy/NhmwGOkqoyTnDT9mwASWOKrZK/JsE/pNjvAQieF7opuR/ju8bGICQzhoT1y6K64WCCjF67NzMVgFkIfr3+lBMXrVxpG31Hni1Bfkk+Us/r+G2/o0EQrI10gWTUHAtAklXsWu48PB6zhKFjnXyCxT4xMl+qYL0D67LjMDMbkqaVvPHF0FNUnVx"
   },
   "web": {
-    "version": "1.1.0"
+    "version": "1.2.0"
   }
 }

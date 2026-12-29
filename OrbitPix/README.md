@@ -1,5 +1,7 @@
 # OrbitPix
 
+[简体中文](README_cn.md) · [English](README_en.md) · [打开网站 / Open website](https://etherealnymph.github.io/web-projects/OrbitPix/app/)
+
 作者：[Etherealnymph](https://etherealnymph.github.io/web-projects/index.html)
 
 [使用说明与 API 协议](./使用说明.md) · [双端压缩包](../tools/OrbitPix-2.1.1-Windows-Android.zip)
@@ -83,3 +85,15 @@ python scripts/release.py
 Android 版设置中的工具面板宽度提供紧凑、标准、宽大三档。弹窗打开时保留上一帧，关闭后重绘预览。Windows 仍可设置下次启动的窗口尺寸。
 
 更新小狐狸示例模型后，可在完成一次构建后运行 `python scripts/demo.py`，使用 Playwright 和 Chrome 重新生成 6 张示例照片和 3 张缩略图，再运行 `node scripts/bundle.mjs`。这些内置图片来自本地 3D 模型，无需读取个人照片。
+
+<a name="children"></a>
+
+## 子项目与独立入口
+
+| 项目 | 用途 | README | 入口 |
+| --- | --- | --- | --- |
+| **OrbitPix 网页工作台** | 导入一组多角度照片，切换到图片处理、文字识别或视频剪辑。 | [中文](app/README_cn.md) · [EN](app/README_en.md) | [打开](https://etherealnymph.github.io/web-projects/OrbitPix/app/index.html) |
+| **OrbitPix · Android 端** | 让照片里的字变成文本，让视频里的字变成带时间戳的字幕。 本目录保存平台入口和相关资源。 | [中文](android/README_cn.md) · [EN](android/README_en.md) | [打开](https://etherealnymph.github.io/web-projects/OrbitPix/app/) |
+| **OrbitPix · Windows 端** | 让照片里的字变成文本，让视频里的字变成带时间戳的字幕。 本目录保存平台入口和相关资源。 | [中文](windows/README_cn.md) · [EN](windows/README_en.md) | [打开](https://etherealnymph.github.io/web-projects/OrbitPix/app/) |
+| **OrbitPix · 验证与回归<br>`tests`** | 按文件名查找界面、交互或数据验证用例，结合所属工程的运行说明查看测试前提。 | [中文](tests/README_cn.md) · [EN](tests/README_en.md) | [文件](https://github.com/Etherealnymph/web-projects/tree/main/OrbitPix/tests) |
+| **OrbitPix · 工程工具<br>`scripts`** | 根据脚本名称找到资源准备、构建与检查入口。运行前核对输入文件和输出目录。 | [中文](scripts/README_cn.md) · [EN](scripts/README_en.md) | [文件](https://github.com/Etherealnymph/web-projects/tree/main/OrbitPix/scripts) |

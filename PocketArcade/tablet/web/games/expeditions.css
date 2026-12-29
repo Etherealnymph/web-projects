@@ -1,0 +1,60 @@
+#room.expedition{position:fixed;z-index:2;inset:0;width:100%;height:100%;margin:0;padding:0;display:flex;flex-direction:column;overflow:hidden;background:var(--panel)}
+#room.expedition #room-head{flex:none;min-height:50px;gap:5px;padding:4px max(env(safe-area-inset-right),10px) 4px max(env(safe-area-inset-left),10px);padding-top:max(4px,env(safe-area-inset-top))}
+#room.expedition #room-head h2{font-size:1rem;white-space:nowrap}
+#room.expedition #room-art{object-position:69% 42%}
+#room.expedition #stage{position:relative;display:block;flex:1;overflow:hidden;width:100%;margin:0;padding:0;border:0;min-height:0;border-radius:0}
+#room.expedition #board{display:block;height:100%;padding:0;max-width:none}
+#room.expedition :is(#stats,#hint){display:none}
+#room.expedition #board canvas{width:100%;height:100%;max-height:none;max-width:none;border-radius:0;box-shadow:none;aspect-ratio:auto}
+#room.expedition #board .ft{flex:1;height:100%}
+#room.expedition #board .ft button:active{filter:brightness(1.15)}
+#room.expedition #board .ft-button.down{filter:none}
+#room-head .ft-score{display:none}
+#room.expedition .ft-score{display:block;color:var(--muted);font-size:.82rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+#banner[data-voyage] #scene{object-fit:cover;object-position:70% 35%;width:100%;height:100%;inset:0}
+#banner[data-voyage]:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#071426f2 0%,#071426bd 24%,#07142611 63%,transparent)}
+#banner[data-voyage] .tag{color:#ffe6ab}
+#banner[data-voyage] .copy{max-width:56%}
+#banner[data-voyage] .copy p{max-width:31em;line-height:1.5}
+#banner[data-voyage] #feature-title{font-weight:850;letter-spacing:.04em}
+#catalog .expedition-card img{object-position:70% 42%}
+#catalog .expedition-card:after{content:attr(data-genre);position:absolute;top:10px;left:10px;padding:4px 8px;background:#051523cb;color:#fff;border-radius:6px;font-size:12px;font-weight:600;pointer-events:none}
+#catalog .expedition-card[data-resume]:after{content:"继续上局";background:#196351ec}
+.sound-option{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:42px;margin-top:8px;font-weight:600;font-size:.96rem}
+.sound-option input{accent-color:var(--solid);flex:1;cursor:pointer}
+.sound-option output{font-weight:500;min-width:42px;text-align:right;font-variant-numeric:tabular-nums}
+#filters{flex-shrink:0}
+#shelf{flex-wrap:wrap;row-gap:9px}
+@media(max-width:885px){
+ #filters button{padding-inline:10px}
+ #filters{gap:3px}
+ #filters button svg{display:none}
+ #shelf .extras{gap:5px}
+}
+@media(max-width:680px){
+ #banner[data-voyage]:after{background:linear-gradient(90deg,#081428e0 0%,#07142688 32%,transparent 82%)}
+ #banner[data-voyage] .copy{max-width:60%}
+ #banner[data-voyage] #scene{object-position:58% 40%}
+ #room.expedition #room-art{display:none}
+ #room.expedition #room-head{gap:1px;padding-inline:5px;min-height:42px}
+ #room.expedition .ib{width:37px;height:40px;flex:none}
+ #room.expedition #game-title{font-size:.91rem}
+ #filters{gap:0;max-width:100%;font-size:13px}
+ #filters button{font-size:13px;min-width:auto;padding-inline:7px}
+ #filters #total{display:none}
+ #shelf{justify-content:space-between;flex-wrap:nowrap}
+ #shelf .extras button span{display:none}
+ #shelf .extras button{padding:0;width:32px;min-width:32px}
+ #shelf .extras{gap:2px}
+ #catalog .expedition-card:after{font-size:11px;left:6px;top:6px}
+}
+@media(max-width:395px){
+ #filters button{padding-inline:4px;font-size:12px}
+ #room.expedition .ft-score{display:none}
+ #shelf .extras button{width:29px;min-width:29px}
+ #shelf .extras button svg{width:16px}
+}
+@media(max-height:480px){
+ #room.expedition #room-head{min-height:39px;height:39px;gap:3px;padding-block:0}
+ #room.expedition #room-head .ib{width:40px;height:37px;min-height:37px}
+}

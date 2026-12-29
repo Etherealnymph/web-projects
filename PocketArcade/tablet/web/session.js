@@ -60,6 +60,7 @@ class Session {
     const s=this;
     const api={
       root:s.root,
+      effects:s.hooks.effects,music:s.hooks.music,lifecycle:hooks=>{s.lifecycle=hooks},
       checkpoint:state=>s.checkpoint(state),
       restore:validate=>s.restore(validate),
       score:n=>{s.points=Math.max(0,Math.round(n));s.hooks.score(s.points);},
@@ -68,6 +69,7 @@ class Session {
       restart:()=>s.hooks.restart(),
       sound:key=>s.hooks.sound(key),
       elapsed:()=>s.elapsed(),
+      setElapsed:seconds=>{s.born=performance.now()-Math.max(0,seconds)*1000;s.hooks.tick(seconds)},
       on:(target,type,listener,options)=>{
         const safe=e=>{
           if(!s.destroyed&&!s.done&&(!s.suspended||type==='blur'||type==='keyup'||type==='pointercancel'||type==='lostpointercapture'))listener(e);
@@ -115,6 +117,7 @@ class Session {
   pause(){
     if(this.done||this.suspended)return;
     window.dispatchEvent(new Event('blur'));
+    this.lifecycle?.pause(true);
     this.suspended=performance.now();
     this.remember();
     cancelAnimationFrame(this.raf);
@@ -126,6 +129,7 @@ class Session {
   resume(){
     if(this.done||!this.suspended)return;
     this.born+=performance.now()-this.suspended;
+    this.lifecycle?.pause(false);
     this.suspended=0;
     for(const t of this.timers)this.arm(t);
     this.startFrames();
@@ -141,6 +145,7 @@ class Session {
   destroy(){
     this.remember();
     this.destroyed=true;
+    this.lifecycle?.destroy();
     for(const remove of this.events) remove();
     for(const t of this.timers)clearTimeout(t.id);
     cancelAnimationFrame(this.raf);

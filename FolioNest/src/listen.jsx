@@ -5,7 +5,7 @@ import {I,Icon,Choice,useApp} from './view.jsx';
 import {narrate,speaking,stopVoice,pauseVoice} from './voice/voice.js';
 
 const device=android?{
-  play:(text,rate,pitch,started)=>host('speech',{text,rate,pitch},null,started),
+  play:(text,rate,pitch,started,lang)=>host('speech',{text,rate,pitch,lang},null,started),
   stop:()=>host('stopSpeech').catch(()=>{})
 }:null;
 let current='idle';
@@ -25,7 +25,11 @@ function useSpeech(){
 function listen(source,say,prefs,more=null){
   if(speaking()){stopVoice();return}
   narrate(source,{rate:prefs.rate,pitch:prefs.pitch,android:device,system:prefs.system,
-    more,workerURL:'./public/voice.js',notice:msg=>say(msg,true),change,onDone:()=>say('本次朗读结束')});
+    more,englishVoice:prefs.englishVoice,sentencePause:prefs.sentencePause,workerURL:'./public/voice.js?v=2',notice:msg=>say(msg,true),change,onDone:()=>say('本次朗读结束')});
+}
+export function speakSelection(text,say,prefs){
+  stopVoice();
+  listen(text,say,prefs);
 }
 export function speakPage(b,pane,turn,active,say){
   const prefs=JSON.parse(localStorage.folioLook||'{}');
@@ -44,7 +48,8 @@ export function speakPage(b,pane,turn,active,say){
     if(pageNumber+1>=b.count)return;
     const next=pageNumber+1,text=await get('text',[b.id,next]);
     if(!text?.trim())throw Error('下一页还没有可朗读的文字。扫描页可先识别。');
-    return {text,enter(){pageNumber=next;turn(active,next)}};
+    pageNumber=next;
+    return {text,enter(){turn(active,next)}};
   };
   listen(async()=>{
     if(selected)return selected;
@@ -72,16 +77,35 @@ export function SpeechBar(){
     <button onClick={stopVoice}>停止</button>
   </div>
 }
+const samples={
+  mixed:'窗外的雨停了。The morning light fell softly across the room. 我翻开书，开始新的一天。',
+  zh:'清晨，窗外的雨停了。我走到书架前，挑了一本喜欢的书。',
+  en:'On a quiet morning, I opened the window and listened to the rain.'
+};
 export function VoiceSettings(){
   const {prefs,preference,say}=useApp(),state=useSpeech();
+  const [sample,choose]=useState('mixed');
   useEffect(()=>()=>{if(!document.querySelector('.reader'))stopVoice()},[]);
+  function adjust(change){stopVoice();preference(change)}
+  const sliders=[['rate','语速',.65,1.45,.05,1,'×'],['pitch','音调',.65,1.45,.05,1,'×']];
+  if(!prefs.system)sliders.push(['sentencePause','句间停顿',.12,.7,.02,.28,'秒']);
   return <div className="field voiceOptions">
-    <Choice label="语音引擎" value={prefs.system?'system':'embedded'} onChange={v=>{stopVoice();preference({system:v==='system'})}} options={[['embedded','内置普通话'],['system','系统语音']]}/>
+    <Choice label="语音引擎" value={prefs.system?'system':'embedded'} onChange={v=>adjust({system:v==='system'})} options={[['embedded','内置双语'],['system','系统语音']]}/>
+    {!prefs.system&&<Choice label="英文音色" value={prefs.englishVoice||'F2'} onChange={englishVoice=>adjust({englishVoice})} options={[['F2','英文女声'],['M2','英文男声']]}/>}
+    <small>{prefs.system?'优先使用设备本地语音。缺少对应语言时，自动改用内置双语。':'普通话与英语自动切换。语音已内置，可离线朗读。'}</small>
     <Choice label="朗读范围" value={prefs.readThrough===false?'one':'all'} onChange={v=>preference({readThrough:v==='all'})} options={[['all','从本页连续读'],['one','只读本页']]}/>
     <small>选中文字时只读选中部分。切到后台会停止播放。</small>
-    <small>内置语音约 2.6 MB，可离线朗读。系统本地语音不可用时自动切回内置语音。</small>
-    {[['rate','语速'],['pitch','音调']].map(([k,n])=><label>{n}　{(prefs[k]??1).toFixed(2)} ×<input aria-label={n} type="range" min=".65" max="1.45" step=".05" value={prefs[k]??1} onInput={e=>preference({[k]:+e.target.value})}/></label>)}
-    <button className="btn pale" onClick={()=>listen('你好，欢迎来到我的书房。远处的潮水，轻轻拍打着海岸。',say,prefs)}>
-      <I i={state==='idle'?'Volume2':'VolumeX'}/>{state==='idle'?'试听语音':state==='loading'?'正在准备 · 停止':'停止试听'}</button>
+    {sliders.map(([k,n,min,max,step,initial,unit])=><label key={k}><span>{n}</span>
+      <input aria-label={n} type="range" min={min} max={max} step={step} value={prefs[k]??initial} onInput={e=>adjust({[k]:+e.target.value})}/>
+      <output>{(prefs[k]??initial).toFixed(2)} {unit}</output></label>)}
+    <div className="voicePreview">
+      <select aria-label="试听内容" value={sample} onChange={e=>{stopVoice();choose(e.target.value)}}>
+        <option value="mixed">中英混读</option><option value="zh">中文段落</option><option value="en">英文段落</option>
+      </select>
+      <button className="btn pale" type="button" onClick={()=>listen(samples[sample],say,prefs)}>
+        <I i={state==='idle'?'Volume2':'VolumeX'}/>{state==='idle'?'试听语音':state==='loading'?'准备中 · 停止':'停止试听'}
+      </button>
+    </div>
+    <button type="button" className="textBtn" onClick={()=>adjust({rate:1,pitch:1,sentencePause:.28,englishVoice:'F2',system:false})}>恢复默认语音</button>
   </div>
 }

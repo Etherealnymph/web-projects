@@ -1,5 +1,7 @@
 # 软件更新清单
 
+[简体中文](README_cn.md) · [English](README_en.md) · [查阅资料 / View files](https://github.com/Etherealnymph/web-projects/tree/main/portal/updates)
+
 [使用更新功能](../README.md) · [软件清单](../../tools/README.md) · [下载中心](../../portal/downloads.html)
 
 更新由设置页手动触发，不安装常驻服务。网页版按本站相对路径读取 `portal/updates/<App>.json`。Android 和 Windows 客户端优先查对应独立仓库的 `release/update.json`（如有），其余使用 Etherealnymph 的 `web-projects` 项目 GitHub Pages 地址和 main 分支原始文件。主站软件的 APK 放在 `portal/assets/downloads/`，Windows 包位于 `tools/`。保留各文件名的大写和小写。
@@ -12,6 +14,26 @@
 4. **保留原发布身份。** 签名工作站单独存放受当前 Windows 用户保护的 `updates-v1.dpapi`，默认在桌面工具目录 `1101/_tools/ReleaseSigning`，可通过 `SUITE_RELEASE_IDENTITY` 指定同一身份的绝对目录。保留应用原有的 Android 签名材料和帐户恢复方式。请勿将私有文件、日志、个人设置或构建缓存提交仓库。仅公钥参与软件打包。已有发行版请勿重新初始化公钥。换机前先在原签名环境做好安全迁移，单独复制加密文件不保证能在另一账户解密。
 
 ## 生成与验证
+
+### 单独发布 PocketArcade
+
+在四站工作区的 web-projects 目录生成两版安装包后，用独立暂存目录组装更新。通用版和平板版各用一份清单。九个网页客户端中，PocketArcade 的两个入口分别读取对应版本。更新 web 资源后要重新打包，检查结果以最终安装包为准。
+
+~~~powershell
+python -B PocketArcade/tools/links.py --check
+python -B PocketArcade/tools/sync-frontiers.py --check
+python -B SuiteKit/updates/web_update.py
+python -B SuiteKit/updates/android_update.py --only PocketArcade PocketArcadeTablet
+$env:SUITE_STAGE = "SuiteKit/.work/pocket-release"
+python -B PocketArcade/tools/pack-source.py
+python -B SuiteKit/assemble.py pocket
+python -B SuiteKit/updates/release.py --stage $env:SUITE_STAGE --date (Get-Date -Format yyyy-MM-dd) --only PocketArcade PocketArcadeTablet
+Remove-Item Env:SUITE_STAGE
+~~~
+
+将新版本的 ZIP、APK 与两份 JSON 同步到发布目录并更新下载页和校验值后，运行 `python -B SuiteKit/updates/verify.py --stage .`。发布入口还会将超过阈值的附件送到 GitHub Releases。目录拆分和推送方式见工作区的《发布说明》。
+
+### 全套发布
 
 在完整发布工作区的项目根目录执行。使用 Windows .NET Framework 4.8、Python 3.11+、pefile、cryptography、Android SDK build-tools 和 JDK。先准备干净的 `SuiteKit/.work/release` 暂存区。本地发布环境中 `assemble.py` 使用各项目的构建成品、已检出的独立仓库、桌面软件和技能包。更新单独的软件时可传 `--only` 和软件标识，只重建其清单并保留其他应用原有日期。日期参数应为本次实际发布日期。
 

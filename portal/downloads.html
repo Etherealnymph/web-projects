@@ -87,6 +87,15 @@
   .packages .release{font-size:12px}
 }
 @media(max-width:360px){.packages .files,.packages li:has(.files>a+a) .files{grid-column:1/-1}.packages a{flex:1 0 auto}}
+#pocketarcade{grid-column:1/-1}
+#pocketarcade .files{display:grid;grid-template-columns:1fr}
+@media(min-width:590px){
+  #pocketarcade .files{grid-template-columns:1.16fr 1fr}
+  #pocketarcade .files a:not([download]){grid-column:1/-1}
+}
+@media(min-width:1130px){
+  #pocketarcade{grid-template-columns:52px minmax(0,1fr) minmax(485px,49%)}
+}
 </style>
 <link rel="stylesheet" href="assets/optics.css">
 <script defer src="assets/optics.js"></script>
@@ -170,21 +179,23 @@
     <ul class="packages">
       <li id="folionest">
         <img src="../FolioNest/art/icon.svg" width="52" height="52" alt="">
-        <span><strong>FolioNest</strong><small class="release">v1.1.0</small><small>内置离线中文朗读，可连续跨章。仿真翻页跟随手指。平板书架更紧凑，设置单独一页。白板工具栏可收起，可备份模板、图层、随页录音与时间标记。</small></span>
+        <span><strong>FolioNest</strong><small class="release">v1.2.0</small><small>内置中英文离线朗读，混排时自动切换。英文按句连读，中文优化多音字、轻声和停顿。可选英文男声或女声，支持选文朗读、跨章听书和白板笔记。</small></span>
         <div class="files">
-          <a href="assets/downloads/FolioNest-1.1.0.apk" download aria-label="下载 FolioNest，APK，11 MB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>APK <span class="size">11&nbsp;MB</span></a>
+          <a href="assets/downloads/FolioNest-1.2.0.apk" download aria-label="下载 FolioNest，APK，19.6 MB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>APK <span class="size">19.6&nbsp;MB</span></a>
           <a href="../FolioNest/index.html" aria-label="在线体验 FolioNest">在线体验 ↗</a>
-          <a href="../tools/FolioNest-1.1.0.zip" download aria-label="下载 FolioNest，完整包 ZIP，24.8 MB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>完整包 ZIP <span class="size">24.8&nbsp;MB</span></a>
+          <a href="../SuiteKit/previews/FolioNest-1.2.0.wav" target="_blank" rel="noopener" aria-label="试听 FolioNest 中英混读">试听中英混读 ↗</a>
+          <a href="../tools/FolioNest-1.2.0.zip" download aria-label="下载 FolioNest，完整包 ZIP，50.7 MB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>完整包 ZIP <span class="size">50.7&nbsp;MB</span></a>
         </div>
       </li>
       <li id="pocketarcade">
         <img src="assets/downloads/pocketarcade.png" width="52" height="52" alt="">
-        <span><strong>PocketArcade</strong><small class="release">平板版 v2.4.4 · 通用版 v2.4.1</small><small>支持安装 APK 的鸿蒙平板请选择平板版。图标为白底，可离线玩电磁场和芯片漫游。通用版含 101 款离线游戏和 42 个在线入口。</small></span>
+        <span><strong>PocketArcade</strong><small class="release">通用版 · 鸿蒙平板版 v3.0.0</small><small>新增雾港搜撤、雪山剑战和空岛卡组攻防，支持触控与键鼠，内置可调配乐。通用版 104 款离线游戏、55 个在线入口，白底图标平板版 103 款、54 个入口。</small></span>
         <div class="files">
-          <a id="pocketarcade-tablet" href="assets/downloads/PocketArcadeTablet-2.4.4.apk" download aria-label="下载 PocketArcade，鸿蒙平板 APK v2.4.4，6.2 MB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>鸿蒙平板 APK v2.4.4 <span class="size">6.2&nbsp;MB</span></a>
-          <a href="../tools/PocketArcadeTablet-2.4.4.zip" download aria-label="下载 PocketArcade，平板版 ZIP，6.1 MB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>平板版 ZIP <span class="size">6.1&nbsp;MB</span></a>
-          <a href="assets/downloads/PocketArcade-2.4.1.apk" download aria-label="下载 PocketArcade，通用版 APK，5.6 MB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>通用版 APK <span class="size">5.6&nbsp;MB</span></a>
-          <a href="../tools/PocketArcade-2.4.1.zip" download aria-label="下载 PocketArcade，通用版 ZIP，11.5 MB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>通用版 ZIP <span class="size">11.5&nbsp;MB</span></a>
+          <a id="pocketarcade-tablet" href="assets/downloads/PocketArcadeTablet-3.0.0.apk" download aria-label="下载 PocketArcade，鸿蒙平板 APK v3.0.0，10.1 MB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>鸿蒙平板 APK v3.0.0 <span class="size">10.1&nbsp;MB</span></a>
+          <a href="../tools/PocketArcadeTablet-3.0.0.zip" download aria-label="下载 PocketArcade，平板版 ZIP，10 MB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>平板版 ZIP <span class="size">10&nbsp;MB</span></a>
+          <a href="assets/downloads/PocketArcade-3.0.0.apk" download aria-label="下载 PocketArcade，通用版 APK，10.1 MB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>通用版 APK <span class="size">10.1&nbsp;MB</span></a>
+          <a href="../tools/PocketArcade-3.0.0.zip" download aria-label="下载 PocketArcade，通用版 ZIP，20.4 MB"><svg class="ico" aria-hidden="true"><use href="#i-download"/></svg>通用版 ZIP <span class="size">20.4&nbsp;MB</span></a>
+          <a href="../PocketArcade/web/index.html" aria-label="打开 PocketArcade 游戏大厅">在线试玩 ↗</a>
         </div>
       </li>
       <li id="orbitpix">
@@ -366,9 +377,9 @@
       <dt>GuanlanInsight-1.4.5.apk</dt><dd><code>c1f16d9ffeb3e89579c62339e2450af345c7d7dbd1822a20709df41ae8b2187b</code></dd>
       <dt>DimScreen-1.1.3.apk</dt><dd><code>6116ecb880f141c23726ad46de55a20ca36ab038880b978ece50613f112774e6</code></dd>
       <dt>DimTap-1.1.3.apk</dt><dd><code>38847ef53e08432d8cc83229195ea6141308b5f2f6975116b2282451a0be8a83</code></dd>
-      <dt>FolioNest-1.1.0.apk</dt><dd><code>317c6692a627983b4cc030dfd98c59e42763c174f590ec5624c86e7f8073f5a3</code></dd>
-      <dt>PocketArcadeTablet-2.4.4.apk</dt><dd><code>80f2d5ea1f56113908e58d9b67865ab543af89ad2327da7c6cfcc6ffeb837c6a</code></dd>
-      <dt>PocketArcade-2.4.1.apk</dt><dd><code>a5ef5a8c51cf79f7e1c71c1eb6298ba222591cc6d70eab06ee86ec076e5e6b90</code></dd>
+      <dt>FolioNest-1.2.0.apk</dt><dd><code>9eed612d9119d949c2b4ad38dd40d2e053ee2cc566d7df737b0ae22ea203b55c</code></dd>
+      <dt>PocketArcadeTablet-3.0.0.apk</dt><dd><code>b087f888e495d75c8587f236626d4bffbf90797b6ddc95c0abbdceb72c520bf5</code></dd>
+      <dt>PocketArcade-3.0.0.apk</dt><dd><code>aa3026de225e1c9dc8fee9870298a1cb2aaa5b85d7bb88277756689898b0a878</code></dd>
       <dt>OrbitPix-2.1.1.apk</dt><dd><code>7f7e7f0659d935eac0018e11aefbbdc7b8069512ea4df8f918bb295234061e9a</code></dd>
       <dt>SakuraRoute-1.0.2.apk</dt><dd><code>a00b7fd297b88244263bce4de170cb24666b3182b3bfa04e78fb8e969f521a67</code></dd>
       <dt>StreamHarbor-1.0.3.apk</dt><dd><code>f01ca392ce28014c36ec74dc68dd8d5bda3149dc4f710fba46f62b331947bf1f</code></dd>

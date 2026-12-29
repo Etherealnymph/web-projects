@@ -45,11 +45,13 @@ python ../web-education/courses/serve.py
 
 [更新说明](SuiteKit/README.md) · [升级实测](SuiteKit/VERIFICATION.md) · [静态发布与容量检查](docs/PAGES.md) · [图标一览](SuiteKit/icons.png)
 
-### FolioNest 1.1.0
+### FolioNest 1.2.0
 
-[打开书库](FolioNest/index.html) · [Windows 与 Android](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/FolioNest-1.1.0.zip) · [直接安装 APK](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/FolioNest-1.1.0.apk) · [操作指南](FolioNest/README.md) · [验证记录](FolioNest/VERIFICATION.md)
+[打开书库](FolioNest/index.html) · [Windows 与 Android](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/FolioNest-1-2-0-712b9fd89317647b.zip) · [直接安装 APK](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/FolioNest-1-2-0-9eed612d9119d949.apk) · [操作指南](FolioNest/README.md) · [验证记录](FolioNest/VERIFICATION.md)
 
-内置离线普通话朗读，听完一章可接着读。仿真翻页跟随手指。平板书架改为紧凑网格，设置独占一页。白板可收起工具栏，笔记可插入音视频、录音和时间标记，并将它们打包为 ZIP 备份。
+[试听中英混读](SuiteKit/previews/FolioNest-1.2.0.wav) · [试听英文男声](SuiteKit/previews/FolioNest-English-M2-1.2.0.wav)
+
+内置双语朗读可离线使用，英文按句连读，中文根据上下文处理多音词、轻声和变调。中英混排自动切换，支持跨章听书、朗读选文和调节句间停顿。仿真翻页跟随手指。平板书架改为紧凑网格，设置独占一页。白板可收起工具栏，笔记可插入音视频、录音和时间标记，并将它们打包为 ZIP 备份。
 
 1. 点「图书馆」旁的加号，建目录并导入书籍或课件。Windows 和 Android 默认在校验新文件、解析并保存记录后才移除原件。也可以选择保留原件。能安装 APK 的鸿蒙平板用安卓版。网页书库保存在当前浏览器，始终保留原件。
 2. 忘了书名，点「AI 找书」描述片段，例如“我读过一本讲黄鹂筑巢的书”。点目录名可定位书架，点页码直接读原文。默认离线搜索，齿轮中可填写 HTTPS 接口、模型与 API Key。连接后会向所选服务发送问题和候选摘录。密钥仅在当前会话有效。
@@ -59,13 +61,13 @@ python ../web-education/courses/serve.py
 
 [LayerPin 1.1.1](portal/downloads.html#layerpin) 可以直接浏览网址。内嵌窗口有独立置顶开关，也能把当前页交给系统浏览器。
 
-### PocketArcade 与 Starbloom 2.2.1
+### PocketArcade 3.0.0 与 Starbloom 2.2.1
 
-[游戏库](PocketArcade/web/index.html) · [双端完整包](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/PocketArcade-2.4.1.zip) · [Android APK](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/PocketArcade-2.4.1.apk) · [Starbloom 网页](https://etherealnymph.github.io/web-games/starbloom/index.html) · [Windows 版](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/Starbloom-2.2.1.zip)
+[游戏库](PocketArcade/web/index.html) · [通用版 3.0.0](https://etherealnymph.github.io/web-projects/portal/downloads.html#pocketarcade) · [Starbloom 网页](https://etherealnymph.github.io/web-games/starbloom/index.html) · [Windows 版](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/Starbloom-2.2.1.zip)
 
-[平板版 2.4.4 APK](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/PocketArcadeTablet-2.4.4.apk) 改用白底图标，内置新版电磁场和芯片漫游。通用安装包沿用 2.4.1。
+[平板版 3.0.0](https://etherealnymph.github.io/web-projects/portal/downloads.html#pocketarcade-tablet)保留白底图标。两版都加入了《雾港行动》《烬雪行》《云海战旗》和九项试炼。通用版有 104 款离线游戏，平板版有 103 款。
 
-PocketArcade 网页版的 43 个在线入口和平板版的 42 个在线入口支持应用内和默认浏览器两种方式，封面点击偏好可在设置中保存。点「本机玩」也能离线进入 Starbloom。按 M 打开星图，F 骑乘或读故事，V 切换视角，R 切换跟随动物与自由操控。手机用左滑杆转向和升降，右滑杆调速，可以悬停。飞行、动物与人物速度可分别调整。
+PocketArcade 通用版的 55 个在线入口和平板版的 54 个在线入口支持应用内和默认浏览器两种方式，封面点击偏好可在设置中保存。点「本机玩」也能离线进入 Starbloom。按 M 打开星图，F 骑乘或读故事，V 切换视角，R 切换跟随动物与自由操控。手机用左滑杆转向和升降，右滑杆调速，可以悬停。飞行、动物与人物速度可分别调整。
 
 ### OrbitPix 2.1.1
 

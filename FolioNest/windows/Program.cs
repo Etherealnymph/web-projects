@@ -296,6 +296,30 @@ internal sealed class Reader:Form {
         var info=await Eval("document.body.innerText.slice(-420)");
         throw new IOException("Timeout "+cond+" "+info);
     }
+    async Task VerifyVoice(){
+        // Use the packaged WebView resources, not a mock speech synthesizer.
+        view.CoreWebView2.IsMuted=true;
+        await Eval(@"(()=>{
+          window.qaBuffers=[];
+          const start=AudioBufferSourceNode.prototype.start;
+          AudioBufferSourceNode.prototype.start=function(at,...rest){
+            const b=this.buffer;
+            if(b.sampleRate===24000 && b.getChannelData(0).some(s=>Math.abs(s)>.05))
+              qaBuffers.push([at,b.duration]);
+            return start.call(this,at,...rest);
+          };
+          Array.from(document.querySelectorAll('button')).find(b=>b.textContent.trim()==='设置').click();
+        })()");
+        await Until("document.querySelector('.voicePreview button')");
+        await Eval("document.querySelector('.voicePreview button').click()");
+        await Until("qaBuffers.length===3",350);
+        await Until("document.querySelector('.voicePreview button')?.innerText.includes('试听语音')",300);
+        if(await Eval("qaBuffers.every(([at,d],i)=>d>.4&&(!i||Math.abs(at-qaBuffers[i-1][0]-qaBuffers[i-1][1])<.005))")!="true")
+            throw new IOException("Discontinuous local audio: "+await Eval("qaBuffers"));
+        Console.WriteLine("PASS packaged Mandarin, English and Mandarin PCM: "+await Eval("qaBuffers"));
+        await Eval("Array.from(document.querySelectorAll('.settingsPage button')).find(b=>b.innerText.trim()==='完成').click()");
+        await Until("!document.querySelector('.settingsPage')");
+    }
     async Task VerifyPdf(){
         var fixture=Path.GetFullPath("build/fixtures/scan-library.pdf");
         if(!File.Exists(fixture))throw new IOException("Run tests/fixtures.py before the UI test.");
@@ -348,6 +372,7 @@ internal sealed class Reader:Form {
     async void VerifyUI(){
         try{
             await Until("document.querySelector('.heroActions')&&!document.querySelector('.busy')");
+            await VerifyVoice();
             await Eval("document.querySelector('.askBox').click()");
             await Until("document.querySelector('.tip')");
             await Eval("document.querySelector('.tip').click()");

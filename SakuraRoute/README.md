@@ -1,5 +1,7 @@
 # SakuraRoute
 
+[简体中文](README_cn.md) · [English](README_en.md) · [下载中心 / Downloads](https://etherealnymph.github.io/web-projects/portal/downloads.html#sakura)
+
 1.0.2 于 2026-12-26 发布。Windows 与 Android 的设置页新增版本号和更新日期，保留三种主题、字号、窗口大小和作者主页入口。
 
 [作者 Etherealnymph](https://etherealnymph.github.io/web-projects/index.html)
@@ -25,3 +27,13 @@ Windows 版会校验发布签名和安装包，点击「退出后安装」后请
 
 Windows 需 Python 3、PySide6、PyYAML、PyInstaller。运行 `./build-windows.ps1`，产物在 `dist`。运行 `python tests/geo_test.py` 验证解析和隐私规则。加 `--live` 或运行 `python tests/ui.py` 将查询公共测试域名。
 Android 需 JDK 17、Python 3、Android SDK 34、Build Tools 34.0.0。设置 JAVA_HOME 和 ANDROID_HOME，运行 `./android/scripts/build.ps1`。另可运行 `./android/tests/unit.ps1` 检验解析、优先级与合并。私有签名材料只保存在本机，源码包不携带签名。
+
+<a name="children"></a>
+
+## 子项目与独立入口
+
+| 项目 | 用途 | README | 入口 |
+| --- | --- | --- | --- |
+| **SakuraRoute · Android 端** | 把域名与规则放在一起核对，改配置之前先看匹配结果。 本目录保存平台入口和相关资源。 | [中文](android/README_cn.md) · [EN](android/README_en.md) | [文件](https://github.com/Etherealnymph/web-projects/tree/main/SakuraRoute/android) |
+| **SakuraRoute · Windows 端** | 把域名与规则放在一起核对，改配置之前先看匹配结果。 本目录保存平台入口和相关资源。 | [中文](windows/README_cn.md) · [EN](windows/README_en.md) | [文件](https://github.com/Etherealnymph/web-projects/tree/main/SakuraRoute/windows) |
+| **SakuraRoute · 验证与回归<br>`tests`** | 按文件名查找界面、交互或数据验证用例，结合所属工程的运行说明查看测试前提。 | [中文](tests/README_cn.md) · [EN](tests/README_en.md) | [文件](https://github.com/Etherealnymph/web-projects/tree/main/SakuraRoute/tests) |

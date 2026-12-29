@@ -1,186 +1,248 @@
-// Single, cancellable narration session. Keep only two phrases queued, even
-// when a whole novel is passed in. AudioContext.resume must run in the gesture.
+import {spokenParts} from './spans.js';
+
 let session=null;
-const clamp=n=>Math.min(1.65,Math.max(.65,Number(n)||1));
-export const speaking=()=>session!==null;
+const clamp=n=>Math.min(1.45,Math.max(.65,Number(n)||1));
+export const speaking=()=>!!session;
+
 export function stopVoice(){
   const s=session;
   if(!s)return;
   session=null;
   clearTimeout(s.timeout);
+  s.cancel?.();
   s.worker?.terminate();
-  s.android?.stop();
-  if(s.service)s.service.cancel();
+  for(const node of s.nodes){node.onended=null;node.disconnect()}
   if(s.context?.state!=='closed')s.context?.close().catch(()=>{});
   s.change('idle');
 }
 export function pauseVoice(){
   const s=session;
-  if(!s||!s.started)return;
+  if(!s?.started)return;
   s.paused=!s.paused;
-  const action=s.paused?'suspend':'resume';
-  if(s.android){s.paused?s.android.stop():s.continue()}
-  else if(s.service)s.service[s.paused?'pause':'resume']();
-  else s.context[action]().catch(()=>{if(session===s)stopVoice()});
+  clearTimeout(s.timeout);
   s.change(s.paused?'paused':'playing');
+  if(s.paused)s.suspend?.();else s.resume?.();
 }
-export function narrate(source,{workerURL='voice.js',android=null,rate=1,pitch=1,system=false,
+
+export function narrate(source,{workerURL='voice.js',android=null,rate=1,pitch=1,system=false,englishVoice='F2',sentencePause=.28,
     change=()=>{},notice=()=>{},onPhrase=()=>{},onDone=()=>{},more=null}={}){
   stopVoice();
-  const s=session={started:false,paused:false,change};
+  const s=session={started:false,paused:false,change,nodes:new Set()};
+  const alive=()=>session===s;
+  let parts,page=null,finished=false,previousPage=null;
   change('loading');
   rate=clamp(rate);pitch=clamp(pitch);
-  function fail(reason){
-    if(session!==s)return;
-    stopVoice();notice(reason||'无法播放，请检查媒体音量并重试。');
+  const gap=Math.min(.7,Math.max(.12,Number(sentencePause)||.28));
+  function fail(msg){
+    if(!alive())return;
+    stopVoice();notice(msg||'无法播放，请检查媒体音量并重试。');
   }
   function finish(){
-    if(session!==s)return;
+    if(!alive())return;
+    if(!s.started)return fail('未找到可以朗读的文字。');
     stopVoice();onDone();
   }
-  function playing(){
-    if(s.started)return;
-    s.started=true;change('playing');
+  function watch(ms,action){
+    clearTimeout(s.timeout);
+    if(!s.paused)s.timeout=setTimeout(action,ms);
+  }
+  function announce(part){
+    if(!alive()||part.announced)return;
+    part.announced=true;
+    if(previousPage!==part.page){
+      previousPage=part.page;
+      part.page?.enter?.();
+    }
+    onPhrase(part.start,part.text);
+    if(!s.started){s.started=true;change('playing')}
+  }
+  // A following page may be prefetched, but turn it only when its first
+  // buffer is heard. Never advance the visible page while paused.
+  async function pull(){
+    while(alive()&&!finished){
+      const part=parts.next().value;
+      if(part)return {...part,page};
+      page=more?await more():null;
+      if(!page?.text?.trim()){finished=true;break}
+      parts=spokenParts(page.text);
+    }
+  }
+  let prime;
+  function embedded(first){
+    if(!alive())return;
+    clearTimeout(s.timeout);
+    s.cancel?.();s.cancel=null;
+    const ctx=s.context,worker=s.worker=new Worker(workerURL);
+    const pending=[],queue=[];
+    let cursor=0,busy=false,problem='',reserve=null,sent=0;
+    const timeout=()=>fail('内置语音准备超时，请重新开始朗读。');
+    s.suspend=()=>ctx.suspend().catch(()=>fail());
+    // Bound synthesis and scheduled buffers together. Web Audio owns the
+    // sample clock, so UI redraws and timer jitter cannot separate sentences.
+    async function fill(){
+      if(busy||!alive()||s.paused)return;
+      busy=true;
+      try{
+        while(!finished&&!s.paused&&alive()&&queue.length+pending.length<3){
+          const part=first||await pull();
+          first=null;
+          if(!alive()||!part)break;
+          pending.push(part);
+          const pause=part.pause>=200?part.pause-230+Math.round(gap*1000):part.pause;
+          worker.postMessage({text:part.text,lang:part.lang,pause,rate,pitch,englishVoice,forecast:sent++===1});
+        }
+      }catch(e){problem=e.message;finished=true}
+      finally{busy=false}
+      if(!alive()||s.paused)return;
+      if(!queue.length){
+        if(pending.length)watch(35000,timeout);
+        else if(finished)problem?fail(problem):finish();
+      }
+    }
+    worker.onerror=()=>fail('内置语音加载失败，请重新打开后重试。');
+    function schedule({part,pcm,sampleRate}){
+      const buffer=ctx.createBuffer(1,pcm.length,sampleRate);
+      buffer.copyToChannel(pcm,0);
+      const node=ctx.createBufferSource();
+      node.buffer=buffer;node.connect(ctx.destination);
+      const item={node,part};
+      s.nodes.add(node);
+      queue.push(item);
+      node.onended=()=>{
+        if(!alive())return;
+        node.disconnect();s.nodes.delete(node);
+        queue.splice(queue.indexOf(item),1);
+        if(queue.length&&!s.paused)announce(queue[0].part);
+        fill();
+      };
+      cursor=Math.max(cursor,ctx.currentTime+.012);
+      node.start(cursor);cursor+=buffer.duration;
+      if(queue.length===1&&!s.paused)announce(part);
+    }
+    worker.onmessage=async({data:{pcm,sampleRate,renderMs,error,eta}})=>{
+      try{
+        await prime;
+        if(!alive())return;
+        if(eta!=null){
+          if(reserve&&eta<700*reserve.pcm.length/reserve.sampleRate){
+            clearTimeout(s.timeout);
+            schedule(reserve);reserve=null;
+          }
+          return;
+        }
+        const part=pending.shift();
+        if(error)return fail(error);
+        const next=pending[0];
+        if(!pcm?.length&&next){fill();return}
+        // A brief heading can finish before the first long sentence is ready.
+        // Estimate the work on this device and hold that heading only when
+        // needed. Normal paragraphs start as soon as the first buffer arrives.
+        if(!s.started&&!reserve&&pcm?.length&&next){
+          const seconds=pcm.length/sampleRate;
+          const factor=Math.min(.85,Math.max(.2,renderMs/(seconds*1000)));
+          const forecast=next.text.length*(next.lang==='en' ? .065 : .22)/rate;
+          if(seconds<Math.min(4.5,.22+factor*forecast)){
+            reserve={part,pcm,sampleRate};
+            watch(35000,timeout);
+            return;
+          }
+        }
+        clearTimeout(s.timeout);
+        if(reserve){schedule(reserve);reserve=null}
+        if(pcm?.length)schedule({part,pcm,sampleRate});
+        fill();
+      }catch(e){fail(e.message)}
+    };
+    s.resume=()=>ctx.resume().then(()=>{
+      if(queue.length&&!s.paused)announce(queue[0].part);
+      fill();
+    }).catch(()=>fail());
+    watch(35000,timeout);
+    fill();
+  }
+
+  // Only an explicitly selected, installed system voice is used. If a
+  // language is missing, replay that same sentence in the bilingual engine.
+  async function device(){
+    const service=android?null:window.speechSynthesis;
+    if(!android&&!service)return embedded();
+    let part,ticket=0,active=false,issued=false,utterance;
+    function cancel(){
+      ticket++;
+      if(utterance)utterance.onstart=utterance.onend=utterance.onerror=null;
+      if(android)android.stop();else service.cancel();
+    }
+    s.cancel=cancel;
+    s.suspend=()=>{
+      if(android&&issued){cancel();active=false;issued=false}
+      else if(service)service.pause();
+    };
+    s.resume=()=>{
+      if(service)service.resume();
+      if(issued&&active)watch(90000,()=>embedded(part));
+      else if(!active)play();
+    };
+    async function play(){
+      if(!alive()||s.paused||active)return;
+      active=true;
+      const key=++ticket;
+      if(!part){
+        try{part=await pull()}catch(e){return fail(e.message)}
+      }
+      const valid=()=>alive()&&ticket===key;
+      if(!valid())return;
+      if(s.paused){active=false;return}
+      if(!part)return finish();
+      const fallback=()=>{if(valid())embedded(part)};
+      let heard=false;
+      const started=()=>{
+        if(!valid()||s.paused)return;
+        heard=true;announce(part);watch(90000,fallback);
+      };
+      const done=()=>{
+        if(!valid())return;
+        clearTimeout(s.timeout);
+        if(!heard)return fallback();
+        part=null;active=false;issued=false;ticket++;
+        play();
+      };
+      watch(5500,fallback);
+      try{
+        if(android){
+          issued=true;
+          const result=await android.play(part.text,rate,pitch,started,part.lang);
+          if(result?.done)done();else fallback();
+          return;
+        }
+        if(!service.getVoices().length)await new Promise(resolve=>setTimeout(resolve,220));
+        if(!valid())return;
+        if(s.paused){active=false;return}
+        const voices=service.getVoices().filter(v=>v.localService&&v.lang.toLowerCase().split(/[-_]/)[0]===part.lang);
+        const preferred=part.lang==='zh'?/^zh[-_](?:cn|hans)/i:/^en[-_](?:us|gb)/i;
+        const local=voices.find(v=>preferred.test(v.lang))||voices[0];
+        if(!local)return fallback();
+        utterance=new SpeechSynthesisUtterance(part.text);
+        utterance.voice=local;utterance.lang=local.lang;utterance.rate=rate;utterance.pitch=pitch;
+        utterance.onstart=started;utterance.onend=done;utterance.onerror=fallback;
+        issued=true;
+        service.speak(utterance);
+      }catch{fallback()}
+    }
+    play();
   }
   try{
+    // Unlock audio on the initiating gesture, including for a possible
+    // fallback from the system engine after an asynchronous error.
     s.context=new AudioContext();
-    const prime=s.context.resume();
+    prime=s.context.resume();
     prime.catch(()=>fail('声音被设备暂停，请再次点朗读。'));
-    s.timeout=setTimeout(()=>fail('语音启动超时，请重试。'),14000);
-    Promise.resolve(typeof source==='function'?source():source).then(async text=>{
-      if(session!==s)return;
-      if(!text||!text.trim())return fail('没有可朗读的文字。');
-      const cn=/[\u3400-\u9fff]/.test(text);
-      let index=0;
-      // Read the next section only when this one has finished. Reuse the
-      // unlocked AudioContext and speech worker across page boundaries.
-      async function advance(play){
-        if(session!==s||s.advancing)return;
-        if(!more)return finish();
-        s.advancing=true;
-        try{
-          const value=await more();
-          if(session!==s)return;
-          if(!value||!value.text?.trim())return finish();
-          index=0;text=value.text;
-          value.enter?.();
-          s.advancing=false;
-          if(s.paused&&s.android)return;
-          play();
-        }catch(e){if(session===s)fail(e.message)}
-      }
-      function next(size=42){
-        const start=index;
-        let part=text.slice(index,index+size);
-        if(!part)return;
-        if(part.length===size){
-          const boundary=Math.max(...Array.from('。！？；，：,;?!\n. ').map(c=>part.lastIndexOf(c)));
-          if(boundary>=size*.28)part=part.slice(0,boundary+1);
-          if(/[\ud800-\udbff]$/.test(part))part=part.slice(0,-1);
-        }
-        index+=part.length;
-        return {start,text:part};
-      }
-      const service=window.speechSynthesis;
-      const local=(system||!cn)&&service?.getVoices().find(v=>v.localService&&v.lang.startsWith(cn?'zh':'en'));
-      function embedded(){
-        if(session!==s)return;
-        const ctx=s.context,worker=s.worker=new Worker(workerURL);
-        let cursor=0,queued=0,pending=null,done=false;
-        function fill(){
-          if(session!==s||pending)return;
-          if(!done&&queued<2){
-            pending=next();
-            if(pending){
-              worker.postMessage({text:pending.text,rate,pitch});return;
-            }
-            done=true;
-          }
-          if(done&&!queued){
-            if(s.started)advance(()=>{done=false;fill()});else fail('未找到可以朗读的文字。');
-          }
-        }
-        worker.onerror=()=>fail('内置语音加载失败，请重新打开后重试。');
-        worker.onmessage=async({data:{pcm,spoken,error}})=>{
-          if(session!==s)return;
-          if(error)return fail(error);
-          try{
-            await prime;
-            if(session!==s)return;
-            const part=pending;pending=null;
-            if(!spoken){fill();return}
-            const buffer=ctx.createBuffer(1,pcm.length,12000);
-            buffer.copyToChannel(pcm,0);
-            const node=ctx.createBufferSource();
-            node.buffer=buffer;node.playbackRate.value=pitch;node.connect(ctx.destination);
-            cursor=Math.max(cursor,ctx.currentTime+.012);
-            node.start(cursor);cursor+=buffer.duration/pitch;
-            if(!queued)onPhrase(part.start,part.text);
-            else s.upcoming=part;
-            queued++;playing();clearTimeout(s.timeout);
-            node.onended=()=>{
-              if(session!==s)return;
-              node.disconnect();queued--;
-              if(queued&&s.upcoming)onPhrase(s.upcoming.start,s.upcoming.text);
-              fill();
-            };
-            fill();
-          }catch(e){fail(e.message)}
-        };
-        fill();
-      }
-      if(android&&(system||!cn)){
-        s.android=android;
-        let ticket=0;
-        s.continue=async()=>{
-          if(session!==s)return;
-          const token=++ticket,part=next(84);
-          if(!part)return advance(s.continue);
-          const resume=()=>{
-            if(session!==s||token!==ticket||s.paused)return;
-            clearTimeout(s.timeout);index=part.start;s.android=null;
-            android.stop();embedded();
-          };
-          index=part.start;
-          clearTimeout(s.timeout);
-          s.timeout=setTimeout(resume,5500);
-          try{
-            const result=await android.play(part.text,rate,pitch,()=>{
-              if(session!==s||token!==ticket||!s.android||s.paused)return;
-              clearTimeout(s.timeout);playing();onPhrase(part.start,part.text);
-              s.timeout=setTimeout(resume,90000);
-            });
-            if(session!==s||token!==ticket||!s.android||s.paused)return;
-            if(!result.done)return resume();
-            index+=part.text.length;
-            s.continue();
-          }catch{resume()}
-        };
-        s.continue();return;
-      }
-      if(!local){embedded();return}
-      s.service=service;
-      function speak(){
-        if(session!==s||!s.service)return;
-        const part=next(124);
-        if(!part)return advance(speak);
-        const u=new SpeechSynthesisUtterance(part.text);
-        u.voice=local;u.lang=local.lang;u.rate=rate;u.pitch=pitch;
-        function fallback(){
-          if(session!==s||!s.service)return;
-          clearTimeout(s.timeout);s.service=null;
-          u.onend=u.onerror=null;service.cancel();index=part.start;
-          embedded();
-        }
-        clearTimeout(s.timeout);s.timeout=setTimeout(fallback,3500);
-        u.onstart=()=>{
-          if(session!==s||!s.service)return;
-          clearTimeout(s.timeout);playing();onPhrase(part.start,part.text);
-        };
-        u.onend=speak;u.onerror=fallback;
-        service.speak(u);
-      }
-      speak();
+    watch(30000,()=>fail('语音启动超时，请重试。'));
+    Promise.resolve(typeof source==='function'?source():source).then(text=>{
+      if(!alive())return;
+      if(!text?.trim())return fail('没有可朗读的文字。');
+      parts=spokenParts(text);
+      if(system)return device();
+      embedded();
     }).catch(e=>fail(e.message));
   }catch(e){fail('设备无法启动音频。'+e.message)}
 }

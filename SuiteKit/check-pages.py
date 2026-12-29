@@ -78,13 +78,30 @@ def run():
             for entry in card['entries']:expect(entry['href'],'index.html')
     games=next(g['cards'] for g in groups if g['id']=='games')
     online=Path('PocketArcade/web/links.txt').read_text(encoding='utf8').splitlines()[1:]
-    assert len(set(online))==len(online)==43
+    assert len(set(online))==len(online)==55
+    tablet=Path('PocketArcade/tablet/web/links.txt').read_text(encoding='utf8').splitlines()[1:]
+    assert len(set(tablet))==len(tablet)==54
+    assert tablet==[u for u in online if not u.endswith('/lucky-slots/index.html')]
+    games_site='https://etherealnymph.github.io/web-games/'
+    for folder in Path('../web-games').iterdir():
+        if not (folder/'index.html').is_file() or folder.name.startswith('.'):continue
+        assert games_site+folder.name+'/index.html' in online,folder
+    for name in ('mistport','frostblade','cloudbanner'):
+        assert any(card['entries'][0]['href']=='../web-games/'+name+'/index.html' for card in games)
+        for asset in ('game.js','keyart.webp'):
+            master=Path('../web-games')/name/asset
+            for client in ('web','tablet/web'):
+                assert sha(master)==sha(Path('PocketArcade')/client/'extra'/name/asset),master
+    for client in ('web','tablet/web'):
+        for asset in ('core.js','frontiers.css','sound.js','music/quay.mp3','music/surge.mp3','music/pennant.mp3'):
+            master=Path('../web-games/frontiers')/asset
+            assert sha(master)==sha(Path('PocketArcade')/client/'extra/frontiers'/asset),master
     for ref in online:expect(ref,'index.html')
     for card in games:
         key=urljoin(base,card['entries'][0]['href']).split('?')[0].rstrip('/')
         if key not in [x.split('?')[0].rstrip('/') for x in online]:errors.append(('games',key,'not in PocketArcade'))
-    print(len(games),'portal games,',sum(s.startswith(base) for s in online),'hosted games,',len(online),'online entries')
-    for f in ['index.html','portal/games.html','portal/projects.html','portal/books.html','portal/search.html','FolioNest/index.html','inkrun-online/index.html','inkrun-online/preview.html','portal/downloads.html','PocketArcade/web/index.html','PocketArcade/web/extra/runes.html','PocketArcade/web/extra/hex.html','field-drift/index.html','field-drift/lab.html','simquest/index.html','simquest/lab.html','starbloom/index.html','mini-world/index.html','OrbitPix/app/index.html','insight-space/index.html']:
+    print(len(games),'portal games,',sum(s.startswith('https://etherealnymph.github.io/') for s in online),'hosted games,',len(online),'online entries')
+    for f in ['index.html','portal/games.html','portal/projects.html','portal/books.html','portal/search.html','FolioNest/index.html','inkrun-online/index.html','inkrun-online/preview.html','portal/downloads.html','PocketArcade/web/index.html','PocketArcade/tablet/web/index.html','PocketArcade/web/extra/runes.html','PocketArcade/web/extra/hex.html','field-drift/index.html','field-drift/lab.html','simquest/index.html','simquest/lab.html','starbloom/index.html','mini-world/index.html','OrbitPix/app/index.html','insight-space/index.html']:
         expect(f,'index.html')
         result=Page(f)
         if f=='portal/downloads.html':

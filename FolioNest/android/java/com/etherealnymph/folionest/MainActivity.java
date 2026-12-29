@@ -370,8 +370,11 @@ public final class MainActivity extends Activity {
         final String key=String.valueOf(waiting.optInt("id"));
         try{
             String text=waiting.optString("text");
-            Locale locale=text.matches("(?s).*[一-鿿].*")?Locale.SIMPLIFIED_CHINESE:Locale.ENGLISH;
-            if(!voiceReady||voice.setLanguage(locale)<0||voice.getVoice()==null||voice.getVoice().isNetworkConnectionRequired()){
+            String lang=waiting.optString("lang");
+            Locale locale=("zh".equals(lang)||(lang.isEmpty()&&text.matches("(?s).*[一-鿿].*")))?Locale.SIMPLIFIED_CHINESE:Locale.US;
+            if(!voiceReady||voice.setLanguage(locale)<0||voice.getVoice()==null
+                ||!locale.getLanguage().equals(voice.getVoice().getLocale().getLanguage())
+                ||voice.getVoice().isNetworkConnectionRequired()){
                 progress(key,-1);return;
             }
             voice.setSpeechRate((float)waiting.optDouble("rate",1));

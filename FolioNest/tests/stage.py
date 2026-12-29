@@ -33,7 +33,9 @@ def browser(extra=()):
     with ThreadingHTTPServer(('127.0.0.1',0),Pages) as server,sync_playwright() as pw:
         t=threading.Thread(target=server.serve_forever,daemon=True);t.start()
         try:
-            with pw.chromium.launch(channel=os.environ.get('CHROME_CHANNEL','chrome') or None,headless=True,args=['--enable-unsafe-swiftshader','--disable-background-networking','--no-first-run','--disable-breakpad',*extra]) as b:
+            executable=os.environ.get('FOLIO_TEST_CHROMIUM') or None
+            channel=None if executable else os.environ.get('CHROME_CHANNEL','chrome') or None
+            with pw.chromium.launch(executable_path=executable,channel=channel,headless=True,args=['--enable-unsafe-swiftshader','--disable-background-networking','--no-first-run','--disable-breakpad',*extra]) as b:
                 yield b,'http://127.0.0.1:%d/web-projects/'%server.server_address[1]
         finally:server.shutdown()
 def page(b,w=1230,h=780,theme='dark',touch=False):

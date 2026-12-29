@@ -1,5 +1,8 @@
 // Identifier, Chinese title, main category and gameplay tag. Order defines the lobby.
 const catalog=[
+  ["mistport","雾港行动",3,"战术搜撤"],
+  ["frostblade","烬雪行",3,"动作冒险"],
+  ["cloudbanner","云海战旗",2,"即时策略"],
   ["gomoku","五子棋",2,"棋盘"],
   ["mines","扫雷",1,"逻辑"],
   ["phase","相位扫雷",1,"逻辑"],

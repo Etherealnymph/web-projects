@@ -8,7 +8,7 @@ with sync_playwright() as pw:
  p.goto(Path('web/index.html').resolve().as_uri())
  p.wait_for_timeout(350)
  print(p.locator('.card').count(),errors)
- assert p.locator('.card').count()==100
+ assert p.locator('.card').count()==103
  for w,h in [(1280,800),(800,1280),(600,800),(480,800)]:
   p.set_viewport_size(dict(width=w,height=h));p.wait_for_timeout(120)
   print(w,p.evaluate('document.documentElement.scrollWidth'))
