@@ -60,6 +60,7 @@
     ["OrbitPix/app/index.html", "OrbitPix/app/assets/icon-256.png"],
     ["FolioNest/index.html", "FolioNest/public/icon.svg"],
     ["inkrun-online/index.html", "inkrun-online/inkrun.svg"],
+    ["portal/downloads.html#clipnest", "tools/ClipNest/web/mark.svg"],
     ["portal/downloads.html#layerpin", "portal/assets/downloads/layers.png"],
     ["../web-games/starbloom/index.html", "../web-games/starbloom/art/icon.svg"],
     ["../web-education/field-drift/index.html", "../web-education/field-drift/art/icon.svg"]

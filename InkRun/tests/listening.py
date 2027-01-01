@@ -11,9 +11,10 @@ def exercise(page,site):
         if(JSON.parse(raw).op==='copy')window.copied=JSON.parse(raw).text;
         post(raw);
       };
-      window.audio=[];
+      window.audio=[];window.rates=[];
       const start=AudioBufferSourceNode.prototype.start;
       AudioBufferSourceNode.prototype.start=function(...args){
+        rates.push(this.buffer.sampleRate);
         audio.push(Array.from(this.buffer.getChannelData(0).subarray(0,170000)));
         return start.apply(this,args);
       };
@@ -30,9 +31,10 @@ def exercise(page,site):
     do(page,'speak')
     page.locator('#talkPause:enabled').wait_for()
     pcm=page.evaluate('audio[0]')
+    assert page.evaluate('rates[0]')==24000
     assert len(pcm)>12000 and max(pcm)>.12 and min(pcm)<-.12
     with wave.open('.work/mandarin.wav','wb') as wav:
-        wav.setparams((1,2,12000,0,'NONE','not compressed'))
+        wav.setparams((1,2,24000,0,'NONE','not compressed'))
         wav.writeframes(struct.pack('<%dh'%len(pcm),*(max(-32768,min(32767,int(v*32767))) for v in pcm)))
     page.click('#talkPause')
     assert page.inner_text('#talkPause')=='继续'

@@ -36,7 +36,7 @@ Start with the digital oscilloscope to inspect a signal in time. Open its FFT ed
 
 [GitHub Pages](https://etherealnymph.github.io/web-projects/portal/projects.html) · [Section source](../../../projects.html) · [Local page](http://127.0.0.1:8123/web-projects/portal/projects.html)
 
-## Directory (49)
+## Directory (50)
 
 Each card counts once even if it has multiple links. See [local setup](../../../local-services.html) for Campus Market, Blog Platform and Stock Quote API.
 
@@ -47,9 +47,10 @@ Each card counts once even if it has multiple links. See [local setup](../../../
 | Hexbloom | Plant seeds on a hex grid and capture flower cores. | [Open](../../../../PocketArcade/web/extra/hex.html) · [Guide](../../../../PocketArcade/README_en.md) |
 | Cellarium | Compare cellular automata side by side and rewind their population history. | [Open](https://etherealnymph.github.io/web-games/cellarium/index.html) · [Guide](https://github.com/Etherealnymph/web-games/blob/main/cellarium/README_en.md) |
 | OrbitPix | Extract text from images and video frames, split and join videos, add title cards, bilingual subtitles and offline voiceovers. Edit images and build multi-angle views. | [Open](../../../../OrbitPix/app/index.html) · [Guide](../../../../OrbitPix/README_en.md) |
-| Download Center | Find 22 software packages, three skill bundles and four math practice papers by platform and format. | [Open](../../../../portal/downloads.html) · [Guide](../../../../tools/README_en.md) |
-| FolioNest | Listen offline in English and Mandarin, read a selection aloud, turn pages by dragging, and add handwritten notes or audio. | [Open](../../../../FolioNest/index.html) · [Guide](../../../../FolioNest/README_en.md) |
-| InkRun | Copy whole documents or paragraphs, listen offline, edit Markdown and run code. | [Open](../../../../inkrun-online/index.html) · [Guide](../../../../InkRun/README_en.md) |
+| Download Center | Find 23 software packages, three skill bundles and four math practice papers by platform and format. | [Open](../../../../portal/downloads.html) · [Guide](../../../../tools/README_en.md) |
+| ClipNest | Search saved text and images, organize favorites and read Markdown clips in sequence. | [Download](../../../../portal/downloads.html#clipnest) · [Guide](../../../../tools/ClipNest/README_en.md) |
+| FolioNest | Listen offline in English and in Mandarin with Lvdou TTS, read a selection aloud, turn pages by dragging, and add handwritten notes or audio. | [Open](../../../../FolioNest/index.html) · [Guide](../../../../FolioNest/README_en.md) |
+| InkRun | Preview highlights, underlining and superscripts in Markdown, listen with Lvdou TTS and run code. | [Open](../../../../inkrun-online/index.html) · [Guide](../../../../InkRun/README_en.md) |
 | LayerPin | Keep a window on top and browse in a separate pinnable WebView2 window. | [Open](../../../../portal/downloads.html#layerpin) · [Guide](../../../../tools/README_en.md) |
 | StreamHarbor | Download web videos on Windows and Android. | [Open](../../../../portal/downloads.html#streamharbor) · [Guide](../../../../streamharbor/README_en.md) |
 | Invoice Studio | Rename PDF invoices, split them by budget and find unreimbursed combinations. | [Source](../../../../invoice-studio/index.html) · [Guide](../../../../invoice-studio/README_en.md) |

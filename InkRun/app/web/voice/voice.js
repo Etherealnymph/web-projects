@@ -1,3 +1,5 @@
+import release from '../../../release.json' with {type:'json'};
+
 // Single, cancellable narration session. Keep only two phrases queued, even
 // when a whole novel is passed in. AudioContext.resume must run in the gesture.
 let session=null;
@@ -22,7 +24,7 @@ export function pauseVoice(){
   else s.context[action]().catch(()=>{if(session===s)stopVoice()});
   s.change(s.paused?'paused':'playing');
 }
-export function narrate(source,{workerURL='voice.js',rate=1,pitch=1,system=false,
+export function narrate(source,{workerURL='voice.js?v='+release.version,rate=1,pitch=1,system=false,
     change=()=>{},notice=()=>{},onPhrase=()=>{},onDone=()=>{}}={}){
   stopVoice();
   const s=session={started:false,paused:false,change};
@@ -82,20 +84,20 @@ export function narrate(source,{workerURL='voice.js',rate=1,pitch=1,system=false
           }
         }
         worker.onerror=()=>fail('内置语音加载失败，请重新打开后重试。');
-        worker.onmessage=async({data:{pcm,spoken,error}})=>{
+        worker.onmessage=async({data:{pcm,sampleRate,error}})=>{
           if(session!==s)return;
           if(error)return fail(error);
           try{
             await prime;
             if(session!==s)return;
             const part=pending;pending=null;
-            if(!spoken){fill();return}
-            const buffer=ctx.createBuffer(1,pcm.length,12000);
+            if(!pcm?.length){fill();return}
+            const buffer=ctx.createBuffer(1,pcm.length,sampleRate);
             buffer.copyToChannel(pcm,0);
             const node=ctx.createBufferSource();
-            node.buffer=buffer;node.playbackRate.value=pitch;node.connect(ctx.destination);
+            node.buffer=buffer;node.connect(ctx.destination);
             cursor=Math.max(cursor,ctx.currentTime+.012);
-            node.start(cursor);cursor+=buffer.duration/pitch;
+            node.start(cursor);cursor+=buffer.duration;
             if(!queued)onPhrase(part.start,part.text);
             else s.upcoming=part;
             queued++;playing();clearTimeout(s.timeout);

@@ -669,7 +669,7 @@ window.PORTAL_DATA = [
     "desc": "本地部署的实验工具、游戏、训练场与外部资源。",
     "accent": "#ec4899",
     "icon": "◈",
-    "total": 49,
+    "total": 50,
     "sub_categories": [
       {
         "tag": "芯片设计",
@@ -703,7 +703,7 @@ window.PORTAL_DATA = [
       },
       {
         "tag": "应用工具",
-        "count": 12,
+        "count": 13,
         "preview": [
           {
             "title": "FolioNest · 图书馆",
@@ -716,6 +716,10 @@ window.PORTAL_DATA = [
           {
             "title": "下载中心",
             "icon": "↓"
+          },
+          {
+            "title": "ClipNest · 剪贴板管理器",
+            "icon": "夹"
           },
           {
             "title": "InkRun · 文档与代码编辑器",
@@ -1055,7 +1059,7 @@ window.PORTAL_DATA = [
         "title": "FolioNest · 图书馆",
         "icon": "阅",
         "tag": "应用工具",
-        "desc": "中英文离线听书，英文按句连读，中文改进多音词与停顿。可朗读选文、切换英文男女声。支持跟手翻页、白板笔记和随页录音。",
+        "desc": "绿豆 TTS 离线朗读中文，遇到英文自动切换。可选文朗读、跨章听书、随页录音和做白板笔记。",
         "entries": [
           {
             "href": "FolioNest/index.html",
@@ -1072,7 +1076,7 @@ window.PORTAL_DATA = [
             "label": "Windows 与 Android 下载"
           }
         ],
-        "search": "FolioNest 1.2.0 中英混读 英文朗读 双语听书 语音引擎 离线语音 听读 选文朗读 TTS 语速 音调 英文女声 英文男声 悬浮岛 套索 离线听书 普通话 朗读 跨章 录音 插入音视频 白板最小化 分层 笔记本 多选 无限白板 仿真翻页 连续阅读 读书 阅读器 阅读 笔记 书架 图书馆 书库 白板 手写 课件 AI 找书 搜书 目录 全文搜索 书签 扫描件 图文识别 OCR 离线 双开 分屏 对照 PDF PPT PPTX EPUB DOC DOCX Word PowerPoint TXT Markdown 鸿蒙 HarmonyOS 平板 安卓 APK Windows 移动 复制",
+        "search": "FolioNest 1.3.0 中英混读 英文朗读 双语听书 语音引擎 离线语音 听读 选文朗读 TTS 语速 音调 英文女声 英文男声 悬浮岛 套索 离线听书 普通话 朗读 跨章 录音 插入音视频 白板最小化 分层 笔记本 多选 无限白板 仿真翻页 连续阅读 读书 阅读器 阅读 笔记 书架 图书馆 书库 白板 手写 课件 AI 找书 搜书 目录 全文搜索 书签 扫描件 图文识别 OCR 离线 双开 分屏 对照 PDF PPT PPTX EPUB DOC DOCX Word PowerPoint TXT Markdown 鸿蒙 HarmonyOS 平板 安卓 APK Windows 移动 复制 绿豆 lvdou",
         "section": "projects",
         "sectionTitle": "本地项目"
       },
@@ -1112,7 +1116,7 @@ window.PORTAL_DATA = [
         "title": "下载中心",
         "icon": "↓",
         "tag": "应用工具",
-        "desc": "22 款软件支持在设置中检查更新。另有 3 个 Codex 技能包和 4 份数学竞赛练习卷。",
+        "desc": "提供 ClipNest 等 23 款软件、3 个 Codex 技能包和 4 份数学竞赛练习卷。可查看版本与下载校验值。",
         "entries": [
           {
             "href": "portal/downloads.html",
@@ -1136,7 +1140,25 @@ window.PORTAL_DATA = [
             "label": "鸿蒙平板版 3.0.0 →"
           }
         ],
-        "search": "tools 检查更新 软件升级 下载 更新 保留数据 覆盖安装 Codex 技能 game icon-palette AnalogIC APK ZIP MSI PDF Windows Android 时屿 息屏 体悟集 CourseFlow DimScreen DimTap GuanlanInsight DSH 桌宠 DshPetHud CodexSwitcher DeepSeekDSH Deploy GitHub LayerPin PermElevationTool Inkdeck PocketArcade 鸿蒙平板 HarmonyOS 3.0.0 通用版 远征 雾港行动 烬雪行 云海战旗 在线游戏 应用内 默认浏览器 SakuraRoute IP 属地 分流 后台 进程 管家 TaskHarbor InkRun OrbitPix StreamHarbor Starbloom Field Drift FolioNest 阅读器 SimQuest 芯片漫游 Field Drift 场海 平板白底 离线朗读",
+        "search": "tools 检查更新 软件升级 下载 更新 保留数据 覆盖安装 Codex 技能 game icon-palette AnalogIC APK ZIP MSI PDF Windows Android 时屿 息屏 体悟集 CourseFlow DimScreen DimTap GuanlanInsight DSH 桌宠 DshPetHud CodexSwitcher DeepSeekDSH Deploy GitHub LayerPin PermElevationTool Inkdeck PocketArcade 鸿蒙平板 HarmonyOS 3.0.0 通用版 远征 雾港行动 烬雪行 云海战旗 在线游戏 应用内 默认浏览器 SakuraRoute IP 属地 分流 后台 进程 管家 TaskHarbor InkRun OrbitPix StreamHarbor Starbloom Field Drift FolioNest 阅读器 SimQuest 芯片漫游 Field Drift 场海 平板白底 离线朗读 ClipNest 剪贴板管理器 绿豆 TTS",
+        "section": "projects",
+        "sectionTitle": "本地项目"
+      },
+      {
+        "title": "ClipNest · 剪贴板管理器",
+        "icon": "夹",
+        "tag": "应用工具",
+        "desc": "在本机保存复制的文字和图片，按关键词或日期查找。Windows 按 Ctrl + Alt + V 调出记录。",
+        "entries": [
+          {
+            "href": "portal/downloads.html#clipnest",
+            "target": "",
+            "rel": "",
+            "span": "portal/downloads.html#clipnest",
+            "label": "下载 Windows 与 Android 版 →"
+          }
+        ],
+        "search": "ClipNest 1.1.0 剪贴板 剪切板 复制历史 剪切 文字 图片 照片 检索 搜索 收藏 Markdown 连续阅读 导出 快捷键 本地 离线 Windows Android APK ZIP Clipboard",
         "section": "projects",
         "sectionTitle": "本地项目"
       },
@@ -1144,7 +1166,7 @@ window.PORTAL_DATA = [
         "title": "InkRun · 文档与代码编辑器",
         "icon": "墨",
         "tag": "应用工具",
-        "desc": "按文件名 A–Z 整理文档，一键复制全文或段落，离线朗读。也能写 Markdown、预览网页和运行代码。",
+        "desc": "编写和阅读 Markdown，支持高亮、上下标和绿豆 TTS 离线朗读。可复制段落、预览网页和运行代码。",
         "entries": [
           {
             "href": "inkrun-online/index.html",
@@ -1161,7 +1183,7 @@ window.PORTAL_DATA = [
             "label": "Android 下载"
           }
         ],
-        "search": "Android 下载 APK Python 输入输出 Java JavaScript C++ 编译 转换 编程 AI 对话 代码补全 自动补全 快捷字符 快捷栏 关键字 关键词 自定义变量名 函数名 参数 中文标识符 括号配对 自动配对 引号 脚本 .sh Shell Bash .bat Batch CMD 批处理 Windows 1.4.0 在线运行 网页版 读书 分章 TXT Markdown MD 写作 笔记 预览 CSS 排序 交互输入运行 浏览器 按字母 文件名 一键复制 全文复制 段落复制 离线朗读 听书",
+        "search": "Android 下载 APK Python 输入输出 Java JavaScript C++ 编译 转换 编程 AI 对话 代码补全 自动补全 快捷字符 快捷栏 关键字 关键词 自定义变量名 函数名 参数 中文标识符 括号配对 自动配对 引号 脚本 .sh Shell Bash .bat Batch CMD 批处理 Windows 1.5.0 在线运行 网页版 读书 分章 TXT Markdown MD 写作 笔记 预览 CSS 排序 交互输入运行 浏览器 按字母 文件名 一键复制 全文复制 段落复制 离线朗读 听书 绿豆 TTS lvdou 高亮 强调 == 下划线 删除线 上标 下标",
         "section": "projects",
         "sectionTitle": "本地项目"
       },
@@ -3420,7 +3442,7 @@ window.PORTAL_DATA = [
         "title": "FolioNest · 图书馆",
         "icon": "阅",
         "tag": "阅读工具",
-        "desc": "中英文离线听书，英文按句连读，中文改进多音词与停顿。可朗读选文、切换英文男女声。支持跟手翻页、白板笔记和随页录音。",
+        "desc": "绿豆 TTS 离线朗读中文，遇到英文自动切换。可选文朗读、跨章听书、随页录音和做白板笔记。",
         "entries": [
           {
             "href": "FolioNest/index.html",
@@ -3437,7 +3459,7 @@ window.PORTAL_DATA = [
             "label": "Windows 与 Android 下载"
           }
         ],
-        "search": "FolioNest 1.2.0 中英混读 英文朗读 双语听书 语音引擎 离线语音 听读 选文朗读 TTS 语速 音调 英文女声 英文男声 悬浮岛 套索 离线听书 普通话 朗读 跨章 录音 插入音视频 白板最小化 分层 笔记本 多选 无限白板 仿真翻页 连续阅读 读书 阅读器 阅读 笔记 书架 图书馆 书库 白板 手写 课件 AI 找书 搜书 目录 全文搜索 书签 扫描件 图文识别 OCR 离线 双开 分屏 对照 PDF PPT PPTX EPUB DOC DOCX Word PowerPoint TXT Markdown 鸿蒙 HarmonyOS 平板 安卓 APK Windows 移动 复制",
+        "search": "FolioNest 1.3.0 中英混读 英文朗读 双语听书 语音引擎 离线语音 听读 选文朗读 TTS 语速 音调 英文女声 英文男声 悬浮岛 套索 离线听书 普通话 朗读 跨章 录音 插入音视频 白板最小化 分层 笔记本 多选 无限白板 仿真翻页 连续阅读 读书 阅读器 阅读 笔记 书架 图书馆 书库 白板 手写 课件 AI 找书 搜书 目录 全文搜索 书签 扫描件 图文识别 OCR 离线 双开 分屏 对照 PDF PPT PPTX EPUB DOC DOCX Word PowerPoint TXT Markdown 鸿蒙 HarmonyOS 平板 安卓 APK Windows 移动 复制 绿豆 lvdou",
         "section": "books",
         "sectionTitle": "书籍分区"
       },
@@ -3445,7 +3467,7 @@ window.PORTAL_DATA = [
         "title": "InkRun · 文档与代码编辑器",
         "icon": "墨",
         "tag": "阅读工具",
-        "desc": "按文件名 A–Z 整理文档，一键复制全文或段落，离线朗读。也能写 Markdown、预览网页和运行代码。",
+        "desc": "编写和阅读 Markdown，支持高亮、上下标和绿豆 TTS 离线朗读。可复制段落、预览网页和运行代码。",
         "entries": [
           {
             "href": "inkrun-online/index.html",
@@ -3462,7 +3484,7 @@ window.PORTAL_DATA = [
             "label": "Android 下载"
           }
         ],
-        "search": "Android 下载 APK Python 输入输出 Java JavaScript C++ 编译 转换 编程 AI 对话 代码补全 自动补全 快捷字符 快捷栏 关键字 关键词 自定义变量名 函数名 参数 中文标识符 括号配对 自动配对 引号 脚本 .sh Shell Bash .bat Batch CMD 批处理 Windows 1.4.0 在线运行 网页版 读书 分章 TXT Markdown MD 写作 笔记 预览 CSS 排序 交互输入运行 浏览器 按字母 文件名 一键复制 全文复制 段落复制 离线朗读 听书",
+        "search": "Android 下载 APK Python 输入输出 Java JavaScript C++ 编译 转换 编程 AI 对话 代码补全 自动补全 快捷字符 快捷栏 关键字 关键词 自定义变量名 函数名 参数 中文标识符 括号配对 自动配对 引号 脚本 .sh Shell Bash .bat Batch CMD 批处理 Windows 1.5.0 在线运行 网页版 读书 分章 TXT Markdown MD 写作 笔记 预览 CSS 排序 交互输入运行 浏览器 按字母 文件名 一键复制 全文复制 段落复制 离线朗读 听书 绿豆 TTS lvdou 高亮 强调 == 下划线 删除线 上标 下标",
         "section": "books",
         "sectionTitle": "书籍分区"
       },

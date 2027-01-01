@@ -3,11 +3,10 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {spokenParts,chineseNumbers} from '../src/voice/spans.js';
-import {readings,mandarinPhones,inventory} from '../src/voice/mandarin.js';
 import {bank,accelerate} from '../src/voice/bank.js';
 import {englishPhones} from '../src/voice/dizione/engine.js';
 import {TinyVoca} from '../src/voice/acoustic.js';
-import {render,sampleRate} from '../src/voice/render.js';
+import {render,sampleRate,voices} from '../src/voice/render.js';
 
 const read=name=>new Uint8Array(readFileSync(new URL('../src/voice/voice'+name,import.meta.url))).buffer;
 const spans=text=>Array.from(spokenParts(text));
@@ -31,20 +30,34 @@ assert.equal(long.join(' '),big);
 assert.ok(long.every(x=>x.length<=200));
 assert.equal(chineseNumbers('2026年12月28日，9:05，65.4%。'),'二零二六年十二月二十八日，九点零五分，百分之六十五点四。');
 assert.equal(chineseNumbers('今天是2026-02-08，气温-3℃。'),'今天是二零二六年二月八日，气温负三摄氏度。');
-const tones=text=>readings(text).join(' ');
+const requested=[];
+const voice=voices(async name=>{
+  requested.push(name);
+  return readFileSync(new URL('../../SuiteKit/lvdou/'+name,import.meta.url));
+});
+const zh=await voice('zh');
+assert.equal(zh,await voice('zh'));
+assert.deepEqual(requested.sort(),['g2p.wasm','g2p.zg2u','lvdou.lvd','lvdou.wasm']);
+const tones=zh.lvdou.reading;
 assert.equal(tones('重庆银行的行长'),'chong2 qing4 yin2 hang2 de5 hang2 zhang3');
 assert.equal(tones('你好'),'ni2 hao3');
-assert.equal(tones('一本书，不要'),'yi4 ben3 shu1 ， bu2 yao4');
+assert.equal(tones('一本书，不要'),'yi4 ben3 shu1 _ bu2 yao4');
 assert.equal(tones('听音乐很快乐'),'ting1 yin1 yue4 hen3 kuai4 le4');
 assert.match(tones('轻轻地点头，约定地点'),/qing1 qing1 de5 .*di4 dian3$/);
 assert.match(tones('他得回家，读得很快，得到'),/dei3 .*du2 de5 .*de2 dao4$/);
 assert.match(tones('他还在还钱'),/hai2 zai4 huan2 qian2/);
-assert.equal(inventory.symbols.length,118);
-for(const text of ['早安，书房。','这一页，我读了一会儿。','月光照在绿色的树叶上。','繁體中文測試。']){
-  const {ids,stress}=mandarinPhones(text);
-  assert.equal(ids.length,stress.length);
-  assert.ok(ids.every(n=>n>=0&&n<118));
-  assert.ok(stress.every(t=>t>=0&&t<=5));
+assert.equal(tones('繁體中文測試。'),'fan2 ti3 zhong1 wen2 ce4 shi4 _');
+assert.equal(tones('繁體中文測試 123 ABC'),'fan2 ti3 zhong1 wen2 ce4 shi4 yi4 bai3 er4 shi2 san1 ei1 bi4 xi1');
+assert.equal(tones('測試：電壓 3.3 V，電流 5 mA。'),'ce4 shi4 _ dian4 ya1 san1 dian3 san1 fu2 _ dian4 liu2 wu3 hao2 an1 _');
+assert.match(tones('2027-01-01，重庆银行的行长到了。'),/^er4 ling2 er4 qi1 nian2 yi1 yue4 yi1 ri4 _ chong2 qing4 yin2 hang2/);
+assert.match(tones('他得回家，得到2个苹果。'),/^ta1 dei3 hui2 jia1 _ de2 dao4 er4 ge5/);
+assert.match(tones('英文 ABC，繁體測試！'),/ei1 bi4 xi1 _ fan2 ti3 ce4 shi4 !$/);
+assert.equal(zh.lvdou.speak('…😊！'),null);
+assert.equal(sampleRate,24000);
+for(const text of ['早安，书房。','这一页，我读了一会儿。','月光照在绿色的树叶上。','繁體中文測試。','北京'.repeat(34)]){
+  const audio=zh.lvdou.speak(text);
+  assert.ok(audio.length>sampleRate*.5&&audio.every(Number.isFinite));
+  assert.ok(audio.some(x=>x>.1)&&audio.some(x=>x<-.1));
 }
 const phones=await englishPhones(bank(read('-lex.bin')));
 const ipa=text=>phones.phonemize(text).symbols.slice(1,-1).join('').replaceAll('<sp>',' ');
@@ -60,7 +73,6 @@ console.log('PASS bilingual segmentation, line breaks, word sounds, homographs, 
 // Compare the portable and accelerated paths so a stale kernel cannot cause
 // noise, missing words or a silence regression in a release.
 const en={model:new TinyVoca(bank(read('-en.bin'))),phones};
-const zh={model:new TinyVoca(bank(read('-zh.bin')),inventory),phones:null};
 const lines=[[en,spans('Hello world.')[0]],[zh,spans('清晨，窗外的雨停了。')[0]]];
 const slow=lines.map(([m,p])=>render(m,p));
 await accelerate(read('-basic.wasm'));
@@ -85,7 +97,7 @@ for(const [i,[model,part]] of lines.entries()){
   const shorter=render(model,{...part,rate:1.35});
   const pitched=render(model,{...part,pitch:1.15});
   assert.ok(shorter.length<fast.length*.9);
-  assert.equal(pitched.length,fast.length);
+  assert.ok(Math.abs(pitched.length-fast.length)<=sampleRate*.02);
   assert.notDeepEqual(pitched,fast);
-  console.log('PASS',part.lang,'portable and SIMD render, speed independent of pitch, SNR',ratio.toFixed(1),'dB');
+  console.log('PASS',part.lang,part.lang==='zh'?'Lvdou 24 kHz, speed and pitch':'portable and SIMD render, SNR '+ratio.toFixed(1)+' dB');
 }

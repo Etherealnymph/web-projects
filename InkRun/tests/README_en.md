@@ -33,7 +33,7 @@
 [Source folder](https://github.com/Etherealnymph/web-projects/tree/main/InkRun/tests)
 
 <details>
-<summary>Project files · 17</summary>
+<summary>Project files · 19</summary>
 
 - [conversations.py](conversations.py)
 - [documents.mjs](documents.mjs)
@@ -45,11 +45,13 @@
 - [live.py](live.py)
 - [pairs.py](pairs.py)
 - [popups.py](popups.py)
+- [reader_markup.py](reader_markup.py)
 - [repeat.py](repeat.py)
 - [screen.py](screen.py)
 - [scripts.py](scripts.py)
 - [shortcuts.py](shortcuts.py)
 - [studio.py](studio.py)
+- [tab_completion.py](tab_completion.py)
 - [symbols.mjs](symbols.mjs)
 - [worker.py](worker.py)
 

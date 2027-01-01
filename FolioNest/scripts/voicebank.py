@@ -1,6 +1,6 @@
-"""Repack the two pinned Apache-2.0 models for FolioNest (optional).
+"""Repack the pinned Apache-2.0 English speech model for FolioNest (optional).
 
-    python scripts/voicebank.py tiny-voca-js.gguf zh5m_female.safetensors
+    python scripts/voicebank.py tiny-voca-js.gguf
 
 Python 3.10+, numpy. Build and installation use the committed local banks
 directly. This script never fetches files. See src/voice/NOTICE.txt.
@@ -15,7 +15,6 @@ import numpy as np
 
 BASE = Path(__file__).resolve().parents[1] / 'src/voice'
 EN = '8436ad1c9b57c3533c925588a1b3563f906079a89c081ac0bec9f31ad6e28653'
-ZH = 'cd0daa94f9a561b81ba3344270689b2b9e63441307cb1f002e09ca1c57782e55'
 
 
 def verified(path, digest):
@@ -113,28 +112,8 @@ def english(path):
     words.save('voice-lex.bin')
 
 
-def mandarin(path):
-    buf = verified(path, ZH)
-    start = 8 + struct.unpack_from('<Q', buf)[0]
-    header = json.loads(buf[8:start])
-    config = json.loads(header.pop('__metadata__')['config'])
-    zh = Bank()
-    zh.asset('config.json', compact(dict(model=config, language='zh')))
-    for key, meta in header.items():
-        a, b = meta['data_offsets']
-        if meta['dtype'] != 'F32':
-            raise ValueError(meta['dtype'])
-        x = np.frombuffer(buf[start+a:start+b], '<f4').reshape(meta['shape'])
-        if x.ndim == 3:  # MLX conv1d uses [output, tap, input].
-            x = x.transpose(0, 2, 1)
-        zh.tensor('model/' + key, x.shape, 0, x.tobytes())
-    zh.save('voice-zh.bin')
-
-
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('english')
-    parser.add_argument('mandarin')
     args = parser.parse_args()
     english(args.english)
-    mandarin(args.mandarin)

@@ -1,4 +1,5 @@
 import {build} from 'esbuild';
+import {copySpeechAssets, notice} from '../../SuiteKit/lvdou/assets.mjs';
 import {createHash} from 'node:crypto';
 import {cpSync,mkdirSync,readFileSync,writeFileSync,readdirSync,existsSync,statSync} from 'node:fs';
 const dir='public/',pdf='node_modules/pdfjs-dist/';
@@ -15,13 +16,11 @@ const result=await build({...common,entryPoints:['src/main.jsx','src/engine.js',
 await build({...common,entryPoints:['src/pdf-worker.js'],outfile:dir+'pdf.worker.js'});
 // Android tablets with Chromium 92 reject static class blocks with
 // Unexpected token '{'. All lazy dependencies and workers use the same floor.
-// Two speech models, a lexicon and an optional SIMD kernel. None is loaded
-// on launch. Keep the hashes here to detect a stale or incomplete source zip.
-const voiceFiles=[];
+// The Mandarin and English engines load independently, on demand.
+const voiceFiles=copySpeechAssets(dir);
 for(const [name,digest] of [
   ['voice-en.bin','6c21769a4c5f5c6b6bbc86ec36213402dda20b7679022030de7a30911270a4ef'],
   ['voice-lex.bin','01a8b1cbb8f4396dfd11f5ea1a8ce18b88ad34947071f24f919f7f8f7933dca0'],
-  ['voice-zh.bin','09d1f881f16120ea47a81ca24497ed2e5795dbee94783f7e6e834d9fd6cfccf5'],
   ['voice-basic.wasm','110228c70adb1b2924926944bd8693e50736567015126c533de507c7f46bccef'],
   ['voice.wasm','7ffb5b3318d8a66af43f9a8342056ab14f080fed3d11d1cbbd49c16db4ce0f93']
 ]){
@@ -53,7 +52,7 @@ for(const [name,file,digest] of [
 await build({...common,entryPoints:['src/ocr-worker.js'],format:'iife',outfile:ocrDir+'recognize.js',
   banner:{js:read('node_modules/tesseract.js-core/tesseract-core-lstm.js')+'\n;'}});
 for(const name of ['tesseract.js-core','@tesseract.js-data/eng','@tesseract.js-data/chi_sim'])used.add('node_modules/'+name);
-const notices=[read('src/voice/NOTICE.txt'),'Tesseract English and Chinese Simplified language models · tessdata_fast, Apache-2.0\nhttps://github.com/tesseract-ocr/tessdata_fast\nThe full Apache-2.0 license follows with tesseract.js-core.'];
+const notices=[notice,read('src/voice/NOTICE.txt'),'Tesseract English and Chinese Simplified language models · tessdata_fast, Apache-2.0\nhttps://github.com/tesseract-ocr/tessdata_fast\nThe full Apache-2.0 license follows with tesseract.js-core.'];
 for(const mod of [...used].sort()){
   const lib=JSON.parse(read(mod+'/package.json'));
   const terms=readdirSync(mod).filter(f=>/^(copying|license|notice)(\.|$)/i.test(f)&&statSync(mod+'/'+f).isFile()).map(f=>read(mod+'/'+f));

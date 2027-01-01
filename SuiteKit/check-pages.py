@@ -106,7 +106,7 @@ def run():
         result=Page(f)
         if f=='portal/downloads.html':
             print('downloads',len(result.downloads))
-            assert len(result.downloads)==45
+            assert len(result.downloads)==48
             paths=[expect(ref,f) for ref in result.downloads]
             assert len(set(paths))==len(paths)
             for item in groups:
@@ -114,20 +114,20 @@ def run():
                     for entry in card['entries']:
                         if entry['href'].startswith(f+'#'):assert entry['href'][len(f)+1:] in result.ids
             checks=re.findall(r'<dt>(.*?)</dt><dd><code>([0-9a-f]{64})</code></dd>',Path(f).read_text(encoding='utf8'))
-            assert len(checks)==14
+            assert len(checks)==15
             for name,h in checks:
                 p=Path('portal/assets/downloads')/name.replace('-portable.zip','.zip')
                 assert p in paths and sha(p)==h,p
             archives=Path('tools/SHA256SUMS').read_text(encoding='utf8').splitlines()
-            assert len(archives)==26
+            assert len(archives)==27
             direct=Path('portal/assets/downloads/SHA256SUMS').read_text(encoding='utf8').splitlines()
-            assert len(direct)==14 and {tuple(v.split('  ')) for v in direct}=={(h,k.replace('-portable.zip','.zip')) for k,h in checks}
+            assert len(direct)==15 and {tuple(v.split('  ')) for v in direct}=={(h,k.replace('-portable.zip','.zip')) for k,h in checks}
             for line in archives:
                 h,name=line.split('  ')
                 p=Path('tools')/name
                 assert p in paths and sha(p)==h,p
     feeds=sorted(Path('portal/updates').glob('*.json'))
-    assert len(feeds)==23
+    assert len(feeds)==24
     for feed in feeds:
         data=json.loads(feed.read_text(encoding='utf8'))
         assert data['app']==feed.stem and data['schema']==1

@@ -16,6 +16,7 @@ WORK = HERE.parent / ".work"
 ROOT = HERE.parents[1]
 BUILT = WORK / "update-dev"
 WINDOWS = {
+    "ClipNest": ("ClipNest-*-Windows-Android.zip", "ClipNest/dist/ClipNest.exe"),
     "CodexSwitcher": ("CodexSwitcher_WinEXE_Builder.zip", "CodexSwitcher_WinEXE_Builder/CodexSwitcher.exe"),
     "DeepSeekDSH": ("DeepSeekDSH_WinEXE_Builder.zip", "Windows/DeepSeekDSH.exe"),
     "PermElevationTool": ("PermElevationTool_WinEXE_Builder.zip", "Windows/PermElevationTool.exe"),
@@ -30,8 +31,14 @@ WINDOWS = {
     "SakuraRoute": ("SakuraRoute.zip", "SakuraRoute/SakuraRoute.exe"),
 }
 WEB = {"FolioNest", "InkRun", "OrbitPix", "PocketArcade", "PocketArcadeTablet", "Riftwing", "Starbloom", "FieldDrift", "SimQuest"}
-ANDROID = set(MODULES) | set(REMOTE)
+ANDROID = set(MODULES) | set(REMOTE) | {"ClipNest"}
 NOTES = {
+    ("ClipNest","1.1.0"): ("本地保存剪贴板文字和图片，支持分类、检索、收藏和连续阅读。此版请从下载中心手动更新。",
+                          "Save, search and read clipboard text and images locally. Update this version manually from Downloads."),
+    ("InkRun","1.5.0"): ("编辑和阅读 Markdown 时支持高亮、下划线、删除线与上下标。中文朗读改用绿豆 TTS，在本机合成。",
+                        "Markdown highlighting, underlining, strikethrough, superscripts and subscripts, plus offline Mandarin narration with Lvdou TTS."),
+    ("FolioNest","1.3.0"): ("普通话改用绿豆 TTS 离线合成，保留中英文自动切换、选文朗读、语速、音调和跨章听书。",
+                           "Lvdou TTS now reads Mandarin offline. Keep automatic English switching, selection playback, speed, pitch and continuous reading."),
     ("PocketArcade","3.0.0"): ("新增《雾港行动》《烬雪行》《云海战旗》。战术地图、弹反追击、自组卡牌、六位同局码、跨关存档及独立配乐音量。通用版共 104 款离线游戏和 55 个在线入口，已适配四站目录。",
                              "Mistport, Frostblade and Cloudbanner add tactical extraction, parry counters and real-time deck battles. Share six-digit challenges, resume campaigns and adjust music separately. 104 offline games and 55 online entries."),
     ("PocketArcadeTablet","3.0.0"): ("平板版新增《雾港行动》《烬雪行》《云海战旗》。支持双指操作、六位同局码、跨关续玩和独立配乐音量。共 103 款离线游戏和 54 个在线入口，保留白底桌面图标。",

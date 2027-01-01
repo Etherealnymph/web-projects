@@ -1,3 +1,4 @@
+import {boundaries} from './markup.js';
 import {batch} from './batch.js';
 import {pairSupport} from './pairs.js';
 import {documentSymbols} from './document-symbols.js';
@@ -8,14 +9,14 @@ import {defaultKeymap,history,historyKeymap,indentWithTab,invertedEffects,undo,r
 import {StreamLanguage,HighlightStyle,syntaxHighlighting,bracketMatching,indentOnInput,indentUnit,foldKeymap,foldGutter} from '@codemirror/language';
 import {autocompletion,acceptCompletion,nextSnippetField,hasNextSnippetField,completeAnyWord,startCompletion,closeCompletion} from '@codemirror/autocomplete';
 import {search,searchKeymap,openSearchPanel,closeSearchPanel,highlightSelectionMatches} from '@codemirror/search';
-import {tags as t} from '@lezer/highlight';
+import {Tag,tags as t} from '@lezer/highlight';
 import {python} from '@codemirror/lang-python';
 import {cpp} from '@codemirror/lang-cpp';
 import {html} from '@codemirror/lang-html';
 import {javascript} from '@codemirror/lang-javascript';
 import {css} from '@codemirror/lang-css';
 import {json} from '@codemirror/lang-json';
-import {markdown} from '@codemirror/lang-markdown';
+import {markdown,markdownLanguage} from '@codemirror/lang-markdown';
 import {xml} from '@codemirror/lang-xml';
 import {java} from '@codemirror/lang-java';
 import {sql} from '@codemirror/lang-sql';
@@ -25,11 +26,26 @@ import {shell} from '@codemirror/legacy-modes/mode/shell';
 import {kotlin,csharp} from '@codemirror/legacy-modes/mode/clike';
 import {ext,lang,isWord} from './files.js';
 
+// Use inline parser delimiters, so escapes, backticks and fenced blocks keep
+// their literal source. The editor shows the markers, the reader hides them.
+const marked=Tag.define(),underlined=Tag.define();
+function pairedMarkup(name,marker,tag){
+  const delimiter={resolve:name,mark:name+'Mark'};
+  return {
+    defineNodes:[{name,style:{[name+'/...']:tag}},{name:delimiter.mark,style:t.processingInstruction}],
+    parseInline:[{name,after:'Emphasis',parse(cx,next,at){
+      if(next!==marker||cx.char(at+1)!==marker||cx.char(at+2)===marker||cx.char(at-1)===marker)return -1;
+      const {open,close}=boundaries(cx.slice(at-1,at),cx.slice(at+2,at+3));
+      return cx.addDelimiter(delimiter,at,at+2,open,close);
+    }}]
+  };
+}
+const markdownExtras=[pairedMarkup('Highlight',61,marked),pairedMarkup('Underline',43,underlined)];
 const languages={
   'Python':python,'C':cpp,'C++':cpp,'C / C++':cpp,'HTML':html,
   'JavaScript':javascript,'JSX':()=>javascript({jsx:true}),
   'TypeScript':()=>javascript({typescript:true}),'TSX':()=>javascript({jsx:true,typescript:true}),
-  'Java':java,'JSON':json,'CSS':css,'XML':xml,'SVG':xml,'Markdown':markdown,'Rust':rust,
+  'Java':java,'JSON':json,'CSS':css,'XML':xml,'SVG':xml,'Markdown':()=>markdown({base:markdownLanguage,extensions:markdownExtras}),'Rust':rust,
   'SQL':sql,'YAML':yaml,'Shell':()=>StreamLanguage.define(shell),
   'Batch':()=>StreamLanguage.define(batch),'Kotlin':()=>StreamLanguage.define(kotlin),
   'C#':()=>StreamLanguage.define(csharp)
@@ -42,6 +58,8 @@ const palette=HighlightStyle.define([
   {tag:[t.typeName,t.tagName,t.attributeName,t.macroName,t.processingInstruction,t.link],color:'var(--kind)'},
   {tag:[t.comment,t.meta,t.quote],color:'var(--comment)',fontStyle:'italic'},
   {tag:[t.punctuation,t.operator,t.bracket,t.separator],color:'var(--sym)'},
+  {tag:marked,class:'md-highlight'},{tag:underlined,textDecoration:'underline'},
+  {tag:t.strikethrough,textDecoration:'line-through'},{tag:t.special(t.content),color:'var(--kind)'},
   {tag:t.strong,fontWeight:'bold'},{tag:t.emphasis,fontStyle:'italic'},
   {tag:t.invalid,color:'var(--danger)',textDecoration:'underline wavy'}
 ]);
@@ -173,7 +191,7 @@ export function editorState(tab,p,listener,action){
   ]});
 }
 export function createView(parent,state){return new EditorView({parent,state});}
-export {nextSnippetField,hasNextSnippetField};
+export {nextSnippetField,hasNextSnippetField,closeCompletion};
 export const commands={undo,redo,indentMore,indentLess,toggleComment,startCompletion,find:openSearchPanel};
 export const hasUndo=s=>undoDepth(s)>0;
 export const hasRedo=s=>redoDepth(s)>0;

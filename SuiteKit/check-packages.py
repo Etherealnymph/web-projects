@@ -76,7 +76,7 @@ for p in archives:
     print(p.name,'verified',flush=True)
 if (dl/'SHA256SUMS').is_file():
     standalone=manifest(dl/'SHA256SUMS')
-    assert len(standalone)==14
+    assert len(standalone)==15
     for name,h in standalone.items():match(dl/name,h)
     direct=sorted(dl/n for n in standalone)
 else:
@@ -87,5 +87,5 @@ for p in direct:
         assert digest in received,p
         print('identical',p.name,digest[:12])
         if (pack/p.name).exists():match(pack/p.name,digest)
-assert len(archives)==26 and len(received)==13 and skills.issubset({p.name for p in archives}) and not issues, (len(archives),len(received),issues)
+assert len(archives)==27 and len(received)==14 and skills.issubset({p.name for p in archives}) and not issues, (len(archives),len(received),issues)
 print('PASS',len(archives),'packages',count,'files')

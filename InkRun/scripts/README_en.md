@@ -40,7 +40,7 @@
 - [icon.py](icon.py)
 - [pack.py](pack.py)
 - [release.py](release.py)
-- [voicebank.py](voicebank.py)
+- [assets.mjs · Lvdou TTS](../../SuiteKit/lvdou/assets.mjs)
 - [web.mjs](web.mjs)
 
 </details>

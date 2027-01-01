@@ -1,6 +1,6 @@
 {
   "name": "inkrun",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -37,6 +37,8 @@
     "esbuild": "0.28.2",
     "fflate": "0.8.4",
     "markdown-it": "14.4.0",
+    "markdown-it-sub": "2.0.0",
+    "markdown-it-sup": "2.0.0",
     "pinyin-pro": "3.29.5",
     "pyodide": "0.27.7",
     "sql.js": "1.13.0",

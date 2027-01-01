@@ -1,0 +1,55 @@
+import groovy.json.JsonSlurper
+buildscript {
+    configurations.classpath.resolutionStrategy.force 'org.jetbrains.kotlin:kotlin-reflect:1.9.23', 'org.jetbrains.kotlin:kotlin-stdlib:1.9.23'
+}
+plugins {
+    id 'com.android.application' version '8.5.2'
+}
+
+def meta = new JsonSlurper().parse(file('../web/release.json'))
+android {
+    namespace 'com.etherealnymph.clipnest'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.etherealnymph.clipnest'
+        minSdk 29
+        targetSdk 35
+        versionName meta.version
+        versionCode meta.code
+    }
+    sourceSets.main.assets.srcDirs = ['../web']
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+    signingConfigs {
+        localRelease {
+            if (System.getenv('CLIPNEST_STORE')) {
+                storeFile file(System.getenv('CLIPNEST_STORE'))
+                storePassword System.getenv('CLIPNEST_PASS')
+                keyAlias 'clipnest'
+                keyPassword System.getenv('CLIPNEST_PASS')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            if (System.getenv('CLIPNEST_STORE')) signingConfig signingConfigs.localRelease
+            minifyEnabled false
+        }
+    }
+}
+dependencies {
+    implementation 'androidx.core:core:1.13.1'
+    constraints {
+        implementation 'org.jetbrains.kotlin:kotlin-stdlib:2.0.20'
+        implementation 'androidx.lifecycle:lifecycle-runtime:2.8.6'
+        implementation 'androidx.lifecycle:lifecycle-common:2.8.6'
+        implementation 'androidx.annotation:annotation:1.8.1'
+        implementation 'androidx.collection:collection:1.4.4'
+        implementation 'androidx.annotation:annotation-experimental:1.4.1'
+        implementation 'androidx.profileinstaller:profileinstaller:1.3.1'
+        implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1'
+        implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.8.1'
+    }
+}

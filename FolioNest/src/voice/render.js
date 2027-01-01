@@ -1,10 +1,11 @@
 import {TinyVoca} from './acoustic.js';
 import {accelerate,bank} from './bank.js';
 import {englishPhones} from './dizione/engine.js';
-import {inventory,mandarinPhones} from './mandarin.js';
+import {pinyin} from 'pinyin-pro';
+import {createLvdou,sampleRate} from '../../../SuiteKit/lvdou/engine.mjs';
 import {splitPoint} from './spans.js';
 
-export const sampleRate=24000;
+export {sampleRate};
 const ms=sampleRate/1000;
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 
@@ -12,15 +13,15 @@ const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 // In a bilingual passage the second language can load while the first starts.
 export function voices(read){
   const loaded={};
-  const fast=read('voice.wasm').then(accelerate)
-    .catch(()=>read('voice-basic.wasm').then(accelerate))
-    .catch(()=>false);
   async function load(lang){
+    if(lang==='zh')return {lvdou:await createLvdou(read,pinyin)};
+    const fast=read('voice.wasm').then(accelerate)
+      .catch(()=>read('voice-basic.wasm').then(accelerate))
+      .catch(()=>false);
     const [file,phones]=await Promise.all([
-      read('voice-'+lang+'.bin').then(bank),
-      lang==='en'?read('voice-lex.bin').then(bank).then(englishPhones):null,fast
+      read('voice-en.bin').then(bank),read('voice-lex.bin').then(bank).then(englishPhones),fast
     ]);
-    const model=new TinyVoca(file,lang==='zh'?inventory:null);
+    const model=new TinyVoca(file);
     if(model.config.sample_rate!==sampleRate)throw Error('语音采样率不匹配');
     return {model,phones};
   }
@@ -68,16 +69,20 @@ function english(text,phones,pause){
   }
 }
 
-export function render({model,phones},{text,lang,pause=230,rate=1,pitch=1,englishVoice='F2'},progress){
-  const en=lang==='en',opts={
-    voice:en&&englishVoice==='M2'?1:0,
-    speed:(en ? .92 : .95)*clamp(rate,.65,1.45),
-    pitchShift:Math.log(clamp(pitch,.65,1.45))+(en&&englishVoice!=='M2'?-.045:0),
+export function render({model,phones,lvdou},{text,lang,pause=230,rate=1,pitch=1,englishVoice='F2'},progress){
+  if(lang==='zh'){
+    const audio=lvdou.speak(text,rate,pitch);
+    return audio&&master(audio,pause,rate);
+  }
+  const opts={
+    voice:englishVoice==='M2'?1:0,
+    speed:.92*clamp(rate,.65,1.45),
+    pitchShift:Math.log(clamp(pitch,.65,1.45))+(englishVoice!=='M2'?-.045:0),
     maxFrames:1120
   };
   function phrase(body,rest){
     if(!body)return null;
-    const tokens=en?english(body,phones,rest):mandarinPhones(body);
+    const tokens=english(body,phones,rest);
     if(!tokens)return null;
     if(tokens.ids.length<=model.config.max_tokens){
       try{

@@ -33,8 +33,9 @@
 [Source folder](https://github.com/Etherealnymph/web-projects/tree/main/portal/updates)
 
 <details>
-<summary>Project files · 23</summary>
+<summary>Project files · 24</summary>
 
+- [ClipNest.json](ClipNest.json)
 - [CodexSwitcher.json](CodexSwitcher.json)
 - [CourseFlow.json](CourseFlow.json)
 - [DeepSeekDSH.json](DeepSeekDSH.json)

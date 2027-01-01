@@ -1,3 +1,4 @@
+import release from '../../release.json' with {type:'json'};
 import {narrate,pauseVoice,speaking,stopVoice} from './voice/voice.js';
 import './check-updates.js';
 import {reader,canRead,byName,mdToolbar} from './reader.js';
@@ -8,7 +9,7 @@ import {call,signal} from './bridge.js';
 import {icon,decorate} from './icons.js';
 import {templates,samples} from './samples.js';
 import {decodeFile,encodeFile,ext,lang,runner,scriptType,isWord,isHTML,fromBase64,limit} from './files.js';
-import {nextSnippetField,hasNextSnippetField,editorState,createView,updatePrefs,commands,changed,closeAux,format,getMarks,hasUndo,hasRedo} from './editor.js';
+import {nextSnippetField,hasNextSnippetField,editorState,createView,updatePrefs,commands,changed,closeAux,closeCompletion,format,getMarks,hasUndo,hasRedo} from './editor.js';
 
 const $=s=>document.querySelector(s);
 const all=s=>[...document.querySelectorAll(s)];
@@ -135,6 +136,9 @@ function renderTabs(){
   revealTab();
 }
 function select(id,newly=false){
+  // Cancel delayed completion while the old tab still owns the view.
+  // Plain text and Markdown states don't have a completion field.
+  if(view&&id!==active)closeCompletion(view);
   if(id!==active)stopVoice();
   if(warm&&warm.id!==id)releaseCompiler();
   if(id!==active&&running)stopRun('已切换文件，停止运行');
@@ -319,6 +323,7 @@ async function save(t,as=false,chosen){
     const newName=result.name||name, switchType=ext(newName)!==ext(t.name);
     Object.assign(t,{name:newName,hash:result.hash,uri:result.uri,encoding:result.encoding||payload.encoding,newline,dirty:!untouched,protect:false,sample:false,hint:false});
     if(switchType||(example&&untouched)){
+      if(t.id===active)closeCompletion(view);
       t.state=editorState({...snapshot(t),text:untouched?text:t.state.doc.toString(),marks:ext(newName)==='docx'?getMarks(t.state):[]},prefs,update,act);
       t.output=null;
       if(t.id===active){view.setState(t.state);select(t.id);}
@@ -510,6 +515,7 @@ async function reload(t,force=false){
   const data=decodeFile(f.name,fromBase64(f.data));
   if(t.state.doc!==old.doc||active!==t.id)return toast('标签已变化，已取消重新读取。');
   const next=editorState({...data,name:f.name},prefs,update,act);
+  closeCompletion(view);
   Object.assign(t,{name:f.name,hash:f.hash,dirty:false,protect:data.protect,encoding:data.encoding,newline:data.newline,state:next,output:null});
   view.setState(next);select(t.id);toast('已重新读取');
 }
@@ -626,12 +632,12 @@ function customKeys(returnToSettings=false){
 function settings(){
   const check=(key,label)=>'<label class="setting">'+label+'<input type="checkbox" data-option="'+key+'" '+(prefs[key]?'checked':'')+'></label>';
   const range=(key,label,min,max)=>'<label class="setting">'+label+' <span id="size-'+key+'">'+prefs[key]+' px</span><input type="range" min="'+min+'" max="'+max+'" value="'+prefs[key]+'" data-option="'+key+'"></label>';
-  sheet('编辑器设置','<div class="release-stamp"><span>版本号 1.4.0</span><span>更新日期 2026-12-27</span></div><button type="button" data-eth-update="InkRun" data-installed="1.4.0" style="display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;line-height:1.4;width:100%;box-sizing:border-box;background:rgba(102,128,224,.15);color:inherit;padding:9px 14px;margin:10px auto;border:1px solid rgba(106,140,215,.5);border-radius:12px;font:inherit;cursor:pointer">检查更新</button><h3>主题</h3>'+chips('theme',[['system','跟随系统'],['light','日间'],['dark','夜间']],prefs.theme)+
+  sheet('编辑器设置','<div class="release-stamp"><span>版本号 '+release.version+'</span><span>更新日期 '+release.date+'</span></div><button type="button" data-eth-update="InkRun" data-installed="'+release.version+'" style="display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;line-height:1.4;width:100%;box-sizing:border-box;background:rgba(102,128,224,.15);color:inherit;padding:9px 14px;margin:10px auto;border:1px solid rgba(106,140,215,.5);border-radius:12px;font:inherit;cursor:pointer">检查更新</button><h3>主题</h3>'+chips('theme',[['system','跟随系统'],['light','日间'],['dark','夜间']],prefs.theme)+
     '<h3>默认窗口宽度</h3>'+chips('width',[[0,'自适应'],[360,'360 dp'],[540,'540 dp'],[760,'760 dp']],prefs.width)+
     '<p class="note">工作区居中显示，宽度不会超过当前手机或分屏可用空间。</p>'+divider+
     range('font','编辑字号',11,28)+range('ui','界面字号',13,18)+
     range('speed','朗读速度',65,155).replace(' px','%')+
-    '<p class="note">内置普通话 · Audio-CMN (CC BY-SA 4.0, 2015), Chen Wang, Hugo Pierre Lopez. 录音经裁剪和压缩，详见开源许可。</p>'+
+    '<p class="note">绿豆 TTS 在本机合成普通话。纯英文优先使用设备的离线英语语音。</p>'+
     '<h3>缩进空格数</h3>'+chips('tab',[[2,'2 格'],[4,'4 格'],[8,'8 格']],prefs.tab)+
     check('wrap','代码自动换行')+check('numbers','显示行号与折叠')+check('suggest','代码补全')+
     check('autoPair','自动配对括号和引号')+check('keys','显示快捷字符栏')+
@@ -655,6 +661,7 @@ function settings(){
 }
 function applySettings(){
   applyTheme();
+  if(view)closeCompletion(view);
   syncCurrent();
   for(const t of tabs)t.state=updatePrefs(t.state,t.name,prefs);
   if(view&&current()) {
@@ -671,7 +678,7 @@ function color(){
     });
 }
 function help(){
-  sheet('关于 InkRun','<p>版本 1.4.0 · 本地文档与代码编辑器</p><h3>复制与朗读</h3><p>顶部双页图标复制全文。文件名旁的段落图标复制光标所在段，扬声器朗读选区或全文。读书时点选段落可复制或从该处开始听。语速可在编辑器设置中调整。</p><h3>文件与草稿</h3><p>打开文件时可以长按多选。保存和另存为通过系统文件选择器指定位置。草稿、光标、片段和最近记录存储在本应用内。卸载或清除数据会移除这些记录，请先保存重要内容。</p>'+
+  sheet('关于 InkRun','<p>版本 '+release.version+' · 本地文档与代码编辑器</p><h3>Markdown 阅读</h3><p>选中文字后点写作栏的「高亮」即可插入 ==重点==。读书时还可显示 ++下划线++、~~删除线~~、x^2^ 和 H~2~O。反引号内的符号保留原样。</p><h3>复制与朗读</h3><p>顶部双页图标复制全文。文件名旁的段落图标复制光标所在段，扬声器朗读选区或全文。读书时点选段落可复制或从该处开始听。语速可在编辑器设置中调整。</p><h3>文件与草稿</h3><p>打开文件时可以长按多选。保存和另存为通过系统文件选择器指定位置。草稿、光标、片段和最近记录存储在本应用内。卸载或清除数据会移除这些记录，请先保存重要内容。</p>'+
     '<h3>快捷输入</h3><p>横滑底部快捷栏选字符。点左侧调节按钮，或在编写工具里点“自定义快捷栏”。输入 prin 后点候选项即可插入对应语言的输出语句，光标会停在引号内。也可输入 ret 补全 return，输入 fo 选择循环模板。模板内按 ⇥ 或 Tab 跳到下一个位置。外接键盘可按 Tab 或回车确认，Esc 收起。</p>'+
     '<h3>变量和函数</h3><p>写下变量 areaWidth 或函数 areaOf 后，再输入 area 即可看到带类别的候选项。选中函数会补上括号，光标放在中间。原来已有的参数会保留。补全只读取当前文件，可离线使用。</p>'+
     '<h3>括号和引号</h3><p>键盘和快捷栏都支持自动配对。选中文字后输入左括号或引号即可包住选区。输入已有的右半边会跳过它，空配对中按退格会同时删除两边。可在编辑器设置中分别开关代码补全与自动配对。</p>'+

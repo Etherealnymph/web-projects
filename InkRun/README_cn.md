@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  <a href="https://etherealnymph.github.io/web-projects/inkrun-online/"><img src="https://img.shields.io/badge/%E5%8F%91%E5%B8%83%E7%89%88-v1.4.0-296bd7" alt="1.4.0"></a>
+  <a href="https://etherealnymph.github.io/web-projects/inkrun-online/"><img src="https://img.shields.io/badge/%E5%8F%91%E5%B8%83%E7%89%88-v1.5.0-296bd7" alt="1.5.0"></a>
   <a href="https://github.com/Etherealnymph/web-projects"><img src="https://img.shields.io/github/stars/Etherealnymph/web-projects?style=flat" alt="GitHub Stars"></a>
   <a href="https://github.com/Etherealnymph/web-projects/releases"><img src="https://img.shields.io/github/downloads/Etherealnymph/web-projects/total?color=13866f" alt="主站 Releases 总下载量"></a>
   <a href="https://etherealnymph.github.io/web-projects/inkrun-online/"><img src="https://img.shields.io/badge/%E5%B9%B3%E5%8F%B0-Web%20%2B%20Android-067998" alt="Web + Android"></a>
@@ -36,11 +36,13 @@
 
 ## 下载
 
-[APK](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/InkRun-1.4.0.apk) · [ZIP](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/InkRun-1.4.0.zip)
+[APK](https://github.com/Etherealnymph/web-projects/releases/download/packages-5b0cb9a7a952947a/InkRun-1-5-0-8ef0b9c74110483c.apk) · [ZIP](https://github.com/Etherealnymph/web-projects/releases/download/packages-5b0cb9a7a952947a/InkRun-1-5-0-0d2d2fd2cf6f7869.zip)
 
 <details>
 <summary>历史版本与其他 Release 附件</summary>
 
+- [InkRun-1.4.0.apk](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/InkRun-1.4.0.apk)
+- [InkRun-1.4.0.zip](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/InkRun-1.4.0.zip)
 - [InkRun-1.3.1.apk](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/InkRun-1.3.1.apk)
 - [InkRun-1.3.1.zip](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/InkRun-1.3.1.zip)
 
@@ -77,28 +79,32 @@
 
 作者 [Etherealnymph](https://etherealnymph.github.io/web-projects/index.html)
 
-中文界面的 Android 文档与代码编辑器。自定义名称补全和括号配对均可离线使用。[下载 APK](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/InkRun-1.4.0.apk) 或打开完整包中的 `dist/InkRun-1.4.0.apk`，图标源文件位于 [art/inkrun.svg](art/inkrun.svg)。
+中文界面的 Android 文档与代码编辑器。自定义名称补全和括号配对均可离线使用。[下载 APK](https://github.com/Etherealnymph/web-projects/releases/download/packages-5b0cb9a7a952947a/InkRun-1-5-0-8ef0b9c74110483c.apk) 或打开完整包中的 `dist/InkRun-1.5.0.apk`，图标源文件位于 [art/inkrun.svg](art/inkrun.svg)。
 
 ## 复制和朗读
 
 - 顶栏的双页图标复制全文。点 ¶ 复制光标所在段落，标题、列表、引用和代码按实际内容处理。阅读模式也有全文复制与段落复制入口。
 - 点扬声器读出当前文件或所选文字。阅读模式可以从当前段落向后读，播放时可暂停、继续和停止。切到后台会停止。
 - 文件标签、最近文件、书架按文件名自然排序。例如 A2 排在 A10 前。重命名后会重新排序，当前文件和编辑状态保持不变。
-- 普通话音节库随安装包提供，约 2.6 MB，无需另装插件。内置读音通过音节拼接，长句和部分多音字可能不够自然。无本地英语语音时会拼读字母。
-- 音节来自 Chen Wang 与 Hugo Pierre Lopez 的 [Audio-CMN](https://github.com/hugolpz/audio-cmn)。音频经裁剪、调速和 ADPCM 压缩，沿用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) 许可。读音查询使用 [pinyin-pro](https://github.com/zh-lx/pinyin-pro)。
+- 中文由[绿豆 TTS](https://github.com/di404/lvdou-tts) 在设备上合成，语音资源随 APK 安装。纯英文优先使用设备上的本地英文语音。网页首次朗读需从本站加载相应资源。
+- [语音资源说明](../SuiteKit/lvdou/NOTICE.txt)列出了模型与注音组件的来源。绿豆 TTS 的语音与拼音模型仅供非商业使用，再分发时须保留[授权说明与来源](https://github.com/di404/lvdou-tts/blob/69cd1b8e7e2e29ae8621d37aa70061d2e20c455a/MODEL_LICENSE.md)及第三方许可。商用须另行取得授权。
+
+## Markdown 排版
+
+选中文字后，点写作栏里的高亮、下划线、删除线、上标或下标，也可以直接输入 `==重点==`、`++下划线++`、`~~删除线~~`、`x^2^` 和 `H~2~O`。打开阅读模式查看排版。行内代码、代码块和转义的符号保留原样。
 
 ## 软件更新
 
 在设置中点「检查更新」。Android 版会读取发布清单，确认下载后检查文件、签名、包名和版本，再打开系统安装面板。也可以用「选择本地 APK」导入已下载的包。首次更新时按系统提示允许此来源安装应用。先保存手头的工作，无需卸载旧版。更新不会上传个人数据。
 
-## 1.4.0 · 2026-12-27
+## 1.5.0 · 2027-01-01
 
 [在浏览器打开 InkRun](https://etherealnymph.github.io/web-projects/inkrun-online/) 或安装安卓包。网页端和安卓端共用编辑器。网页端草稿存放在当前浏览器，请把重要文件另存到设备。不同浏览器的“保存”会弹出系统对话框或下载副本。关闭网页后，重新读取设备上的原文件需要再次选择。网页端另存 GB18030 时会先询问是否转成 UTF-8。请只运行可信的代码。
 
 - 顶栏的书本按钮打开读书界面，可读 TXT、Markdown、Word 正文等。标签、书架和最近文件按 A–Z 自然排序。可选章节、搜正文、翻页、调纸色和字号，打开的草稿会记住阅读位置。点「写入 MD」保存 Markdown 副本，或直接新建 .md 文件使用排版工具栏。
 - 多文件网页先打开 HTML，再从「更多操作 → 关联网页资源」选取样式、脚本、字体和图片。按文件名关联，重名请先区分。只在当前标签本次打开期间使用关联文件。应用内预览会限制网络，外部浏览器预览允许联网。Android 优先使用仅本机可读的临时链接，十分钟失效。动态请求、本地服务端代码及需要完整目录结构的网站请使用原网站。
 - 网页版首次运行时按语言加载本地执行环境。实时输入需要 HTTPS 或 localhost 及允许 Service Worker。网页预览运行于独立沙盒。API 功能须使用允许跨域的 HTTPS 接口，留意发送的代码内容。
-- 在 InkRun 目录执行 `npm ci` 和 `npm run web` 可生成同级 `inkrun-online/` 站点。用静态服务器发布整个目录，保留 py、sql、clang 及许可清单。无须部署源码或签名文件。
+- 从源码压缩包解压出并列的 InkRun 和 SuiteKit 文件夹，在 InkRun 目录执行 `npm ci` 和 `npm run web` 可生成同级 `inkrun-online/` 站点。用静态服务器发布整个目录，保留 py、sql、clang 及许可清单。无须部署源码或签名文件。
 
 ## 开始使用
 

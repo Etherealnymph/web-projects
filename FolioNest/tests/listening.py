@@ -18,7 +18,9 @@ with browser() as (b,url):
                 if p.evaluate('window.pcm.some(([m,t])=>m>.05&&t>1)'):return
                 p.wait_for_timeout(100)
             raise AssertionError((p.errors,p.locator('.toast').all_text_contents(),p.evaluate('pcm')))
-        click('设置');click('试听语音');audible();click('停止试听');click('完成')
+        click('设置')
+        p.get_by_label('试听内容').select_option('zh')
+        click('试听语音');audible();click('停止试听');click('完成')
         p.evaluate("pcm.length=0")
         p.locator('.bookCard .cardCore').first.click()
         p.wait_for_selector('.leafStage')

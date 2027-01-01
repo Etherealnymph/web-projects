@@ -1,0 +1,9 @@
+{
+  "app": "ClipNest",
+  "channel": "stable",
+  "version": "1.1.0",
+  "code": 2,
+  "date": "2027-01-01",
+  "notes": "新增 Windows 全局快捷键、双端连续阅读、侧栏搜索和离线 Markdown 渲染。",
+  "feeds": { "windows": "", "android": "" }
+}

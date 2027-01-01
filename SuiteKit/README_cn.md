@@ -51,7 +51,7 @@
 
 [软件清单与用途](../tools/README_cn.md) · [本地下载中心](../portal/downloads.html) · [作者主页](https://etherealnymph.github.io/web-projects/index.html)
 
-下载中心列出 22 款软件，提供 12 个 APK 和 16 个 Windows 版本。平板与通用版 PocketArcade 分别打包。当前 ZIP 清单包括 23 个软件包与 3 个技能包。旧版链接继续保留，核对旧版时请用[历史校验清单](../tools/SHA256SUMS-archive)。
+下载中心列出 23 款软件，提供 13 个 APK 和 17 个 Windows 版本。平板与通用版 PocketArcade 分别打包。当前 ZIP 清单包括 24 个软件包与 3 个技能包。旧版链接继续保留，核对旧版时请用[历史校验清单](../tools/SHA256SUMS-archive)。
 
 ## 保留数据更新
 
@@ -66,21 +66,25 @@
 
 [图标一览](icons.png) · [Android 更新入口](previews/android-update.png) · [Windows 验证安装包](previews/windows-update.png) · [升级实测与截图](VERIFICATION.md)
 
-## FolioNest 1.2.0
+## ClipNest 1.1.0
 
-[打开图书馆](../FolioNest/index.html) · [Android 安装包](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/FolioNest-1-2-0-9eed612d9119d949.apk) · [Windows 和源码](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/FolioNest-1-2-0-712b9fd89317647b.zip) · [使用说明](../FolioNest/README_cn.md) · [实测与限制](../FolioNest/VERIFICATION.md)
+[下载剪贴板管理器](../portal/downloads.html#clipnest) · [使用说明](../tools/ClipNest/README.md)。从下载中心手动更新 Windows 与 Android 版本。
 
-[试听中英文混读](previews/FolioNest-1.2.0.wav)。英文按句朗读，普通话根据语境处理多音字、轻声和变调。中英混排自动切换，可选英文男声或女声、调节句间停顿，也可单独朗读选中的文字。手机支持拖动卷页，平板使用紧凑书架。设置独占一页，白板工具可收起，笔记可附音视频。换设备前可导出含录音和时间标记的 ZIP。
+## FolioNest 1.3.0
+
+[打开图书馆](../FolioNest/index.html) · [Android 安装包](https://github.com/Etherealnymph/web-projects/releases/download/packages-5b0cb9a7a952947a/FolioNest-1-3-0-1f14ec1066720e98.apk) · [Windows 和源码](https://github.com/Etherealnymph/web-projects/releases/download/packages-5b0cb9a7a952947a/FolioNest-1-3-0-2a41ca64af4ee9df.zip) · [使用说明](../FolioNest/README_cn.md) · [实测与限制](../FolioNest/VERIFICATION.md)
+
+[试听中英文混读](previews/FolioNest-1.3.0.wav)。英文按句朗读，普通话用绿豆 TTS 合成，根据语境处理多音字、轻声和变调。中英混排自动切换，可选英文男声或女声、调节句间停顿，也可单独朗读选中的文字。手机支持拖动卷页，平板使用紧凑书架。设置独占一页，白板工具可收起，笔记可附音视频。换设备前可导出含录音和时间标记的 ZIP。
 
 选择图书馆或新建文件夹后导入 TXT、Markdown、EPUB、PDF、Word 或 PowerPoint。安装版按默认选择移动，校验新文件并写入书库记录后才移除原件，浏览器导入保留原件。阅读时可双开、建立白板、批注并导出。扫描件支持本地中英文文字识别。
 
 在「AI 找书」里描述记得的段落。先从本机索引列出候选，再按需用兼容接口辅助筛选。点目录路径可定位书架，点页码可直达原页。API Key 和会话仅在当前会话保留。可对比两本书并将有用的回答另存笔记。关闭网页前请导出需要长期保留的内容。
 
-## InkRun 1.4.0
+## InkRun 1.5.0
 
-[Android 安装包](../portal/assets/downloads/InkRun-1.4.0.apk) · [完整包与源码](../tools/InkRun-1.4.0.zip) · [使用和构建说明](../InkRun/README_cn.md)
+[Android 安装包](../portal/assets/downloads/InkRun-1.5.0.apk) · [完整包与源码](../tools/InkRun-1.5.0.zip) · [使用和构建说明](../InkRun/README_cn.md)
 
-[在线运行](../inkrun-online/index.html)支持按文件名 A–Z 自然排序、复制全文或段落、离线朗读、写 Markdown 和带资源的网页预览。
+[在线运行](../inkrun-online/index.html)支持按文件名 A–Z 自然排序、复制全文或段落、绿豆 TTS 离线朗读、Markdown 高亮、下划线、上下标和带资源的网页预览。
 
 1. 进入代码文件，点快捷栏左端的调节按钮。旧版如果隐藏了符号栏，可以从底部编写工具进入“自定义快捷栏”。
 2. 在“单个字符”中按顺序输入 `{}:+-*&/\`。在“组合键”中用空格分开 `== ++ != && ->`。最前面显示组合键，横滑浏览更多。可预览、取消、恢复默认或保存。重启后仍保留，最多 64 个自定义键。

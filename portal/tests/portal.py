@@ -70,16 +70,24 @@ def check_portal(page):
         line.split("  ", 1) for line in (tools / "SHA256SUMS-archive").read_text().splitlines()
     )}
     assert not set(historic).intersection(checksums)
-    assert set(checksums) | set(historic) == archives
-    for name in historic:
-        assert sha256((tools / name).read_bytes()).hexdigest() == historic[name], name
-    assert len(checksums) == 26
+    assert set(checksums) <= archives <= set(checksums) | set(historic)
+    hosted = json.loads((ROOT / ".github/releases.json").read_text(encoding="utf8"))
+    for name, digest in historic.items():
+        if name in archives:
+            assert sha256((tools / name).read_bytes()).hexdigest() == digest, name
+        else:
+            record = hosted["tools/" + name]
+            assert record["sha256"] == digest and record["url"].startswith(
+                "https://github.com/Etherealnymph/web-projects/releases/download/"), name
+    assert len(checksums) == 27
+    assert links.count() == 48
+    assert directory.locator('a[download][href="assets/downloads/SHA256SUMS"]').count() == 1
     listed = []
     android_apps = directory.locator("#android .packages li, #cross .packages li")
-    assert android_apps.count() == 11
+    assert android_apps.count() == 12
     channels = ROOT / "portal/updates"
     products = directory.locator("#android .packages li, #cross .packages li, #windows .packages li")
-    assert products.count() == 22
+    assert products.count() == 23
     ids = set()
     for product in products.all():
         name = product.locator("strong").first.inner_text().replace(" ", "")
@@ -92,7 +100,8 @@ def check_portal(page):
             tablet = json.loads((channels / "PocketArcadeTablet.json").read_text(encoding="utf8"))
             assert tablet["schema"] == 1 and tablet["app"] == "PocketArcadeTablet"
             ids.add(tablet['app'])
-            assert published == "平板版 v" + tablet["android"]["versionName"] + " · 通用版 v" + release["android"]["versionName"]
+            assert tablet["android"]["versionName"] == release["android"]["versionName"]
+            assert published == "通用版 · 鸿蒙平板版 v" + release["android"]["versionName"]
             assert product.locator('#pocketarcade-tablet').get_attribute('href') == 'assets/downloads/' + tablet['android']['file']
             assert product.locator('a[download][href$=".apk"]').count() == 2
         if "android" in release:
@@ -211,12 +220,14 @@ def check_portal(page):
         check_local_link(new)
     latest = page.locator("#recentAdditions a").evaluate_all(
         "links => links.map(link => link.getAttribute('href'))")
-    assert latest[:5] == ["../web-games/railvista/index.html", "../web-games/breakwater/index.html", "../web-games/skyarc/index.html", "../web-games/signal-journey/index.html", "../web-games/simquest/index.html"]
-    assert latest[:5] == page.locator(".promos .promo").evaluate_all("rows => rows.map(n => n.dataset.key)")
-    assert latest[5:8] == ["../web-assets/uestc-campus/index.html", "../web-assets/zhuhai-no1/index.html", "../web-assets/hust-coaster/index.html"]
-    assert latest[8:11] == [f"../web-assets/{key}/index.html" for key in ("uestc-shahe","zju-zijingang","zju-yuquan")]
-    assert latest[11:15] == [f"../web-assets/virworld/paintings.html?scroll={key}" for key in ("jiangshan","fuchun","luoshen","qingming")]
-    assert len(latest) == len(set(latest)) == 45
+    assert latest[:4] == ["portal/downloads.html#clipnest"] + [
+        f"../web-games/{name}/index.html" for name in ("mistport", "frostblade", "cloudbanner")]
+    assert latest[4:9] == ["../web-games/railvista/index.html", "../web-games/breakwater/index.html", "../web-games/skyarc/index.html", "../web-games/signal-journey/index.html", "../web-games/simquest/index.html"]
+    assert latest[4:9] == page.locator(".promos .promo").evaluate_all("rows => rows.map(n => n.dataset.key)")
+    assert latest[9:12] == ["../web-assets/uestc-campus/index.html", "../web-assets/zhuhai-no1/index.html", "../web-assets/hust-coaster/index.html"]
+    assert latest[12:15] == [f"../web-assets/{key}/index.html" for key in ("uestc-shahe","zju-zijingang","zju-yuquan")]
+    assert latest[15:19] == [f"../web-assets/virworld/paintings.html?scroll={key}" for key in ("jiangshan","fuchun","luoshen","qingming")]
+    assert len(latest) == len(set(latest)) == 49
     page.locator('#filters [data-group="latest"]').click()
     visible = []
     next_page = page.locator('#paging [aria-label="下一页"]')
@@ -235,7 +246,9 @@ def check_portal(page):
         page.fill("#filter", word)
         assert page.locator('#entries [data-key="inkrun-online/index.html"]').count() == 1, word
     for word, key in (("芯片漫游", "../web-games/simquest/index.html"), ("电位移", "../web-education/field-drift/index.html"),
-                      ("段落复制", "inkrun-online/index.html"), ("离线听书", "FolioNest/index.html"),
+                      ("ClipNest", "portal/downloads.html#clipnest"), ("剪贴板", "portal/downloads.html#clipnest"),
+                      ("高亮", "inkrun-online/index.html"), ("绿豆 TTS", "inkrun-online/index.html"),
+                      ("绿豆 TTS", "FolioNest/index.html"), ("段落复制", "inkrun-online/index.html"), ("离线听书", "FolioNest/index.html"),
                       ("AI 找书", "FolioNest/index.html"), ("双开", "FolioNest/index.html"),
                       ("内嵌浏览器", "portal/downloads.html#layerpin"), ("蒸汽", "../web-games/railvista/index.html"), ("敌机拦截", "../web-games/skyarc/index.html"),
                       ("100v100", "../web-games/breakwater/index.html"), ("进近", "../web-games/skyarc/index.html"),

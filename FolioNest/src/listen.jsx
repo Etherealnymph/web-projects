@@ -25,7 +25,7 @@ function useSpeech(){
 function listen(source,say,prefs,more=null){
   if(speaking()){stopVoice();return}
   narrate(source,{rate:prefs.rate,pitch:prefs.pitch,android:device,system:prefs.system,
-    more,englishVoice:prefs.englishVoice,sentencePause:prefs.sentencePause,workerURL:'./public/voice.js?v=2',notice:msg=>say(msg,true),change,onDone:()=>say('本次朗读结束')});
+    more,englishVoice:prefs.englishVoice,sentencePause:prefs.sentencePause,workerURL:'./public/voice.js?v=3',notice:msg=>say(msg,true),change,onDone:()=>say('本次朗读结束')});
 }
 export function speakSelection(text,say,prefs){
   stopVoice();
@@ -92,7 +92,7 @@ export function VoiceSettings(){
   return <div className="field voiceOptions">
     <Choice label="语音引擎" value={prefs.system?'system':'embedded'} onChange={v=>adjust({system:v==='system'})} options={[['embedded','内置双语'],['system','系统语音']]}/>
     {!prefs.system&&<Choice label="英文音色" value={prefs.englishVoice||'F2'} onChange={englishVoice=>adjust({englishVoice})} options={[['F2','英文女声'],['M2','英文男声']]}/>}
-    <small>{prefs.system?'优先使用设备本地语音。缺少对应语言时，自动改用内置双语。':'普通话与英语自动切换。语音已内置，可离线朗读。'}</small>
+    <small>{prefs.system?'优先使用设备本地语音。缺少对应语言时，自动改用内置双语。':'绿豆 TTS 离线朗读普通话。遇到英文时自动切换到内置英语语音。'}</small>
     <Choice label="朗读范围" value={prefs.readThrough===false?'one':'all'} onChange={v=>preference({readThrough:v==='all'})} options={[['all','从本页连续读'],['one','只读本页']]}/>
     <small>选中文字时只读选中部分。切到后台会停止播放。</small>
     {sliders.map(([k,n,min,max,step,initial,unit])=><label key={k}><span>{n}</span>

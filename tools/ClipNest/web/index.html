@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<title>ClipNest</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="reader.css">
+<script src="core.js" defer></script>
+<script src="icons.js" defer></script>
+<script src="markdown-it.min.js" defer></script>
+<script src="reader.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<div id="app">
+ <div id="scrim" data-act="navClose"></div>
+ <aside>
+  <header class="brand"><img src="logo.png" alt=""><b>ClipNest</b><button class="icon onlymobile" data-act="navClose" aria-label="收起侧栏" data-icon="x"></button></header>
+  <div id="sideScroll">
+   <div class="caption">分区</div><nav id="zones"></nav>
+   <div class="caption divider">收藏档<button data-act="newFolder" class="icon" title="新建收藏档" aria-label="新建收藏档" data-icon="plus"></button></div>
+   <nav id="folders"></nav>
+  </div>
+  <footer><button id="monitor" data-act="monitor"></button><button data-act="settings" class="gear" data-icon="settings">设置</button></footer>
+ </aside>
+ <main>
+  <div class="top">
+   <div class="heading">
+    <button class="icon onlymobile" data-act="navOpen" aria-label="分区和收藏档" data-icon="menu"></button>
+    <h1 id="heading">全部记录</h1><span id="count">0</span>
+    <button class="icon" id="folderMenu" data-act="folderMenu" title="管理收藏档" data-icon="dots" hidden></button>
+    <span class="spacer"></span>
+    <button id="read" data-act="read" class="soft" data-icon="book" aria-label="连续阅读" title="连续阅读当前结果"><span>阅读</span></button>
+    <button id="select" data-act="select" class="soft" data-icon="check">选择</button>
+    <div class="split"><button class="primary" data-act="collect" title="收录当前剪贴板" data-icon="paste"><span class="wide">收录剪贴板</span><span class="short">收录</span></button><button class="primary" data-act="add" aria-label="更多添加方式" title="更多添加方式" data-icon="down"></button></div>
+   </div>
+   <div class="tools">
+    <label class="query"><span data-icon="search"></span><input type="search" id="search" aria-label="关键词" autocomplete="off" placeholder="搜索内容或备注"><kbd>Ctrl K</kbd></label>
+    <button id="filter" class="outline" data-act="filter" data-icon="filter">筛选</button>
+    <button id="sort" class="outline icon" data-act="sort" aria-label="排序" title="按时间排序"></button>
+   </div>
+   <div id="chips"></div><div id="bulk"></div>
+  </div>
+  <div id="quickTip" hidden>↑ ↓ 选择记录　Enter 复制　Esc 返回</div>
+  <section id="list" aria-label="记录列表"></section>
+ </main>
+</div>
+<div id="reader" hidden>
+ <div id="readScrim" data-act="readHide"></div>
+ <section id="readSide" aria-label="阅读侧栏">
+  <header><span data-icon="book"></span><b>阅读目录</b><span class="spacer"></span><button class="icon onlymobile" data-icon="x" data-act="readHide" aria-label="收起目录"></button></header>
+  <label class="query"><span data-icon="search"></span><input id="readSearch" type="search" placeholder="搜索内容或备注" autocomplete="off" aria-label="搜索阅读记录"></label>
+  <div class="readTools"><strong id="readScope" class="trim"></strong><span class="spacer"></span><button class="icon" data-icon="filter" data-act="filter" title="筛选" aria-label="筛选阅读记录"></button><button class="icon" data-act="sort" data-icon="sort" title="切换排序" aria-label="切换排序"></button></div>
+  <div id="readIndex"></div>
+ </section>
+ <section id="book">
+  <div id="readBar">
+   <button class="icon onlymobile" data-act="readShow" data-icon="menu" aria-label="打开目录和搜索"></button>
+   <button id="backList" data-act="endRead" data-icon="left" title="返回记录列表" aria-label="返回记录列表"><span>列表</span></button>
+   <span class="spacer"></span>
+   <button class="icon" data-act="readPrev" data-icon="up" title="上一条" aria-label="上一条"></button>
+   <span id="readPosition"></span>
+   <button class="icon" data-act="readNext" data-icon="down" title="下一条" aria-label="下一条"></button>
+   <span class="spacer"></span>
+   <button class="icon onlymobile" data-act="readFind" data-icon="search" aria-label="搜索"></button>
+   <select id="readFormat" title="显示格式" aria-label="显示格式">
+    <option value="auto">自动</option><option value="markdown">Markdown</option><option value="plain">原文</option>
+   </select>
+  </div>
+  <div id="readStream" tabindex="0" role="region" aria-label="连续阅读内容"></div>
+ </section>
+</div>
+<div id="shade" hidden><section role="dialog" aria-modal="true" aria-labelledby="dialogTitle" id="dialog"></section></div>
+<div id="pop" hidden></div><div id="toast" role="status" hidden></div>
+</body>
+</html>

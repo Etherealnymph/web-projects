@@ -311,13 +311,13 @@ const VOWELS = ["ə", "ɐ", "ɚ", "ᵻ", "ɪ", "i", "iː", "ɛ", "æ", "ʌ", "ɑ
 const PAUSES = ["<pad>", "<bos>", "<eos>", "<sp>", ",", ".", "?", "!", ";", ":", '"', "'", "(", ")", "—", "…"];
 
 export class TinyVoca {
-  constructor(file, inventory) {
+  constructor(file) {
     const settings = JSON.parse(new TextDecoder().decode(file.files["config.json"]));
     const c = this.config = settings.model;
     this.voices = c.speakers;
-    this.symbols = inventory?.symbols || Object.entries(settings.vocab).sort((a, b) => a[1] - b[1]).map(([symbol]) => symbol);
-    this.isVowel = inventory?.vowels || this.symbols.map((symbol) => VOWELS.includes(symbol));
-    this.isPause = inventory?.pauses || this.symbols.map((symbol) => PAUSES.includes(symbol));
+    this.symbols = Object.entries(settings.vocab).sort((a, b) => a[1] - b[1]).map(([symbol]) => symbol);
+    this.isVowel = this.symbols.map((symbol) => VOWELS.includes(symbol));
+    this.isPause = this.symbols.map((symbol) => PAUSES.includes(symbol));
 
     const tensor = (name) => file.tensors["model/" + name];
     const layer = (name) => ({ weight: tensor(name + ".weight").data, bias: tensor(name + ".bias").data, shape: tensor(name + ".weight").shape });

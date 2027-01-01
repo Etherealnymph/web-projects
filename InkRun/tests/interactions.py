@@ -93,9 +93,12 @@ def run_tests(p):
     p.reload();p.locator('.cm-editor').wait_for()
     assert p.locator('html').get_attribute('data-theme')=='dark'
     expect(p.locator('.tab.active')).to_contain_text('page.html')
+    labels=p.locator('.tab .label').all_text_contents()
+    neighbor=labels[labels.index('page.html')+1]  # tabs are sorted by name
     p.locator('.tab.active .closeTab').click()
     act(p,'drop')
-    assert p.locator('.tab.active .label').inner_text()=='cycle.js'
+    expect(p.locator('.tab.active .label')).to_have_text(neighbor)
+    expect(p.locator('.tab .label')).to_have_text([n for n in labels if n!='page.html'])
     print('PASS snippets, formatting, undo, replace, stop, narrow screens, restored theme and tabs',flush=True)
 if __name__=='__main__':
     server,site=local()

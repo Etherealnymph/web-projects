@@ -1,11 +1,13 @@
 import './assets.mjs';
+import {names as speechAssets} from '../../SuiteKit/lvdou/assets.mjs';
 import {build} from 'esbuild';
 import {cpSync,copyFileSync,readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 const dest='../inkrun-online/';
+const {version}=JSON.parse(readFileSync('release.json','utf8'));
 mkdirSync(dest,{recursive:true});
 const read=name=>readFileSync('.work/assets/'+name,'utf8');
 const write=(name,body)=>writeFileSync(dest+name,body);
-for(const name of ['clang','sql','py','notices.txt','voice.js','mandarin.bin','worker.js','conversation-list.css','inkrun.svg'])
+for(const name of ['clang','sql','py','notices.txt','voice.js',...speechAssets,'worker.js','conversation-list.css','inkrun.svg'])
   cpSync('.work/assets/'+name,dest+name,{recursive:true});
 for(const name of ['terminal-sw.js','preview.html','preview.js'])
   copyFileSync('app/web/'+name,dest+name);
@@ -15,6 +17,8 @@ write('index.html',read('index.html')
   .replace("connect-src 'self'","connect-src 'self' https:")
   .replace("child-src 'none'","frame-src 'self'")
   .replace('<script defer src="main.js">','<script defer src="browser.js"></script>\n  <script defer src="main.js">')
+  .replace('src="main.js"','src="main.js?v='+version+'"')
+  .replace('href="style.css"','href="style.css?v='+version+'"')
   .replace('class="author"','class="author" target="_blank"')
   .replace('请检查 Android 系统 WebView 并更新后重试','请用新版浏览器从 HTTPS 网站打开')
   .replace('InkRun 支持离线','InkRun 支持在浏览器中'));

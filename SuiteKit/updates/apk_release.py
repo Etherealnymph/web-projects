@@ -20,7 +20,10 @@ def metadata(path):
 
 def app_entry(name, apk, previous=None):
     entry, info = metadata(apk)
-    if "'android.permission.REQUEST_INSTALL_PACKAGES'" not in info or "'android.permission.INTERNET'" not in info:
+    # ClipNest 1.1.0 distributes a manual download. Its app never invokes
+    # a package installer, so it does not request installation permission.
+    manual = name=='ClipNest' and entry['package']=='com.etherealnymph.clipnest'
+    if (not manual and "'android.permission.REQUEST_INSTALL_PACKAGES'" not in info) or "'android.permission.INTERNET'" not in info:
         raise ValueError("Missing update permissions for "+name)
     v = entry["versionName"]
     if not re.fullmatch(r"\d+\.\d+\.\d+",v) or not re.fullmatch(r"[A-Za-z][A-Za-z0-9]+",name):

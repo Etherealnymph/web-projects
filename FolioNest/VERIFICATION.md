@@ -1,4 +1,11 @@
-# FolioNest 1.2.0 验证记录
+# FolioNest 1.3.0 验证记录
+
+## 2027-01-01 · 绿豆 TTS 中文朗读
+
+- 通过 `npm run check` 的拼音、轻声、语速和波形检查，中文在本机合成为 24 kHz 单声道语音。
+- Chromium 中验证了中英段落连续切换、声音选项、暂停和续播，跨三章播放时复用同一组资源。
+- [中英混读](../SuiteKit/previews/FolioNest-1.3.0.wav) · [英文男声](../SuiteKit/previews/FolioNest-English-M2-1.3.0.wav)
+- 构建 Windows 与 Android 包，运行 Windows 检查程序并验证 APK 签名。浏览器中的触屏测试使用模拟设备。
 
 ## 2026-12-28 · 中英文离线朗读
 

@@ -75,10 +75,23 @@ if run('apps'):
     writez(tools/portable.name,entries)
 if run('ink'):
     ink=Path('InkRun')
-    entries=files(ink,[],['README_cn.md','README_en.md','art/inkrun.svg','dist/SHA256SUMS','dist/InkRun-1.4.0.apk','dist/InkRun-1.4.0-source.zip'])
-    # Generated app data and test screenshots do not belong in the installer.
-    writez(tools/'InkRun-1.4.0.zip',entries,'InkRun')
-    publication('InkRun-1.4.0',ink/'dist/InkRun-1.4.0.apk')
+    stem='InkRun-'+json.loads((ink/'release.json').read_text(encoding='utf8'))['version']
+    entries=files(ink,[],['README_cn.md','README_en.md','art/inkrun.svg','dist/SHA256SUMS','dist/'+stem+'.apk','dist/'+stem+'-source.zip'])
+    entries['InkRun/Lvdou-NOTICE.txt']=Path('SuiteKit/lvdou/NOTICE.txt')
+    writez(tools/(stem+'.zip'),entries,'InkRun')
+    publication(stem,ink/'dist'/(stem+'.apk'))
+if run('clip') or run('bundles'):
+    clip=Path('tools/ClipNest')
+    stem='ClipNest-'+json.loads((clip/'web/release.json').read_text(encoding='utf8'))['version']
+    package=stem+'-Windows-Android.zip'
+    # Only the explicitly packaged runtime files are public. Never collect
+    # the local build, Gradle state or signing folder with a recursive copy.
+    entries=fromzip(clip/'dist'/package)
+    apk=clip/'dist/ClipNest.apk'
+    assert entries['ClipNest/dist/ClipNest.apk']==apk.read_bytes()
+    assert entries['ClipNest/dist/ClipNest.exe']==(clip/'dist/ClipNest.exe').read_bytes()
+    writez(tools/package,entries,'ClipNest',True)
+    publication(stem,apk)
 if run('mobile'):
     for name in ['TaskHarbor','SakuraRoute']:
         s=Path(name)

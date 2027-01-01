@@ -43,7 +43,7 @@ with browser() as (b,url):
         p.banks=Counter()
         def request(r):
             if r.url.startswith('http') and not r.url.startswith(url):p.external.append(r.url)
-            if '/public/voice-' in r.url and r.url.endswith('.bin'):p.banks[r.url.rsplit('/',1)[1]]+=1
+            if '/public/' in r.url and r.url.endswith(('voice-lex.bin','voice-en.bin','lvdou.lvd','g2p.zg2u','g2p.wasm','lvdou.wasm')):p.banks[r.url.rsplit('/',1)[1]]+=1
         p.on('request',request)
         p.goto(url+'FolioNest/')
         return p
@@ -87,7 +87,7 @@ with browser() as (b,url):
     parts=p.evaluate('spans')
     assert [x['lang'] for x in parts]==['zh','zh','en','zh'],parts
     assert parts[2]['text']==book.split('\n')[2] and len(parts[2]['text'])>42
-    assert p.banks=={'voice-zh.bin':1,'voice-en.bin':1,'voice-lex.bin':1},p.banks
+    assert p.banks=={'lvdou.lvd':1,'g2p.zg2u':1,'lvdou.wasm':1,'g2p.wasm':1,'voice-en.bin':1,'voice-lex.bin':1},p.banks
     inspect_audio(4,'FolioNest-bilingual')
     p.close()
 

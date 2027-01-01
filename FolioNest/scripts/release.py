@@ -7,7 +7,7 @@ v=meta['version']
 folder=base/'dist'
 apk='FolioNest-'+v+'.apk'
 sums=lambda d:''.join(hashlib.sha256(b).hexdigest()+'  '+n+'\n' for n,b in sorted(d.items())).encode()
-def pack(target,files):
+def pack(target,files,include_speech=False):
     with zipfile.ZipFile(target,'w',zipfile.ZIP_DEFLATED,compresslevel=8) as out:
         for name,data in sorted(files.items()):
             assert not name.startswith('/') and '..' not in name.split('/')
@@ -15,6 +15,16 @@ def pack(target,files):
             assert Path(name).suffix not in ('.pfx','.dpapi','.jks','.keystore','.pem','.key','.pyc','.log','.ini','.idsig')
             z=zipfile.ZipInfo('FolioNest/'+name,tuple(map(int,meta['date'].split('-')))+(0,0,0))
             out.writestr(z,data,compress_type=zipfile.ZIP_DEFLATED,compresslevel=8)
+        if include_speech:
+            shared=base.parent/'SuiteKit/lvdou'
+            resources=[p for p in sorted(shared.iterdir()) if p.is_file() and not p.is_symlink()
+                       and p.suffix in {'.wasm','.mjs','.lvd','.zg2u','.txt'}]
+            assert {p.name for p in resources}=={
+                'assets.mjs','engine.mjs','pronunciation.mjs','numbers.mjs','NOTICE.txt',
+                'g2p.wasm','g2p.zg2u','lvdou.wasm','lvdou.lvd'}
+            for p in resources:
+                z=zipfile.ZipInfo('SuiteKit/lvdou/'+p.name,tuple(map(int,meta['date'].split('-')))+(0,0,0))
+                out.writestr(z,p.read_bytes(),compress_type=zipfile.ZIP_DEFLATED,compresslevel=8)
     with zipfile.ZipFile(target) as archive:assert archive.testzip() is None
 files={}
 for name in ('package.json','package-lock.json','README_cn.md','README_en.md','release.json','.gitignore','VERIFICATION.md'):
@@ -25,7 +35,7 @@ for name in ('art','src','scripts','android','windows','tests'):
             assert not f.is_symlink() and f.resolve().is_relative_to(base)
             files[f.relative_to(base).as_posix()]=f.read_bytes()
 source='FolioNest-'+v+'-source.zip'
-pack(folder/source,files)
+pack(folder/source,files,include_speech=True)
 binFiles={name:(folder/name).read_bytes() for name in ['FolioNest.exe',apk,source]}
 for name in ('README_cn.md','README_en.md','VERIFICATION.md'):
     binFiles[name]=files[name]

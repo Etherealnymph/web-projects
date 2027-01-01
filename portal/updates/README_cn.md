@@ -33,8 +33,9 @@
 [查看目录](https://github.com/Etherealnymph/web-projects/tree/main/portal/updates)
 
 <details>
-<summary>工程文件 · 23</summary>
+<summary>工程文件 · 24</summary>
 
+- [ClipNest.json](ClipNest.json)
 - [CodexSwitcher.json](CodexSwitcher.json)
 - [CourseFlow.json](CourseFlow.json)
 - [DeepSeekDSH.json](DeepSeekDSH.json)

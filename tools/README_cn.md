@@ -46,7 +46,7 @@
 
 ## 📦 下载中心
 
-22 款软件、3 个技能包和 4 份数学竞赛练习卷。安装 Android 应用选 APK，Windows 便携包请完整解压。
+23 款软件、3 个技能包和 4 份数学竞赛练习卷。安装 Android 应用选 APK，Windows 便携包请完整解压。
 
 [打开下载中心](https://etherealnymph.github.io/web-projects/portal/downloads.html) · [GitHub Releases](https://github.com/Etherealnymph/web-projects/releases) · [ZIP SHA-256](https://etherealnymph.github.io/web-projects/tools/SHA256SUMS) · [APK / MSI SHA-256](https://etherealnymph.github.io/web-projects/portal/assets/downloads/SHA256SUMS)
 
@@ -54,7 +54,7 @@
 
 | 项目 | 用途 | README | 直接下载 |
 | --- | --- | --- | --- |
-| <a href="https://etherealnymph.github.io/web-projects/portal/downloads.html#inkrun"><img src="../InkRun/art/inkrun.svg" alt="InkRun" width="27"></a> [InkRun](https://etherealnymph.github.io/web-projects/portal/downloads.html#inkrun) 1.4.0 | 从一段 Markdown 到一个能运行的网页，手机上就能写完。 | [中文](../InkRun/README_cn.md) · [EN](../InkRun/README_en.md) | [APK](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/InkRun-1.4.0.apk) · [ZIP](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/InkRun-1.4.0.zip) |
+| <a href="https://etherealnymph.github.io/web-projects/portal/downloads.html#inkrun"><img src="../InkRun/art/inkrun.svg" alt="InkRun" width="27"></a> [InkRun](https://etherealnymph.github.io/web-projects/portal/downloads.html#inkrun) 1.5.0 | 在手机上写代码、预览 Markdown 高亮与上下标，用绿豆 TTS 离线朗读。 | [中文](../InkRun/README_cn.md) · [EN](../InkRun/README_en.md) | [APK](https://github.com/Etherealnymph/web-projects/releases/download/packages-5b0cb9a7a952947a/InkRun-1-5-0-8ef0b9c74110483c.apk) · [ZIP](https://github.com/Etherealnymph/web-projects/releases/download/packages-5b0cb9a7a952947a/InkRun-1-5-0-0d2d2fd2cf6f7869.zip) |
 | <a href="https://etherealnymph.github.io/web-projects/portal/downloads.html#taskharbor"><img src="../TaskHarbor/art/icon.svg" alt="TaskHarbor" width="27"></a> [TaskHarbor](https://etherealnymph.github.io/web-projects/portal/downloads.html#taskharbor) 1.0.2 | 把今天的应用时长、流量和内存放在一张设备面板上。 | [中文](../TaskHarbor/README_cn.md) · [EN](../TaskHarbor/README_en.md) | [APK](https://etherealnymph.github.io/web-projects/portal/assets/downloads/TaskHarbor-1.0.2.apk) · [ZIP](https://etherealnymph.github.io/web-projects/tools/TaskHarbor-1.0.2.zip) |
 | <a href="https://etherealnymph.github.io/web-projects/portal/downloads.html#courseflow"><img src="../portal/assets/downloads/courseflow.png" alt="CourseFlow" width="27"></a> [CourseFlow](https://etherealnymph.github.io/web-projects/portal/downloads.html#courseflow) 1.3.3 | 把课表、待办和笔记排进同一天。 | [中文](guides/courseflow/README_cn.md) · [EN](guides/courseflow/README_en.md) | [APK](https://etherealnymph.github.io/web-projects/portal/assets/downloads/CourseFlow-1.3.3.apk) · [ZIP](https://etherealnymph.github.io/web-projects/tools/CourseFlow-1.3.3.zip) |
 | <a href="https://etherealnymph.github.io/web-projects/portal/downloads.html#insight"><img src="../portal/assets/downloads/guanlaninsight.png" alt="GuanlanInsight" width="27"></a> [GuanlanInsight](https://etherealnymph.github.io/web-projects/portal/downloads.html#insight) 1.4.5 | 在手机阅读体悟集，把可访问的文字整理成 Markdown。 | [中文](guides/insight/README_cn.md) · [EN](guides/insight/README_en.md) | [APK](https://etherealnymph.github.io/web-projects/portal/assets/downloads/GuanlanInsight-1.4.5.apk) · [ZIP](https://etherealnymph.github.io/web-projects/tools/GuanlanInsight-1.4.5.zip) |
@@ -65,7 +65,8 @@
 
 | 项目 | 用途 | README | 直接下载 |
 | --- | --- | --- | --- |
-| <a href="https://etherealnymph.github.io/web-projects/portal/downloads.html#folionest"><img src="../FolioNest/art/icon.svg" alt="FolioNest" width="27"></a> [FolioNest](https://etherealnymph.github.io/web-projects/portal/downloads.html#folionest) 1.2.0 | 把一本书和一块白板并排放好，读到哪里就记到哪里。 | [中文](../FolioNest/README_cn.md) · [EN](../FolioNest/README_en.md) | [APK](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/FolioNest-1-2-0-9eed612d9119d949.apk) · [ZIP](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/FolioNest-1-2-0-712b9fd89317647b.zip) |
+| <a href="https://etherealnymph.github.io/web-projects/portal/downloads.html#clipnest"><img src="ClipNest/web/mark.svg" alt="ClipNest" width="27"></a> [ClipNest](https://etherealnymph.github.io/web-projects/portal/downloads.html#clipnest) 1.1.0 | 本地保存文字和图片，按日期或关键词查找，收藏后可连续阅读。 | [中文](ClipNest/README.md) · [EN](ClipNest/README_en.md) | [APK](https://github.com/Etherealnymph/web-projects/releases/download/packages-5b0cb9a7a952947a/ClipNest-1-1-0-4e9b2649b3333ad5.apk) · [ZIP](https://etherealnymph.github.io/web-projects/tools/ClipNest-1.1.0-Windows-Android.zip) |
+| <a href="https://etherealnymph.github.io/web-projects/portal/downloads.html#folionest"><img src="../FolioNest/art/icon.svg" alt="FolioNest" width="27"></a> [FolioNest](https://etherealnymph.github.io/web-projects/portal/downloads.html#folionest) 1.3.0 | 用绿豆 TTS 离线听中文书，中英混读时自动切换语音。支持随页白板笔记。 | [中文](../FolioNest/README_cn.md) · [EN](../FolioNest/README_en.md) | [APK](https://github.com/Etherealnymph/web-projects/releases/download/packages-5b0cb9a7a952947a/FolioNest-1-3-0-1f14ec1066720e98.apk) · [ZIP](https://github.com/Etherealnymph/web-projects/releases/download/packages-5b0cb9a7a952947a/FolioNest-1-3-0-2a41ca64af4ee9df.zip) |
 | <a href="https://etherealnymph.github.io/web-projects/portal/downloads.html#pocketarcade"><img src="../portal/assets/downloads/pocketarcade.png" alt="PocketArcade" width="27"></a> [PocketArcade](https://etherealnymph.github.io/web-projects/portal/downloads.html#pocketarcade) 3.0.0 | 104 款离线游戏、55 个在线入口。新加入雾港搜撤、雪山剑战和空岛攻防。 | [中文](../PocketArcade/README_cn.md) · [EN](../PocketArcade/README_en.md) | [通用 APK](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/PocketArcade-3-0-0-aa3026de225e1c9d.apk) · [通用 ZIP](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/PocketArcade-3-0-0-046ddd320f07e6cf.zip)<br>[平板 APK](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/PocketArcadeTablet-3-0-0-b087f888e495d75c.apk) · [平板 ZIP](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/PocketArcadeTablet-3-0-0-01a0a9e41fca96c0.zip) |
 | <a href="https://etherealnymph.github.io/web-projects/portal/downloads.html#orbitpix"><img src="../OrbitPix/app/assets/icon-256.png" alt="OrbitPix" width="27"></a> [OrbitPix](https://etherealnymph.github.io/web-projects/portal/downloads.html#orbitpix) 2.1.1 | 让照片里的字变成文本，让视频里的字变成带时间戳的字幕。 | [中文](../OrbitPix/README_cn.md) · [EN](../OrbitPix/README_en.md) | [APK](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/OrbitPix-2.1.1.apk) · [ZIP](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/OrbitPix-2.1.1-Windows-Android.zip) |
 | <a href="https://etherealnymph.github.io/web-projects/portal/downloads.html#sakura"><img src="../portal/assets/downloads/sakuraroute.svg" alt="SakuraRoute" width="27"></a> [SakuraRoute](https://etherealnymph.github.io/web-projects/portal/downloads.html#sakura) 1.0.2 | 把域名与规则放在一起核对，改配置之前先看匹配结果。 | [中文](../SakuraRoute/README_cn.md) · [EN](../SakuraRoute/README_en.md) | [APK](https://etherealnymph.github.io/web-projects/portal/assets/downloads/SakuraRoute-1.0.2.apk) · [ZIP](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/SakuraRoute.zip) |
@@ -113,6 +114,8 @@
 <details>
 <summary>历史版本与其他 Release 附件</summary>
 
+- [FolioNest-1.2.0.apk](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/FolioNest-1-2-0-9eed612d9119d949.apk)
+- [FolioNest-1.2.0.zip](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/FolioNest-1-2-0-712b9fd89317647b.zip)
 - [FolioNest-1.1.0.apk](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/FolioNest-1.1.0.apk)
 - [PocketArcade-2.4.1.apk](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/PocketArcade-2.4.1.apk)
 - [PocketArcadeTablet-2.4.4.apk](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/PocketArcadeTablet-2.4.4.apk)
@@ -129,6 +132,8 @@
 - [FolioNest-1.0.3.zip](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/FolioNest-1.0.3.zip)
 - [FolioNest-1.0.4.apk](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/FolioNest-1.0.4.apk)
 - [FolioNest-1.0.4.zip](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/FolioNest-1.0.4.zip)
+- [InkRun-1.4.0.apk](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/InkRun-1.4.0.apk)
+- [InkRun-1.4.0.zip](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/InkRun-1.4.0.zip)
 - [InkRun-1.3.1.apk](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/InkRun-1.3.1.apk)
 - [InkRun-1.3.1.zip](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/InkRun-1.3.1.zip)
 - [PocketArcade-2.4.1-HarmonyTablet.apk](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/PocketArcade-2.4.1-HarmonyTablet.apk)
@@ -149,17 +154,18 @@
 
 [下载中心](../portal/downloads.html) · [返回首页](../index.html) · [ZIP 校验清单](SHA256SUMS)
 
-共 22 款软件，包括 6 款 Android 应用、5 款双端软件和 11 款 Windows 软件。下载中心另有 3 个技能包和 4 份数学竞赛练习卷。手机可直接安装 APK。Windows 请先完整解压 ZIP，保留程序旁的运行库和资源文件。
+共 23 款软件，包括 6 款 Android 应用、6 款双端软件和 11 款 Windows 软件。下载中心另有 3 个技能包和 4 份数学竞赛练习卷。手机可直接安装 APK。Windows 请先完整解压 ZIP，保留程序旁的运行库和资源文件。
 
 | 平台 | 软件包 | 用途 |
 | --- | --- | --- |
-| Android | [InkRun 1.4.0](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/InkRun-1.4.0.zip) · [APK](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/InkRun-1.4.0.apk) · [在线体验](../inkrun-online/index.html) | 文件名按 A–Z 自然排序，一键复制全文或当前段落，内置离线朗读。支持分章阅读、Markdown 和多语言编程。 |
+| Android | [InkRun 1.5.0](InkRun-1.5.0.zip) · [APK](../portal/assets/downloads/InkRun-1.5.0.apk) · [在线体验](../inkrun-online/index.html) | 用 ==高亮==、下划线、删除线和上下标排版 Markdown。支持绿豆 TTS 离线朗读、段落复制、网页预览和多语言编程。 |
 | Android | [TaskHarbor 1.0.2](TaskHarbor-1.0.2.zip) · [APK](../portal/assets/downloads/TaskHarbor-1.0.2.apk) | 查看应用时长、流量与内存。授权 Shizuku 后可查看驻留进程并确认结束任务。 |
 | Android | [CourseFlow 1.3.3](CourseFlow-1.3.3.zip) · [APK](../portal/assets/downloads/CourseFlow-1.3.3.apk) | 查看课表，管理日程、笔记和待办。 |
 | Android | [GuanlanInsight 1.4.5](GuanlanInsight-1.4.5.zip) · [APK](../portal/assets/downloads/GuanlanInsight-1.4.5.apk) | 阅读体悟集、整理心得，按访问权限批量导出 Markdown，一键返回观澜。 |
 | Android | [DimScreen 1.1.3](DimScreen-1.1.3.zip) · [APK](../portal/assets/downloads/DimScreen-1.1.3.apk) | 通过悬浮球、快捷开关或桌面图标锁屏。 |
 | Android | [DimTap 1.1.3](DimTap-1.1.3.zip) · [APK](../portal/assets/downloads/DimTap-1.1.3.apk) | 轻触图标锁屏，长按调整显示设置。 |
-| Windows 与 Android | [FolioNest 1.2.0](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/FolioNest-1-2-0-712b9fd89317647b.zip) · [APK](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/FolioNest-1-2-0-9eed612d9119d949.apk) · [在线体验](../FolioNest/index.html) · [试听中英混读](../SuiteKit/previews/FolioNest-1.2.0.wav) | 内置中英文离线朗读，混排时自动切换。英文按句连读，中文优化多音字、轻声和停顿。可选英文男声或女声，支持选文朗读、跨章听书和白板笔记。 |
+| Windows 与 Android | [ClipNest 1.1.0](ClipNest-1.1.0-Windows-Android.zip) · [APK](../portal/assets/downloads/ClipNest-1.1.0.apk) | 在本机保存复制的文字和图片，按日期、类型或关键词查找。支持收藏、分类与 Markdown 连续阅读。适用于 Windows 10/11 x64 和 Android 10 及以上。 |
+| Windows 与 Android | [FolioNest 1.3.0](FolioNest-1.3.0.zip) · [APK](../portal/assets/downloads/FolioNest-1.3.0.apk) · [在线体验](../FolioNest/index.html) · [试听中英混读](../SuiteKit/previews/FolioNest-1.3.0.wav) | 绿豆 TTS 离线朗读中文，中英混排时自动切换语音。英文可选男声或女声，支持选文朗读、跨章听书和白板笔记。 |
 | Windows 与 Android | [PocketArcade 通用版 3.0.0 ZIP](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/PocketArcade-3-0-0-046ddd320f07e6cf.zip) · [鸿蒙平板版 3.0.0](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/PocketArcadeTablet-3-0-0-b087f888e495d75c.apk) · [平板版 ZIP](https://etherealnymph.github.io/web-projects/portal/downloads.html#pocketarcade-tablet) · [通用版 APK](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/PocketArcade-3-0-0-aa3026de225e1c9d.apk) · [在线试玩](../PocketArcade/web/index.html) | 新增雾港搜撤、雪山剑战和空岛卡组攻防，支持触控与键鼠，内置可调配乐。通用版 104 款离线游戏、55 个在线入口，白底图标平板版 103 款、54 个入口。 |
 | Windows 与 Android | [OrbitPix 2.1.1](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/OrbitPix-2.1.1-Windows-Android.zip) · [APK](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/OrbitPix-2.1.1.apk) · [视频剪辑](../OrbitPix/app/index.html#video) | 照片和视频画面离线识字，可提取字幕或接入语音转写。支持图像处理、多角度建模、剪辑、配音与双语字幕。 |
 | Windows 与 Android | [SakuraRoute 1.0.2](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/SakuraRoute.zip) · [APK](../portal/assets/downloads/SakuraRoute-1.0.2.apk) | 管理网站分流规则，查询域名解析地址和 IP 属地。手机端可导入、合并、另存配置。 |
@@ -178,7 +184,7 @@
 
 ## 检查更新
 
-各软件在「设置」「显示设置」「偏好设置」或游戏内的设置面板提供「检查更新」。第一次请直接覆盖安装带有此入口的新版。请先保存正在编辑的内容。
+ClipNest 请在下载中心手动下载新版。其他软件在「设置」「显示设置」「偏好设置」或游戏内的设置面板提供「检查更新」。第一次请直接覆盖安装带有此入口的新版。请先保存正在编辑的内容。
 
 - Android 和能安装 APK 的 HarmonyOS 支持下载新版或选择本地 APK。系统可能提示允许当前应用安装软件。更新器先核对包名、版本与签名，交给系统确认覆盖安装。签名或包名不同请保留原安装，不要卸载。
 - Windows 优先核对发布清单的签名和安装包摘要。便携版选择「退出后安装」，关闭原应用（包括托盘）后自动替换程序文件。DshPetHud 安装版使用 MSI 向导。程序以管理员身份运行时，请改用普通权限安装更新。
@@ -187,14 +193,14 @@
 
 ## Codex 技能
 
-[技能合集](analogic-skills.zip) · [游戏开发](game.zip) · [图标与软件界面](icon-palette.zip)。合集已包含两个单项包。校验清单覆盖当前下载页的 26 个 ZIP，包括 PocketArcade 单独打包的平板版。旧版本仍可按原链接下载。
+[技能合集](analogic-skills.zip) · [游戏开发](game.zip) · [图标与软件界面](icon-palette.zip)。合集已包含两个单项包。校验清单覆盖当前下载页的 27 个 ZIP，包括 PocketArcade 单独打包的平板版。旧版本仍可按原链接下载。
 
 ## 校验下载
 
 在下载目录打开 PowerShell，运行以下命令，将结果与 [SHA256SUMS](SHA256SUMS) 中同名文件的一行比较。[独立安装包校验清单](../portal/assets/downloads/SHA256SUMS)列出 APK、MSI 和便携版 ZIP，也可以在[下载中心](../portal/downloads.html)页底查看。
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath .\InkRun-1.4.0.zip
+Get-FileHash -Algorithm SHA256 -LiteralPath .\InkRun-1.5.0.zip
 ```
 
 ## 作者信息
@@ -209,7 +215,7 @@ Get-FileHash -Algorithm SHA256 -LiteralPath .\InkRun-1.4.0.zip
 | Inkdeck | 偏好设置、关于 |
 | PermElevationTool | 主窗口底部 |
 | TaskHarbor、SakuraRoute、CodexSwitcher、LayerPin | 设置 |
-| FolioNest、InkRun、OrbitPix、StreamHarbor | 设置 |
+| ClipNest、FolioNest、InkRun、OrbitPix、StreamHarbor | 设置 |
 | Starbloom、Field Drift、SimQuest、PocketArcade、Riftwing | 游戏设置 |
 | GitHub Deploy、DeepSeekDSH | 设置或作者按钮 |
 

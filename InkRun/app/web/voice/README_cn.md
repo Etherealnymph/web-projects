@@ -37,14 +37,15 @@
 
 ## 下载 · InkRun · 安卓编辑器
 
-[APK](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/InkRun-1.4.0.apk) · [ZIP](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/InkRun-1.4.0.zip)
+[APK](https://github.com/Etherealnymph/web-projects/releases/download/packages-5b0cb9a7a952947a/InkRun-1-5-0-8ef0b9c74110483c.apk) · [ZIP](https://github.com/Etherealnymph/web-projects/releases/download/packages-5b0cb9a7a952947a/InkRun-1-5-0-0d2d2fd2cf6f7869.zip)
 
 [下载中心](https://etherealnymph.github.io/web-projects/portal/downloads.html)
 
 <details>
-<summary>工程文件 · 2</summary>
+<summary>工程文件 · 3</summary>
 
-- [NOTICE.txt](NOTICE.txt)
+- [Lvdou TTS · NOTICE.txt](../../../../SuiteKit/lvdou/NOTICE.txt)
+- [voice.js](voice.js)
 - [worker.js](worker.js)
 
 </details>

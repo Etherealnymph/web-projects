@@ -1,5 +1,19 @@
 # 更新与数据保留测试
 
+## ClipNest 1.1.0、InkRun 1.5.0 与 FolioNest 1.3.0 · 2027-01-01
+
+ClipNest 运行核心、阅读模式、桌面和移动布局检查，以及 Windows 原生测试。两款阅读器验证中文语音、暂停、续播和中英文混排，InkRun 另测 Markdown 排版、转义、代码块和原文复制。网页更新测试覆盖当前版本、旧版本、产品与日期异常、断网重试和手动打开下载页。
+
+下载中心有 23 款软件。通用版和平板版 PocketArcade 各有一份更新清单，共 24 份。ClipNest 1.1.0 从下载中心手动更新。核对 27 个 ZIP 与 15 个独立下载文件的 SHA-256，检查 APK 签名和 Windows 清单签名。移动端界面与长按使用 Chromium 模拟，未作实体设备安装测试。
+
+从首页搜索「剪贴板」并用键盘进入下载中心，验证 320、360、390、768、842、1080 和 1366 像素宽度下的入口与排版。三个应用的 APK 和 ZIP 经浏览器下载后与校验清单逐一匹配。Windows 安装测试在临时目录中验证了 FolioNest 的程序替换和数据保留。ClipNest 的 EXE 与 APK 与迁移前的文件一致。
+
+### 游戏页面长按
+
+在四个仓库同级的工作区，从 `web-projects` 运行 `python -B SuiteKit/game-controls.py`，检查游戏页、单文件版、PocketArcade 两个版本及其指向的本地页面。修改 `web-games/game-controls.js` 后，可以加 `--write` 同步引用和内嵌脚本。
+
+`python -B portal/tests/game_controls.py` 在本地启动测试服务器，阻止外部请求。此次覆盖 61 个页面的 3,506 个按钮和画布，另测动态控件、输入框选择、拖动和可编辑文本。7 次模拟触屏长按持续 820 毫秒。自由航行的左转键在按住期间保持转向，松开后复位。外部站点的游戏由各自站点维护。
+
 ## PocketArcade 3.0.0 · 2026-12-29
 
 [远征玩法](../PocketArcade/README_cn.md) · [验证步骤](../PocketArcade/TESTING.md) · [平板版](../PocketArcade/tablet/README_cn.md)

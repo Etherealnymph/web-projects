@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  <a href="https://etherealnymph.github.io/web-projects/FolioNest/"><img src="https://img.shields.io/badge/%E5%8F%91%E5%B8%83%E7%89%88-v1.2.0-296bd7" alt="1.2.0"></a>
+  <a href="https://etherealnymph.github.io/web-projects/FolioNest/"><img src="https://img.shields.io/badge/%E5%8F%91%E5%B8%83%E7%89%88-v1.3.0-296bd7" alt="1.3.0"></a>
   <a href="https://github.com/Etherealnymph/web-projects"><img src="https://img.shields.io/github/stars/Etherealnymph/web-projects?style=flat" alt="GitHub Stars"></a>
   <a href="https://github.com/Etherealnymph/web-projects/releases"><img src="https://img.shields.io/github/downloads/Etherealnymph/web-projects/total?color=13866f" alt="主站 Releases 总下载量"></a>
   <a href="https://etherealnymph.github.io/web-projects/FolioNest/"><img src="https://img.shields.io/badge/%E5%B9%B3%E5%8F%B0-Web%20%2B%20Win%20%2B%20Android-067998" alt="Web + Win + Android"></a>
@@ -36,12 +36,14 @@
 
 ## 下载
 
-**已发布 1.2.0**　[APK](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/FolioNest-1-2-0-9eed612d9119d949.apk) · [ZIP](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/FolioNest-1-2-0-712b9fd89317647b.zip)
+**当前版本 1.3.0**　[APK](https://github.com/Etherealnymph/web-projects/releases/download/packages-5b0cb9a7a952947a/FolioNest-1-3-0-1f14ec1066720e98.apk) · [ZIP](https://github.com/Etherealnymph/web-projects/releases/download/packages-5b0cb9a7a952947a/FolioNest-1-3-0-2a41ca64af4ee9df.zip)
 
 
 <details>
 <summary>历史版本与其他 Release 附件</summary>
 
+- [FolioNest-1.2.0.apk](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/FolioNest-1-2-0-9eed612d9119d949.apk)
+- [FolioNest-1.2.0.zip](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/FolioNest-1-2-0-712b9fd89317647b.zip)
 - [FolioNest-1.1.0.apk](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/FolioNest-1.1.0.apk)
 - [FolioNest-1.1.0.zip](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/FolioNest-1.1.0.zip)
 
@@ -67,7 +69,7 @@
 
 先用随书示例试试跨书对读，再在白板上圈出两段文字的差异。网页版书库保存在当前浏览器，换设备前请导出备份。
 
-[中英混读](../SuiteKit/previews/FolioNest-1.2.0.wav) · [英文男声](../SuiteKit/previews/FolioNest-English-M2-1.2.0.wav) · [验证记录](VERIFICATION.md) · [原项目说明](#reference)
+[中英混读](../SuiteKit/previews/FolioNest-1.3.0.wav) · [英文男声](../SuiteKit/previews/FolioNest-English-M2-1.3.0.wav) · [验证记录](VERIFICATION.md) · [原项目说明](#reference)
 
 <a name="children"></a>
 
@@ -86,7 +88,7 @@
 <details>
 <summary>工程详解与使用记录</summary>
 
-图书馆、双开阅读、白板笔记与 AI 找书。版本号 1.2.0　更新日期 2026-12-28　[作者 Etherealnymph](https://etherealnymph.github.io/web-projects/index.html)
+图书馆、双开阅读、白板笔记与 AI 找书。版本号 1.3.0　更新日期 2027-01-01　[作者 Etherealnymph](https://etherealnymph.github.io/web-projects/index.html)
 
 ## 从书架开始
 
@@ -98,14 +100,14 @@
 
 在阅读页点「听」或扬声器，从当前页连续往后读。只想听一句话时，选中文字，点选文工具条上的扬声器。朗读栏可以暂停、继续或停止。切到后台时停止播放。
 
-在「设置 → 听读语音」中选择「内置双语」，可分别试听中文段落、英文段落和中英混读。默认使用普通话女声和英文女声，也可以换成英文男声。语速、音调和句间停顿分别调整。点「恢复默认语音」可恢复内置双语、原速、原调和 0.28 秒句间停顿。朗读范围可选「从本页连续读」或「只读本页」。
+在「设置 → 听读语音」中选择「内置双语」，可分别试听中文段落、英文段落和中英混读。默认使用绿豆 TTS 普通话与英文女声，也可以换成英文男声。语速、音调和句间停顿分别调整。点「恢复默认语音」可恢复内置双语、原速、原调和 0.28 秒句间停顿。朗读范围可选「从本页连续读」或「只读本页」。
 
 - 中英混排会按段落里的实际语言切换。英文结合单词、上下文和重音合成，PDF、AI 等首字母缩写仍会念字母。中文处理常见多音词、轻声、变调、日期、时间、百分数和单位。长句优先在分句或词语之间换段。
-- Windows 和 Android 安装包已包含语音模型和词典，合计约 11.8 MB，无需另装插件。网页版首次朗读会按需加载本站的语音资源。内置朗读在本机合成，无需把书稿传给语音服务。
+- Windows 和 Android 安装包已包含语音模型和词典，无需另装插件。网页版首次朗读会按需加载本站的语音资源。内置朗读在本机合成，无需把书稿传给语音服务。
 - 如果选择「系统语音」，会尝试设备已安装的本地语音。缺少合适语言或引擎启动失败时，从当前句改用内置语音。系统语音的音色、暂停方式和句间停顿由设备决定。
 - 读扫描版 PDF 前请先做「扫描页识别」。识别错字、外文人名和生僻多音字可能影响读音。老设备或较长的首句可能需要多等几秒。
 
-英文使用 [tiny-voca](https://github.com/n4ze3m/tiny-voca) 和 dizione，普通话使用 [tiny-voca-chinese](https://github.com/AllenReder/tiny-voca-chinese) 与 [pinyin-pro](https://github.com/zh-lx/pinyin-pro)。模型、词典和代码的来源与许可见 [语音资源说明](src/voice/NOTICE.txt) 及设置中的第三方许可。
+英文使用 [tiny-voca](https://github.com/n4ze3m/tiny-voca) 和 dizione，普通话使用 [绿豆 TTS](https://github.com/di404/lvdou-tts) 与 [pinyin-pro](https://github.com/zh-lx/pinyin-pro)。模型、词典和代码的来源与许可见 [语音资源说明](src/voice/NOTICE.txt)、[绿豆 TTS 说明](../SuiteKit/lvdou/NOTICE.txt)及设置中的第三方许可。绿豆 TTS 的语音与拼音模型仅供非商业使用，再分发时须保留[授权说明与来源](https://github.com/di404/lvdou-tts/blob/69cd1b8e7e2e29ae8621d37aa70061d2e20c455a/MODEL_LICENSE.md)及第三方许可。商用须另行取得授权。
 
 ## 白板和课堂笔记
 
@@ -130,7 +132,7 @@ Windows 版会校验发布签名和安装包，点击「退出后安装」后请
 ## 开始阅读
 
 - Windows x64 解压后运行 `FolioNest.exe`。需要 .NET Framework 4.8 和 Edge WebView2 Runtime。书库位于系统「文档」下的 `FolioNest` 文件夹。
-- 安卓手机和可以安装 APK 的 HarmonyOS 平板安装 `FolioNest-1.2.0.apk`。最低 Android 8，建议更新系统 WebView。首次导入按提示选定一个允许写入的普通文件夹，例如 Documents。程序会在其中创建 `FolioNest`。选择后请保留目录访问权限。
+- 安卓手机和可以安装 APK 的 HarmonyOS 平板安装 `FolioNest-1.3.0.apk`。最低 Android 8，建议更新系统 WebView。首次导入按提示选定一个允许写入的普通文件夹，例如 Documents。程序会在其中创建 `FolioNest`。选择后请保留目录访问权限。
 - [网页入口](https://etherealnymph.github.io/web-projects/FolioNest/) 使用本机浏览器的 IndexedDB。可将项目的 `index.html` 和整个 `public/` 放在同一个 HTTPS 子目录。页面不需要后端。请勿双击 HTML 打开。网页保留原件，清除网站数据会删除网页书库，换设备前请导出重要笔记。
 - 每台设备和每个浏览器配置独立存储。没有自动上传与云端同步。安装版与网页版均可离线索引，网页版首次加载需要网页资源。
 
@@ -193,7 +195,7 @@ pwsh -NoProfile -File scripts/android.ps1 -SkipBundle
 python scripts/release.py
 ```
 
-常规构建直接校验并使用仓库内的语音文件。若要重建模型包，按 [语音资源说明](src/voice/NOTICE.txt) 中的固定版本取得两个源文件。安装 NumPy，执行 `python scripts/voicebank.py tiny-voca-js.gguf zh5m_female.safetensors`。重建可选的 WebAssembly 内核可参考 `src/voice/kernels.c` 和 `src/voice/scalar.c` 文件开头的 Zig 0.14.1 编译命令。更换模型或内核时需同步核对构建脚本的 SHA-256。
+从源码包解压时保留并列的 FolioNest 和 SuiteKit 目录。常规构建校验并使用本地文件，包括 `SuiteKit/lvdou` 下的中文语音模型和注音组件。若要重建英文模型包，按 [语音资源说明](src/voice/NOTICE.txt) 中的固定版本取得英文模型，安装 NumPy 后执行 `python scripts/voicebank.py tiny-voca-js.gguf`。重建可选的 WebAssembly 内核可参考 `src/voice/kernels.c` 和 `src/voice/scalar.c` 文件开头的 Zig 0.14.1 编译命令。更换模型或内核时需同步核对构建脚本的 SHA-256。
 
 本次 Android 构建使用 JDK 17 和本机 Android 34 的编译工具，目标版本仍为 API 34。可通过环境变量 `FOLIO_BUILD_TOOLS` 和 `FOLIO_ANDROID_JAR` 分别指定工具目录和平台 android.jar。
 

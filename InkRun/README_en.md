@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  <a href="https://etherealnymph.github.io/web-projects/inkrun-online/"><img src="https://img.shields.io/badge/Release-v1.4.0-296bd7" alt="1.4.0"></a>
+  <a href="https://etherealnymph.github.io/web-projects/inkrun-online/"><img src="https://img.shields.io/badge/Release-v1.5.0-296bd7" alt="1.5.0"></a>
   <a href="https://github.com/Etherealnymph/web-projects"><img src="https://img.shields.io/github/stars/Etherealnymph/web-projects?style=flat" alt="GitHub Stars"></a>
   <a href="https://github.com/Etherealnymph/web-projects/releases"><img src="https://img.shields.io/github/downloads/Etherealnymph/web-projects/total?color=13866f" alt="All main repository release downloads"></a>
   <a href="https://etherealnymph.github.io/web-projects/inkrun-online/"><img src="https://img.shields.io/badge/Platform-Web%20%2B%20Android-067998" alt="Web + Android"></a>
@@ -36,11 +36,13 @@
 
 ## Downloads
 
-[APK](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/InkRun-1.4.0.apk) · [ZIP](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/InkRun-1.4.0.zip)
+[APK](https://github.com/Etherealnymph/web-projects/releases/download/packages-5b0cb9a7a952947a/InkRun-1-5-0-8ef0b9c74110483c.apk) · [ZIP](https://github.com/Etherealnymph/web-projects/releases/download/packages-5b0cb9a7a952947a/InkRun-1-5-0-0d2d2fd2cf6f7869.zip)
 
 <details>
 <summary>Older versions and additional release assets</summary>
 
+- [InkRun-1.4.0.apk](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/InkRun-1.4.0.apk)
+- [InkRun-1.4.0.zip](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/InkRun-1.4.0.zip)
 - [InkRun-1.3.1.apk](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/InkRun-1.3.1.apk)
 - [InkRun-1.3.1.zip](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/InkRun-1.3.1.zip)
 
@@ -54,6 +56,10 @@
 </p>
 
 ## Start here
+
+Write `==highlights==`, `++underlines++`, `~~deletions~~`, `x^2^` or `H~2~O` and open the reader to see the result. Code spans and fenced blocks retain the original characters.
+
+The Mandarin voice uses [Lvdou TTS](https://github.com/di404/lvdou-tts) locally. Keep the sibling `SuiteKit/lvdou` folder when building from source. The voice and pronunciation models are for non-commercial use. Retain the [model notice, attribution and third-party licenses](../SuiteKit/lvdou/NOTICE.txt) when redistributing them. Commercial use requires separate clearance.
 
 Run a sample in the browser, then sort files by name on Android. Copy a single paragraph or use offline narration for a long document.
 

@@ -446,7 +446,13 @@ SOFTWARE.
 #bookPage :is(th,td){border:1px solid var(--muted);padding:.2em .55em}
 #bookPage code{font:.9em/1.6 var(--mono)}
 #bookPage pre{background:var(--chrome);color:var(--text);padding:1em;border-radius:.8em;overflow:auto;white-space:pre}
-#bookPage mark{background:#ffe083;color:#382601}#bookPage mark.hit{background:#ee8832;color:#1a0f03}
+#bookPage mark,.cm-content .md-highlight{background:#ffe79b;color:#382601;border-radius:.15em}
+[data-theme=dark] :is(#bookPage mark,.cm-content .md-highlight){background:#74541b;color:#fff3c4}
+#bookPage mark :is(strong,em,a){color:inherit}
+#bookPage ins{text-underline-offset:.18em}
+#bookPage :is(sup,sub){font-size:.76em;line-height:0}
+#bookPage mark.searchMatch{background:#a6e7fc;color:#092e50}
+#bookPage mark.searchMatch.hit{background:#ffac5e;color:#271707;outline:2px solid currentColor}
 #mdbar{min-width:0;overflow-x:auto;gap:2px;padding:0 8px;background:var(--paper);scrollbar-width:thin}
 #workspace.expanded #mdbar{display:none}
 #mdbar button{font-size:.84em;min-height:36px}

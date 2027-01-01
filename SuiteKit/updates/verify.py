@@ -58,6 +58,13 @@ def verify(stage):
                 assert pe_version(exe)==a['version'],name
                 if name in ('Inkdeck','GitHubDeploy'):
                     assert any(n.endswith('/UpdateClient/UpdateAgent.exe') for n in z.namelist())
+                elif name=="ClipNest":
+                    # Manual-upgrade package. Compare the release metadata
+                    # embedded in the EXE with the web assets inside the APK.
+                    from io import BytesIO
+                    with zipfile.ZipFile(BytesIO(z.read("ClipNest/dist/ClipNest.apk"))) as apk:
+                        metadata=apk.read("assets/release.json")
+                        assert metadata in exe and json.loads(metadata)["version"]==a["version"]
                 elif name=="SakuraRoute":
                     assert "SakuraRoute/src/UpdateClient/UpdateAgent.exe" in z.namelist()
                 else:

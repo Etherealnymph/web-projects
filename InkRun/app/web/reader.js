@@ -1,5 +1,8 @@
 import {narrate,pauseVoice,speaking,stopVoice} from './voice/voice.js';
 import MarkdownIt from 'markdown-it';
+import {pairedMarkup} from './markup.js';
+import superscript from 'markdown-it-sup';
+import subscript from 'markdown-it-sub';
 import purify from 'dompurify';
 import {ext} from './files.js';
 
@@ -20,10 +23,13 @@ export const byName=(a,b)=>{
   return x.rank-y.rank||order.compare(x.stem,y.stem)||order.compare(x.name,y.name)||
     (a.name<b.name?-1:a.name>b.name?1:0);
 };
-const md=new MarkdownIt({html:false,linkify:true,typographer:false,breaks:true});
+const md=new MarkdownIt({html:false,linkify:true,typographer:false,breaks:true})
+  .use(pairedMarkup).use(superscript).use(subscript);
 md.renderer.rules.image=(tokens,i)=>md.utils.escapeHtml('〔'+(tokens[i].content||'插图')+'〕');
 const syntax=[
   ['标题','## ','','小标题'],['粗体','**','**','重点'],['斜体','*','*','斜体'],
+  ['高亮','==','==','重点'],['下划线','++','++','补充'],['删除线','~~','~~','删除'],
+  ['上标','^','^','2'],['下标','~','~','2'],
   ['列表','- ','','条目'],['引用','> ','','引文'],['行内代码','\x60','\x60','代码'],
   ['链接','[','](https://)','链接文字'],['代码块','\n\x60\x60\x60\n','\n\x60\x60\x60\n','代码']
 ];
@@ -226,7 +232,7 @@ export function reader({copy,speed,tabs,current,select,sourceFor,schedule,open,i
       const s=node.data,fold=s.toLowerCase();let start=0,k;
       const f=document.createDocumentFragment();
       while(marks.length<1000&&(k=fold.indexOf(q,start))>=0){
-        const m=document.createElement('mark');m.textContent=s.slice(k,k+q.length);marks.push(m);
+        const m=document.createElement('mark');m.className='searchMatch';m.textContent=s.slice(k,k+q.length);marks.push(m);
         f.append(s.slice(start,k),m);start=k+q.length;
       }
       if(start){f.append(s.slice(start));node.replaceWith(f);}

@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  <a href="https://etherealnymph.github.io/web-projects/FolioNest/"><img src="https://img.shields.io/badge/Release-v1.2.0-296bd7" alt="1.2.0"></a>
+  <a href="https://etherealnymph.github.io/web-projects/FolioNest/"><img src="https://img.shields.io/badge/Release-v1.3.0-296bd7" alt="1.3.0"></a>
   <a href="https://github.com/Etherealnymph/web-projects"><img src="https://img.shields.io/github/stars/Etherealnymph/web-projects?style=flat" alt="GitHub Stars"></a>
   <a href="https://github.com/Etherealnymph/web-projects/releases"><img src="https://img.shields.io/github/downloads/Etherealnymph/web-projects/total?color=13866f" alt="All main repository release downloads"></a>
   <a href="https://etherealnymph.github.io/web-projects/FolioNest/"><img src="https://img.shields.io/badge/Platform-Web%20%2B%20Win%20%2B%20Android-067998" alt="Web + Win + Android"></a>
@@ -36,12 +36,14 @@
 
 ## Downloads
 
-**Published 1.2.0**　[APK](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/FolioNest-1-2-0-9eed612d9119d949.apk) · [ZIP](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/FolioNest-1-2-0-712b9fd89317647b.zip)
+**Version 1.3.0**　[APK](https://github.com/Etherealnymph/web-projects/releases/download/packages-5b0cb9a7a952947a/FolioNest-1-3-0-1f14ec1066720e98.apk) · [ZIP](https://github.com/Etherealnymph/web-projects/releases/download/packages-5b0cb9a7a952947a/FolioNest-1-3-0-2a41ca64af4ee9df.zip)
 
 
 <details>
 <summary>Older versions and additional release assets</summary>
 
+- [FolioNest-1.2.0.apk](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/FolioNest-1-2-0-9eed612d9119d949.apk)
+- [FolioNest-1.2.0.zip](https://github.com/Etherealnymph/web-projects/releases/download/packages-068cfcdd8d2e33b5/FolioNest-1-2-0-712b9fd89317647b.zip)
 - [FolioNest-1.1.0.apk](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/FolioNest-1.1.0.apk)
 - [FolioNest-1.1.0.zip](https://github.com/Etherealnymph/web-projects/releases/download/downloads-20261228/FolioNest-1.1.0.zip)
 
@@ -65,9 +67,11 @@
 
 ## Start here
 
+The Mandarin voice uses [Lvdou TTS](https://github.com/di404/lvdou-tts) locally. English narration offers two voices and switches automatically in mixed text. Keep the sibling `SuiteKit/lvdou` folder when building from source. The voice and pronunciation models are for non-commercial use. Retain the [model notice, attribution and third-party licenses](../SuiteKit/lvdou/NOTICE.txt) when redistributing them. Commercial use requires separate clearance.
+
 Open two sample books and note a difference on the whiteboard. The web library lives in this browser, so export a backup before moving to another device.
 
-[Bilingual narration](../SuiteKit/previews/FolioNest-1.2.0.wav) · [English narration](../SuiteKit/previews/FolioNest-English-M2-1.2.0.wav) · [Test notes](VERIFICATION.md) · [Project notes](README_cn.md#reference)
+[Bilingual narration](../SuiteKit/previews/FolioNest-1.3.0.wav) · [English narration](../SuiteKit/previews/FolioNest-English-M2-1.3.0.wav) · [Test notes](VERIFICATION.md) · [Project notes](README_cn.md#reference)
 
 <a name="children"></a>
 

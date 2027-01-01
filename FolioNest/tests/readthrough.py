@@ -14,7 +14,7 @@ with browser() as (b,url):
           return real.call(this,this.context.currentTime+.015)
         }""")
         requests=[]
-        p.on('request',lambda r:requests.append(r.url) if 'voice-zh.bin' in r.url else None)
+        p.on('request',lambda r:requests.append(r.url) if 'lvdou.lvd' in r.url else None)
         p.goto(url+'FolioNest/')
         p.click('.shelfTop .main')
         with p.expect_file_chooser() as c:p.click('dialog .actions button')

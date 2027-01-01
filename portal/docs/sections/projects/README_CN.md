@@ -36,7 +36,7 @@
 
 [GitHub Pages](https://etherealnymph.github.io/web-projects/portal/projects.html) · [分区源码](../../../projects.html) · [本地打开](http://127.0.0.1:8123/web-projects/portal/projects.html)
 
-## 项目清单 (49)
+## 项目清单 (50)
 
 部分项目含多个入口，每张卡片计数一次。知集、博客和行情服务需要单独启动，详见[本地启动指南](../../../local-services.html)。
 
@@ -47,9 +47,10 @@
 | Hexbloom | 在六角花园布置种子，争夺花心。 | [打开](../../../../PocketArcade/web/extra/hex.html) · [说明](../../../../PocketArcade/README_cn.md) |
 | Cellarium · 生命游戏 | 并排比较两种细胞演化规则，沿种群曲线回到任意一代。 | [打开](https://etherealnymph.github.io/web-games/cellarium/index.html) · [说明](https://github.com/Etherealnymph/web-games/blob/main/cellarium/README_cn.md) |
 | OrbitPix · 影像工作室 | 离线提取照片、视频中的文字。剪辑、拼接视频，插入封面，生成双语字幕和离线配音。支持照片建模、抠图、修补和放大。 | [打开](../../../../OrbitPix/app/index.html) · [说明](../../../../OrbitPix/README_cn.md) |
-| 下载中心 | 下载 22 款软件、3 个技能包和 4 份数学竞赛练习卷，按平台选择安装包或源码。 | [打开](../../../../portal/downloads.html) · [说明](../../../../tools/README_cn.md) |
-| FolioNest | 中英文离线听书、跟手翻页和 AI 找书。可朗读选文、切换英文音色，支持分层白板与随页录音。 | [打开](../../../../FolioNest/index.html) · [说明](../../../../FolioNest/README_cn.md) |
-| InkRun · 文档与代码编辑器 | 按文件名 A–Z 排序，一键复制全文或段落，离线朗读、写 Markdown、预览网页和运行代码。 | [打开](../../../../inkrun-online/index.html) · [说明](../../../../InkRun/README_cn.md) |
+| 下载中心 | 下载 23 款软件、3 个技能包和 4 份数学竞赛练习卷，按平台选择安装包或源码。 | [打开](../../../../portal/downloads.html) · [说明](../../../../tools/README_cn.md) |
+| ClipNest · 剪贴板管理器 | 按日期、类别或关键词检索文字和图片，连续阅读收藏的 Markdown 片段。 | [下载](../../../../portal/downloads.html#clipnest) · [说明](../../../../tools/ClipNest/README.md) |
+| FolioNest | 用绿豆 TTS 离线听中文书，中英混读时自动切换语音。可朗读选文、切换英文音色，支持分层白板与随页录音。 | [打开](../../../../FolioNest/index.html) · [说明](../../../../FolioNest/README_cn.md) |
+| InkRun · 文档与代码编辑器 | 查看 Markdown 高亮、下划线与上下标，用绿豆 TTS 离线朗读，也可预览网页和运行代码。 | [打开](../../../../inkrun-online/index.html) · [说明](../../../../InkRun/README_cn.md) |
 | LayerPin | 固定任意窗口，在可独立置顶的内嵌浏览器中查看网页。 | [打开](../../../../portal/downloads.html#layerpin) · [说明](../../../../tools/README_cn.md) |
 | StreamHarbor | 在 Windows 或 Android 上解析视频链接，下载到本机。 | [打开](../../../../portal/downloads.html#streamharbor) · [说明](../../../../streamharbor/README_cn.md) |
 | 票匣 · 发票工作台 | 规范 PDF 发票名称、按限额凑票，用已报销金额查找可能遗漏的发票。 | [源码](../../../../invoice-studio/index.html) · [说明](../../../../invoice-studio/README_cn.md) |
