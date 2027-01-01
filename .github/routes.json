@@ -222,6 +222,15 @@
       "platform": "web",
       "version": "1.1.0"
     },
+    "number-sense-trainer/version.json": {
+      "app": "number-sense-trainer",
+      "channel": "stable",
+      "date": null,
+      "notes": "新增物理直觉、看图估测、单位换算、变式实验和物理图鉴。",
+      "page": "https://etherealnymph.github.io/web-education/number-sense-trainer/",
+      "platform": "web",
+      "version": "1.1.0"
+    },
     "railvista/version.json": {
       "channel": "stable",
       "date": "2026-12-27",
@@ -248,11 +257,11 @@
     },
     "uestc-shahe/version.json": {
       "channel": "stable",
-      "date": "2026-12-29",
+      "date": "2026-12-30",
       "id": "uestc-shahe",
-      "note": "从沙河西门看两座老系楼。主楼和图书馆都可从两侧进出。穿过阳光餐厅，到北区 13 栋看六人间上铺。",
+      "note": "移开北区小花园挡住返程的灌木。绕过花坛和山石后可以沿原路走回小径。",
       "platform": "web",
-      "version": "1.3.0"
+      "version": "1.3.1"
     },
     "virworld/version.json": {
       "channel": "stable",
@@ -264,11 +273,11 @@
     },
     "zhuhai-no1/version.json": {
       "channel": "stable",
-      "date": "2026-12-28",
+      "date": "2027-01-01",
       "id": "zhuhai-no1",
-      "note": "14 站环线可加入跨校区旅程，新增四季和昼夜切换，修正步行时靠近墙角的绕行。",
+      "note": "恢复校外楼群、道路和凤凰山。乘车时显示双轨和支架。修通格致楼双塔门廊和体育馆南平台，步行时可点「走到门口」沿路找入口。",
       "platform": "web",
-      "version": "1.1.0"
+      "version": "2.1.0"
     },
     "zju-yuquan/version.json": {
       "channel": "stable",

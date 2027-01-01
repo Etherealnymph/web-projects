@@ -2871,7 +2871,7 @@ window.PORTAL_DATA = [
         "title": "珠海一中 · 凤凰山下",
         "icon": "珠",
         "tag": "珠海",
-        "desc": "从梅华西路校门穿过双塔，经水岸、球场和胜券在握广场。14 站可预约下车。",
+        "desc": "沿双轨穿过格致楼双塔，远望校外楼群和凤凰山。14 站可下车，步行导航可带你走到主楼、体育馆等 29 栋楼的入口。",
         "entries": [
           {
             "href": "../web-assets/zhuhai-no1/index.html",
@@ -2895,11 +2895,11 @@ window.PORTAL_DATA = [
             "label": "放飞无人机"
           },
           {
-            "href": "../web-assets/zhuhai-no1/index.html?mode=inside",
+            "href": "../web-assets/zhuhai-no1/index.html?mode=inside&room=立德楼①&floor=2&at=201",
             "target": "",
             "rel": "",
-            "span": "../web-assets/zhuhai-no1/index.html?mode=inside",
-            "label": "进入立德楼"
+            "span": "../web-assets/zhuhai-no1/index.html?mode=inside&room=立德楼①&floor=2&at=201",
+            "label": "立德楼教室"
           },
           {
             "href": "../web-assets/zhuhai-no1/index.html?mode=air&stop=1&orbit=1",
@@ -2909,21 +2909,21 @@ window.PORTAL_DATA = [
             "label": "环绕格致楼"
           },
           {
-            "href": "../web-assets/zhuhai-no1/index.html?mode=ride&t=15.3&play=1",
+            "href": "../web-assets/zhuhai-no1/index.html#hd2Lecture",
             "target": "",
             "rel": "",
-            "span": "../web-assets/zhuhai-no1/index.html?mode=ride&t=15.3&play=1",
-            "label": "驶向创美园"
+            "span": "../web-assets/zhuhai-no1/index.html#hd2Lecture",
+            "label": "厚德楼阶梯教室"
           },
           {
-            "href": "../web-assets/zhuhai-no1/index.html?mode=ride&t=69&play=1",
+            "href": "../web-assets/zhuhai-no1/index.html#hallSeats",
             "target": "",
             "rel": "",
-            "span": "../web-assets/zhuhai-no1/index.html?mode=ride&t=69&play=1",
-            "label": "驶向歼五展区"
+            "span": "../web-assets/zhuhai-no1/index.html#hallSeats",
+            "label": "报告厅观众席"
           }
         ],
-        "search": "珠海市第一中学 珠海 梅华西路校本部 ZHUHAI NO. 1 3D 校园 校区 漫游 过山车 下车 步行 第一人称 导览 风景 旅行 校园地图 空中 航拍 无人机 教室 教学楼 进楼 参观 上升 俯视 空中查看 指路 定速 调速 drone 行走 珠海市第一中学 高中部 环绕飞行 梅华西路正门 格致楼 立德楼与尚德楼 创美园 创美泉 厚德楼与图书馆 体育馆 西侧林荫路 梦想剧场 田径场 歼五战机陈列 乐学园 胜券在握广场 格致楼西侧 天气 切换 晴朗 多云 晨雾 小雨 飘雪 晚霞 星夜 循环 环线 单圈 缓停 预约下车 跨校区 循环 环线 预约下车 指路 沿路走 天气 清晨 白天 黄昏 夜晚 四季 春夏秋冬 春天 夏天 秋天 冬天",
+        "search": "珠海市第一中学 珠海 梅华西路校本部 ZHUHAI NO. 1 3D 校园 校区 漫游 过山车 下车 步行 第一人称 导览 风景 旅行 校园地图 空中 航拍 无人机 教室 教学楼 进楼 参观 上升 俯视 空中查看 指路 定速 调速 drone 行走 珠海市第一中学 高中部 环绕飞行 梅华西路 南门 格致楼 立德楼与尚德楼 耕读园 创美泉 厚德楼与图书馆 体育馆 西侧林荫路 梦想剧场 田径场 歼五战机陈列 乐学园 胜券广场 格致楼西侧 宿舍 寝室 走廊 连廊 楼梯 楼层 立德楼 格致楼 厚德楼 阶梯教室 报告厅 尚德楼 艺体楼 笃行楼 钟楼 天文台 博物馆 饭堂 至美楼 至善楼 至明楼 至诚楼 至贤楼 雁德楼 办公室 一中 151个视角 天气 切换 晴朗 多云 晨雾 小雨 飘雪 晚霞 星夜 循环 环线 单圈 缓停 预约下车 跨校区 沿路走 清晨 白天 黄昏 夜晚 四季 春夏秋冬 春天 夏天 秋天 冬天",
         "section": "sights",
         "sectionTitle": "景点"
       },

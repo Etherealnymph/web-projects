@@ -2,6 +2,7 @@
 Run python -B portal/tests/sights.py --guides from web-projects.
 Use --flights for the 60 flight starts, 60 walks and 31 building links.
 Combine both options to exercise all destinations, with duplicates removed.
+Use --scene zhuhai-no1 to restrict visits after checking the portal itself.
 """
 
 import argparse
@@ -54,6 +55,10 @@ def check_visit(p, url):
     args = dict(parse_qsl(urlsplit(url).query))
     gallery = "paintings.html" in url
     mode = args.get("mode", "orbit" if gallery else "intro")
+    school = "/zhuhai-no1/" in url
+    shot = urlsplit(url).fragment if school else ""
+    if school and "stair" in args:
+        mode = "inside"
     touring = mode == "air" and not gallery and args.get("trail") == "sky"
     p.goto(url, wait_until="domcontentloaded")
     if gallery:
@@ -66,6 +71,16 @@ def check_visit(p, url):
     else:
         p.wait_for_selector("[data-ready=true]")
         ready = "document.querySelector('[data-ready=true]').dataset.mode"
+        if shot:
+            camera = p.evaluate("""key=>{
+                const dir=site.directory
+                const v=key.startsWith("pin=")?dir.byKey.get(key.slice(4)):ZhCampus.camera(dir,'#'+key)
+                return v&&{inside:!!v.owner,label:v.label||v.name}
+            }""",shot)
+            assert camera, shot
+            mode="inside" if camera["inside"] else "walk"
+            if mode=="inside":
+                p.wait_for_function("label=>document.querySelector('#landmark').textContent.includes(label.split(' · ').pop())",arg=camera["label"])
         expect = mode
     p.wait_for_function(ready + "===" + repr(expect))
     assert not p.locator("#fatal:visible,#retry:visible").count()
@@ -114,7 +129,13 @@ def check_visit(p, url):
             if "kind" in args:
                 assert p.locator("[data-ready=true]").get_attribute("data-room") == args["kind"]
             if "room" in args:
-                assert p.locator("#landmark").text_content() == args["room"]
+                landmark = p.locator("#landmark").text_content()
+                if school:
+                    assert landmark.startswith(args["room"]), (args, landmark)
+                    if "at" in args:
+                        assert args["at"] in landmark, (args, landmark)
+                else:
+                    assert landmark == args["room"]
             if "sample" in args:
                 alternate = {"single": "看双人间", "triple": "看六人间", "six": "看四人间"}
                 assert p.locator("#hall-floor").inner_text() == alternate[args["sample"]]
@@ -138,7 +159,7 @@ def check_visit(p, url):
         p.wait_for_function(ready + "==='ride'")
     if mode in ("inside", "walk", "air"):
         stop = int(args.get("stop", 1 if gallery else 0))
-        if not gallery and mode != "inside":
+        if not gallery and mode != "inside" and not shot:
             p.wait_for_function(
                 "i=>Math.abs(Number(document.getElementById('time').value)-site.chapters.concat(site.places||[])[i][1])<.07",
                 arg=stop,
@@ -171,7 +192,7 @@ def flight_links(page):
     return found
 
 
-def run(browser, guides, mobile, all_flights=False):
+def run(browser, guides, mobile, all_flights=False, scene=None):
     ctx = browser.new_context(
         offline=True,
         viewport=(
@@ -277,6 +298,9 @@ def run(browser, guides, mobile, all_flights=False):
             if "paintings.html" in url and query.get("mode") == "inside":
                 entrances.add((query.get("scroll", "jiangshan"), int(query.get("stop", 1))))
         assert entrances == set(ROOMS), entrances ^ set(ROOMS)
+    if scene:
+        urls = [url for url in urls if urlsplit(url).path.split("/")[-2] == scene]
+        assert urls, scene
     for i, url in enumerate(urls, 1):
         try:
             check_visit(page, url)
@@ -294,10 +318,11 @@ if __name__ == "__main__":
     parser.add_argument("--guides", action="store_true")
     parser.add_argument("--mobile", action="store_true")
     parser.add_argument("--flights", action="store_true")
+    parser.add_argument("--scene", choices=SCENES)
     args = parser.parse_args()
     with sync_playwright() as pw:
         browser = pw.chromium.launch(
             channel="chromium", args=["--enable-gpu", "--ignore-gpu-blocklist"]
         )
-        run(browser, args.guides, args.mobile, args.flights)
+        run(browser, args.guides, args.mobile, args.flights, args.scene)
         browser.close()
