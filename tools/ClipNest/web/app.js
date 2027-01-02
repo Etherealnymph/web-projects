@@ -9,7 +9,8 @@ const pending=new Map();
 let sequence=0, queue=Promise.resolve(), toastTimer, release, db, path, ready=false, prefs={}, rows=[], results=[], picking=false, limit=60;
 const query={zone:'all',folder:'',q:'',from:'',to:'',start:'',end:'',asc:false};
 const chosen=new Set();
-let dialogHandler=null, lastFocus, currentDialog='', updateBusy=false, nextRelease=null;
+let dialogHandler=null, lastFocus, currentDialog='', updateBusy=false;
+const downloadPage='https://etherealnymph.github.io/web-projects/portal/downloads.html#clipnest';
 function request(op,payload={}) {
   return new Promise((resolve,reject)=>{
     const id=++sequence;
@@ -189,6 +190,7 @@ function dialog(title,body,ok='',handler=null,type='') {
   ($('#dialog [autofocus]') || $('#dialog header button')).focus();
 }
 function closeDialog() {
+  if(currentDialog==='feed'){return showUpdateSettings();}
   recording=false;
   $('#shade').hidden=true;$('#dialog').replaceChildren();$('#app').inert=false;$('#reader').inert=false;
   currentDialog='';dialogHandler=null;
@@ -313,7 +315,25 @@ function changePrefs(patch) {
     if(currentDialog==='settings') $('#pref-monitor').checked=prefs.monitor;
   });
 }
+function showUpdateSettings() {
+  settings();
+  $('#dialog [data-act=feed]').focus();
+  $('#dialog .body').scrollTop=$('#dialog .body').scrollHeight;
+}
+function editFeed() {
+  if(updateBusy)return;
+  const standard=release.feeds[platform];
+  dialog('配置更新源',`<label>版本清单地址<textarea id="feedUrl" inputmode="url" rows="3" maxlength="2048" spellcheck="false" autocomplete="off" autocapitalize="off">${esc(prefs.feedUrl||standard)}</textarea></label>
+    <div class="row">${action('defaultFeed','恢复默认',null,'outline')}${action('mirrorFeed','GitHub 备用',null,'outline')}</div>
+    <p>默认使用官网。也可填写可信的 ClipNest HTTPS 清单地址。仅在点「检查更新」时访问，下载始终前往官方下载中心。</p>`,'保存',async()=>{
+    const url=Clip.feedUrl($('#feedUrl').value);
+    await changePrefs({feedUrl:url===standard?'':url});
+    if(currentDialog==='feed')showUpdateSettings();
+    toast('更新源已保存');
+  },'feed');
+}
 function settings() {
+  const source=!prefs.feedUrl?'官网（默认）':prefs.feedUrl===release.feeds.mirror?'GitHub 备用':'自定义';
   const select=(key,label,options)=>`<label class="setting">${label}<select data-pref="${key}">${Object.entries(options).map(([k,v])=>`<option value="${k}" ${prefs[key]===k?'selected':''}>${v}</option>`).join('')}</select></label>`;
   const toggle=(key,label)=>`<label class="setting">${label}<input type="checkbox" class="toggle" id="pref-${key}" data-pref="${key}" ${prefs[key]?'checked':''}></label>`;
   dialog('设置',`<h3>外观</h3>
@@ -331,29 +351,31 @@ function settings() {
     <h3>关于 ClipNest</h3>
     <div class="setting">版本号 <b>${esc(release.version||'待确认')}</b></div>
     <div class="setting">更新日期 <b>${esc(release.date||'待确认')}</b></div>
+    <div class="setting"><span>更新源 · ${source}</span>${action('feed','配置更新源',null,'link')}</div>
     <div class="row about">${action('update',updateBusy?'检查中…':'检查更新',null,'outline') }${action('author','作者 Etherealnymph','external','link')}</div>
     <div id="updatestatus" role="status"></div>`,'',null,'settings');
-  if(updateBusy) $('#dialog [data-act=update]').disabled=true;
+  if(updateBusy) $('#dialog [data-act=update]').disabled=$('#dialog [data-act=feed]').disabled=true;
   displayShortcut();
 }
 async function checkUpdate() {
   if(updateBusy) return;
   const status=$('#updatestatus'),btn=$('#dialog [data-act=update]');
-  const feed=release.feeds?.[platform];
-  if(!feed) {status.textContent='尚未配置此平台的更新源。'; return;}
-  nextRelease=null;updateBusy=true;btn.disabled=true;btn.textContent='检查中…';status.textContent='';
+  updateBusy=true;btn.disabled=$('#dialog [data-act=feed]').disabled=true;btn.textContent='检查中…';status.textContent='';
   try {
-    const value=JSON.parse(await request('update'));
-    if(Clip.checkRelease(release,platform,value)) {
-      nextRelease=value;
+    const value=Clip.checkRelease(release,platform,JSON.parse(await request('update')));
+    if(value) {
       status.innerHTML=`<p>发现新版 ${esc(value.version)}　${esc(value.date)}</p><p>${esc(value.notes||'')}</p>${action('upgrade','前往更新','external','primary')}`;
     } else status.textContent='已是最新版本';
-  } catch(e) {status.innerHTML='检查失败，请检查网络或版本信息。'+action('update','重试',null,'link');}
+  } catch(e) {status.innerHTML='检查失败，请检查网络或更换更新源。'+action('update','重试',null,'link')+action('upgrade','下载中心','external','link');}
   finally {
-    updateBusy=false;btn.disabled=false;btn.textContent='检查更新';
-    if(currentDialog==='settings' && !btn.isConnected) {
-      const b=$('#dialog [data-act=update]');b.disabled=false;b.textContent='检查更新';
-      $('#updatestatus').innerHTML=status.innerHTML;
+    updateBusy=false;
+    if(currentDialog==='settings') {
+      const b=$('#dialog [data-act=update]');
+      b.disabled=$('#dialog [data-act=feed]').disabled=false;b.textContent='检查更新';
+      if(!btn.isConnected)$('#updatestatus').innerHTML=status.innerHTML;
+      const body=$('#dialog .body');
+      if($('#updatestatus').offsetHeight<body.clientHeight)body.scrollTop=body.scrollHeight;
+      else $('#updatestatus').scrollIntoView({block:'start'});
     }
   }
 }
@@ -425,7 +447,10 @@ async function handle(button) {
     });break;
     case 'author':await request('author');break;
     case 'update':await checkUpdate();break;
-    case 'upgrade':if(nextRelease)await request('open',{url:nextRelease.url});break;
+    case 'feed':editFeed();break;
+    case 'defaultFeed':$('#feedUrl').value=release.feeds[platform];break;
+    case 'mirrorFeed':$('#feedUrl').value=release.feeds.mirror;break;
+    case 'upgrade':await request('open',{url:downloadPage});break;
     case 'close':closeDialog();break;
     case 'ok':{
       const fn=dialogHandler;

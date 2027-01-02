@@ -189,7 +189,11 @@ public final class MainActivity extends Activity {
                 case "open":open(m.getString("url"));reply(id,true);break;
                 case "update":
                     network.execute(()->{
-                        try{reply(id,fetch(release.getJSONObject("feeds").getString("android")));}
+                        try{
+                            String source=options.optString("feedUrl","");
+                            if(source.isEmpty())source=release.getJSONObject("feeds").getString("android");
+                            reply(id,fetch(source));
+                        }
                         catch(Exception e){error(id,e);}
                     });break;
                 default:throw new IOException("不支持的操作");
@@ -368,8 +372,12 @@ public final class MainActivity extends Activity {
         startActivity(new Intent(Intent.ACTION_VIEW,uri).addCategory(Intent.CATEGORY_BROWSABLE));
     }
     private static String fetch(String url) throws Exception {
-        if(!url.startsWith("https://"))throw new IOException("无效的更新地址");
-        HttpURLConnection conn=(HttpURLConnection)new URL(url).openConnection();
+        URI source=new URI(url);
+        if(!"https".equals(source.getScheme()) || source.getHost()==null || source.getUserInfo()!=null
+                || source.getFragment()!=null || url.length()>2048)throw new IOException("无效的更新地址");
+        HttpURLConnection conn=(HttpURLConnection)source.toURL().openConnection();
+        conn.setUseCaches(false);
+        conn.setRequestProperty("Cache-Control","no-cache");
         conn.setConnectTimeout(8000);conn.setReadTimeout(8000);conn.setInstanceFollowRedirects(false);
         try {
             if(conn.getResponseCode()!=200)throw new IOException("更新服务不可用");

@@ -31,7 +31,7 @@ p{font-size:.92rem;line-height:1.8;color:var(--muted);overflow-wrap:anywhere}
 #app{display:flex;height:100%;margin:auto}
 aside{display:flex;flex-direction:column;width:clamp(214px,21vw,276px);flex-shrink:0;background:var(--panel);border-right:1px solid var(--line);padding:0 1rem}
 .brand{padding:1.94rem .75rem 2.25rem;gap:.7rem;font:700 1.46rem/1.25 "Segoe UI",sans-serif;letter-spacing:-.045em}
-.brand img{width:2.38rem;height:2.38rem}
+.brand img{width:2.38rem;height:2.38rem;object-fit:contain;flex:none}
 #sideScroll{overflow:auto;flex:1;padding-bottom:1rem}
 .caption{font-size:.81rem;font-weight:600;color:var(--muted);padding:0 .94rem;margin-bottom:.7rem;justify-content:space-between;letter-spacing:.03em}
 .caption.divider{padding-top:1.02rem;margin-top:1.45rem;margin-bottom:.42rem;border-top:1px solid var(--line)}
@@ -121,7 +121,8 @@ pre{max-height:37vh;overflow:auto}
 .actions button,.presets button{font-size:.88rem;padding:0 .64rem}
 .presets{display:flex;gap:.36rem;flex-wrap:wrap;margin:1.1rem 0}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.58rem}
-#updatestatus{margin-top:.7rem;font-size:.92rem;color:var(--muted)}
+#feedUrl{display:block;margin-top:.45rem;min-height:0;resize:vertical;overflow-wrap:anywhere}
+#updatestatus{overflow-wrap:anywhere;margin-top:.7rem;font-size:.92rem;color:var(--muted)}
 #pop{position:fixed;z-index:7;min-width:11rem;padding:.4rem;border-radius:12px}
 #pop button{display:flex;width:100%;justify-content:flex-start}
 #toast{position:fixed;bottom:5%;left:50%;transform:translateX(-50%);z-index:10;background:var(--ink);color:var(--base);font-size:.92rem;padding:.72rem 1.25rem;border-radius:11px;max-width:86%;width:max-content;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:var(--shadow);pointer-events:none}
@@ -134,7 +135,8 @@ pre{max-height:37vh;overflow:auto}
  .open aside{transform:none;visibility:visible}
  .open #scrim{display:block!important;position:fixed;inset:0;background:var(--shade);z-index:4}
  .onlymobile{display:inline-flex!important}.brand .icon{margin-left:auto}
- .brand{padding:1.28rem .62rem 1.5rem}
+ .brand{padding:1.28rem .62rem 1.5rem;font-size:min(1.46rem,6vw);gap:min(.7rem,2vw)}
+ .brand img{width:min(2.38rem,10vw);height:min(2.38rem,10vw)}
  .top{padding-top:1.3rem;padding-bottom:1rem}
  .heading{gap:.48rem;margin-bottom:1.1rem}
  .heading>.icon:first-child{margin-left:-.46rem;color:var(--ink)}

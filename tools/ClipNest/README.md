@@ -1,8 +1,8 @@
 # ClipNest
 
-中文本地剪贴板管理器 · 作者 [Etherealnymph](https://etherealnymph.github.io/web-projects/index.html) · 1.1.1 · 2027-01-02
+中文本地剪贴板管理器 · 作者 [Etherealnymph](https://etherealnymph.github.io/web-projects/index.html) · 1.1.2 · 2027-01-02
 
-Android 首次启动默认夜间模式，启动窗口与正文使用同一深色背景。设置中可切换日间或跟随系统，重启保留选择。
+Android 首次启动默认夜间模式，启动图标按系统遮罩留出边距，启动窗口与正文使用同一深色背景。设置中可切换日间或跟随系统，重启保留选择。
 
 ## 运行
 
@@ -17,6 +17,12 @@ Windows 在运行期间监听新复制和剪切的内容。点「收录剪贴板
 - 收录不改变原来的剪切操作。系统通常只提供内容，历史中不区分复制和剪切。点击历史条目右侧的复制图标可重新使用该条文字或照片。
 - 「收录」右侧的下拉菜单可以新建文本、导入照片。Windows 也处理复制的本地图片文件。动图只保存静态画面。统一转成 PNG，Windows 限制在 5000 万像素以内，Android 超过 1200 万像素的照片会等比缩小。
 - 自动收录会跳过可识别的私密标记。相邻两秒内相同的自动文字记录会合并。单条文字上限 100 万个 UTF-16 代码单元。
+
+## 检查更新
+
+1. 手机点左上角菜单 → 设置 → 关于 ClipNest → 检查更新。默认使用官网，无需填写地址。1.1.1 及更早版本请先从[下载中心](https://etherealnymph.github.io/web-projects/portal/downloads.html#clipnest)下载新版，直接覆盖安装。
+2. 官网无法访问时，点「配置更新源」→「GitHub 备用」→「保存」。也可以粘贴可信的 HTTPS 清单地址。点「恢复默认」再保存即可切回官网。设置只保存在当前设备。
+3. 发现新版时点「前往更新」，从官方下载中心选择 APK 或完整包。Android 请保留旧版直接安装，Windows 请先退出托盘程序。
 
 ## Windows 全局快捷键
 
@@ -51,7 +57,7 @@ Windows 在运行期间监听新复制和剪切的内容。点「收录剪贴板
 - 点「设置 → 更改保存位置」，选择有读写权限的本地目录。软件会新建独立子目录，复制资料和照片后切换，旧目录保留副本。后续增删只影响当前目录。请确认迁移结果后再自行处理旧副本。避免对正在使用的目录改名、移动或撤销授权。
 - 更换位置与导出时请留足空间。存档按本地 JSON 索引和单独图片文件组织。收录规模很大时，建议定期导出和清理。系统剪贴板中的内容与已导出的文件独立于历史列表。
 - 支持日间、夜间、跟随系统，四档字体和三档窗口大小。Windows 窗口大小重启生效，Android 窗口由系统决定，宽度选项约束平板等大屏上的内容宽度。
-- 当前发行版没有配置在线更新源。检查更新会明确说明这一点，不会自动安装。作者按钮只在点击时打开主页。Windows 程序未做商业代码签名，Android 安装包使用本项目的本地发布密钥签名。
+- 只在点击「检查更新」时请求版本清单，不会自动安装。作者按钮只在点击时打开主页。Windows 程序未做商业代码签名，Android 安装包使用本项目的本地发布密钥签名。
 
 ## 源码与构建
 
@@ -78,18 +84,6 @@ python tests/ui.py
 
 ### 发布更新
 
-`web/release.json` 同步管理应用版本、Android 版本代码、更新日期和本次发布说明。发布新版时递增版本代码、更新版本与发布记录，按平台在 `feeds` 中配置受信任的官方 HTTPS JSON 地址并重新构建。当前未配置地址。版本比较按数字逐段进行，例如 1.10 高于 1.9。远端数据须包含对应的平台、应用和渠道，发布页应为 HTTPS 地址。以下内容仅用于展示格式。
+`web/release.json` 管理版本、Android 版本代码、发布日期和内置更新源。发布时递增版本与版本代码，重新构建并使用 SuiteKit 生成 `portal/updates/ClipNest.json`。镜像和自定义源应提供与[官网清单](https://etherealnymph.github.io/web-projects/portal/updates/ClipNest.json)相同的 JSON 格式，大小不超过 64 KiB，HTTPS 地址需直接返回清单。
 
-```json
-{
-  "app": "ClipNest",
-  "channel": "stable",
-  "platform": "windows",
-  "version": "1.0.0",
-  "date": "2026-12-31",
-  "notes": "首次发布",
-  "url": "https://example.org/clipnest/releases"
-}
-```
-
-Android 的 platform 填写 `android`。
+客户端核对 `schema`、应用标识及发布日期。Android 核对包名并比较 `android.versionCode`，界面显示 `android.versionName`。Windows 按数字逐段比较 `windows.version`。清单中的外部链接不会用作下载地址。

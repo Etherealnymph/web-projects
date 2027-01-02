@@ -11,7 +11,6 @@ BUILD.mkdir(exist_ok=True)
 META=(WEB/'release.json').read_text(encoding='utf-8')
 MOCK=r"""
 const androidHost=IS_PHONE,meta=META;
-meta.feeds[androidHost?'android':'windows']='https://example.org/version.json';
 const stamp=new Date();stamp.setHours(14,25,22,0);
 const base={at:stamp.getTime(),note:'',favs:[],text:'',image:'',w:0,h:0};
 const db0={schema:1,folders:[{name:'设计灵感',id:'b'.repeat(32)},{name:'项目资料',id:'c'.repeat(32)}],items:[
@@ -33,7 +32,12 @@ function post(raw){
  case 'collect':value=[{at:Date.now(),text:'手动收录'}];break;
  case 'update':
    if(mock.next==='fail')error='模拟网络故障';
-   else value=JSON.stringify({...meta,version:mock.next==='new'?'1.10.0':meta.version,platform:androidHost?'android':'windows',url:'https://example.org/release'});
+   else {
+     const version=mock.next==='new'?'1.10.0':meta.version;
+     value=JSON.stringify({schema:1,app:meta.app,published:meta.date,notes:meta.notes,url:'https://example.org/release',
+       android:{package:'com.etherealnymph.clipnest',versionName:version,versionCode:meta.code+Number(mock.next==='new')},
+       windows:{version}});
+   }
    break;
  case 'path':value='测试目录 / ClipNest';break;
  }
@@ -108,10 +112,25 @@ def run(browser,phone):
     assert not page.evaluate("mock.log.some(x=>x.op==='author')")
     act('author');assert page.evaluate("mock.log.some(x=>x.op==='author')")
     act('update');expect(L('#updatestatus')).to_contain_text('1.10.0')
-    act('upgrade');assert page.evaluate("mock.log.some(x=>x.op==='open')")
+    act('upgrade');assert page.evaluate("mock.log.filter(x=>x.op==='open').at(-1).url")=='https://etherealnymph.github.io/web-projects/portal/downloads.html#clipnest'
     page.evaluate("mock.next='fail'");act('update');expect(L('#updatestatus')).to_contain_text('重试')
     page.evaluate("mock.next='same'");act('update','#updatestatus');expect(L('#updatestatus')).to_have_text('已是最新版本')
-    page.evaluate("release.feeds[platform]=''");act('update');expect(L('#updatestatus')).to_contain_text('尚未配置')
+    act('feed')
+    default=json.loads(META)['feeds']['android' if phone else 'windows']
+    expect(L('#feedUrl')).to_have_value(default)
+    L('#feedUrl').fill('http://example.org/bad');act('ok');expect(L('#toast')).to_contain_text('HTTPS')
+    act('mirrorFeed');expect(L('#feedUrl')).to_have_value(json.loads(META)['feeds']['mirror'])
+    act('ok');expect(L('.settings')).to_contain_text('GitHub 备用')
+    act('feed');L('#feedUrl').fill('https://example.org/clip.json');act('ok')
+    expect(L('.settings')).to_contain_text('更新源 · 自定义')
+    page.reload()
+    expect(L('article')).to_have_count(8)
+    nav();act('settings');act('feed');expect(L('#feedUrl')).to_have_value('https://example.org/clip.json')
+    check_width();save('feed')
+    act('defaultFeed');expect(L('#feedUrl')).to_have_value(default);act('ok')
+    expect(L('.settings')).to_contain_text('官网（默认）')
+    assert not page.evaluate("JSON.parse(localStorage.prefs).feedUrl")
+    act('feed');act('close');expect(L('.settings')).to_be_visible()
     act('path');act('ok');expect(L('.path')).to_have_text('测试目录 / ClipNest')
     page.emulate_media(color_scheme='dark');expect(L('html')).to_have_class('android dark' if phone else 'dark')
     L('[data-pref="theme"]').select_option('light');expect(L('html.dark')).to_have_count(0)

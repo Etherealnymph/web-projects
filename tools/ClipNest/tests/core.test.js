@@ -49,12 +49,25 @@ test('schema validation and duplicate events',()=>{
   const x={items:[]};
   assert.equal(C.add(x,[{text:'a',at:1},{text:'a',at:2},{text:'a',at:3000}]),2);
 });
-test('update comparison checks platform, channel, metadata and URL',()=>{
-  const a={app:'ClipNest',channel:'stable',version:'1.9.0'};
-  const b={...a,version:'1.10.0',url:'https://example.org/releases',platform:'windows',date:'2026-12-31'};
-  assert.ok(C.checkRelease(a,'windows',b));
-  assert.ok(!C.checkRelease({...a,version:'1.10'},'windows',b));
-  assert.ok(!C.checkRelease({...a,version:'2.0'},'windows',b));
-  for(const update of [{version:'x'},{platform:'android'},{date:'2026-02-31'},{url:'file:///bad'},{channel:'test'}])
-    assert.throws(()=>C.checkRelease(a,'windows',{...b,...update}));
+const local=require('../web/release.json');
+test('built-in and custom feeds use HTTPS without credentials or fragments',()=>{
+  for(const key of ['android','windows','mirror'])assert.ok(C.feedUrl(local.feeds[key]).endsWith('/portal/updates/ClipNest.json'));
+  assert.equal(C.feedUrl(' https://test.example/clip.json '),'https://test.example/clip.json');
+  for(const url of ['','file:///bad','http://example.org/','https://x@y.org/','https://site/#abc','https://foo bar/','https:///bad'])
+    assert.throws(()=>C.feedUrl(url));
+});
+test('portal releases use Android version codes and numeric Windows versions',()=>{
+  const doc={schema:1,app:'ClipNest',published:'2027-01-02',notes:'更新',url:'https://example.org/untrusted',
+    android:{versionName:'1.10.0',versionCode:12,package:'com.etherealnymph.clipnest'},windows:{version:'1.10.0'}};
+  const current={...local,version:'1.9.0',code:11};
+  for(const platform of ['android','windows']){
+    assert.equal(C.checkRelease(current,platform,doc).version,'1.10.0');
+    assert.equal(C.checkRelease({...current,version:'1.10.0',code:12},platform,doc),null);
+    assert.equal(C.checkRelease({...current,version:'2.0.0',code:15},platform,doc),null);
+    for(const patch of [{schema:2},{app:'Foo'},{published:'2027-02-29'},{[platform]:{}},{notes:3}])
+      assert.throws(()=>C.checkRelease(current,platform,{...doc,...patch}));
+  }
+  for(const patch of [{package:'incorrect'},{versionName:'2'},{versionCode:'12'},{versionCode:0}])
+    assert.throws(()=>C.checkRelease(current,'android',{...doc,android:{...doc.android,...patch}}));
+  assert.equal(C.checkRelease({...current,code:12},'android',doc),null);
 });

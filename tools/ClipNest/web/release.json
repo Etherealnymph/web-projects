@@ -1,9 +1,13 @@
 {
   "app": "ClipNest",
   "channel": "stable",
-  "version": "1.1.1",
-  "code": 3,
+  "version": "1.1.2",
+  "code": 4,
   "date": "2027-01-02",
-  "notes": "Android 默认暗色启动，减少冷启动白屏闪烁，保留已选主题。",
-  "feeds": { "windows": "", "android": "" }
+  "notes": "内置更新源，可切换 GitHub 备用源或自定义 HTTPS 清单。修复 Android 启动页图标裁切。",
+  "feeds": {
+    "windows": "https://etherealnymph.github.io/web-projects/portal/updates/ClipNest.json",
+    "android": "https://etherealnymph.github.io/web-projects/portal/updates/ClipNest.json",
+    "mirror": "https://raw.githubusercontent.com/Etherealnymph/web-projects/main/portal/updates/ClipNest.json"
+  }
 }

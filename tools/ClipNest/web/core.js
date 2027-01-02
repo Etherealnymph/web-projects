@@ -107,18 +107,30 @@
       manifest:JSON.stringify({title,records},null,2)
     };
   }
-  function checkRelease(local, platform, data) {
-    const number=v=>typeof v==='string' && /^\d{1,8}(\.\d{1,8}){1,3}$/.test(v);
-    if (!data || data.app!==local.app || data.channel!==local.channel || data.platform!==platform ||
-        !number(data.version) || !number(local.version) || !/^\d{4}-\d\d-\d\d$/.test(data.date) ||
-        !containsDate(data.date) || typeof data.url!=='string' || !/^https:\/\/[^\s/]+(\/[^\s]*)?$/i.test(data.url) ||
-        data.notes!=null && typeof data.notes!=='string') throw Error('版本信息无效');
-    new URL(data.url);
-    const a=data.version.split('.').map(Number), b=local.version.split('.').map(Number);
-    for (let i=0;i<4;i++) if ((a[i]||0)!==(b[i]||0)) return (a[i]||0)>(b[i]||0);
-    return false;
+  function feedUrl(raw) {
+    const value=String(raw||'').trim();
+    try {
+      if(value.length>2048 || !/^https:\/\/[^/?#]/i.test(value) || /[\s\\#]/.test(value)) throw Error();
+      const url=new URL(value);
+      if(!url.hostname || url.username || url.password) throw Error();
+      return url.href;
+    } catch { throw Error('请输入有效的 HTTPS 清单地址，不含用户名、密码或片段。'); }
   }
-  const api={sections,day,clock,tags,select,add,uid,validate,exportData,checkRelease};
+  function checkRelease(local,platform,doc) {
+    const phone=platform==='android', item=doc?.[platform];
+    const version=phone?item?.versionName:item?.version;
+    const valid=v=>typeof v==='string' && /^\d{1,8}\.\d{1,8}\.\d{1,8}$/.test(v);
+    if(doc?.schema!==1 || doc.app!==local.app || !valid(version) || !valid(local.version) ||
+        typeof doc.published!=='string' || !/^\d{4}-\d\d-\d\d$/.test(doc.published) || !containsDate(doc.published) ||
+        doc.notes!=null && typeof doc.notes!=='string' ||
+        phone && (item.package!=='com.etherealnymph.clipnest' || !Number.isSafeInteger(item.versionCode) || item.versionCode<1))
+      throw Error('版本信息无效');
+    const a=version.split('.').map(Number), b=local.version.split('.').map(Number);
+    const newer=phone ? item.versionCode>local.code : (a[0]-b[0] || a[1]-b[1] || a[2]-b[2])>0;
+    // Only display release metadata. Even custom feeds cannot supply a download URL.
+    return newer ? {version,date:doc.published,notes:(doc.notes||'').slice(0,800)} : null;
+  }
+  const api={sections,day,clock,tags,select,add,uid,validate,exportData,feedUrl,checkRelease};
   if (typeof module!=='undefined') module.exports=api;
   else root.Clip=api;
 })(globalThis);

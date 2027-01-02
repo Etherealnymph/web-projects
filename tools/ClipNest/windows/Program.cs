@@ -322,7 +322,9 @@ namespace ClipNest {
               result=picker.ShowDialog(this)==DialogResult.OK;
               if((bool)result)WriteZip(picker.FileName,m);
             }break;
-          case "update":result=await Fetch(Get((Map)release["feeds"],"windows"));break;
+          case "update":
+            string source=Get(prefs,"feedUrl");
+            result=await Fetch(source.Length==0?Get((Map)release["feeds"],"windows"):source);break;
           case "author":Open(Author);break;
           case "open":Open(Get(m,"url"));break;
           default:throw new InvalidOperationException("不支持的操作");
@@ -364,10 +366,12 @@ namespace ClipNest {
       System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(uri.AbsoluteUri){UseShellExecute=true});
     }
     static async Task<string> Fetch(string source) {
-      if(!source.StartsWith("https://",StringComparison.OrdinalIgnoreCase))throw new InvalidDataException();
-      using(var client=new System.Net.Http.HttpClient(new System.Net.Http.HttpClientHandler{AllowAutoRedirect=false})){
+      var uri=new Uri(source,UriKind.Absolute);
+        if(source.Length>2048 || uri.Scheme!="https" || uri.UserInfo!="" || uri.Fragment!="" || uri.Host=="")throw new InvalidDataException();
+      using(var client=new System.Net.Http.HttpClient(new System.Net.Http.HttpClientHandler{AllowAutoRedirect=false,UseCookies=false})){
         client.Timeout=TimeSpan.FromSeconds(10);client.MaxResponseContentBufferSize=65536;
-        return await client.GetStringAsync(source);
+        client.DefaultRequestHeaders.CacheControl=new System.Net.Http.Headers.CacheControlHeaderValue{NoCache=true};
+          return await client.GetStringAsync(uri);
       }
     }
     object ImportFiles() {

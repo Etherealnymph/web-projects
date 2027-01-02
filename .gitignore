@@ -62,6 +62,7 @@ Thumbs.db
 
 # Release-only downloads (managed by publish.py)
 /portal/assets/downloads/ClipNest-1.1.0.apk
+/portal/assets/downloads/ClipNest-1.1.1.apk
 /portal/assets/downloads/FolioNest-1.0.1.apk
 /portal/assets/downloads/FolioNest-1.0.2.apk
 /portal/assets/downloads/FolioNest-1.0.3.apk

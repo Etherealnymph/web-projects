@@ -1148,7 +1148,7 @@ window.PORTAL_DATA = [
         "title": "ClipNest · 剪贴板管理器",
         "icon": "夹",
         "tag": "应用工具",
-        "desc": "在本机保存和查找剪贴板记录。Android 默认暗色启动，Windows 按 Ctrl + Alt + V 调出记录。",
+        "desc": "在本机保存和查找剪贴板记录。手机默认暗色启动，可在设置中更换更新源。Windows 按 Ctrl + Alt + V 调出记录。",
         "entries": [
           {
             "href": "portal/downloads.html#clipnest",
@@ -1158,7 +1158,7 @@ window.PORTAL_DATA = [
             "label": "下载 Windows 与 Android 版 →"
           }
         ],
-        "search": "ClipNest 1.1.1 暗色启动 夜间模式 白屏 剪贴板 剪切板 复制历史 剪切 文字 图片 照片 检索 搜索 收藏 Markdown 连续阅读 导出 快捷键 本地 离线 Windows Android APK ZIP Clipboard",
+        "search": "ClipNest 1.1.2 配置更新源 检查更新 启动图标 Logo 暗色启动 夜间模式 白屏 剪贴板 剪切板 复制历史 剪切 文字 图片 照片 检索 搜索 收藏 Markdown 连续阅读 导出 快捷键 本地 离线 Windows Android APK ZIP Clipboard",
         "section": "projects",
         "sectionTitle": "本地项目"
       },

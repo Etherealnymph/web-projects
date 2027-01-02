@@ -1,0 +1,15 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="208" android:viewportHeight="208">
+    <!-- Center the original 112-unit mark inside the launcher's circular safe area. -->
+    <group android:translateX="48" android:translateY="48">
+        <path android:strokeWidth="10" android:strokeLineCap="round" android:strokeLineJoin="round"
+            android:pathData="M31 33H23Q12 33 12 44V89Q12 100 23 100H69Q80 100 80 89V81 M47 18H43Q32 18 32 29V69Q32 80 43 80H89Q100 80 100 69V29Q100 18 89 18H85 M50 11H82V23Q82 28 77 28H55Q50 28 50 23Z M51 49H81M51 63H67">
+            <aapt:attr name="android:strokeColor">
+                <gradient android:startX="6" android:startY="6" android:endX="114" android:endY="96"
+                    android:startColor="#009AE4" android:centerColor="#6C78D2" android:endColor="#9F50A3"/>
+            </aapt:attr>
+        </path>
+    </group>
+</vector>

@@ -2,22 +2,22 @@
   "schema": 1,
   "app": "ClipNest",
   "published": "2027-01-02",
-  "notes": "Android 默认暗色启动，修复冷启动白屏，保留手动选择的主题。请从下载中心手动更新。",
-  "notesEn": "Android starts in dark mode by default. Fixed a white splash screen and retained saved theme choices. Update manually from Downloads.",
+  "notes": "设置中可检查更新、切换 GitHub 备用源或自定义 HTTPS 清单。修复 Android 暗色启动页图标显示不全的问题。",
+  "notesEn": "Check for updates in Settings and switch to the GitHub mirror or a custom HTTPS feed. Fixed the cropped launch icon on Android.",
   "android": {
     "package": "com.etherealnymph.clipnest",
-    "versionCode": 3,
-    "versionName": "1.1.1",
+    "versionCode": 4,
+    "versionName": "1.1.2",
     "certificateSHA256": "1e35bf9ad5c18a7d1cb9e711cecb29f57ed1d488b966d02b745f6e9d5d28cfad",
-    "size": 5297675,
-    "sha256": "34d9fecb1bff7b8cdf260f7f3cba1d807ddf17af0ea72f223b92d8e288179b05",
-    "file": "ClipNest-1.1.1.apk"
+    "size": 5301108,
+    "sha256": "b50d166dc341e3d666aa52267d070bb70a8648c1c9e7b432c0fceb07eee72cbc",
+    "file": "ClipNest-1.1.2.apk"
   },
   "windows": {
-    "version": "1.1.1",
-    "file": "ClipNest-1.1.1-Windows-Android.zip",
-    "size": 2296900,
-    "sha256": "2174841e4c7d51ec979d3cce06c68620b37909fe8c8d6b444b4c345d627d7ac1",
-    "signature": "F1UzdsHlmRfwb1v5UJHTb2D+ai3tC/9+F9m8CvpoXyjq4GLGP/+XnIC2Dy8aap4oA/G77OnzqZI5QnaIINQTx9ZagMWVt3SH6VHw0/ynU/tHrqAgNqoK9hcPMBtOwlsy7Bplnyqbx1/jRXCfApVMSSG4UxdkjkLHuKrVkR/8C4SOcSa0GUujFOrhzIVy5C1qX7xGfQ+kuPGeJHGtAyjmQJc5oNbdV1oQn7XYcYEKKAqfkBGwcDL88RdZb/Pcxz2+WS5VMseTwReSF8qazSgtQ29SNAdkhFlbjcnzbT8G9eEK37rI0LQGx2h57KqfmBA0mmjOPwPNicrmYzUw9rKi4N2onjUHBqLqTFhgFhYpfWB2bcBIwOSjFPfnwISSt+P2DG5PKoow8/zWiyBLEa9YANdaE01F18xrDTG5RcctzJMNAruMauX+tS9t9WdKFo7NYkBfhqgLgpCPzNQcqDldgRIw38BhBdL+J2bjl90f+TVLE7cCqQbYfLkRnHgBxzlc"
+    "version": "1.1.2",
+    "file": "ClipNest-1.1.2-Windows-Android.zip",
+    "size": 2300947,
+    "sha256": "9b2dd453ae9b592a0a89ad1de2ec3071634ca2342246465f71973320007c968e",
+    "signature": "HrB1jxZ3JAi4yrEwuFkOdEOlDGMxPipQwWDr7LL2AEMld4Ebhr4K+QZ1VMrvQe4LJtKPuIW9+7glgfn4OrOYjU3m5Q9E4jOWX+4EheFpUbybqPGND+h7Nxzcec36gPUy/m5F7zI0vtm0E+2BG08SNApsyPc7/uazA7ZgkLjuU5DezkhFuPwPdGLWxF3af5rz9CRmF0fX0eobgqcCCFtTSmUhgjzb9kiaoR0SGVE+CsgAWp9dHgrO89nREjysxAwboCmkXp9kEo8LPo2ODJL0EmLEMQMoFZKK+WFYsyGhODAGtuIRqEXWZ7S9E7iP42wAIZXayCGTI4TIGw3I9cc9AXwTOT76+ZVfD+h4YGon+8YzQuSRZlambx7iLJbar8g/aO+e0l2G9M4bIBUSgpbTTkNmqDvlpz0z0/v32fxuuWLQ3wWqSNMhVir/rCB1AOTuM4Mk2vDlVIu8TX1UAUmjyYDpq4h/n/lBg8KIXLJgOXGpJHyAbLzotCS9b0eTvl0V"
   }
 }

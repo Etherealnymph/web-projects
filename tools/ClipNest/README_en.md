@@ -2,7 +2,7 @@
 
 [中文](README.md) · [Downloads](../../portal/downloads.html#clipnest) · [Etherealnymph](https://etherealnymph.github.io/web-projects/index.html)
 
-ClipNest 1.1.1 keeps a searchable clipboard history on one device. Android starts in dark mode by default and remembers manual theme changes. The interface is in Chinese. Each device has a separate library and there is no account or cloud sync.
+ClipNest 1.1.2 keeps a searchable clipboard history on one device. Android starts in dark mode by default, displays the full launch icon and remembers theme changes. The interface is in Chinese. Each device has a separate library and there is no account or cloud sync.
 
 ## Install and update
 
@@ -11,7 +11,7 @@ ClipNest 1.1.1 keeps a searchable clipboard history on one device. Android start
 | Windows 10 or 11, x64 | Extract the ZIP and run `ClipNest/dist/ClipNest.exe`. You need .NET Framework 4.8 and the Microsoft Edge WebView2 Runtime. The app stays in the tray when you close its window. |
 | Android 10 or later | Install the APK. Switch back to ClipNest to save the latest clipboard entry, or share text and photos directly to ClipNest. Android restricts clipboard access while the app is in the background. |
 
-Version 1.1.0 uses manual updates. Get the latest file from [Downloads](../../portal/downloads.html#clipnest). Exit the Windows tray app before replacing it. On Android, install over the existing app to retain your library.
+For 1.1.1 or earlier, first download the new version from [Downloads](../../portal/downloads.html#clipnest). From 1.1.2, open Settings → About ClipNest → Check for updates. To change the release feed, select 配置更新源, choose the GitHub mirror or enter a trusted HTTPS manifest URL, then save. 恢复默认 restores the official feed. All downloads open the official download center. Exit the Windows tray app before replacing it. On Android, install over the existing app to retain your library.
 
 ## Find a clip
 

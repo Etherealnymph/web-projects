@@ -27,8 +27,8 @@ groups=[
  ('insight','GuanlanInsight',insight,'guanlaninsight.png?v=book1','阅读体悟集、整理心得，按访问权限批量导出 Markdown，一键返回观澜。'),
  ('dimscreen','DimScreen','1.1.3','dimscreen.png','通过悬浮球、快捷开关或桌面图标锁屏。'),
  ('dimtap','DimTap','1.1.3','dimtap.png','轻触图标锁屏，长按调整显示设置。')]),
- ('cross','Windows 与 Android','ClipNest 请从本页手动更新，其他应用可在设置中检查更新。Windows 请完整解压 ZIP，更新前保存工作并正常退出。',[
- ('clipnest','ClipNest',clip,'../tools/ClipNest/web/mark.svg','在本机保存复制的文字和图片，按日期、类型或关键词查找。支持收藏、分类与 Markdown 连续阅读。适用于 Windows 10/11 x64 和 Android 10 及以上。'),
+ ('cross','Windows 与 Android','各应用可在设置中检查更新。ClipNest 1.1.1 及更早版本请先从本页下载新版。Windows 请完整解压 ZIP，更新前保存工作并正常退出。',[
+ ('clipnest','ClipNest',clip,'../tools/ClipNest/web/mark.svg','保存、搜索和连续阅读剪贴板记录。支持配置更新源，修复 Android 暗色启动页图标裁切。支持 Windows 10/11 x64 和 Android 10 及以上。'),
  ('folionest','FolioNest',folio,'../FolioNest/art/icon.svg','绿豆 TTS 离线朗读中文，中英混排时自动切换语音。英文可选男声或女声，支持选文朗读、跨章听书和白板笔记。'),
  ('pocketarcade','PocketArcade','3.0.0','pocketarcade.png','新增雾港搜撤、雪山剑战和空岛卡组攻防，支持触控与键鼠，内置可调配乐。通用版 104 款离线游戏、55 个在线入口，白底图标平板版 103 款、54 个入口。'),
  ('orbitpix','OrbitPix','2.1.1','../OrbitPix/app/assets/icon-256.png','照片和视频画面离线识字，可提取字幕或接入语音转写。支持图像处理、多角度建模、剪辑、配音与双语字幕。'),
@@ -157,7 +157,7 @@ details=f'''  <details>
 readme+=f"""
 ## 检查更新
 
-ClipNest 请在下载中心手动下载新版。其他软件在「设置」「显示设置」「偏好设置」或游戏内的设置面板提供「检查更新」。第一次请直接覆盖安装带有此入口的新版。请先保存正在编辑的内容。
+ClipNest 1.1.2 起可在「设置 → 关于 ClipNest」配置更新源和检查更新，发现新版后前往下载中心下载安装。其他软件在「设置」「显示设置」「偏好设置」或游戏内的设置面板提供「检查更新」。第一次请直接覆盖安装带有此入口的新版。请先保存正在编辑的内容。
 
 - Android 和能安装 APK 的 HarmonyOS 支持下载新版或选择本地 APK。系统可能提示允许当前应用安装软件。更新器先核对包名、版本与签名，交给系统确认覆盖安装。签名或包名不同请保留原安装，不要卸载。
 - Windows 优先核对发布清单的签名和安装包摘要。便携版选择「退出后安装」，关闭原应用（包括托盘）后自动替换程序文件。DshPetHud 安装版使用 MSI 向导。程序以管理员身份运行时，请改用普通权限安装更新。
