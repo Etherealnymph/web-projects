@@ -27,6 +27,7 @@ function post(raw){
  switch(msg.op){
  case 'init':value={release:meta,data:localStorage.db||JSON.stringify(db0),path:'本机 / ClipNest',prefs:JSON.parse(localStorage.prefs||'{}')};break;
  case 'save':if(mock.fail)error='模拟存储失败';else localStorage.db=msg.data;break;
+ case 'copy':if(mock.copyFail)error='复制失败';break;
  case 'prefs':localStorage.prefs=JSON.stringify(msg.prefs);break;
  case 'import':value=[{at:Date.now(),w:320,h:200,image:'f'.repeat(32)+'.png'}];break;
  case 'collect':value=[{at:Date.now(),text:'手动收录'}];break;
@@ -75,6 +76,61 @@ def run(browser,phone):
     expect(L('.short' if phone else '.wide')).to_be_visible()
     save('list');check_width()
     check_reading(page,phone,save)
+    # Edit a captured, already filed item without replacing its identity.
+    original=page.evaluate("db.items[0]")
+    L('article .entry').first.click()
+    L('#note').fill('会议改期')
+    act('editText','#dialog')
+    expect(L('#content')).to_have_value(original['text'])
+    expect(L('#note')).to_have_value('会议改期')
+    L('#content').fill('放弃的修改')
+    act('close','#dialog')
+    assert page.evaluate("db.items[0]")==original
+    L('article .entry').first.click()
+    act('editText','#dialog')
+    L('#content').fill('   ');act('ok','#dialog')
+    expect(L('#toast')).to_contain_text('内容')
+    revised='# 更新会议安排\n\n请改到 **西厅**。\n</textarea><img src=x>'
+    L('#content').fill(revised);L('#note').fill('新的备注')
+    page.evaluate("mock.fail=true;mock.log=[]")
+    act('saveCopy','#dialog');expect(L('#toast')).to_have_text('模拟存储失败')
+    expect(L('#content')).to_have_value(revised)
+    assert not page.evaluate("mock.log.some(m=>m.op==='copy')")
+    assert page.evaluate("db.items[0]")==original
+    page.evaluate("mock.fail=false;document.querySelector('#toast').hidden=true")
+    check_width();save('edit')
+    act('saveCopy','#dialog');expect(L('#shade')).to_be_hidden()
+    assert page.evaluate("mock.log.filter(m=>m.op==='copy').pop().text")==revised
+    assert page.evaluate("db.items[0]")=={**original,'text':revised,'note':'新的备注'}
+    assert page.evaluate("rows[0].tags")==['md']
+    page.reload();expect(L('article')).to_have_count(5)
+    L('#search').fill('西厅');expect(L('article')).to_have_count(1)
+    act('read');expect(L('.markdown h1')).to_have_text('更新会议安排')
+    act('readDetail','.sheet');act('editText','#dialog')
+    expect(L('#content')).to_have_value(revised)
+    assert not L('#dialog img').count()
+    L('#content').fill('# 西厅改期');ok()
+    expect(L('.markdown h1')).to_have_text('西厅改期')
+    act('endRead');L('article .entry').first.click()
+    act('export','#dialog')
+    assert '西厅改期' in page.evaluate("mock.log.filter(m=>m.op==='export').pop().plain")
+    act('editText','#dialog')
+    L('#content').fill('已保存的修改')
+    page.evaluate("mock.copyFail=true")
+    act('saveCopy','#dialog');expect(L('#toast')).to_contain_text('已保存')
+    assert page.evaluate('db.items[0].text')=='已保存的修改'
+    page.evaluate('localStorage.clear()');page.reload();expect(L('article')).to_have_count(5)
+    # Windows clipboard line endings survive editing. Keep the save controls accessible on narrow screens.
+    page.evaluate(r"()=>mutate(d=>{d.items[0].text='one\r\ntwo';})")
+    page.set_viewport_size({'width':320,'height':560})
+    page.evaluate("document.documentElement.style.fontSize='19px'")
+    L('article .entry').first.click();act('editText','#dialog')
+    L('#content').fill('one\nthree')
+    assert L('#dialog footer').evaluate('f=>f.scrollWidth<=f.clientWidth')
+    act('saveCopy','#dialog');expect(L('#shade')).to_be_hidden()
+    assert page.evaluate("mock.log.filter(m=>m.op==='copy').pop().text")=='one\r\nthree'
+    page.set_viewport_size({'width':390,'height':820} if phone else {'width':1120,'height':760})
+    page.evaluate('localStorage.clear()');page.reload();expect(L('article')).to_have_count(5)
     L('#search').fill('会议室 A302')
     act('filter')
     L('#f-zone').select_option('date');act('preset')
@@ -93,7 +149,8 @@ def run(browser,phone):
     assert len(request['images'])==1 and len(json.loads(request['manifest'])['records'])==1
     act('unfile','#bulk');ok();expect(L('article')).to_have_count(1)
     nav();act('zone');expect(L('article')).to_have_count(5)
-    L('article').nth(2).click();L('#note').fill('青蓝色 图片');ok()
+    L('article').nth(2).click();expect(L('[data-act=editText]')).to_have_count(0)
+    L('#note').fill('青蓝色 图片');ok()
     L('#search').fill('图片 青蓝');expect(L('article')).to_have_count(1)
     act('select');act('toggleAll');act('delete','#bulk');ok()
     expect(L('article')).to_have_count(0);act('clear')

@@ -535,6 +535,10 @@ namespace ClipNest {
         if(await core.ExecuteScriptAsync("document.querySelector('.markdown h1')?.textContent==='ClipNest' && document.querySelectorAll('.markdown li').length===2")!="true")
           throw new Exception("native markdown preview");
         using(var stream=File.Create("windows-reader.png"))await core.CapturePreviewAsync(CoreWebView2CapturePreviewImageFormat.Png,stream);
+        await core.ExecuteScriptAsync("document.querySelector('.sheet [data-act=readDetail]').click();document.querySelector('[data-act=editText]').click();document.querySelector('#content').value='# Updated clip';document.querySelector('[data-act=ok]').click()");
+        await Task.Delay(400);
+        if(await core.ExecuteScriptAsync("document.querySelector('.markdown h1')?.textContent==='Updated clip' && document.querySelector('#shade').hidden")!="true" ||
+           !File.ReadAllText(Index).Contains("Updated clip"))throw new Exception("edited text not persisted or rendered");
         await core.ExecuteScriptAsync("readEnd()");
         string dest=Migrate(Program.Home);
         var items=(System.Collections.IList)json.Deserialize<Map>(File.ReadAllText(Index))["items"];

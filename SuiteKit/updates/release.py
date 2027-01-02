@@ -37,6 +37,8 @@ NOTES = {
                         "Listen from the visible text in English or Mandarin. Follow paragraph highlights, select voices, customize pronunciations, choose file encodings and scroll through file types A–Z."),
     ("FolioNest","1.4.0"): ("中英朗读从当前页可见文字开始，播放时逐段高亮。优化语音衔接和多音字，支持自定义读音、中文三种音色和英文男女声。",
                            "Start bilingual narration at the visible text. Follow paragraph highlights, adjust Mandarin pronunciations and choose from three Mandarin presets and two English voices."),
+    ("ClipNest","1.1.3"): ("Android 和 Windows 可编辑已收录的文字，保存或保存并复制。保留收录时间和收藏。Android 桌面图标改为白底，启动页保持暗色。",
+                          "Edit saved clips on Android and Windows. Save in place or save and copy, preserving the original time and favorites. The Android launcher icon now has a white background and the splash screen stays dark."),
     ("ClipNest","1.1.2"): ("设置中可检查更新、切换 GitHub 备用源或自定义 HTTPS 清单。修复 Android 暗色启动页图标显示不全的问题。",
                           "Check for updates in Settings and switch to the GitHub mirror or a custom HTTPS feed. Fixed the cropped launch icon on Android."),
     ("ClipNest","1.1.1"): ("Android 默认暗色启动，修复冷启动白屏，保留手动选择的主题。请从下载中心手动更新。",

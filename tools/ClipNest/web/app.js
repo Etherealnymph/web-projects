@@ -229,7 +229,8 @@ function filterDialog() {
 }
 function writeDialog(r) {
   dialog(r?'记录详情':'新建文本',r?
-    `<p>${Clip.day(r.at)}　${Clip.clock(r.at,true)}　${r.tags.map(k=>Clip.sections[k]).join(' · ')}</p>
+    `<div class="row recordHead"><p>${Clip.day(r.at)}　${Clip.clock(r.at,true)}　${r.tags.map(k=>Clip.sections[k]).join(' · ')}</p>
+      ${r.image?'':action('editText','编辑正文','edit','active',r.id)}</div>
     ${r.image?`<img class="large" alt="照片预览" src="/photo/${r.image}">`:`<pre>${esc(r.text)}</pre>`}
     <div class="row actions">${reading?'':action('read','阅读','book','soft',r.id)}${action('copy','复制','copy','soft',r.id)}${action('star','收藏','bookmark','soft',r.id)}${action('export','导出','export','soft',r.id)}${action('delete','删除','trash','danger',r.id)}</div>
     ${r.favs.length?`<p>已收藏至　${r.favs.map(id=>esc(folderName(id))).join('、')}</p>`:''}`+
@@ -244,6 +245,40 @@ function writeDialog(r) {
         await ingest([{text,note,at:Date.now()}],true);
       }
     },'detail');
+}
+function editText(r) {
+  if(!r || r.image)return;
+  const note=$('#note').value;
+  dialog('编辑正文',`<label>正文<textarea id="content" maxlength="1000000" spellcheck="false"></textarea></label>
+    <label>备注<input id="note" maxlength="500" value="${esc(note)}" placeholder="添加便于搜索的关键词"></label>`,
+    '保存',async copy=>{
+      const content=$('#content'),note=$('#note').value.trim();
+      let text=content.value;
+      if(!text.trim())throw Error('请先输入内容');
+      // Textareas normalize line endings. Preserve unmodified text and Windows CRLF.
+      if(text===r.text.replace(/\r\n?/g,'\n'))text=r.text;
+      else if(r.text.includes('\r\n') && !/(^|[^\r])\n/.test(r.text))text=text.replace(/\n/g,'\r\n');
+      if(text.length>1000000)throw Error('单条文字不能超过 100 万字');
+      if(text!==r.text || note!==r.note) {
+        await mutate(d=>{
+          const item=d.items.find(x=>x.id===r.id);
+          if(!item)throw Error('记录已不存在');
+          item.text=text;
+          item.note=note;
+        });
+      }
+      if(copy) {
+        try {await copyRecord(r.id);}
+        catch {toast('修改已保存，复制失败，请稍后重新复制');}
+      } else toast('修改已保存');
+    },'editing');
+  const save=$('#dialog [data-act=ok]');
+  save.className='outline';
+  save.insertAdjacentHTML('afterend',action('saveCopy','保存并复制',null,'primary'));
+  const content=$('#content');
+  content.value=r.text;
+  content.focus();
+  content.setSelectionRange(0,0);
 }
 function nameCheck(s,ignore) {
   s=s.trim();
@@ -425,6 +460,7 @@ async function handle(button) {
     }
     case 'add':pop(button,action('write','新建文本','edit')+action('import','导入照片','photo'));break;
     case 'write':writeDialog(null);break;
+    case 'editText':editText(rows.find(r=>r.id===v));break;
     case 'collect':case 'import': {
       button.disabled=true;
       try {await ingest(await request(act),true);} finally {button.disabled=false;}
@@ -452,10 +488,15 @@ async function handle(button) {
     case 'mirrorFeed':$('#feedUrl').value=release.feeds.mirror;break;
     case 'upgrade':await request('open',{url:downloadPage});break;
     case 'close':closeDialog();break;
-    case 'ok':{
+    case 'saveCopy':case 'ok':{
       const fn=dialogHandler;
-      button.disabled=true;
-      try {await fn(); if(fn===dialogHandler)closeDialog();} finally {button.disabled=false;}
+      const controls=currentDialog==='editing' ? $('#dialog').querySelectorAll('button,input,textarea') : [button];
+      for(const control of controls)control.disabled=true;
+      try {
+        if(currentDialog==='editing')await fn(act==='saveCopy');
+        else await fn();
+        if(fn===dialogHandler)closeDialog();
+      } finally {for(const control of controls)control.disabled=false;}
       break;
     }
     case 'retry': await boot();break;

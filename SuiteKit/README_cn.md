@@ -66,9 +66,9 @@
 
 [图标一览](icons.png) · [Android 更新入口](previews/android-update.png) · [Windows 验证安装包](previews/windows-update.png) · [升级实测与截图](VERIFICATION.md)
 
-## ClipNest 1.1.2
+## ClipNest 1.1.3
 
-[下载剪贴板管理器](../portal/downloads.html#clipnest) · [使用说明](../tools/ClipNest/README.md)。在设置中配置更新源、检查更新，发现新版后前往下载中心下载安装。
+[下载剪贴板管理器](../portal/downloads.html#clipnest) · [使用说明](../tools/ClipNest/README.md)。手机和 Windows 均可修改正文并再次复制。可在设置中配置更新源和检查更新。
 
 ## FolioNest 1.4.0
 

@@ -2,7 +2,7 @@
 
 [中文](README.md) · [Downloads](../../portal/downloads.html#clipnest) · [Etherealnymph](https://etherealnymph.github.io/web-projects/index.html)
 
-ClipNest 1.1.2 keeps a searchable clipboard history on one device. Android starts in dark mode by default, displays the full launch icon and remembers theme changes. The interface is in Chinese. Each device has a separate library and there is no account or cloud sync.
+ClipNest 1.1.3 keeps a searchable clipboard history on one device. The Android launcher icon has a white background. The app starts in dark mode by default and remembers theme changes. The interface is in Chinese. Each device has a separate library and there is no account or cloud sync.
 
 ## Install and update
 
@@ -12,6 +12,10 @@ ClipNest 1.1.2 keeps a searchable clipboard history on one device. Android start
 | Android 10 or later | Install the APK. Switch back to ClipNest to save the latest clipboard entry, or share text and photos directly to ClipNest. Android restricts clipboard access while the app is in the background. |
 
 For 1.1.1 or earlier, first download the new version from [Downloads](../../portal/downloads.html#clipnest). From 1.1.2, open Settings → About ClipNest → Check for updates. To change the release feed, select 配置更新源, choose the GitHub mirror or enter a trusted HTTPS manifest URL, then save. 恢复默认 restores the official feed. All downloads open the official download center. Exit the Windows tray app before replacing it. On Android, install over the existing app to retain your library.
+
+## Edit a saved clip
+
+On Android and Windows, open a text entry and select 编辑正文 (Edit text). In the reader, open the entry’s … menu first. 保存 (Save) updates the existing entry, preserving its capture time and favorites. 保存并复制 (Save and copy) also puts the updated text on the system clipboard. Photos support note edits only.
 
 ## Find a clip
 

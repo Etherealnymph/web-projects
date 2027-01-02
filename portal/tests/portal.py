@@ -253,7 +253,7 @@ def check_portal(page):
     for word, key in (("芯片漫游", "../web-games/simquest/index.html"), ("电位移", "../web-education/field-drift/index.html"),
                       ("ClipNest", "portal/downloads.html#clipnest"), ("剪贴板", "portal/downloads.html#clipnest"),
                       ("文件编码", "inkrun-online/index.html"), ("暗色启动", "portal/downloads.html#clipnest"),
-                      ("更新源", "portal/downloads.html#clipnest"),
+                      ("更新源", "portal/downloads.html#clipnest"), ("编辑正文", "portal/downloads.html#clipnest"),
                       ("多音字", "FolioNest/index.html"), ("英文朗读", "inkrun-online/index.html"),
                       ("高亮", "inkrun-online/index.html"), ("绿豆 TTS", "inkrun-online/index.html"),
                       ("绿豆 TTS", "FolioNest/index.html"), ("段落复制", "inkrun-online/index.html"), ("离线听书", "FolioNest/index.html"),

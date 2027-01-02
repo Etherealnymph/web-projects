@@ -2,22 +2,22 @@
   "schema": 1,
   "app": "ClipNest",
   "published": "2027-01-02",
-  "notes": "设置中可检查更新、切换 GitHub 备用源或自定义 HTTPS 清单。修复 Android 暗色启动页图标显示不全的问题。",
-  "notesEn": "Check for updates in Settings and switch to the GitHub mirror or a custom HTTPS feed. Fixed the cropped launch icon on Android.",
+  "notes": "Android 和 Windows 可编辑已收录的文字，保存或保存并复制。保留收录时间和收藏。Android 桌面图标改为白底，启动页保持暗色。",
+  "notesEn": "Edit saved clips on Android and Windows. Save in place or save and copy, preserving the original time and favorites. The Android launcher icon now has a white background and the splash screen stays dark.",
   "android": {
     "package": "com.etherealnymph.clipnest",
-    "versionCode": 4,
-    "versionName": "1.1.2",
+    "versionCode": 5,
+    "versionName": "1.1.3",
     "certificateSHA256": "1e35bf9ad5c18a7d1cb9e711cecb29f57ed1d488b966d02b745f6e9d5d28cfad",
-    "size": 5301108,
-    "sha256": "b50d166dc341e3d666aa52267d070bb70a8648c1c9e7b432c0fceb07eee72cbc",
-    "file": "ClipNest-1.1.2.apk"
+    "size": 5302256,
+    "sha256": "498ec72304a7edd7b74c4326820ce29335a4251fbf2fc516b6491269dc32b649",
+    "file": "ClipNest-1.1.3.apk"
   },
   "windows": {
-    "version": "1.1.2",
-    "file": "ClipNest-1.1.2-Windows-Android.zip",
-    "size": 2300947,
-    "sha256": "9b2dd453ae9b592a0a89ad1de2ec3071634ca2342246465f71973320007c968e",
-    "signature": "HrB1jxZ3JAi4yrEwuFkOdEOlDGMxPipQwWDr7LL2AEMld4Ebhr4K+QZ1VMrvQe4LJtKPuIW9+7glgfn4OrOYjU3m5Q9E4jOWX+4EheFpUbybqPGND+h7Nxzcec36gPUy/m5F7zI0vtm0E+2BG08SNApsyPc7/uazA7ZgkLjuU5DezkhFuPwPdGLWxF3af5rz9CRmF0fX0eobgqcCCFtTSmUhgjzb9kiaoR0SGVE+CsgAWp9dHgrO89nREjysxAwboCmkXp9kEo8LPo2ODJL0EmLEMQMoFZKK+WFYsyGhODAGtuIRqEXWZ7S9E7iP42wAIZXayCGTI4TIGw3I9cc9AXwTOT76+ZVfD+h4YGon+8YzQuSRZlambx7iLJbar8g/aO+e0l2G9M4bIBUSgpbTTkNmqDvlpz0z0/v32fxuuWLQ3wWqSNMhVir/rCB1AOTuM4Mk2vDlVIu8TX1UAUmjyYDpq4h/n/lBg8KIXLJgOXGpJHyAbLzotCS9b0eTvl0V"
+    "version": "1.1.3",
+    "file": "ClipNest-1.1.3-Windows-Android.zip",
+    "size": 2303165,
+    "sha256": "336e1a4b81cb746f19800780b9fc79b6bc7ff56159d5edd8403e482973c855da",
+    "signature": "iR9ULf8lYsAhwmctmA8/+RhB4egX9WNqN3dRl9vtiCKPL0O6895mYA16SVCBsC62AP0BfBX81KiWG9yqpyB6oV55UPJq3HlW6h4hFcMji+HQcSkgPVr6cL8SpriQIpuWLtPVFDySwW1SqNlb/naZFu8BddK2aiFnbCoB2Pv+GNEVY3AdGjqzXR0sn0M4pHNtwVL8pF0czJK8DwfC9k6YkrXFJ76k6DODgWjQz7ie4N6wryS3tumoAhu807TBnYHPMR5Cpc9saC3Tt5IJ7auLrAxGrLTaXc8CAOkPlsNWHBOe/22MMESkpOoYQI6HFuyC0LjkzrqyPioETplq/goAVFUEAccdIHj5kRobSvHN52qoSPHweU5WBV2JfUmShdv2Hi/J1/ftOZdyiUBd8t9fAsQEpl+k0F3P81ZWuUjQXxIUUn0dDnRdGvX4Xia680jd1o3FdVjEXy3IsHPiq4uELrOmNj/wIk6eki0/8wd+O/Q2fMGO0sWc4Yq+MrN5LdVP"
   }
 }

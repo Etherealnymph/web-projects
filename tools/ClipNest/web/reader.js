@@ -95,7 +95,7 @@ function sheet(r) {
     <time>${Clip.day(r.at)}　${Clip.clock(r.at,true)}</time>
     <small>${formatted?'Markdown':r.image?'照片':'原文'}</small>
     <span class="spacer"></span>
-    ${square('star','收藏','bookmark',r.id,!!r.favs.length)}${square('copy','复制原始内容','copy',r.id)}${square('readDetail','详情和备注','dots',r.id)}
+    ${square('star','收藏','bookmark',r.id,!!r.favs.length)}${square('copy','复制原始内容','copy',r.id)}${square('readDetail',r.image?'详情和备注':'详情、编辑和备注','dots',r.id)}
    </header>
    ${r.note?`<div class="readNote">${esc(r.note)}</div>`:''}
    ${body}

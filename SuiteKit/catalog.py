@@ -28,7 +28,7 @@ groups=[
  ('dimscreen','DimScreen','1.1.3','dimscreen.png','通过悬浮球、快捷开关或桌面图标锁屏。'),
  ('dimtap','DimTap','1.1.3','dimtap.png','轻触图标锁屏，长按调整显示设置。')]),
  ('cross','Windows 与 Android','各应用可在设置中检查更新。ClipNest 1.1.1 及更早版本请先从本页下载新版。Windows 请完整解压 ZIP，更新前保存工作并正常退出。',[
- ('clipnest','ClipNest',clip,'../tools/ClipNest/web/mark.svg','保存、搜索和连续阅读剪贴板记录。支持配置更新源，修复 Android 暗色启动页图标裁切。支持 Windows 10/11 x64 和 Android 10 及以上。'),
+ ('clipnest','ClipNest',clip,'../tools/ClipNest/web/mark.svg','编辑已复制的文字，保存或保存并复制，保留时间和收藏。手机桌面图标改为白底，启动页保持暗色。支持 Windows 10/11 x64 和 Android 10 及以上。'),
  ('folionest','FolioNest',folio,'../FolioNest/art/icon.svg','绿豆 TTS 离线朗读中文，中英混排时自动切换语音。英文可选男声或女声，支持选文朗读、跨章听书和白板笔记。'),
  ('pocketarcade','PocketArcade','3.0.0','pocketarcade.png','新增雾港搜撤、雪山剑战和空岛卡组攻防，支持触控与键鼠，内置可调配乐。通用版 104 款离线游戏、55 个在线入口，白底图标平板版 103 款、54 个入口。'),
  ('orbitpix','OrbitPix','2.1.1','../OrbitPix/app/assets/icon-256.png','照片和视频画面离线识字，可提取字幕或接入语音转写。支持图像处理、多角度建模、剪辑、配音与双语字幕。'),
