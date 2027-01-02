@@ -1059,7 +1059,7 @@ window.PORTAL_DATA = [
         "title": "FolioNest · 图书馆",
         "icon": "阅",
         "tag": "应用工具",
-        "desc": "绿豆 TTS 离线朗读中文，遇到英文自动切换。可选文朗读、跨章听书、随页录音和做白板笔记。",
+        "desc": "从当前页离线听中英文，读到哪段就高亮哪段。可选音色、校正多音字、跨章听书和写白板笔记。",
         "entries": [
           {
             "href": "FolioNest/index.html",
@@ -1076,7 +1076,7 @@ window.PORTAL_DATA = [
             "label": "Windows 与 Android 下载"
           }
         ],
-        "search": "FolioNest 1.3.0 中英混读 英文朗读 双语听书 语音引擎 离线语音 听读 选文朗读 TTS 语速 音调 英文女声 英文男声 悬浮岛 套索 离线听书 普通话 朗读 跨章 录音 插入音视频 白板最小化 分层 笔记本 多选 无限白板 仿真翻页 连续阅读 读书 阅读器 阅读 笔记 书架 图书馆 书库 白板 手写 课件 AI 找书 搜书 目录 全文搜索 书签 扫描件 图文识别 OCR 离线 双开 分屏 对照 PDF PPT PPTX EPUB DOC DOCX Word PowerPoint TXT Markdown 鸿蒙 HarmonyOS 平板 安卓 APK Windows 移动 复制 绿豆 lvdou",
+        "search": "FolioNest 1.4.0 当前页 段落高亮 多音字 读音表 音色 绿豆 TTS 中英混读 英文朗读 双语听书 语音引擎 离线语音 听读 选文朗读 TTS 语速 音调 英文女声 英文男声 悬浮岛 套索 离线听书 普通话 朗读 跨章 录音 插入音视频 白板最小化 分层 笔记本 多选 无限白板 仿真翻页 连续阅读 读书 阅读器 阅读 笔记 书架 图书馆 书库 白板 手写 课件 AI 找书 搜书 目录 全文搜索 书签 扫描件 图文识别 OCR 离线 双开 分屏 对照 PDF PPT PPTX EPUB DOC DOCX Word PowerPoint TXT Markdown 鸿蒙 HarmonyOS 平板 安卓 APK Windows 移动 复制 绿豆 lvdou",
         "section": "projects",
         "sectionTitle": "本地项目"
       },
@@ -1148,7 +1148,7 @@ window.PORTAL_DATA = [
         "title": "ClipNest · 剪贴板管理器",
         "icon": "夹",
         "tag": "应用工具",
-        "desc": "在本机保存复制的文字和图片，按关键词或日期查找。Windows 按 Ctrl + Alt + V 调出记录。",
+        "desc": "在本机保存和查找剪贴板记录。Android 默认暗色启动，Windows 按 Ctrl + Alt + V 调出记录。",
         "entries": [
           {
             "href": "portal/downloads.html#clipnest",
@@ -1158,7 +1158,7 @@ window.PORTAL_DATA = [
             "label": "下载 Windows 与 Android 版 →"
           }
         ],
-        "search": "ClipNest 1.1.0 剪贴板 剪切板 复制历史 剪切 文字 图片 照片 检索 搜索 收藏 Markdown 连续阅读 导出 快捷键 本地 离线 Windows Android APK ZIP Clipboard",
+        "search": "ClipNest 1.1.1 暗色启动 夜间模式 白屏 剪贴板 剪切板 复制历史 剪切 文字 图片 照片 检索 搜索 收藏 Markdown 连续阅读 导出 快捷键 本地 离线 Windows Android APK ZIP Clipboard",
         "section": "projects",
         "sectionTitle": "本地项目"
       },
@@ -1166,7 +1166,7 @@ window.PORTAL_DATA = [
         "title": "InkRun · 文档与代码编辑器",
         "icon": "墨",
         "tag": "应用工具",
-        "desc": "编写和阅读 Markdown，支持高亮、上下标和绿豆 TTS 离线朗读。可复制段落、预览网页和运行代码。",
+        "desc": "从当前屏中英朗读，逐段高亮，可选音色和多音字读法。支持多种文件编码、Markdown 和在线编程。",
         "entries": [
           {
             "href": "inkrun-online/index.html",
@@ -1183,7 +1183,7 @@ window.PORTAL_DATA = [
             "label": "Android 下载"
           }
         ],
-        "search": "Android 下载 APK Python 输入输出 Java JavaScript C++ 编译 转换 编程 AI 对话 代码补全 自动补全 快捷字符 快捷栏 关键字 关键词 自定义变量名 函数名 参数 中文标识符 括号配对 自动配对 引号 脚本 .sh Shell Bash .bat Batch CMD 批处理 Windows 1.5.0 在线运行 网页版 读书 分章 TXT Markdown MD 写作 笔记 预览 CSS 排序 交互输入运行 浏览器 按字母 文件名 一键复制 全文复制 段落复制 离线朗读 听书 绿豆 TTS lvdou 高亮 强调 == 下划线 删除线 上标 下标",
+        "search": "Android 下载 APK Python 输入输出 Java JavaScript C++ 编译 转换 编程 AI 对话 代码补全 自动补全 快捷字符 快捷栏 关键字 关键词 自定义变量名 函数名 参数 中文标识符 括号配对 自动配对 引号 脚本 .sh Shell Bash .bat Batch CMD 批处理 Windows 1.6.0 当前页 段落高亮 多音字 读音表 中英混读 英文朗读 音色 文件编码 GB18030 GBK Big5 UTF-16 Shift_JIS Windows-1252 在线运行 网页版 读书 分章 TXT Markdown MD 写作 笔记 预览 CSS 排序 交互输入运行 浏览器 按字母 文件名 一键复制 全文复制 段落复制 离线朗读 听书 绿豆 TTS lvdou 高亮 强调 == 下划线 删除线 上标 下标",
         "section": "projects",
         "sectionTitle": "本地项目"
       },
@@ -3442,7 +3442,7 @@ window.PORTAL_DATA = [
         "title": "FolioNest · 图书馆",
         "icon": "阅",
         "tag": "阅读工具",
-        "desc": "绿豆 TTS 离线朗读中文，遇到英文自动切换。可选文朗读、跨章听书、随页录音和做白板笔记。",
+        "desc": "从当前页离线听中英文，读到哪段就高亮哪段。可选音色、校正多音字、跨章听书和写白板笔记。",
         "entries": [
           {
             "href": "FolioNest/index.html",
@@ -3459,7 +3459,7 @@ window.PORTAL_DATA = [
             "label": "Windows 与 Android 下载"
           }
         ],
-        "search": "FolioNest 1.3.0 中英混读 英文朗读 双语听书 语音引擎 离线语音 听读 选文朗读 TTS 语速 音调 英文女声 英文男声 悬浮岛 套索 离线听书 普通话 朗读 跨章 录音 插入音视频 白板最小化 分层 笔记本 多选 无限白板 仿真翻页 连续阅读 读书 阅读器 阅读 笔记 书架 图书馆 书库 白板 手写 课件 AI 找书 搜书 目录 全文搜索 书签 扫描件 图文识别 OCR 离线 双开 分屏 对照 PDF PPT PPTX EPUB DOC DOCX Word PowerPoint TXT Markdown 鸿蒙 HarmonyOS 平板 安卓 APK Windows 移动 复制 绿豆 lvdou",
+        "search": "FolioNest 1.4.0 当前页 段落高亮 多音字 读音表 音色 绿豆 TTS 中英混读 英文朗读 双语听书 语音引擎 离线语音 听读 选文朗读 TTS 语速 音调 英文女声 英文男声 悬浮岛 套索 离线听书 普通话 朗读 跨章 录音 插入音视频 白板最小化 分层 笔记本 多选 无限白板 仿真翻页 连续阅读 读书 阅读器 阅读 笔记 书架 图书馆 书库 白板 手写 课件 AI 找书 搜书 目录 全文搜索 书签 扫描件 图文识别 OCR 离线 双开 分屏 对照 PDF PPT PPTX EPUB DOC DOCX Word PowerPoint TXT Markdown 鸿蒙 HarmonyOS 平板 安卓 APK Windows 移动 复制 绿豆 lvdou",
         "section": "books",
         "sectionTitle": "书籍分区"
       },
@@ -3467,7 +3467,7 @@ window.PORTAL_DATA = [
         "title": "InkRun · 文档与代码编辑器",
         "icon": "墨",
         "tag": "阅读工具",
-        "desc": "编写和阅读 Markdown，支持高亮、上下标和绿豆 TTS 离线朗读。可复制段落、预览网页和运行代码。",
+        "desc": "从当前屏中英朗读，逐段高亮，可选音色和多音字读法。支持多种文件编码、Markdown 和在线编程。",
         "entries": [
           {
             "href": "inkrun-online/index.html",
@@ -3484,7 +3484,7 @@ window.PORTAL_DATA = [
             "label": "Android 下载"
           }
         ],
-        "search": "Android 下载 APK Python 输入输出 Java JavaScript C++ 编译 转换 编程 AI 对话 代码补全 自动补全 快捷字符 快捷栏 关键字 关键词 自定义变量名 函数名 参数 中文标识符 括号配对 自动配对 引号 脚本 .sh Shell Bash .bat Batch CMD 批处理 Windows 1.5.0 在线运行 网页版 读书 分章 TXT Markdown MD 写作 笔记 预览 CSS 排序 交互输入运行 浏览器 按字母 文件名 一键复制 全文复制 段落复制 离线朗读 听书 绿豆 TTS lvdou 高亮 强调 == 下划线 删除线 上标 下标",
+        "search": "Android 下载 APK Python 输入输出 Java JavaScript C++ 编译 转换 编程 AI 对话 代码补全 自动补全 快捷字符 快捷栏 关键字 关键词 自定义变量名 函数名 参数 中文标识符 括号配对 自动配对 引号 脚本 .sh Shell Bash .bat Batch CMD 批处理 Windows 1.6.0 当前页 段落高亮 多音字 读音表 中英混读 英文朗读 音色 文件编码 GB18030 GBK Big5 UTF-16 Shift_JIS Windows-1252 在线运行 网页版 读书 分章 TXT Markdown MD 写作 笔记 预览 CSS 排序 交互输入运行 浏览器 按字母 文件名 一键复制 全文复制 段落复制 离线朗读 听书 绿豆 TTS lvdou 高亮 强调 == 下划线 删除线 上标 下标",
         "section": "books",
         "sectionTitle": "书籍分区"
       },

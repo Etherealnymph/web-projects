@@ -4,6 +4,11 @@
     "size": 5297303,
     "url": "https://github.com/Etherealnymph/web-projects/releases/download/packages-5b0cb9a7a952947a/ClipNest-1-1-0-4e9b2649b3333ad5.apk"
   },
+  "portal/assets/downloads/ClipNest-1.1.1.apk": {
+    "sha256": "34d9fecb1bff7b8cdf260f7f3cba1d807ddf17af0ea72f223b92d8e288179b05",
+    "size": 5297675,
+    "url": "https://github.com/Etherealnymph/web-projects/releases/download/packages-c80773cd99f9dc63/ClipNest-1-1-1-34d9fecb1bff7b8c.apk"
+  },
   "portal/assets/downloads/FolioNest-1.0.1.apk": {
     "sha256": "3b988c7f58457f26cb169f4da7345676f7d5bc054b732debf196119c43f05e61",
     "size": 8993961,
@@ -39,6 +44,11 @@
     "size": 15729100,
     "url": "https://github.com/Etherealnymph/web-projects/releases/download/packages-5b0cb9a7a952947a/FolioNest-1-3-0-1f14ec1066720e98.apk"
   },
+  "portal/assets/downloads/FolioNest-1.4.0.apk": {
+    "sha256": "7b66440d8f9301c50cb03c1bb3512a3736e4cebe7ca94ea1b9a65d751cc1bd7e",
+    "size": 15733196,
+    "url": "https://github.com/Etherealnymph/web-projects/releases/download/packages-c80773cd99f9dc63/FolioNest-1-4-0-7b66440d8f9301c5.apk"
+  },
   "portal/assets/downloads/InkRun-1.3.1.apk": {
     "sha256": "5268c7eeb593456f7a6ee2164f9f7b21e08bbffbe8edff9e0f637c63ce79ff6d",
     "size": 43317730,
@@ -53,6 +63,11 @@
     "sha256": "8ef0b9c74110483c6745c4f6b352955ceb5dbb2d16f305204284c9bf01d0dbec",
     "size": 43604758,
     "url": "https://github.com/Etherealnymph/web-projects/releases/download/packages-5b0cb9a7a952947a/InkRun-1-5-0-8ef0b9c74110483c.apk"
+  },
+  "portal/assets/downloads/InkRun-1.6.0.apk": {
+    "sha256": "e55c36039662521c898f22e0fe5767d72f18474ea561dd1370e9fd27b98d3706",
+    "size": 50400285,
+    "url": "https://github.com/Etherealnymph/web-projects/releases/download/packages-c80773cd99f9dc63/InkRun-1-6-0-e55c36039662521c.apk"
   },
   "portal/assets/downloads/OrbitPix-2.1.1.apk": {
     "sha256": "7f7e7f0659d935eac0018e11aefbbdc7b8069512ea4df8f918bb295234061e9a",
@@ -124,6 +139,11 @@
     "size": 38780364,
     "url": "https://github.com/Etherealnymph/web-projects/releases/download/packages-5b0cb9a7a952947a/FolioNest-1-3-0-2a41ca64af4ee9df.zip"
   },
+  "tools/FolioNest-1.4.0.zip": {
+    "sha256": "574ad1e39d5ffb6161ab911d715cb3463b4a4dc51699be56858c3e7c9b0467d1",
+    "size": 38795297,
+    "url": "https://github.com/Etherealnymph/web-projects/releases/download/packages-c80773cd99f9dc63/FolioNest-1-4-0-574ad1e39d5ffb61.zip"
+  },
   "tools/InkRun-1.3.1.zip": {
     "sha256": "be3eddcc595f668a8351453afd699235e58c3710defd8814031638b770c8f53a",
     "size": 37022921,
@@ -138,6 +158,11 @@
     "sha256": "0d2d2fd2cf6f78697e783652d31c54e9908c5886d4985081614ab0ed4ba33ef1",
     "size": 36786951,
     "url": "https://github.com/Etherealnymph/web-projects/releases/download/packages-5b0cb9a7a952947a/InkRun-1-5-0-0d2d2fd2cf6f7869.zip"
+  },
+  "tools/InkRun-1.6.0.zip": {
+    "sha256": "dda258aa90248b9df0d8bcf20765627762d04cb57dafb2be9bb556d312b3f3ab",
+    "size": 49811092,
+    "url": "https://github.com/Etherealnymph/web-projects/releases/download/packages-c80773cd99f9dc63/InkRun-1-6-0-dda258aa90248b9d.zip"
   },
   "tools/Inkdeck-Windows-x64.zip": {
     "sha256": "dde44b697540350bc277adfd222c0c490ece00ee0a06275a0b9f1d186d50b3ff",

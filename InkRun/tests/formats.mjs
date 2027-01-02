@@ -32,3 +32,11 @@ assert.equal(lang('file.constructor'),'CONSTRUCTO');
 assert.equal(lang('Makefile'),'纯文本');
 console.log('PASS: DOC, DOCX, UTF-8, UTF-16, GB18030, CR/LF, binary, custom extensions');
 
+
+for(const [type,text] of [['GB18030','中文😀'],['GBK','中文'],['Big5','中文繁體'],['Shift_JIS','日本語'],['Windows-1252','café €']]){
+  const bytes=fromBase64(encodeFile('a.txt',text,[],type).data);
+  assert.equal(decodeFile('a.txt',bytes,type).text,text);
+  assert.notDeepEqual(bytes,new TextEncoder().encode(text));
+}
+assert.throws(()=>encodeFile('a.txt','😀',[],'GBK'),/无法完整保存/);
+assert.deepEqual([...fromBase64(encodeFile('a.txt','中文',[],'GBK').data)],[0xd6,0xd0,0xce,0xc4]);

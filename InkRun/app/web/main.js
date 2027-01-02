@@ -1,4 +1,5 @@
 import release from '../../release.json' with {type:'json'};
+import {parseReadings} from '../../../FolioNest/src/voice/overrides.js';
 import {narrate,pauseVoice,speaking,stopVoice} from './voice/voice.js';
 import './check-updates.js';
 import {reader,canRead,byName,mdToolbar} from './reader.js';
@@ -8,14 +9,14 @@ import {assistant} from './assistant.js';
 import {call,signal} from './bridge.js';
 import {icon,decorate} from './icons.js';
 import {templates,samples} from './samples.js';
-import {decodeFile,encodeFile,ext,lang,runner,scriptType,isWord,isHTML,fromBase64,limit} from './files.js';
-import {nextSnippetField,hasNextSnippetField,editorState,createView,updatePrefs,commands,changed,closeAux,closeCompletion,format,getMarks,hasUndo,hasRedo} from './editor.js';
+import {encodings,legacy,legacyBytes,decodeFile,encodeFile,ext,lang,runner,scriptType,isWord,isHTML,fromBase64,limit} from './files.js';
+import {readingStart,markSpeech,nextSnippetField,hasNextSnippetField,editorState,createView,updatePrefs,commands,changed,closeAux,closeCompletion,format,getMarks,hasUndo,hasRedo} from './editor.js';
 
 const $=s=>document.querySelector(s);
 const all=s=>[...document.querySelectorAll(s)];
 const root=document.documentElement;
 const tabs=[],dirtySessions=new Set();
-const defaults={speed:100,theme:'system',font:15,ui:15,width:0,tab:4,wrap:true,numbers:true,suggest:true,autoPair:true,keys:true,
+const defaults={speed:100,chineseVoice:'natural',englishVoice:'F2',encoding:'UTF-8',theme:'system',font:15,ui:15,width:0,tab:4,wrap:true,numbers:true,suggest:true,autoPair:true,keys:true,
   symbols:"{}:+-*&/\\()[];\"'=<>_#!|$%@\x60~^,?.",combos:''};
 let prefs={...defaults},night=false,view=null,active=null,ready=false,saving=false;
 let recent=[],snippets=[],running=null,warm=null,toastTimer,flushTimer,deadlineTimer,scrollTimer,dialogAction=null;
@@ -106,9 +107,9 @@ function create(data){
   tabs.push(t);
   return t;
 }
-function newFile(name,text='',sample=false,hint=false){
+function newFile(name,text='',sample=false,hint=false,encoding=prefs.encoding){
   if(tabs.length>=24)return toast('最多可同时打开 24 个文件，请先关闭部分标签。');
-  const t=create({name,text,sample,hint,dirty:!sample,newline:scriptType(name)==='bat'?'CRLF':'LF'});
+  const t=create({name,text,sample,hint,encoding,dirty:!sample,newline:scriptType(name)==='bat'?'CRLF':'LF'});
   dirtySessions.add(t.id);select(t.id,!sample && !text && !hint);
 }
 function chooseName(name){
@@ -171,10 +172,10 @@ function select(id,newly=false){
   $('#stdin').value=t.stdin||'';
   if(t.output?.visible)displayOutput(t.output.mode||'output');else hideOutput();
   updateStatus();updateActions();
+  if(newly)view.focus();
   requestAnimationFrame(()=>{
     if(active!==id||!view)return;
     view.scrollDOM.scrollTop=scroll;view.scrollDOM.scrollLeft=left;
-    if(newly)view.focus();
   });
   schedule(t,true);
 }
@@ -221,13 +222,12 @@ function measure(t){
     for(const ignored of text)units++;
     const length=t.encoding.startsWith('UTF-16')?2+2*(text.length+extra):
       new TextEncoder().encode(text).length+extra+(t.encoding==='UTF-8 BOM'?3:0);
-    stat={style,units,length,approx:t.encoding==='GB18030'||isWord(t.name)};
+    stat={style,units,length,approx:isWord(t.name)};
+    if(legacy.includes(t.encoding)){
+      try{stat.length=legacyBytes(text,t.encoding).length+extra}
+      catch{stat.approx=true}
+    }
     sizes.set(doc,stat);
-    if(t.encoding==='GB18030')call('gbSize',{text}).then(({size})=>{
-      if(!Number.isFinite(size))return;
-      stat.length=size+extra;stat.approx=false;
-      if(current()===t&&view.state.doc===doc)updateStatus();
-    }).catch(()=>{});
   }
   return stat;
 }
@@ -267,7 +267,7 @@ function remember(t){
   if(!t.uri)return;
   recent=[{name:t.name,uri:t.uri},...recent.filter(r=>r.uri!==t.uri)].slice(0,24);
 }
-function openFiles(response){
+function openFiles(response,encoding='auto'){
   if(response.cancelled)return;
   const issues=[...(response.errors||[])];
   let focus=null,protectedDoc=false;
@@ -276,7 +276,7 @@ function openFiles(response){
       const open=tabs.find(t=>t.uri===file.uri);
       if(open){focus=open;continue;}
       if(tabs.length>=24){issues.push('同时打开的标签已达 24 个。');break;}
-      const data=decodeFile(file.name,fromBase64(file.data));
+      const data=decodeFile(file.name,fromBase64(file.data),encoding);
       const t=create({name:file.name,uri:file.uri,hash:file.hash,...data});
       protectedDoc||=!!t.protect;
       dirtySessions.add(t.id);remember(t);focus=t;
@@ -295,7 +295,7 @@ function validate(name){
     throw new Error('文件名无效，请缩短名称并去掉路径符号。');
   return name.trim();
 }
-async function save(t,as=false,chosen){
+async function save(t,as=false,chosen,requested){
   if(!t||saving)return false;
   if((as || t.protect)&&!chosen)return saveAs(t);
   const name=validate(chosen||t.name);
@@ -303,7 +303,7 @@ async function save(t,as=false,chosen){
   const example=t.sample&&hintFor(t);
   const text=example||snap.doc.toString();
   if(t.protect&&chosen===t.name&&!as)throw new Error('请选择副本名称。');
-  const encoding=as&&ext(name)!==ext(t.name)?'UTF-8':t.encoding;
+  const encoding=requested||(isWord(t.name)?prefs.encoding:t.encoding);
   const targetScript=scriptType(name);
   const newline=as&&targetScript&&targetScript!==scriptType(t.name)?(targetScript==='bat'?'CRLF':'LF'):t.newline;
   const payload=encodeFile(name,text,marks,encoding,newline);
@@ -333,20 +333,30 @@ async function save(t,as=false,chosen){
     return true;
   }finally{saving=false;updateActions();}
 }
+function encodingField(value,label='文件编码',automatic=false){
+  const choices=automatic?['auto',...encodings]:encodings;
+  return '<label class="setting encodingField">'+label+'<select id="encoding">'+choices.map(id=>
+    '<option value="'+id+'"'+(id===value?' selected':'')+'>'+(id==='auto'?'自动识别':id)+'</option>').join('')+'</select></label>';
+}
 function saveAs(t,asMd=false){
   const dot=t.name.lastIndexOf('.');
   const suggested=asMd?chooseName((dot>0?t.name.slice(0,dot):t.name)+'.md'):t.protect?t.name.slice(0,dot)+'_副本'+t.name.slice(dot):t.name;
   return new Promise(resolve=>{
     let submitted=false;
     sheet('另存为','<label>文件名和扩展名<input id="filename" class="name" autocomplete="off" value="'+esc(suggested)+'"></label>'+
+      encodingField(isWord(t.name)?prefs.encoding:t.encoding)+
       '<p class="note">下一步选择手机中的保存位置。修改扩展名可以转换格式。</p>'+
       '<p class="note" id="conversion"></p><div class="buttons"><button data-do="dismiss">取消</button><button class="primary" data-a="go">选择位置</button></div>',async a=>{
         if(a!=='go')return;
         const name=validate($('#filename').value);
+        const requested=$('#encoding').value;
         submitted=true;dismiss();
-        try{resolve(await save(t,true,name));}catch(e){failure(e);resolve(false);}
+        try{resolve(await save(t,true,name,requested));}catch(e){failure(e);resolve(false);}
       },()=>{if(!submitted)resolve(false);});
-    const explain=()=>$('#conversion').textContent=ext($('#filename').value)!=='docx'&&getMarks(t.state).length?'转换为此格式时仅保留纯文本。':'';
+    const explain=()=>{
+      $('.encodingField').hidden=isWord($('#filename').value);
+      $('#conversion').textContent=ext($('#filename').value)!=='docx'&&getMarks(t.state).length?'转换为此格式时仅保留纯文本。':'';
+    };
     $('#filename').oninput=explain;explain();
   });
 }
@@ -386,9 +396,9 @@ const divider='<div class="rule"></div>';
 const tile=(key,symbol,title)=>'<button class="tile" data-a="'+key+'">'+icon(symbol)+esc(title)+'</button>';
 const chips=(key,items,value)=>'<div class="chips" data-key="'+key+'">'+items.map(([id,label])=>'<button data-a="'+key+'-'+id+'" class="'+(id===value?'on':'')+'">'+esc(label)+'</button>').join('')+'</div>';
 function newDialog(){
-  const items=Object.keys(templates).map(s=>[s,s==='other'?'自定义':s.toUpperCase()]);
+  const items=Object.keys(templates).sort((a,b)=>a==='other'?1:b==='other'?-1:a.localeCompare(b,'en')).map(s=>[s,s==='other'?'自定义':s.toUpperCase()]);
   sheet('新建文件','<label>文件名和扩展名<input class="name" id="filename" value="'+esc(chooseName('笔记.txt'))+'" autocomplete="off" spellcheck="false"></label><h3>文件类型</h3>'+
-    chips('ext',items,'txt')+'<p id="desc" class="note"></p>'+
+    chips('ext',items,'txt')+encodingField(prefs.encoding)+'<p id="desc" class="note"></p>'+
     '<label class="row" id="addSample" hidden><input id="seed" type="checkbox">直接把示例填入文件</label>'+
     '<div class="buttons"><button data-do="dismiss">取消</button><button class="primary" data-a="create">创建</button></div>',a=>{
       const input=$('#filename');
@@ -403,17 +413,19 @@ function newDialog(){
         const name=validate(input.value);
         const k=sampleKey(name),example=Object.hasOwn(samples,k)?samples[k]:'';
         const body=$('#seed').checked?example:'';
-        dismiss();newFile(name,body,false,!!example&&!body);
+        const encoding=$('#encoding').value;
+        dismiss();newFile(name,body,false,!!example&&!body,encoding);
       }
     });
   function refresh(){
     const name=$('#filename').value,k=sampleKey(name),type=Object.hasOwn(templates,k)?k:'other';
     all('[data-key=ext] button').forEach(b=>b.classList.toggle('on',b.dataset.a==='ext-'+type));
+    $('.encodingField').hidden=isWord(name);
     $('#addSample').hidden=!Object.hasOwn(samples,k);
     $('#desc').textContent=k==='doc'?'Word 97–2003 文档，保存正文和段落。':k==='docx'?'Word 文档，支持基础文字格式与颜色。':
-      k==='sh'?'Shell 脚本 · UTF-8 / LF。可编辑、补全和保存，请在 Shell 环境运行。':
-      k==='bat'?'Windows 批处理 · UTF-8 / CRLF。可编辑、补全和保存，请在 Windows 运行。':
-      type==='other'?'可以输入任意文本文件名和扩展名，也可以不加扩展名。':runner(name)||isHTML(name)?'灰色示例可直接运行，点代码即可修改。':'以 UTF-8 编码创建，保存时选择手机目录。';
+      k==='sh'?'Shell 脚本 · LF。可编辑、补全和保存，请在 Shell 环境运行。':
+      k==='bat'?'Windows 批处理 · CRLF。可编辑、补全和保存，请在 Windows 运行。':
+      type==='other'?'可以输入任意文本文件名和扩展名，也可以不加扩展名。':runner(name)||isHTML(name)?'灰色示例可直接运行，点代码即可修改。':'按所选编码创建，保存时选择手机目录。';
   }
   $('#filename').oninput=refresh;refresh();
 }
@@ -433,11 +445,19 @@ function editorParagraph(t){
   let a=pos,b=pos;while(normal(a-1))a--;while(normal(b+1))b++;
   return lines.slice(a,b+1).join('\n');
 }
+function voiceOptions(){
+  return {rate:prefs.speed/100,readings:prefs.readings,chineseVoice:prefs.chineseVoice,englishVoice:prefs.englishVoice};
+}
 function speakEditor(t){
   if(speaking()){stopVoice();return}
-  const text=selected()||sourceFor(t);
+  const picked=selected(),hint=hintFor(t);
+  const offset=picked?t.state.selection.main.from:hint?0:readingStart(view);
+  const text=picked||sourceFor(t).slice(offset);
   const button=$('[data-do=speak]'),bar=$('#talkBar');
-  narrate(text,{rate:prefs.speed/100,notice:toast,change(state){
+  narrate(text,{...voiceOptions(),notice:toast,onPhrase(at){
+    if(!hint&&current()===t)markSpeech(view,offset+at);
+  },change(state){
+    if(state==='idle'&&current()===t&&!hint)markSpeech(view,null);
     bar.hidden=state==='idle';
     $('#talkPause').disabled=state==='loading';
     $('#talkPause').textContent=state==='paused'?'继续':'暂停';
@@ -449,7 +469,7 @@ function speakEditor(t){
 }
 $('#talkPause').onclick=pauseVoice;
 $('#talkStop').onclick=stopVoice;
-const reading=reader({copy:(text,part)=>safely(()=>copyWriting(text,part)),speed:()=>prefs.speed/100,tabs,current,select,sourceFor,schedule,icon,notice:toast,
+const reading=reader({copy:(text,part)=>safely(()=>copyWriting(text,part)),voiceOptions,tabs,current,select,sourceFor,schedule,icon,notice:toast,
   editAs:()=>safely(()=>saveAs(current(),true)),
   open:async()=>{flush();const opened=openFiles(await call('open'));return opened&&$('#shade').hidden;}
 });
@@ -458,8 +478,9 @@ function menu(){
   const t=current();
   sheet('更多操作','<div class="tiles">'+tile('new','plus','新建')+tile('open','folder','打开')+tile('recent','clock','最近打开')+
     (t?tile('saveAs','saveAs','另存为')+tile('snippets','snippet','代码片段')+tile('info','info','文件信息'):'')+'</div>'+
+    row('openEncoding','folder','按指定编码打开','自动识别、GBK、Big5、UTF-16 等')+
     row('read','book','读书','文档、章节目录与阅读进度')+
-    (t?row('copyAll','copy','一键复制全文')+row('copyParagraph','paragraph','复制当前段落')+row('speak','speaker',speaking()?'停止朗读':'朗读选区或全文'):'')+
+    (t?row('copyAll','copy','一键复制全文')+row('copyParagraph','paragraph','复制当前段落')+row('speak','speaker',speaking()?'停止朗读':'朗读选区或从当前屏开始'):'')+
     (t&&canRead(t.name)?row('md','text','另存为 Markdown','将正文写入 .md 文件'):'')+
     row('chat','code','AI 编程','提问、写代码、配置 API')+
     (t?row('convert','snippet','代码转换','C 转 Python、TypeScript 转 JavaScript 与 AI 转换'):'')+
@@ -498,21 +519,34 @@ function info(){
     ['编码与换行',isWord(t.name)?t.encoding:t.encoding+' · '+t.newline],['保存状态',t.dirty?'已编辑，请保存到手机':t.uri?'已保存':t.sample?'示例文件':'待保存'],
     ['文件位置',t.uri?uriDisplay(t.uri):'应用内草稿']];
   sheet('文件信息',data.map(([k,v])=>'<h3>'+k+'</h3><div class="detail">'+esc(v)+'</div>').join('')+divider+
-    (isWord(t.name)?row('word','doc','Word 格式支持范围'):'')+
-    row('saveAs','saveAs','另存为')+(t.uri?row('refresh','folder','重新从手机读取'):''),
-    a=>{dismiss();if(a==='word')wordNotice();else if(a==='refresh')reload(t);else act(a);});
+    (isWord(t.name)?row('word','doc','Word 格式支持范围'):encodingField(t.encoding)+
+      row('recode','code','转换保存编码','不改变正文，下次保存时写入所选编码'))+
+    row('saveAs','saveAs','另存为')+(t.uri?row('refresh','folder',isWord(t.name)?'重新从手机读取':'按所选编码重新读取'):''),
+    a=>{
+      const encoding=$('#encoding')?.value;
+      if(a==='recode'&&encoding!==t.encoding){
+        if(legacy.includes(encoding))legacyBytes(t.state.doc.toString(),encoding);
+        t.encoding=encoding;t.dirty=true;
+        renderTabs();updateStatus();schedule(t,true);
+      }
+      dismiss();
+      if(a==='word')wordNotice();
+      else if(a==='refresh')return reload(t,false,encoding);
+      else if(a!=='recode')return act(a);
+    });
 }
 function uriDisplay(uri){
   try{return decodeURIComponent(uri).replace(/^content:\/\/com\.android\.externalstorage\.documents\/document\/primary:/,'内部存储 / ');}
   catch{return uri;}
 }
-async function reload(t,force=false){
-  if(t.dirty&&!force)return sheet('重新读取？','<p>当前标签的草稿将被文件中的内容替换。</p><div class="buttons"><button data-do="dismiss">取消</button><button class="warn" data-a="go">放弃草稿并读取</button></div>',()=>{dismiss();return reload(t,true);});
+async function reload(t,force=false,encoding='auto'){
+  if(t.dirty&&!force)return sheet('重新读取？','<p>当前标签的草稿将被文件中的内容替换。</p><div class="buttons"><button data-do="dismiss">取消</button><button class="warn" data-a="go">放弃草稿并读取</button></div>',()=>{dismiss();return reload(t,true,encoding);});
   const old=t.state;
   const res=await call('recent',{uri:t.uri});
   if(!res.files?.length)throw new Error(res.errors?.[0]||'无法重新读取文件。');
   const f=res.files[0];
-  const data=decodeFile(f.name,fromBase64(f.data));
+  const data=decodeFile(f.name,fromBase64(f.data),encoding);
+  stopVoice();
   if(t.state.doc!==old.doc||active!==t.id)return toast('标签已变化，已取消重新读取。');
   const next=editorState({...data,name:f.name},prefs,update,act);
   closeCompletion(view);
@@ -635,9 +669,14 @@ function settings(){
   sheet('编辑器设置','<div class="release-stamp"><span>版本号 '+release.version+'</span><span>更新日期 '+release.date+'</span></div><button type="button" data-eth-update="InkRun" data-installed="'+release.version+'" style="display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;line-height:1.4;width:100%;box-sizing:border-box;background:rgba(102,128,224,.15);color:inherit;padding:9px 14px;margin:10px auto;border:1px solid rgba(106,140,215,.5);border-radius:12px;font:inherit;cursor:pointer">检查更新</button><h3>主题</h3>'+chips('theme',[['system','跟随系统'],['light','日间'],['dark','夜间']],prefs.theme)+
     '<h3>默认窗口宽度</h3>'+chips('width',[[0,'自适应'],[360,'360 dp'],[540,'540 dp'],[760,'760 dp']],prefs.width)+
     '<p class="note">工作区居中显示，宽度不会超过当前手机或分屏可用空间。</p>'+divider+
+    encodingField(prefs.encoding,'新建文件默认编码')+
     range('font','编辑字号',11,28)+range('ui','界面字号',13,18)+
     range('speed','朗读速度',65,155).replace(' px','%')+
-    '<p class="note">绿豆 TTS 在本机合成普通话。纯英文优先使用设备的离线英语语音。</p>'+
+    '<h3>中文音色</h3>'+chips('chineseVoice',[['natural','自然'],['warm','温厚'],['bright','清亮']],prefs.chineseVoice)+
+    '<h3>英文音色</h3>'+chips('englishVoice',[['F2','英文女声'],['M2','英文男声']],prefs.englishVoice)+
+    '<p class="note">从当前屏或选区开始朗读，中英文自动切换。更改音色和语速后，下次播放生效。</p>'+
+    '<details><summary>自定义多音字读音</summary><p class="note">每行一个词，拼音用数字标声调，轻声用 5。如「单县 shan4 xian4」。</p>'+
+    '<textarea id="readings" aria-label="多音字读音表" rows="3" maxlength="4000" placeholder="单县 shan4 xian4">'+esc(prefs.readings||'')+'</textarea></details>'+
     '<h3>缩进空格数</h3>'+chips('tab',[[2,'2 格'],[4,'4 格'],[8,'8 格']],prefs.tab)+
     check('wrap','代码自动换行')+check('numbers','显示行号与折叠')+check('suggest','代码补全')+
     check('autoPair','自动配对括号和引号')+check('keys','显示快捷字符栏')+
@@ -645,11 +684,16 @@ function settings(){
       if(a==='customKeys')return customKeys(true);
       if(a==='reset'){prefs={...defaults};renderKeys();applySettings();settings();return;}
       const [k,val]=a.split('-');
-      prefs[k]=k==='theme'?val:Number(val);
+      prefs[k]=['theme','chineseVoice','englishVoice'].includes(k)?val:Number(val);
       all('[data-key='+k+'] button').forEach(b=>b.classList.toggle('on',b.dataset.a===a));
       applySettings();
     });
   $('#sheetBody').classList.add('settings');
+  $('#readings').onchange=e=>{
+    try{parseReadings(e.target.value);prefs.readings=e.target.value;schedule(null)}
+    catch(err){failure(err);e.target.value=prefs.readings||''}
+  };
+  $('#encoding').onchange=e=>{prefs.encoding=e.target.value;schedule(null)};
   $('#sheetFooter').innerHTML='<button data-a="reset">恢复默认</button><button class="primary" data-do="dismiss">完成</button>';
   $('#sheetFooter').hidden=false;
   all('[data-option]').forEach(e=>e.oninput=()=>{
@@ -678,13 +722,13 @@ function color(){
     });
 }
 function help(){
-  sheet('关于 InkRun','<p>版本 '+release.version+' · 本地文档与代码编辑器</p><h3>Markdown 阅读</h3><p>选中文字后点写作栏的「高亮」即可插入 ==重点==。读书时还可显示 ++下划线++、~~删除线~~、x^2^ 和 H~2~O。反引号内的符号保留原样。</p><h3>复制与朗读</h3><p>顶部双页图标复制全文。文件名旁的段落图标复制光标所在段，扬声器朗读选区或全文。读书时点选段落可复制或从该处开始听。语速可在编辑器设置中调整。</p><h3>文件与草稿</h3><p>打开文件时可以长按多选。保存和另存为通过系统文件选择器指定位置。草稿、光标、片段和最近记录存储在本应用内。卸载或清除数据会移除这些记录，请先保存重要内容。</p>'+
+  sheet('关于 InkRun','<p>版本 '+release.version+' · 本地文档与代码编辑器</p><h3>Markdown 阅读</h3><p>选中文字后点写作栏的「高亮」即可插入 ==重点==。读书时还可显示 ++下划线++、~~删除线~~、x^2^ 和 H~2~O。反引号内的符号保留原样。</p><h3>复制与朗读</h3><p>顶部双页图标复制全文。文件名旁的段落图标复制光标所在段，扬声器朗读选区或从当前屏开始。读书时点选段落可复制或从该处开始听。播放到哪段，哪段就会高亮。语速和中英文音色可在编辑器设置中调整。</p><h3>文件与草稿</h3><p>打开文件时可以长按多选。保存和另存为通过系统文件选择器指定位置。草稿、光标、片段和最近记录存储在本应用内。卸载或清除数据会移除这些记录，请先保存重要内容。</p>'+
     '<h3>快捷输入</h3><p>横滑底部快捷栏选字符。点左侧调节按钮，或在编写工具里点“自定义快捷栏”。输入 prin 后点候选项即可插入对应语言的输出语句，光标会停在引号内。也可输入 ret 补全 return，输入 fo 选择循环模板。模板内按 ⇥ 或 Tab 跳到下一个位置。外接键盘可按 Tab 或回车确认，Esc 收起。</p>'+
     '<h3>变量和函数</h3><p>写下变量 areaWidth 或函数 areaOf 后，再输入 area 即可看到带类别的候选项。选中函数会补上括号，光标放在中间。原来已有的参数会保留。补全只读取当前文件，可离线使用。</p>'+
     '<h3>括号和引号</h3><p>键盘和快捷栏都支持自动配对。选中文字后输入左括号或引号即可包住选区。输入已有的右半边会跳过它，空配对中按退格会同时删除两边。可在编辑器设置中分别开关代码补全与自动配对。</p>'+
     '<h3>脚本文件</h3><p>点＋，选择 SH 或 BAT。新建 Shell 脚本使用 LF，Windows 批处理使用 CRLF。原有文件保留原来的换行。脚本可编辑、补全和保存，请在对应的系统环境运行。</p><h3>离线运行</h3><p>可运行单文件 Python 3.12、C、C++、Java 基础子集、JavaScript、TypeScript 和 SQLite。输入可预先填写，也能按提示逐行发送，EOF 表示输入结束。Java 面向基础练习，并非完整 JDK。TypeScript 仅去除类型注解。SQLite 每次从空数据库开始。Python 只含内置标准库子集。C 与 C++ 使用 WebAssembly，无法调用手机本机接口。JavaScript 提供 console、readline() 和 stdin。只运行可信代码。</p>'+
     '<h3>网页预览</h3><p>在「更多操作」中关联样式、脚本、图片和字体后，预览会带上这些资源。应用内预览离线运行。浏览器预览可联网，Android 使用限时的本机只读地址，请只运行可信网页。</p>'+
-    '<h3>文件限制</h3><p>单个文件最多 8 MiB、正文最多 2,097,152 个字符。支持 UTF-8、带标记的 UTF-16 和 GB18030 文本。每次最多保留 24 个标签。</p>'+
+    '<h3>文件限制</h3><p>单个文件最多 8 MiB、正文最多 2,097,152 个字符。支持 UTF-8、UTF-16、GB18030、GBK、Big5、Shift_JIS 和 Windows-1252。点底部编码可转换或重新读取。每次最多保留 24 个标签。</p>'+
     row('word','doc','Word 格式说明')+row('licenses','info','开源许可与来源'),async a=>{
       if(a==='word')return wordNotice();
       const terms=await fetch('./notices.txt').then(res=>res.text());
@@ -836,6 +880,13 @@ async function act(a,id=active){
     case 'convert':ai.convert();break;
     case 'chat':ai.openChat();break;
     case 'new':newDialog();break;
+    case 'openEncoding':
+      sheet('按指定编码打开',encodingField('auto','读取编码',true)+
+        '<p class="note">适用于文本和代码。已打开的文件请到文件信息中选择重新读取。</p><div class="buttons"><button data-do="dismiss">取消</button><button class="primary" data-a="pick">选择文件</button></div>',async()=>{
+          const encoding=$('#encoding').value;
+          dismiss();flush();openFiles(await call('open'),encoding);
+        });
+      break;
     case 'open':flush();openFiles(await call('open'));break;
     case 'recent':listRecent();break;
     case 'read':reading.show();break;
@@ -964,6 +1015,7 @@ async function start(){
   if(typeof prefs.symbols!=='string'||typeof prefs.combos!=='string'){
     prefs.symbols=defaults.symbols;prefs.combos=defaults.combos;
   }
+  if(!encodings.includes(prefs.encoding))prefs.encoding='UTF-8';
   renderKeys();applyTheme();
   if(meta) {
     for(const data of seed.docs||[]){

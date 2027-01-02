@@ -69,14 +69,24 @@ function english(text,phones,pause){
   }
 }
 
-export function render({model,phones,lvdou},{text,lang,pause=230,rate=1,pitch=1,englishVoice='F2'},progress){
+export function render({model,phones,lvdou},{text,lang,pause=230,rate=1,pitch=1,englishVoice='F2',chineseVoice='natural',overrides},progress){
   if(lang==='zh'){
-    const audio=lvdou.speak(text,rate,pitch);
+    // Three colour presets for the same Mandarin model. Combine a small
+    // pitch shift with spectral tilt, preserving duration and consonants.
+    const warm=chineseVoice==='warm',bright=chineseVoice==='bright';
+    const audio=lvdou.speak(text,rate,pitch*(warm ? .86:bright?1.10:1),overrides);
+    if(audio&&(warm||bright)){
+      let low=0;
+      for(let i=0;i<audio.length;i++){
+        low+=.27*(audio[i]-low);
+        audio[i]+=(warm?-.38:.33)*(audio[i]-low);
+      }
+    }
     return audio&&master(audio,pause,rate);
   }
   const opts={
     voice:englishVoice==='M2'?1:0,
-    speed:.92*clamp(rate,.65,1.45),
+    speed:.92*clamp(rate,.65,1.55),
     pitchShift:Math.log(clamp(pitch,.65,1.45))+(englishVoice!=='M2'?-.045:0),
     maxFrames:1120
   };

@@ -299,7 +299,7 @@ let systemDark=matchMedia('(prefers-color-scheme: dark)').matches;
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',e=>{systemDark=e.matches;applyTheme();});
 function applyTheme() {
   const root=document.documentElement;
-  root.classList.toggle('dark',prefs.theme==='dark' || prefs.theme==='auto' && systemDark);
+  root.classList.toggle('dark',android && !prefs.theme || prefs.theme==='dark' || prefs.theme==='auto' && systemDark);
   root.style.fontSize=({small:13,normal:15,large:17,xl:19}[prefs.font]||15)+'px';
   root.dataset.size=prefs.size || 'normal';
   root.classList.toggle('android',android);
@@ -477,7 +477,7 @@ async function boot() {
   try {
     const info=await request('init');
     release=info.release;path=info.path;
-    prefs={theme:'auto',font:'normal',size:'normal',monitor:true,tray:true,...info.prefs};
+    prefs={theme:android?'dark':'auto',font:'normal',size:'normal',monitor:true,tray:true,...info.prefs};
     if(typeof info.dark==='boolean')systemDark=info.dark;
     applyTheme();
     db=Clip.validate(JSON.parse(info.data));

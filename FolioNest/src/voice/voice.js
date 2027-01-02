@@ -1,7 +1,8 @@
+import {parseReadings} from './overrides.js';
 import {spokenParts} from './spans.js';
 
 let session=null;
-const clamp=n=>Math.min(1.45,Math.max(.65,Number(n)||1));
+const clamp=n=>Math.min(1.55,Math.max(.65,Number(n)||1));
 export const speaking=()=>!!session;
 
 export function stopVoice(){
@@ -24,7 +25,7 @@ export function pauseVoice(){
   if(s.paused)s.suspend?.();else s.resume?.();
 }
 
-export function narrate(source,{workerURL='voice.js',android=null,rate=1,pitch=1,system=false,englishVoice='F2',sentencePause=.28,
+export function narrate(source,{workerURL='voice.js',android=null,rate=1,pitch=1,system=false,englishVoice='F2',chineseVoice='natural',readings='',sentencePause=.24,paragraphs=false,
     change=()=>{},notice=()=>{},onPhrase=()=>{},onDone=()=>{},more=null}={}){
   stopVoice();
   const s=session={started:false,paused:false,change,nodes:new Set()};
@@ -32,7 +33,7 @@ export function narrate(source,{workerURL='voice.js',android=null,rate=1,pitch=1
   let parts,page=null,finished=false,previousPage=null;
   change('loading');
   rate=clamp(rate);pitch=clamp(pitch);
-  const gap=Math.min(.7,Math.max(.12,Number(sentencePause)||.28));
+  const gap=Math.min(.7,Math.max(.12,Number(sentencePause)||.24));
   function fail(msg){
     if(!alive())return;
     stopVoice();notice(msg||'无法播放，请检查媒体音量并重试。');
@@ -53,7 +54,7 @@ export function narrate(source,{workerURL='voice.js',android=null,rate=1,pitch=1
       previousPage=part.page;
       part.page?.enter?.();
     }
-    onPhrase(part.start,part.text);
+    onPhrase(part.start,part.text,part.page);
     if(!s.started){s.started=true;change('playing')}
   }
   // A following page may be prefetched, but turn it only when its first
@@ -64,7 +65,7 @@ export function narrate(source,{workerURL='voice.js',android=null,rate=1,pitch=1
       if(part)return {...part,page};
       page=more?await more():null;
       if(!page?.text?.trim()){finished=true;break}
-      parts=spokenParts(page.text);
+      parts=spokenParts(page.text,paragraphs);
     }
   }
   let prime;
@@ -73,6 +74,7 @@ export function narrate(source,{workerURL='voice.js',android=null,rate=1,pitch=1
     clearTimeout(s.timeout);
     s.cancel?.();s.cancel=null;
     const ctx=s.context,worker=s.worker=new Worker(workerURL);
+    const dictionary=parseReadings(readings);
     const pending=[],queue=[];
     let cursor=0,busy=false,problem='',reserve=null,sent=0;
     const timeout=()=>fail('内置语音准备超时，请重新开始朗读。');
@@ -83,13 +85,14 @@ export function narrate(source,{workerURL='voice.js',android=null,rate=1,pitch=1
       if(busy||!alive()||s.paused)return;
       busy=true;
       try{
-        while(!finished&&!s.paused&&alive()&&queue.length+pending.length<3){
+        while(!finished&&!s.paused&&alive()&&queue.length+pending.length<4){
           const part=first||await pull();
           first=null;
           if(!alive()||!part)break;
           pending.push(part);
           const pause=part.pause>=200?part.pause-230+Math.round(gap*1000):part.pause;
-          worker.postMessage({text:part.text,lang:part.lang,pause,rate,pitch,englishVoice,forecast:sent++===1});
+          const overrides=part.lang==='zh'?dictionary.filter(([word])=>part.text.includes(word)):null;
+          worker.postMessage({text:part.text,lang:part.lang,pause,rate,pitch,englishVoice,chineseVoice,overrides,forecast:sent++===1});
         }
       }catch(e){problem=e.message;finished=true}
       finally{busy=false}
@@ -240,7 +243,7 @@ export function narrate(source,{workerURL='voice.js',android=null,rate=1,pitch=1
     Promise.resolve(typeof source==='function'?source():source).then(text=>{
       if(!alive())return;
       if(!text?.trim())return fail('没有可朗读的文字。');
-      parts=spokenParts(text);
+      parts=spokenParts(text,paragraphs);
       if(system)return device();
       embedded();
     }).catch(e=>fail(e.message));

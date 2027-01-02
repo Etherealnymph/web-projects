@@ -91,6 +91,37 @@ const colorPreview=ViewPlugin.fromClass(class {
   update(u){this.decorations=colors.updateDeco(u,this.decorations);}
 },{decorations:v=>v.decorations});
 
+// Playback follows the viewport without replacing the user's selection,
+// moving the caret, or adding anything to the undo history.
+const narration=StateEffect.define();
+const readingLine=StateField.define({
+  create:()=>Decoration.none,
+  update(value,tr){
+    if(tr.docChanged)return Decoration.none;
+    for(const e of tr.effects)if(e.is(narration)){
+      if(e.value==null)return Decoration.none;
+      const line=tr.state.doc.lineAt(e.value);
+      return Decoration.set([Decoration.line({class:'cm-narrating'}).range(line.from)]);
+    }
+    return value;
+  },
+  provide:f=>EditorView.decorations.from(f)
+});
+export function markSpeech(view,pos){
+  if(pos==null&&!view.state.field(readingLine).size)return;
+  const effects=[narration.of(pos)];
+  if(pos!=null)effects.push(EditorView.scrollIntoView(pos,{y:'nearest',yMargin:4}));
+  view.dispatch({effects});
+}
+export function readingStart(view){
+  const box=view.scrollDOM.getBoundingClientRect();
+  const top=box.top+Math.min(6,view.defaultLineHeight/3);
+  // A wrapped paragraph can be taller than the whole viewport.
+  const pos=view.posAtCoords({x:view.contentDOM.getBoundingClientRect().left+1,y:top},false);
+  const line=view.state.doc.lineAt(pos);
+  if(view.coordsAtPos(line.from)?.bottom>=top)return line.from;
+  return pos;
+}
 const setMarks=StateEffect.define();
 function decorated(items){
   return {items,decorations:Decoration.set(items.map(m=>{
@@ -181,7 +212,7 @@ export function editorState(tab,p,listener,action){
   const bind=(key,op)=>({key,run:()=>{action(op);return true;}});
   return EditorState.create({doc:text,selection:{anchor,head},extensions:[
     EditorView.contentAttributes.of({spellcheck:'false',autocapitalize:'off',autocomplete:'off',autocorrect:'off','aria-label':'文件正文'}),
-    phrases,editorTooltips,history(),drawSelection({cursorBlinkRate:900}),dropCursor(),highlightSpecialChars(),
+    phrases,readingLine,editorTooltips,history(),drawSelection({cursorBlinkRate:900}),dropCursor(),highlightSpecialChars(),
     support?support():[],syntaxHighlighting(palette),search({top:true}),
     ext(tab.name)==='docx'?[styles.init(()=>decorated(tab.marks||[])),invert]:[],
     prefs.of(appearance(tab.name,p)),EditorView.updateListener.of(listener),

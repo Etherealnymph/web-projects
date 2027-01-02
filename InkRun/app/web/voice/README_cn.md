@@ -1,10 +1,10 @@
 <a name="top"></a>
 
 <p align="center">
-  <a href="https://etherealnymph.github.io/web-projects/inkrun-online/"><img src="../../../art/inkrun.svg" alt="InkRun · 安卓编辑器 · 普通话朗读" width="96"></a>
+  <a href="https://etherealnymph.github.io/web-projects/inkrun-online/"><img src="../../../art/inkrun.svg" alt="InkRun · 安卓编辑器 · 中英双语朗读" width="96"></a>
 </p>
 
-<h1 align="center">InkRun · 安卓编辑器 · 普通话朗读</h1>
+<h1 align="center">InkRun · 安卓编辑器 · 中英双语朗读</h1>
 
 <p align="center">
   <strong>从朗读入口追踪后台线程与本地语音资源，资源来源见 NOTICE.txt。</strong>
@@ -37,7 +37,7 @@
 
 ## 下载 · InkRun · 安卓编辑器
 
-[APK](https://github.com/Etherealnymph/web-projects/releases/download/packages-5b0cb9a7a952947a/InkRun-1-5-0-8ef0b9c74110483c.apk) · [ZIP](https://github.com/Etherealnymph/web-projects/releases/download/packages-5b0cb9a7a952947a/InkRun-1-5-0-0d2d2fd2cf6f7869.zip)
+[APK · ZIP](https://etherealnymph.github.io/web-projects/portal/downloads.html#inkrun)
 
 [下载中心](https://etherealnymph.github.io/web-projects/portal/downloads.html)
 

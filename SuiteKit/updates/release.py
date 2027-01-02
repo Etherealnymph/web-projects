@@ -33,6 +33,12 @@ WINDOWS = {
 WEB = {"FolioNest", "InkRun", "OrbitPix", "PocketArcade", "PocketArcadeTablet", "Riftwing", "Starbloom", "FieldDrift", "SimQuest"}
 ANDROID = set(MODULES) | set(REMOTE) | {"ClipNest"}
 NOTES = {
+    ("InkRun","1.6.0"): ("编辑和阅读时从当前屏开始中英朗读，逐段高亮。新增音色选择、多音字读音表和多种文件编码。新建类型按字母排序，可上下滑动。",
+                        "Listen from the visible text in English or Mandarin. Follow paragraph highlights, select voices, customize pronunciations, choose file encodings and scroll through file types A–Z."),
+    ("FolioNest","1.4.0"): ("中英朗读从当前页可见文字开始，播放时逐段高亮。优化语音衔接和多音字，支持自定义读音、中文三种音色和英文男女声。",
+                           "Start bilingual narration at the visible text. Follow paragraph highlights, adjust Mandarin pronunciations and choose from three Mandarin presets and two English voices."),
+    ("ClipNest","1.1.1"): ("Android 默认暗色启动，修复冷启动白屏，保留手动选择的主题。请从下载中心手动更新。",
+                          "Android starts in dark mode by default. Fixed a white splash screen and retained saved theme choices. Update manually from Downloads."),
     ("ClipNest","1.1.0"): ("本地保存剪贴板文字和图片，支持分类、检索、收藏和连续阅读。此版请从下载中心手动更新。",
                           "Save, search and read clipboard text and images locally. Update this version manually from Downloads."),
     ("InkRun","1.5.0"): ("编辑和阅读 Markdown 时支持高亮、下划线、删除线与上下标。中文朗读改用绿豆 TTS，在本机合成。",

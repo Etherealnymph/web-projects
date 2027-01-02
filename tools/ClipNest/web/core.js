@@ -1,5 +1,7 @@
 (function (root) {
   'use strict';
+  // Match the Android window before the first stylesheet or bridge response.
+  if(root.ClipNestAndroid)root.document.documentElement.classList.add('android','dark');
   const sections = { all:'全部记录', number:'含数字', date:'日期', link:'链接网址', photo:'照片', md:'Markdown', text:'纯文本' };
   function markdown(s) {
     return /^ {0,3}(?:#{1,6}[ \t]+\S|>{1,3}[ \t]*\S|`{3,}|~{3,}|[-*+][ \t]+\S|\d{1,9}[.)][ \t]+\S|\|?[ \t]*:?-{3,}:?[ \t]*\|)/m.test(s)

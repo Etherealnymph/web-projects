@@ -1,10 +1,14 @@
 <resources>
-    <style name="AppTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+    <style name="ClipNestBase" parent="android:style/Theme.Material.NoActionBar">
         <item name="android:fontFamily">sans</item>
-        <item name="android:windowLightStatusBar">true</item>
-        <item name="android:windowLightNavigationBar">true</item>
-        <item name="android:windowBackground">#FFFFFF</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowBackground">#191E2A</item>
+        <item name="android:colorBackground">#191E2A</item>
+        <item name="android:statusBarColor">#191E2A</item>
+        <item name="android:navigationBarColor">#191E2A</item>
         <item name="android:colorAccent">#5266DA</item>
         <item name="android:forceDarkAllowed">false</item>
     </style>
+    <style name="AppTheme" parent="ClipNestBase" />
 </resources>

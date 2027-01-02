@@ -39,7 +39,7 @@ The downloads belong to the parent app. Choose the build for this platform and c
 
 ## Downloads · FolioNest
 
-**1.3.0**　[APK](https://github.com/Etherealnymph/web-projects/releases/download/packages-5b0cb9a7a952947a/FolioNest-1-3-0-1f14ec1066720e98.apk) · [ZIP](https://github.com/Etherealnymph/web-projects/releases/download/packages-5b0cb9a7a952947a/FolioNest-1-3-0-2a41ca64af4ee9df.zip)
+**1.4.0**　[APK · ZIP](https://etherealnymph.github.io/web-projects/portal/downloads.html#folionest)
 
 
 [Download center](https://etherealnymph.github.io/web-projects/portal/downloads.html)

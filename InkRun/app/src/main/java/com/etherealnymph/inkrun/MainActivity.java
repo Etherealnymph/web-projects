@@ -161,7 +161,6 @@ public final class MainActivity extends Activity {
 
     private void handle(int id,String op,JSONObject r)throws Exception {
         switch(op){
-            case "gbSize":reply(id,new JSONObject().put("size",r.getString("text").getBytes("GB18030").length));break;
             case "startInput": terminal.begin(r.getString("run"));reply(id,new JSONObject());break;
             case "input": terminal.line(r.getString("run"),r.optString("line"),r.optBoolean("eof"));break;
             case "endInput": terminal.close();break;

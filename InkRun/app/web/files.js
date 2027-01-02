@@ -1,4 +1,5 @@
 import {zipSync, unzipSync, strToU8} from 'fflate';
+import iconv from 'iconv-lite';
 import {readDoc, writeDoc} from './doc.js';
 
 export const limit=2*1024*1024;
@@ -12,16 +13,8 @@ export const isHTML=name=>['htm','html','xhtml'].includes(ext(name));
 export const runner=name=>({__proto__:null,py:'py',pyw:'py',c:'c',cpp:'cpp',cc:'cpp',cxx:'cpp',js:'js',mjs:'js',java:'java',ts:'ts',sql:'sql'})[ext(name)] || null;
 export const lang=name=>({__proto__:null,py:'Python',pyw:'Python',c:'C',h:'C / C++',cpp:'C++',cc:'C++',cxx:'C++',hpp:'C++',htm:'HTML',html:'HTML',xhtml:'HTML',js:'JavaScript',mjs:'JavaScript',jsx:'JSX',ts:'TypeScript',tsx:'TSX',java:'Java',kt:'Kotlin',kts:'Kotlin',json:'JSON',css:'CSS',yaml:'YAML',yml:'YAML',xml:'XML',svg:'SVG',md:'Markdown',markdown:'Markdown',sh:'Shell',bash:'Shell',bat:'Batch',cmd:'Batch',sql:'SQL',rs:'Rust',cs:'C#',txt:'纯文本',doc:'Word · DOC',docx:'Word · DOCX'})[ext(name)] || (ext(name).slice(0,10).toUpperCase() || '纯文本');
 
-export function fromBase64(data) {
-  const str=atob(data), out=new Uint8Array(str.length);
-  for(let i=0;i<str.length;i++) out[i]=str.charCodeAt(i);
-  return out;
-}
-export function toBase64(a) {
-  const chunks=[];
-  for(let i=0;i<a.length;i+=16384) chunks.push(String.fromCharCode(...a.subarray(i,i+16384)));
-  return btoa(chunks.join(''));
-}
+import {toBase64,fromBase64} from './base64.js';
+export {toBase64,fromBase64};
 
 const xmlns='http://schemas.openxmlformats.org/wordprocessingml/2006/main';
 const escapeXml=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'})[c]);
@@ -106,18 +99,36 @@ function readDocx(bytes) {
   }
   return {text,marks};
 }
-export function decodeFile(name,bytes) {
+export const legacy=['GB18030','GBK','Big5','Shift_JIS','Windows-1252'];
+export const encodings=['UTF-8','UTF-8 BOM','UTF-16LE','UTF-16BE',...legacy];
+export function legacyBytes(text,encoding){
+  const bytes=iconv.encode(text,encoding);
+  // Some legacy encoders substitute '?' silently. Refuse the write if
+  // reading the saved bytes would change the document.
+  if(new TextDecoder(encoding,{fatal:true}).decode(bytes)!==text)
+    throw Error(encoding+' 无法完整保存这些字符，请选择 UTF-8 或 UTF-16。');
+  return bytes;
+}
+export function decodeFile(name,bytes,requested='auto') {
   const suffix=ext(name);
   let res={text:'',marks:[],encoding:'UTF-8',newline:'LF'};
   if(suffix==='docx') Object.assign(res,readDocx(bytes),{encoding:'DOCX',protect:true});
   else if(suffix==='doc') Object.assign(res,{text:readDoc(bytes),encoding:'DOC',protect:true});
   else {
-    let encoding='UTF-8', text;
-    if(bytes[0]===255&&bytes[1]===254) encoding='UTF-16LE';
-    if(bytes[0]===254&&bytes[1]===255) encoding='UTF-16BE';
-    if(bytes[0]===239&&bytes[1]===187&&bytes[2]===191) encoding='UTF-8 BOM';
-    try { text=new TextDecoder(encoding.split(' ')[0],{fatal:true}).decode(bytes); }
-    catch { encoding='GB18030'; text=new TextDecoder('gb18030',{fatal:true}).decode(bytes); }
+    let encoding=requested,text;
+    const auto=requested==='auto';
+    if(auto){
+      encoding='UTF-8';
+      if(bytes[0]===255&&bytes[1]===254)encoding='UTF-16LE';
+      if(bytes[0]===254&&bytes[1]===255)encoding='UTF-16BE';
+      if(bytes[0]===239&&bytes[1]===187&&bytes[2]===191)encoding='UTF-8 BOM';
+    }
+    if(!encodings.includes(encoding))throw Error('不支持这种编码。');
+    try{text=new TextDecoder(encoding.split(' ')[0],{fatal:true}).decode(bytes)}
+    catch{
+      if(!auto||encoding!=='UTF-8')throw Error('无法按 '+encoding+' 读取，请换一种编码。');
+      encoding='GB18030';text=new TextDecoder('gb18030',{fatal:true}).decode(bytes);
+    }
     if(/[\x00]/.test(text)||/[\x01-\x07\x0E-\x19].{0,12}[\x01-\x07\x0E-\x19]/.test(text))
       throw new Error('检测到二进制文件，请选择文本、代码或 Word 文档。');
     res.encoding=encoding;
@@ -134,7 +145,7 @@ export function encodeFile(name,text,marks=[],encoding='UTF-8',newline='LF') {
   if(ext(name)==='doc') return {data:toBase64(writeDoc(text)),encoding:'DOC'};
   if(newline==='CRLF') text=text.replace(/\n/g,'\r\n');
   if(newline==='CR') text=text.replace(/\n/g,'\r');
-  if(encoding==='GB18030') return {gbText:text,encoding};
+  if(legacy.includes(encoding))return {data:toBase64(legacyBytes(text,encoding)),encoding};
   if(encoding==='UTF-16LE'||encoding==='UTF-16BE') {
     const data=new Uint8Array(2+text.length*2);
     const v=new DataView(data.buffer), le=encoding==='UTF-16LE';
@@ -142,7 +153,7 @@ export function encodeFile(name,text,marks=[],encoding='UTF-8',newline='LF') {
     for(let i=0;i<text.length;i++) v.setUint16(i*2+2,text.charCodeAt(i),le);
     return {data:toBase64(data),encoding};
   }
-  if(encoding!=='UTF-8 BOM') encoding='UTF-8';
+  if(!encodings.includes(encoding))throw Error('请指定文本编码。');
   return {data:toBase64(strToU8((encoding==='UTF-8 BOM'?'\uFEFF':'')+text)),encoding};
 }
 

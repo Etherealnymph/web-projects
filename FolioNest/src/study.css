@@ -185,3 +185,5 @@
 @media(max-width:990px){.shelfTop{--topGap:10px}}
 @media(max-width:680px){.shelfTop{--topGap:5px}}
 @media(max-width:390px){.shelfTop{--topGap:2px}}
+.voiceOptions details summary{cursor:pointer;font-size:.9rem}
+.voiceOptions details textarea{display:block;box-sizing:border-box;width:100%;margin-top:6px;font:inherit;color:inherit}

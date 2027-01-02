@@ -132,8 +132,9 @@ def run(browser,phone):
     print('Android' if phone else 'Windows','UI OK')
     page.close()
 
-with sync_playwright() as p:
-    br=p.chromium.launch()
-    run(br,False)
-    run(br,True)
-    br.close()
+if __name__=='__main__':
+    with sync_playwright() as p:
+        br=p.chromium.launch()
+        run(br,False)
+        run(br,True)
+        br.close()

@@ -220,14 +220,19 @@ def check_portal(page):
         check_local_link(new)
     latest = page.locator("#recentAdditions a").evaluate_all(
         "links => links.map(link => link.getAttribute('href'))")
-    assert latest[:4] == ["portal/downloads.html#clipnest"] + [
+    assert latest[:3] == ["portal/downloads.html#clipnest", "FolioNest/index.html", "inkrun-online/index.html"]
+    assert latest[3:6] == [
         f"../web-games/{name}/index.html" for name in ("mistport", "frostblade", "cloudbanner")]
-    assert latest[4:9] == ["../web-games/railvista/index.html", "../web-games/breakwater/index.html", "../web-games/skyarc/index.html", "../web-games/signal-journey/index.html", "../web-games/simquest/index.html"]
-    assert latest[4:9] == page.locator(".promos .promo").evaluate_all("rows => rows.map(n => n.dataset.key)")
-    assert latest[9:12] == ["../web-assets/uestc-campus/index.html", "../web-assets/zhuhai-no1/index.html", "../web-assets/hust-coaster/index.html"]
-    assert latest[12:15] == [f"../web-assets/{key}/index.html" for key in ("uestc-shahe","zju-zijingang","zju-yuquan")]
-    assert latest[15:19] == [f"../web-assets/virworld/paintings.html?scroll={key}" for key in ("jiangshan","fuchun","luoshen","qingming")]
-    assert len(latest) == len(set(latest)) == 49
+    assert latest[6:11] == ["../web-games/railvista/index.html", "../web-games/breakwater/index.html", "../web-games/skyarc/index.html", "../web-games/signal-journey/index.html", "../web-games/simquest/index.html"]
+    assert latest[6:11] == page.locator(".promos .promo").evaluate_all("rows => rows.map(n => n.dataset.key)")
+    assert latest[11:15] == ["../web-assets/uestc-campus/index.html", "../web-assets/zhuhai-no1/index.html", "../web-assets/zhuhai-no1/index.html#hd2Lecture", "../web-assets/hust-coaster/index.html"]
+    assert latest[15:18] == [f"../web-assets/{key}/index.html" for key in ("uestc-shahe","zju-zijingang","zju-yuquan")]
+    assert latest[18:22] == [f"../web-assets/virworld/paintings.html?scroll={key}" for key in ("jiangshan","fuchun","luoshen","qingming")]
+    assert len(latest) == len(set(latest)) == 50
+    # The offline nav also links into the classroom within the campus card.
+    # The interactive list renders one card per project.
+    latest.remove("../web-assets/zhuhai-no1/index.html#hd2Lecture")
+    assert len(latest) == 49
     page.locator('#filters [data-group="latest"]').click()
     visible = []
     next_page = page.locator('#paging [aria-label="下一页"]')
@@ -247,6 +252,8 @@ def check_portal(page):
         assert page.locator('#entries [data-key="inkrun-online/index.html"]').count() == 1, word
     for word, key in (("芯片漫游", "../web-games/simquest/index.html"), ("电位移", "../web-education/field-drift/index.html"),
                       ("ClipNest", "portal/downloads.html#clipnest"), ("剪贴板", "portal/downloads.html#clipnest"),
+                      ("文件编码", "inkrun-online/index.html"), ("暗色启动", "portal/downloads.html#clipnest"),
+                      ("多音字", "FolioNest/index.html"), ("英文朗读", "inkrun-online/index.html"),
                       ("高亮", "inkrun-online/index.html"), ("绿豆 TTS", "inkrun-online/index.html"),
                       ("绿豆 TTS", "FolioNest/index.html"), ("段落复制", "inkrun-online/index.html"), ("离线听书", "FolioNest/index.html"),
                       ("AI 找书", "FolioNest/index.html"), ("双开", "FolioNest/index.html"),

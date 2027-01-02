@@ -1,4 +1,6 @@
 import {build} from 'esbuild';
+import {copyEnglish} from '../../FolioNest/src/voice/assets.mjs';
+import {resolve} from 'node:path';
 import {copySpeechAssets, notice} from '../../SuiteKit/lvdou/assets.mjs';
 import {mkdirSync,copyFileSync,readFileSync,writeFileSync,existsSync,readdirSync,rmSync} from 'node:fs';
 import {dirname} from 'node:path';
@@ -34,14 +36,15 @@ for(const name of ['sql-wasm.js','sql-wasm.wasm'])copy('node_modules/sql.js/dist
 // An incremental rebuild can still contain the old syllable bank.
 rmSync(dest+'mandarin.bin',{force:true});
 copySpeechAssets(dest);
-await build({entryPoints:['app/web/voice/worker.js'],bundle:true,outfile:dest+'voice.js',
+copyEnglish(dest);
+await build({entryPoints:['app/web/voice/worker.js'],nodePaths:[resolve('node_modules')],bundle:true,outfile:dest+'voice.js',
   minify:true,target:'chrome93',platform:'browser',format:'iife',legalComments:'inline'});
 const used=new Set(['node_modules/sql.js','node_modules/pinyin-pro']);
 for(const name of ['worker','main']) {
   const input='app/web/'+name+'.js';
   if(!existsSync(input)) continue;
   const result=await build({entryPoints:[input],bundle:true,minify:true,metafile:true,
-    plugins:[stdio],loader:{'.html':'text'},outfile:dest+name+'.js',platform:'browser',format:'iife',target:'chrome93',legalComments:'inline'});
+    supported:{'template-literal':false},plugins:[stdio],loader:{'.html':'text'},outfile:dest+name+'.js',platform:'browser',format:'iife',target:'chrome93',legalComments:'inline'});
   for(const path of Object.keys(result.metafile.inputs)){
     const match=path.match(/^(.*node_modules\/(?:@[^/]+\/)?[^/]+)\//);
     if(match)used.add(match[1]);
@@ -50,7 +53,8 @@ for(const name of ['worker','main']) {
 const entries=['InkRun '+release.version+' · 开源许可与来源',
   'Pyodide 0.27.7 · MPL-2.0\nhttps://github.com/pyodide/pyodide/tree/0.27.7\nCPython 3.12.7\nhttps://github.com/python/cpython/tree/v3.12.7\n以上组件以原始构建形式分发，源代码见相应链接。'];
 if(existsSync('app/notices')) for(const file of readdirSync('app/notices')) entries.push(read('app/notices/'+file));
-entries.push(notice);
+entries.push(notice,read('../FolioNest/src/voice/NOTICE.txt'));
+used.add('node_modules/core-js');
 const licenses=new Map();
 for(const dir of [...used].sort()) {
   const pkg=JSON.parse(read(dir+'/package.json'));

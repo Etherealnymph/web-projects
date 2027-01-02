@@ -3,15 +3,15 @@
 <head>
   <meta name="author" content="Etherealnymph">
   <meta charset="utf-8">
-  <meta name="description" content="InkRun 支持 Markdown 高亮阅读、绿豆 TTS 离线朗读、编辑和运行代码。">
+  <meta name="description" content="InkRun 支持 Markdown 高亮阅读、中英离线朗读与段落高亮、编辑和运行代码。">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:; worker-src 'self'; frame-src 'self'; form-action 'none'; base-uri 'none'">
   <title>InkRun</title>
   <script src="first-paint.js"></script>
-  <link rel="stylesheet" href="style.css?v=1.5.0">
+  <link rel="stylesheet" href="style.css?v=1.6.0">
   <link rel="icon" href="inkrun.svg">
-  <script defer src="browser.js"></script>
-  <script defer src="main.js?v=1.5.0"></script>
+  <script defer src="browser.js?v=1.6.0"></script>
+  <script defer src="main.js?v=1.6.0"></script>
 </head>
 <body>
 <main id="workspace">
@@ -27,7 +27,7 @@
   <div class="tabline">
     <div id="tabs" role="tablist" aria-label="已打开的文件"></div>
     <button data-do="copyParagraph" data-icon="paragraph" aria-label="复制当前段落" title="复制光标所在段落"></button>
-    <button data-do="speak" data-icon="speaker" aria-label="朗读" title="朗读选中内容或全文"></button>
+    <button data-do="speak" data-icon="speaker" aria-label="朗读" title="朗读选区或从当前屏开始"></button>
     <button id="count" data-do="tabs" aria-label="标签列表"></button>
   </div>
   <div id="talkBar" hidden>

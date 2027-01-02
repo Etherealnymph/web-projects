@@ -126,3 +126,6 @@
 @container reader (max-width:660px){
  .reader .split .sketch .penSettings{max-height:calc(26dvh - 50px)}
 }
+
+.readerPane .words .narrating{background-color:rgba(235,170,36,.26);box-shadow:inset 3px 0 #d7961f;border-radius:3px}
+.readerPane .textLayer span.narrating{background:rgba(244,180,44,.37);box-shadow:none}

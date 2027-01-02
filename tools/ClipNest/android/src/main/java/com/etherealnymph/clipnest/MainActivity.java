@@ -70,8 +70,8 @@ public final class MainActivity extends Activity {
         web.setWebViewClient(new LocalClient());
         web.addJavascriptInterface(new Bridge(),"ClipNestAndroid");
         container.addView(web);
-        setContentView(container);
         applyTheme();
+        setContentView(container);
         web.loadUrl(HOME+"index.html");
         clipboard.addPrimaryClipChangedListener(changed);
         cleanCache();
@@ -236,7 +236,7 @@ public final class MainActivity extends Activity {
         return (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK)==Configuration.UI_MODE_NIGHT_YES;
     }
     private void applyTheme(){
-        String theme=options.optString("theme","auto");
+        String theme=options.optString("theme","dark");
         boolean dark="auto".equals(theme)?darkSystem():"dark".equals(theme);
         int c=dark?Color.rgb(25,30,42):Color.WHITE;
         container.setBackgroundColor(c);web.setBackgroundColor(c);

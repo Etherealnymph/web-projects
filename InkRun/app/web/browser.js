@@ -1,5 +1,5 @@
 // The web edition preserves the Android bridge protocol. No server stores source.
-import {toBase64,fromBase64} from './files.js';
+import {toBase64,fromBase64} from './base64.js';
 const night=matchMedia('(prefers-color-scheme: dark)');
 const current=()=>night.matches;
 night.addEventListener('change',()=>window.inkReceive?.({event:'night',night:current()}));
@@ -68,8 +68,7 @@ async function open(resources){
   return {files,errors,cancelled:!chosen.length};
 }
 async function save(msg){
-  if(msg.gbText!=null&&!confirm('网页端会将 GB18030 文本另存为 UTF-8，继续吗？'))return {cancelled:true};
-  const data=msg.gbText!=null?new TextEncoder().encode(msg.gbText):fromBase64(msg.data);
+  const data=fromBase64(msg.data);
   const file=new File([data],msg.name,{type:'application/octet-stream'});
   if(typeof showSaveFilePicker==='function'&&window.isSecureContext){
     try{
@@ -83,7 +82,7 @@ async function save(msg){
     }
   }else download(file);
   const uri=msg.uri||'web:'+token();handles.set(uri,file);
-  return {uri,name:msg.name,hash:await hash(data),encoding:msg.gbText!=null?'UTF-8':msg.encoding};
+  return {uri,name:msg.name,hash:await hash(data),encoding:msg.encoding};
 }
 function download(file){
   const link=document.createElement('a');link.href=URL.createObjectURL(file);link.download=file.name;
@@ -155,7 +154,6 @@ async function handle(m){
     case 'preview':case 'browser':return preview(m);
     case 'chat':return chat(m);
     case 'cancelChat':requests.get(m.request)?.abort();break;
-    case 'gbSize':return {size:new TextEncoder().encode(m.text).length};
     case 'copy':{
       try{
         if(!navigator.clipboard?.writeText)throw Error();

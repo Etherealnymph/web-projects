@@ -38,8 +38,15 @@ const voice=voices(async name=>{
 const zh=await voice('zh');
 assert.equal(zh,await voice('zh'));
 assert.deepEqual(requested.sort(),['g2p.wasm','g2p.zg2u','lvdou.lvd','lvdou.wasm']);
+import {parseReadings} from '../src/voice/overrides.js';
 const tones=zh.lvdou.reading;
+assert.equal(tones('单县',parseReadings('单 dan1\n单县 shan4 xian4')),'shan4 xian4');
+assert.equal(tones('乐乐',parseReadings('乐乐 le4 le5')),'le4 le5');
+assert.throws(()=>parseReadings('重庆 chong2'));
+assert.throws(()=>parseReadings('乐 le8'));
 assert.equal(tones('重庆银行的行长'),'chong2 qing4 yin2 hang2 de5 hang2 zhang3');
+assert.equal(tones('银行行长在行业里行走'),'yin2 hang2 hang2 zhang3 zai4 hang2 ye4 li3 xing2 zou3');
+assert.equal(tones('薄荷，出差，参差，宝藏，朝阳区，重阳'),'bo4 he5 _ chu1 chai1 _ cen1 ci1 _ bao3 zang4 _ chao2 yang2 qu1 _ chong2 yang2');
 assert.equal(tones('你好'),'ni2 hao3');
 assert.equal(tones('一本书，不要'),'yi4 ben3 shu1 _ bu2 yao4');
 assert.equal(tones('听音乐很快乐'),'ting1 yin1 yue4 hen3 kuai4 le4');
@@ -53,6 +60,8 @@ assert.match(tones('2027-01-01，重庆银行的行长到了。'),/^er4 ling2 er
 assert.match(tones('他得回家，得到2个苹果。'),/^ta1 dei3 hui2 jia1 _ de2 dao4 er4 ge5/);
 assert.match(tones('英文 ABC，繁體測試！'),/ei1 bi4 xi1 _ fan2 ti3 ce4 shi4 !$/);
 assert.equal(zh.lvdou.speak('…😊！'),null);
+const preset=chineseVoice=>render(zh,{text:'窗外的雨停了。',lang:'zh',chineseVoice});
+assert.notDeepEqual(preset('warm'),preset('bright'));
 assert.equal(sampleRate,24000);
 for(const text of ['早安，书房。','这一页，我读了一会儿。','月光照在绿色的树叶上。','繁體中文測試。','北京'.repeat(34)]){
   const audio=zh.lvdou.speak(text);

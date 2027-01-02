@@ -39,7 +39,7 @@
 
 ## 下载 · FolioNest · 随身书房
 
-**1.3.0**　[APK](https://github.com/Etherealnymph/web-projects/releases/download/packages-5b0cb9a7a952947a/FolioNest-1-3-0-1f14ec1066720e98.apk) · [ZIP](https://github.com/Etherealnymph/web-projects/releases/download/packages-5b0cb9a7a952947a/FolioNest-1-3-0-2a41ca64af4ee9df.zip)
+**1.4.0**　[APK · ZIP](https://etherealnymph.github.io/web-projects/portal/downloads.html#folionest)
 
 
 [下载中心](https://etherealnymph.github.io/web-projects/portal/downloads.html)

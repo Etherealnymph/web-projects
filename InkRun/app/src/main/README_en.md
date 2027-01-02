@@ -39,7 +39,7 @@ The downloads belong to the parent app. Choose the build for this platform and c
 
 ## Downloads · InkRun for Android
 
-[APK](https://github.com/Etherealnymph/web-projects/releases/download/packages-5b0cb9a7a952947a/InkRun-1-5-0-8ef0b9c74110483c.apk) · [ZIP](https://github.com/Etherealnymph/web-projects/releases/download/packages-5b0cb9a7a952947a/InkRun-1-5-0-0d2d2fd2cf6f7869.zip)
+[APK · ZIP](https://etherealnymph.github.io/web-projects/portal/downloads.html#inkrun)
 
 [Download center](https://etherealnymph.github.io/web-projects/portal/downloads.html)
 

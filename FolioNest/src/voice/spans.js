@@ -21,7 +21,7 @@ function internalPeriod(text,at){
   return abbreviation.test(left)&&!/(?:^|\s)[Ia]\.$/.test(left);
 }
 
-function* sentences(text){
+function* sentences(text,paragraphs){
   // Inline line wrapping is common after PDF extraction. A blank line,
   // a heading or terminal punctuation is a stronger boundary.
   let start=0;
@@ -30,7 +30,7 @@ function* sentences(text){
     const {index:i}=match,mark=match[0],end=i+mark.length;
     if(mark==='.'&&internalPeriod(text,i))continue;
     const nl=mark.includes('\n');
-    if(nl&&mark.indexOf('\n')===mark.lastIndexOf('\n')){
+    if(!paragraphs&&nl&&mark.indexOf('\n')===mark.lastIndexOf('\n')){
       const left=text.slice(Math.max(start,i-68),i).trimEnd(),right=text.slice(end,end+3);
       if(/(?:[a-z]-?|[,，、；;])$/i.test(left)&&/^[a-z]/.test(right))continue;
       if(left.length>16&&han.test(left.slice(-1))&&han.test(right[0]||''))continue;
@@ -102,11 +102,11 @@ function normalized(text,lang){
     .replace(/[“”「」《》]/g,'"').replace(/[‘’]/g,"'").replace(/\s+([,.;!?])/g,'$1');
 }
 
-export function* spokenParts(source){
+export function* spokenParts(source,paragraphs=false){
   const text=String(source||'');
   const opening=text.slice(0,120);
   let lastLang=han.test(opening)||!latin.test(opening)?'zh':'en';
-  for(const sentence of sentences(text)){
+  for(const sentence of sentences(text,paragraphs)){
     const full=sentence.raw.replace(/[Ａ-Ｚａ-ｚ０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248));
     if(!speakable.test(full))continue;
     const raw=full,trimmedLength=raw.trimEnd().length;

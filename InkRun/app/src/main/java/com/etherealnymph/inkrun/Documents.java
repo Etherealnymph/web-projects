@@ -16,9 +16,6 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
-import java.nio.ByteBuffer;
-import java.nio.CharBuffer;
-import java.nio.charset.Charset;
 import java.security.MessageDigest;
 import java.util.LinkedHashSet;
 import java.util.Locale;
@@ -133,13 +130,7 @@ final class Documents {
     }
 
     private byte[] encoded(JSONObject request) throws Exception {
-        byte[] raw;
-        if(request.has("gbText")){
-            try {
-                ByteBuffer encoded=Charset.forName("GB18030").newEncoder().encode(CharBuffer.wrap(request.getString("gbText")));
-                raw=new byte[encoded.remaining()];encoded.get(raw);
-            } catch(Exception error){ throw new IOException("内容无法以 GB18030 编码，请转为 UTF-8 保存。"); }
-        } else raw=Base64.decode(request.getString("data"),Base64.DEFAULT);
+        byte[] raw=Base64.decode(request.getString("data"),Base64.DEFAULT);
         if (raw.length>MAX_FILE) throw new IOException("保存内容超过 8 MiB，请分成多个文件。");
         return raw;
     }

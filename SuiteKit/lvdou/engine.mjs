@@ -71,11 +71,11 @@ export async function createLvdou(read,pinyin){
     const n=g2p.g2p_convert(input(g2p,text));
     return n>0?decoder.decode(new Uint8Array(g2p.memory.buffer,g2p.g2p_out_ptr(),n)).trim():'';
   }
-  const reading=text=>pronunciation(text,convert,pinyin);
-  function speak(text,rate=1,pitch=1){
+  const reading=(text,overrides)=>pronunciation(text,convert,pinyin,overrides);
+  function speak(text,rate=1,pitch=1,overrides){
     // Keep a bounded synthesis window even for a run of Latin letters
     // that G2P expands to several times its original length.
-    const tokens=reading(text).split(/\s+/).filter(Boolean);
+    const tokens=reading(text,overrides).split(/\s+/).filter(Boolean);
     const chunks=[];
     for(let i=0;i<tokens.length;i+=56){
       const phrase=tokens.slice(i,i+56).join(' ');

@@ -1,4 +1,5 @@
 import {narrate,pauseVoice,speaking,stopVoice} from './voice/voice.js';
+import {paragraphs,selectedRange} from '../../../FolioNest/src/voice/paragraphs.js';
 import MarkdownIt from 'markdown-it';
 import {pairedMarkup} from './markup.js';
 import superscript from 'markdown-it-sup';
@@ -49,7 +50,7 @@ export function mdToolbar(toolbar,getView){
   });
 }
 
-export function reader({copy,speed,tabs,current,select,sourceFor,schedule,open,icon,editAs,notice}){
+export function reader({copy,voiceOptions,tabs,current,select,sourceFor,schedule,open,icon,editAs,notice}){
   const area=document.createElement('section');
   area.id='reading';area.hidden=true;area.setAttribute('aria-label','读书');
   document.body.append(area);
@@ -131,32 +132,22 @@ export function reader({copy,speed,tabs,current,select,sourceFor,schedule,open,i
   $('#listen').onclick=()=>{
     if(speaking()){stopVoice();return}
     if(!book||!sourceFor(book).trim())return notice('当前文件为空。');
-    const selection=getSelection(),chosen=article.contains(selection?.anchorNode)&&selection?.toString().trim();
-    const part=currentPart();
-    const segments=[];
-    let body=chosen||'';
-    if(!chosen){
-      for(const el of article.querySelectorAll('p,h1,h2,h3,h4,h5,h6,li,pre,td,th')){
-        if(el.matches('li')&&el.querySelector('p'))continue;
-        if(part&&el!==part&&!(part.compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING))continue;
-        segments.push({at:body.length,el});
-        body+=el.innerText+'\n';
-      }
-    }
-    let i=0;
-    narrate(body,{notice,rate:speed(),change(state){
+    const selection=selectedRange(article),map=paragraphs(article,selection);
+    const offset=selection?0:map.visible(pane,activePart);
+    if(offset==null)return notice('当前视图没有可朗读的文字。');
+    narrate(map.text.slice(offset),{notice,...voiceOptions(),change(state){
       const idle=state==='idle';
+      if(idle)choosePart(null);
       $('#listen').setAttribute('aria-pressed',String(!idle));
       $('#listen').innerHTML=icon(idle?'speaker':'stop')+(idle?'朗读':'停止');
       $('#readPause').hidden=idle||state==='loading';
       $('#readPause').textContent=state==='paused'?'继续':'暂停';
     },onPhrase(at){
-      if(!segments.length)return;
-      while(i+1<segments.length&&segments[i+1].at<=at)i++;
-      const el=segments[i].el;
-      choosePart(el);
-      const rect=el.getBoundingClientRect(),box=pane.getBoundingClientRect();
-      if(rect.top<box.top||rect.bottom>box.bottom)pane.scrollTop+=rect.top-box.top-12;
+      const part=map.locate(offset+at);
+      if(!part)return;
+      choosePart(part.el);
+      const {rect}=part,box=pane.getBoundingClientRect();
+      if(rect.top<box.top-2||rect.bottom>box.bottom)pane.scrollTop+=rect.top-box.top-12;
     }});
   };
   function show(t=current()){

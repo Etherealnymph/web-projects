@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  <a href="https://etherealnymph.github.io/web-projects/FolioNest/"><img src="https://img.shields.io/badge/%E5%8F%91%E5%B8%83%E7%89%88-v1.3.0-296bd7" alt="1.3.0"></a>
+  <a href="https://etherealnymph.github.io/web-projects/FolioNest/"><img src="https://img.shields.io/badge/%E5%8F%91%E5%B8%83%E7%89%88-v1.4.0-296bd7" alt="1.4.0"></a>
   <a href="https://github.com/Etherealnymph/web-projects"><img src="https://img.shields.io/github/stars/Etherealnymph/web-projects?style=flat" alt="GitHub Stars"></a>
   <a href="https://github.com/Etherealnymph/web-projects/releases"><img src="https://img.shields.io/github/downloads/Etherealnymph/web-projects/total?color=13866f" alt="主站 Releases 总下载量"></a>
   <a href="https://etherealnymph.github.io/web-projects/FolioNest/"><img src="https://img.shields.io/badge/%E5%B9%B3%E5%8F%B0-Web%20%2B%20Win%20%2B%20Android-067998" alt="Web + Win + Android"></a>
@@ -36,7 +36,9 @@
 
 ## 下载
 
-**当前版本 1.3.0**　[APK](https://github.com/Etherealnymph/web-projects/releases/download/packages-5b0cb9a7a952947a/FolioNest-1-3-0-1f14ec1066720e98.apk) · [ZIP](https://github.com/Etherealnymph/web-projects/releases/download/packages-5b0cb9a7a952947a/FolioNest-1-3-0-2a41ca64af4ee9df.zip)
+**FolioNest 1.4.0**　从当前页中英朗读，逐段高亮。支持音色选择、多音字读音表、跨章听书和随页笔记。
+
+**当前版本 1.4.0**　[APK · ZIP](https://etherealnymph.github.io/web-projects/portal/downloads.html#folionest)
 
 
 <details>
@@ -69,7 +71,7 @@
 
 先用随书示例试试跨书对读，再在白板上圈出两段文字的差异。网页版书库保存在当前浏览器，换设备前请导出备份。
 
-[中英混读](../SuiteKit/previews/FolioNest-1.3.0.wav) · [英文男声](../SuiteKit/previews/FolioNest-English-M2-1.3.0.wav) · [验证记录](VERIFICATION.md) · [原项目说明](#reference)
+[中英混读](../SuiteKit/previews/FolioNest-1.4.0.wav) · [英文男声](../SuiteKit/previews/FolioNest-English-M2-1.4.0.wav) · [验证记录](VERIFICATION.md) · [原项目说明](#reference)
 
 <a name="children"></a>
 
@@ -88,7 +90,7 @@
 <details>
 <summary>工程详解与使用记录</summary>
 
-图书馆、双开阅读、白板笔记与 AI 找书。版本号 1.3.0　更新日期 2027-01-01　[作者 Etherealnymph](https://etherealnymph.github.io/web-projects/index.html)
+图书馆、双开阅读、白板笔记与 AI 找书。版本号 1.4.0　更新日期 2027-01-02　[作者 Etherealnymph](https://etherealnymph.github.io/web-projects/index.html)
 
 ## 从书架开始
 
@@ -100,7 +102,7 @@
 
 在阅读页点「听」或扬声器，从当前页连续往后读。只想听一句话时，选中文字，点选文工具条上的扬声器。朗读栏可以暂停、继续或停止。切到后台时停止播放。
 
-在「设置 → 听读语音」中选择「内置双语」，可分别试听中文段落、英文段落和中英混读。默认使用绿豆 TTS 普通话与英文女声，也可以换成英文男声。语速、音调和句间停顿分别调整。点「恢复默认语音」可恢复内置双语、原速、原调和 0.28 秒句间停顿。朗读范围可选「从本页连续读」或「只读本页」。
+在「设置 → 听读语音」中选择「内置双语」，可分别试听中文段落、英文段落和中英混读。中文提供自然、温厚、清亮三种绿豆 TTS 音色，英文可选男女声。朗读时高亮当前段落。「自定义多音字读音」每行输入一个词和带数字声调的拼音，如 `单县 shan4 xian4`，轻声用 5。语速、音调和句间停顿分别调整。点「恢复默认语音」可恢复内置双语、原速、原调和 0.24 秒句间停顿。朗读范围可选「从本页连续读」或「只读本页」。
 
 - 中英混排会按段落里的实际语言切换。英文结合单词、上下文和重音合成，PDF、AI 等首字母缩写仍会念字母。中文处理常见多音词、轻声、变调、日期、时间、百分数和单位。长句优先在分句或词语之间换段。
 - Windows 和 Android 安装包已包含语音模型和词典，无需另装插件。网页版首次朗读会按需加载本站的语音资源。内置朗读在本机合成，无需把书稿传给语音服务。
@@ -132,7 +134,7 @@ Windows 版会校验发布签名和安装包，点击「退出后安装」后请
 ## 开始阅读
 
 - Windows x64 解压后运行 `FolioNest.exe`。需要 .NET Framework 4.8 和 Edge WebView2 Runtime。书库位于系统「文档」下的 `FolioNest` 文件夹。
-- 安卓手机和可以安装 APK 的 HarmonyOS 平板安装 `FolioNest-1.3.0.apk`。最低 Android 8，建议更新系统 WebView。首次导入按提示选定一个允许写入的普通文件夹，例如 Documents。程序会在其中创建 `FolioNest`。选择后请保留目录访问权限。
+- 安卓手机和可以安装 APK 的 HarmonyOS 平板安装 `FolioNest-1.4.0.apk`。最低 Android 8，建议更新系统 WebView。首次导入按提示选定一个允许写入的普通文件夹，例如 Documents。程序会在其中创建 `FolioNest`。选择后请保留目录访问权限。
 - [网页入口](https://etherealnymph.github.io/web-projects/FolioNest/) 使用本机浏览器的 IndexedDB。可将项目的 `index.html` 和整个 `public/` 放在同一个 HTTPS 子目录。页面不需要后端。请勿双击 HTML 打开。网页保留原件，清除网站数据会删除网页书库，换设备前请导出重要笔记。
 - 每台设备和每个浏览器配置独立存储。没有自动上传与云端同步。安装版与网页版均可离线索引，网页版首次加载需要网页资源。
 

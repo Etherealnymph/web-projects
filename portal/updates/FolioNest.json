@@ -1,26 +1,26 @@
 {
   "schema": 1,
   "app": "FolioNest",
-  "published": "2027-01-01",
-  "notes": "普通话改用绿豆 TTS 离线合成，保留中英文自动切换、选文朗读、语速、音调和跨章听书。",
-  "notesEn": "Lvdou TTS now reads Mandarin offline. Keep automatic English switching, selection playback, speed, pitch and continuous reading.",
+  "published": "2027-01-02",
+  "notes": "中英朗读从当前页可见文字开始，播放时逐段高亮。优化语音衔接和多音字，支持自定义读音、中文三种音色和英文男女声。",
+  "notesEn": "Start bilingual narration at the visible text. Follow paragraph highlights, adjust Mandarin pronunciations and choose from three Mandarin presets and two English voices.",
   "android": {
     "package": "com.etherealnymph.folionest",
-    "versionCode": 10,
-    "versionName": "1.3.0",
+    "versionCode": 11,
+    "versionName": "1.4.0",
     "certificateSHA256": "ca742d4652bf050eb7b4503fefa23147382293dc9776c0de13224b361736f15c",
-    "size": 15729100,
-    "sha256": "1f14ec1066720e98c642183f4b68a6e4af0092c5801c01a78eda8a371d6518cb",
-    "file": "FolioNest-1.3.0.apk"
+    "size": 15733196,
+    "sha256": "7b66440d8f9301c50cb03c1bb3512a3736e4cebe7ca94ea1b9a65d751cc1bd7e",
+    "file": "FolioNest-1.4.0.apk"
   },
   "windows": {
-    "version": "1.3.0",
-    "file": "FolioNest-1.3.0.zip",
-    "size": 38780364,
-    "sha256": "2a41ca64af4ee9dfbcdad833ffe3833d63768cf6dcd00de73436205561dca003",
-    "signature": "SaxR6COu8Tzx8ExDipvteWlvQ/HaLVwJU6X5LOWq/7y7p1ITljd55xdBXMn9V+pcI0BPrKUD6dxj1ThYfV0peCbhHCskM+NOvYVaNP27/sNIIvMP7ACHWTd4wkysKKgFwdzs4Y2PzzVTEoo11eX+KhaX5inBjYzwL12WuoVUNt5gpq1WD2yv2QCM9yXdS2SitI56Svq2Rltvd6j8pQ14RdD3ZPgWv+bi8LJcvJl5qZSKNq3shOHvsogvwYxseUKOb1s+fynZGbXnw3KR8CI19USxkct2gu4Y8R0TKjBsq4iOInVk5yw2EnzzcFYziH9duQjQojb7A5qQ5QcA/WElv6vF6Jx92uwCvhlNYqk/dTEw9tkcS8tRwaf12jNKV6OFCsIYnI3JFarKVf9JduLUA7Js6HIz2qGDgnn6Z5wZKZYuJYJ2dTfMq7W7i2xCY2nHUsxo2OuknENT/9oJVOAg16kpej/IhtorOAlFL0CXA67pl6pf94avUr2Bzs1iGsKY"
+    "version": "1.4.0",
+    "file": "FolioNest-1.4.0.zip",
+    "size": 38795297,
+    "sha256": "574ad1e39d5ffb6161ab911d715cb3463b4a4dc51699be56858c3e7c9b0467d1",
+    "signature": "J14sfMUydntYm2Mi1LffAKFUkgCfJEMyGtffUeCXGgzYSNattQ1N8YJ9wS7rVoJ3WQyCmNA/zm4NGgckFlQ6+GNnvfNDWZi5CSkUEOdxS4gxSkNr0Ee4kxOYyt5L+3uRg/khKuz6LpVykgaEu324T5FDEvG2zvjtmX96FVcgUm7+SNaVAntV8eirSPoIR8fpPB4MKLUQFHLvZvRjDU+s37tb5WKgj8Q3hsDfMJIoDraJDIOTS4xY/rZ6pTjif5jCb9USFvE1KDx6e+y1fKHHYr0PW0BwuMQVSLVXUdyV3Rial8G3Njuvv33eNoD4+kOsEVfZKtUQ1/u+Ruyn6D7ZBUykNwZ8NyuE1jgBd0ax9RAeA33GL1NKMFN+5TF3c5AE7zeHnTp1VrvDkvsFZ7uq2Gj3P6moyRZapbmDYhEcOHhlqKZe81bVzejl3lMR48NWqYEXtdcpwy6/uYRC0sga2dfT2dCc2RMvxhEMtf7alX6TOcPidW7uQARmq6oaLAu0"
   },
   "web": {
-    "version": "1.3.0"
+    "version": "1.4.0"
   }
 }

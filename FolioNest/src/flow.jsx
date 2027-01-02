@@ -290,7 +290,17 @@ export function Flow({b,index,item,width,height,scale,zoom,mobile,menu,setMenu,c
     const n=clamp(v*b.count,0,b.count-.00001);
     goto(Math.floor(n),n%1);
   }
-  latest.current={restore,step,measure,scrolling,status};
+  latest.current={restore,step,measure,scrolling,status,column};
+  useLayoutEffect(()=>{
+    const node=body.current;
+    const follow=e=>{
+      setAuto(false);
+      const {left}=e.detail;
+      latest.current.column(Math.floor((left-node.getBoundingClientRect().left+node.scrollLeft)/stride()));
+    };
+    node.addEventListener('narrationColumn',follow);
+    return ()=>node.removeEventListener('narrationColumn',follow);
+  },[spread]);
   useEffect(()=>{
     const key=e=>{
       if(active!==index||dialog||e.defaultPrevented)return;

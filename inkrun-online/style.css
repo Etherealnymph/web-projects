@@ -474,7 +474,7 @@ SOFTWARE.
 #talkStop{color:var(--danger)}
 #reading .readerActions button{flex:1;min-width:0;min-height:36px;padding:6px;gap:5px;font-size:.89em}
 .readerActions .ico{width:17px;height:17px}
-#bookPage article .activePart{background:var(--soft);color:var(--ink);box-shadow:-3px 0 var(--accent);border-radius:3px}
+#bookPage article .activePart{background:rgba(233,167,33,.25);color:var(--ink);box-shadow:-3px 0 #d7961f;border-radius:3px}
 #bookPage article p{margin:.42em 0}
 #workspace .top [data-do=copyAll]{color:var(--accent)}
 #workspace[style] .top{min-width:0}
@@ -495,6 +495,15 @@ SOFTWARE.
  #reading .read-head{padding-block:0}
  #reading button,#reading select,#reading .readerActions button{min-height:32px}
 }
+
+.cm-editor .cm-content .cm-line.cm-narrating{background:rgba(233,167,33,.25);box-shadow:inset 3px 0 #d7961f}
+
+.chips[data-key=ext]{display:grid;grid-template-columns:repeat(auto-fit,minmax(76px,1fr));overflow-y:auto;max-height:clamp(92px,26vh,162px);padding:3px 4px 3px 1px;scrollbar-gutter:stable;overscroll-behavior:contain;touch-action:pan-y}
+.chips[data-key=ext] button{padding-inline:5px;min-height:40px}
+.encodingField{margin-block:8px;white-space:nowrap}
+.encodingField select{font:inherit;color:var(--ink);background:var(--chrome);border:1px solid var(--line);border-radius:9px;padding:8px;min-width:0;width:auto;flex:1;max-width:16em}
+#sheetBody.settings summary{cursor:pointer;color:var(--accent);padding-block:8px}
+#readings{width:100%;padding:9px;color:var(--ink);background:var(--chrome);border:1px solid var(--line);border-radius:8px}
 
 .web-output[open]{background:var(--paper);color:var(--ink);margin:auto;width:100%;max-width:100vw;height:100%;max-height:100%;padding:0;border:0;display:flex;flex-direction:column}
 .web-output>button{align-self:flex-start;padding:10px 16px;color:var(--accent)}

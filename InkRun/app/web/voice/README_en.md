@@ -1,10 +1,10 @@
 <a name="top"></a>
 
 <p align="center">
-  <a href="https://etherealnymph.github.io/web-projects/inkrun-online/"><img src="../../../art/inkrun.svg" alt="InkRun for Android · Mandarin narration" width="96"></a>
+  <a href="https://etherealnymph.github.io/web-projects/inkrun-online/"><img src="../../../art/inkrun.svg" alt="InkRun for Android · Bilingual narration" width="96"></a>
 </p>
 
-<h1 align="center">InkRun for Android · Mandarin narration</h1>
+<h1 align="center">InkRun for Android · Bilingual narration</h1>
 
 <p align="center">
   <strong>Follow speech requests from the player to its worker and local voice data. See NOTICE.txt for attribution.</strong>
@@ -37,7 +37,7 @@
 
 ## Downloads · InkRun for Android
 
-[APK](https://github.com/Etherealnymph/web-projects/releases/download/packages-5b0cb9a7a952947a/InkRun-1-5-0-8ef0b9c74110483c.apk) · [ZIP](https://github.com/Etherealnymph/web-projects/releases/download/packages-5b0cb9a7a952947a/InkRun-1-5-0-0d2d2fd2cf6f7869.zip)
+[APK · ZIP](https://etherealnymph.github.io/web-projects/portal/downloads.html#inkrun)
 
 [Download center](https://etherealnymph.github.io/web-projects/portal/downloads.html)
 

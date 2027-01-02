@@ -25,8 +25,8 @@ function SelectionTools(){
     <button onClick={()=>{setActive(index);sidebar('ai',text)}}><I i="Sparkles" n={14}/>解释</button>
     <button onClick={async()=>{try{if(android)await host('copy',{text});else await navigator.clipboard.writeText(text);say('已复制')}catch{say('请使用系统复制菜单。')}select(null)}}>复制</button>
     <Icon i="Volume2" label="朗读选文" n={16} onClick={()=>{
-      select(null);window.getSelection()?.removeAllRanges();
       speakSelection(text,say,prefs);
+      select(null);window.getSelection()?.removeAllRanges();
     }}/>
     <Icon i="X" label="取消选字" n={14} onClick={()=>select(null)}/>
   </div>
@@ -181,7 +181,7 @@ function Pane({b,index,item,writing,setWriting,mobile,menu,setMenu,controls}){
       board?<Plane key={p} id={b.id} p={p} list={ink} pen={pen} onCommit={commit} dark={recipe.background!=='auto'?isDarkPaper(recipe.background):shade} sheet={sheet} {...{recipe,layers,hideTape}} controls={plane} onScale={zoom}/>:
       paged?<FixedPages {...{b,p,index,w,data,error,page,rendered,m,shade,hideTape,scroll,turn}} kind={prefs.flip}/>:
       <div className="pageCenter" style={{minWidth:w+'px'}}>
-        <article key={p} className={classes} style={{width:w+'px',minHeight:fixed?0:Math.max(200,height-(width<600?0:42))+'px',
+        <article key={p} data-leaf={p} className={classes} style={{width:w+'px',minHeight:fixed?0:Math.max(200,height-(width<600?0:42))+'px',
           '--pitch':w/31+'px','--readfont':scale*prefs.font+'px','--leading':prefs.line,'--face':'var(--'+prefs.face+')'}}>
           <div className="words" ref={page}>
             {error?<p className="warn">{error}</p>:<PageContent b={b} p={p} data={data} width={w} done={()=>rendered(a=>a+1)}/>}

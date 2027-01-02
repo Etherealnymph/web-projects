@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  <a href="https://etherealnymph.github.io/web-projects/inkrun-online/"><img src="https://img.shields.io/badge/%E5%8F%91%E5%B8%83%E7%89%88-v1.5.0-296bd7" alt="1.5.0"></a>
+  <a href="https://etherealnymph.github.io/web-projects/inkrun-online/"><img src="https://img.shields.io/badge/%E5%8F%91%E5%B8%83%E7%89%88-v1.6.0-296bd7" alt="1.6.0"></a>
   <a href="https://github.com/Etherealnymph/web-projects"><img src="https://img.shields.io/github/stars/Etherealnymph/web-projects?style=flat" alt="GitHub Stars"></a>
   <a href="https://github.com/Etherealnymph/web-projects/releases"><img src="https://img.shields.io/github/downloads/Etherealnymph/web-projects/total?color=13866f" alt="主站 Releases 总下载量"></a>
   <a href="https://etherealnymph.github.io/web-projects/inkrun-online/"><img src="https://img.shields.io/badge/%E5%B9%B3%E5%8F%B0-Web%20%2B%20Android-067998" alt="Web + Android"></a>
@@ -36,7 +36,9 @@
 
 ## 下载
 
-[APK](https://github.com/Etherealnymph/web-projects/releases/download/packages-5b0cb9a7a952947a/InkRun-1-5-0-8ef0b9c74110483c.apk) · [ZIP](https://github.com/Etherealnymph/web-projects/releases/download/packages-5b0cb9a7a952947a/InkRun-1-5-0-0d2d2fd2cf6f7869.zip)
+**InkRun 1.6.0**　从当前屏开始中英朗读，逐段高亮。可选音色、标注多音字、选择文件编码，按 A–Z 上下滑动挑选文件类型。
+
+[APK · ZIP](https://etherealnymph.github.io/web-projects/portal/downloads.html#inkrun)
 
 <details>
 <summary>历史版本与其他 Release 附件</summary>
@@ -79,14 +81,21 @@
 
 作者 [Etherealnymph](https://etherealnymph.github.io/web-projects/index.html)
 
-中文界面的 Android 文档与代码编辑器。自定义名称补全和括号配对均可离线使用。[下载 APK](https://github.com/Etherealnymph/web-projects/releases/download/packages-5b0cb9a7a952947a/InkRun-1-5-0-8ef0b9c74110483c.apk) 或打开完整包中的 `dist/InkRun-1.5.0.apk`，图标源文件位于 [art/inkrun.svg](art/inkrun.svg)。
+中文界面的 Android 文档与代码编辑器。自定义名称补全和括号配对均可离线使用。[下载 APK](https://etherealnymph.github.io/web-projects/portal/downloads.html#inkrun) 或打开完整包中的 `dist/InkRun-1.6.0.apk`，图标源文件位于 [art/inkrun.svg](art/inkrun.svg)。
+
+## 文件编码
+
+新建时在 A–Z 列表中上下滑动选择类型。可在编辑器设置中指定默认编码，新建及另存时也能单独选择。点底部文件编码可转换保存编码或按指定编码重新读取原件。打开乱码文件时，通过「更多操作 → 按指定编码打开」选择对应编码。无法无损写入时会提示换用 Unicode。Word 文档保留自身格式。
 
 ## 复制和朗读
 
+- 编辑器设置中的「自定义多音字读音」支持每行一个词，如 `单县 shan4 xian4`，轻声用 5。更改后下次播放生效。
+- 从源码构建时保留同级 `SuiteKit/lvdou` 和 `FolioNest/src/voice`。
+
 - 顶栏的双页图标复制全文。点 ¶ 复制光标所在段落，标题、列表、引用和代码按实际内容处理。阅读模式也有全文复制与段落复制入口。
-- 点扬声器读出当前文件或所选文字。阅读模式可以从当前段落向后读，播放时可暂停、继续和停止。切到后台会停止。
+- 点扬声器从当前屏的可见文字开始听，朗读时高亮当前段落。选中文字时只读选区。阅读模式还可点选起始段，播放时可暂停、继续和停止。切到后台会停止。
 - 文件标签、最近文件、书架按文件名自然排序。例如 A2 排在 A10 前。重命名后会重新排序，当前文件和编辑状态保持不变。
-- 中文由[绿豆 TTS](https://github.com/di404/lvdou-tts) 在设备上合成，语音资源随 APK 安装。纯英文优先使用设备上的本地英文语音。网页首次朗读需从本站加载相应资源。
+- 中文由[绿豆 TTS](https://github.com/di404/lvdou-tts) 在设备上合成，语音资源随 APK 安装。英文使用内置 tiny-voca 模型，中英混排自动切换。编辑器设置可选中文自然、温厚、清亮三种音色及英文男女声。网页首次朗读需从本站加载相应资源。
 - [语音资源说明](../SuiteKit/lvdou/NOTICE.txt)列出了模型与注音组件的来源。绿豆 TTS 的语音与拼音模型仅供非商业使用，再分发时须保留[授权说明与来源](https://github.com/di404/lvdou-tts/blob/69cd1b8e7e2e29ae8621d37aa70061d2e20c455a/MODEL_LICENSE.md)及第三方许可。商用须另行取得授权。
 
 ## Markdown 排版
@@ -97,9 +106,9 @@
 
 在设置中点「检查更新」。Android 版会读取发布清单，确认下载后检查文件、签名、包名和版本，再打开系统安装面板。也可以用「选择本地 APK」导入已下载的包。首次更新时按系统提示允许此来源安装应用。先保存手头的工作，无需卸载旧版。更新不会上传个人数据。
 
-## 1.5.0 · 2027-01-01
+## 1.6.0 · 2027-01-02
 
-[在浏览器打开 InkRun](https://etherealnymph.github.io/web-projects/inkrun-online/) 或安装安卓包。网页端和安卓端共用编辑器。网页端草稿存放在当前浏览器，请把重要文件另存到设备。不同浏览器的“保存”会弹出系统对话框或下载副本。关闭网页后，重新读取设备上的原文件需要再次选择。网页端另存 GB18030 时会先询问是否转成 UTF-8。请只运行可信的代码。
+[在浏览器打开 InkRun](https://etherealnymph.github.io/web-projects/inkrun-online/) 或安装安卓包。网页端和安卓端共用编辑器。网页端草稿存放在当前浏览器，请把重要文件另存到设备。不同浏览器的“保存”会弹出系统对话框或下载副本。关闭网页后，重新读取设备上的原文件需要再次选择。网页版和 Android 按所选编码保存。请只运行可信的代码。
 
 - 顶栏的书本按钮打开读书界面，可读 TXT、Markdown、Word 正文等。标签、书架和最近文件按 A–Z 自然排序。可选章节、搜正文、翻页、调纸色和字号，打开的草稿会记住阅读位置。点「写入 MD」保存 Markdown 副本，或直接新建 .md 文件使用排版工具栏。
 - 多文件网页先打开 HTML，再从「更多操作 → 关联网页资源」选取样式、脚本、字体和图片。按文件名关联，重名请先区分。只在当前标签本次打开期间使用关联文件。应用内预览会限制网络，外部浏览器预览允许联网。Android 优先使用仅本机可读的临时链接，十分钟失效。动态请求、本地服务端代码及需要完整目录结构的网站请使用原网站。
@@ -179,7 +188,7 @@ int main(void) {
 | --- | --- |
 | DOC | 读写 Word 97–2003 二进制文档的正文与段落 |
 | DOCX | 读写正文、段落、制表符、加粗、斜体、下划线和文字颜色。设置格式前先选中文字 |
-| TXT 和其他文本 | UTF-8、带 BOM 的 UTF-16 LE/BE、GB18030。保留常见换行格式 |
+| TXT 和其他文本 | UTF-8、UTF-8 BOM、UTF-16LE/BE、GB18030、GBK、Big5、Shift_JIS、Windows-1252。保留常见换行格式 |
 | PY | 本地 Python 3.12.7，提供随包的标准库子集 |
 | C、C++ | 本地 Clang，使用 GNU C17 或 GNU C++20 编译到 wasm32-wasi |
 | JS、MJS | 本地 JavaScript 片段，支持 console.log、print、stdin、readline() 和顶层 await |

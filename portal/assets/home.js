@@ -111,8 +111,8 @@
   const pages = [
     [...posters.children],
     [
-      ["FolioNest/index.html","FolioNest","阅读笔记","绿豆中文朗读、中英混读与手写批注","FolioNest/public/icon.svg","folio"],
-      ["inkrun-online/index.html","InkRun","写作编程","Markdown 高亮、绿豆朗读和编程","portal/assets/covers/home/inkrun.webp","inkrun"],
+      ["FolioNest/index.html","FolioNest","阅读笔记","从当前页中英朗读，逐段高亮","FolioNest/public/icon.svg","folio"],
+      ["inkrun-online/index.html","InkRun","写作编程","中英朗读、多种编码和在线编程","portal/assets/covers/home/inkrun.webp","inkrun"],
       ["../web-education/hemt/index.html","晶圆工坊","第一人称实验","从更衣风淋到 GaN HEMT 测试","portal/assets/covers/home/hemt.webp","hemt"],
       ["humanbench/index.html","HumanBench","人脑算力测试","用 27 道大模型评测题考考自己","portal/assets/covers/home/humanbench.webp","humanbench"]
     ],

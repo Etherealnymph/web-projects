@@ -1,6 +1,8 @@
 # ClipNest
 
-中文本地剪贴板管理器 · 作者 [Etherealnymph](https://etherealnymph.github.io/web-projects/index.html) · 1.1.0 · 2027-01-01
+中文本地剪贴板管理器 · 作者 [Etherealnymph](https://etherealnymph.github.io/web-projects/index.html) · 1.1.1 · 2027-01-02
+
+Android 首次启动默认夜间模式，启动窗口与正文使用同一深色背景。设置中可切换日间或跟随系统，重启保留选择。
 
 ## 运行
 

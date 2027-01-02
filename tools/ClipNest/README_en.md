@@ -2,7 +2,7 @@
 
 [中文](README.md) · [Downloads](../../portal/downloads.html#clipnest) · [Etherealnymph](https://etherealnymph.github.io/web-projects/index.html)
 
-ClipNest 1.1.0 keeps a searchable clipboard history on one device. The interface is in Chinese. Each device has a separate library and there is no account or cloud sync.
+ClipNest 1.1.1 keeps a searchable clipboard history on one device. Android starts in dark mode by default and remembers manual theme changes. The interface is in Chinese. Each device has a separate library and there is no account or cloud sync.
 
 ## Install and update
 

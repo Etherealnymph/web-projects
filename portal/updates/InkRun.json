@@ -1,19 +1,19 @@
 {
   "schema": 1,
   "app": "InkRun",
-  "published": "2027-01-01",
-  "notes": "编辑和阅读 Markdown 时支持高亮、下划线、删除线与上下标。中文朗读改用绿豆 TTS，在本机合成。",
-  "notesEn": "Markdown highlighting, underlining, strikethrough, superscripts and subscripts, plus offline Mandarin narration with Lvdou TTS.",
+  "published": "2027-01-02",
+  "notes": "编辑和阅读时从当前屏开始中英朗读，逐段高亮。新增音色选择、多音字读音表和多种文件编码。新建类型按字母排序，可上下滑动。",
+  "notesEn": "Listen from the visible text in English or Mandarin. Follow paragraph highlights, select voices, customize pronunciations, choose file encodings and scroll through file types A–Z.",
   "android": {
     "package": "com.etherealnymph.inkrun",
-    "versionCode": 9,
-    "versionName": "1.5.0",
+    "versionCode": 10,
+    "versionName": "1.6.0",
     "certificateSHA256": "d8ec1e8cfa9f07948f4257d3a2a1fac9eae68a167e327d45bf39051dddb35b7c",
-    "size": 43604758,
-    "sha256": "8ef0b9c74110483c6745c4f6b352955ceb5dbb2d16f305204284c9bf01d0dbec",
-    "file": "InkRun-1.5.0.apk"
+    "size": 50400285,
+    "sha256": "e55c36039662521c898f22e0fe5767d72f18474ea561dd1370e9fd27b98d3706",
+    "file": "InkRun-1.6.0.apk"
   },
   "web": {
-    "version": "1.5.0"
+    "version": "1.6.0"
   }
 }

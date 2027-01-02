@@ -22,6 +22,14 @@ def package(kind, files):
             if any(s in file.lower() for s in (".jks", ".keystore", ".signing", "password", "local.properties")):
                 raise ValueError(file)
             archive.write(root / file, "ClipNest/" + file)
+        if kind=='Windows-Android':
+            site='https://etherealnymph.github.io/web-projects/index.html'
+            meta={'作者.txt':('作者 Etherealnymph\r\n'+site+'\r\n').encode('utf-8-sig'),
+                  'Etherealnymph.url':('[InternetShortcut]\r\nURL='+site+'\r\n').encode('ascii')}
+            for name,data in meta.items(): archive.writestr('ClipNest/'+name,data)
+            checks={name:sha256((root/name).read_bytes()).hexdigest() for name in files}
+            checks.update({name:sha256(data).hexdigest() for name,data in meta.items()})
+            archive.writestr('ClipNest/SHA256SUMS.txt',''.join(f'{value}  {name}\n' for name,value in sorted(checks.items())))
     with ZipFile(dest) as archive:
         assert archive.testzip() is None
     print(dest.name, dest.stat().st_size)
